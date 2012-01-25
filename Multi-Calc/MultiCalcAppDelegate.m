@@ -24,6 +24,8 @@
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
     // Override point for customization after application launch.
+    application.statusBarStyle=UIStatusBarStyleBlackOpaque;
+    self.window.backgroundColor=[UIColor blackColor];
     return YES;
 }
 							
