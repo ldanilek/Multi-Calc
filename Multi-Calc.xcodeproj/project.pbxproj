@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		9B44A9CC14D09FC600FFBE6A /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */; };
+		9B44A9CF14D09FE100FFBE6A /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B44A9CE14D09FE100FFBE6A /* CoreData.framework */; };
 		9B70355014CFDE1F000D5F41 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B70354F14CFDE1F000D5F41 /* UIKit.framework */; };
 		9B70355214CFDE1F000D5F41 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B70355114CFDE1F000D5F41 /* Foundation.framework */; };
 		9B70355414CFDE1F000D5F41 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B70355314CFDE1F000D5F41 /* CoreGraphics.framework */; };
@@ -21,6 +23,82 @@
 		9B70357314CFDE20000D5F41 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B70355114CFDE1F000D5F41 /* Foundation.framework */; };
 		9B70357B14CFDE20000D5F41 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9B70357914CFDE20000D5F41 /* InfoPlist.strings */; };
 		9B70357E14CFDE20000D5F41 /* Multi_CalcTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70357D14CFDE20000D5F41 /* Multi_CalcTests.m */; };
+		9B70359314CFDEAC000D5F41 /* BasicCalcIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B70358714CFDEAB000D5F41 /* BasicCalcIcon.png */; };
+		9B70359414CFDEAC000D5F41 /* Basso.aiff in Resources */ = {isa = PBXBuildFile; fileRef = 9B70358814CFDEAB000D5F41 /* Basso.aiff */; };
+		9B70359514CFDEAC000D5F41 /* Blow.aiff in Resources */ = {isa = PBXBuildFile; fileRef = 9B70358914CFDEAB000D5F41 /* Blow.aiff */; };
+		9B70359614CFDEAC000D5F41 /* ConvertIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B70358A14CFDEAB000D5F41 /* ConvertIcon.png */; };
+		9B70359714CFDEAC000D5F41 /* default Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B70358B14CFDEAB000D5F41 /* default Icon.png */; };
+		9B70359814CFDEAC000D5F41 /* default Icon1.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B70358C14CFDEAB000D5F41 /* default Icon1.png */; };
+		9B70359914CFDEAC000D5F41 /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B70358D14CFDEAB000D5F41 /* Default.png */; };
+		9B70359A14CFDEAC000D5F41 /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B70358E14CFDEAC000D5F41 /* Default@2x.png */; };
+		9B70359B14CFDEAC000D5F41 /* GrapherIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B70358F14CFDEAC000D5F41 /* GrapherIcon.png */; };
+		9B70359C14CFDEAC000D5F41 /* photo-13.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B70359014CFDEAC000D5F41 /* photo-13.png */; };
+		9B70359D14CFDEAC000D5F41 /* SecondAdvancedIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B70359114CFDEAC000D5F41 /* SecondAdvancedIcon.png */; };
+		9B70359E14CFDEAC000D5F41 /* SecondGrapherIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B70359214CFDEAC000D5F41 /* SecondGrapherIcon.png */; };
+		9B7035D814CFE05E000D5F41 /* AdvancedIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B7035A014CFE05A000D5F41 /* AdvancedIcon.png */; };
+		9B7035D914CFE05E000D5F41 /* BaseConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035A214CFE05A000D5F41 /* BaseConvert.m */; };
+		9B7035DA14CFE05E000D5F41 /* BasicCalcBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035A414CFE05A000D5F41 /* BasicCalcBrain.m */; };
+		9B7035DB14CFE05E000D5F41 /* BasicViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035A614CFE05A000D5F41 /* BasicViewController.m */; };
+		9B7035DC14CFE05E000D5F41 /* BasicViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9B7035A714CFE05A000D5F41 /* BasicViewController.xib */; };
+		9B7035DD14CFE05E000D5F41 /* CalculatorBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035A914CFE05B000D5F41 /* CalculatorBrain.m */; };
+		9B7035DE14CFE05E000D5F41 /* CalculatorButtonsView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035AB14CFE05B000D5F41 /* CalculatorButtonsView.m */; };
+		9B7035DF14CFE05E000D5F41 /* CalculatorMenu.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035AD14CFE05B000D5F41 /* CalculatorMenu.m */; };
+		9B7035E014CFE05E000D5F41 /* CalculatorViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035AF14CFE05B000D5F41 /* CalculatorViewController.m */; };
+		9B7035E114CFE05E000D5F41 /* CodeBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035B114CFE05B000D5F41 /* CodeBrain.m */; };
+		9B7035E214CFE05E000D5F41 /* ConstantsTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035B314CFE05B000D5F41 /* ConstantsTableViewController.m */; };
+		9B7035E314CFE05E000D5F41 /* CosinesBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035B514CFE05B000D5F41 /* CosinesBrain.m */; };
+		9B7035E414CFE05E000D5F41 /* CosineView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9B7035B614CFE05C000D5F41 /* CosineView.xib */; };
+		9B7035E514CFE05E000D5F41 /* Description.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 9B7035B714CFE05C000D5F41 /* Description.rtf */; };
+		9B7035E614CFE05E000D5F41 /* DistanceBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035B914CFE05C000D5F41 /* DistanceBrain.m */; };
+		9B7035E714CFE05E000D5F41 /* EditValueSettingView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035BB14CFE05C000D5F41 /* EditValueSettingView.m */; };
+		9B7035E814CFE05E000D5F41 /* EditVariablesController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035BD14CFE05C000D5F41 /* EditVariablesController.m */; };
+		9B7035E914CFE05E000D5F41 /* FactorBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035BF14CFE05C000D5F41 /* FactorBrain.m */; };
+		9B7035EA14CFE05E000D5F41 /* GraphView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035C114CFE05C000D5F41 /* GraphView.m */; };
+		9B7035EB14CFE05E000D5F41 /* GravityBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035C314CFE05D000D5F41 /* GravityBrain.m */; };
+		9B7035EC14CFE05E000D5F41 /* Help.css in Resources */ = {isa = PBXBuildFile; fileRef = 9B7035C414CFE05D000D5F41 /* Help.css */; };
+		9B7035ED14CFE05E000D5F41 /* Help1.html in Resources */ = {isa = PBXBuildFile; fileRef = 9B7035C514CFE05D000D5F41 /* Help1.html */; };
+		9B7035EE14CFE05E000D5F41 /* Help2.html in Resources */ = {isa = PBXBuildFile; fileRef = 9B7035C614CFE05D000D5F41 /* Help2.html */; };
+		9B7035EF14CFE05E000D5F41 /* Help3.html in Resources */ = {isa = PBXBuildFile; fileRef = 9B7035C714CFE05D000D5F41 /* Help3.html */; };
+		9B7035F014CFE05E000D5F41 /* Help4.html in Resources */ = {isa = PBXBuildFile; fileRef = 9B7035C814CFE05D000D5F41 /* Help4.html */; };
+		9B7035F114CFE05E000D5F41 /* Help5.html in Resources */ = {isa = PBXBuildFile; fileRef = 9B7035C914CFE05D000D5F41 /* Help5.html */; };
+		9B7035F214CFE05E000D5F41 /* Help6.html in Resources */ = {isa = PBXBuildFile; fileRef = 9B7035CA14CFE05D000D5F41 /* Help6.html */; };
+		9B7035F314CFE05E000D5F41 /* Help7.html in Resources */ = {isa = PBXBuildFile; fileRef = 9B7035CB14CFE05D000D5F41 /* Help7.html */; };
+		9B7035F414CFE05E000D5F41 /* Help8.html in Resources */ = {isa = PBXBuildFile; fileRef = 9B7035CC14CFE05D000D5F41 /* Help8.html */; };
+		9B7035F514CFE05E000D5F41 /* HelpViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035CE14CFE05D000D5F41 /* HelpViewController.m */; };
+		9B7035F614CFE05E000D5F41 /* HelpViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9B7035CF14CFE05E000D5F41 /* HelpViewController.xib */; };
+		9B7035F714CFE05E000D5F41 /* LengthConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035D114CFE05E000D5F41 /* LengthConvert.m */; };
+		9B7035F814CFE05E000D5F41 /* LifeUnitView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035D314CFE05E000D5F41 /* LifeUnitView.m */; };
+		9B7035F914CFE05E000D5F41 /* LifeView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035D514CFE05E000D5F41 /* LifeView.m */; };
+		9B7035FA14CFE05E000D5F41 /* LogBaseChangeBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035D714CFE05E000D5F41 /* LogBaseChangeBrain.m */; };
+		9B70361A14CFE0E6000D5F41 /* PermutComboBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035FC14CFE0E3000D5F41 /* PermutComboBrain.m */; };
+		9B70361B14CFE0E6000D5F41 /* PressureConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035FE14CFE0E3000D5F41 /* PressureConvert.m */; };
+		9B70361C14CFE0E6000D5F41 /* ProgramBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70360014CFE0E3000D5F41 /* ProgramBrain.m */; };
+		9B70361D14CFE0E6000D5F41 /* ProgramList.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70360214CFE0E3000D5F41 /* ProgramList.m */; };
+		9B70361E14CFE0E6000D5F41 /* ProgramQuikCalc.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70360414CFE0E3000D5F41 /* ProgramQuikCalc.m */; };
+		9B70361F14CFE0E6000D5F41 /* ProgramQuikCalc.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9B70360514CFE0E3000D5F41 /* ProgramQuikCalc.xib */; };
+		9B70362014CFE0E6000D5F41 /* ProgramViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70360714CFE0E3000D5F41 /* ProgramViewController.m */; };
+		9B70362114CFE0E6000D5F41 /* ProgramViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9B70360814CFE0E3000D5F41 /* ProgramViewController.xib */; };
+		9B70362214CFE0E6000D5F41 /* PythagoreanBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70360A14CFE0E3000D5F41 /* PythagoreanBrain.m */; };
+		9B70362314CFE0E6000D5F41 /* QuadraticFormulaBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70360C14CFE0E3000D5F41 /* QuadraticFormulaBrain.m */; };
+		9B70362414CFE0E6000D5F41 /* RandomBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70360E14CFE0E4000D5F41 /* RandomBrain.m */; };
+		9B70362514CFE0E6000D5F41 /* RateBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70361014CFE0E4000D5F41 /* RateBrain.m */; };
+		9B70362614CFE0E6000D5F41 /* RootsBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70361214CFE0E4000D5F41 /* RootsBrain.m */; };
+		9B70362714CFE0E6000D5F41 /* RootsToFunctionBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70361414CFE0E4000D5F41 /* RootsToFunctionBrain.m */; };
+		9B70362814CFE0E6000D5F41 /* ScientificBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70361614CFE0E5000D5F41 /* ScientificBrain.m */; };
+		9B70362914CFE0E6000D5F41 /* ScientificCalcController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70361814CFE0E5000D5F41 /* ScientificCalcController.m */; };
+		9B70362A14CFE0E6000D5F41 /* ScientificCalcController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9B70361914CFE0E5000D5F41 /* ScientificCalcController.xib */; };
+		9B70364214CFE0FE000D5F41 /* SetBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70362C14CFE0FD000D5F41 /* SetBrain.m */; };
+		9B70364314CFE0FE000D5F41 /* Setting.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70362E14CFE0FD000D5F41 /* Setting.m */; };
+		9B70364414CFE0FE000D5F41 /* SettingsEditTable.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363014CFE0FD000D5F41 /* SettingsEditTable.m */; };
+		9B70364514CFE0FE000D5F41 /* SettingsTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363214CFE0FD000D5F41 /* SettingsTableViewController.m */; };
+		9B70364614CFE0FE000D5F41 /* SpeedConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363414CFE0FD000D5F41 /* SpeedConvert.m */; };
+		9B70364714CFE0FE000D5F41 /* System2EquationsBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363614CFE0FD000D5F41 /* System2EquationsBrain.m */; };
+		9B70364814CFE0FE000D5F41 /* System3EquationsBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363814CFE0FD000D5F41 /* System3EquationsBrain.m */; };
+		9B70364914CFE0FE000D5F41 /* TemperatureConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363A14CFE0FD000D5F41 /* TemperatureConvert.m */; };
+		9B70364A14CFE0FE000D5F41 /* Template.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 9B70363B14CFE0FD000D5F41 /* Template.rtf */; };
+		9B70364B14CFE0FE000D5F41 /* TimeConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363D14CFE0FD000D5F41 /* TimeConvert.m */; };
+		9B70364C14CFE0FE000D5F41 /* VariablesTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363F14CFE0FD000D5F41 /* VariablesTableViewController.m */; };
+		9B70364D14CFE0FE000D5F41 /* WeightConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70364114CFE0FE000D5F41 /* WeightConvert.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -34,26 +112,150 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
+		9B44A9CE14D09FE100FFBE6A /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
 		9B70354B14CFDE1F000D5F41 /* Multi-Calc.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Multi-Calc.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B70354F14CFDE1F000D5F41 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		9B70355114CFDE1F000D5F41 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		9B70355314CFDE1F000D5F41 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
-		9B70355714CFDE1F000D5F41 /* Multi-Calc-Info.plist */ = {isa = PBXFileReference; path = "Multi-Calc-Info.plist"; sourceTree = "<group>"; };
+		9B70355714CFDE1F000D5F41 /* Multi-Calc-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Multi-Calc-Info.plist"; sourceTree = "<group>"; };
 		9B70355914CFDE1F000D5F41 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		9B70355B14CFDE1F000D5F41 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
-		9B70355D14CFDE1F000D5F41 /* Multi-Calc-Prefix.pch */ = {isa = PBXFileReference; path = "Multi-Calc-Prefix.pch"; sourceTree = "<group>"; };
-		9B70355E14CFDE1F000D5F41 /* MultiCalcAppDelegate.h */ = {isa = PBXFileReference; path = MultiCalcAppDelegate.h; sourceTree = "<group>"; };
+		9B70355D14CFDE1F000D5F41 /* Multi-Calc-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Multi-Calc-Prefix.pch"; sourceTree = "<group>"; };
+		9B70355E14CFDE1F000D5F41 /* MultiCalcAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MultiCalcAppDelegate.h; sourceTree = "<group>"; };
 		9B70355F14CFDE1F000D5F41 /* MultiCalcAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MultiCalcAppDelegate.m; sourceTree = "<group>"; };
 		9B70356214CFDE1F000D5F41 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPhone.storyboard; sourceTree = "<group>"; };
 		9B70356514CFDE1F000D5F41 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPad.storyboard; sourceTree = "<group>"; };
-		9B70356714CFDE1F000D5F41 /* MultiCalcViewController.h */ = {isa = PBXFileReference; path = MultiCalcViewController.h; sourceTree = "<group>"; };
+		9B70356714CFDE1F000D5F41 /* MultiCalcViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MultiCalcViewController.h; sourceTree = "<group>"; };
 		9B70356814CFDE1F000D5F41 /* MultiCalcViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MultiCalcViewController.m; sourceTree = "<group>"; };
 		9B70356F14CFDE20000D5F41 /* Multi-CalcTests.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Multi-CalcTests.octest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B70357014CFDE20000D5F41 /* SenTestingKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SenTestingKit.framework; path = Library/Frameworks/SenTestingKit.framework; sourceTree = DEVELOPER_DIR; };
-		9B70357814CFDE20000D5F41 /* Multi-CalcTests-Info.plist */ = {isa = PBXFileReference; path = "Multi-CalcTests-Info.plist"; sourceTree = "<group>"; };
+		9B70357814CFDE20000D5F41 /* Multi-CalcTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Multi-CalcTests-Info.plist"; sourceTree = "<group>"; };
 		9B70357A14CFDE20000D5F41 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
-		9B70357C14CFDE20000D5F41 /* Multi_CalcTests.h */ = {isa = PBXFileReference; path = Multi_CalcTests.h; sourceTree = "<group>"; };
+		9B70357C14CFDE20000D5F41 /* Multi_CalcTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Multi_CalcTests.h; sourceTree = "<group>"; };
 		9B70357D14CFDE20000D5F41 /* Multi_CalcTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Multi_CalcTests.m; sourceTree = "<group>"; };
+		9B70358714CFDEAB000D5F41 /* BasicCalcIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BasicCalcIcon.png; sourceTree = "<group>"; };
+		9B70358814CFDEAB000D5F41 /* Basso.aiff */ = {isa = PBXFileReference; lastKnownFileType = audio.aiff; path = Basso.aiff; sourceTree = "<group>"; };
+		9B70358914CFDEAB000D5F41 /* Blow.aiff */ = {isa = PBXFileReference; lastKnownFileType = audio.aiff; path = Blow.aiff; sourceTree = "<group>"; };
+		9B70358A14CFDEAB000D5F41 /* ConvertIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ConvertIcon.png; sourceTree = "<group>"; };
+		9B70358B14CFDEAB000D5F41 /* default Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "default Icon.png"; sourceTree = "<group>"; };
+		9B70358C14CFDEAB000D5F41 /* default Icon1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "default Icon1.png"; sourceTree = "<group>"; };
+		9B70358D14CFDEAB000D5F41 /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = "<group>"; };
+		9B70358E14CFDEAC000D5F41 /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x.png"; sourceTree = "<group>"; };
+		9B70358F14CFDEAC000D5F41 /* GrapherIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = GrapherIcon.png; sourceTree = "<group>"; };
+		9B70359014CFDEAC000D5F41 /* photo-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "photo-13.png"; sourceTree = "<group>"; };
+		9B70359114CFDEAC000D5F41 /* SecondAdvancedIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondAdvancedIcon.png; sourceTree = "<group>"; };
+		9B70359214CFDEAC000D5F41 /* SecondGrapherIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondGrapherIcon.png; sourceTree = "<group>"; };
+		9B7035A014CFE05A000D5F41 /* AdvancedIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = AdvancedIcon.png; sourceTree = "<group>"; };
+		9B7035A114CFE05A000D5F41 /* BaseConvert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseConvert.h; sourceTree = "<group>"; };
+		9B7035A214CFE05A000D5F41 /* BaseConvert.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseConvert.m; sourceTree = "<group>"; };
+		9B7035A314CFE05A000D5F41 /* BasicCalcBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BasicCalcBrain.h; sourceTree = "<group>"; };
+		9B7035A414CFE05A000D5F41 /* BasicCalcBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BasicCalcBrain.m; sourceTree = "<group>"; };
+		9B7035A514CFE05A000D5F41 /* BasicViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BasicViewController.h; sourceTree = "<group>"; };
+		9B7035A614CFE05A000D5F41 /* BasicViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BasicViewController.m; sourceTree = "<group>"; };
+		9B7035A714CFE05A000D5F41 /* BasicViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = BasicViewController.xib; sourceTree = "<group>"; };
+		9B7035A814CFE05A000D5F41 /* CalculatorBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CalculatorBrain.h; sourceTree = "<group>"; };
+		9B7035A914CFE05B000D5F41 /* CalculatorBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CalculatorBrain.m; sourceTree = "<group>"; };
+		9B7035AA14CFE05B000D5F41 /* CalculatorButtonsView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CalculatorButtonsView.h; sourceTree = "<group>"; };
+		9B7035AB14CFE05B000D5F41 /* CalculatorButtonsView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CalculatorButtonsView.m; sourceTree = "<group>"; };
+		9B7035AC14CFE05B000D5F41 /* CalculatorMenu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CalculatorMenu.h; sourceTree = "<group>"; };
+		9B7035AD14CFE05B000D5F41 /* CalculatorMenu.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CalculatorMenu.m; sourceTree = "<group>"; };
+		9B7035AE14CFE05B000D5F41 /* CalculatorViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CalculatorViewController.h; sourceTree = "<group>"; };
+		9B7035AF14CFE05B000D5F41 /* CalculatorViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CalculatorViewController.m; sourceTree = "<group>"; };
+		9B7035B014CFE05B000D5F41 /* CodeBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CodeBrain.h; sourceTree = "<group>"; };
+		9B7035B114CFE05B000D5F41 /* CodeBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CodeBrain.m; sourceTree = "<group>"; };
+		9B7035B214CFE05B000D5F41 /* ConstantsTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ConstantsTableViewController.h; sourceTree = "<group>"; };
+		9B7035B314CFE05B000D5F41 /* ConstantsTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ConstantsTableViewController.m; sourceTree = "<group>"; };
+		9B7035B414CFE05B000D5F41 /* CosinesBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CosinesBrain.h; sourceTree = "<group>"; };
+		9B7035B514CFE05B000D5F41 /* CosinesBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CosinesBrain.m; sourceTree = "<group>"; };
+		9B7035B614CFE05C000D5F41 /* CosineView.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CosineView.xib; sourceTree = "<group>"; };
+		9B7035B714CFE05C000D5F41 /* Description.rtf */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.rtf; path = Description.rtf; sourceTree = "<group>"; };
+		9B7035B814CFE05C000D5F41 /* DistanceBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DistanceBrain.h; sourceTree = "<group>"; };
+		9B7035B914CFE05C000D5F41 /* DistanceBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DistanceBrain.m; sourceTree = "<group>"; };
+		9B7035BA14CFE05C000D5F41 /* EditValueSettingView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EditValueSettingView.h; sourceTree = "<group>"; };
+		9B7035BB14CFE05C000D5F41 /* EditValueSettingView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = EditValueSettingView.m; sourceTree = "<group>"; };
+		9B7035BC14CFE05C000D5F41 /* EditVariablesController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EditVariablesController.h; sourceTree = "<group>"; };
+		9B7035BD14CFE05C000D5F41 /* EditVariablesController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = EditVariablesController.m; sourceTree = "<group>"; };
+		9B7035BE14CFE05C000D5F41 /* FactorBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FactorBrain.h; sourceTree = "<group>"; };
+		9B7035BF14CFE05C000D5F41 /* FactorBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FactorBrain.m; sourceTree = "<group>"; };
+		9B7035C014CFE05C000D5F41 /* GraphView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GraphView.h; sourceTree = "<group>"; };
+		9B7035C114CFE05C000D5F41 /* GraphView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GraphView.m; sourceTree = "<group>"; };
+		9B7035C214CFE05D000D5F41 /* GravityBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GravityBrain.h; sourceTree = "<group>"; };
+		9B7035C314CFE05D000D5F41 /* GravityBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GravityBrain.m; sourceTree = "<group>"; };
+		9B7035C414CFE05D000D5F41 /* Help.css */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.css; path = Help.css; sourceTree = "<group>"; };
+		9B7035C514CFE05D000D5F41 /* Help1.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = Help1.html; sourceTree = "<group>"; };
+		9B7035C614CFE05D000D5F41 /* Help2.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = Help2.html; sourceTree = "<group>"; };
+		9B7035C714CFE05D000D5F41 /* Help3.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = Help3.html; sourceTree = "<group>"; };
+		9B7035C814CFE05D000D5F41 /* Help4.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = Help4.html; sourceTree = "<group>"; };
+		9B7035C914CFE05D000D5F41 /* Help5.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = Help5.html; sourceTree = "<group>"; };
+		9B7035CA14CFE05D000D5F41 /* Help6.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = Help6.html; sourceTree = "<group>"; };
+		9B7035CB14CFE05D000D5F41 /* Help7.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = Help7.html; sourceTree = "<group>"; };
+		9B7035CC14CFE05D000D5F41 /* Help8.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = Help8.html; sourceTree = "<group>"; };
+		9B7035CD14CFE05D000D5F41 /* HelpViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HelpViewController.h; sourceTree = "<group>"; };
+		9B7035CE14CFE05D000D5F41 /* HelpViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HelpViewController.m; sourceTree = "<group>"; };
+		9B7035CF14CFE05E000D5F41 /* HelpViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = HelpViewController.xib; sourceTree = "<group>"; };
+		9B7035D014CFE05E000D5F41 /* LengthConvert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LengthConvert.h; sourceTree = "<group>"; };
+		9B7035D114CFE05E000D5F41 /* LengthConvert.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LengthConvert.m; sourceTree = "<group>"; };
+		9B7035D214CFE05E000D5F41 /* LifeUnitView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LifeUnitView.h; sourceTree = "<group>"; };
+		9B7035D314CFE05E000D5F41 /* LifeUnitView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LifeUnitView.m; sourceTree = "<group>"; };
+		9B7035D414CFE05E000D5F41 /* LifeView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LifeView.h; sourceTree = "<group>"; };
+		9B7035D514CFE05E000D5F41 /* LifeView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LifeView.m; sourceTree = "<group>"; };
+		9B7035D614CFE05E000D5F41 /* LogBaseChangeBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LogBaseChangeBrain.h; sourceTree = "<group>"; };
+		9B7035D714CFE05E000D5F41 /* LogBaseChangeBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LogBaseChangeBrain.m; sourceTree = "<group>"; };
+		9B7035FB14CFE0E3000D5F41 /* PermutComboBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PermutComboBrain.h; sourceTree = "<group>"; };
+		9B7035FC14CFE0E3000D5F41 /* PermutComboBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PermutComboBrain.m; sourceTree = "<group>"; };
+		9B7035FD14CFE0E3000D5F41 /* PressureConvert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PressureConvert.h; sourceTree = "<group>"; };
+		9B7035FE14CFE0E3000D5F41 /* PressureConvert.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PressureConvert.m; sourceTree = "<group>"; };
+		9B7035FF14CFE0E3000D5F41 /* ProgramBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProgramBrain.h; sourceTree = "<group>"; };
+		9B70360014CFE0E3000D5F41 /* ProgramBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ProgramBrain.m; sourceTree = "<group>"; };
+		9B70360114CFE0E3000D5F41 /* ProgramList.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProgramList.h; sourceTree = "<group>"; };
+		9B70360214CFE0E3000D5F41 /* ProgramList.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ProgramList.m; sourceTree = "<group>"; };
+		9B70360314CFE0E3000D5F41 /* ProgramQuikCalc.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProgramQuikCalc.h; sourceTree = "<group>"; };
+		9B70360414CFE0E3000D5F41 /* ProgramQuikCalc.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ProgramQuikCalc.m; sourceTree = "<group>"; };
+		9B70360514CFE0E3000D5F41 /* ProgramQuikCalc.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ProgramQuikCalc.xib; sourceTree = "<group>"; };
+		9B70360614CFE0E3000D5F41 /* ProgramViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProgramViewController.h; sourceTree = "<group>"; };
+		9B70360714CFE0E3000D5F41 /* ProgramViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ProgramViewController.m; sourceTree = "<group>"; };
+		9B70360814CFE0E3000D5F41 /* ProgramViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ProgramViewController.xib; sourceTree = "<group>"; };
+		9B70360914CFE0E3000D5F41 /* PythagoreanBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PythagoreanBrain.h; sourceTree = "<group>"; };
+		9B70360A14CFE0E3000D5F41 /* PythagoreanBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PythagoreanBrain.m; sourceTree = "<group>"; };
+		9B70360B14CFE0E3000D5F41 /* QuadraticFormulaBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QuadraticFormulaBrain.h; sourceTree = "<group>"; };
+		9B70360C14CFE0E3000D5F41 /* QuadraticFormulaBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = QuadraticFormulaBrain.m; sourceTree = "<group>"; };
+		9B70360D14CFE0E3000D5F41 /* RandomBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RandomBrain.h; sourceTree = "<group>"; };
+		9B70360E14CFE0E4000D5F41 /* RandomBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RandomBrain.m; sourceTree = "<group>"; };
+		9B70360F14CFE0E4000D5F41 /* RateBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RateBrain.h; sourceTree = "<group>"; };
+		9B70361014CFE0E4000D5F41 /* RateBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RateBrain.m; sourceTree = "<group>"; };
+		9B70361114CFE0E4000D5F41 /* RootsBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RootsBrain.h; sourceTree = "<group>"; };
+		9B70361214CFE0E4000D5F41 /* RootsBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RootsBrain.m; sourceTree = "<group>"; };
+		9B70361314CFE0E4000D5F41 /* RootsToFunctionBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RootsToFunctionBrain.h; sourceTree = "<group>"; };
+		9B70361414CFE0E4000D5F41 /* RootsToFunctionBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RootsToFunctionBrain.m; sourceTree = "<group>"; };
+		9B70361514CFE0E4000D5F41 /* ScientificBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ScientificBrain.h; sourceTree = "<group>"; };
+		9B70361614CFE0E5000D5F41 /* ScientificBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ScientificBrain.m; sourceTree = "<group>"; };
+		9B70361714CFE0E5000D5F41 /* ScientificCalcController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ScientificCalcController.h; sourceTree = "<group>"; };
+		9B70361814CFE0E5000D5F41 /* ScientificCalcController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ScientificCalcController.m; sourceTree = "<group>"; };
+		9B70361914CFE0E5000D5F41 /* ScientificCalcController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ScientificCalcController.xib; sourceTree = "<group>"; };
+		9B70362B14CFE0FD000D5F41 /* SetBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SetBrain.h; sourceTree = "<group>"; };
+		9B70362C14CFE0FD000D5F41 /* SetBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SetBrain.m; sourceTree = "<group>"; };
+		9B70362D14CFE0FD000D5F41 /* Setting.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Setting.h; sourceTree = "<group>"; };
+		9B70362E14CFE0FD000D5F41 /* Setting.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Setting.m; sourceTree = "<group>"; };
+		9B70362F14CFE0FD000D5F41 /* SettingsEditTable.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsEditTable.h; sourceTree = "<group>"; };
+		9B70363014CFE0FD000D5F41 /* SettingsEditTable.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsEditTable.m; sourceTree = "<group>"; };
+		9B70363114CFE0FD000D5F41 /* SettingsTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsTableViewController.h; sourceTree = "<group>"; };
+		9B70363214CFE0FD000D5F41 /* SettingsTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsTableViewController.m; sourceTree = "<group>"; };
+		9B70363314CFE0FD000D5F41 /* SpeedConvert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SpeedConvert.h; sourceTree = "<group>"; };
+		9B70363414CFE0FD000D5F41 /* SpeedConvert.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SpeedConvert.m; sourceTree = "<group>"; };
+		9B70363514CFE0FD000D5F41 /* System2EquationsBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = System2EquationsBrain.h; sourceTree = "<group>"; };
+		9B70363614CFE0FD000D5F41 /* System2EquationsBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = System2EquationsBrain.m; sourceTree = "<group>"; };
+		9B70363714CFE0FD000D5F41 /* System3EquationsBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = System3EquationsBrain.h; sourceTree = "<group>"; };
+		9B70363814CFE0FD000D5F41 /* System3EquationsBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = System3EquationsBrain.m; sourceTree = "<group>"; };
+		9B70363914CFE0FD000D5F41 /* TemperatureConvert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TemperatureConvert.h; sourceTree = "<group>"; };
+		9B70363A14CFE0FD000D5F41 /* TemperatureConvert.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TemperatureConvert.m; sourceTree = "<group>"; };
+		9B70363B14CFE0FD000D5F41 /* Template.rtf */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.rtf; path = Template.rtf; sourceTree = "<group>"; };
+		9B70363C14CFE0FD000D5F41 /* TimeConvert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TimeConvert.h; sourceTree = "<group>"; };
+		9B70363D14CFE0FD000D5F41 /* TimeConvert.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TimeConvert.m; sourceTree = "<group>"; };
+		9B70363E14CFE0FD000D5F41 /* VariablesTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VariablesTableViewController.h; sourceTree = "<group>"; };
+		9B70363F14CFE0FD000D5F41 /* VariablesTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VariablesTableViewController.m; sourceTree = "<group>"; };
+		9B70364014CFE0FE000D5F41 /* WeightConvert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WeightConvert.h; sourceTree = "<group>"; };
+		9B70364114CFE0FE000D5F41 /* WeightConvert.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WeightConvert.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -61,6 +263,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9B44A9CF14D09FE100FFBE6A /* CoreData.framework in Frameworks */,
+				9B44A9CC14D09FC600FFBE6A /* AudioToolbox.framework in Frameworks */,
 				9B70355014CFDE1F000D5F41 /* UIKit.framework in Frameworks */,
 				9B70355214CFDE1F000D5F41 /* Foundation.framework in Frameworks */,
 				9B70355414CFDE1F000D5F41 /* CoreGraphics.framework in Frameworks */,
@@ -102,6 +306,8 @@
 		9B70354E14CFDE1F000D5F41 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				9B44A9CE14D09FE100FFBE6A /* CoreData.framework */,
+				9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */,
 				9B70354F14CFDE1F000D5F41 /* UIKit.framework */,
 				9B70355114CFDE1F000D5F41 /* Foundation.framework */,
 				9B70355314CFDE1F000D5F41 /* CoreGraphics.framework */,
@@ -119,6 +325,7 @@
 				9B70356414CFDE1F000D5F41 /* MainStoryboard_iPad.storyboard */,
 				9B70356714CFDE1F000D5F41 /* MultiCalcViewController.h */,
 				9B70356814CFDE1F000D5F41 /* MultiCalcViewController.m */,
+				9B70359F14CFDEBA000D5F41 /* Media */,
 				9B70355614CFDE1F000D5F41 /* Supporting Files */,
 			);
 			path = "Multi-Calc";
@@ -152,6 +359,135 @@
 				9B70357914CFDE20000D5F41 /* InfoPlist.strings */,
 			);
 			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		9B70359F14CFDEBA000D5F41 /* Media */ = {
+			isa = PBXGroup;
+			children = (
+				9B70358714CFDEAB000D5F41 /* BasicCalcIcon.png */,
+				9B70358814CFDEAB000D5F41 /* Basso.aiff */,
+				9B70358914CFDEAB000D5F41 /* Blow.aiff */,
+				9B70358A14CFDEAB000D5F41 /* ConvertIcon.png */,
+				9B70358B14CFDEAB000D5F41 /* default Icon.png */,
+				9B70358C14CFDEAB000D5F41 /* default Icon1.png */,
+				9B70358D14CFDEAB000D5F41 /* Default.png */,
+				9B70358E14CFDEAC000D5F41 /* Default@2x.png */,
+				9B70358F14CFDEAC000D5F41 /* GrapherIcon.png */,
+				9B70359014CFDEAC000D5F41 /* photo-13.png */,
+				9B70359114CFDEAC000D5F41 /* SecondAdvancedIcon.png */,
+				9B70359214CFDEAC000D5F41 /* SecondGrapherIcon.png */,
+				9B7035A014CFE05A000D5F41 /* AdvancedIcon.png */,
+				9B7035A114CFE05A000D5F41 /* BaseConvert.h */,
+				9B7035A214CFE05A000D5F41 /* BaseConvert.m */,
+				9B7035A314CFE05A000D5F41 /* BasicCalcBrain.h */,
+				9B7035A414CFE05A000D5F41 /* BasicCalcBrain.m */,
+				9B7035A514CFE05A000D5F41 /* BasicViewController.h */,
+				9B7035A614CFE05A000D5F41 /* BasicViewController.m */,
+				9B7035A714CFE05A000D5F41 /* BasicViewController.xib */,
+				9B7035A814CFE05A000D5F41 /* CalculatorBrain.h */,
+				9B7035A914CFE05B000D5F41 /* CalculatorBrain.m */,
+				9B7035AA14CFE05B000D5F41 /* CalculatorButtonsView.h */,
+				9B7035AB14CFE05B000D5F41 /* CalculatorButtonsView.m */,
+				9B7035AC14CFE05B000D5F41 /* CalculatorMenu.h */,
+				9B7035AD14CFE05B000D5F41 /* CalculatorMenu.m */,
+				9B7035AE14CFE05B000D5F41 /* CalculatorViewController.h */,
+				9B7035AF14CFE05B000D5F41 /* CalculatorViewController.m */,
+				9B7035B014CFE05B000D5F41 /* CodeBrain.h */,
+				9B7035B114CFE05B000D5F41 /* CodeBrain.m */,
+				9B7035B214CFE05B000D5F41 /* ConstantsTableViewController.h */,
+				9B7035B314CFE05B000D5F41 /* ConstantsTableViewController.m */,
+				9B7035B414CFE05B000D5F41 /* CosinesBrain.h */,
+				9B7035B514CFE05B000D5F41 /* CosinesBrain.m */,
+				9B7035B614CFE05C000D5F41 /* CosineView.xib */,
+				9B7035B714CFE05C000D5F41 /* Description.rtf */,
+				9B7035B814CFE05C000D5F41 /* DistanceBrain.h */,
+				9B7035B914CFE05C000D5F41 /* DistanceBrain.m */,
+				9B7035BA14CFE05C000D5F41 /* EditValueSettingView.h */,
+				9B7035BB14CFE05C000D5F41 /* EditValueSettingView.m */,
+				9B7035BC14CFE05C000D5F41 /* EditVariablesController.h */,
+				9B7035BD14CFE05C000D5F41 /* EditVariablesController.m */,
+				9B7035BE14CFE05C000D5F41 /* FactorBrain.h */,
+				9B7035BF14CFE05C000D5F41 /* FactorBrain.m */,
+				9B7035C014CFE05C000D5F41 /* GraphView.h */,
+				9B7035C114CFE05C000D5F41 /* GraphView.m */,
+				9B7035C214CFE05D000D5F41 /* GravityBrain.h */,
+				9B7035C314CFE05D000D5F41 /* GravityBrain.m */,
+				9B7035C414CFE05D000D5F41 /* Help.css */,
+				9B7035C514CFE05D000D5F41 /* Help1.html */,
+				9B7035C614CFE05D000D5F41 /* Help2.html */,
+				9B7035C714CFE05D000D5F41 /* Help3.html */,
+				9B7035C814CFE05D000D5F41 /* Help4.html */,
+				9B7035C914CFE05D000D5F41 /* Help5.html */,
+				9B7035CA14CFE05D000D5F41 /* Help6.html */,
+				9B7035CB14CFE05D000D5F41 /* Help7.html */,
+				9B7035CC14CFE05D000D5F41 /* Help8.html */,
+				9B7035CD14CFE05D000D5F41 /* HelpViewController.h */,
+				9B7035CE14CFE05D000D5F41 /* HelpViewController.m */,
+				9B7035CF14CFE05E000D5F41 /* HelpViewController.xib */,
+				9B7035D014CFE05E000D5F41 /* LengthConvert.h */,
+				9B7035D114CFE05E000D5F41 /* LengthConvert.m */,
+				9B7035D214CFE05E000D5F41 /* LifeUnitView.h */,
+				9B7035D314CFE05E000D5F41 /* LifeUnitView.m */,
+				9B7035D414CFE05E000D5F41 /* LifeView.h */,
+				9B7035D514CFE05E000D5F41 /* LifeView.m */,
+				9B7035D614CFE05E000D5F41 /* LogBaseChangeBrain.h */,
+				9B7035D714CFE05E000D5F41 /* LogBaseChangeBrain.m */,
+				9B7035FB14CFE0E3000D5F41 /* PermutComboBrain.h */,
+				9B7035FC14CFE0E3000D5F41 /* PermutComboBrain.m */,
+				9B7035FD14CFE0E3000D5F41 /* PressureConvert.h */,
+				9B7035FE14CFE0E3000D5F41 /* PressureConvert.m */,
+				9B7035FF14CFE0E3000D5F41 /* ProgramBrain.h */,
+				9B70360014CFE0E3000D5F41 /* ProgramBrain.m */,
+				9B70360114CFE0E3000D5F41 /* ProgramList.h */,
+				9B70360214CFE0E3000D5F41 /* ProgramList.m */,
+				9B70360314CFE0E3000D5F41 /* ProgramQuikCalc.h */,
+				9B70360414CFE0E3000D5F41 /* ProgramQuikCalc.m */,
+				9B70360514CFE0E3000D5F41 /* ProgramQuikCalc.xib */,
+				9B70360614CFE0E3000D5F41 /* ProgramViewController.h */,
+				9B70360714CFE0E3000D5F41 /* ProgramViewController.m */,
+				9B70360814CFE0E3000D5F41 /* ProgramViewController.xib */,
+				9B70360914CFE0E3000D5F41 /* PythagoreanBrain.h */,
+				9B70360A14CFE0E3000D5F41 /* PythagoreanBrain.m */,
+				9B70360B14CFE0E3000D5F41 /* QuadraticFormulaBrain.h */,
+				9B70360C14CFE0E3000D5F41 /* QuadraticFormulaBrain.m */,
+				9B70360D14CFE0E3000D5F41 /* RandomBrain.h */,
+				9B70360E14CFE0E4000D5F41 /* RandomBrain.m */,
+				9B70360F14CFE0E4000D5F41 /* RateBrain.h */,
+				9B70361014CFE0E4000D5F41 /* RateBrain.m */,
+				9B70361114CFE0E4000D5F41 /* RootsBrain.h */,
+				9B70361214CFE0E4000D5F41 /* RootsBrain.m */,
+				9B70361314CFE0E4000D5F41 /* RootsToFunctionBrain.h */,
+				9B70361414CFE0E4000D5F41 /* RootsToFunctionBrain.m */,
+				9B70361514CFE0E4000D5F41 /* ScientificBrain.h */,
+				9B70361614CFE0E5000D5F41 /* ScientificBrain.m */,
+				9B70361714CFE0E5000D5F41 /* ScientificCalcController.h */,
+				9B70361814CFE0E5000D5F41 /* ScientificCalcController.m */,
+				9B70361914CFE0E5000D5F41 /* ScientificCalcController.xib */,
+				9B70362B14CFE0FD000D5F41 /* SetBrain.h */,
+				9B70362C14CFE0FD000D5F41 /* SetBrain.m */,
+				9B70362D14CFE0FD000D5F41 /* Setting.h */,
+				9B70362E14CFE0FD000D5F41 /* Setting.m */,
+				9B70362F14CFE0FD000D5F41 /* SettingsEditTable.h */,
+				9B70363014CFE0FD000D5F41 /* SettingsEditTable.m */,
+				9B70363114CFE0FD000D5F41 /* SettingsTableViewController.h */,
+				9B70363214CFE0FD000D5F41 /* SettingsTableViewController.m */,
+				9B70363314CFE0FD000D5F41 /* SpeedConvert.h */,
+				9B70363414CFE0FD000D5F41 /* SpeedConvert.m */,
+				9B70363514CFE0FD000D5F41 /* System2EquationsBrain.h */,
+				9B70363614CFE0FD000D5F41 /* System2EquationsBrain.m */,
+				9B70363714CFE0FD000D5F41 /* System3EquationsBrain.h */,
+				9B70363814CFE0FD000D5F41 /* System3EquationsBrain.m */,
+				9B70363914CFE0FD000D5F41 /* TemperatureConvert.h */,
+				9B70363A14CFE0FD000D5F41 /* TemperatureConvert.m */,
+				9B70363B14CFE0FD000D5F41 /* Template.rtf */,
+				9B70363C14CFE0FD000D5F41 /* TimeConvert.h */,
+				9B70363D14CFE0FD000D5F41 /* TimeConvert.m */,
+				9B70363E14CFE0FD000D5F41 /* VariablesTableViewController.h */,
+				9B70363F14CFE0FD000D5F41 /* VariablesTableViewController.m */,
+				9B70364014CFE0FE000D5F41 /* WeightConvert.h */,
+				9B70364114CFE0FE000D5F41 /* WeightConvert.m */,
+			);
+			name = Media;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -228,6 +564,36 @@
 				9B70355A14CFDE1F000D5F41 /* InfoPlist.strings in Resources */,
 				9B70356314CFDE1F000D5F41 /* MainStoryboard_iPhone.storyboard in Resources */,
 				9B70356614CFDE1F000D5F41 /* MainStoryboard_iPad.storyboard in Resources */,
+				9B70359314CFDEAC000D5F41 /* BasicCalcIcon.png in Resources */,
+				9B70359414CFDEAC000D5F41 /* Basso.aiff in Resources */,
+				9B70359514CFDEAC000D5F41 /* Blow.aiff in Resources */,
+				9B70359614CFDEAC000D5F41 /* ConvertIcon.png in Resources */,
+				9B70359714CFDEAC000D5F41 /* default Icon.png in Resources */,
+				9B70359814CFDEAC000D5F41 /* default Icon1.png in Resources */,
+				9B70359914CFDEAC000D5F41 /* Default.png in Resources */,
+				9B70359A14CFDEAC000D5F41 /* Default@2x.png in Resources */,
+				9B70359B14CFDEAC000D5F41 /* GrapherIcon.png in Resources */,
+				9B70359C14CFDEAC000D5F41 /* photo-13.png in Resources */,
+				9B70359D14CFDEAC000D5F41 /* SecondAdvancedIcon.png in Resources */,
+				9B70359E14CFDEAC000D5F41 /* SecondGrapherIcon.png in Resources */,
+				9B7035D814CFE05E000D5F41 /* AdvancedIcon.png in Resources */,
+				9B7035DC14CFE05E000D5F41 /* BasicViewController.xib in Resources */,
+				9B7035E414CFE05E000D5F41 /* CosineView.xib in Resources */,
+				9B7035E514CFE05E000D5F41 /* Description.rtf in Resources */,
+				9B7035EC14CFE05E000D5F41 /* Help.css in Resources */,
+				9B7035ED14CFE05E000D5F41 /* Help1.html in Resources */,
+				9B7035EE14CFE05E000D5F41 /* Help2.html in Resources */,
+				9B7035EF14CFE05E000D5F41 /* Help3.html in Resources */,
+				9B7035F014CFE05E000D5F41 /* Help4.html in Resources */,
+				9B7035F114CFE05E000D5F41 /* Help5.html in Resources */,
+				9B7035F214CFE05E000D5F41 /* Help6.html in Resources */,
+				9B7035F314CFE05E000D5F41 /* Help7.html in Resources */,
+				9B7035F414CFE05E000D5F41 /* Help8.html in Resources */,
+				9B7035F614CFE05E000D5F41 /* HelpViewController.xib in Resources */,
+				9B70361F14CFE0E6000D5F41 /* ProgramQuikCalc.xib in Resources */,
+				9B70362114CFE0E6000D5F41 /* ProgramViewController.xib in Resources */,
+				9B70362A14CFE0E6000D5F41 /* ScientificCalcController.xib in Resources */,
+				9B70364A14CFE0FE000D5F41 /* Template.rtf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -265,6 +631,52 @@
 				9B70355C14CFDE1F000D5F41 /* main.m in Sources */,
 				9B70356014CFDE1F000D5F41 /* MultiCalcAppDelegate.m in Sources */,
 				9B70356914CFDE1F000D5F41 /* MultiCalcViewController.m in Sources */,
+				9B7035D914CFE05E000D5F41 /* BaseConvert.m in Sources */,
+				9B7035DA14CFE05E000D5F41 /* BasicCalcBrain.m in Sources */,
+				9B7035DB14CFE05E000D5F41 /* BasicViewController.m in Sources */,
+				9B7035DD14CFE05E000D5F41 /* CalculatorBrain.m in Sources */,
+				9B7035DE14CFE05E000D5F41 /* CalculatorButtonsView.m in Sources */,
+				9B7035DF14CFE05E000D5F41 /* CalculatorMenu.m in Sources */,
+				9B7035E014CFE05E000D5F41 /* CalculatorViewController.m in Sources */,
+				9B7035E114CFE05E000D5F41 /* CodeBrain.m in Sources */,
+				9B7035E214CFE05E000D5F41 /* ConstantsTableViewController.m in Sources */,
+				9B7035E314CFE05E000D5F41 /* CosinesBrain.m in Sources */,
+				9B7035E614CFE05E000D5F41 /* DistanceBrain.m in Sources */,
+				9B7035E714CFE05E000D5F41 /* EditValueSettingView.m in Sources */,
+				9B7035E814CFE05E000D5F41 /* EditVariablesController.m in Sources */,
+				9B7035E914CFE05E000D5F41 /* FactorBrain.m in Sources */,
+				9B7035EA14CFE05E000D5F41 /* GraphView.m in Sources */,
+				9B7035EB14CFE05E000D5F41 /* GravityBrain.m in Sources */,
+				9B7035F514CFE05E000D5F41 /* HelpViewController.m in Sources */,
+				9B7035F714CFE05E000D5F41 /* LengthConvert.m in Sources */,
+				9B7035F814CFE05E000D5F41 /* LifeUnitView.m in Sources */,
+				9B7035F914CFE05E000D5F41 /* LifeView.m in Sources */,
+				9B7035FA14CFE05E000D5F41 /* LogBaseChangeBrain.m in Sources */,
+				9B70361A14CFE0E6000D5F41 /* PermutComboBrain.m in Sources */,
+				9B70361B14CFE0E6000D5F41 /* PressureConvert.m in Sources */,
+				9B70361C14CFE0E6000D5F41 /* ProgramBrain.m in Sources */,
+				9B70361D14CFE0E6000D5F41 /* ProgramList.m in Sources */,
+				9B70361E14CFE0E6000D5F41 /* ProgramQuikCalc.m in Sources */,
+				9B70362014CFE0E6000D5F41 /* ProgramViewController.m in Sources */,
+				9B70362214CFE0E6000D5F41 /* PythagoreanBrain.m in Sources */,
+				9B70362314CFE0E6000D5F41 /* QuadraticFormulaBrain.m in Sources */,
+				9B70362414CFE0E6000D5F41 /* RandomBrain.m in Sources */,
+				9B70362514CFE0E6000D5F41 /* RateBrain.m in Sources */,
+				9B70362614CFE0E6000D5F41 /* RootsBrain.m in Sources */,
+				9B70362714CFE0E6000D5F41 /* RootsToFunctionBrain.m in Sources */,
+				9B70362814CFE0E6000D5F41 /* ScientificBrain.m in Sources */,
+				9B70362914CFE0E6000D5F41 /* ScientificCalcController.m in Sources */,
+				9B70364214CFE0FE000D5F41 /* SetBrain.m in Sources */,
+				9B70364314CFE0FE000D5F41 /* Setting.m in Sources */,
+				9B70364414CFE0FE000D5F41 /* SettingsEditTable.m in Sources */,
+				9B70364514CFE0FE000D5F41 /* SettingsTableViewController.m in Sources */,
+				9B70364614CFE0FE000D5F41 /* SpeedConvert.m in Sources */,
+				9B70364714CFE0FE000D5F41 /* System2EquationsBrain.m in Sources */,
+				9B70364814CFE0FE000D5F41 /* System3EquationsBrain.m in Sources */,
+				9B70364914CFE0FE000D5F41 /* TemperatureConvert.m in Sources */,
+				9B70364B14CFE0FE000D5F41 /* TimeConvert.m in Sources */,
+				9B70364C14CFE0FE000D5F41 /* VariablesTableViewController.m in Sources */,
+				9B70364D14CFE0FE000D5F41 /* WeightConvert.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -444,6 +856,7 @@
 				9B70358314CFDE20000D5F41 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 		9B70358414CFDE20000D5F41 /* Build configuration list for PBXNativeTarget "Multi-CalcTests" */ = {
 			isa = XCConfigurationList;
@@ -452,6 +865,7 @@
 				9B70358614CFDE20000D5F41 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};

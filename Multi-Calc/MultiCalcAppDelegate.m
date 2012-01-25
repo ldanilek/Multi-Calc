@@ -7,8 +7,17 @@
 //
 
 #import "MultiCalcAppDelegate.h"
+#import "HelpViewController.h"
+#import "SettingsTableViewController.h"
 
 @implementation MultiCalcAppDelegate
+
+@synthesize currentViewController;
+@synthesize mainMenu;
+@synthesize deviceSupportsBlocks;
+
+@synthesize lastAcceleration;
+
 
 @synthesize window = _window;
 
@@ -41,11 +50,46 @@
      */
 }
 
+- (void)helpViewController:(UIViewController *)controller//:(UISwipeGestureRecognizer *)swipe
+{
+    HelpViewController *helpViewController = [[HelpViewController alloc] init];
+    //helpViewController.modalTransitionStyle = UIModalTransitionStyleFlipHorizontal;
+    helpViewController.delegate=controller;
+    UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:helpViewController];
+    navcon.navigationBar.barStyle=UIBarStyleBlack;
+    [controller presentModalViewController:navcon animated:YES];
+    //[navcon autorelease];
+}
+
 - (void)applicationDidBecomeActive:(UIApplication *)application
 {
     /*
      Restart any tasks that were paused (or not yet started) while the application was inactive. If the application was previously in the background, optionally refresh the user interface.
      */
+}
+
+#define SHAKE 1.1
+
+- (void) accelerometer:(UIAccelerometer *)accelerometer didAccelerate:(UIAcceleration *)acceleration {
+    
+    if (self.lastAcceleration) {
+        if (!histeresisExcited && L0AccelerationIsShaking(self.lastAcceleration, acceleration, SHAKE)) {
+            histeresisExcited = YES;
+            
+            /* SHAKE DETECTED. DO HERE WHAT I WANT. */
+            SettingsTableViewController *settings = [[SettingsTableViewController alloc] init];
+            settings.delegate = (CalculatorMenu <SavesSettings> *) self.mainMenu;
+            settings.returnTo=self.currentViewController;
+            UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:settings];
+            [self.currentViewController presentModalViewController:navcon animated:YES];
+            //[settings release];
+            
+        } else if (histeresisExcited && !L0AccelerationIsShaking(self.lastAcceleration, acceleration, 0.2)) {
+            histeresisExcited = NO;
+        }
+    }
+    
+    self.lastAcceleration = acceleration;
 }
 
 - (void)applicationWillTerminate:(UIApplication *)application
@@ -55,6 +99,14 @@
      Save data if appropriate.
      See also applicationDidEnterBackground:.
      */
+}
+
+//!Message: Sender(origin) Process ValueIdentifier Value
+- (void)sendMessage:(NSString *)message {
+    if ([self.currentViewController respondsToSelector:@selector(sendMessage:)]) {
+        NSLog(@"Send Message: %@", message);
+        [self.currentViewController sendMessage:[message componentsSeparatedByString:@" "]];
+    }
 }
 
 @end
