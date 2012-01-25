@@ -1,0 +1,23 @@
+//
+//  RandomBrain.h
+//  Calculator
+//
+//  Created by Lee Danilek on 8/25/11.
+//  Copyright 2011 __MyCompanyName__. All rights reserved.
+//
+
+#import <Foundation/Foundation.h>
+#import "ProgramBrain.h"
+
+@interface RandomBrain : NSObject
+
+@property (retain, nonatomic) NSMutableArray *inputs;
+@property (retain, nonatomic) NSMutableArray *outputs;
+@property (retain, nonatomic, readonly) NSString *formula;
+@property (retain, nonatomic, readonly) NSString *name;
+- (void)compute;
+@property double max;
+@property double min;
+@property double x;
+
+@end

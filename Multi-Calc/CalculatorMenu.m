@@ -1,0 +1,895 @@
+//
+//  CalculatorMenu.m
+//  Calculator
+//
+//  Created by Lee Danilek on 8/23/11.
+//  Copyright 2011 __MyCompanyName__. All rights reserved.
+//
+#import <AudioToolbox/AudioToolbox.h>
+#import "CalculatorMenu.h"
+#import "ProgramList.h"
+
+#include <sys/types.h>
+#include <sys/sysctl.h>
+
+#import "HelpViewController.h"
+#import "SettingsTableViewController.h"
+
+#import "MultiCalcAppDelegate.h"
+
+#import "Setting.h"
+
+@interface CalculatorMenu()
+
+- (CGRect)buttonFrameForColumn:(unsigned int)column Row:(unsigned int)row;//column 0-1, row 0-3
+
+@end
+
+
+@implementation CalculatorMenu
+
+- (BOOL)coveredByButtonRect:(CGRect)lifeUnitViewFrame
+{
+    double unitWidth = self.view.bounds.size.width/(WIDTH_INITIAL)-SPACE_WIDTH;
+    double unitHeight = self.view.bounds.size.height/(HEIGHT_INITIAL)-SPACE_WIDTH;
+    for (int row=0; row<=3; row++) {
+        for (int column = 0; column<=1; column++) {
+            CGRect buttonFrame = [self buttonFrameForColumn:column Row:row];
+            CGRect shrunk = buttonFrame;
+            shrunk.origin.x+=unitWidth;
+            shrunk.origin.y+=unitHeight;
+            shrunk.size.width-=(unitWidth+unitWidth);
+            shrunk.size.height-=(unitHeight+unitHeight);
+            if (CGRectContainsRect(shrunk, lifeUnitViewFrame)) {
+                return YES;
+            }
+        }
+    }
+    return NO;
+}
+
+@synthesize lifeView=_lifeView;
+
+- (void)stopLife {
+    _lifeView.shouldRepeat = NO;
+}
+
+- (void)vibrate
+{
+    AudioServicesPlaySystemSound (kSystemSoundID_Vibrate);
+}
+
+- (void)playSound
+{
+    SystemSoundID alertSound;
+    NSString *soundFilePath = [[NSBundle mainBundle] pathForResource:@"Basso" ofType:@"aiff"];
+    NSURL *soundFileURL = [NSURL URLWithString:soundFilePath];  
+    AudioServicesCreateSystemSoundID ((__bridge CFURLRef)soundFileURL, &alertSound);
+    AudioServicesPlayAlertSound(alertSound);
+    AudioServicesDisposeSystemSoundID(alertSound);
+}
+
+- (void)playGoodSound
+{
+    SystemSoundID alertSound;
+    NSString *soundFilePath = [[NSBundle mainBundle] pathForResource:@"Blow" ofType:@"aiff"];
+    NSURL *soundFileURL = [NSURL URLWithString:soundFilePath];  
+    AudioServicesCreateSystemSoundID ((__bridge CFURLRef)soundFileURL, &alertSound);
+    AudioServicesPlayAlertSound(alertSound);
+    AudioServicesDisposeSystemSoundID(alertSound);
+}
+
+@synthesize variables;
+
+- (void)setStarterVariables {
+    NSDictionary *starter = [NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithDouble:.05], @"tax", [NSNumber numberWithDouble:.15], @"tip", [NSNumber numberWithDouble:0], @"X", [NSNumber numberWithDouble:0], @"Ans", nil];
+    [[NSUserDefaults standardUserDefaults] setObject:starter forKey:@"Variables"];
+}
+
+- (NSDictionary *)variables{
+    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
+        [self setStarterVariables];
+    }
+    return [[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"];
+}
+
+- (NSDictionary *)constants{
+    NSMutableDictionary *contants = [[NSMutableDictionary alloc] init];
+    [contants setValue:[NSNumber numberWithDouble:M_PI] forKey:@"pi"];
+    [contants setValue:[NSNumber numberWithDouble:M_E] forKey:@"e"];
+    [contants setValue:[NSNumber numberWithDouble:(6.023*pow(10, 23))] forKey:@"Avagadro"];
+    [contants setValue:[NSNumber numberWithDouble:4.184] forKey:@"specific"];
+    [contants setValue:[NSNumber numberWithDouble:334] forKey:@"fusion"];
+    [contants setValue:[NSNumber numberWithDouble:2260] forKey:@"vapor"];
+    [contants setValue:[NSNumber numberWithDouble:1.618033988749894848204586834365638117720309] forKey:@"phi"];
+    [contants setValue:[NSNumber numberWithDouble:12] forKey:@"dozen"];
+    [contants setValue:[NSNumber numberWithDouble:144] forKey:@"gross"];
+    [contants setValue:[NSNumber numberWithDouble:6.626*pow(10, -34)] forKey:@"Planck"];
+    [contants setValue:[NSNumber numberWithDouble:299792458] forKey:@"light"];
+    return [contants copy];
+}
+
+- (void)performSegueWithIdentifier:(NSString *)identifier sender:(id)sender {
+    //iPad
+}
+
+- (NSDictionary *)hiddenConstants{//non-useful, just fun
+    NSMutableDictionary *contants = [[NSMutableDictionary alloc] init];
+    [contants setValue:[NSNumber numberWithDouble:42] forKey:@"apple"];//hee hee
+    [contants setValue:[NSNumber numberWithDouble:911] forKey:@"HELP"];
+    [contants setValue:[NSNumber numberWithDouble:5] forKey:@"Riven"];
+    [contants setValue:[NSNumber numberWithDouble:3] forKey:@"charm"];
+    [contants setValue:[NSNumber numberWithDouble:(pow(10, 100))] forKey:@"googol"];
+    [contants setValue:[NSNumber numberWithDouble:112358] forKey:@"Fibonacci"];
+    [contants setValue:[NSNumber numberWithDouble:NIL_VALUE] forKey:@"calculator"];
+    [contants setValue:[NSNumber numberWithDouble:13] forKey:@"bakersdozen"];
+    [contants setValue:[NSNumber numberWithDouble:7] forKey:@"magic"];
+    
+    return [contants copy];
+}
+
+
+
+- (double)variable:(NSString *)variable
+{
+    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
+        [self setStarterVariables];
+    }
+    return [[[[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"] objectForKey:variable] doubleValue];
+}
+
+- (void)setVariable:(NSString *)variable toValue:(double)newMemoryValue
+{
+    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
+        [self setStarterVariables];
+    }
+    NSDictionary *variablesDictionaryBeforeUpdate = [[NSDictionary alloc] initWithDictionary:[self variables]];
+    NSMutableDictionary *changingVariables = [[NSMutableDictionary alloc] initWithDictionary:variablesDictionaryBeforeUpdate];
+    [changingVariables setObject:[NSNumber numberWithDouble:newMemoryValue] forKey:variable];
+    NSDictionary *variablesDictionary = [[NSDictionary alloc] initWithDictionary:changingVariables];
+    [[NSUserDefaults standardUserDefaults] setObject:variablesDictionary forKey:@"Variables"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    //[changingVariables release];
+    //[variablesDictionary release];
+    //[variablesDictionaryBeforeUpdate release];
+}
+
+- (void)deleteVariable:(NSString *)variable
+{
+    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
+        [self setStarterVariables];
+    }
+    NSDictionary *variablesDictionaryBeforeUpdate = [[NSDictionary alloc] initWithDictionary:[self variables]];
+    NSMutableDictionary *changingVariables = [[NSMutableDictionary alloc] initWithDictionary:variablesDictionaryBeforeUpdate];
+    [changingVariables removeObjectForKey:variable];
+    NSDictionary *variablesDictionary = [[NSDictionary alloc] initWithDictionary:changingVariables];
+    [[NSUserDefaults standardUserDefaults] setObject:variablesDictionary forKey:@"Variables"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    //[variablesDictionaryBeforeUpdate release];
+    //[changingVariables release];
+    //[variablesDictionary release];
+}
+
+- (IBAction)basicProgram
+{
+    [self stopLife];
+    ProgramList *cvc = [[ProgramList alloc] init];
+    UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:cvc];
+    navcon.navigationBar.barStyle = UIBarStyleDefault;
+    [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
+    cvc.delegate = self;
+    cvc.basic = YES;
+    cvc.conversions=NO;
+    [self presentModalViewController:navcon animated:YES];
+    //[navcon release];
+    //[cvc release];
+}
+
+
+
+- (IBAction)convertProgram
+{
+    [self stopLife];
+    ProgramList *cvc = [[ProgramList alloc] init];
+    UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:cvc];
+    navcon.navigationBar.barStyle = UIBarStyleBlackTranslucent;
+    [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
+    cvc.delegate = self;
+    cvc.basic=YES;
+    cvc.conversions=YES;
+    [self presentModalViewController:navcon animated:YES];
+    //[navcon release];
+    //[cvc release];
+}
+
+- (IBAction)program
+{
+    [self stopLife];
+    ProgramList *cvc = [[ProgramList alloc] init];
+    UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:cvc];
+    navcon.navigationBar.barStyle = UIBarStyleBlackTranslucent;
+    [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
+    cvc.delegate = self;
+    cvc.basic=NO;
+    cvc.conversions=NO;
+    [self presentModalViewController:navcon animated:YES];
+    //[navcon release];
+    //[cvc release];
+}
+
+
+- (void)presentModalViewController:(UIViewController *)modalViewController animated:(BOOL)animated {
+    [self stopLife];
+    [super presentModalViewController:modalViewController animated:animated];
+}
+
+- (void)dismissModalViewControllerAnimated:(BOOL)animated
+{
+    [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)self];
+    [super dismissModalViewControllerAnimated:animated];
+}
+
+
+- (IBAction)graphing
+{
+    [self stopLife];
+    CalculatorViewController *cvc = [[CalculatorViewController alloc] init];
+    [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
+    cvc.delegate = (CalculatorMenu <memorySave> *)self;
+    cvc.type = GraphingCalculatorTypeDefault;
+    [self presentModalViewController:cvc animated:YES];
+}
+
+- (IBAction)scientific
+{
+    [self stopLife];
+    ScientificCalcController *cvc = [[ScientificCalcController alloc] init];
+    [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
+    cvc.delegate = (CalculatorMenu <saveMemory> *)self;
+    [self presentModalViewController:cvc animated:YES];
+}
+
+- (IBAction)basic
+{
+    [self stopLife];
+    BasicViewController *bvc = [[BasicViewController alloc] init];
+    [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)bvc];
+    bvc.delegate = (CalculatorMenu <canSaveMemory> *) self;
+    [self presentModalViewController:bvc animated:YES];
+}
+
+- (void)setPassword
+{
+    int first = [ProgramBrain randomBetweenMin:0 andMax:[[self constants] count]-1];
+    int second = [ProgramBrain randomBetweenMin:0 andMax:[[self constants] count]-1];
+    while (second==first) {
+        second=[ProgramBrain randomBetweenMin:0 andMax:[[self constants] count]]-1;
+    }
+    NSArray *password = [NSArray arrayWithObjects:[NSNumber numberWithInt:first], [NSNumber numberWithInt:second], nil];
+    [[NSUserDefaults standardUserDefaults] setObject:password forKey:@"Password"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+}
+
+- (NSArray *)password
+{
+    //[[NSUserDefaults standardUserDefaults] setObject:[NSArray arrayWithObjects:[NSNumber numberWithInt:2], [NSNumber numberWithInt:3], nil] forKey:@"Password"];
+    if (![[NSUserDefaults standardUserDefaults] objectForKey:@"Password"]) {
+        [self setPassword];
+        [[NSUserDefaults standardUserDefaults] synchronize];
+    }
+    return [[NSUserDefaults standardUserDefaults] objectForKey:@"Password"];
+}
+
+- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
+{
+    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
+    if (self) {
+        // Custom initialization
+    }
+    return self;
+}
+
+- (void)didReceiveMemoryWarning
+{
+    // Releases the view if it doesn't have a superview.
+    [super didReceiveMemoryWarning];
+    
+    // Release any cached data, images, etc that aren't in use.
+}
+
+#pragma mark - View lifecycle
+
+#define BUTTONSIDE 80.0
+#define PADWIDTH 40
+#define PADTOP 15
+#define PADBOTTOM 30
+#define COLUMNS 2
+#define ROWS 4
+
+- (CGRect)buttonFrameForColumn:(unsigned int)column Row:(unsigned int)row//column 0-1, row 0-3
+{
+    CGRect fullScreen = self.view.bounds;
+    double totalHeight = fullScreen.size.height;
+    double totalWidth = fullScreen.size.width;
+    double workingHeight = totalHeight-PADTOP-PADBOTTOM;
+    //double workingWidth = totalWidth-2*PADSIDES;
+    double x = 0;
+    double y = 0;
+    switch (column) {
+        case 0:
+            x=PADWIDTH;
+            break;
+            
+        case 1:
+            x=totalWidth-PADWIDTH-BUTTONSIDE;
+            break;
+            
+        default:
+            x=PADWIDTH;
+            break;
+    }
+    //double center = (workingHeight/(ROWS-1))*row;
+    double spacesBetweenCount = ROWS-1;
+    double spaceTakenUpByButtons = ROWS*BUTTONSIDE;
+    double spacesBetweenTotal = workingHeight-spaceTakenUpByButtons;
+    double sizeOfSpace = spacesBetweenTotal/spacesBetweenCount;
+    switch (row) {
+        case 0:
+            y=PADTOP;
+            break;
+            
+        case 1:
+            y=PADTOP + BUTTONSIDE + sizeOfSpace;
+            break;
+            
+        case 2:
+            y=PADTOP + BUTTONSIDE + sizeOfSpace + BUTTONSIDE + sizeOfSpace;
+            break;
+            
+        case 3:
+            y=totalHeight-PADBOTTOM-BUTTONSIDE;
+            break;
+            
+        default:
+            y=PADTOP;
+            break;
+    }
+    
+    return CGRectMake(x, y, BUTTONSIDE, BUTTONSIDE);
+}
+
+#define DIFFERENCE_HEIGHT_BUTTON_TO_LABEL 0
+#define LABEL_X_DIFFERENT_FROM_BUTTON 45
+#define LABEL_HEIGHT 18
+
+- (CGRect)labelFrameForButton:(UIButton *)button {
+    CGRect newFrame = button.frame;
+    newFrame.origin.y+=newFrame.size.height;
+    newFrame.origin.y+=DIFFERENCE_HEIGHT_BUTTON_TO_LABEL;
+    newFrame.origin.x-=LABEL_X_DIFFERENT_FROM_BUTTON;
+    newFrame.size.width+=2*LABEL_X_DIFFERENT_FROM_BUTTON;
+    newFrame.size.height = LABEL_HEIGHT;
+    return newFrame;
+}
+
+- (void)labelWithTitle:(NSString *)title frame:(CGRect)frame {
+    UIColor *textColorOfButtons = [UIColor colorWithRed:0.9 green:0.9 blue:1 alpha:1];
+    UIFont *fontOfButtons = [UIFont fontWithName:@"Marker Felt" size:18];
+    UILabel *label = [[UILabel alloc] initWithFrame:frame];
+    label.text=title;
+    label.textColor = textColorOfButtons;
+    label.textAlignment = UITextAlignmentCenter;
+    label.font=fontOfButtons;
+    label.backgroundColor = [UIColor clearColor];
+    [self.view addSubview:label];
+}
+
+- (void)addPicture:(NSString *)name highlighted:(NSString *)otherName toButton:(UIButton *)button {
+    UIImage *image = [UIImage imageNamed:name];
+    [button setBackgroundImage:image forState:UIControlStateNormal];
+    UIImage *highlightedImage = [UIImage imageNamed:otherName];
+    [button setBackgroundImage:highlightedImage forState:UIControlStateSelected];
+    [button setBackgroundImage:highlightedImage forState:UIControlStateHighlighted];
+    [self.view addSubview:button];
+}
+
+- (void)setUpButtons
+{
+    UIButton *graphingButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    graphingButton.frame = [self buttonFrameForColumn:0 Row:0];
+    [graphingButton addTarget:self action:@selector(graphing) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"GrapherIcon.png" highlighted:@"SecondGrapherIcon.png" toButton:graphingButton];
+    [self labelWithTitle:@"Graphing Calculator" frame:[self labelFrameForButton:graphingButton]];
+    
+    UIButton *scientificButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    scientificButton.frame = [self buttonFrameForColumn:0 Row:1];
+    [scientificButton addTarget:self action:@selector(scientific) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"ScientificIcon.png" highlighted:@"SecondScientificIcon.png" toButton:scientificButton];
+    [self labelWithTitle:@"Scientific Calculator" frame:[self labelFrameForButton:scientificButton]];
+    
+    
+    UIButton *basicCalcButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    basicCalcButton.frame = [self buttonFrameForColumn:0 Row:2];
+    [basicCalcButton addTarget:self action:@selector(basic) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"BasicCalcIcon.png" highlighted:@"SecondBasicCalcIcon.png" toButton:basicCalcButton];
+    [self labelWithTitle:@"4-Function Calculator" frame:[self labelFrameForButton:basicCalcButton]];
+    
+    UIButton *advancedProgramButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    advancedProgramButton.frame = [self buttonFrameForColumn:1 Row:0];
+    [advancedProgramButton addTarget:self action:@selector(program) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"AdvancedIcon.png" highlighted:@"SecondAdvancedIcon.png" toButton:advancedProgramButton];
+    [self labelWithTitle:@"Advanced Programs" frame:[self labelFrameForButton:advancedProgramButton]];
+    
+    UIButton *convertButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    convertButton.frame = [self buttonFrameForColumn:1 Row:1];
+    [convertButton addTarget:self action:@selector(convertProgram) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"ConvertIcon.png" highlighted:@"SecondConvertIcon.png" toButton:convertButton];
+    [self labelWithTitle:@"Conversions" frame:[self labelFrameForButton:convertButton]];
+
+    UIButton *basicProgramButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    basicProgramButton.frame = [self buttonFrameForColumn:1 Row:2];
+    [basicProgramButton addTarget:self action:@selector(basicProgram) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"BasicProgramIcon.png" highlighted:@"SecondBasicProgramIcon.png" toButton:basicProgramButton];
+    [self labelWithTitle:@"Basic Programs" frame:[self labelFrameForButton:basicProgramButton]];
+    
+    UIButton *variableButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    variableButton.frame = [self buttonFrameForColumn:0 Row:3];
+    [variableButton addTarget:self action:@selector(showVariableEditor) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"VariableIcon.png" highlighted:@"SecondVariableIcon.png" toButton:variableButton];
+    [self labelWithTitle:@"Variables" frame:[self labelFrameForButton:variableButton]];
+    
+    UIButton *helpButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    helpButton.frame = [self buttonFrameForColumn:1 Row:3];
+    [helpButton addTarget:self action:@selector(settings) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"HelpIcon.png" highlighted:@"SecondHelpIcon.png"toButton:helpButton];
+    [self labelWithTitle:@"Settings/Help" frame:[self labelFrameForButton:helpButton]];
+}
+
+- (Setting *)settingFromArray:(NSArray *)array
+{
+    Setting *setting = [[Setting alloc] init];
+    setting.name=[array objectAtIndex:0];
+    int editIndex = [[array objectAtIndex:1] intValue];
+    switch (editIndex) {
+        case 0:
+            setting.type=YesNO;
+            break;
+            
+        case 1:
+            setting.type=Number;
+            break;
+            
+        default:
+            break;
+    }
+    double valueDouble = [[array objectAtIndex:2] doubleValue];
+    setting.value=valueDouble;
+    return setting;
+}
+
+- (NSArray *)arrayFromSetting:(Setting *)setting
+{
+    NSArray *array = [[NSArray alloc] init];
+    array =[array arrayByAddingObject:setting.name];
+    EdittingType type = setting.type;
+    NSNumber *typeNumber = nil;
+    switch (type) {
+        case YesNO:
+            typeNumber = [NSNumber numberWithInt:0];
+            break;
+            
+        case Number:
+            typeNumber = [NSNumber numberWithInt:1];
+            break;
+            
+        default:
+            break;
+    }
+    array = [array arrayByAddingObject:typeNumber];
+    double valueDouble = setting.value;
+    NSNumber *value = [NSNumber numberWithDouble:valueDouble];
+    array = [array arrayByAddingObject:value];
+    return array;
+}
+
+- (void)resetSettingForTitle:(NSString *)title
+{
+    Setting *setting = [[Setting alloc] init];
+    setting.name=title;
+    if ([title isEqualToString:@"X Minimum"]) {
+        setting.value=-10;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"X Maximum"]) {
+        setting.value=10;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"Y Minimum"]) {
+        setting.value = -10;
+        setting.type = Number;
+    } else if ([title isEqualToString:@"Y Maximum"]) {
+        setting.value = 10;
+        setting.type = Number;
+    } else if ([title isEqualToString:@"X Step"]) {
+        if ([self supportsBlocks]) setting.value = .05;
+        else setting.value = .2;
+        setting.type = Number;
+    } else if ([title isEqualToString:@"Function"]) {
+        setting.value=YES;
+        setting.type=YesNO;
+    } else if ([title isEqualToString:@"Parametric"]) {
+        setting.value=NO;
+        setting.type=YesNO;
+    } else if ([title isEqualToString:@"Polar"]) {
+        setting.value=NO;
+        setting.type=YesNO;
+    } else if ([title isEqualToString:@"Radians"]) {
+        setting.value=YES;
+        setting.type=YesNO;
+    } else if ([title isEqualToString:@"Metric"]) {
+        setting.value=YES;
+        setting.type=YesNO;
+    } else if ([title isEqualToString:@"Variables Enabled"]) {
+        setting.value=YES;
+        setting.type=YesNO;
+    } else if ([title isEqualToString:@"Constants Enabled"]) {
+        setting.value=YES;
+        setting.type=YesNO;
+    } else if ([title isEqualToString:@"Secrets Enabled"]) {
+        setting.value=YES;
+        setting.type=YesNO;
+    } else if ([title isEqualToString:@"Table Increment"]) {
+        setting.value=1;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"Table Minimum"]) {
+        setting.value=-10;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"Table Maximum"]) {
+        setting.value=10;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"Basic Auto-Calculate"]) {
+        setting.value=NO;
+        setting.type=YesNO;
+    } else if ([title isEqualToString:@"Convert Auto-Calculate"]) {
+        setting.value=YES;
+        setting.type=YesNO;
+    } else if ([title isEqualToString:@"Advanced Auto-Calculate"]) {
+        setting.value=NO;
+        setting.type=YesNO;
+    } else if ([title isEqualToString:@"Min X Data"]) {
+        setting.value=-11;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"Max X Data"]) {
+        setting.value=11;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"Min Y Data"]) {
+        setting.value=-11;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"Max Y Data"]) {
+        setting.value=11;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"Scrolling Enabled"]) {
+        setting.value=YES;
+        setting.type=YesNO;
+    } else if ([title isEqualToString:@"Round Decimal Place"]) {
+        setting.value=2;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"Decimal Place Value"]) {
+        setting.value=5;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"T Min"]) {
+        setting.value=-10;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"T Max"]) {
+        setting.value=10;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"T Increment"]) {
+        setting.value=.1;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"Axes"]) {
+        setting.value=YES;
+        setting.type=YesNO;
+    } else if ([title isEqualToString:@"Tick Marks"]) {
+        setting.value=YES;
+        setting.type=YesNO;
+    } else if ([title isEqualToString:@"Y Tick Mark Increments"]) {
+        setting.value=1;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"X Tick Mark Increments"]) {
+        setting.value=1;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"Min θ"]) {
+        setting.value=0;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"Max θ"]) {
+        setting.value=6.29;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"θ Increment"]) {
+        setting.value=.1;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"Line Thickness"]) {
+        setting.value=2;
+        setting.type=Number;
+    }
+    [[NSUserDefaults standardUserDefaults] setObject:[self arrayFromSetting:setting] forKey:title];
+    //[setting release];
+}
+
++ (NSArray *)settingTitles
+{
+    return [NSArray arrayWithObjects:@"X Minimum", @"X Maximum", @"Y Minimum", @"Y Maximum", @"X Step", @"Function", @"Parametric", @"Polar", @"Radians", @"Metric", @"Constants Enabled", @"Variables Enabled", @"Secrets Enabled", @"Table Increment", @"Table Maximum", @"Table Minimum", @"Basic Auto-Calculate", @"Convert Auto-Calculate", @"Advanced Auto-Calculate", @"Min X Data", @"Max X Data", @"Min Y Data", @"Max Y Data", @"Scrolling Enabled", @"Round Decimal Place", @"Decimal Place Value", @"T Min", @"T Max", @"T Increment", @"Axes", @"Tick Marks", @"Y Tick Mark Increments", @"X Tick Mark Increments", @"Min θ", @"Max θ", @"θ Increment", @"Line Thickness", nil];
+}
+
+- (Setting *)settingForTitle:(NSString *)title
+{
+    if (![[[NSUserDefaults standardUserDefaults] objectForKey:title] lastObject]) {
+        [self resetSettingForTitle:title];
+    }
+    return [self settingFromArray:[[NSUserDefaults standardUserDefaults] objectForKey:title]];
+}
+
+- (double)valueForSettingTitle:(NSString *)settingTitle {
+    return [self settingForTitle:settingTitle].value;
+}
+            
+- (void)settings
+{
+    SettingsTableViewController *svc = [[SettingsTableViewController alloc] init];
+    svc.delegate=(CalculatorMenu <SavesSettings> *) self;
+    UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:svc];
+    [self presentModalViewController:nav animated:YES];
+}
+
+- (void)setSetting:(Setting *)setting {
+    NSString *name =setting.name;
+    NSArray *settingArray = [self arrayFromSetting:setting];
+    [[NSUserDefaults standardUserDefaults] setObject:settingArray forKey:name];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+}
+
+- (void)refreshLife {//prevents crashing caused by too-long method
+    [self stopLife];
+}
+
+- (void)lifeDidStop {
+    if (![self modalViewController]) {
+        _lifeView.shouldRepeat=YES;
+        [_lifeView nextGeneration];
+    }
+}
+
+- (void)viewWillAppear:(BOOL)animated
+{
+    //[self setUpButtons];
+    //[self backgroundViewAdd];
+    if (supportsBlocks) {
+        _lifeView.shouldRepeat=YES;
+        [_lifeView nextGeneration];
+        [self performSelector:@selector(stopLife) withObject:nil afterDelay:8];
+    }
+    
+    
+    [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)self];
+    [super viewWillAppear:animated];
+}
+
+- (void)viewWillDisappear:(BOOL)animated
+{
+    //[self setUpButtons];
+    [super viewWillDisappear:animated];
+}
+
+
+
+#define PROBABILITY_RESET 20
+#define MIN_RANDOM_VARIABLE -100
+#define MAX_RANDOM_VARIABLE 100
+#define PROBABILITY_RANDOM_VARIABLES 70
+
+- (void)messUpVariables
+{
+    int firstrandom = [ProgramBrain randomBetweenMin:0 andMax:100];
+    if (firstrandom<PROBABILITY_RESET) {
+        [self setStarterVariables];
+    } else {
+        for (NSString *variable in self.variables) {
+            int random = [ProgramBrain randomBetweenMin:0 andMax:100];
+            if (random>50) {
+                [self deleteVariable:variable];
+            } else {
+                [self setVariable:variable toValue:[ProgramBrain randomBetweenMin:MIN_RANDOM_VARIABLE andMax:MAX_RANDOM_VARIABLE]];
+            }
+        }
+    }
+    if (firstrandom<PROBABILITY_RANDOM_VARIABLES) {
+        for (int n=0; n<[ProgramBrain randomBetweenMin:5 andMax:60]; n++) {
+            [self setVariable:[ProgramBrain randomString] toValue:[ProgramBrain randomBetweenMin:MIN_RANDOM_VARIABLE andMax:MAX_RANDOM_VARIABLE]];
+        }
+    }
+}
+
+#define RESET_SETTINGS 20
+#define NUMBER_PROB 70
+
+- (void)resetAllSettings {
+    NSArray *settingTitles = [CalculatorMenu settingTitles];
+    for (NSString *setting in settingTitles) {
+        [self resetSettingForTitle:setting];
+    }
+}
+
+- (void)messUpSettings
+{
+    int random = [ProgramBrain randomBetweenMin:0 andMax:100];
+    NSArray *settingTitles = [CalculatorMenu settingTitles];
+    for (NSString *setting in settingTitles) {
+        random = [ProgramBrain randomBetweenMin:0 andMax:100];
+        Setting *fullSetting = [[Setting alloc] init];
+        EdittingType type = YesNO;
+        if (random<NUMBER_PROB) type=Number;
+        double value = [ProgramBrain randomBetweenMin:0 andMax:1];
+        if (random<NUMBER_PROB) value = [ProgramBrain randomBetweenMin:-30 andMax:30];
+        fullSetting.name = setting;
+        fullSetting.type = type;
+        fullSetting.value = value;
+        [self setSetting:fullSetting];
+    }
+}
+
+- (void)messUpStuff
+{
+    [self messUpVariables];
+    [self setPassword];
+    [self messUpSettings];
+}
+
+- (void)showVariableEditor
+{
+    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
+        [self setStarterVariables];
+    }
+    VariablesTableViewController *vtvc = [[VariablesTableViewController alloc] initWithVariables:[self variables]];
+    vtvc.delegate=(CalculatorMenu <WorksWithVariables> *) self;
+    UINavigationController *variableNavCon = [[UINavigationController alloc] initWithRootViewController:vtvc];
+    [self presentModalViewController:variableNavCon animated:YES];
+    //[variableNavCon release];
+    //[vtvc release];
+}
+
+- (void)help//:(UISwipeGestureRecognizer *)swipe
+{
+    [[UIApplication sharedApplication].delegate performSelector:@selector(helpViewController:) withObject:self];
+}
+
+- (void)backgroundViewAdd {
+    self.lifeView = [[LifeView alloc] initWithFrame:self.view.bounds delegate:(UIViewController <Alerts> *)self];
+    self.lifeView.delegate = (UIViewController <Alerts> *)self;
+    _lifeView.backgroundColor=self.view.backgroundColor;
+    [self.view addSubview:_lifeView];
+}
+
+- (void)resetRandom {
+    NSTimeInterval veryRandomInterval = [[NSDate date] timeIntervalSince1970];
+    int randint = veryRandomInterval;
+    int veryRandom = randint%1000;
+    int myInt = 100;
+    for (int n=0; n<veryRandom; n++) {
+        int uselessRandom = rand();
+        myInt/=uselessRandom;
+    }
+}
+
+- (void)setUp {
+    [self resetRandom];
+    self.view.backgroundColor = [UIColor colorWithRed:0 green:0 blue:.9 alpha:1];
+    [self backgroundViewAdd];
+    //[ProgramBrain codeClearText:@"hello" withCodeType:BaseSwitch variation:2];
+    supportsBlocks=[self calculateSupportsBlocks];
+    
+    [self setUpButtons];
+}
+
+- (void)awakeFromNib {
+    [self setUp];
+}
+
+- (void)viewDidLoad
+{
+    [self setUp];
+    /*[[NSUserDefaults standardUserDefaults] setBool:NO forKey:TUTORIALDONE];
+    [[NSUserDefaults standardUserDefaults] synchronize];*/
+    //UISwipeGestureRecognizer *swipeForHelpGesture = nil;//[[UISwipeGestureRecognizer alloc] initWithTarget:self action:@selector(help)];
+    //[self.view addGestureRecognizer:swipeForHelpGesture];
+    [super viewDidLoad];
+    // Do any additional setup after loading the view from its nib.
+}
+
+- (void)viewDidUnload
+{
+    [super viewDidUnload];
+    //[self setUpButtons];
+
+    // Release any retained subviews of the main view.
+    // e.g. self.myOutlet = nil;
+}
+
+- (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
+{
+    // Return YES for supported orientations
+    return (interfaceOrientation == UIInterfaceOrientationPortrait)||(interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown);
+}
+
+
+- (NSString *)deviceTypeCode {
+    size_t size;
+    
+    // Set 'oldp' parameter to NULL to get the size of the data
+    // returned so we can allocate appropriate amount of space
+    sysctlbyname("hw.machine", NULL, &size, NULL, 0);
+    
+    // Allocate the space to store name
+    char *name = malloc(size);
+    
+    // Get the platform name
+    sysctlbyname("hw.machine", name, &size, NULL, 0);
+    
+    // Place name into a string
+    NSString *deviceTypeCode = [NSString stringWithCString:name encoding: NSUTF8StringEncoding];
+    
+    
+    // Done with this
+    free(name);
+    
+    return deviceTypeCode;
+}
+
+- (NSString *)deviceType {
+    NSString *code = [self deviceTypeCode];
+    if ([code isEqualToString: @"i386"]) {
+        return @"iPhone Simulator";
+    }
+    else if ([code isEqualToString: @"iPhone1,1"]) {
+        return @"iPhone";
+    }
+    else if ([code isEqualToString: @"iPhone1,2"]) {
+        return @"iPhone 3G";
+    }
+    else if ([code isEqualToString: @"iPhone2,1"]) {
+        return @"iPhone 3GS";
+    }
+    else if ([code isEqualToString: @"iPod1,1"]) {
+        return @"1st Gen iPod";
+    }
+    else if ([code isEqualToString: @"iPod2,1"]) {
+        return @"2nd Gen iPod";
+    } else if ([code isEqualToString:@"iPhone3,1"]) {
+        return @"iPhone 4";
+    } else if ([code isEqualToString:@"iPhone4,1"]) {
+        return @"iPhone 4S";
+    }
+    else {
+        return @"Unknown iDevice";
+    }
+}
+
+#define DEFAULT_NEW_DEVICE_IF_UNKNOWN YES
+
+- (BOOL)isLowMemoryDevice {
+    return [self calculateSupportsBlocks];
+}
+
+- (BOOL)supportsBlocks {
+    return supportsBlocks;
+}
+
+- (BOOL)calculateSupportsBlocks {
+    NSString *name = [self deviceType];
+    if([name isEqualToString: @"iPhone"]       ||
+       [name isEqualToString: @"iPhone 3G"]    ||
+       [name isEqualToString: @"1st Gen iPod"])
+        return NO;
+    else if ([name isEqualToString:@"iPhone 3GS"]||[name isEqualToString:@"iPhone 4"]||[name isEqualToString:@"iPhone 4S"]||[name isEqualToString:@"2nd Gen iPod"])
+        return YES;
+    else
+        return DEFAULT_NEW_DEVICE_IF_UNKNOWN;
+}
+
+@end

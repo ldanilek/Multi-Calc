@@ -284,6 +284,183 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		9B2AA7CD14D0A7EC00AC5675 /* Variables */ = {
+			isa = PBXGroup;
+			children = (
+				9B7035B214CFE05B000D5F41 /* ConstantsTableViewController.h */,
+				9B7035B314CFE05B000D5F41 /* ConstantsTableViewController.m */,
+				9B7035BC14CFE05C000D5F41 /* EditVariablesController.h */,
+				9B7035BD14CFE05C000D5F41 /* EditVariablesController.m */,
+				9B70363E14CFE0FD000D5F41 /* VariablesTableViewController.h */,
+				9B70363F14CFE0FD000D5F41 /* VariablesTableViewController.m */,
+			);
+			name = Variables;
+			sourceTree = "<group>";
+		};
+		9B2AA7CF14D0A9FE00AC5675 /* Convert */ = {
+			isa = PBXGroup;
+			children = (
+				9B7035FD14CFE0E3000D5F41 /* PressureConvert.h */,
+				9B7035FE14CFE0E3000D5F41 /* PressureConvert.m */,
+				9B7035A114CFE05A000D5F41 /* BaseConvert.h */,
+				9B7035A214CFE05A000D5F41 /* BaseConvert.m */,
+				9B7035D014CFE05E000D5F41 /* LengthConvert.h */,
+				9B7035D114CFE05E000D5F41 /* LengthConvert.m */,
+				9B70363314CFE0FD000D5F41 /* SpeedConvert.h */,
+				9B70363414CFE0FD000D5F41 /* SpeedConvert.m */,
+				9B70363914CFE0FD000D5F41 /* TemperatureConvert.h */,
+				9B70363A14CFE0FD000D5F41 /* TemperatureConvert.m */,
+				9B70363C14CFE0FD000D5F41 /* TimeConvert.h */,
+				9B70363D14CFE0FD000D5F41 /* TimeConvert.m */,
+				9B70364014CFE0FE000D5F41 /* WeightConvert.h */,
+				9B70364114CFE0FE000D5F41 /* WeightConvert.m */,
+			);
+			name = Convert;
+			sourceTree = "<group>";
+		};
+		9B2AA7D014D0AA2100AC5675 /* Help */ = {
+			isa = PBXGroup;
+			children = (
+				9B7035C414CFE05D000D5F41 /* Help.css */,
+				9B7035C514CFE05D000D5F41 /* Help1.html */,
+				9B7035C614CFE05D000D5F41 /* Help2.html */,
+				9B7035C714CFE05D000D5F41 /* Help3.html */,
+				9B7035C814CFE05D000D5F41 /* Help4.html */,
+				9B7035C914CFE05D000D5F41 /* Help5.html */,
+				9B7035CA14CFE05D000D5F41 /* Help6.html */,
+				9B7035CB14CFE05D000D5F41 /* Help7.html */,
+				9B7035CC14CFE05D000D5F41 /* Help8.html */,
+				9B7035CD14CFE05D000D5F41 /* HelpViewController.h */,
+				9B7035CE14CFE05D000D5F41 /* HelpViewController.m */,
+				9B7035CF14CFE05E000D5F41 /* HelpViewController.xib */,
+			);
+			name = Help;
+			sourceTree = "<group>";
+		};
+		9B2AA7D114D0AA5200AC5675 /* Scientific */ = {
+			isa = PBXGroup;
+			children = (
+				9B70361514CFE0E4000D5F41 /* ScientificBrain.h */,
+				9B70361614CFE0E5000D5F41 /* ScientificBrain.m */,
+				9B70361714CFE0E5000D5F41 /* ScientificCalcController.h */,
+				9B70361814CFE0E5000D5F41 /* ScientificCalcController.m */,
+				9B70361914CFE0E5000D5F41 /* ScientificCalcController.xib */,
+			);
+			name = Scientific;
+			sourceTree = "<group>";
+		};
+		9B2AA7D214D0AA6C00AC5675 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				9B7035BA14CFE05C000D5F41 /* EditValueSettingView.h */,
+				9B7035BB14CFE05C000D5F41 /* EditValueSettingView.m */,
+				9B70362D14CFE0FD000D5F41 /* Setting.h */,
+				9B70362E14CFE0FD000D5F41 /* Setting.m */,
+				9B70362F14CFE0FD000D5F41 /* SettingsEditTable.h */,
+				9B70363014CFE0FD000D5F41 /* SettingsEditTable.m */,
+				9B70363114CFE0FD000D5F41 /* SettingsTableViewController.h */,
+				9B70363214CFE0FD000D5F41 /* SettingsTableViewController.m */,
+			);
+			name = Settings;
+			sourceTree = "<group>";
+		};
+		9B2AA7D314D0AB2300AC5675 /* Program */ = {
+			isa = PBXGroup;
+			children = (
+				9B7035FF14CFE0E3000D5F41 /* ProgramBrain.h */,
+				9B70360014CFE0E3000D5F41 /* ProgramBrain.m */,
+				9B70360114CFE0E3000D5F41 /* ProgramList.h */,
+				9B70360214CFE0E3000D5F41 /* ProgramList.m */,
+				9B70360314CFE0E3000D5F41 /* ProgramQuikCalc.h */,
+				9B70360414CFE0E3000D5F41 /* ProgramQuikCalc.m */,
+				9B70360514CFE0E3000D5F41 /* ProgramQuikCalc.xib */,
+				9B70360614CFE0E3000D5F41 /* ProgramViewController.h */,
+				9B70360714CFE0E3000D5F41 /* ProgramViewController.m */,
+				9B70360814CFE0E3000D5F41 /* ProgramViewController.xib */,
+				9B2AA7D414D0ABC600AC5675 /* Brains */,
+			);
+			name = Program;
+			sourceTree = "<group>";
+		};
+		9B2AA7D414D0ABC600AC5675 /* Brains */ = {
+			isa = PBXGroup;
+			children = (
+				9B7035B414CFE05B000D5F41 /* CosinesBrain.h */,
+				9B7035B514CFE05B000D5F41 /* CosinesBrain.m */,
+				9B7035B814CFE05C000D5F41 /* DistanceBrain.h */,
+				9B7035B914CFE05C000D5F41 /* DistanceBrain.m */,
+				9B7035BE14CFE05C000D5F41 /* FactorBrain.h */,
+				9B7035BF14CFE05C000D5F41 /* FactorBrain.m */,
+				9B7035C214CFE05D000D5F41 /* GravityBrain.h */,
+				9B7035C314CFE05D000D5F41 /* GravityBrain.m */,
+				9B7035D614CFE05E000D5F41 /* LogBaseChangeBrain.h */,
+				9B7035D714CFE05E000D5F41 /* LogBaseChangeBrain.m */,
+				9B7035FB14CFE0E3000D5F41 /* PermutComboBrain.h */,
+				9B7035FC14CFE0E3000D5F41 /* PermutComboBrain.m */,
+				9B70360914CFE0E3000D5F41 /* PythagoreanBrain.h */,
+				9B70360A14CFE0E3000D5F41 /* PythagoreanBrain.m */,
+				9B70360B14CFE0E3000D5F41 /* QuadraticFormulaBrain.h */,
+				9B70360C14CFE0E3000D5F41 /* QuadraticFormulaBrain.m */,
+				9B70360D14CFE0E3000D5F41 /* RandomBrain.h */,
+				9B70360E14CFE0E4000D5F41 /* RandomBrain.m */,
+				9B7035B014CFE05B000D5F41 /* CodeBrain.h */,
+				9B7035B114CFE05B000D5F41 /* CodeBrain.m */,
+				9B70360F14CFE0E4000D5F41 /* RateBrain.h */,
+				9B70361014CFE0E4000D5F41 /* RateBrain.m */,
+				9B70361114CFE0E4000D5F41 /* RootsBrain.h */,
+				9B70361214CFE0E4000D5F41 /* RootsBrain.m */,
+				9B70361314CFE0E4000D5F41 /* RootsToFunctionBrain.h */,
+				9B70361414CFE0E4000D5F41 /* RootsToFunctionBrain.m */,
+				9B70362B14CFE0FD000D5F41 /* SetBrain.h */,
+				9B70362C14CFE0FD000D5F41 /* SetBrain.m */,
+				9B70363514CFE0FD000D5F41 /* System2EquationsBrain.h */,
+				9B70363614CFE0FD000D5F41 /* System2EquationsBrain.m */,
+				9B70363714CFE0FD000D5F41 /* System3EquationsBrain.h */,
+				9B70363814CFE0FD000D5F41 /* System3EquationsBrain.m */,
+			);
+			name = Brains;
+			sourceTree = "<group>";
+		};
+		9B44A9D014D0A33F00FFBE6A /* Basic */ = {
+			isa = PBXGroup;
+			children = (
+				9B7035A314CFE05A000D5F41 /* BasicCalcBrain.h */,
+				9B7035A414CFE05A000D5F41 /* BasicCalcBrain.m */,
+				9B7035A514CFE05A000D5F41 /* BasicViewController.h */,
+				9B7035A614CFE05A000D5F41 /* BasicViewController.m */,
+				9B7035A714CFE05A000D5F41 /* BasicViewController.xib */,
+			);
+			name = Basic;
+			sourceTree = "<group>";
+		};
+		9B44A9D114D0A36900FFBE6A /* Grapher */ = {
+			isa = PBXGroup;
+			children = (
+				9B7035A814CFE05A000D5F41 /* CalculatorBrain.h */,
+				9B7035A914CFE05B000D5F41 /* CalculatorBrain.m */,
+				9B7035AA14CFE05B000D5F41 /* CalculatorButtonsView.h */,
+				9B7035AB14CFE05B000D5F41 /* CalculatorButtonsView.m */,
+				9B7035C014CFE05C000D5F41 /* GraphView.h */,
+				9B7035C114CFE05C000D5F41 /* GraphView.m */,
+				9B7035AE14CFE05B000D5F41 /* CalculatorViewController.h */,
+				9B7035AF14CFE05B000D5F41 /* CalculatorViewController.m */,
+			);
+			name = Grapher;
+			sourceTree = "<group>";
+		};
+		9B44A9D214D0A43800FFBE6A /* Menu */ = {
+			isa = PBXGroup;
+			children = (
+				9B7035AC14CFE05B000D5F41 /* CalculatorMenu.h */,
+				9B7035AD14CFE05B000D5F41 /* CalculatorMenu.m */,
+				9B7035D214CFE05E000D5F41 /* LifeUnitView.h */,
+				9B7035D314CFE05E000D5F41 /* LifeUnitView.m */,
+				9B7035D414CFE05E000D5F41 /* LifeView.h */,
+				9B7035D514CFE05E000D5F41 /* LifeView.m */,
+			);
+			name = Menu;
+			sourceTree = "<group>";
+		};
 		9B70354014CFDE1D000D5F41 = {
 			isa = PBXGroup;
 			children = (
@@ -377,115 +554,18 @@
 				9B70359114CFDEAC000D5F41 /* SecondAdvancedIcon.png */,
 				9B70359214CFDEAC000D5F41 /* SecondGrapherIcon.png */,
 				9B7035A014CFE05A000D5F41 /* AdvancedIcon.png */,
-				9B7035A114CFE05A000D5F41 /* BaseConvert.h */,
-				9B7035A214CFE05A000D5F41 /* BaseConvert.m */,
-				9B7035A314CFE05A000D5F41 /* BasicCalcBrain.h */,
-				9B7035A414CFE05A000D5F41 /* BasicCalcBrain.m */,
-				9B7035A514CFE05A000D5F41 /* BasicViewController.h */,
-				9B7035A614CFE05A000D5F41 /* BasicViewController.m */,
-				9B7035A714CFE05A000D5F41 /* BasicViewController.xib */,
-				9B7035A814CFE05A000D5F41 /* CalculatorBrain.h */,
-				9B7035A914CFE05B000D5F41 /* CalculatorBrain.m */,
-				9B7035AA14CFE05B000D5F41 /* CalculatorButtonsView.h */,
-				9B7035AB14CFE05B000D5F41 /* CalculatorButtonsView.m */,
-				9B7035AC14CFE05B000D5F41 /* CalculatorMenu.h */,
-				9B7035AD14CFE05B000D5F41 /* CalculatorMenu.m */,
-				9B7035AE14CFE05B000D5F41 /* CalculatorViewController.h */,
-				9B7035AF14CFE05B000D5F41 /* CalculatorViewController.m */,
-				9B7035B014CFE05B000D5F41 /* CodeBrain.h */,
-				9B7035B114CFE05B000D5F41 /* CodeBrain.m */,
-				9B7035B214CFE05B000D5F41 /* ConstantsTableViewController.h */,
-				9B7035B314CFE05B000D5F41 /* ConstantsTableViewController.m */,
-				9B7035B414CFE05B000D5F41 /* CosinesBrain.h */,
-				9B7035B514CFE05B000D5F41 /* CosinesBrain.m */,
+				9B2AA7D214D0AA6C00AC5675 /* Settings */,
+				9B2AA7CF14D0A9FE00AC5675 /* Convert */,
+				9B44A9D014D0A33F00FFBE6A /* Basic */,
+				9B44A9D114D0A36900FFBE6A /* Grapher */,
+				9B44A9D214D0A43800FFBE6A /* Menu */,
+				9B2AA7CD14D0A7EC00AC5675 /* Variables */,
+				9B2AA7D114D0AA5200AC5675 /* Scientific */,
+				9B2AA7D014D0AA2100AC5675 /* Help */,
 				9B7035B614CFE05C000D5F41 /* CosineView.xib */,
 				9B7035B714CFE05C000D5F41 /* Description.rtf */,
-				9B7035B814CFE05C000D5F41 /* DistanceBrain.h */,
-				9B7035B914CFE05C000D5F41 /* DistanceBrain.m */,
-				9B7035BA14CFE05C000D5F41 /* EditValueSettingView.h */,
-				9B7035BB14CFE05C000D5F41 /* EditValueSettingView.m */,
-				9B7035BC14CFE05C000D5F41 /* EditVariablesController.h */,
-				9B7035BD14CFE05C000D5F41 /* EditVariablesController.m */,
-				9B7035BE14CFE05C000D5F41 /* FactorBrain.h */,
-				9B7035BF14CFE05C000D5F41 /* FactorBrain.m */,
-				9B7035C014CFE05C000D5F41 /* GraphView.h */,
-				9B7035C114CFE05C000D5F41 /* GraphView.m */,
-				9B7035C214CFE05D000D5F41 /* GravityBrain.h */,
-				9B7035C314CFE05D000D5F41 /* GravityBrain.m */,
-				9B7035C414CFE05D000D5F41 /* Help.css */,
-				9B7035C514CFE05D000D5F41 /* Help1.html */,
-				9B7035C614CFE05D000D5F41 /* Help2.html */,
-				9B7035C714CFE05D000D5F41 /* Help3.html */,
-				9B7035C814CFE05D000D5F41 /* Help4.html */,
-				9B7035C914CFE05D000D5F41 /* Help5.html */,
-				9B7035CA14CFE05D000D5F41 /* Help6.html */,
-				9B7035CB14CFE05D000D5F41 /* Help7.html */,
-				9B7035CC14CFE05D000D5F41 /* Help8.html */,
-				9B7035CD14CFE05D000D5F41 /* HelpViewController.h */,
-				9B7035CE14CFE05D000D5F41 /* HelpViewController.m */,
-				9B7035CF14CFE05E000D5F41 /* HelpViewController.xib */,
-				9B7035D014CFE05E000D5F41 /* LengthConvert.h */,
-				9B7035D114CFE05E000D5F41 /* LengthConvert.m */,
-				9B7035D214CFE05E000D5F41 /* LifeUnitView.h */,
-				9B7035D314CFE05E000D5F41 /* LifeUnitView.m */,
-				9B7035D414CFE05E000D5F41 /* LifeView.h */,
-				9B7035D514CFE05E000D5F41 /* LifeView.m */,
-				9B7035D614CFE05E000D5F41 /* LogBaseChangeBrain.h */,
-				9B7035D714CFE05E000D5F41 /* LogBaseChangeBrain.m */,
-				9B7035FB14CFE0E3000D5F41 /* PermutComboBrain.h */,
-				9B7035FC14CFE0E3000D5F41 /* PermutComboBrain.m */,
-				9B7035FD14CFE0E3000D5F41 /* PressureConvert.h */,
-				9B7035FE14CFE0E3000D5F41 /* PressureConvert.m */,
-				9B7035FF14CFE0E3000D5F41 /* ProgramBrain.h */,
-				9B70360014CFE0E3000D5F41 /* ProgramBrain.m */,
-				9B70360114CFE0E3000D5F41 /* ProgramList.h */,
-				9B70360214CFE0E3000D5F41 /* ProgramList.m */,
-				9B70360314CFE0E3000D5F41 /* ProgramQuikCalc.h */,
-				9B70360414CFE0E3000D5F41 /* ProgramQuikCalc.m */,
-				9B70360514CFE0E3000D5F41 /* ProgramQuikCalc.xib */,
-				9B70360614CFE0E3000D5F41 /* ProgramViewController.h */,
-				9B70360714CFE0E3000D5F41 /* ProgramViewController.m */,
-				9B70360814CFE0E3000D5F41 /* ProgramViewController.xib */,
-				9B70360914CFE0E3000D5F41 /* PythagoreanBrain.h */,
-				9B70360A14CFE0E3000D5F41 /* PythagoreanBrain.m */,
-				9B70360B14CFE0E3000D5F41 /* QuadraticFormulaBrain.h */,
-				9B70360C14CFE0E3000D5F41 /* QuadraticFormulaBrain.m */,
-				9B70360D14CFE0E3000D5F41 /* RandomBrain.h */,
-				9B70360E14CFE0E4000D5F41 /* RandomBrain.m */,
-				9B70360F14CFE0E4000D5F41 /* RateBrain.h */,
-				9B70361014CFE0E4000D5F41 /* RateBrain.m */,
-				9B70361114CFE0E4000D5F41 /* RootsBrain.h */,
-				9B70361214CFE0E4000D5F41 /* RootsBrain.m */,
-				9B70361314CFE0E4000D5F41 /* RootsToFunctionBrain.h */,
-				9B70361414CFE0E4000D5F41 /* RootsToFunctionBrain.m */,
-				9B70361514CFE0E4000D5F41 /* ScientificBrain.h */,
-				9B70361614CFE0E5000D5F41 /* ScientificBrain.m */,
-				9B70361714CFE0E5000D5F41 /* ScientificCalcController.h */,
-				9B70361814CFE0E5000D5F41 /* ScientificCalcController.m */,
-				9B70361914CFE0E5000D5F41 /* ScientificCalcController.xib */,
-				9B70362B14CFE0FD000D5F41 /* SetBrain.h */,
-				9B70362C14CFE0FD000D5F41 /* SetBrain.m */,
-				9B70362D14CFE0FD000D5F41 /* Setting.h */,
-				9B70362E14CFE0FD000D5F41 /* Setting.m */,
-				9B70362F14CFE0FD000D5F41 /* SettingsEditTable.h */,
-				9B70363014CFE0FD000D5F41 /* SettingsEditTable.m */,
-				9B70363114CFE0FD000D5F41 /* SettingsTableViewController.h */,
-				9B70363214CFE0FD000D5F41 /* SettingsTableViewController.m */,
-				9B70363314CFE0FD000D5F41 /* SpeedConvert.h */,
-				9B70363414CFE0FD000D5F41 /* SpeedConvert.m */,
-				9B70363514CFE0FD000D5F41 /* System2EquationsBrain.h */,
-				9B70363614CFE0FD000D5F41 /* System2EquationsBrain.m */,
-				9B70363714CFE0FD000D5F41 /* System3EquationsBrain.h */,
-				9B70363814CFE0FD000D5F41 /* System3EquationsBrain.m */,
-				9B70363914CFE0FD000D5F41 /* TemperatureConvert.h */,
-				9B70363A14CFE0FD000D5F41 /* TemperatureConvert.m */,
+				9B2AA7D314D0AB2300AC5675 /* Program */,
 				9B70363B14CFE0FD000D5F41 /* Template.rtf */,
-				9B70363C14CFE0FD000D5F41 /* TimeConvert.h */,
-				9B70363D14CFE0FD000D5F41 /* TimeConvert.m */,
-				9B70363E14CFE0FD000D5F41 /* VariablesTableViewController.h */,
-				9B70363F14CFE0FD000D5F41 /* VariablesTableViewController.m */,
-				9B70364014CFE0FE000D5F41 /* WeightConvert.h */,
-				9B70364114CFE0FE000D5F41 /* WeightConvert.m */,
 			);
 			name = Media;
 			sourceTree = "<group>";

@@ -1,0 +1,58 @@
+//
+//  ScientificBrain.m
+//  Calculator
+//
+//  Created by Lee Danilek on 9/9/11.
+//  Copyright 2011 __MyCompanyName__. All rights reserved.
+//
+
+#import "ScientificBrain.h"
+
+@implementation ScientificBrain
+
+@synthesize operand;
+@synthesize nestedParenthesis;
+
+
+
+- (void)deleteCharacter:(NSString *)character
+{
+    if ([character isEqualToString:@"("]) {
+        nestedParenthesis--;
+    } else if ([character isEqualToString:@")"]) {
+        nestedParenthesis++;
+    }
+}
+
+- (double)computeExpression:(NSString *)expression
+{
+    while (nestedParenthesis>0) {
+        expression = [expression stringByAppendingString:@")"];
+        nestedParenthesis--;
+    }
+    while (nestedParenthesis<0) {
+        expression = [@"(" stringByAppendingString:expression];
+        nestedParenthesis++;
+    }
+    self.operand = [ProgramBrain maybeAnalyzeInput:expression];
+    
+    return operand;
+}
+
+- (void)dealloc
+{
+    
+    //[super dealloc];
+}
+
+- (id)init
+{
+    if (self=[super init]) {
+        self.nestedParenthesis = 0;
+        self.operand=0;
+    }
+    return self;
+}
+
+
+@end
