@@ -358,6 +358,65 @@
     return CGRectMake(x, y, BUTTONSIDE, BUTTONSIDE);
 }
 
+#define BUTTONSIDE_IPAD 160.0
+#define PADWIDTH_IPAD 80
+#define PADTOP_IPAD 40
+#define PADBOTTOM_IPAD 40
+#define COLUMNS_IPAD 2
+#define ROWS_IPAD 4
+
+- (CGRect)iPadButtonFrameForColumn:(unsigned int)column Row:(unsigned int)row//column 0-1, row 0-3
+{
+    CGRect fullScreen = self.view.bounds;
+    double totalHeight = fullScreen.size.height;
+    double totalWidth = fullScreen.size.width;
+    double workingHeight = totalHeight-PADTOP_IPAD-PADBOTTOM_IPAD;
+    //double workingWidth = totalWidth-2*PADSIDES;
+    double x = 0;
+    double y = 0;
+    switch (column) {
+        case 0:
+            x=PADWIDTH_IPAD;
+            break;
+            
+        case 1:
+            x=totalWidth-PADWIDTH-BUTTONSIDE_IPAD;
+            break;
+            
+        default:
+            x=PADWIDTH;
+            break;
+    }
+    //double center = (workingHeight/(ROWS-1))*row;
+    double spacesBetweenCount = ROWS_IPAD-1;
+    double spaceTakenUpByButtons = ROWS_IPAD*BUTTONSIDE_IPAD;
+    double spacesBetweenTotal = workingHeight-spaceTakenUpByButtons;
+    double sizeOfSpace = spacesBetweenTotal/spacesBetweenCount;
+    switch (row) {
+        case 0:
+            y=PADTOP_IPAD;
+            break;
+            
+        case 1:
+            y=PADTOP_IPAD + BUTTONSIDE_IPAD + sizeOfSpace;
+            break;
+            
+        case 2:
+            y=PADTOP_IPAD + BUTTONSIDE_IPAD + sizeOfSpace + BUTTONSIDE_IPAD + sizeOfSpace;
+            break;
+            
+        case 3:
+            y=totalHeight-PADBOTTOM_IPAD-BUTTONSIDE_IPAD;
+            break;
+            
+        default:
+            y=PADTOP;
+            break;
+    }
+    
+    return CGRectMake(x, y, BUTTONSIDE_IPAD, BUTTONSIDE_IPAD);
+}
+
 #define DIFFERENCE_HEIGHT_BUTTON_TO_LABEL 0
 #define LABEL_X_DIFFERENT_FROM_BUTTON 45
 #define LABEL_HEIGHT 18
@@ -440,6 +499,58 @@
     
     UIButton *helpButton = [UIButton buttonWithType:UIButtonTypeCustom];
     helpButton.frame = [self buttonFrameForColumn:1 Row:3];
+    [helpButton addTarget:self action:@selector(settings) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"HelpIcon.png" highlighted:@"SecondHelpIcon.png"toButton:helpButton];
+    [self labelWithTitle:@"Settings/Help" frame:[self labelFrameForButton:helpButton]];
+}
+
+- (void)iPadSetUpButtons
+{
+    UIButton *graphingButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    graphingButton.frame = [self iPadButtonFrameForColumn:0 Row:0];
+    [graphingButton addTarget:self action:@selector(graphing) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"GrapherIcon.png" highlighted:@"SecondGrapherIcon.png" toButton:graphingButton];
+    [self labelWithTitle:@"Graphing Calculator" frame:[self labelFrameForButton:graphingButton]];
+    
+    UIButton *scientificButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    scientificButton.frame = [self iPadButtonFrameForColumn:0 Row:1];
+    [scientificButton addTarget:self action:@selector(scientific) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"ScientificIcon.png" highlighted:@"SecondScientificIcon.png" toButton:scientificButton];
+    [self labelWithTitle:@"Scientific Calculator" frame:[self labelFrameForButton:scientificButton]];
+    
+    
+    UIButton *basicCalcButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    basicCalcButton.frame = [self iPadButtonFrameForColumn:0 Row:2];
+    [basicCalcButton addTarget:self action:@selector(basic) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"BasicCalcIcon.png" highlighted:@"SecondBasicCalcIcon.png" toButton:basicCalcButton];
+    [self labelWithTitle:@"4-Function Calculator" frame:[self labelFrameForButton:basicCalcButton]];
+    
+    UIButton *advancedProgramButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    advancedProgramButton.frame = [self iPadButtonFrameForColumn:1 Row:0];
+    [advancedProgramButton addTarget:self action:@selector(program) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"AdvancedIcon.png" highlighted:@"SecondAdvancedIcon.png" toButton:advancedProgramButton];
+    [self labelWithTitle:@"Advanced Programs" frame:[self labelFrameForButton:advancedProgramButton]];
+    
+    UIButton *convertButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    convertButton.frame = [self iPadButtonFrameForColumn:1 Row:1];
+    [convertButton addTarget:self action:@selector(convertProgram) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"ConvertIcon.png" highlighted:@"SecondConvertIcon.png" toButton:convertButton];
+    [self labelWithTitle:@"Conversions" frame:[self labelFrameForButton:convertButton]];
+    
+    UIButton *basicProgramButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    basicProgramButton.frame = [self iPadButtonFrameForColumn:1 Row:2];
+    [basicProgramButton addTarget:self action:@selector(basicProgram) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"BasicProgramIcon.png" highlighted:@"SecondBasicProgramIcon.png" toButton:basicProgramButton];
+    [self labelWithTitle:@"Basic Programs" frame:[self labelFrameForButton:basicProgramButton]];
+    
+    UIButton *variableButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    variableButton.frame = [self iPadButtonFrameForColumn:0 Row:3];
+    [variableButton addTarget:self action:@selector(showVariableEditor) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"VariableIcon.png" highlighted:@"SecondVariableIcon.png" toButton:variableButton];
+    [self labelWithTitle:@"Variables" frame:[self labelFrameForButton:variableButton]];
+    
+    UIButton *helpButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    helpButton.frame = [self iPadButtonFrameForColumn:1 Row:3];
     [helpButton addTarget:self action:@selector(settings) forControlEvents:UIControlEventTouchUpInside];
     [self addPicture:@"HelpIcon.png" highlighted:@"SecondHelpIcon.png"toButton:helpButton];
     [self labelWithTitle:@"Settings/Help" frame:[self labelFrameForButton:helpButton]];
@@ -783,8 +894,11 @@
     [self backgroundViewAdd];
     //[ProgramBrain codeClearText:@"hello" withCodeType:BaseSwitch variation:2];
     supportsBlocks=[self calculateSupportsBlocks];
-    
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
+        [self iPadSetUpButtons];
+    } else {
     [self setUpButtons];
+    }
 }
 
 - (void)awakeFromNib {
