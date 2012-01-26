@@ -7,16 +7,8 @@
 //
 #import "BasicCalcBrain.h"
 #import <UIKit/UIKit.h>
-#import "CalculatorMenu.h"
+#import "MultiCalcProtocol.h"
 
-@protocol canSaveMemory <NSObject>
-
-- (void)setVariable:(NSString *)variable toValue:(double)value;
-- (double)variable:(NSString *)variable;
-- (void)dismissModalViewControllerAnimated:(BOOL)animated;
-- (BOOL)supportsBlocks;
-
-@end
 
 
 @interface BasicViewController : UIViewController
@@ -24,7 +16,7 @@
 @property (retain) IBOutlet UIActivityIndicatorView *spinner;
 @property (retain) IBOutlet UILabel * display;
 @property (retain, nonatomic) BasicCalcBrain *brain;
-@property (retain) id <canSaveMemory> delegate;
+@property (retain) id <BasicCalculatorDelegateProtocol> delegate;
 
 - (IBAction)digitPressed:(UIButton *)sender;
 - (IBAction)operationPressed:(UIButton *)sender;

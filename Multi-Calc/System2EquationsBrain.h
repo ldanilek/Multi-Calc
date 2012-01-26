@@ -9,7 +9,7 @@
 #import <Foundation/Foundation.h>
 #import "ProgramBrain.h"
 
-@interface System2EquationsBrain : NSObject
+@interface System2EquationsBrain : ProgramBrain
 
 @property (retain, nonatomic) NSMutableArray *inputs;
 @property (retain, nonatomic) NSMutableArray *outputs;

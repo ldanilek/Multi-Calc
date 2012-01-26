@@ -19,6 +19,8 @@ static int factorial(unsigned int n)
 
 @implementation ProgramBrain
 
+@synthesize delegate=_delegate;
+
 
 
 + (NSString *)letter:(int)letterindex

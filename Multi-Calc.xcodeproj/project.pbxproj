@@ -256,6 +256,7 @@
 		9B70363F14CFE0FD000D5F41 /* VariablesTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VariablesTableViewController.m; sourceTree = "<group>"; };
 		9B70364014CFE0FE000D5F41 /* WeightConvert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WeightConvert.h; sourceTree = "<group>"; };
 		9B70364114CFE0FE000D5F41 /* WeightConvert.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WeightConvert.m; sourceTree = "<group>"; };
+		9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MultiCalcProtocol.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -377,6 +378,7 @@
 				9B70360614CFE0E3000D5F41 /* ProgramViewController.h */,
 				9B70360714CFE0E3000D5F41 /* ProgramViewController.m */,
 				9B70360814CFE0E3000D5F41 /* ProgramViewController.xib */,
+				9B2AA7CF14D0A9FE00AC5675 /* Convert */,
 				9B2AA7D414D0ABC600AC5675 /* Brains */,
 			);
 			name = Program;
@@ -502,6 +504,7 @@
 				9B70356414CFDE1F000D5F41 /* MainStoryboard_iPad.storyboard */,
 				9B70356714CFDE1F000D5F41 /* MultiCalcViewController.h */,
 				9B70356814CFDE1F000D5F41 /* MultiCalcViewController.m */,
+				9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */,
 				9B70359F14CFDEBA000D5F41 /* Media */,
 				9B70355614CFDE1F000D5F41 /* Supporting Files */,
 			);
@@ -555,7 +558,6 @@
 				9B70359214CFDEAC000D5F41 /* SecondGrapherIcon.png */,
 				9B7035A014CFE05A000D5F41 /* AdvancedIcon.png */,
 				9B2AA7D214D0AA6C00AC5675 /* Settings */,
-				9B2AA7CF14D0A9FE00AC5675 /* Convert */,
 				9B44A9D014D0A33F00FFBE6A /* Basic */,
 				9B44A9D114D0A36900FFBE6A /* Grapher */,
 				9B44A9D214D0A43800FFBE6A /* Menu */,

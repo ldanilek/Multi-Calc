@@ -1,7 +1,7 @@
 #import <Foundation/Foundation.h>
 #import "ProgramBrain.h"
 
-@interface SetBrain : NSObject {
+@interface SetBrain : ProgramBrain {
 	//NSMutableArray *set;
 	double mean;
 	double standardDeviation;

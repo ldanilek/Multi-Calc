@@ -9,7 +9,7 @@
 #import <Foundation/Foundation.h>
 #import "ProgramBrain.h"
 
-@interface QuadraticFormulaBrain : NSObject
+@interface QuadraticFormulaBrain : ProgramBrain
 
 @property (retain, nonatomic) NSMutableArray *inputs;
 @property (retain, nonatomic) NSMutableArray *outputs;

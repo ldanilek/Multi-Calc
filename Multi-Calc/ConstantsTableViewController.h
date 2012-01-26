@@ -7,6 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "MultiCalcProtocol.h"
 
 @interface ConstantsTableViewController : UITableViewController {
     @private
@@ -14,7 +15,7 @@
 }
 
 @property (strong) NSArray *password;
-@property (weak) id delegate;
+@property (weak) id <VariablesProtocol> delegate;
 @property (strong) NSDictionary *constants;
 //@property (retain) UIFont *font;
 

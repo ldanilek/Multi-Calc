@@ -12,10 +12,38 @@
 #import "ScientificCalcController.h"
 #import "VariablesTableViewController.h"
 #import "LifeView.h"
+#import "MultiCalcProtocol.h"
 
-@interface CalculatorMenu : UIViewController {
-    BOOL supportsBlocks;
+
+static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* current, double threshold) {
+    double
+    deltaX = fabs(last.x - current.x),
+    deltaY = fabs(last.y - current.y),
+    deltaZ = fabs(last.z - current.z);
+    
+    return
+    (deltaX > threshold && deltaY > threshold) ||
+    (deltaX > threshold && deltaZ > threshold) ||
+    (deltaY > threshold && deltaZ > threshold);
 }
+
+@interface CalculatorMenu : UIViewController <UIAccelerometerDelegate>{
+    BOOL supportsBlocks;
+    BOOL histeresisExcited;
+}
+
+@property(strong) UIAcceleration* lastAcceleration;
+
+@property (weak, nonatomic) IBOutlet UIButton *GrapherButton;
+@property (weak, nonatomic) IBOutlet UIButton *advancedButton;
+@property (weak, nonatomic) IBOutlet UIButton *scientificButton;
+@property (weak, nonatomic) IBOutlet UIButton *convertButton;
+@property (weak, nonatomic) IBOutlet UIButton *basicCalcButton;
+@property (weak, nonatomic) IBOutlet UIButton *basicProgramButton;
+@property (weak, nonatomic) IBOutlet UIButton *variablesButton;
+@property (weak, nonatomic) IBOutlet UIButton *settingsHelpButton;
+
+@property (weak, nonatomic) id <CalculatorAppDelegate> delegate;
 
 - (void)stopLife;
 - (void)setStarterVariables;

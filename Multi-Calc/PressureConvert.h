@@ -9,7 +9,7 @@
 #import <Foundation/Foundation.h>
 #import "ProgramBrain.h"
 
-@interface PressureConvert : NSObject {
+@interface PressureConvert : ProgramBrain {
 	double poundpersquareinch;
 	double poundpersquarefoot;
 	double atmosphere;

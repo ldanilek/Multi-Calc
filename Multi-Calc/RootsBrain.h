@@ -9,7 +9,7 @@
 #import <Foundation/Foundation.h>
 #import "ProgramBrain.h"
 
-@interface RootsBrain : NSObject 
+@interface RootsBrain : ProgramBrain 
 {
     BOOL forceRationalRoot;
     int searches;

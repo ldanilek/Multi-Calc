@@ -9,7 +9,7 @@
 #import <Foundation/Foundation.h>
 #import "ProgramBrain.h"
 
-@interface DistanceBrain : NSObject
+@interface DistanceBrain : ProgramBrain
 
 @property (retain, nonatomic, readonly) NSString *formula;
 @property (retain, nonatomic, readonly) NSString *name;

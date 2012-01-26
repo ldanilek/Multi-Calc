@@ -8,7 +8,7 @@
 
 #import <Foundation/Foundation.h>
 
-@interface WeightConvert : NSObject {
+@interface WeightConvert : ProgramBrain {
 	double pound;
 	double kilogram;
 	double gram;

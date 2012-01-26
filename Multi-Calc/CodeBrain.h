@@ -9,7 +9,7 @@
 #import <Foundation/Foundation.h>
 #import "ProgramBrain.h"
 
-@interface CodeBrain : NSObject {
+@interface CodeBrain : ProgramBrain {
 	int variance;
 	int type;
 	NSString *clearText;

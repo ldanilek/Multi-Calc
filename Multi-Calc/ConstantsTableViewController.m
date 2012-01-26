@@ -234,9 +234,9 @@
         if (alreadyStarted) {
             if (second==tappedOn) {
                 ConstantsTableViewController *hiddenConstantsvc = [[ConstantsTableViewController alloc] init];
-                hiddenConstantsvc.constants = [[(MultiCalcAppDelegate *)[[UIApplication sharedApplication]delegate] mainMenu] hiddenConstants];
+                hiddenConstantsvc.constants = [self.delegate.delegate hiddenConstants];
                 hiddenConstantsvc.modalTransitionStyle=UIModalTransitionStyleCrossDissolve;
-                hiddenConstantsvc.delegate=self;
+                hiddenConstantsvc.delegate=self.delegate;
                 UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:hiddenConstantsvc];
                 [self presentModalViewController:nav animated:YES];
                 startedPasswordCorrectly=NO;
@@ -266,9 +266,9 @@
         } else {*/
             if (first==tappedOn) {
                 ConstantsTableViewController *hiddenConstantsvc = [[ConstantsTableViewController alloc] init];
-                hiddenConstantsvc.constants = [[(MultiCalcAppDelegate *)[[UIApplication sharedApplication]delegate] mainMenu] hiddenConstants];
+                hiddenConstantsvc.constants = [self.delegate.delegate hiddenConstants];
                 hiddenConstantsvc.modalTransitionStyle=UIModalTransitionStyleCrossDissolve;
-                hiddenConstantsvc.delegate=self;
+                hiddenConstantsvc.delegate=self.delegate;
                 UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:hiddenConstantsvc];
                 [self presentModalViewController:nav animated:YES];
                 //startedPasswordCorrectly=NO;

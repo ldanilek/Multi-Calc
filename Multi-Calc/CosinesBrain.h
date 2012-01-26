@@ -9,7 +9,7 @@
 #import <Foundation/Foundation.h>
 #import "ProgramBrain.h"
 
-@interface CosinesBrain : NSObject {
+@interface CosinesBrain : ProgramBrain {
     double a2;
     double angleA2;
     double b2;

@@ -13,10 +13,10 @@
 @implementation MultiCalcAppDelegate
 
 @synthesize currentViewController;
-@synthesize mainMenu;
-@synthesize deviceSupportsBlocks;
+//@synthesize mainMenu;
+//@synthesize deviceSupportsBlocks;
 
-@synthesize lastAcceleration;
+
 
 
 @synthesize window = _window;
@@ -70,29 +70,7 @@
      */
 }
 
-#define SHAKE 1.1
 
-- (void) accelerometer:(UIAccelerometer *)accelerometer didAccelerate:(UIAcceleration *)acceleration {
-    
-    if (self.lastAcceleration) {
-        if (!histeresisExcited && L0AccelerationIsShaking(self.lastAcceleration, acceleration, SHAKE)) {
-            histeresisExcited = YES;
-            
-            /* SHAKE DETECTED. DO HERE WHAT I WANT. */
-            SettingsTableViewController *settings = [[SettingsTableViewController alloc] init];
-            settings.delegate = (CalculatorMenu <SavesSettings> *) self.mainMenu;
-            settings.returnTo=self.currentViewController;
-            UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:settings];
-            [self.currentViewController presentModalViewController:navcon animated:YES];
-            //[settings release];
-            
-        } else if (histeresisExcited && !L0AccelerationIsShaking(self.lastAcceleration, acceleration, 0.2)) {
-            histeresisExcited = NO;
-        }
-    }
-    
-    self.lastAcceleration = acceleration;
-}
 
 - (void)applicationWillTerminate:(UIApplication *)application
 {

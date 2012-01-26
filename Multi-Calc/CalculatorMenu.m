@@ -28,6 +28,50 @@
 
 @implementation CalculatorMenu
 
+#define SHAKE 1.1
+
+@synthesize lastAcceleration=_lastAcceleration;
+
+- (void) accelerometer:(UIAccelerometer *)accelerometer didAccelerate:(UIAcceleration *)acceleration {
+    
+    if (self.lastAcceleration) {
+        if (!histeresisExcited && L0AccelerationIsShaking(self.lastAcceleration, acceleration, SHAKE)) {
+            histeresisExcited = YES;
+            
+            /* SHAKE DETECTED. DO HERE WHAT I WANT. */
+            SettingsTableViewController *settings = [[SettingsTableViewController alloc] init];
+            settings.delegate = (CalculatorMenu <SavesSettings> *) self;
+            settings.returnTo=self.delegate.currentViewController;
+            UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:settings];
+            [self.delegate.currentViewController presentModalViewController:navcon animated:YES];
+            //[settings release];
+            
+        } else if (histeresisExcited && !L0AccelerationIsShaking(self.lastAcceleration, acceleration, 0.2)) {
+            histeresisExcited = NO;
+        }
+    }
+    
+    self.lastAcceleration = acceleration;
+}
+
+
+
+@synthesize GrapherButton=_GrapherButton;
+@synthesize advancedButton=_advancedButton;
+@synthesize scientificButton=_scientificButton;
+@synthesize convertButton=_convertButton;
+@synthesize basicCalcButton=_basicCalcButton;
+@synthesize basicProgramButton=_basicProgramButton;
+@synthesize variablesButton=_variablesButton;
+@synthesize settingsHelpButton=_settingsHelpButton;
+
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
+    if ([segue.identifier isEqualToString:@"Basic Calculator from Menu"]) {
+        BasicViewController *basicViewController = segue.destinationViewController;
+        basicViewController.delegate = (id <BasicCalculatorDelegateProtocol>)self;
+    }
+}
+
 - (BOOL)coveredByButtonRect:(CGRect)lifeUnitViewFrame
 {
     double unitWidth = self.view.bounds.size.width/(WIDTH_INITIAL)-SPACE_WIDTH;
@@ -248,13 +292,23 @@
     cvc.delegate = (CalculatorMenu <saveMemory> *)self;
     [self presentModalViewController:cvc animated:YES];
 }
+@synthesize delegate=_delegate;
+
+- (id <CalculatorAppDelegate>)delegate {
+    if (!_delegate) {
+        _delegate = (id <CalculatorAppDelegate>)[UIApplication sharedApplication].delegate;
+    }
+    return _delegate;
+}
+
+
 
 - (IBAction)basic
 {
     [self stopLife];
     BasicViewController *bvc = [[BasicViewController alloc] init];
-    [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)bvc];
-    bvc.delegate = (CalculatorMenu <canSaveMemory> *) self;
+    [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)bvc];
+    bvc.delegate = (CalculatorMenu <BasicCalculatorDelegateProtocol> *) self;
     [self presentModalViewController:bvc animated:YES];
 }
 
@@ -358,10 +412,10 @@
     return CGRectMake(x, y, BUTTONSIDE, BUTTONSIDE);
 }
 
-#define BUTTONSIDE_IPAD 160.0
-#define PADWIDTH_IPAD 80
-#define PADTOP_IPAD 40
-#define PADBOTTOM_IPAD 40
+#define BUTTONSIDE_IPAD 180.0
+#define PADWIDTH_IPAD 100
+#define PADTOP_IPAD 20
+#define PADBOTTOM_IPAD 45
 #define COLUMNS_IPAD 2
 #define ROWS_IPAD 4
 
@@ -380,7 +434,7 @@
             break;
             
         case 1:
-            x=totalWidth-PADWIDTH-BUTTONSIDE_IPAD;
+            x=totalWidth-PADWIDTH_IPAD-BUTTONSIDE_IPAD;
             break;
             
         default:
@@ -417,11 +471,28 @@
     return CGRectMake(x, y, BUTTONSIDE_IPAD, BUTTONSIDE_IPAD);
 }
 
+#define DIFFERENCE_HEIGHT_BUTTON_TO_LABEL_IPAD 2
+#define LABEL_X_DIFFERENT_FROM_BUTTON_IPAD 65
+#define LABEL_HEIGHT_IPAD 40
+
+- (CGRect)iPadLabelFrameForButton:(UIButton *)button {
+    CGRect newFrame = button.frame;
+    newFrame.origin.y+=newFrame.size.height;
+    newFrame.origin.y+=DIFFERENCE_HEIGHT_BUTTON_TO_LABEL_IPAD;
+    newFrame.origin.x-=LABEL_X_DIFFERENT_FROM_BUTTON_IPAD;
+    newFrame.size.width+=2*LABEL_X_DIFFERENT_FROM_BUTTON_IPAD;
+    newFrame.size.height = LABEL_HEIGHT_IPAD;
+    return newFrame;
+}
+
 #define DIFFERENCE_HEIGHT_BUTTON_TO_LABEL 0
 #define LABEL_X_DIFFERENT_FROM_BUTTON 45
 #define LABEL_HEIGHT 18
 
 - (CGRect)labelFrameForButton:(UIButton *)button {
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
+        return [self iPadLabelFrameForButton:(UIButton *)button];
+    }
     CGRect newFrame = button.frame;
     newFrame.origin.y+=newFrame.size.height;
     newFrame.origin.y+=DIFFERENCE_HEIGHT_BUTTON_TO_LABEL;
@@ -431,9 +502,18 @@
     return newFrame;
 }
 
+- (unsigned int)sizeOfLabelText {
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        return 35;
+    }
+    else {
+        return 18;
+    }
+}
+
 - (void)labelWithTitle:(NSString *)title frame:(CGRect)frame {
     UIColor *textColorOfButtons = [UIColor colorWithRed:0.9 green:0.9 blue:1 alpha:1];
-    UIFont *fontOfButtons = [UIFont fontWithName:@"Marker Felt" size:18];
+    UIFont *fontOfButtons = [UIFont fontWithName:@"Marker Felt" size:[self sizeOfLabelText]];
     UILabel *label = [[UILabel alloc] initWithFrame:frame];
     label.text=title;
     label.textColor = textColorOfButtons;
@@ -449,7 +529,11 @@
     UIImage *highlightedImage = [UIImage imageNamed:otherName];
     [button setBackgroundImage:highlightedImage forState:UIControlStateSelected];
     [button setBackgroundImage:highlightedImage forState:UIControlStateHighlighted];
-    [self.view addSubview:button];
+    button.backgroundColor=[UIColor clearColor];
+    //if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPhone) {
+        [self.view addSubview:button];
+    //}
+    
 }
 
 - (void)setUpButtons
@@ -460,18 +544,18 @@
     [self addPicture:@"GrapherIcon.png" highlighted:@"SecondGrapherIcon.png" toButton:graphingButton];
     [self labelWithTitle:@"Graphing Calculator" frame:[self labelFrameForButton:graphingButton]];
     
-    UIButton *scientificButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    scientificButton.frame = [self buttonFrameForColumn:0 Row:1];
-    [scientificButton addTarget:self action:@selector(scientific) forControlEvents:UIControlEventTouchUpInside];
-    [self addPicture:@"ScientificIcon.png" highlighted:@"SecondScientificIcon.png" toButton:scientificButton];
-    [self labelWithTitle:@"Scientific Calculator" frame:[self labelFrameForButton:scientificButton]];
+    UIButton *scientificButtonPhone = [UIButton buttonWithType:UIButtonTypeCustom];
+    scientificButtonPhone.frame = [self buttonFrameForColumn:0 Row:1];
+    [scientificButtonPhone addTarget:self action:@selector(scientific) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"ScientificIcon.png" highlighted:@"SecondScientificIcon.png" toButton:scientificButtonPhone];
+    [self labelWithTitle:@"Scientific Calculator" frame:[self labelFrameForButton:scientificButtonPhone]];
     
     
-    UIButton *basicCalcButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    basicCalcButton.frame = [self buttonFrameForColumn:0 Row:2];
-    [basicCalcButton addTarget:self action:@selector(basic) forControlEvents:UIControlEventTouchUpInside];
-    [self addPicture:@"BasicCalcIcon.png" highlighted:@"SecondBasicCalcIcon.png" toButton:basicCalcButton];
-    [self labelWithTitle:@"4-Function Calculator" frame:[self labelFrameForButton:basicCalcButton]];
+    UIButton *basicCalculatorButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    basicCalculatorButton.frame = [self buttonFrameForColumn:0 Row:2];
+    [basicCalculatorButton addTarget:self action:@selector(basic) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"BasicCalcIcon.png" highlighted:@"SecondBasicCalcIcon.png" toButton:basicCalculatorButton];
+    [self labelWithTitle:@"4-Function Calculator" frame:[self labelFrameForButton:basicCalculatorButton]];
     
     UIButton *advancedProgramButton = [UIButton buttonWithType:UIButtonTypeCustom];
     advancedProgramButton.frame = [self buttonFrameForColumn:1 Row:0];
@@ -479,17 +563,17 @@
     [self addPicture:@"AdvancedIcon.png" highlighted:@"SecondAdvancedIcon.png" toButton:advancedProgramButton];
     [self labelWithTitle:@"Advanced Programs" frame:[self labelFrameForButton:advancedProgramButton]];
     
-    UIButton *convertButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    convertButton.frame = [self buttonFrameForColumn:1 Row:1];
-    [convertButton addTarget:self action:@selector(convertProgram) forControlEvents:UIControlEventTouchUpInside];
-    [self addPicture:@"ConvertIcon.png" highlighted:@"SecondConvertIcon.png" toButton:convertButton];
-    [self labelWithTitle:@"Conversions" frame:[self labelFrameForButton:convertButton]];
+    UIButton *conversionButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    conversionButton.frame = [self buttonFrameForColumn:1 Row:1];
+    [conversionButton addTarget:self action:@selector(convertProgram) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"ConvertIcon.png" highlighted:@"SecondConvertIcon.png" toButton:conversionButton];
+    [self labelWithTitle:@"Conversions" frame:[self labelFrameForButton:conversionButton]];
 
-    UIButton *basicProgramButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    basicProgramButton.frame = [self buttonFrameForColumn:1 Row:2];
-    [basicProgramButton addTarget:self action:@selector(basicProgram) forControlEvents:UIControlEventTouchUpInside];
-    [self addPicture:@"BasicProgramIcon.png" highlighted:@"SecondBasicProgramIcon.png" toButton:basicProgramButton];
-    [self labelWithTitle:@"Basic Programs" frame:[self labelFrameForButton:basicProgramButton]];
+    UIButton *basicProgramsButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    basicProgramsButton.frame = [self buttonFrameForColumn:1 Row:2];
+    [basicProgramsButton addTarget:self action:@selector(basicProgram) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"BasicProgramIcon.png" highlighted:@"SecondBasicProgramIcon.png" toButton:basicProgramsButton];
+    [self labelWithTitle:@"Basic Programs" frame:[self labelFrameForButton:basicProgramsButton]];
     
     UIButton *variableButton = [UIButton buttonWithType:UIButtonTypeCustom];
     variableButton.frame = [self buttonFrameForColumn:0 Row:3];
@@ -506,54 +590,54 @@
 
 - (void)iPadSetUpButtons
 {
-    UIButton *graphingButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    graphingButton.frame = [self iPadButtonFrameForColumn:0 Row:0];
-    [graphingButton addTarget:self action:@selector(graphing) forControlEvents:UIControlEventTouchUpInside];
-    [self addPicture:@"GrapherIcon.png" highlighted:@"SecondGrapherIcon.png" toButton:graphingButton];
-    [self labelWithTitle:@"Graphing Calculator" frame:[self labelFrameForButton:graphingButton]];
+    //self.grapherButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    _GrapherButton.frame = [self iPadButtonFrameForColumn:0 Row:0];
+    //[_GrapherButton addTarget:self action:@selector(graphing) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"GrapherIcon.png" highlighted:@"SecondGrapherIcon.png" toButton:_GrapherButton];
+    [self labelWithTitle:@"Graphing Calculator" frame:[self labelFrameForButton:_GrapherButton]];
     
-    UIButton *scientificButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    scientificButton.frame = [self iPadButtonFrameForColumn:0 Row:1];
-    [scientificButton addTarget:self action:@selector(scientific) forControlEvents:UIControlEventTouchUpInside];
-    [self addPicture:@"ScientificIcon.png" highlighted:@"SecondScientificIcon.png" toButton:scientificButton];
-    [self labelWithTitle:@"Scientific Calculator" frame:[self labelFrameForButton:scientificButton]];
+    //self.scientificButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    _scientificButton.frame = [self iPadButtonFrameForColumn:0 Row:1];
+    //[_scientificButton addTarget:self action:@selector(scientific) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"ScientificIcon.png" highlighted:@"SecondScientificIcon.png" toButton:_scientificButton];
+    [self labelWithTitle:@"Scientific Calculator" frame:[self labelFrameForButton:_scientificButton]];
     
     
-    UIButton *basicCalcButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    basicCalcButton.frame = [self iPadButtonFrameForColumn:0 Row:2];
-    [basicCalcButton addTarget:self action:@selector(basic) forControlEvents:UIControlEventTouchUpInside];
-    [self addPicture:@"BasicCalcIcon.png" highlighted:@"SecondBasicCalcIcon.png" toButton:basicCalcButton];
-    [self labelWithTitle:@"4-Function Calculator" frame:[self labelFrameForButton:basicCalcButton]];
+    //self.basicCalcButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    _basicCalcButton.frame = [self iPadButtonFrameForColumn:0 Row:2];
+    //[_basicCalcButton addTarget:self action:@selector(basic) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"BasicCalcIcon.png" highlighted:@"SecondBasicCalcIcon.png" toButton:_basicCalcButton];
+    [self labelWithTitle:@"4-Function Calculator" frame:[self labelFrameForButton:_basicCalcButton]];
     
-    UIButton *advancedProgramButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    advancedProgramButton.frame = [self iPadButtonFrameForColumn:1 Row:0];
-    [advancedProgramButton addTarget:self action:@selector(program) forControlEvents:UIControlEventTouchUpInside];
-    [self addPicture:@"AdvancedIcon.png" highlighted:@"SecondAdvancedIcon.png" toButton:advancedProgramButton];
-    [self labelWithTitle:@"Advanced Programs" frame:[self labelFrameForButton:advancedProgramButton]];
+    //self.advancedButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    _advancedButton.frame = [self iPadButtonFrameForColumn:1 Row:0];
+    //[_advancedButton addTarget:self action:@selector(program) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"AdvancedIcon.png" highlighted:@"SecondAdvancedIcon.png" toButton:_advancedButton];
+    [self labelWithTitle:@"Advanced Programs" frame:[self labelFrameForButton:_advancedButton]];
     
-    UIButton *convertButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    convertButton.frame = [self iPadButtonFrameForColumn:1 Row:1];
-    [convertButton addTarget:self action:@selector(convertProgram) forControlEvents:UIControlEventTouchUpInside];
-    [self addPicture:@"ConvertIcon.png" highlighted:@"SecondConvertIcon.png" toButton:convertButton];
-    [self labelWithTitle:@"Conversions" frame:[self labelFrameForButton:convertButton]];
+    //self.convertButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    _convertButton.frame = [self iPadButtonFrameForColumn:1 Row:1];
+    //[_convertButton addTarget:self action:@selector(convertProgram) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"ConvertIcon.png" highlighted:@"SecondConvertIcon.png" toButton:_convertButton];
+    [self labelWithTitle:@"Conversions" frame:[self labelFrameForButton:_convertButton]];
     
-    UIButton *basicProgramButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    basicProgramButton.frame = [self iPadButtonFrameForColumn:1 Row:2];
-    [basicProgramButton addTarget:self action:@selector(basicProgram) forControlEvents:UIControlEventTouchUpInside];
-    [self addPicture:@"BasicProgramIcon.png" highlighted:@"SecondBasicProgramIcon.png" toButton:basicProgramButton];
-    [self labelWithTitle:@"Basic Programs" frame:[self labelFrameForButton:basicProgramButton]];
+    //self.basicProgramButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    _basicProgramButton.frame = [self iPadButtonFrameForColumn:1 Row:2];
+    //[_basicProgramButton addTarget:self action:@selector(basicProgram) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"BasicProgramIcon.png" highlighted:@"SecondBasicProgramIcon.png" toButton:_basicProgramButton];
+    [self labelWithTitle:@"Basic Programs" frame:[self labelFrameForButton:_basicProgramButton]];
     
-    UIButton *variableButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    variableButton.frame = [self iPadButtonFrameForColumn:0 Row:3];
-    [variableButton addTarget:self action:@selector(showVariableEditor) forControlEvents:UIControlEventTouchUpInside];
-    [self addPicture:@"VariableIcon.png" highlighted:@"SecondVariableIcon.png" toButton:variableButton];
-    [self labelWithTitle:@"Variables" frame:[self labelFrameForButton:variableButton]];
+    //self.variablesButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    _variablesButton.frame = [self iPadButtonFrameForColumn:0 Row:3];
+    //[_variablesButton addTarget:self action:@selector(showVariableEditor) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"VariableIcon.png" highlighted:@"SecondVariableIcon.png" toButton:_variablesButton];
+    [self labelWithTitle:@"Variables" frame:[self labelFrameForButton:_variablesButton]];
     
-    UIButton *helpButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    helpButton.frame = [self iPadButtonFrameForColumn:1 Row:3];
-    [helpButton addTarget:self action:@selector(settings) forControlEvents:UIControlEventTouchUpInside];
-    [self addPicture:@"HelpIcon.png" highlighted:@"SecondHelpIcon.png"toButton:helpButton];
-    [self labelWithTitle:@"Settings/Help" frame:[self labelFrameForButton:helpButton]];
+    //self.settingsHelpButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    _settingsHelpButton.frame = [self iPadButtonFrameForColumn:1 Row:3];
+    //[_settingsHelpButton addTarget:self action:@selector(settings) forControlEvents:UIControlEventTouchUpInside];
+    [self addPicture:@"HelpIcon.png" highlighted:@"SecondHelpIcon.png"toButton:_settingsHelpButton];
+    [self labelWithTitle:@"Settings/Help" frame:[self labelFrameForButton:_settingsHelpButton]];
 }
 
 - (Setting *)settingFromArray:(NSArray *)array
@@ -785,6 +869,7 @@
 - (void)viewWillDisappear:(BOOL)animated
 {
     //[self setUpButtons];
+    [self stopLife];
     [super viewWillDisappear:animated];
 }
 
@@ -907,6 +992,7 @@
 
 - (void)viewDidLoad
 {
+    [UIAccelerometer sharedAccelerometer].delegate = self;
     [self setUp];
     /*[[NSUserDefaults standardUserDefaults] setBool:NO forKey:TUTORIALDONE];
     [[NSUserDefaults standardUserDefaults] synchronize];*/
@@ -918,6 +1004,14 @@
 
 - (void)viewDidUnload
 {
+    [self setGrapherButton:nil];
+    [self setAdvancedButton:nil];
+    [self setScientificButton:nil];
+    [self setConvertButton:nil];
+    [self setBasicCalcButton:nil];
+    [self setBasicProgramButton:nil];
+    [self setVariablesButton:nil];
+    [self setSettingsHelpButton:nil];
     [super viewDidUnload];
     //[self setUpButtons];
 

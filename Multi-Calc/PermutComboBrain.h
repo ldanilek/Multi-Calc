@@ -9,7 +9,7 @@
 #import <Foundation/Foundation.h>
 #import "ProgramBrain.h"
 
-@interface PermutComboBrain : NSObject {
+@interface PermutComboBrain : ProgramBrain {
 	double n;
 	double r;
 	double answer;

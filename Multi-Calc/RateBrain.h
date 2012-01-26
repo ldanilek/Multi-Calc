@@ -8,7 +8,7 @@
 #import <Foundation/Foundation.h>
 #import "ProgramBrain.h"
 
-@interface RateBrain : NSObject
+@interface RateBrain : ProgramBrain
 
 @property (retain, nonatomic) NSMutableArray *inputs;
 @property (retain, nonatomic) NSMutableArray *outputs;

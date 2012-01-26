@@ -7,6 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "MultiCalcProtocol.h"
 #define NIL_VALUE 12374218.75
 
 typedef enum {
@@ -25,6 +26,8 @@ typedef struct {
 }Polar;
 
 @interface ProgramBrain : NSObject
+
+@property (weak) id <ProgramBrainDelegateProtocol> delegate;
 
 + (int)occurancesOfString:(NSString *)subString inString:(NSString *)superString;
 + (NSString *)decodeCode:(NSString *)code withCodeType:(CodeType)type variation:(int)variation;
