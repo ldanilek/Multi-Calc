@@ -8,7 +8,6 @@
 
 #import "GraphView.h"
 #import "ProgramBrain.h"
-#import "MultiCalcAppDelegate.h"
 //!experimenting not in scrollview, loading all pixel values
 
 @interface GraphView()

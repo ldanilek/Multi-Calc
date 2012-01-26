@@ -46,6 +46,7 @@
 
 - (void)compute;
 
+
 @optional
 @property (readonly, nonatomic) BOOL onlyOneInput;//only in convert
 @property (retain, nonatomic) UIView *customView;
@@ -68,6 +69,8 @@
 @interface ProgramViewController : UIViewController <UIScrollViewDelegate, UITextFieldDelegate, UIAlertViewDelegate> {
     BOOL shouldAutoUpdate;
 }
+
+@property (weak) id <ProgramBrainDelegateProtocol>calculationDelegate;
 
 @property (retain) IBOutlet UIButton *storeButton;
 //@property (weak) id <ProgramBrainDelegateProtocol> calculateDelegate;

@@ -7,7 +7,6 @@
 //
 
 #import "ProgramList.h"
-#import "MultiCalcAppDelegate.h"
 
 
 @implementation ProgramList
@@ -106,7 +105,7 @@
     if (self.navigationController.navigationBar.barStyle == UIBarStyleDefault) {
         [UIApplication sharedApplication].statusBarStyle=UIStatusBarStyleDefault;
     }
-    [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)self];
+    [self.delegate.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)self];
     [super viewWillAppear:animated];
 }
 
@@ -252,6 +251,7 @@
     pvc.basic = basicstuff;
     BOOL convertStuff = self.conversions;
     pvc.convert=convertStuff;
+    pvc.calculationDelegate=(id <ProgramBrainDelegateProtocol>)self.delegate;
     [self.navigationController pushViewController:pvc animated:YES];
     //[pvc release];
     // Navigation logic may go here. Create and push another view controller.

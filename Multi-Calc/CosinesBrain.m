@@ -7,7 +7,6 @@
 //
 
 #import "CosinesBrain.h"
-#import "MultiCalcAppDelegate.h"
 
 @implementation CosinesBrain
 
@@ -314,7 +313,7 @@
     if (!self.area) self.area=(b*sin(angleC)*a/2);
     
     //convert to degrees
-    if (! [self.delegate valueForSettingTitle:@"Radians"]) {//convert to degrees
+    if (![self.delegate valueForSettingTitle:@"Radians"]) {//convert to degrees
         self.angleA *= 180;
         self.angleA /= M_PI;
         self.angleB *= 180;

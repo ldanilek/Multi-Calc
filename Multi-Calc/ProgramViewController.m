@@ -7,7 +7,6 @@
 //
 
 #import "ProgramViewController.h"
-#import "MultiCalcAppDelegate.h"
 #import <AudioToolbox/AudioToolbox.h>
 
 
@@ -681,6 +680,8 @@
     //NSLog(@"%@", notification.name);
 }
 
+@synthesize calculationDelegate;
+
 - (void)theKeyboardDisappeared:(NSNotification *)notification
 {
     self.keyboardOnScreen=NO;
@@ -742,7 +743,7 @@
         } else if ([programName isEqualToString:@"Pressure"]) {
             self.programBrain = (id <hasInputs>)[[PressureConvert alloc] init];
         }//!brains are released when dealloced
-        self.programBrain.delegate=(id <ProgramBrainDelegateProtocol>)[[[self.navigationController viewControllers] objectAtIndex:0] delegate];
+        
         //notifications
         [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(theKeyboardAppeared:) name:UIKeyboardDidShowNotification object:self.view.window];//run theKeyboardAppeared: when self.view.window sends out UIKeyboardDidShowNotification (not needed)
         [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(theKeyboardDisappeared:) name:UIKeyboardDidHideNotification object:self.view.window];
@@ -1194,6 +1195,8 @@
 
 - (void)viewWillAppear:(BOOL)animated
 {
+    id list = [[self.navigationController viewControllers] objectAtIndex:0];
+    self.programBrain.delegate=(id <ProgramBrainDelegateProtocol>)[list delegate];
     self.keyboardOnScreen=NO;
     self.scrollViewIsShort=NO;
     if (self.navigationController.navigationBar.barStyle==UIBarStyleDefault) {

@@ -10,7 +10,6 @@
 #import "CalculatorMenu.h"
 #import "VariablesTableViewController.h"
 #import "ProgramViewController.h"
-#import "MultiCalcAppDelegate.h"
 
 @implementation HelpViewController
 

@@ -7,7 +7,6 @@
 //
 
 #import "CalculatorBrain.h"
-//#import "CalculatorAppDelegate.h"
 
 @implementation CalculatorBrain
 @synthesize delegate=_delegate;

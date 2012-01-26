@@ -8,8 +8,6 @@
 
 #import "TimeConvert.h"
 
-#import "MultiCalcAppDelegate.h"
-
 @implementation TimeConvert
 
 @synthesize formula, name;

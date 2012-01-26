@@ -10,7 +10,6 @@
 #import "MultiCalcAppDelegate.h"
 
 
-
 @implementation ProgramBrain
 
 @synthesize delegate=_delegate;
@@ -1139,7 +1138,6 @@
             if ([ProgramBrain string:[input lowercaseString] containsString:drug]) {
                 dispatch_sync(dispatch_get_main_queue(), ^{
                     [delegate messUpStuff];
-                    [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate helpViewController:[(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate currentViewController]];
                     sleep(5);
                     abort();
                 });
@@ -1648,7 +1646,6 @@
     }
     return toReturn;
 }
-//[(CalculatorAppDelegate *)[UIApplication sharedApplication].delegate sendMessage:@"Progress Starting Step 1 of 0"];
 + (double)analyzeVariableSetter:(NSString *)setter delegate:(id <ProgramBrainDelegateProtocol>)delegate
 {
     

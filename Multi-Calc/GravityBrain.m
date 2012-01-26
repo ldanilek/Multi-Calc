@@ -7,7 +7,6 @@
 //
 
 #import "GravityBrain.h"
-#import "MultiCalcAppDelegate.h"
 
 @implementation GravityBrain
 

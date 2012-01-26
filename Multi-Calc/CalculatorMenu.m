@@ -15,8 +15,6 @@
 #import "HelpViewController.h"
 #import "SettingsTableViewController.h"
 
-#import "MultiCalcAppDelegate.h"
-
 #import "Setting.h"
 
 @interface CalculatorMenu()
@@ -220,7 +218,7 @@
     ProgramList *cvc = [[ProgramList alloc] init];
     UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:cvc];
     navcon.navigationBar.barStyle = UIBarStyleDefault;
-    [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
+    [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
     cvc.delegate = (id <MenuProtocol>)self;
     cvc.basic = YES;
     cvc.conversions=NO;
@@ -237,7 +235,7 @@
     ProgramList *cvc = [[ProgramList alloc] init];
     UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:cvc];
     navcon.navigationBar.barStyle = UIBarStyleBlackTranslucent;
-    [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
+    [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
     cvc.delegate = (id <MenuProtocol>)self;
     cvc.basic=YES;
     cvc.conversions=YES;
@@ -252,7 +250,7 @@
     ProgramList *cvc = [[ProgramList alloc] init];
     UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:cvc];
     navcon.navigationBar.barStyle = UIBarStyleBlackTranslucent;
-    [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
+    [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
     cvc.delegate = (id <MenuProtocol>)self;
     cvc.basic=NO;
     cvc.conversions=NO;
@@ -269,7 +267,7 @@
 
 - (void)dismissModalViewControllerAnimated:(BOOL)animated
 {
-    [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)self];
+    [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)self];
     [super dismissModalViewControllerAnimated:animated];
 }
 
@@ -278,7 +276,7 @@
 {
     [self stopLife];
     CalculatorViewController *cvc = [[CalculatorViewController alloc] init];
-    [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
+    [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
     cvc.delegate = (id <CalculatorViewControllerDelegateProtocol, ProgramBrainDelegateProtocol>)self;
     cvc.type = GraphingCalculatorTypeDefault;
     [self presentModalViewController:cvc animated:YES];
@@ -288,7 +286,7 @@
 {
     [self stopLife];
     ScientificCalcController *cvc = [[ScientificCalcController alloc] init];
-    [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
+    [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
     cvc.delegate = (id <MenuProtocol, ProgramBrainDelegateProtocol>)self;
     [self presentModalViewController:cvc animated:YES];
 }
@@ -862,7 +860,7 @@
     }
     
     
-    [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)self];
+    [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)self];
     [super viewWillAppear:animated];
 }
 
