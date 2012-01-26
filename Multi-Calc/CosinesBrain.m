@@ -143,12 +143,12 @@
 
 - (void)compute
 {
-    self.a = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0]];
-    self.b = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1]];
-    self.c = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2]];
-    self.angleA = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:3] outputDefault:NO];//default input degrees
-    self.angleB = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:4] outputDefault:NO];//output radians
-    self.angleC = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:5] outputDefault:NO];
+    self.a = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
+    self.b = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
+    self.c = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate];
+    self.angleA = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:3] outputDefault:NO delegate:self.delegate];//default input degrees
+    self.angleB = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:4] outputDefault:NO delegate:self.delegate];//output radians
+    self.angleC = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:5] outputDefault:NO delegate:self.delegate];
     
     if ((a==NIL_VALUE)||(b==NIL_VALUE)||(c==NIL_VALUE)||(angleA==NIL_VALUE)||(angleB==NIL_VALUE)||(angleC==NIL_VALUE)) {
         [self setOutputsToNil];
@@ -314,7 +314,7 @@
     if (!self.area) self.area=(b*sin(angleC)*a/2);
     
     //convert to degrees
-    if (! [[(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate mainMenu] valueForSettingTitle:@"Radians"]) {//convert to degrees
+    if (! [self.delegate valueForSettingTitle:@"Radians"]) {//convert to degrees
         self.angleA *= 180;
         self.angleA /= M_PI;
         self.angleB *= 180;

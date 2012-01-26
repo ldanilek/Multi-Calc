@@ -36,12 +36,12 @@
 
 - (void)compute
 {
-    self.decimal = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0]];
+    self.decimal = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
     self.binary = [self.inputs objectAtIndex:1];
     self.hexadecimal = [self.inputs objectAtIndex:2];
     self.value = [self.inputs objectAtIndex:3];
-    self.base = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4]];
-    self.desiredBase = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5]];
+    self.base = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate];
+    self.desiredBase = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5] delegate:self.delegate];
     
     if ((decimal==NIL_VALUE)||(base==NIL_VALUE)||(base==NIL_VALUE)||(desiredBase==NIL_VALUE)) {
         [self setOutputsToNil];

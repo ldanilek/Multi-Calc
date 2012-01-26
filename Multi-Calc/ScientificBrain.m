@@ -24,6 +24,8 @@
     }
 }
 
+@synthesize computeDelegate;
+
 - (double)computeExpression:(NSString *)expression
 {
     while (nestedParenthesis>0) {
@@ -34,7 +36,7 @@
         expression = [@"(" stringByAppendingString:expression];
         nestedParenthesis++;
     }
-    self.operand = [ProgramBrain maybeAnalyzeInput:expression];
+    self.operand = [ProgramBrain maybeAnalyzeInput:expression delegate:self.computeDelegate];
     
     return operand;
 }

@@ -8,6 +8,7 @@
 
 #import <UIKit/UIKit.h>
 #define NUMBER_PAGES 8
+#import "MultiCalcProtocol.h"
 
 @interface HelpViewController : UIViewController <UIScrollViewDelegate>
 
@@ -27,7 +28,8 @@
 - (void)loadScrollViewWithPage:(int)page;
 - (void)scrollViewDidScroll:(UIScrollView *)sender;
 
-@property (assign) UIViewController * delegate;
+@property (weak) UIViewController <HelpDelegateProtocol>* delegate;
+//@property (weak) id  helpDelegate;
 
 
 @end

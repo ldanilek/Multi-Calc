@@ -7,6 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "MultiCalcProtocol.h"
 #import "CalculatorMenu.h"
 #import "EditVariablesController.h"
 
@@ -20,7 +21,7 @@
 
 @end
 
-@interface VariablesTableViewController : UITableViewController <EditVariables>
+@interface VariablesTableViewController : UITableViewController <EditVariableDelegateProtocol>
 
 @property (assign) id <WorksWithVariables> delegate;
 @property (retain) NSDictionary *variableDictionary;

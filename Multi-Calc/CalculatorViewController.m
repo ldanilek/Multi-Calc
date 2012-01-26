@@ -756,6 +756,7 @@
     if (!brain)
     {
         brain = [[CalculatorBrain alloc] init];
+        brain.delegate=(id <ProgramBrainDelegateProtocol>) self.delegate;
     }
     return brain;
 }
@@ -1014,7 +1015,7 @@
                             }
                             self.displayHidden=@"";
                             [self addToDisplayCharacter:@"|"]; self.shouldBlinkCursor=YES;
-                            [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%g→Ans", answer]];
+                            [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%g→Ans", answer] delegate:self.delegate];
                         }
                         [self sendMessage:[NSArray arrayWithObject:@"AllProcessesComplete"]];
                     
@@ -1065,7 +1066,7 @@
             }
             self.displayHidden=@"";
             [self addToDisplayCharacter:@"|"]; self.shouldBlinkCursor=YES;
-            [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%g→Ans", answer]];
+            [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%g→Ans", answer] delegate:delegate];
         }
     } else if ([operation isEqual:@"⬅"]) {
         [self.brain deleteCharacter:[self deleteLastCharacter]];

@@ -40,7 +40,7 @@
             
             /* SHAKE DETECTED. DO HERE WHAT I WANT. */
             SettingsTableViewController *settings = [[SettingsTableViewController alloc] init];
-            settings.delegate = (CalculatorMenu <SavesSettings> *) self;
+            settings.delegate = (CalculatorMenu <ProgramBrainDelegateProtocol> *) self;
             settings.returnTo=self.delegate.currentViewController;
             UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:settings];
             [self.delegate.currentViewController presentModalViewController:navcon animated:YES];
@@ -221,7 +221,7 @@
     UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:cvc];
     navcon.navigationBar.barStyle = UIBarStyleDefault;
     [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
-    cvc.delegate = self;
+    cvc.delegate = (id <MenuProtocol>)self;
     cvc.basic = YES;
     cvc.conversions=NO;
     [self presentModalViewController:navcon animated:YES];
@@ -238,7 +238,7 @@
     UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:cvc];
     navcon.navigationBar.barStyle = UIBarStyleBlackTranslucent;
     [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
-    cvc.delegate = self;
+    cvc.delegate = (id <MenuProtocol>)self;
     cvc.basic=YES;
     cvc.conversions=YES;
     [self presentModalViewController:navcon animated:YES];
@@ -253,7 +253,7 @@
     UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:cvc];
     navcon.navigationBar.barStyle = UIBarStyleBlackTranslucent;
     [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
-    cvc.delegate = self;
+    cvc.delegate = (id <MenuProtocol>)self;
     cvc.basic=NO;
     cvc.conversions=NO;
     [self presentModalViewController:navcon animated:YES];
@@ -279,7 +279,7 @@
     [self stopLife];
     CalculatorViewController *cvc = [[CalculatorViewController alloc] init];
     [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
-    cvc.delegate = (CalculatorMenu <memorySave> *)self;
+    cvc.delegate = (id <CalculatorViewControllerDelegateProtocol, ProgramBrainDelegateProtocol>)self;
     cvc.type = GraphingCalculatorTypeDefault;
     [self presentModalViewController:cvc animated:YES];
 }
@@ -289,7 +289,7 @@
     [self stopLife];
     ScientificCalcController *cvc = [[ScientificCalcController alloc] init];
     [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
-    cvc.delegate = (CalculatorMenu <saveMemory> *)self;
+    cvc.delegate = (id <MenuProtocol, ProgramBrainDelegateProtocol>)self;
     [self presentModalViewController:cvc animated:YES];
 }
 @synthesize delegate=_delegate;
@@ -828,7 +828,7 @@
 - (void)settings
 {
     SettingsTableViewController *svc = [[SettingsTableViewController alloc] init];
-    svc.delegate=(CalculatorMenu <SavesSettings> *) self;
+    svc.delegate=(CalculatorMenu <ProgramBrainDelegateProtocol> *) self;
     UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:svc];
     [self presentModalViewController:nav animated:YES];
 }

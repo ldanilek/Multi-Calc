@@ -8,11 +8,12 @@
 
 #import <Foundation/Foundation.h>
 #import "ProgramBrain.h"
+#import "MultiCalcProtocol.h"
 
 
-@interface CalculatorBrain : NSObject {
-    
-}
+@interface CalculatorBrain : NSObject
+
+@property (weak) id <ProgramBrainDelegateProtocol> delegate;
 - (void)functionIsMissing:(int)function xValue:(double)x;
 @property (retain, nonatomic) NSMutableArray *parametricValues;
 @property (retain, nonatomic) NSMutableArray *functionValues;//only function, not para or polar

@@ -56,7 +56,7 @@
 {
     HelpViewController *helpViewController = [[HelpViewController alloc] init];
     //helpViewController.modalTransitionStyle = UIModalTransitionStyleFlipHorizontal;
-    helpViewController.delegate=controller;
+    helpViewController.delegate=(UIViewController <HelpDelegateProtocol> *)controller;
     UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:helpViewController];
     navcon.navigationBar.barStyle=UIBarStyleBlack;
     [controller presentModalViewController:navcon animated:YES];

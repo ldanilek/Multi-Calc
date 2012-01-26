@@ -13,16 +13,6 @@
 #import "ProgramBrain.h"
 #import "CalculatorViewController.h"
 
-@protocol saveMemory <NSObject>
-
-- (void)setVariable:(NSString *)variable toValue:(double)value;
-- (double)variable:(NSString *)variable;
-- (void)dismissModalViewControllerAnimated:(BOOL)animated;
-- (BOOL)supportsBlocks;
-- (void)playSound;
-
-@end
-
 @interface ScientificCalcController : UIViewController 
 {
     ScientificBrain *brain;
@@ -35,7 +25,7 @@
 @property BOOL isEdittingEquation;
 
 @property (retain, readonly) ScientificBrain *brain;
-@property (retain) id <saveMemory> delegate;
+@property (retain) id <MenuProtocol, ProgramBrainDelegateProtocol> delegate;
 @property (retain) IBOutlet UILabel *display1;
 @property (retain) IBOutlet UILabel *display2;
 @property (retain, nonatomic) NSString *display;

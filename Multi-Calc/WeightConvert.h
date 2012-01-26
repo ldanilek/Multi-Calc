@@ -7,6 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "ProgramBrain.h"
 
 @interface WeightConvert : ProgramBrain {
 	double pound;

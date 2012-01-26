@@ -7,11 +7,8 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "MultiCalcProtocol.h"
 
-typedef enum {
-    YesNO,
-    Number
-} EdittingType;
 
 @interface Setting : NSObject
 

@@ -16,8 +16,8 @@
 - (void)compute
 {
     combo = [[self.inputs objectAtIndex:2] hasPrefix:@"c"];
-    n = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0]];
-    r = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1]];
+    n = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
+    r = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
     int k = n-r;
 	if ((n==NIL_VALUE)||(r==NIL_VALUE)) {
         [self setOutputsToNil];

@@ -219,17 +219,17 @@
 {
     searches=0;
     forceRationalRoot=NO;
-    self.a = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5]];
-    self.b = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4]];
-    self.c = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3]];
-    self.d = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2]];
-    self.e = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1]];
-    self.f = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0]];
-    self.a0 = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:10]];
-    self.b0 = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:9]];
-    self.c0 = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:8]];
-    self.d0 = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:7]];
-    self.e0 = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:6]];
+    self.a = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5] delegate:self.delegate];
+    self.b = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate];
+    self.c = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3] delegate:self.delegate];
+    self.d = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate];
+    self.e = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
+    self.f = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
+    self.a0 = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:10] delegate:self.delegate];
+    self.b0 = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:9] delegate:self.delegate];
+    self.c0 = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:8] delegate:self.delegate];
+    self.d0 = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:7] delegate:self.delegate];
+    self.e0 = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:6] delegate:self.delegate];
     if ((a==NIL_VALUE)||(b==NIL_VALUE)||(c==NIL_VALUE)||(d==NIL_VALUE)||(e==NIL_VALUE)||(f==NIL_VALUE)) {
         [self setOutputsToNil];
         return;

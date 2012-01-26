@@ -7,18 +7,17 @@
 //
 
 #import "WeightConvert.h"
-#import "ProgramBrain.h"
 
 @implementation WeightConvert
 
 - (void)compute
 {
-    gram = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0]];
-    ounce = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1]];
-    pound = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2]];
-    kilogram = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3]];
-    ton = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4]];
-    metricTon = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5]];
+    gram = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
+    ounce = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
+    pound = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate];
+    kilogram = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3] delegate:self.delegate];
+    ton = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate];
+    metricTon = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5] delegate:self.delegate];
     
 	if ((gram==NIL_VALUE)||(ounce==NIL_VALUE)||(pound==NIL_VALUE)||(kilogram==NIL_VALUE)||(ton==NIL_VALUE)||(metricTon==NIL_VALUE)) {
         [self setOutputsToNil];

@@ -111,9 +111,11 @@ numberOfRowsInComponent:(NSInteger)component {
     }
 }
 
+@synthesize calculateDelegate;
+
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
     if (!buttonIndex==[alertView cancelButtonIndex]) {
-        [ProgramBrain analyzeVariableSetter:[alertView.message stringByReplacingOccurrencesOfString:@"?" withString:@""]];
+        [ProgramBrain analyzeVariableSetter:[alertView.message stringByReplacingOccurrencesOfString:@"?" withString:@""] delegate:self.calculateDelegate];
     }
 }
 
@@ -130,7 +132,7 @@ numberOfRowsInComponent:(NSInteger)component {
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
     [textField resignFirstResponder];
-    double answer = [ProgramBrain maybeAnalyzeInput:textField.text];
+    double answer = [ProgramBrain maybeAnalyzeInput:textField.text delegate:self.calculateDelegate];
     NSString *answerString = [NSString stringWithFormat:@"%g", answer];
     _answerLabel.text=answerString;
     return YES;

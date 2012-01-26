@@ -39,12 +39,12 @@
 
 - (void)compute
 {
-    self.a = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0]];
-    self.b = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1]];
-    self.c = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2]];
-    self.d = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3]];
-    self.e = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4]];
-    self.f = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5]];
+    self.a = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
+    self.b = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
+    self.c = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate];
+    self.d = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3] delegate:self.delegate];
+    self.e = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate];
+    self.f = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5] delegate:self.delegate];
     if ((a==NIL_VALUE)||(b==NIL_VALUE)||(c==NIL_VALUE)||(d==NIL_VALUE)||(e==NIL_VALUE)||(f==NIL_VALUE)) {
         [self setOutputsToNil];
         return;

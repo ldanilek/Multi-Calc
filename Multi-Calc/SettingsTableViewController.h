@@ -8,19 +8,15 @@
 
 #import <UIKit/UIKit.h>
 #import "Setting.h"
+#import "MultiCalcProtocol.h"
 
 @class SettingsTableViewController;
-@protocol SavesSettings <NSObject>
 
-- (void)setSetting:(Setting *)setting;
-- (Setting *)settingForTitle:(NSString *)title;
-
-@end
 
 
 @interface SettingsTableViewController : UITableViewController
 
-@property (assign) id <SavesSettings> delegate;
+@property (assign) id <ProgramBrainDelegateProtocol> delegate;
 @property (assign) UIViewController *returnTo;
 - (IBAction)help;
 

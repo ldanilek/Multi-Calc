@@ -51,6 +51,7 @@
     calc.outputsAndInputsToUse=[self outputsAndInputValues];
     calc.orderedListOutputInputTitles=[self outputsAndInputs];
     calc.delegate=self;
+    calc.calculateDelegate = self.programBrain.delegate;
 }
 
 - (IBAction)quikCalc:(id)sender
@@ -116,7 +117,7 @@
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
     if (!buttonIndex==[alertView cancelButtonIndex]) {
-        [ProgramBrain analyzeVariableSetter:[alertView.message stringByReplacingOccurrencesOfString:@"?" withString:@""]];
+        [ProgramBrain analyzeVariableSetter:[alertView.message stringByReplacingOccurrencesOfString:@"?" withString:@""] delegate:self.programBrain.delegate];
     }
 }
 
@@ -307,7 +308,7 @@
 {
     NSString *output = [self.programBrain.outputs objectAtIndex:outputNumber];
     NSString *exactCompare = [NSString stringWithFormat:@"%g", NIL_VALUE];
-    NSString *otherCompare = [[[(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate mainMenu] hiddenConstants] objectForKey:@"calculator"];
+    NSString *otherCompare = [[self.programBrain.delegate hiddenConstants] objectForKey:@"calculator"];
     if ([output isEqual:exactCompare]||[output isEqual:otherCompare]){
         output = @"Invalid";
         [self vibrate];
@@ -688,6 +689,8 @@
     //NSLog(@"%@", notification.name);
 }
 
+//@synthesize calculateDelegate;
+
 - (id)initWithProgramName:(NSString *)programName
 {
     self = [super init];
@@ -739,6 +742,7 @@
         } else if ([programName isEqualToString:@"Pressure"]) {
             self.programBrain = (id <hasInputs>)[[PressureConvert alloc] init];
         }//!brains are released when dealloced
+        self.programBrain.delegate=(id <ProgramBrainDelegateProtocol>)[[[self.navigationController viewControllers] objectAtIndex:0] delegate];
         //notifications
         [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(theKeyboardAppeared:) name:UIKeyboardDidShowNotification object:self.view.window];//run theKeyboardAppeared: when self.view.window sends out UIKeyboardDidShowNotification (not needed)
         [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(theKeyboardDisappeared:) name:UIKeyboardDidHideNotification object:self.view.window];
@@ -1214,7 +1218,7 @@
     } else {
         settingName=@"Advanced Auto-Calculate";
     }
-    shouldAutoUpdate = [[(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate mainMenu] valueForSettingTitle:settingName];
+    shouldAutoUpdate = [self.programBrain.delegate valueForSettingTitle:settingName];
     
     UITapGestureRecognizer *tapSaveToAns = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(saveToAns:)];
     [self.viewToScroll addGestureRecognizer:tapSaveToAns];

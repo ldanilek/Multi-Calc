@@ -157,10 +157,12 @@
     [super viewDidLoad];
 }
 
+@synthesize calculateDelegate;
+
 - (void)finished
 {
     if (self.variableName.text.length) {
-        [self.delegate editVariableController:(EditVariablesController *)self changedVariable:(NSString *)self.oldVariable toVariable:(NSString *)self.variableName.text andValue:(double)self.oldValue toValue:[ProgramBrain maybeAnalyzeInput:self.variableValue.text]];
+        [self.delegate editVariableController:(EditVariablesController *)self changedVariable:(NSString *)self.oldVariable toVariable:(NSString *)self.variableName.text andValue:(double)self.oldValue toValue:[ProgramBrain maybeAnalyzeInput:self.variableValue.text delegate:self.calculateDelegate]];
     }
 }
 

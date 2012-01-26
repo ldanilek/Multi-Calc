@@ -22,13 +22,13 @@
 
 - (void)compute
 {
-    self.velocity = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0]];
-    self.angle = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:1] outputDefault:NO];
-    self.desiredDistance = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3]];
-    self.desiredHeight = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2]];
-    self.gravity = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5]];
-    self.initialX = [ProgramBrain analyzeCoordinateX:[self.inputs objectAtIndex:4]];
-    self.initialY = [ProgramBrain analyzeCoordinateY:[self.inputs objectAtIndex:4]];
+    self.velocity = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
+    self.angle = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:1] outputDefault:NO delegate:self.delegate];
+    self.desiredDistance = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3]  delegate:self.delegate];
+    self.desiredHeight = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2]  delegate:self.delegate];
+    self.gravity = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5]  delegate:self.delegate];
+    self.initialX = [ProgramBrain analyzeCoordinateX:[self.inputs objectAtIndex:4] delegate:self.delegate];
+    self.initialY = [ProgramBrain analyzeCoordinateY:[self.inputs objectAtIndex:4] delegate:self.delegate];
     if ((velocity==NIL_VALUE)||(angle==NIL_VALUE)||(desiredDistance==NIL_VALUE)||(desiredHeight==NIL_VALUE)||(gravity==NIL_VALUE)||(initialX==NIL_VALUE)||(initialY==NIL_VALUE)) {
         [self setOutputsToNil];
         return;
@@ -36,14 +36,14 @@
     
     //add programming stuff
     if (!gravity) {//if no gravity input, f/s^2
-        if ([[(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate mainMenu] valueForSettingTitle:@"Metric"]) {
+        if ([self.delegate valueForSettingTitle:@"Metric"]!=0) {
             gravity=9.8;
         } else {
             gravity=32;
         }
     }
     if (!angle) {
-        angle=[ProgramBrain analyzeAngle:@"90degrees" outputDefault:NO];
+        angle=[ProgramBrain analyzeAngle:@"90degrees" outputDefault:NO delegate:self.delegate];
     }
     double velocityX = cos(angle)*velocity;
     double velocityY = sin(angle)*velocity;

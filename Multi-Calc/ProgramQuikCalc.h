@@ -16,6 +16,7 @@
 @property (retain, nonatomic) IBOutlet UIView *tapSensitiveView;
 
 @property (assign) UIViewController *delegate;
+@property (weak) id <ProgramBrainDelegateProtocol> calculateDelegate;
 
 @property (retain) NSArray *outputsAndInputsToUse;
 

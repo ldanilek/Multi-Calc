@@ -13,29 +13,10 @@
 #import "ProgramBrain.h"
 #import "GraphView.h"
 #import "CalculatorButtonsView.h"
-
-typedef enum {
-    GraphingCalculatorTypeDefault,
-    GraphingCalculatorTypeYEquals,
-    GraphingCalculatorTypeGraph,
-    GraphingCalculatorTypeList,
-    GraphingCalculatorTypeTable
-} GraphingCalculatorType;
+#import "MultiCalcProtocol.h"
 
 
-@protocol memorySave <NSObject>
 
-- (double)valueForSettingTitle:(NSString *)settingTitle;
-- (void)setVariable:(NSString *)variable toValue:(double)value;
-- (double)variable:(NSString *)variable;
-- (void)dismissModalViewControllerAnimated:(BOOL)animated;
-- (BOOL)supportsBlocks;
-- (double)variable:(NSString *)variable;
-- (NSDictionary *)hiddenConstants;
-- (void)playSound;
-- (void)playGoodSound;
-
-@end
 
 @interface CalculatorViewController : UIViewController <UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate, UIAlertViewDelegate>
 {
@@ -75,7 +56,7 @@ typedef enum {
 
 - (void)updateFunctionValuesAndThen:(void(^)(void))block;
 @property (retain, readonly) CalculatorBrain *brain;
-@property (retain) id <memorySave> delegate;
+@property (retain) id <CalculatorViewControllerDelegateProtocol,ProgramBrainDelegateProtocol> delegate;
 @property (retain, nonatomic) NSString *displayHidden;
 @property (retain) IBOutlet UILabel *display1;
 @property (retain) IBOutlet UILabel *display2;

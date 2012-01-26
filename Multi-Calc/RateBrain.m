@@ -21,9 +21,9 @@
 
 - (void)compute
 {
-    self.distance = [ProgramBrain analyzeInput:[self.inputs objectAtIndex:0]];
-    self.time = [ProgramBrain analyzeInput:[self.inputs objectAtIndex:1]];
-    self.rate = [ProgramBrain analyzeInput:[self.inputs objectAtIndex:2]];
+    self.distance = [ProgramBrain analyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
+    self.time = [ProgramBrain analyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
+    self.rate = [ProgramBrain analyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate];
     if ((distance==NIL_VALUE)||(time==NIL_VALUE)||(rate==NIL_VALUE)) {
         [self setOutputsToNil];
         return;

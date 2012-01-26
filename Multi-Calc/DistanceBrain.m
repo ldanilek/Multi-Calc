@@ -39,12 +39,12 @@
 
 - (void)compute
 {
-    self.x0 = [ProgramBrain analyzeCoordinateX:[self.inputs objectAtIndex:0]];
-    self.y0 = [ProgramBrain analyzeCoordinateY:[self.inputs objectAtIndex:0]];
-    self.z0 = [ProgramBrain analyzeCoordinateZ:[self.inputs objectAtIndex:0]];
-    self.x1 = [ProgramBrain analyzeCoordinateX:[self.inputs objectAtIndex:1]];
-    self.y1 = [ProgramBrain analyzeCoordinateY:[self.inputs objectAtIndex:1]];
-    self.z1 = [ProgramBrain analyzeCoordinateZ:[self.inputs objectAtIndex:1]];
+    self.x0 = [ProgramBrain analyzeCoordinateX:[self.inputs objectAtIndex:0] delegate:self.delegate];
+    self.y0 = [ProgramBrain analyzeCoordinateY:[self.inputs objectAtIndex:0] delegate:self.delegate];
+    self.z0 = [ProgramBrain analyzeCoordinateZ:[self.inputs objectAtIndex:0] delegate:self.delegate];
+    self.x1 = [ProgramBrain analyzeCoordinateX:[self.inputs objectAtIndex:1] delegate:self.delegate];
+    self.y1 = [ProgramBrain analyzeCoordinateY:[self.inputs objectAtIndex:1] delegate:self.delegate];
+    self.z1 = [ProgramBrain analyzeCoordinateZ:[self.inputs objectAtIndex:1] delegate:self.delegate];
     if ((x0==NIL_VALUE)||(x1==NIL_VALUE)||(y0==NIL_VALUE)||(y1==NIL_VALUE)||(z0==NIL_VALUE)||(z1==NIL_VALUE)) {
         [self setOutputsToNil];
         return;

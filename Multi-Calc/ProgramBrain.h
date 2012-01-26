@@ -8,22 +8,9 @@
 
 #import <Foundation/Foundation.h>
 #import "MultiCalcProtocol.h"
-#define NIL_VALUE 12374218.75
 
-typedef enum {
-    BaseSwitch,//convert to binary, then back to letters
-    Wrap,//wrap around stick, read down
-} CodeType;
 
-typedef struct {
-    double x;
-    double y;
-} Cartesian;
 
-typedef struct {
-    double theta;
-    double r;
-}Polar;
 
 @interface ProgramBrain : NSObject
 
@@ -39,20 +26,20 @@ typedef struct {
 + (int)factorial:(int)factorial;
 + (void)sendMessage:(NSString *)message;
 //+ (double(^)(double x))analyzeExpression:(NSString *)expression;//uses blocks heavily
-+ (double)analyzeFunction:(NSString *)function withVariable:(NSString *)variable ofValue:(double)value;
++ (double)analyzeFunction:(NSString *)function withVariable:(NSString *)variable ofValue:(double)value delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 + (NSString *)letterBefore:(NSString *)sub inString:(NSString *)superString;
 + (BOOL)stringIsntOperation:(NSString *)string;
-+ (double)analyzeVariableSetter:(NSString *)setter;
++ (double)analyzeVariableSetter:(NSString *)setter delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 //+ (double)analyzePossibleEquation:(NSString *)equation;
-+ (double)maybeAnalyzeInput:(NSString *)input;
++ (double)maybeAnalyzeInput:(NSString *)input delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 + (double)round:(double)toRound toDecimals:(int)decimalPlaces;
-+ (double)analyzeCoordinateX:(NSString *)coordinate;
-+ (double)analyzeCoordinateY:(NSString *)coordinate;
-+ (double)analyzeCoordinateZ:(NSString *)coordinate;
++ (double)analyzeCoordinateX:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate;
++ (double)analyzeCoordinateY:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate;
++ (double)analyzeCoordinateZ:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 + (NSString *)analyzeOutput:(double)output;
-+ (double)analyzeInput:(NSString *)input;
-+ (double)analyzeAngle:(NSString *)angleString outputDefault:(BOOL)outputShouldBeDefault;//returns radians, default input degrees
-+ (double)analyzeConvert:(NSString *)convertString;
++ (double)analyzeInput:(NSString *)input delegate:(id <ProgramBrainDelegateProtocol>)delegate;
++ (double)analyzeAngle:(NSString *)angleString outputDefault:(BOOL)outputShouldBeDefault delegate:(id <ProgramBrainDelegateProtocol>)delegate;//returns radians, default input degrees
++ (double)analyzeConvert:(NSString *)convertString delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 + (BOOL)string:(NSString *)superString containsString:(NSString *)subString;
 + (NSMutableArray *)factor:(int)multiple;
 + (NSMutableArray *)commonFactorsOf:(int)one andOf:(int)two;

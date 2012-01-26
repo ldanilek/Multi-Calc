@@ -8,17 +8,13 @@
 
 #import <UIKit/UIKit.h>
 #import "Setting.h"
+#import "MultiCalcProtocol.h"
 
-@protocol SettingGetterSetter <NSObject>
 
-- (void)setSetting:(Setting *)setting;
-- (Setting *)settingForTitle:(NSString *)title;
-
-@end
 
 @interface SettingsEditTable : UITableViewController <UITextFieldDelegate>
 
 @property (retain) NSDictionary *settingNames;//dictionary with keys section names and objects arrays of row names
-@property (assign) id <SettingGetterSetter> delegate;
+@property (assign) id <ProgramBrainDelegateProtocol> delegate;
 
 @end

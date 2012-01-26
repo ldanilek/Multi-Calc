@@ -8,27 +8,132 @@
 
 #import <Foundation/Foundation.h>
 
+@class Setting;
+@protocol ProgramBrainDelegateProtocol;
+
+typedef enum {
+    YesNO,
+    Number
+} EdittingType;
+
+typedef enum {
+    BaseSwitch,//convert to binary, then back to letters
+    Wrap,//wrap around stick, read down
+} CodeType;
+
+typedef struct {
+    double x;
+    double y;
+} Cartesian;
+
+typedef struct {
+    double theta;
+    double r;
+}Polar;
+
+static int factorial(unsigned int n) 
+{
+    if (n <= 1) 
+        return 1;
+    else
+        return n * factorial(n-1);
+}
+
+#define NIL_VALUE 12374218.75
+
 @protocol CalculatorAppDelegate;
+@protocol MenuProtocol;
+
+@protocol HelpDelegateProtocol <NSObject>
+
+- (void)dismissModalViewControllerAnimated:(BOOL)animated;
+
+@property (weak) id <MenuProtocol> delegate;
+
+@end
+
+typedef enum {
+    GraphingCalculatorTypeDefault,
+    GraphingCalculatorTypeYEquals,
+    GraphingCalculatorTypeGraph,
+    GraphingCalculatorTypeList,
+    GraphingCalculatorTypeTable
+} GraphingCalculatorType;
 
 @protocol MenuProtocol <NSObject>
 
+- (double)variable:(NSString *)variable;
+- (BOOL)supportsBlocks;
 @property (weak, nonatomic) id <CalculatorAppDelegate> delegate;
 - (void)setStarterVariables;
 - (void)resetAllSettings;
 - (void)messUpStuff;
 - (void)setVariable:(NSString *)variable toValue:(double)value;
 - (double)valueForSettingTitle:(NSString *)settingTitle;
+- (void)playSound;
+- (void)dismissModalViewControllerAnimated:(BOOL)animated;
 
+
+@end
+
+@protocol GrapherProtocol <NSObject>
+
+@property (nonatomic) GraphingCalculatorType type;
+
+@end
+
+@protocol GraphEquationsDelegate <NSObject>
+
+- (double)function:(int)function forX:(double)x;
+- (void)computeFunction:(int)function starting:(double)min ending:(double)max step:(double)xStep;
+- (id)functionValues:(int)function;
+- (void)functionIsMissing:(int)function xValue:(double)x;
+@property (weak) id <ProgramBrainDelegateProtocol> delegate;
+
+@end
+
+@protocol CalculatorViewControllerDelegateProtocol <NSObject>
+
+- (double)valueForSettingTitle:(NSString *)settingTitle;
+- (void)setVariable:(NSString *)variable toValue:(double)value;
+- (double)variable:(NSString *)variable;
+- (void)dismissModalViewControllerAnimated:(BOOL)animated;
+- (BOOL)supportsBlocks;
+- (double)variable:(NSString *)variable;
+- (NSDictionary *)hiddenConstants;
+- (void)playSound;
+- (void)playGoodSound;
+
+@end
+
+@class EditVariablesController;
+
+@protocol EditVariableDelegateProtocol <NSObject>
+
+- (void)editVariableController:(EditVariablesController *)evc changedVariable:(NSString *)variable toVariable:(NSString *)newVariable andValue:(double)value toValue:(double)newValue;
 
 @end
 
 @protocol ProgramBrainDelegateProtocol <NSObject>
 
+@property (weak, nonatomic) id <CalculatorAppDelegate> delegate;
 - (void)setVariable:(NSString *)variable toValue:(double)value;
 - (double)valueForSettingTitle:(NSString *)settingTitle;
 - (double)variable:(NSString *)variable;
 - (NSDictionary *)constants;
 - (NSDictionary *)hiddenConstants;
+- (void)setStarterVariables;
+- (void)resetAllSettings;
+- (void)messUpStuff;
+@property (retain, nonatomic) NSDictionary *variables;
+- (void)setSetting:(Setting *)setting;
+- (Setting *)settingForTitle:(NSString *)title;
+
+@end
+
+@protocol DurationConvertDelegateProtocol <NSObject>
+
+- (NSArray *)password;
 
 @end
 

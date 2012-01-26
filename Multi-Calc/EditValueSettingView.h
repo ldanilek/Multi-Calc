@@ -7,8 +7,9 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "MultiCalcProtocol.h"
 
-@protocol EditSettingViewProtocol <NSObject>
+@protocol EditSettingViewDelegateProtocol <NSObject>
 
 - (void)returnedWithValue:(double)value forIndexPath:(NSIndexPath *)indexPath;
 
@@ -17,7 +18,8 @@
 @interface EditValueSettingView : UIViewController <UITextFieldDelegate>
 
 @property (retain) UITextField *field;
-@property (assign) id <EditSettingViewProtocol> delegate;
+@property (assign) id <EditSettingViewDelegateProtocol> delegate;
+@property (weak) id <ProgramBrainDelegateProtocol> calculateDelegate;
 @property double changing;
 @property (retain) NSIndexPath *edittingIndexPath;
 

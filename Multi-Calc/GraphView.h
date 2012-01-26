@@ -7,15 +7,9 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "MultiCalcProtocol.h"
 
-@protocol GraphEquationsDelegate <NSObject>
 
-- (double)function:(int)function forX:(double)x;
-- (void)computeFunction:(int)function starting:(double)min ending:(double)max step:(double)xStep;
-- (id)functionValues:(int)function;
-- (void)functionIsMissing:(int)function xValue:(double)x;
-
-@end
 
 @interface GraphView : UIView {
     float _conversionFactorGraphUnitsXPerBoundUnit;

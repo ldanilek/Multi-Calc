@@ -87,7 +87,7 @@
 
 - (void)constantViewControllerAdd {
     ConstantsTableViewController *constantvc = [[ConstantsTableViewController alloc] init];
-    constantvc.delegate = self;
+    constantvc.delegate = (id <VariablesProtocol>)self;
     constantvc.password=[self.delegate password];
     constantvc.constants = [self.delegate constants];
     //constantvc.font=[self.tableView cellForRowAtIndexPath:[NSIndexPath indexPathForRow:1 inSection:1]].textLabel.font;

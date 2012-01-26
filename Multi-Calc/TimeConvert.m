@@ -22,6 +22,8 @@
     return name;
 }
 
+@synthesize delegate;
+
 @synthesize onlyOneInput;
 
 - (BOOL)onlyOneInput {
@@ -30,7 +32,7 @@
 
 - (NSArray *)passCode
 {
-    NSArray *full = [[(MultiCalcAppDelegate *)[[UIApplication sharedApplication] delegate] mainMenu] password];
+    NSArray *full = [self.delegate password];
     NSArray *onePlus = [NSArray array];
     for (int n=0; n<full.count; n++) {
         onePlus = [onePlus arrayByAddingObject:[NSNumber numberWithInt:[[full objectAtIndex:n] intValue]+1]];
@@ -62,13 +64,13 @@
 
 - (void)compute
 {
-    self.second = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0]];
-    self.minute = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1]];
-    self.hour = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2]];
-    self.day = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3]];
-    self.week = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4]];
-    self.month = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5]];
-    self.year = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:6]];
+    self.second = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
+    self.minute = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
+    self.hour = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate];
+    self.day = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3] delegate:self.delegate];
+    self.week = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate];
+    self.month = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5] delegate:self.delegate];
+    self.year = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:6] delegate:self.delegate];
     
     if ((second==NIL_VALUE)||(minute==NIL_VALUE)||(hour==NIL_VALUE)||(day==NIL_VALUE)||(week==NIL_VALUE)||(month==NIL_VALUE)||(year==NIL_VALUE)) {
         [self setOutputsToNil];

@@ -171,7 +171,9 @@
 }
 
 - (ScientificBrain *)brain{
-    if (!brain) brain = [[ScientificBrain alloc] init];
+    if (!brain) {brain = [[ScientificBrain alloc] init];
+        brain.computeDelegate=self.delegate;
+    }
     return brain;
 }
 
@@ -230,7 +232,7 @@
                     hasNotChanged = [mayBeChanged isEqualToString:toCalculate];
                     if (hasNotChanged) {//if user hasn't changed equation
                         [self displayAnswer:answer];
-                        [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%g→Ans", answer]];
+                        [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%g→Ans", answer] delegate:self.delegate];
                     }
                     [spinner stopAnimating];//stop spinning
                 });
@@ -243,7 +245,7 @@
             NSString *toCalculate = self.display;
             double answer = [self.brain computeExpression:toCalculate];
             [self displayAnswer:answer];
-            [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%g→Ans", answer]];
+            [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%g→Ans", answer] delegate:self.delegate];
         }
         
     } else if ([operation isEqual:@"⬅"]) {

@@ -39,8 +39,8 @@
 
 - (void)compute
 {
-    self.min = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0]];
-    self.max = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1]];
+    self.min = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
+    self.max = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
     if ((min==NIL_VALUE)||(max==NIL_VALUE)) {
         [self setOutputsToNil];
         return;

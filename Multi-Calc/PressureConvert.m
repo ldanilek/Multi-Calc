@@ -12,14 +12,14 @@
 
 - (void)compute
 {
-    poundpersquarefoot = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0]];
-    poundpersquareinch = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1]];
-    atmosphere = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2]];
-    bars = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3]];
-    inchesOfMercury = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4]];
-    centimetersOfMercury = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5]];
-    kilogramspersquaremeter = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:6]];
-    pascals = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:7]];
+    poundpersquarefoot = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
+    poundpersquareinch = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
+    atmosphere = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate];
+    bars = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3] delegate:self.delegate];
+    inchesOfMercury = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate];
+    centimetersOfMercury = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5] delegate:self.delegate];
+    kilogramspersquaremeter = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:6] delegate:self.delegate];
+    pascals = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:7] delegate:self.delegate];
     
 	if ((poundpersquarefoot==NIL_VALUE)||(poundpersquareinch==NIL_VALUE)||(atmosphere==NIL_VALUE)||(bars==NIL_VALUE)||(inchesOfMercury==NIL_VALUE)||(centimetersOfMercury==NIL_VALUE)||(kilogramspersquaremeter==NIL_VALUE)||(pascals==NIL_VALUE)) {
         [self setOutputsToNil];

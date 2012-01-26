@@ -10,6 +10,7 @@
 //#import "CalculatorAppDelegate.h"
 
 @implementation CalculatorBrain
+@synthesize delegate=_delegate;
 @synthesize polar=_polar;
 @synthesize parametric=_parametric;
 
@@ -167,7 +168,7 @@
         NSString *variable = @"x";
         if (self.parametric) variable=@"t";
         if (self.polar) variable=@"θ";
-        answer = [ProgramBrain analyzeFunction:functionString withVariable:variable ofValue:x];
+        answer = [ProgramBrain analyzeFunction:functionString withVariable:variable ofValue:x delegate:_delegate];
     } else {
         answer=NIL_VALUE;
     }
@@ -198,12 +199,14 @@
         nestedParenthesis++;
     }
     if (self.selectorToCallOnEnter == @selector(maybeAnalyzeInput:)) {
-        self.operand = [ProgramBrain maybeAnalyzeInput:expression];
+        self.operand = [ProgramBrain maybeAnalyzeInput:expression delegate:_delegate];
     }
     
     
     return operand;
 }
+
+
 
 - (void)dealloc
 {

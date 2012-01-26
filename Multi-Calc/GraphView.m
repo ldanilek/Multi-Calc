@@ -79,7 +79,7 @@
 @synthesize thetaMax=_thetaMax, thetaMin=_thetaMin, thetaStep=_thetaStep;
 
 
-@synthesize delegate;
+@synthesize delegate=_delegate;
 @synthesize polar=_polar;
 
 - (id)initWithFrame:(CGRect)frame///Not Called!
@@ -156,11 +156,11 @@
     CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:_xMax], [self yInBoundsFromGraphY:0]);
     CGContextMoveToPoint(context, [self xInBoundsFromGraphX:0], [self yInBoundsFromGraphY:_yMin]);
     CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:0], [self yInBoundsFromGraphY:_yMax]);
-    double yincrement = [[(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate mainMenu] valueForSettingTitle:@"Y Tick Mark Increments"];
-    double xincrement = [[(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate mainMenu] valueForSettingTitle:@"X Tick Mark Increments"];
+    double yincrement = [_delegate.delegate valueForSettingTitle:@"Y Tick Mark Increments"];
+    double xincrement = [_delegate.delegate valueForSettingTitle:@"X Tick Mark Increments"];
     //double TICK_WIDTH = [[(CalculatorAppDelegate *)[UIApplication sharedApplication].delegate mainMenu] valueForSettingTitle:@"Tick Mark Width"];
-    if ([[(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate mainMenu] valueForSettingTitle:@"Tick Marks"]) {
-        double tickPixels = [[(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate mainMenu] valueForSettingTitle:@"Line Thickness"]*1.5;
+    if ([_delegate.delegate valueForSettingTitle:@"Tick Marks"]) {
+        double tickPixels = [_delegate.delegate valueForSettingTitle:@"Line Thickness"]*1.5;
         NSMutableArray *yTicks = [NSMutableArray arrayWithObjects:[NSNumber numberWithDouble:0], nil];
         for (double n=yincrement; n<=self.yMax; n+=yincrement) {
             [yTicks addObject:[NSNumber numberWithDouble:n]];
@@ -350,10 +350,10 @@
     
     
     CGContextRef context = UIGraphicsGetCurrentContext();
-    double width = [[(MultiCalcAppDelegate  *)[UIApplication sharedApplication].delegate mainMenu] valueForSettingTitle:@"Line Thickness"];
+    double width = [_delegate.delegate valueForSettingTitle:@"Line Thickness"];
     CGContextSetLineWidth(context, width);
     [[UIColor blackColor] setStroke];
-    if ([[(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate mainMenu] valueForSettingTitle:@"Axes"]) [self drawAxesInContext:context];
+    if ([_delegate.delegate valueForSettingTitle:@"Axes"]==YES) [self drawAxesInContext:context];
     
     if (!self.parametric) {
         [[UIColor blueColor] setStroke];

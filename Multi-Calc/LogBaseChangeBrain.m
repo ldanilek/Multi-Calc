@@ -39,8 +39,8 @@
 
 - (void)compute
 {
-    self.b = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0]];
-    self.y = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1]];
+    self.b = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
+    self.y = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
     if ((b==NIL_VALUE)||(y==NIL_VALUE)) {
         [self setOutputsToNil];
         return;

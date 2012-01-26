@@ -246,7 +246,7 @@
 {
     NSString *programName = [_programList objectAtIndex:indexPath.row];
     ProgramViewController *pvc = [[ProgramViewController alloc] initWithProgramName:programName];
-    [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)pvc];
+    [self.delegate.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)pvc];
     pvc.supportsBlocks=[self.delegate supportsBlocks];
     BOOL basicstuff = self.basic;
     pvc.basic = basicstuff;

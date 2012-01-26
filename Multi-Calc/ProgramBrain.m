@@ -9,13 +9,7 @@
 #import "ProgramBrain.h"
 #import "MultiCalcAppDelegate.h"
 
-static int factorial(unsigned int n) 
-{
-    if (n <= 1) 
-        return 1;
-    else
-        return n * factorial(n-1);
-}
+
 
 @implementation ProgramBrain
 
@@ -779,14 +773,14 @@ static int factorial(unsigned int n)
     return ![ProgramBrain isInt:divided];
 }
 
-+ (double)analyzeFunction:(NSString *)function withVariable:(NSString *)variable ofValue:(double)value
++ (double)analyzeFunction:(NSString *)function withVariable:(NSString *)variable ofValue:(double)value delegate:(id <ProgramBrainDelegateProtocol>)delegate
 {
     value=[ProgramBrain round:value toDecimals:4];
 
     NSString *valueString = [NSString stringWithFormat:@"(%g)", value];
      
     function = [function stringByReplacingOccurrencesOfString:variable withString:valueString];
-    double answer = [ProgramBrain round:[ProgramBrain maybeAnalyzeInput:function] toDecimals:3];
+    double answer = [ProgramBrain round:[ProgramBrain maybeAnalyzeInput:function delegate:delegate] toDecimals:3];
     return answer;
 }
                         
@@ -890,7 +884,7 @@ static int factorial(unsigned int n)
     return count;
 }
 
-+ (double)analyzeCoordinateX:(NSString *)coordinate
++ (double)analyzeCoordinateX:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate
 {
     NSString *toAnalyze = @"";
     if (![coordinate isEqualToString:@""]) {
@@ -909,10 +903,10 @@ static int factorial(unsigned int n)
         }
         
     }
-    return [ProgramBrain maybeAnalyzeInput:toAnalyze];
+    return [ProgramBrain maybeAnalyzeInput:toAnalyze delegate:delegate];
 }
 
-+ (double)analyzeCoordinateY:(NSString *)coordinate
++ (double)analyzeCoordinateY:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate
 {
     NSString *toAnalyze = @"";
     if (![coordinate isEqualToString:@""]) {
@@ -931,10 +925,10 @@ static int factorial(unsigned int n)
         }
     }
     
-    return [ProgramBrain maybeAnalyzeInput:toAnalyze];
+    return [ProgramBrain maybeAnalyzeInput:toAnalyze delegate:delegate];
 }
 
-+ (double)analyzeCoordinateZ:(NSString *)coordinate
++ (double)analyzeCoordinateZ:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate
 {
     NSString *toAnalyze = @"";
     if (![coordinate isEqualToString:@""]) {
@@ -951,18 +945,18 @@ static int factorial(unsigned int n)
         }
     }
     
-    return [ProgramBrain maybeAnalyzeInput:toAnalyze];
+    return [ProgramBrain maybeAnalyzeInput:toAnalyze delegate:delegate];
 }
 
 
 
-+ (double)analyzeConvert:(NSString *)convertString
++ (double)analyzeConvert:(NSString *)convertString delegate:(id <ProgramBrainDelegateProtocol>)delegate
 {
     double toReturn;
     if ([convertString isEqualToString:@""]) {
         toReturn=NIL_VALUE;
     } else {
-        toReturn=[ProgramBrain maybeAnalyzeInput:convertString];
+        toReturn=[ProgramBrain maybeAnalyzeInput:convertString delegate:delegate];
     }
     return toReturn;
 }
@@ -1022,17 +1016,17 @@ static int factorial(unsigned int n)
     return factors;
 }
 
-+ (double)analyzeAngle:(NSString *)angleString outputDefault:(BOOL)outputShouldBeDefault//if not default, output radian
++ (double)analyzeAngle:(NSString *)angleString outputDefault:(BOOL)outputShouldBeDefault delegate:(id <ProgramBrainDelegateProtocol>)delegate//if not default, output radian
 {
     double angleInDegrees = 0;
     double angleInRadians = 0;
-    BOOL inDegrees = ![[(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate mainMenu] valueForSettingTitle:@"Radians"];
+    BOOL inDegrees = ![delegate valueForSettingTitle:@"Radians"];
     if ([angleString hasSuffix:@"degrees"]) inDegrees=YES;
     if (inDegrees) {
-        angleInDegrees = [ProgramBrain maybeAnalyzeInput:angleString];
+        angleInDegrees = [ProgramBrain maybeAnalyzeInput:angleString delegate:delegate];
         angleInRadians=angleInDegrees * M_PI / 180;
     } else {
-        angleInRadians = [ProgramBrain maybeAnalyzeInput:angleString];
+        angleInRadians = [ProgramBrain maybeAnalyzeInput:angleString delegate:delegate];
     }
     BOOL outputDegree = (outputShouldBeDefault&&inDegrees);
     if (outputDegree) return angleInDegrees;
@@ -1126,11 +1120,10 @@ static int factorial(unsigned int n)
     return string;
 }
 
-+ (double)analyzeInput:(NSString *)input
++ (double)analyzeInput:(NSString *)input delegate:(id <ProgramBrainDelegateProtocol>)delegate
 {
-    MultiCalcAppDelegate *delegate = (MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate;
-    CalculatorMenu *mainMenu = [delegate mainMenu];
-    BOOL graphing = [[delegate currentViewController] respondsToSelector:@selector(type)]&&([(CalculatorViewController *)[delegate currentViewController] type]==GraphingCalculatorTypeGraph);
+    UIViewController *currentViewController = [delegate.delegate currentViewController];
+    BOOL graphing = [currentViewController respondsToSelector:@selector(type)]&&([(id <GrapherProtocol>)currentViewController type]==GraphingCalculatorTypeGraph);
     input = [input stringByReplacingOccurrencesOfString:@" " withString:@""];
     double analyzedInput = [input doubleValue];
     NSLog(@"Analyzing %@", input);
@@ -1145,7 +1138,7 @@ static int factorial(unsigned int n)
         for (NSString *drug in [ProgramBrain drugBad]) {
             if ([ProgramBrain string:[input lowercaseString] containsString:drug]) {
                 dispatch_sync(dispatch_get_main_queue(), ^{
-                    [mainMenu messUpStuff];
+                    [delegate messUpStuff];
                     [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate helpViewController:[(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate currentViewController]];
                     sleep(5);
                     abort();
@@ -1153,8 +1146,8 @@ static int factorial(unsigned int n)
             }
         }
         if ([ProgramBrain string:input containsString:@"rehab"]) {
-            [mainMenu setStarterVariables];
-            [mainMenu resetAllSettings];
+            [delegate setStarterVariables];
+            [delegate resetAllSettings];
             return 42;
         }
         input = [input stringByReplacingOccurrencesOfString:@"√" withString:@"sqrt"];
@@ -1178,9 +1171,9 @@ static int factorial(unsigned int n)
     NSDictionary *variables = nil;
     NSDictionary *constants = nil;
     NSDictionary *hiddenConstants = nil;
-    if ([mainMenu valueForSettingTitle:@"Variables Enabled"]&&should) variables = [mainMenu variables];
-    if ([mainMenu valueForSettingTitle:@"Constants Enabled"]&&should) constants = [mainMenu constants];
-    if ([mainMenu valueForSettingTitle:@"Secrets Enabled"]&&should) hiddenConstants = [mainMenu hiddenConstants];
+    if ([delegate valueForSettingTitle:@"Variables Enabled"]&&should) variables = [delegate variables];
+    if ([delegate valueForSettingTitle:@"Constants Enabled"]&&should) constants = [delegate constants];
+    if ([delegate valueForSettingTitle:@"Secrets Enabled"]&&should) hiddenConstants = [delegate hiddenConstants];
     for (NSString *variable in variables) {
         if ([ProgramBrain string:input containsString:variable]) {
             NSString *replacement = [NSString stringWithFormat:@"(%@)", [ProgramBrain replacementFor:[[variables objectForKey:variable] doubleValue]]];
@@ -1306,7 +1299,7 @@ static int factorial(unsigned int n)
                      NSRange rangeOfParenthesis = NSMakeRange(startLocation, (endLocation-startLocation));
                      NSString *inParenthesis = [input substringWithRange:rangeOfParenthesis];
                      
-                     double numberInParenthesis=[ProgramBrain maybeAnalyzeInput:inParenthesis];
+                     double numberInParenthesis=[ProgramBrain maybeAnalyzeInput:inParenthesis delegate:delegate];
                      if (numberInParenthesis==NIL_VALUE) return NIL_VALUE;
                      
                      BOOL specialBeginning = NO;
@@ -1330,14 +1323,14 @@ static int factorial(unsigned int n)
                          } else if ([beforeParenthesis4 isEqualToString:@"atan"]) {
                              specialBeginning=YES;
                              numberInParenthesis = atan(numberInParenthesis);//radians
-                             BOOL inDegrees = ![mainMenu valueForSettingTitle:@"Radians"];
+                             BOOL inDegrees = ![delegate valueForSettingTitle:@"Radians"];
                              if (inDegrees) numberInParenthesis = numberInParenthesis*180/M_PI;
                              input = [input stringByReplacingCharactersInRange:range4before withString:@""];
                              rangeOfParenthesis = NSMakeRange((rangeOfParenthesis.location-4), rangeOfParenthesis.length);
                          } else if ([beforeParenthesis4 isEqualToString:@"acot"]) {
                              specialBeginning=YES;
                              numberInParenthesis = atan(1/numberInParenthesis);//radians
-                             BOOL inDegrees = ![mainMenu valueForSettingTitle:@"Radians"];
+                             BOOL inDegrees = ![delegate valueForSettingTitle:@"Radians"];
                              if (inDegrees) numberInParenthesis = numberInParenthesis*180/M_PI;
                              input = [input stringByReplacingCharactersInRange:range4before withString:@""];
                              rangeOfParenthesis = NSMakeRange((rangeOfParenthesis.location-4), rangeOfParenthesis.length);
@@ -1345,7 +1338,7 @@ static int factorial(unsigned int n)
                              specialBeginning=YES;
                              if ((numberInParenthesis<-1)||(numberInParenthesis>1))return NIL_VALUE;
                              numberInParenthesis = asin(numberInParenthesis);//radians
-                             BOOL inDegrees = ![mainMenu valueForSettingTitle:@"Radians"];
+                             BOOL inDegrees = ![delegate valueForSettingTitle:@"Radians"];
                              if (inDegrees) numberInParenthesis = numberInParenthesis*180/M_PI;
                              input = [input stringByReplacingCharactersInRange:range4before withString:@""];
                              rangeOfParenthesis = NSMakeRange((rangeOfParenthesis.location-4), rangeOfParenthesis.length);
@@ -1353,7 +1346,7 @@ static int factorial(unsigned int n)
                              specialBeginning=YES;
                              if ((numberInParenthesis>-1)&&(numberInParenthesis<1))return NIL_VALUE;
                              numberInParenthesis = asin(1/numberInParenthesis);//radians
-                             BOOL inDegrees = ![mainMenu valueForSettingTitle:@"Radians"];
+                             BOOL inDegrees = ![delegate valueForSettingTitle:@"Radians"];
                              if (inDegrees) numberInParenthesis = numberInParenthesis*180/M_PI;
                              input = [input stringByReplacingCharactersInRange:range4before withString:@""];
                              rangeOfParenthesis = NSMakeRange((rangeOfParenthesis.location-4), rangeOfParenthesis.length);
@@ -1361,7 +1354,7 @@ static int factorial(unsigned int n)
                              specialBeginning=YES;
                              if ((numberInParenthesis<-1)||(numberInParenthesis>1))return NIL_VALUE;
                              numberInParenthesis = acos(numberInParenthesis);//radians
-                             BOOL inDegrees = ![mainMenu valueForSettingTitle:@"Radians"];
+                             BOOL inDegrees = ![delegate valueForSettingTitle:@"Radians"];
                              if (inDegrees) numberInParenthesis = numberInParenthesis*180/M_PI;
                              input = [input stringByReplacingCharactersInRange:range4before withString:@""];
                              rangeOfParenthesis = NSMakeRange((rangeOfParenthesis.location-4), rangeOfParenthesis.length);
@@ -1369,7 +1362,7 @@ static int factorial(unsigned int n)
                              specialBeginning=YES;
                              if ((numberInParenthesis>-1)&&(numberInParenthesis<1))return NIL_VALUE;
                              numberInParenthesis = acos(1/numberInParenthesis);//radians
-                             BOOL inDegrees = ![mainMenu valueForSettingTitle:@"Radians"];
+                             BOOL inDegrees = ![delegate valueForSettingTitle:@"Radians"];
                              if (inDegrees) numberInParenthesis = numberInParenthesis*180/M_PI;
                              input = [input stringByReplacingCharactersInRange:range4before withString:@""];
                              rangeOfParenthesis = NSMakeRange((rangeOfParenthesis.location-4), rangeOfParenthesis.length);
@@ -1393,37 +1386,37 @@ static int factorial(unsigned int n)
                          } else if ([beforeParenthesis3 isEqualToString:@"sin"]) {
                              specialBeginning=YES;
                              NSString *string = [NSString stringWithFormat:@"%g", numberInParenthesis];
-                             numberInParenthesis = sin([ProgramBrain analyzeAngle:string outputDefault:NO]);
+                             numberInParenthesis = sin([ProgramBrain analyzeAngle:string outputDefault:NO delegate:delegate]);
                              input = [input stringByReplacingCharactersInRange:range3before withString:@""];
                              rangeOfParenthesis = NSMakeRange((rangeOfParenthesis.location-3), rangeOfParenthesis.length);
                          } else if ([beforeParenthesis3 isEqualToString:@"csc"]) {
                              specialBeginning=YES;
                              NSString *string = [NSString stringWithFormat:@"%g", numberInParenthesis];
-                             numberInParenthesis = 1/sin([ProgramBrain analyzeAngle:string outputDefault:NO]);
+                             numberInParenthesis = 1/sin([ProgramBrain analyzeAngle:string outputDefault:NO delegate:delegate]);
                              input = [input stringByReplacingCharactersInRange:range3before withString:@""];
                              rangeOfParenthesis = NSMakeRange((rangeOfParenthesis.location-3), rangeOfParenthesis.length);
                          } else if ([beforeParenthesis3 isEqualToString:@"cos"]) {
                              specialBeginning=YES;
                              NSString *angle = [NSString stringWithFormat:@"%g", numberInParenthesis];
-                             numberInParenthesis = cos([ProgramBrain analyzeAngle:angle outputDefault:NO]);
+                             numberInParenthesis = cos([ProgramBrain analyzeAngle:angle outputDefault:NO delegate:delegate]);
                              input = [input stringByReplacingCharactersInRange:range3before withString:@""];
                              rangeOfParenthesis = NSMakeRange((rangeOfParenthesis.location-3), rangeOfParenthesis.length);
                          } else if ([beforeParenthesis3 isEqualToString:@"sec"]) {
                              specialBeginning=YES;
                              NSString *angle = [NSString stringWithFormat:@"%g", numberInParenthesis];
-                             numberInParenthesis = 1/cos([ProgramBrain analyzeAngle:angle outputDefault:NO]);
+                             numberInParenthesis = 1/cos([ProgramBrain analyzeAngle:angle outputDefault:NO delegate:delegate]);
                              input = [input stringByReplacingCharactersInRange:range3before withString:@""];
                              rangeOfParenthesis = NSMakeRange((rangeOfParenthesis.location-3), rangeOfParenthesis.length);
                          } else if ([beforeParenthesis3 isEqualToString:@"tan"]) {
                              specialBeginning=YES;
                              NSString *angle = [NSString stringWithFormat:@"%g", numberInParenthesis];
-                             numberInParenthesis = tan([ProgramBrain analyzeAngle:angle outputDefault:NO]);
+                             numberInParenthesis = tan([ProgramBrain analyzeAngle:angle outputDefault:NO delegate:delegate]);
                              input = [input stringByReplacingCharactersInRange:range3before withString:@""];
                              rangeOfParenthesis = NSMakeRange((rangeOfParenthesis.location-3), rangeOfParenthesis.length);
                          } else if ([beforeParenthesis3 isEqualToString:@"cot"]) {
                              specialBeginning=YES;
                              NSString *angle = [NSString stringWithFormat:@"%g", numberInParenthesis];
-                             numberInParenthesis = 1/tan([ProgramBrain analyzeAngle:angle outputDefault:NO]);
+                             numberInParenthesis = 1/tan([ProgramBrain analyzeAngle:angle outputDefault:NO delegate:delegate]);
                              input = [input stringByReplacingCharactersInRange:range3before withString:@""];
                              rangeOfParenthesis = NSMakeRange((rangeOfParenthesis.location-3), rangeOfParenthesis.length);
                          } else if ([beforeParenthesis3 isEqualToString:@"abs"]) {
@@ -1510,13 +1503,13 @@ static int factorial(unsigned int n)
                      
                      for (NSString *partToAdd in partsToAdd) {//for every string
                          if (![partToAdd hasSuffix:@"e"]) {
-                             double nextPart = [ProgramBrain maybeAnalyzeInput:partToAdd];
+                             double nextPart = [ProgramBrain maybeAnalyzeInput:partToAdd delegate:delegate];
                              if (nextPart!=NIL_VALUE) sum += nextPart;
                              else return NIL_VALUE;
                          }
                          else {
                              NSString *s = [partsToAdd objectAtIndex:[partsToAdd indexOfObject:partToAdd]+1];
-                             sum += [ProgramBrain maybeAnalyzeInput:[NSString stringWithFormat:@"%@+%@", partToAdd, s]];
+                             sum += [ProgramBrain maybeAnalyzeInput:[NSString stringWithFormat:@"%@+%@", partToAdd, s] delegate:delegate];
                          }
                      }
                      input = [NSString stringWithFormat:@"%g", sum];
@@ -1524,18 +1517,18 @@ static int factorial(unsigned int n)
                  } else if ([ProgramBrain string:input containsString:@"-"]) {
                      if ([ProgramBrain occurancesOfString:@"e-" inString:input]<[ProgramBrain occurancesOfString:@"-" inString:input]) {
                          NSArray *partsToSubtract = [input componentsSeparatedByString:@"-"];
-                         double start = [ProgramBrain maybeAnalyzeInput:[partsToSubtract objectAtIndex:0]];
+                         double start = [ProgramBrain maybeAnalyzeInput:[partsToSubtract objectAtIndex:0] delegate:delegate];
                          double difference = 0;
                          for (NSString *part in partsToSubtract) {//for every string
                              if (![part hasSuffix:@"e"]) {
-                                 double nextPart = [ProgramBrain maybeAnalyzeInput:part];
+                                 double nextPart = [ProgramBrain maybeAnalyzeInput:part delegate:delegate];
                                  if (nextPart!=NIL_VALUE) difference -= nextPart;
                                  else return NIL_VALUE;
                              }
                              else {
                                  NSString *nextpart = [partsToSubtract objectAtIndex:[partsToSubtract indexOfObject:part]+1];
                                  NSString *bothparts = [NSString stringWithFormat:@"%@-%@", part, nextpart];
-                                 difference -= [ProgramBrain maybeAnalyzeInput:bothparts];
+                                 difference -= [ProgramBrain maybeAnalyzeInput:bothparts delegate:delegate];
                              }
                          }
                          difference+=(start+start);
@@ -1549,7 +1542,7 @@ static int factorial(unsigned int n)
                      NSArray *partsToMultiply = [input componentsSeparatedByString:@"*"];
                      double product = 1;
                      for (int n=0; n<partsToMultiply.count; n++) {//for every string
-                         double nextPart = [ProgramBrain maybeAnalyzeInput:[partsToMultiply objectAtIndex:n]];
+                         double nextPart = [ProgramBrain maybeAnalyzeInput:[partsToMultiply objectAtIndex:n] delegate:delegate];
                          if (nextPart!=NIL_VALUE) product *= nextPart;
                          else return NIL_VALUE;
                      }
@@ -1557,9 +1550,9 @@ static int factorial(unsigned int n)
                      analyzedInput = product;
                  } else if ([ProgramBrain string:input containsString:@"/"]) {
                      NSArray *partsToDivide = [input componentsSeparatedByString:@"/"];
-                     double quotient = [ProgramBrain maybeAnalyzeInput:[partsToDivide objectAtIndex:0]];
+                     double quotient = [ProgramBrain maybeAnalyzeInput:[partsToDivide objectAtIndex:0] delegate:delegate];
                      for (int n=1; n<partsToDivide.count; n++) {//for every string
-                         double divisor = [ProgramBrain maybeAnalyzeInput:[partsToDivide objectAtIndex:n]];
+                         double divisor = [ProgramBrain maybeAnalyzeInput:[partsToDivide objectAtIndex:n] delegate:delegate];
                          if (!divisor) return NIL_VALUE;
                          if (graphing && (divisor<.07) && (divisor>-.07)) {
                              return NIL_VALUE;
@@ -1570,7 +1563,7 @@ static int factorial(unsigned int n)
                      analyzedInput = quotient;
                  } else if ([ProgramBrain string:input containsString:@"e"]) {
                      NSArray *partsToScientificNotate = [input componentsSeparatedByString:@"e"];
-                     double decimalLonghand = [ProgramBrain maybeAnalyzeInput:[partsToScientificNotate objectAtIndex:0]];
+                     double decimalLonghand = [ProgramBrain maybeAnalyzeInput:[partsToScientificNotate objectAtIndex:0] delegate:delegate];
                     decimalLonghand *= pow(10, [[[[partsToScientificNotate objectAtIndex:1] stringByReplacingOccurrencesOfString:@"+" withString:@""] stringByReplacingOccurrencesOfString:@"-" withString:@""] doubleValue]);
                      analyzedInput=decimalLonghand;//[ProgramBrain round:decimalLonghand toDecimals:5];
                      input = [NSString stringWithFormat:@"%g", analyzedInput];
@@ -1578,10 +1571,10 @@ static int factorial(unsigned int n)
                      //analyzedInput=[input doubleValue];
                  } else if ([ProgramBrain string:input containsString:@"^"]) {
                      NSArray *partsToExponent = [input componentsSeparatedByString:@"^"];
-                     double decimalLonghand = [ProgramBrain maybeAnalyzeInput:[partsToExponent objectAtIndex:0]];
+                     double decimalLonghand = [ProgramBrain maybeAnalyzeInput:[partsToExponent objectAtIndex:0] delegate:delegate];
                      
                      for (int n=1; n<partsToExponent.count; n++) {
-                         double exponent = [ProgramBrain maybeAnalyzeInput:[partsToExponent objectAtIndex:n]];
+                         double exponent = [ProgramBrain maybeAnalyzeInput:[partsToExponent objectAtIndex:n] delegate:delegate];
                          double test = pow(decimalLonghand, exponent);
                          //double otherTest = pow(-10,(1/3));//return 1
                          if (![[NSString stringWithFormat:@"%g", test] doubleValue] && decimalLonghand<0) {
@@ -1594,12 +1587,12 @@ static int factorial(unsigned int n)
                  } else {
                      if ([input hasSuffix:@"%"]) {
                          NSString *allbutPercent=[input substringToIndex:input.length-1];
-                         analyzedInput=[ProgramBrain maybeAnalyzeInput:allbutPercent];
+                         analyzedInput=[ProgramBrain maybeAnalyzeInput:allbutPercent delegate:delegate];
                          analyzedInput/=100;
                          input=[NSString stringWithFormat:@"%g", analyzedInput];
                      } else if ([input hasSuffix:@"!"]) {
                          NSString *allbutPercent=[input substringToIndex:input.length-1];
-                         int factorialNumber =floor([ProgramBrain maybeAnalyzeInput:allbutPercent]);
+                         int factorialNumber =floor([ProgramBrain maybeAnalyzeInput:allbutPercent delegate:delegate]);
                          
                          analyzedInput=factorial(factorialNumber);
                          if (!analyzedInput) return NIL_VALUE;
@@ -1656,20 +1649,20 @@ static int factorial(unsigned int n)
     return toReturn;
 }
 //[(CalculatorAppDelegate *)[UIApplication sharedApplication].delegate sendMessage:@"Progress Starting Step 1 of 0"];
-+ (double)analyzeVariableSetter:(NSString *)setter
++ (double)analyzeVariableSetter:(NSString *)setter delegate:(id <ProgramBrainDelegateProtocol>)delegate
 {
     
     setter = [setter stringByReplacingOccurrencesOfString:@" " withString:@""];
     NSArray *array = [setter componentsSeparatedByString:@"→"];
     
-    double variableValue = [ProgramBrain maybeAnalyzeInput:[array objectAtIndex:0]];
-    [[(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate mainMenu] setVariable:[array objectAtIndex:1] toValue:variableValue];
+    double variableValue = [ProgramBrain maybeAnalyzeInput:[array objectAtIndex:0] delegate:delegate];
+    [delegate setVariable:[array objectAtIndex:1] toValue:variableValue];
     return variableValue;
 }
 
 
 
-+ (double)maybeAnalyzeInput:(NSString *)input {//saves lots of time
++ (double)maybeAnalyzeInput:(NSString *)input  delegate:(id <ProgramBrainDelegateProtocol>)delegate{//saves lots of time
     double analyzed = 0;
     double beginningOrEntireDouble = [input doubleValue];//2 for @"2" input or @"2-1" input
     //BOOL negative = NO;
@@ -1692,9 +1685,9 @@ static int factorial(unsigned int n)
     
     if (![input isEqualToString:beginningOrEntireString]) {//if contains other than double
         if ([ProgramBrain string:input containsString:@"→"]) {
-            analyzed = [ProgramBrain analyzeVariableSetter:input];
+            analyzed = [ProgramBrain analyzeVariableSetter:input delegate:delegate];
         } else {
-            analyzed = [ProgramBrain analyzeInput:input];
+            analyzed = [ProgramBrain analyzeInput:input delegate:delegate];
         }
     } else {
         analyzed = beginningOrEntireDouble;
@@ -1702,25 +1695,25 @@ static int factorial(unsigned int n)
     return analyzed;
 }
 
-+ (double)analyzeUnit:(NSString *)unit withValue:(NSString *)value ouput:(NSString *)output
++ (double)analyzeUnit:(NSString *)unit withValue:(NSString *)value ouput:(NSString *)output delegate:(id <ProgramBrainDelegateProtocol>)delegate
 {
     double inBaseUnits=0;
     double inOutputUnits=0;
     if ([unit isEqualToString:@"speed"]) {//units/minute
         if ([ProgramBrain string:value endsWithAnyOfStringsIn:[NSArray arrayWithObjects:@"/h", @"/hour", @"/hr", nil]]) {
-            inBaseUnits=[ProgramBrain maybeAnalyzeInput:value]/60;
+            inBaseUnits=[ProgramBrain maybeAnalyzeInput:value delegate:delegate]/60;
         } else if ([ProgramBrain string:value endsWithAnyOfStringsIn:[NSArray arrayWithObjects:@"/s", @"/seconds", @"/second", nil]]) {
-            inBaseUnits=[ProgramBrain maybeAnalyzeInput:value]*60;
+            inBaseUnits=[ProgramBrain maybeAnalyzeInput:value delegate:delegate]*60;
         } else if ([ProgramBrain string:value endsWithAnyOfStringsIn:[NSArray arrayWithObjects:@"/day", @"days", @"d", nil]]) {
-            inBaseUnits=[ProgramBrain maybeAnalyzeInput:value]/24/60;
+            inBaseUnits=[ProgramBrain maybeAnalyzeInput:value delegate:delegate]/24/60;
         } else if ([ProgramBrain string:value endsWithAnyOfStringsIn:[NSArray arrayWithObjects:@"/week", @"/w", nil]]) {
-            inBaseUnits=[ProgramBrain maybeAnalyzeInput:value]/7/24/60;
+            inBaseUnits=[ProgramBrain maybeAnalyzeInput:value delegate:delegate]/7/24/60;
         } else if ([ProgramBrain string:value endsWithAnyOfStringsIn:[NSArray arrayWithObjects:@"/month", @"/mon", nil]]) {
-            inBaseUnits=[ProgramBrain maybeAnalyzeInput:value]/30/24/60;
+            inBaseUnits=[ProgramBrain maybeAnalyzeInput:value delegate:delegate]/30/24/60;
         } else if ([ProgramBrain string:value endsWithAnyOfStringsIn:[NSArray arrayWithObjects:@"/year", @"/y", nil]]) {
-            inBaseUnits=[ProgramBrain maybeAnalyzeInput:value]/365.25/24/60;
+            inBaseUnits=[ProgramBrain maybeAnalyzeInput:value delegate:delegate]/365.25/24/60;
         } else {
-            inBaseUnits=[ProgramBrain maybeAnalyzeInput:value];
+            inBaseUnits=[ProgramBrain maybeAnalyzeInput:value delegate:delegate];
         }
         
         if ([output isEqualToString:@"/m"]) {

@@ -81,6 +81,8 @@
 */
 @synthesize field;
 
+@synthesize calculateDelegate;
+
 // Implement viewDidLoad to do additional setup after loading the view, typically from a nib.
 - (void)viewDidLoad
 {
@@ -102,7 +104,7 @@
 }
 
 - (void)done {
-    double value = [ProgramBrain maybeAnalyzeInput:field.text];
+    double value = [ProgramBrain maybeAnalyzeInput:field.text delegate:self.calculateDelegate];
     [self.delegate returnedWithValue:value forIndexPath:self.edittingIndexPath];
 }
 

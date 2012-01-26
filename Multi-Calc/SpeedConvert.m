@@ -45,11 +45,11 @@
 
 - (void)compute
 {
-    self.miperhour = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0]];
-    self.kmperhour = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1]];
-    self.ftpersecond = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2]];
-    self.mpersecond = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3]];
-    self.knots = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4]];
+    self.miperhour = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
+    self.kmperhour = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
+    self.ftpersecond = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate];
+    self.mpersecond = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3] delegate:self.delegate];
+    self.knots = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate];
     
     if ((miperhour==NIL_VALUE)||(kmperhour==NIL_VALUE)||(ftpersecond==NIL_VALUE)||(mpersecond==NIL_VALUE)||(knots==NIL_VALUE)) {
         [self setOutputsToNil];

@@ -18,7 +18,7 @@
 
 
 
-@synthesize delegate;
+@synthesize delegate=_delegate;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -40,9 +40,11 @@
 
 #pragma mark - View lifecycle
 
+//@synthesize helpDelegate=_helpDelegate;
+
 -(UIWebView *)loadDocument:(NSString*)documentName inWebView:(UIWebView *)webView
 {
-    if ([(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate deviceSupportsBlocks]) {
+    if ([_delegate.delegate supportsBlocks]) {
         dispatch_queue_t helpLoader = dispatch_queue_create("Load Help Documents", NULL);
         [self.spinner startAnimating];
         dispatch_async(helpLoader, ^{

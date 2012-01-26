@@ -70,6 +70,7 @@
 }
 
 @property (retain) IBOutlet UIButton *storeButton;
+//@property (weak) id <ProgramBrainDelegateProtocol> calculateDelegate;
 
 - (BOOL)sameInputsOutputs;
 - (void)checkSameInputsOutputs;
@@ -192,7 +193,7 @@
 
 
 
-@property (retain) id <hasInputs> programBrain;
+@property (retain) ProgramBrain  <hasInputs> *programBrain;
 - (id)initWithProgramName:(NSString *)programName;
 
 @end

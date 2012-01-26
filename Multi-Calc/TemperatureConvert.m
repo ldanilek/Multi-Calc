@@ -41,9 +41,9 @@
 
 - (void)compute
 {
-    self.fahrenheit = [ProgramBrain analyzeConvert:[self.inputs objectAtIndex:0]];
-    self.celsius = [ProgramBrain analyzeConvert:[self.inputs objectAtIndex:1]];
-    self.kelvin = [ProgramBrain analyzeConvert:[self.inputs objectAtIndex:2]];
+    self.fahrenheit = [ProgramBrain analyzeConvert:[self.inputs objectAtIndex:0] delegate:self.delegate];
+    self.celsius = [ProgramBrain analyzeConvert:[self.inputs objectAtIndex:1] delegate:self.delegate];
+    self.kelvin = [ProgramBrain analyzeConvert:[self.inputs objectAtIndex:2] delegate:self.delegate];
     
     if (_kelvin<0) {
         [self.outputs replaceObjectAtIndex:0 withObject:@"Negative"];

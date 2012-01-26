@@ -8,13 +8,13 @@
 
 #import <UIKit/UIKit.h>
 #import "ProgramViewController.h"
-#import "CalculatorMenu.h"
+#import "MultiCalcProtocol.h"
 
 @interface ProgramList : UITableViewController
 
 @property BOOL basic;
 @property BOOL conversions;
-@property (nonatomic, retain) NSArray *programList;
-@property (retain) CalculatorMenu * delegate;
+@property (retain, nonatomic) NSArray *programList;
+@property (retain) id <MenuProtocol> delegate;
 
 @end
