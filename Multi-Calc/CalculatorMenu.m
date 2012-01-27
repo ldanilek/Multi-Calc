@@ -67,6 +67,25 @@
     if ([segue.identifier isEqualToString:@"Basic Calculator from Menu"]) {
         BasicViewController *basicViewController = segue.destinationViewController;
         basicViewController.delegate = (id <BasicCalculatorDelegateProtocol>)self;
+        [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)basicViewController];
+    } else if ([segue.identifier isEqualToString:@"Graphing Calculator"]) {
+        CalculatorViewController *grapher = segue.destinationViewController;
+        grapher.delegate=(id <CalculatorViewControllerDelegateProtocol, ProgramBrainDelegateProtocol>)self;
+        grapher.type=GraphingCalculatorTypeDefault;
+        [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)grapher];
+    } else if ([segue.identifier isEqualToString:@"Scientific Calculator"]) {
+        ScientificCalcController *scientific = segue.destinationViewController;
+        scientific.delegate = (id<MenuProtocol, ProgramBrainDelegateProtocol>)self;
+        [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)scientific];
+    } else if ([segue.identifier isEqualToString:@"Variables"]) {
+        UINavigationController *nav = segue.destinationViewController;
+        VariablesTableViewController *variables = [[nav viewControllers]objectAtIndex:0];
+        if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
+            [self setStarterVariables];
+        }
+        variables.variableDictionary=[self variables];
+        variables.delegate=(id <WorksWithVariables>)self;
+        [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)variables];
     }
 }
 

@@ -23,6 +23,7 @@
 
 @interface VariablesTableViewController : UITableViewController <EditVariableDelegateProtocol>
 
+- (IBAction)constantViewControllerAdd;
 @property (assign) id <WorksWithVariables> delegate;
 @property (retain) NSDictionary *variableDictionary;
 - (id)initWithVariables:(NSDictionary *)variables;

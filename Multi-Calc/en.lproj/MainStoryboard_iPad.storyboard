@@ -25,6 +25,9 @@
                                 <state key="highlighted">
                                     <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
+                                <connections>
+                                    <segue destination="Afw-O2-fjf" kind="modal" identifier="Graphing Calculator" modalTransitionStyle="flipHorizontal" id="l69-DC-owd"/>
+                                </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" id="ucv-VW-vr1">
                                 <rect key="frame" x="328" y="56" width="72" height="37"/>
@@ -93,6 +96,9 @@
                                 <state key="highlighted">
                                     <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
+                                <connections>
+                                    <segue destination="Xsr-wn-U7F" kind="modal" identifier="Scientific Calculator" modalTransitionStyle="flipHorizontal" id="CbN-cO-CoE"/>
+                                </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" id="OTd-AO-Kar">
                                 <rect key="frame" x="138" y="325" width="72" height="37"/>
@@ -106,6 +112,9 @@
                                 <state key="highlighted">
                                     <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
+                                <connections>
+                                    <segue destination="Ud8-BK-98k" kind="modal" identifier="Variables" id="EW5-JU-vID"/>
+                                </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" id="2Ak-TJ-6xn">
                                 <rect key="frame" x="328" y="219" width="72" height="37"/>
@@ -135,6 +144,100 @@
                     </connections>
                 </viewController>
             </objects>
+            <point key="canvasLocation" x="1455" y="13"/>
+        </scene>
+        <scene sceneID="JkA-eO-ZVE">
+            <objects>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="45o-8Z-a5a" userLabel="First Responder" sceneMemberID="firstResponder"/>
+                <viewController id="Afw-O2-fjf" customClass="CalculatorViewController" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="25E-01-wkM">
+                        <rect key="frame" x="0.0" y="20" width="768" height="1004"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
+                    </view>
+                </viewController>
+            </objects>
+            <point key="canvasLocation" x="3283" y="-2004"/>
+        </scene>
+        <scene sceneID="kLH-Fm-mxv">
+            <objects>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="22V-l0-v4M" userLabel="First Responder" sceneMemberID="firstResponder"/>
+                <viewController id="Xsr-wn-U7F" customClass="ScientificCalcController" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="vWG-Bi-636">
+                        <rect key="frame" x="0.0" y="20" width="768" height="1004"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
+                    </view>
+                </viewController>
+            </objects>
+            <point key="canvasLocation" x="3291" y="-845"/>
+        </scene>
+        <scene sceneID="E1R-lM-0MR">
+            <objects>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="VIG-3Z-lVh" userLabel="First Responder" sceneMemberID="firstResponder"/>
+                <tableViewController id="F7T-Ka-jzb" customClass="VariablesTableViewController" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="IZK-WJ-x46">
+                        <rect key="frame" x="0.0" y="64" width="768" height="916"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <prototypes>
+                            <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="VariableCells" id="PDH-V1-MFG">
+                                <rect key="frame" x="0.0" y="22" width="768" height="44"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                                    <rect key="frame" x="0.0" y="0.0" width="768" height="43"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                </view>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="F7T-Ka-jzb" id="DyZ-QR-YvI"/>
+                            <outlet property="delegate" destination="F7T-Ka-jzb" id="SHL-IU-l03"/>
+                        </connections>
+                    </tableView>
+                    <toolbarItems>
+                        <barButtonItem style="plain" systemItem="flexibleSpace" id="lVI-d5-4wD"/>
+                        <barButtonItem title="Constants" id="0W5-84-XQJ">
+                            <connections>
+                                <segue destination="eFW-Kg-Cpy" kind="push" id="LAD-h6-LFW"/>
+                            </connections>
+                        </barButtonItem>
+                    </toolbarItems>
+                    <navigationItem key="navigationItem" id="rhz-UZ-Rwb"/>
+                    <simulatedToolbarMetrics key="simulatedBottomBarMetrics"/>
+                </tableViewController>
+            </objects>
+            <point key="canvasLocation" x="4273" y="1477"/>
+        </scene>
+        <scene sceneID="fKb-1j-ZKo">
+            <objects>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="LGB-8a-8F0" userLabel="First Responder" sceneMemberID="firstResponder"/>
+                <tableViewController id="eFW-Kg-Cpy" customClass="ConstantsTableViewController" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="BEg-O8-HFw">
+                        <rect key="frame" x="0.0" y="64" width="768" height="916"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <prototypes>
+                            <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="Constant" id="rZW-e6-p2u">
+                                <rect key="frame" x="0.0" y="22" width="768" height="44"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                                    <rect key="frame" x="0.0" y="0.0" width="768" height="43"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                </view>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="eFW-Kg-Cpy" id="OSE-9E-90k"/>
+                            <outlet property="delegate" destination="eFW-Kg-Cpy" id="8GX-hE-t2L"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" id="lap-nQ-xa4"/>
+                </tableViewController>
+            </objects>
+            <point key="canvasLocation" x="5187" y="1477"/>
         </scene>
         <scene sceneID="fDI-BI-msf">
             <objects>
@@ -473,13 +576,35 @@
                         </subviews>
                         <color key="backgroundColor" red="0.52941179279999995" green="0.80784314869999996" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                     </view>
+                    <nil key="simulatedBottomBarMetrics"/>
                     <connections>
                         <outlet property="display" destination="fAC-oz-Thy" id="9KQ-6Q-UKv"/>
                         <outlet property="spinner" destination="Uri-qP-hFO" id="k2z-5g-MDa"/>
                     </connections>
                 </viewController>
             </objects>
-            <point key="canvasLocation" x="2542" y="536"/>
+            <point key="canvasLocation" x="3299" y="310"/>
+        </scene>
+        <scene sceneID="ohZ-Qj-Fa3">
+            <objects>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="cNg-UH-Onf" userLabel="First Responder" sceneMemberID="firstResponder"/>
+                <navigationController toolbarHidden="NO" id="Ud8-BK-98k" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="VhG-wz-hWQ">
+                        <rect key="frame" x="0.0" y="0.0" width="768" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <toolbar key="toolbar" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="iSn-dn-qxT">
+                        <rect key="frame" x="0.0" y="980" width="768" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </toolbar>
+                    <connections>
+                        <segue destination="F7T-Ka-jzb" kind="relationship" relationship="rootViewController" id="rjs-Qw-O5b"/>
+                    </connections>
+                </navigationController>
+            </objects>
+            <point key="canvasLocation" x="3299" y="1477"/>
         </scene>
     </scenes>
     <classes>
@@ -512,8 +637,52 @@
                 <relationship kind="outlet" name="variablesButton" candidateClass="UIButton"/>
             </relationships>
         </class>
+        <class className="CalculatorViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/CalculatorViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="digitPressed:" candidateClass="UIButton"/>
+                <relationship kind="action" name="modePressed:" candidateClass="UIButton"/>
+                <relationship kind="action" name="operationPressed:" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="answerKey" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="buttonScrollView" candidateClass="UIScrollView"/>
+                <relationship kind="outlet" name="display1" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="display2" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="display3" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="display4" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="display5" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="displayView" candidateClass="UIView"/>
+                <relationship kind="outlet" name="explanationLabel" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="graphView" candidateClass="GraphView"/>
+                <relationship kind="outlet" name="operationProgressBar" candidateClass="UIProgressView"/>
+                <relationship kind="outlet" name="spinner" candidateClass="UIActivityIndicatorView"/>
+                <relationship kind="outlet" name="tablesView" candidateClass="UITableView"/>
+            </relationships>
+        </class>
+        <class className="ConstantsTableViewController" superclassName="UITableViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/ConstantsTableViewController.h"/>
+        </class>
+        <class className="GraphView" superclassName="UIView">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/GraphView.h"/>
+        </class>
         <class className="LifeView" superclassName="UIView">
             <source key="sourceIdentifier" type="project" relativePath="./Classes/LifeView.h"/>
+        </class>
+        <class className="ScientificCalcController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/ScientificCalcController.h"/>
+            <relationships>
+                <relationship kind="action" name="digitPressed:" candidateClass="UIButton"/>
+                <relationship kind="action" name="modePressed:" candidateClass="UIButton"/>
+                <relationship kind="action" name="operationPressed:" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="display1" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="display2" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="spinner" candidateClass="UIActivityIndicatorView"/>
+            </relationships>
+        </class>
+        <class className="VariablesTableViewController" superclassName="UITableViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/VariablesTableViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="constantViewControllerAdd"/>
+            </relationships>
         </class>
     </classes>
     <simulatedMetricsContainer key="defaultSimulatedMetrics">

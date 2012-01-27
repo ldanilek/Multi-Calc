@@ -11,38 +11,7 @@
 
 
 @implementation VariablesTableViewController
-/*
-#define TUTORIALDONE @"VariableTableTutorialDone"
 
-- (UIView *)tutorialView
-{
-    UIView *tutorialView = nil;
-    
-    if (![[NSUserDefaults standardUserDefaults] valueForKey:TUTORIALDONE]) {
-        
-        CGRect rect = self.view.bounds;
-        rect.origin.x+=10;
-        rect.origin.y+=10;
-        rect.size.width-=20;
-        rect.size.height-=20;
-        tutorialView = [[UIView alloc] initWithFrame:rect];
-        rect.origin.x+=5;
-        rect.origin.y+=5;
-        rect.size.width-=10;
-        rect.size.height-=10;
-        
-        UITextView *textView = [[UITextView alloc] initWithFrame:rect];
-        textView.text = @"This is the menu. It is organized with generic calculators on top, organised by complexity, and specialized programs below, also organized by complexity. Tap to access a calculator.";
-        tutorialView.backgroundColor = [UIColor colorWithWhite:1 alpha:.4];
-        
-        [tutorialView addSubview:textView];
-        
-    }
-    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:TUTORIALDONE];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-    
-    return tutorialView;
-}*/
 
 - (void)editVariableController:(EditVariablesController *)evc changedVariable:(NSString *)variable toVariable:(NSString *)newVariable andValue:(double)value toValue:(double)newValue
 {
@@ -85,7 +54,7 @@
 
 #pragma mark - View lifecycle
 
-- (void)constantViewControllerAdd {
+- (IBAction)constantViewControllerAdd {
     ConstantsTableViewController *constantvc = [[ConstantsTableViewController alloc] init];
     constantvc.delegate = (id <VariablesProtocol>)self;
     constantvc.password=[self.delegate password];
@@ -101,13 +70,15 @@
     self.navigationItem.leftBarButtonItem = button;
     //[button release];
     [super viewDidLoad];
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPhone) {
+        UIButton *constants = [UIButton buttonWithType:UIButtonTypeRoundedRect];
+        constants.frame = CGRectMake(200, 430, 100, 40);
+        [constants setTitle:@"Constants" forState:UIControlStateNormal];
+        constants.titleLabel.font = [UIFont fontWithName:@"Marker Felt" size:24];
+        [constants addTarget:self action:@selector(constantViewControllerAdd) forControlEvents:UIControlEventTouchUpInside];
+        [self.navigationController.view addSubview:constants];
+    }
     
-    UIButton *constants = [UIButton buttonWithType:UIButtonTypeRoundedRect];
-    constants.frame = CGRectMake(200, 430, 100, 40);
-    [constants setTitle:@"Constants" forState:UIControlStateNormal];
-    constants.titleLabel.font = [UIFont fontWithName:@"Marker Felt" size:24];
-    [constants addTarget:self action:@selector(constantViewControllerAdd) forControlEvents:UIControlEventTouchUpInside];
-    [self.navigationController.view addSubview:constants];
     
     self.navigationController.navigationBar.barStyle=UIBarStyleBlack;
 
@@ -117,6 +88,17 @@
     // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
     self.title=@"Variables";
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAdd target:self action:@selector(newVariable)];
+}
+
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
+{
+    if ([segue.identifier isEqualToString:@"Constants"]) {
+        ConstantsTableViewController *constants = segue.destinationViewController;
+        constants.delegate = (id <VariablesProtocol>)self;
+        constants.password=[self.delegate password];
+        constants.constants = [self.delegate constants];
+        
+    }
 }
 
 - (void)newVariable
