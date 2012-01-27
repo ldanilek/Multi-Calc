@@ -348,20 +348,27 @@
         angleC2=[ProgramBrain round:angleC2 toDecimals:1];
     }
     
+    NSString *degreeString = @"°";
+    if ([self.delegate valueForSettingTitle:@"Radians"]) {
+        degreeString=@"";
+    }
+    
     NSString *output1 = [NSString stringWithFormat:@"%g", self.a];
     NSString *output2 = [NSString stringWithFormat:@"%g", self.b];
     NSString *output3 = [NSString stringWithFormat:@"%g", self.c];
-    NSString *output4 = [NSString stringWithFormat:@"%g", self.angleA];
-    NSString *output5 = [NSString stringWithFormat:@"%g", self.angleB];
-    NSString *output6 = [NSString stringWithFormat:@"%g", self.angleC];
+    NSString *output4 = [NSString stringWithFormat:@"%g%@", self.angleA, degreeString];
+    NSString *output5 = [NSString stringWithFormat:@"%g%@", self.angleB, degreeString];
+    NSString *output6 = [NSString stringWithFormat:@"%g%@", self.angleC, degreeString];
+    
+  
     
     if (ambiguous) {
         output1 = [output1 stringByAppendingFormat:@" or %g", a2];
         output2 = [output2 stringByAppendingFormat:@" or %g", b2];
         output3 = [output3 stringByAppendingFormat:@" or %g", c2];
-        output4 = [output4 stringByAppendingFormat:@" or %g", angleA2];
-        output5 = [output5 stringByAppendingFormat:@" or %g", angleB2];
-        output6 = [output6 stringByAppendingFormat:@" or %g", angleC2];
+        output4 = [output4 stringByAppendingFormat:@" or %g%@", angleA2, degreeString];
+        output5 = [output5 stringByAppendingFormat:@" or %g%@", angleB2, degreeString];
+        output6 = [output6 stringByAppendingFormat:@" or %g%@", angleC2, degreeString];
     }
     
     if (inequality && angleLimits) {
@@ -384,6 +391,10 @@
         formula = [@" Not Possible. Input different values and try again.  " stringByAppendingString:self.formula];
     }
     
+}
+
+- (NSString *)description {
+    return [NSString stringWithFormat:@"Program %@ with Inputs:%@ Ouputs:%@ UserInfo:%@", self.name, self.inputs, self.outputs, self.formula];
 }
 
 @synthesize inputs, outputs;
