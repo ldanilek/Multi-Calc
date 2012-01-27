@@ -327,6 +327,7 @@
 - (void)compute
 {
     if (!shouldAutoUpdate) [spinner startAnimating];//start spinning
+    UITextField *editting = self.firstResponding;
     if ((self.convert)) {
         if ((self.programBrain.onlyOneInput)) {
             
@@ -475,83 +476,83 @@
             dispatch_async(dispatch_get_main_queue(), ^{//UI in main thread
                 if (self.output1.hidden == NO){
                     self.output1.text = [self analyzeOutput:0];
-                    if (completeOthers) self.input1.text = [self analyzeOutput:0];
+                    if (completeOthers&&![editting isEqual:self.input1]) self.input1.text = [self analyzeOutput:0];
                 }
                 if (self.output2.hidden == NO){
                     self.output2.text = [self analyzeOutput:1];
-                    if (completeOthers) self.input2.text = [self analyzeOutput:1];
+                    if (completeOthers&&![editting isEqual:self.input2]) self.input2.text = [self analyzeOutput:1];
                 }
                 if (self.output3.hidden == NO){
                     self.output3.text = [self analyzeOutput:2];
-                    if (completeOthers) self.input3.text = [self analyzeOutput:2];
+                    if (completeOthers&&![editting isEqual:self.input3]) self.input3.text = [self analyzeOutput:2];
                 }
                 if (self.output4.hidden == NO){
                     self.output4.text = [self analyzeOutput:3];
-                    if (completeOthers) self.input4.text = [self analyzeOutput:3];
+                    if (completeOthers&&![editting isEqual:self.input4]) self.input4.text = [self analyzeOutput:3];
                 }
                 if (self.output5.hidden == NO){
                     self.output5.text = [self analyzeOutput:4];
-                    if (completeOthers) self.input5.text = [self analyzeOutput:4];
+                    if (completeOthers&&![editting isEqual:self.input5]) self.input5.text = [self analyzeOutput:4];
                 }
                 if (self.output6.hidden == NO){
                     self.output6.text = [self analyzeOutput:5];
-                    if (completeOthers) self.input6.text = [self analyzeOutput:5];
+                    if (completeOthers&&![editting isEqual:self.input6]) self.input6.text = [self analyzeOutput:5];
                 }
                 if (self.output7.hidden == NO){
                     self.output7.text = [self analyzeOutput:6];
-                    if (completeOthers) self.input7.text = [self analyzeOutput:6];
+                    if (completeOthers&&![editting isEqual:self.input7]) self.input7.text = [self analyzeOutput:6];
                 }
                 if (self.output8.hidden == NO){
                     self.output8.text = [self analyzeOutput:7];
-                    if (completeOthers) self.input8.text = [self analyzeOutput:7];
+                    if (completeOthers&&![editting isEqual:self.input8]) self.input8.text = [self analyzeOutput:7];
                 }
                 if (self.output9.hidden == NO){
                     self.output9.text = [self analyzeOutput:8];
-                    if (completeOthers) self.input9.text = [self analyzeOutput:8];
+                    if (completeOthers&&![editting isEqual:self.input9]) self.input9.text = [self analyzeOutput:8];
                 }
                 if (self.output10.hidden == NO){
                     self.output10.text = [self analyzeOutput:9];
-                    if (completeOthers) self.input10.text = [self analyzeOutput:9];
+                    if (completeOthers&&![editting isEqual:self.input10]) self.input10.text = [self analyzeOutput:9];
                 }
                 if (self.output11.hidden == NO){
                     self.output11.text = [self analyzeOutput:10];
-                    if (completeOthers) self.input11.text = [self analyzeOutput:10];
+                    if (completeOthers&&![editting isEqual:self.input11]) self.input11.text = [self analyzeOutput:10];
                 }
                 if (self.output12.hidden == NO){
                     self.output12.text = [self analyzeOutput:11];
-                    if (completeOthers) self.input12.text = [self analyzeOutput:11];
+                    if (completeOthers&&![editting isEqual:self.input12]) self.input12.text = [self analyzeOutput:11];
                 }
                 if (self.output13.hidden == NO){
                     self.output13.text = [self analyzeOutput:12];
-                    if (completeOthers) self.input13.text = [self analyzeOutput:12];
+                    if (completeOthers&&![editting isEqual:self.input13]) self.input13.text = [self analyzeOutput:12];
                 }
                 if (self.output14.hidden == NO){
                     self.output14.text = [self analyzeOutput:13];
-                    if (completeOthers) self.input14.text = [self analyzeOutput:13];
+                    if (completeOthers&&![editting isEqual:self.input14]) self.input14.text = [self analyzeOutput:13];
                 }
                 if (self.output15.hidden == NO){
                     self.output15.text = [self analyzeOutput:14];
-                    if (completeOthers) self.input15.text = [self analyzeOutput:14];
+                    if (completeOthers&&![editting isEqual:self.input15]) self.input15.text = [self analyzeOutput:14];
                 }
                 if (self.output16.hidden == NO){
                     self.output16.text = [self analyzeOutput:15];
-                    if (completeOthers) self.input16.text = [self analyzeOutput:15];
+                    if (completeOthers&&![editting isEqual:self.input16]) self.input16.text = [self analyzeOutput:15];
                 }
                 if (self.output17.hidden == NO){
                     self.output17.text = [self analyzeOutput:16];
-                    if (completeOthers) self.input17.text = [self analyzeOutput:16];
+                    if (completeOthers&&![editting isEqual:self.input17]) self.input17.text = [self analyzeOutput:16];
                 }
                 if (self.output18.hidden == NO){
                     self.output18.text = [self analyzeOutput:17];
-                    if (completeOthers) self.input18.text = [self analyzeOutput:17];
+                    if (completeOthers&&![editting isEqual:self.input18]) self.input18.text = [self analyzeOutput:17];
                 }
                 if (self.output19.hidden == NO){
                     self.output19.text = [self analyzeOutput:18];
-                    if (completeOthers) self.input19.text = [self analyzeOutput:18];
+                    if (completeOthers&&![editting isEqual:self.input19]) self.input19.text = [self analyzeOutput:18];
                 }
                 if (self.output20.hidden == NO){
                     self.output20.text = [self analyzeOutput:19];
-                    if (completeOthers) self.input20.text = [self analyzeOutput:19];
+                    if (completeOthers&&![editting isEqual:self.input20]) self.input20.text = [self analyzeOutput:19];
                 }
                 self.formulaDisplay.text = self.programBrain.formula;
                 self.title = self.programBrain.name;
@@ -563,83 +564,83 @@
         [self.programBrain compute];
         if (self.output1.hidden == NO){
             self.output1.text = [self analyzeOutput:0];
-            if (completeOthers) self.input1.text = [self analyzeOutput:0];
+            if (completeOthers&&![editting isEqual:self.input1]) self.input1.text = [self analyzeOutput:0];
         }
         if (self.output2.hidden == NO){
             self.output2.text = [self analyzeOutput:1];
-            if (completeOthers) self.input2.text = [self analyzeOutput:1];
+            if (completeOthers&&![editting isEqual:self.input2]) self.input2.text = [self analyzeOutput:1];
         }
         if (self.output3.hidden == NO){
             self.output3.text = [self analyzeOutput:2];
-            if (completeOthers) self.input3.text = [self analyzeOutput:2];
+            if (completeOthers&&![editting isEqual:self.input3]) self.input3.text = [self analyzeOutput:2];
         }
         if (self.output4.hidden == NO){
             self.output4.text = [self analyzeOutput:3];
-            if (completeOthers) self.input4.text = [self analyzeOutput:3];
+            if (completeOthers&&![editting isEqual:self.input4]) self.input4.text = [self analyzeOutput:3];
         }
         if (self.output5.hidden == NO){
             self.output5.text = [self analyzeOutput:4];
-            if (completeOthers) self.input5.text = [self analyzeOutput:4];
+            if (completeOthers&&![editting isEqual:self.input5]) self.input5.text = [self analyzeOutput:4];
         }
         if (self.output6.hidden == NO){
             self.output6.text = [self analyzeOutput:5];
-            if (completeOthers) self.input6.text = [self analyzeOutput:5];
+            if (completeOthers&&![editting isEqual:self.input6]) self.input6.text = [self analyzeOutput:5];
         }
         if (self.output7.hidden == NO){
             self.output7.text = [self analyzeOutput:6];
-            if (completeOthers) self.input7.text = [self analyzeOutput:6];
+            if (completeOthers&&![editting isEqual:self.input7]) self.input7.text = [self analyzeOutput:6];
         }
         if (self.output8.hidden == NO){
             self.output8.text = [self analyzeOutput:7];
-            if (completeOthers) self.input8.text = [self analyzeOutput:7];
+            if (completeOthers&&![editting isEqual:self.input8]) self.input8.text = [self analyzeOutput:7];
         }
         if (self.output9.hidden == NO){
             self.output9.text = [self analyzeOutput:8];
-            if (completeOthers) self.input9.text = [self analyzeOutput:8];
+            if (completeOthers&&![editting isEqual:self.input9]) self.input9.text = [self analyzeOutput:8];
         }
         if (self.output10.hidden == NO){
             self.output10.text = [self analyzeOutput:9];
-            if (completeOthers) self.input10.text = [self analyzeOutput:9];
+            if (completeOthers&&![editting isEqual:self.input10]) self.input10.text = [self analyzeOutput:9];
         }
         if (self.output11.hidden == NO){
             self.output11.text = [self analyzeOutput:10];
-            if (completeOthers) self.input11.text = [self analyzeOutput:10];
+            if (completeOthers&&![editting isEqual:self.input11]) self.input11.text = [self analyzeOutput:10];
         }
         if (self.output12.hidden == NO){
             self.output12.text = [self analyzeOutput:11];
-            if (completeOthers) self.input12.text = [self analyzeOutput:11];
+            if (completeOthers&&![editting isEqual:self.input12]) self.input12.text = [self analyzeOutput:11];
         }
         if (self.output13.hidden == NO){
             self.output13.text = [self analyzeOutput:12];
-            if (completeOthers) self.input13.text = [self analyzeOutput:12];
+            if (completeOthers&&![editting isEqual:self.input13]) self.input13.text = [self analyzeOutput:12];
         }
         if (self.output14.hidden == NO){
             self.output14.text = [self analyzeOutput:13];
-            if (completeOthers) self.input14.text = [self analyzeOutput:13];
+            if (completeOthers&&![editting isEqual:self.input14]) self.input14.text = [self analyzeOutput:13];
         }
         if (self.output15.hidden == NO){
             self.output15.text = [self analyzeOutput:14];
-            if (completeOthers) self.input15.text = [self analyzeOutput:14];
+            if (completeOthers&&![editting isEqual:self.input15]) self.input15.text = [self analyzeOutput:14];
         }
         if (self.output16.hidden == NO){
             self.output16.text = [self analyzeOutput:15];
-            if (completeOthers) self.input16.text = [self analyzeOutput:15];
+            if (completeOthers&&![editting isEqual:self.input16]) self.input16.text = [self analyzeOutput:15];
         }
         if (self.output17.hidden == NO){
             self.output17.text = [self analyzeOutput:16];
-            if (completeOthers) self.input17.text = [self analyzeOutput:16];
+            if (completeOthers&&![editting isEqual:self.input17]) self.input17.text = [self analyzeOutput:16];
         }
         if (self.output18.hidden == NO){
             self.output18.text = [self analyzeOutput:17];
-            if (completeOthers) self.input18.text = [self analyzeOutput:17];
+            if (completeOthers&&![editting isEqual:self.input18]) self.input18.text = [self analyzeOutput:17];
         }
         if (self.output19.hidden == NO){
             self.output19.text = [self analyzeOutput:18];
-            if (completeOthers) self.input19.text = [self analyzeOutput:18];
+            if (completeOthers&&![editting isEqual:self.input19]) self.input19.text = [self analyzeOutput:18];
         }
         if (self.output20.hidden == NO){
             self.output20.text = [self analyzeOutput:19];
-            if (completeOthers) self.input20.text = [self analyzeOutput:19];
+            if (completeOthers&&![editting isEqual:self.input20]) self.input20.text = [self analyzeOutput:19];
         }
         self.formulaDisplay.text = self.programBrain.formula;
         self.title = self.programBrain.name;
