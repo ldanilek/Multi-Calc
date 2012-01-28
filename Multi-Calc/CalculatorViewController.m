@@ -473,11 +473,6 @@
     [self performSelector:@selector(blinkCursor:) withObject:nil afterDelay:CURSOR_BLINK_TIME];
     self.brain.parametric = [self.delegate valueForSettingTitle:@"Parametric"];
     self.brain.polar = [self.delegate valueForSettingTitle:@"Polar"];
-    //self.graphView.xMin = [self.delegate valueForSettingTitle:@"Min X Data"];
-    //self.graphView.xMax = [self.delegate valueForSettingTitle:@"Max X Data"];
-    //self.graphView.yMin = [self.delegate valueForSettingTitle:@"Min Y Data"];
-    //self.graphView.yMax = [self.delegate valueForSettingTitle:@"Max Y Data"];
-    //self.graphView.xStep= [self.delegate valueForSettingTitle:@"X Step"];
     self.graphView.tStep= [self.delegate valueForSettingTitle:@"T Increment"];
     self.graphView.tMin = [self.delegate valueForSettingTitle:@"T Min"];
     self.graphView.tMax = [self.delegate valueForSettingTitle:@"T Max"];
@@ -490,9 +485,8 @@
     
     
     if (![[NSUserDefaults standardUserDefaults] boolForKey:@"Has Started Grapher Up Before"]) {
-        UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Tips" message:@"Scroll the keypad to see more possibilities. Scroll and zoom graph. Shake for settings, and adjust quality and graphing speed by changing graph display x-step." delegate:self cancelButtonTitle:@"Later" otherButtonTitles:@"Ok", nil];
+        UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Tips" message:@"Scroll the keypad to see more possibilities. Scroll and zoom graph (may be slow) and shake for settings." delegate:self cancelButtonTitle:@"Later" otherButtonTitles:@"Ok", nil];
         [alertView show];
-        //[alertView release];
     }
     [self.buttonScrollView flashScrollIndicators];
 }

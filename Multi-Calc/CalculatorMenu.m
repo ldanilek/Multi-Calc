@@ -760,9 +760,6 @@
     } else if ([title isEqualToString:@"Basic Auto-Calculate"]) {
         setting.value=NO;
         setting.type=YesNO;
-    } else if ([title isEqualToString:@"Convert Auto-Calculate"]) {
-        setting.value=YES;
-        setting.type=YesNO;
     } else if ([title isEqualToString:@"Advanced Auto-Calculate"]) {
         setting.value=NO;
         setting.type=YesNO;
@@ -820,14 +817,22 @@
     } else if ([title isEqualToString:@"Line Thickness"]) {
         setting.value=2;
         setting.type=Number;
+    } else if ([title isEqualToString:@"Enable for Graph"]) {
+        setting.value=NO;
+        setting.type=YesNO;
+    } else if ([title isEqualToString:@"X Scale"]) {
+        setting.value=1;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"Y Scale"]) {
+        setting.value=1;
+        setting.type=Number;
     }
     [[NSUserDefaults standardUserDefaults] setObject:[self arrayFromSetting:setting] forKey:title];
-    //[setting release];
 }
 
 + (NSArray *)settingTitles
 {
-    return [NSArray arrayWithObjects:@"X Minimum", @"X Maximum", @"Y Minimum", @"Y Maximum", @"X Step", @"Function", @"Parametric", @"Polar", @"Radians", @"Metric", @"Constants Enabled", @"Variables Enabled", @"Secrets Enabled", @"Table Increment", @"Table Maximum", @"Table Minimum", @"Basic Auto-Calculate", @"Convert Auto-Calculate", @"Advanced Auto-Calculate", @"Min X Data", @"Max X Data", @"Min Y Data", @"Max Y Data", @"Scrolling Enabled", @"Round Decimal Place", @"Decimal Place Value", @"T Min", @"T Max", @"T Increment", @"Axes", @"Tick Marks", @"Y Tick Mark Increments", @"X Tick Mark Increments", @"Min θ", @"Max θ", @"θ Increment", @"Line Thickness", nil];
+    return [NSArray arrayWithObjects:@"Function", @"Parametric", @"Polar", @"Radians", @"Metric", @"Constants Enabled", @"Variables Enabled", @"Secrets Enabled", @"Table Increment", @"Table Maximum", @"Table Minimum", @"Basic Auto-Calculate", @"Advanced Auto-Calculate", @"Round Decimal Place", @"Decimal Place Value", @"T Min", @"T Max", @"T Increment", @"Axes", @"Tick Marks", @"Y Tick Mark Increments", @"X Tick Mark Increments", @"Min θ", @"Max θ", @"θ Increment", @"Line Thickness", @"Enable for Graph", @"X Scale", @"Y Scale", nil];
 }
 
 - (Setting *)settingForTitle:(NSString *)title

@@ -51,9 +51,9 @@
 - (NSDictionary *)settingNamesForGroup:(NSString *)group//array of settings
 {
     if ([group isEqualToString:@"Display"]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"X Step", @"T Increment", @"θ Increment", nil], @"Precision", [NSArray arrayWithObjects:@"Scrolling Enabled", nil], @"Scrolling", [NSArray arrayWithObjects:@"Axes", @"Tick Marks", @"X Tick Mark Increments", @"Y Tick Mark Increments",/* @"Tick Mark Width",*/ nil], @"Axes", [NSArray arrayWithObjects:@"Line Thickness", nil], @"Lines", nil];
+        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects: @"T Increment", @"θ Increment", nil], @"Precision", [NSArray arrayWithObjects:@"Axes", @"Tick Marks", @"X Tick Mark Increments", @"Y Tick Mark Increments", nil], @"Axes", [NSArray arrayWithObjects:@"Line Thickness", nil], @"Lines", [NSArray arrayWithObjects:@"X Scale", @"Y Scale", nil], @"Size", nil];
     } else if ([group isEqualToString:GRAPH_VIEW_NAME]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"X Minimum", @"X Maximum", @"Y Minimum", @"Y Maximum", nil], @"Limits", [NSArray arrayWithObjects:@"Min X Data", @"Max X Data", @"Min Y Data", @"Max Y Data", nil], @"Load Limits (scrollable)", [NSArray arrayWithObjects:@"T Min", @"T Max", nil], @"Parametric", [NSArray arrayWithObjects:@"Min θ", @"Max θ", nil], @"Polar", nil];
+        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"T Min", @"T Max", nil], @"Parametric", [NSArray arrayWithObjects:@"Min θ", @"Max θ", nil], @"Polar", nil];
     } else if ([group isEqualToString:@"Y ="]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Function", @"Parametric", @"Polar", nil], @"Input type", nil];
     } else if ([group isEqualToString:@"Units"]) {
@@ -67,7 +67,7 @@
     } else if ([group isEqualToString:@"Basic"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Basic Auto-Calculate", nil], @"Auto-Calculate", nil];
     } else if ([group isEqualToString:@"Conversion"]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Convert Auto-Calculate", nil], @"Auto-Calculate", nil];
+        return [NSDictionary dictionaryWithObjectsAndKeys:nil];
     } else if ([group isEqualToString:@"Advanced"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Advanced Auto-Calculate", nil], @"Auto-Calculate", nil];
     } else {

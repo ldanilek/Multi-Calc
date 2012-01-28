@@ -40,21 +40,27 @@
         distanceY = fabs(firstFingerLocation.y-secondFingerLocation.y);
     } else if ((pinch.state==UIGestureRecognizerStateChanged)||(pinch.state==UIGestureRecognizerStateEnded)) {
         pointToScaleAround=[pinch locationInView:self];
-        //float scale = pinch.scale;
-        CGPoint currentFirstFingerLocation = [pinch locationOfTouch:0 inView:self];
-        CGPoint currentSecondFingerLocation = [pinch locationOfTouch:1 inView:self];
-        float newDistanceX = fabs(currentFirstFingerLocation.x - currentSecondFingerLocation.x);
-        float newDistanceY = fabs(currentFirstFingerLocation.y - currentSecondFingerLocation.y);
-        
-        double newXScale = newDistanceX/distanceX;
-        double newYScale = newDistanceY/distanceY;
-        
-        self.xScale*=newXScale;
-        self.yScale*=newYScale;
-        
-        distanceX=newDistanceX;
-        distanceY=newDistanceY;
-        
+        CGPoint currentFirstFingerLocation;
+        CGPoint currentSecondFingerLocation;
+        if (pinch.numberOfTouches>=1) currentFirstFingerLocation = [pinch locationOfTouch:0 inView:self];
+        if (pinch.numberOfTouches>=2) currentSecondFingerLocation = [pinch locationOfTouch:1 inView:self];
+        if (!currentFirstFingerLocation.x||!currentSecondFingerLocation.x) {
+            float scale = pinch.scale;
+            self.xScale*=scale;
+            self.yScale*=scale;
+        } else {
+            float newDistanceX = fabs(currentFirstFingerLocation.x - currentSecondFingerLocation.x);
+            float newDistanceY = fabs(currentFirstFingerLocation.y - currentSecondFingerLocation.y);
+            
+            double newXScale = newDistanceX/distanceX;
+            double newYScale = newDistanceY/distanceY;
+            
+            self.xScale*=newXScale;
+            self.yScale*=newYScale;
+            
+            distanceX=newDistanceX;
+            distanceY=newDistanceY;
+        }
         [pinch setScale:1];
     }
 }
@@ -362,8 +368,6 @@
     if (values.count) {
         double yValue = [[values objectForKey:[NSNumber numberWithDouble:_xMin]] doubleValue];
         CGContextMoveToPoint(context, [self xInBoundsFromGraphX:_xMin], [self yInBoundsFromGraphY:yValue]);
-        //int index = 0;
-        //maxIndex = (xMax-xMin)/xStep;
         for (double x=_xMin; x<=(_xMax+_xStep); x+=_xStep) {
             double previousYValue=yValue;
             NSNumber *yValueNumber =[values objectForKey:[NSNumber numberWithDouble:[ProgramBrain round:x toDecimals:3]]];
