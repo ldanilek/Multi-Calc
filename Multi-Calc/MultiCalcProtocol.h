@@ -87,6 +87,9 @@ typedef enum {
 - (double)function:(int)function forX:(double)x;
 - (void)computeFunction:(int)function starting:(double)min ending:(double)max step:(double)xStep;
 - (id)functionValues:(int)function;
+@property (retain, nonatomic) NSMutableArray *parametricValues;
+@property (retain, nonatomic) NSMutableArray *functionValues;//only function, not para or polar
+@property (retain, nonatomic) NSMutableArray *polarValues;
 - (void)functionIsMissing:(int)function xValue:(double)x;
 @property (weak) id <ProgramBrainDelegateProtocol> delegate;
 

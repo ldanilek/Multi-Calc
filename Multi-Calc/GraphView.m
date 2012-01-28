@@ -29,25 +29,75 @@
     }
 }
 
+
+
 - (void)zoom:(UIPinchGestureRecognizer *)pinch
 {
-    if ((pinch.state==UIGestureRecognizerStateChanged)||(pinch.state==UIGestureRecognizerStateEnded)) {
-        float scale = pinch.scale;
-        self.scale*=scale;
+    if (pinch.state==UIGestureRecognizerStateBegan) {
+        CGPoint firstFingerLocation = [pinch locationOfTouch:0 inView:self];
+        CGPoint secondFingerLocation = [pinch locationOfTouch:1 inView:self];
+        distanceX = fabs(firstFingerLocation.x-secondFingerLocation.x);
+        distanceY = fabs(firstFingerLocation.y-secondFingerLocation.y);
+    } else if ((pinch.state==UIGestureRecognizerStateChanged)||(pinch.state==UIGestureRecognizerStateEnded)) {
+        pointToScaleAround=[pinch locationInView:self];
+        //float scale = pinch.scale;
+        CGPoint currentFirstFingerLocation = [pinch locationOfTouch:0 inView:self];
+        CGPoint currentSecondFingerLocation = [pinch locationOfTouch:1 inView:self];
+        float newDistanceX = fabs(currentFirstFingerLocation.x - currentSecondFingerLocation.x);
+        float newDistanceY = fabs(currentFirstFingerLocation.y - currentSecondFingerLocation.y);
+        
+        double newXScale = newDistanceX/distanceX;
+        double newYScale = newDistanceY/distanceY;
+        
+        self.xScale*=newXScale;
+        self.yScale*=newYScale;
+        
+        distanceX=newDistanceX;
+        distanceY=newDistanceY;
+        
         [pinch setScale:1];
     }
 }
 
 @synthesize graphOrigin=_graphOrigin;
-@synthesize scale=_scale;
+@synthesize xScale=_xScale;
+@synthesize yScale=_yScale;
 
-- (void)setScale:(double)scale
+- (void)scaleXAroundPointToScale:(double)scale {
+    float difference = _graphOrigin.x - pointToScaleAround.x;
+    float timesScale = difference*(scale/_xScale);
+    float newX = pointToScaleAround.x + timesScale;
+    _graphOrigin.x = newX;
+}
+
+- (void)scaleYAroundPointToScale:(double)scale {
+    float difference = _graphOrigin.y - pointToScaleAround.y;
+    float timesScale = difference*(scale/_yScale);
+    float newY = pointToScaleAround.y + timesScale;
+    _graphOrigin.y = newY;
+}
+
+- (void)setXScale:(double)scale
 {
     if (scale==0) {
         scale=1;
     }
-    if (scale!=_scale) {
-        _scale=scale;
+    if (scale!=_xScale) {
+        [self scaleXAroundPointToScale:scale];
+        _xScale=scale;
+        [self recalcDrawingValues];
+        [self setNeedsDisplay];
+    }
+}
+
+- (void)setYScale:(double)scale
+{
+    if (scale==0) {
+        scale=1;
+    }
+    if (scale!=_yScale) {
+        [self scaleYAroundPointToScale:scale];
+        _yScale=scale;
         [self recalcDrawingValues];
         [self setNeedsDisplay];
     }
@@ -64,7 +114,8 @@
 
 - (id)initWithCoder:(NSCoder *)aDecoder {
     self = [super initWithCoder:aDecoder];
-    _scale=1;
+    _xScale=1;
+    _yScale=1;
     _graphOrigin=CGPointMake(self.bounds.size.width/2, self.bounds.size.height/2);
     [self recalcDrawingValues];
     return self;
@@ -98,10 +149,10 @@
 @synthesize xStep=_xStep;
 
 - (void)recalcDrawingValues{
-    _conversionFactorGraphUnitsXPerBoundUnit= (10/_scale) / self.bounds.size.width;
-    _conversionFactorGraphUnitsYPerBoundUnit= (10/_scale) / self.bounds.size.height;
-    _conversionFactorBoundUnitsPerGraphUnitX = self.bounds.size.width/(10/_scale);
-    _conversionFactorBoundUnitsPerGraphUnitY = self.bounds.size.height/(10/_scale);
+    _conversionFactorGraphUnitsXPerBoundUnit= (10/_xScale) / self.bounds.size.width;
+    _conversionFactorGraphUnitsYPerBoundUnit= (10/_yScale) / self.bounds.size.height;
+    _conversionFactorBoundUnitsPerGraphUnitX = self.bounds.size.width/(10/_xScale);
+    _conversionFactorBoundUnitsPerGraphUnitY = self.bounds.size.height/(10/_yScale);
     
     float originXDistance = _graphOrigin.x;
     _xMin= -1*originXDistance*_conversionFactorGraphUnitsXPerBoundUnit;

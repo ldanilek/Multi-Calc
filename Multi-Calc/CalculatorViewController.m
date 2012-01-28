@@ -415,14 +415,19 @@
                 [ProgramBrain sendMessage:@"GraphAnalyzeDone"];
             }
         } else if (parametric) {
+            double tMin = [self.delegate valueForSettingTitle:@"T Min"];
+            double tMax = [self.delegate valueForSettingTitle:@"T Max"];
+            double tIncrement = [self.delegate valueForSettingTitle:@"T Increment"];
             for (int n=1; n<=[self.brain usefulFunctions]; n++) {
-                [self.brain computeFunction:n starting:[self.delegate valueForSettingTitle:@"T Min"] ending:[self.delegate valueForSettingTitle:@"T Max"] step:[self.delegate valueForSettingTitle:@"T Increment"]];
+                [self.brain compute:n starting:tMin ending:tMax step:tIncrement];
                 [ProgramBrain sendMessage:@"GraphAnalyzeDone"];
             }
-            //[self.brain computeFunction:5 starting:[self.delegate valueForSettingTitle:@"T Min"] ending:[self.delegate valueForSettingTitle:@"T Max"] step:[self.delegate valueForSettingTitle:@"T Increment"]];
         } else if (polar) {
+            double min= [self.delegate valueForSettingTitle:@"Min θ"];
+            double max = [self.delegate valueForSettingTitle:@"Max θ"];
+            double increment = [self.delegate valueForSettingTitle:@"θ Increment"];
             for (int n=1; n<=[self.brain usefulFunctions]; n++) {
-                [self.brain computeFunction:n starting:[self.delegate valueForSettingTitle:@"Min θ"] ending:[self.delegate valueForSettingTitle:@"Max θ"] step:[self.delegate valueForSettingTitle:@"θ Increment"]];
+                [self.brain compute:n starting:min ending:max step:increment];
                 [ProgramBrain sendMessage:@"GraphAnalyzeDone"];
             }
         }

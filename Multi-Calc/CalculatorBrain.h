@@ -33,6 +33,7 @@
 @property unsigned int tableFunction;
 @property BOOL parametric;
 @property BOOL polar;
+- (void)compute:(int)function starting:(double)min ending:(double)max step:(double)xStep;
 
 
 @end

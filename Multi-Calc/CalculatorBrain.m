@@ -58,8 +58,11 @@
 
 - (id)functionValues:(int)function//NSMutableArray or NSMutableDictionary
 {
-    if (_parametric) return [self.parametricValues objectAtIndex:(function-1)];
-    if (_polar) return [self.polarValues objectAtIndex:(function-1)];
+    if (_parametric) {
+        return [self.parametricValues objectAtIndex:(function-1)];
+    } else if (_polar) {
+        return [self.polarValues objectAtIndex:(function-1)];
+    }
     return [self.functionValues objectAtIndex:(function-1)];
 }
 
