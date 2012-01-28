@@ -16,6 +16,7 @@
 
 @property (weak) id <ProgramBrainDelegateProtocol> delegate;
 
++ (double)analyzeFunction:(NSString *)input delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 + (int)occurancesOfString:(NSString *)subString inString:(NSString *)superString;
 + (NSString *)decodeCode:(NSString *)code withCodeType:(CodeType)type variation:(int)variation;
 + (NSString *)codeClearText:(NSString *)clearText withCodeType:(CodeType)type variation:(int)variation;

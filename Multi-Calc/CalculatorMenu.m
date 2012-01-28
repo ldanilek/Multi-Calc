@@ -26,14 +26,16 @@
 
 @implementation CalculatorMenu
 
-#define SHAKE 1.1
+- (double)sensitivity {
+    return [self valueForSettingTitle:@"Shake Sensitivity"];
+}
 
 @synthesize lastAcceleration=_lastAcceleration;
 
 - (void) accelerometer:(UIAccelerometer *)accelerometer didAccelerate:(UIAcceleration *)acceleration {
     
     if (self.lastAcceleration) {
-        if (!histeresisExcited && L0AccelerationIsShaking(self.lastAcceleration, acceleration, SHAKE)) {
+        if (!histeresisExcited && L0AccelerationIsShaking(self.lastAcceleration, acceleration, [self sensitivity])) {
             histeresisExcited = YES;
             
             /* SHAKE DETECTED. DO HERE WHAT I WANT. */
@@ -826,13 +828,19 @@
     } else if ([title isEqualToString:@"Y Scale"]) {
         setting.value=1;
         setting.type=Number;
+    } else if ([title isEqualToString:@"Shake for Settings"]) {
+        setting.value=NO;
+        setting.type=YesNO;
+    } else if ([title isEqualToString:@"Shake Sensitivity"]) {
+        setting.value=1.7;
+        setting.type=Number;
     }
     [[NSUserDefaults standardUserDefaults] setObject:[self arrayFromSetting:setting] forKey:title];
 }
 
 + (NSArray *)settingTitles
 {
-    return [NSArray arrayWithObjects:@"Function", @"Parametric", @"Polar", @"Radians", @"Metric", @"Constants Enabled", @"Variables Enabled", @"Secrets Enabled", @"Table Increment", @"Table Maximum", @"Table Minimum", @"Basic Auto-Calculate", @"Advanced Auto-Calculate", @"Round Decimal Place", @"Decimal Place Value", @"T Min", @"T Max", @"T Increment", @"Axes", @"Tick Marks", @"Y Tick Mark Increments", @"X Tick Mark Increments", @"Min θ", @"Max θ", @"θ Increment", @"Line Thickness", @"Enable for Graph", @"X Scale", @"Y Scale", nil];
+    return [NSArray arrayWithObjects:@"Function", @"Parametric", @"Polar", @"Radians", @"Metric", @"Constants Enabled", @"Variables Enabled", @"Secrets Enabled", @"Table Increment", @"Table Maximum", @"Table Minimum", @"Basic Auto-Calculate", @"Advanced Auto-Calculate", @"Round Decimal Place", @"Decimal Place Value", @"T Min", @"T Max", @"T Increment", @"Axes", @"Tick Marks", @"Y Tick Mark Increments", @"X Tick Mark Increments", @"Min θ", @"Max θ", @"θ Increment", @"Line Thickness", @"Enable for Graph", @"X Scale", @"Y Scale", @"Shake for Settings", nil];
 }
 
 - (Setting *)settingForTitle:(NSString *)title
@@ -1014,7 +1022,7 @@
 
 - (void)viewDidLoad
 {
-    [UIAccelerometer sharedAccelerometer].delegate = self;
+    if ([self valueForSettingTitle:@"Shake for Settings"]) [UIAccelerometer sharedAccelerometer].delegate = self;
     [self setUp];
     /*[[NSUserDefaults standardUserDefaults] setBool:NO forKey:TUTORIALDONE];
     [[NSUserDefaults standardUserDefaults] synchronize];*/

@@ -19,8 +19,8 @@
     CGPoint pointToScaleAround;
     
     //for zooming
-    float distanceX;
-    float distanceY;
+    //float distanceX;
+    //float distanceY;
 }
 
 - (void)zoom:(UIPinchGestureRecognizer *)pinch;
@@ -28,8 +28,9 @@
 - (void)scroll:(UIPanGestureRecognizer *)pan;
 
 @property (nonatomic) CGPoint graphOrigin;//in bounds point coordinates
-@property (nonatomic) double xScale;//scale of 1 means 10 graph coordinates high and wide for whole view. Scale decrease, capacity increase (scale of .5, 2 graph coordinates high and wide.
-@property (nonatomic) double yScale;
+//@property (nonatomic) double xScale;
+@property (nonatomic) double scale;//scale of 1 means 10 graph coordinates high and wide for whole view. Scale decrease, capacity increase (scale of .5, 2 graph coordinates high and wide.
+//@property (nonatomic) double yScale;
 @property BOOL parametric;
 @property BOOL polar;
 @property (readonly) double yMax;

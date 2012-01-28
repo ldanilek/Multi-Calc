@@ -52,24 +52,37 @@
 {
     if ([group isEqualToString:@"Display"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects: @"T Increment", @"θ Increment", nil], @"Precision", [NSArray arrayWithObjects:@"Axes", @"Tick Marks", @"X Tick Mark Increments", @"Y Tick Mark Increments", nil], @"Axes", [NSArray arrayWithObjects:@"Line Thickness", nil], @"Lines", [NSArray arrayWithObjects:@"X Scale", @"Y Scale", nil], @"Size", nil];
+        
     } else if ([group isEqualToString:GRAPH_VIEW_NAME]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"T Min", @"T Max", nil], @"Parametric", [NSArray arrayWithObjects:@"Min θ", @"Max θ", nil], @"Polar", nil];
+        
     } else if ([group isEqualToString:@"Y ="]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Function", @"Parametric", @"Polar", nil], @"Input type", nil];
+        
     } else if ([group isEqualToString:@"Units"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Radians", @"Metric", nil], @"Input type", [NSArray arrayWithObjects:@"Decimal Place Value", nil], @"Rounding", nil];
+        
     } else if ([group isEqualToString:@"Variables"]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Variables Enabled", @"Constants Enabled", @"Secrets Enabled", nil], @"Enable", nil];
+        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Variables Enabled", @"Constants Enabled", @"Secrets Enabled", @"Enable for Graph", nil], @"Enable", nil];
+        
+    } else if ([group isEqualToString:@"System"]) {
+        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Shake for Settings", nil], @"Shortcuts",[NSArray arrayWithObjects:@"Shake Sensitivity", nil], @"Sensitivity", nil];
+        
     } else if ([group isEqualToString:@"View"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Table Minimum", @"Table Maximum", @"Table Increment", nil], @"Display", nil];
+        
     } else if ([group isEqualToString:@"Data"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Round Decimal Place", nil], @"Values", nil];
+        
     } else if ([group isEqualToString:@"Basic"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Basic Auto-Calculate", nil], @"Auto-Calculate", nil];
+        
     } else if ([group isEqualToString:@"Conversion"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:nil];
+        
     } else if ([group isEqualToString:@"Advanced"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Advanced Auto-Calculate", nil], @"Auto-Calculate", nil];
+        
     } else {
         return nil;
     }
@@ -80,11 +93,11 @@
 
 - (NSArray *)sectionArray
 {
-    NSArray *syntax = [NSArray arrayWithObjects:@"Units", @"Variables", nil];
+    NSArray *system = [NSArray arrayWithObjects: @"System", @"Units", @"Variables", nil];
     NSArray *graph = [NSArray arrayWithObjects:@"Display", GRAPH_VIEW_NAME, @"Y =", nil];
     NSArray *tableArray = [NSArray arrayWithObjects:@"View", @"Data", nil];
     NSArray *programs = [NSArray arrayWithObjects:@"Basic", @"Conversion", @"Advanced", nil];
-    NSArray *sectionArray = [NSArray arrayWithObjects:syntax, graph, tableArray, programs, nil];
+    NSArray *sectionArray = [NSArray arrayWithObjects:system, graph, tableArray, programs, nil];
     return sectionArray;
 }
 
@@ -179,7 +192,7 @@
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section 
 {
-    return [[NSArray arrayWithObjects:@"Syntax", @"Graph", @"Table", @"Programs", nil] objectAtIndex:section];
+    return [[NSArray arrayWithObjects:@"System", @"Graph", @"Table", @"Programs", nil] objectAtIndex:section];
     
 }
 

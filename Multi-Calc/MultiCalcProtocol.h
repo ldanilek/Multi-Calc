@@ -40,6 +40,7 @@ static int factorial(unsigned int n)
 }
 
 #define NIL_VALUE 12374218.75
+#define NEGATIVE @"@%!"
 
 @protocol CalculatorAppDelegate;
 @protocol MenuProtocol;

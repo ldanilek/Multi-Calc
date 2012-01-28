@@ -18,7 +18,10 @@
 
 @implementation GraphView
 
-
+@synthesize graphOrigin=_graphOrigin;
+//@synthesize xScale=_xScale;
+@synthesize scale=_scale;
+//@synthesize yScale=_yScale;
 
 - (void)scroll:(UIPanGestureRecognizer *)pan
 {
@@ -34,55 +37,69 @@
 - (void)zoom:(UIPinchGestureRecognizer *)pinch
 {
     if (pinch.state==UIGestureRecognizerStateBegan) {
-        CGPoint firstFingerLocation = [pinch locationOfTouch:0 inView:self];
-        CGPoint secondFingerLocation = [pinch locationOfTouch:1 inView:self];
-        distanceX = fabs(firstFingerLocation.x-secondFingerLocation.x);
-        distanceY = fabs(firstFingerLocation.y-secondFingerLocation.y);
+        //CGPoint firstFingerLocation = [pinch locationOfTouch:0 inView:self];
+        //CGPoint secondFingerLocation = [pinch locationOfTouch:1 inView:self];
+        //distanceX = fabs(firstFingerLocation.x-secondFingerLocation.x);
+        //distanceY = fabs(firstFingerLocation.y-secondFingerLocation.y);
+        //NSLog(@"Pinch began distance apart is (%f, %f)", distanceX, distanceY);
     } else if ((pinch.state==UIGestureRecognizerStateChanged)||(pinch.state==UIGestureRecognizerStateEnded)) {
         pointToScaleAround=[pinch locationInView:self];
-        CGPoint currentFirstFingerLocation;
-        CGPoint currentSecondFingerLocation;
-        if (pinch.numberOfTouches>=1) currentFirstFingerLocation = [pinch locationOfTouch:0 inView:self];
-        if (pinch.numberOfTouches>=2) currentSecondFingerLocation = [pinch locationOfTouch:1 inView:self];
-        if (!currentFirstFingerLocation.x||!currentSecondFingerLocation.x) {
+        //CGPoint currentFirstFingerLocation;
+        //CGPoint currentSecondFingerLocation;
+        //if (pinch.numberOfTouches>=1) currentFirstFingerLocation = [pinch locationOfTouch:0 inView:self];
+        //if (pinch.numberOfTouches>=2) currentSecondFingerLocation = [pinch locationOfTouch:1 inView:self];
+        //if (!currentFirstFingerLocation.x||!currentSecondFingerLocation.x||!currentFirstFingerLocation.y||!currentSecondFingerLocation.y) { 
             float scale = pinch.scale;
-            self.xScale*=scale;
-            self.yScale*=scale;
-        } else {
-            float newDistanceX = fabs(currentFirstFingerLocation.x - currentSecondFingerLocation.x);
-            float newDistanceY = fabs(currentFirstFingerLocation.y - currentSecondFingerLocation.y);
+            //self.xScale*=scale,
+            self.scale*=scale;
+            //_yScale*=scale;
+        //} else {
+            //float newDistanceX = fabs(currentFirstFingerLocation.x - currentSecondFingerLocation.x);
+            //float newDistanceY = fabs(currentFirstFingerLocation.y - currentSecondFingerLocation.y);
             
-            double newXScale = newDistanceX/distanceX;
-            double newYScale = newDistanceY/distanceY;
+            //double newXScale = newDistanceX/distanceX;
+            //double newYScale = newDistanceY/distanceY;
             
-            self.xScale*=newXScale;
-            self.yScale*=newYScale;
+            //self.xScale*=newXScale;
+            //_yScale*=newYScale;
             
-            distanceX=newDistanceX;
-            distanceY=newDistanceY;
-        }
+            //distanceX=newDistanceX;
+            //distanceY=newDistanceY;
+        //}
         [pinch setScale:1];
     }
 }
 
-@synthesize graphOrigin=_graphOrigin;
-@synthesize xScale=_xScale;
-@synthesize yScale=_yScale;
+
 
 - (void)scaleXAroundPointToScale:(double)scale {
     float difference = _graphOrigin.x - pointToScaleAround.x;
-    float timesScale = difference*(scale/_xScale);
+    float timesScale = difference*(scale/_scale);
     float newX = pointToScaleAround.x + timesScale;
     _graphOrigin.x = newX;
 }
 
 - (void)scaleYAroundPointToScale:(double)scale {
     float difference = _graphOrigin.y - pointToScaleAround.y;
-    float timesScale = difference*(scale/_yScale);
+    float timesScale = difference*(scale/_scale);
     float newY = pointToScaleAround.y + timesScale;
     _graphOrigin.y = newY;
 }
 
+- (void)setScale:(double)scale
+{
+    if (scale==0) {
+        scale=1;
+    }
+    if (scale!=_scale) {
+        [self scaleXAroundPointToScale:scale];
+        [self scaleYAroundPointToScale:scale];
+        _scale=scale;
+        [self recalcDrawingValues];
+        [self setNeedsDisplay];
+    }
+}
+/*
 - (void)setXScale:(double)scale
 {
     if (scale==0) {
@@ -107,7 +124,7 @@
         [self recalcDrawingValues];
         [self setNeedsDisplay];
     }
-}
+}*/
 
 - (void)setGraphOrigin:(CGPoint)graphOrigin
 {
@@ -120,8 +137,8 @@
 
 - (id)initWithCoder:(NSCoder *)aDecoder {
     self = [super initWithCoder:aDecoder];
-    _xScale=1;
-    _yScale=1;
+    _scale=.5;
+    //_yScale=1;
     _graphOrigin=CGPointMake(self.bounds.size.width/2, self.bounds.size.height/2);
     [self recalcDrawingValues];
     return self;
@@ -155,10 +172,10 @@
 @synthesize xStep=_xStep;
 
 - (void)recalcDrawingValues{
-    _conversionFactorGraphUnitsXPerBoundUnit= (10/_xScale) / self.bounds.size.width;
-    _conversionFactorGraphUnitsYPerBoundUnit= (10/_yScale) / self.bounds.size.height;
-    _conversionFactorBoundUnitsPerGraphUnitX = self.bounds.size.width/(10/_xScale);
-    _conversionFactorBoundUnitsPerGraphUnitY = self.bounds.size.height/(10/_yScale);
+    _conversionFactorGraphUnitsXPerBoundUnit= (10/_scale) / self.bounds.size.width;
+    _conversionFactorGraphUnitsYPerBoundUnit= (10/_scale) / self.bounds.size.height;
+    _conversionFactorBoundUnitsPerGraphUnitX = self.bounds.size.width/(10/_scale);
+    _conversionFactorBoundUnitsPerGraphUnitY = self.bounds.size.height/(10/_scale);
     
     float originXDistance = _graphOrigin.x;
     _xMin= -1*originXDistance*_conversionFactorGraphUnitsXPerBoundUnit;
@@ -212,10 +229,11 @@
     CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:_xMax], [self yInBoundsFromGraphY:0]);
     CGContextMoveToPoint(context, [self xInBoundsFromGraphX:0], [self yInBoundsFromGraphY:_yMin]);
     CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:0], [self yInBoundsFromGraphY:_yMax]);
-    double yincrement = [_delegate.delegate valueForSettingTitle:@"Y Tick Mark Increments"];
-    double xincrement = [_delegate.delegate valueForSettingTitle:@"X Tick Mark Increments"];
+    
     //double TICK_WIDTH = [[(CalculatorAppDelegate *)[UIApplication sharedApplication].delegate mainMenu] valueForSettingTitle:@"Tick Mark Width"];
     if ([_delegate.delegate valueForSettingTitle:@"Tick Marks"]) {
+        double yincrement = [_delegate.delegate valueForSettingTitle:@"Y Tick Mark Increments"];
+        double xincrement = [_delegate.delegate valueForSettingTitle:@"X Tick Mark Increments"];
         double tickPixels = [_delegate.delegate valueForSettingTitle:@"Line Thickness"]*1.5;
         NSMutableArray *yTicks = [NSMutableArray arrayWithObjects:[NSNumber numberWithDouble:0], nil];
         for (double n=yincrement; n<=self.yMax; n+=yincrement) {
@@ -292,7 +310,7 @@
                 BOOL shouldX = ((_xMin<xValue)&&(xValue<_xMax))||((_xMin<previousXValue)&&(previousXValue<_xMax));
                 if (shouldX&&shouldY) {
                     CGContextAddLineToPoint(context, toMoveToX, toMoveToY);
-                    NSLog(@"Plot (%g, %g)", xValue, yValue);
+                    //NSLog(@"Plot (%g, %g)", xValue, yValue);
                 }
                 else {
                     CGContextMoveToPoint(context, toMoveToX, toMoveToY);
@@ -332,7 +350,7 @@
                 BOOL shouldX = ((_xMin<xValue)&&(xValue<_xMax))||((_xMin<previousXValue)&&(previousXValue<_xMax));
                 if (shouldX&&shouldY) {
                     CGContextAddLineToPoint(context, toMoveToX, toMoveToY);
-                    NSLog(@"Plot (%g, %g)", xValue, yValue);
+                    //NSLog(@"Plot (%g, %g)", xValue, yValue);
                 }
                 else {
                     CGContextMoveToPoint(context, toMoveToX, toMoveToY);
@@ -370,7 +388,7 @@
         CGContextMoveToPoint(context, [self xInBoundsFromGraphX:_xMin], [self yInBoundsFromGraphY:yValue]);
         for (double x=_xMin; x<=(_xMax+_xStep); x+=_xStep) {
             double previousYValue=yValue;
-            NSNumber *yValueNumber =[values objectForKey:[NSNumber numberWithDouble:[ProgramBrain round:x toDecimals:3]]];
+            NSNumber *yValueNumber =[values objectForKey:[NSNumber numberWithDouble:x]];
             while (!yValueNumber) {
                 [self.delegate functionIsMissing:(int)function xValue:(double)x];
                 yValueNumber = [[self.delegate functionValues:function] objectForKey:[NSNumber numberWithDouble:x]];
@@ -380,7 +398,7 @@
                 float toMoveTo = [self yInBoundsFromGraphY:yValue];
                 if (((_yMin<yValue)&&(yValue<_yMax))||((_yMin<previousYValue)&&(previousYValue<_yMax))) {
                     CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:x], toMoveTo);
-                    NSLog(@"Plot (%g, %g)", x, yValue);
+                    //NSLog(@"Plot (%g, %g)", x, yValue);
                 }
                 else {
                     CGContextMoveToPoint(context, [self xInBoundsFromGraphX:x], toMoveTo);
