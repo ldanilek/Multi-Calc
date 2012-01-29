@@ -873,9 +873,7 @@
         if ([left isEqualToString:@"()"]) {
             if ([ProgramBrain justDouble:between]) {
                 return [between doubleValue];
-            }// else {
-             //   return 0;
-            //}
+            }
         }
     }
     
@@ -948,7 +946,7 @@
         if (![input isEqualToString:@""]) {//if something is in the string
             analyzedInput = [input doubleValue];
             
-            //PEMDAS!
+            ///PEMDAS!
             if ([ProgramBrain string:input containsString:@"("]) {
                 NSRange rangeOfEnd = [input rangeOfString:@")"];
                 int rangeOfEndLocation = rangeOfEnd.location+1;
@@ -959,36 +957,37 @@
                         input = [input stringByReplacingCharactersInRange:rangeOfEnd withString:@")*"];
                     }
                 }
-                
-                NSString *beforeParenthesis = [input substringToIndex:[input rangeOfString:@"("].location];
-                if ([ProgramBrain stringIsntOperation:[ProgramBrain letterBefore:@"(" inString:input]]&& ![beforeParenthesis hasSuffix:@"sqrt"] && ![beforeParenthesis hasSuffix:@"sin"] && ![beforeParenthesis hasSuffix:@"csc"] && ![beforeParenthesis hasSuffix:@"cos"] && ![beforeParenthesis hasSuffix:@"sec"] && ![beforeParenthesis hasSuffix:@"tan"] && ![beforeParenthesis hasSuffix:@"atan"] && ![beforeParenthesis hasSuffix:@"cot"] && ![beforeParenthesis hasSuffix:@"abs"] && ![beforeParenthesis hasSuffix:@"log"] && ![beforeParenthesis hasSuffix:@"int"] && ![beforeParenthesis hasSuffix:@"sin"] && ![beforeParenthesis hasSuffix:@"ln"] && ![beforeParenthesis hasSuffix:NEGATIVE]) {//no asin because it has prefix sin already
-                    NSRange rangeOfFirstParenthesisToDoPhantom = [input rangeOfString:@"("];
-                    input = [NSString stringWithFormat:@"%@*%@", [input substringToIndex:rangeOfFirstParenthesisToDoPhantom.location], [input substringFromIndex:rangeOfFirstParenthesisToDoPhantom.location]];
+                int locationOfFirstParenthesis = [input rangeOfString:@"("].location;
+                NSString *beforeParenthesis = [input substringToIndex:locationOfFirstParenthesis];
+                if ([ProgramBrain stringIsntOperation:[ProgramBrain letterBefore:@"(" inString:input]]&& ![beforeParenthesis hasSuffix:@"sqrt"] && ![beforeParenthesis hasSuffix:@"sin"] && ![beforeParenthesis hasSuffix:@"csc"] && ![beforeParenthesis hasSuffix:@"cos"] && ![beforeParenthesis hasSuffix:@"sec"] && ![beforeParenthesis hasSuffix:@"tan"] && ![beforeParenthesis hasSuffix:@"cot"] && ![beforeParenthesis hasSuffix:@"abs"] && ![beforeParenthesis hasSuffix:@"log"] && ![beforeParenthesis hasSuffix:@"int"] && ![beforeParenthesis hasSuffix:@"ln"] && ![beforeParenthesis hasSuffix:NEGATIVE]) {//no asin because it has prefix sin already
+                    input = [NSString stringWithFormat:@"%@*%@", [input substringToIndex:locationOfFirstParenthesis], [input substringFromIndex:locationOfFirstParenthesis]];
+                    locationOfFirstParenthesis++;
                 }
                 
                 NSUInteger endLocation = [input rangeOfString:@")"].location;
-                NSUInteger startLocation = [input rangeOfString:@"("].location+1;
+                NSUInteger startLocation = locationOfFirstParenthesis+1;
                 NSRange letterSearch = NSMakeRange(startLocation, 1);
                 int nestedParenthesis = 1;
                 while ((letterSearch.location+1)<=input.length) {
-                    NSString *letterToCheck = [input substringWithRange:letterSearch];
-                    if ([letterToCheck isEqualToString:@")"]) {
-                        nestedParenthesis--;
-                        if (!nestedParenthesis) {
-                            endLocation=letterSearch.location;
-                            nestedParenthesis=-100;
+                    if (nestedParenthesis>-2) {
+                        NSString *letterToCheck = [input substringWithRange:letterSearch];
+                        if ([letterToCheck isEqualToString:@")"]) {
+                            nestedParenthesis--;
+                            if (!nestedParenthesis) {
+                                endLocation=letterSearch.location;
+                                nestedParenthesis=-100;
+                            }
+                        } else if ([letterToCheck isEqualToString:@"("]) {
+                            nestedParenthesis++;
                         }
-                    } else if ([letterToCheck isEqualToString:@"("]) {
-                        nestedParenthesis++;
+                        NSUInteger nextLetter = letterSearch.location + 1;
+                        letterSearch = NSMakeRange(nextLetter, 1);
                     }
-                    
-                    NSUInteger nextLetter = letterSearch.location + 1;
-                    letterSearch = NSMakeRange(nextLetter, 1);
                 }
                 
                 
                 
-                if (!startLocation) startLocation = [input rangeOfString:@"("].location+1;
+                if (!startLocation) startLocation = locationOfFirstParenthesis+1;
                 if (endLocation>100) endLocation = input.length;
                 NSRange rangeOfParenthesis = NSMakeRange(startLocation, (endLocation-startLocation));
                 NSString *inParenthesis = [input substringWithRange:rangeOfParenthesis];

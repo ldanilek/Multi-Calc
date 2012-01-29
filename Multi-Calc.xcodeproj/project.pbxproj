@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		9B06050F14D52AE000C00CF0 /* Logo.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B06050E14D52AE000C00CF0 /* Logo.png */; };
 		9B2AA7D814D0BED600AC5675 /* ConvertIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B2AA7D714D0BED600AC5675 /* ConvertIcon.png */; };
 		9B44A9CC14D09FC600FFBE6A /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */; };
 		9B44A9CF14D09FE100FFBE6A /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B44A9CE14D09FE100FFBE6A /* CoreData.framework */; };
@@ -115,6 +116,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		9B06050E14D52AE000C00CF0 /* Logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Logo.png; sourceTree = "<group>"; };
 		9B2AA7D714D0BED600AC5675 /* ConvertIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ConvertIcon.png; sourceTree = "<group>"; };
 		9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
 		9B44A9CE14D09FE100FFBE6A /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
@@ -575,6 +577,7 @@
 				9B70359214CFDEAC000D5F41 /* SecondGrapherIcon.png */,
 				9B7035A014CFE05A000D5F41 /* AdvancedIcon.png */,
 				9B7035B614CFE05C000D5F41 /* CosineView.xib */,
+				9B06050E14D52AE000C00CF0 /* Logo.png */,
 				9B7035B714CFE05C000D5F41 /* Description.rtf */,
 				9B70363B14CFE0FD000D5F41 /* Template.rtf */,
 			);
@@ -688,6 +691,7 @@
 				9BE7E0BB14D22751001A905D /* default Icon.png in Resources */,
 				9BE7E0BC14D227C5001A905D /* default Icon1.png in Resources */,
 				9BE7E0BE14D22ABD001A905D /* CalculatorViewController.xib in Resources */,
+				9B06050F14D52AE000C00CF0 /* Logo.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

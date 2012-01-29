@@ -304,15 +304,26 @@
 
 @synthesize type;
 
+- (NSString *)analyzeFunctionInput:(NSString *)function {
+    NSString *final = [[[function stringByReplacingOccurrencesOfString:@"Y=" withString:@""] stringByReplacingOccurrencesOfString:@"X=" withString:@""] stringByReplacingOccurrencesOfString:@"r=" withString:@""];
+    while ([ProgramBrain occurancesOfString:@"(" inString:final]>[ProgramBrain occurancesOfString:@")" inString:final]) {
+        final=[final stringByAppendingString:@")"];
+    }
+    while ([ProgramBrain occurancesOfString:@"(" inString:final]<[ProgramBrain occurancesOfString:@")" inString:final]) {
+        final=[@"(" stringByAppendingString:final];
+    }
+    return final;
+}
+
 - (void)setType:(GraphingCalculatorType)newType
 {
     if (self.type==GraphingCalculatorTypeYEquals) {//always updates equations when leaving y=
         [self deleteCursor];
-        [self.brain.functions replaceObjectAtIndex:0 withObject:[[[self.display1.text stringByReplacingOccurrencesOfString:@"Y=" withString:@""] stringByReplacingOccurrencesOfString:@"X=" withString:@""] stringByReplacingOccurrencesOfString:@"r=" withString:@""]];
-        [self.brain.functions replaceObjectAtIndex:1 withObject:[[[self.display2.text stringByReplacingOccurrencesOfString:@"Y=" withString:@""] stringByReplacingOccurrencesOfString:@"X=" withString:@""] stringByReplacingOccurrencesOfString:@"r=" withString:@""]];
-        [self.brain.functions replaceObjectAtIndex:2 withObject:[[[self.display3.text stringByReplacingOccurrencesOfString:@"Y=" withString:@""] stringByReplacingOccurrencesOfString:@"X=" withString:@""] stringByReplacingOccurrencesOfString:@"r=" withString:@""]];
-        [self.brain.functions replaceObjectAtIndex:3 withObject:[[[self.display4.text stringByReplacingOccurrencesOfString:@"Y=" withString:@""] stringByReplacingOccurrencesOfString:@"X=" withString:@""] stringByReplacingOccurrencesOfString:@"r=" withString:@""]];
-        [self.brain.functions replaceObjectAtIndex:4 withObject:[[[self.display5.text stringByReplacingOccurrencesOfString:@"Y=" withString:@""] stringByReplacingOccurrencesOfString:@"X=" withString:@""] stringByReplacingOccurrencesOfString:@"r=" withString:@""]];
+        [self.brain.functions replaceObjectAtIndex:0 withObject:[self analyzeFunctionInput:self.display1.text]];
+        [self.brain.functions replaceObjectAtIndex:1 withObject:[self analyzeFunctionInput:self.display2.text]];
+        [self.brain.functions replaceObjectAtIndex:2 withObject:[self analyzeFunctionInput:self.display3.text]];
+        [self.brain.functions replaceObjectAtIndex:3 withObject:[self analyzeFunctionInput:self.display4.text]];
+        [self.brain.functions replaceObjectAtIndex:4 withObject:[self analyzeFunctionInput:self.display5.text]];
     }
     
     if (newType==GraphingCalculatorTypeDefault) {
@@ -968,7 +979,7 @@
                 double otherCompare = [[[self.delegate hiddenConstants] objectForKey:@"calculator"] doubleValue];
                 double reallyOther = [[NSString stringWithFormat:@"%g", compare] doubleValue];
                 int decimals = [self.delegate valueForSettingTitle:@"Decimal Place Value"];
-                if (!((answer<.0001)&&(answer>-.0001)) && !((answer>pow(10,8))||(-1*answer<-1*pow(10, 8)))) answer = [ProgramBrain round:answer toDecimals:decimals];
+                if (!((answer<pow(10, -1*decimals))&&(answer>-1*pow(10, -1*decimals))) && !((answer>pow(10,decimals))||(-1*answer<-1*pow(10, decimals)))) answer = [ProgramBrain round:answer toDecimals:decimals];
                 if ((answer!=compare)&&(answer!=otherCompare)&&(answer!=reallyOther)) {
                     if (answer==42) {
                         [self.delegate playGoodSound];

@@ -824,6 +824,7 @@
         setting.type=Number;
     }
     [[NSUserDefaults standardUserDefaults] setObject:[self arrayFromSetting:setting] forKey:title];
+    return setting;
 }
 
 + (NSArray *)settingTitles
