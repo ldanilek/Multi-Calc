@@ -822,8 +822,8 @@
     } else if ([title isEqualToString:@"Enable for Graph"]) {
         setting.value=NO;
         setting.type=YesNO;
-    } else if ([title isEqualToString:@"X Scale"]) {
-        setting.value=1;
+    } else if ([title isEqualToString:@"Scale"]) {
+        setting.value=.5;
         setting.type=Number;
     } else if ([title isEqualToString:@"Y Scale"]) {
         setting.value=1;
@@ -840,7 +840,7 @@
 
 + (NSArray *)settingTitles
 {
-    return [NSArray arrayWithObjects:@"Function", @"Parametric", @"Polar", @"Radians", @"Metric", @"Constants Enabled", @"Variables Enabled", @"Secrets Enabled", @"Table Increment", @"Table Maximum", @"Table Minimum", @"Basic Auto-Calculate", @"Advanced Auto-Calculate", @"Round Decimal Place", @"Decimal Place Value", @"T Min", @"T Max", @"T Increment", @"Axes", @"Tick Marks", @"Y Tick Mark Increments", @"X Tick Mark Increments", @"Min θ", @"Max θ", @"θ Increment", @"Line Thickness", @"Enable for Graph", @"X Scale", @"Y Scale", @"Shake for Settings", nil];
+    return [NSArray arrayWithObjects:@"Function", @"Parametric", @"Polar", @"Radians", @"Metric", @"Constants Enabled", @"Variables Enabled", @"Secrets Enabled", @"Table Increment", @"Table Maximum", @"Table Minimum", @"Basic Auto-Calculate", @"Advanced Auto-Calculate", @"Round Decimal Place", @"Decimal Place Value", @"T Min", @"T Max", @"T Increment", @"Axes", @"Tick Marks", @"Y Tick Mark Increments", @"X Tick Mark Increments", @"Min θ", @"Max θ", @"θ Increment", @"Line Thickness", @"Enable for Graph", @"Scale", @"Shake for Settings", nil];
 }
 
 - (Setting *)settingForTitle:(NSString *)title
@@ -885,6 +885,9 @@
 {
     //[self setUpButtons];
     //[self backgroundViewAdd];
+    if ([self valueForSettingTitle:@"Shake for Settings"]){
+        [UIAccelerometer sharedAccelerometer].delegate = self;
+    }
     if (supportsBlocks) {
         _lifeView.shouldRepeat=YES;
         [_lifeView nextGeneration];
@@ -1022,7 +1025,6 @@
 
 - (void)viewDidLoad
 {
-    if ([self valueForSettingTitle:@"Shake for Settings"]) [UIAccelerometer sharedAccelerometer].delegate = self;
     [self setUp];
     /*[[NSUserDefaults standardUserDefaults] setBool:NO forKey:TUTORIALDONE];
     [[NSUserDefaults standardUserDefaults] synchronize];*/

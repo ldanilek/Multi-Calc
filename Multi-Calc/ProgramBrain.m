@@ -829,7 +829,7 @@
     if ([input isEqualToString:NEGATIVE]) {
         return -1;
     }
-    return [ProgramBrain analyzeInput:input delegate:delegate];
+    return [ProgramBrain analyzeFunction:input delegate:delegate];
 }
 
 + (NSString *)replacementFor:(double)toReplace
@@ -868,11 +868,10 @@
 + (double)analyzeFunction:(NSString *)input delegate:(id <ProgramBrainDelegateProtocol>)delegate {
     input = [input stringByReplacingOccurrencesOfString:@" " withString:@""];
     double analyzedInput = [input doubleValue];
-    int length = input.length;
     
     
-    if (length>=3) {
-        NSRange rangeOfBetweenParenthesis = NSMakeRange(1, length-2);
+    if (input.length>=3) {
+        NSRange rangeOfBetweenParenthesis = NSMakeRange(1, input.length-2);
         NSString *between = [input substringWithRange:rangeOfBetweenParenthesis];
         NSString *left = [input stringByReplacingOccurrencesOfString:between withString:@""];
         if ([left isEqualToString:@"()"]) {
@@ -935,7 +934,7 @@
     
     int howManyTimes = 1;
     int nested = 0;
-    for (int indexForNested=0; indexForNested<length; indexForNested++) {
+    for (int indexForNested=0; indexForNested<input.length; indexForNested++) {
         NSRange rangeForSearch = NSMakeRange(indexForNested, 1);
         NSString *theLetter = [input substringWithRange:rangeForSearch];
         if ([theLetter isEqualToString:@"("]) {
@@ -957,7 +956,7 @@
             if ([ProgramBrain string:input containsString:@"("]) {
                 NSRange rangeOfEnd = [input rangeOfString:@")"];
                 int rangeOfEndLocation = rangeOfEnd.location+1;
-                if (length>rangeOfEndLocation) {
+                if (input.length>rangeOfEndLocation) {
                     NSRange rangeOfAfter = NSMakeRange(rangeOfEndLocation, 1);
                     NSString *after = [input substringWithRange:rangeOfAfter];
                     if ([ProgramBrain stringIsntOperation:after]&&![after isEqualToString:@")"]&&![after isEqualToString:@"%"]&&![after isEqualToString:@"!"]) {
@@ -975,7 +974,7 @@
                 NSUInteger startLocation = [input rangeOfString:@"("].location+1;
                 NSRange letterSearch = NSMakeRange(startLocation, 1);
                 int nestedParenthesis = 1;
-                while ((letterSearch.location+1)<=length) {
+                while ((letterSearch.location+1)<=input.length) {
                     NSString *letterToCheck = [input substringWithRange:letterSearch];
                     if ([letterToCheck isEqualToString:@")"]) {
                         nestedParenthesis--;
@@ -994,7 +993,7 @@
                 
                 
                 if (!startLocation) startLocation = [input rangeOfString:@"("].location+1;
-                if (endLocation>100) endLocation = length;
+                if (endLocation>100) endLocation = input.length;
                 NSRange rangeOfParenthesis = NSMakeRange(startLocation, (endLocation-startLocation));
                 NSString *inParenthesis = [input substringWithRange:rangeOfParenthesis];
                 

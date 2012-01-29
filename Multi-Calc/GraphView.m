@@ -18,56 +18,43 @@
 
 @implementation GraphView
 
+@synthesize xMin=_xMin;//in graph units
+@synthesize xMax=_xMax;
+@synthesize yMax=_yMax;
+@synthesize yMin=_yMin;
+@synthesize xStep=_xStep;
+
 @synthesize graphOrigin=_graphOrigin;
-//@synthesize xScale=_xScale;
 @synthesize scale=_scale;
-//@synthesize yScale=_yScale;
+
+- (double)easyCalculationXMoveFromRawXMove:(double)translationX
+{
+    double multipleOfXStep = translationX/_xStep;
+    double rounded = floor(multipleOfXStep);
+    return rounded*_xStep;
+}
+
+- (double)easyCalculationScaleFromRawZoom:(double)scale {
+    return scale;
+}
 
 - (void)scroll:(UIPanGestureRecognizer *)pan
 {
     if ((pan.state==UIGestureRecognizerStateChanged)||(pan.state==UIGestureRecognizerStateEnded)) {
         CGPoint translation = [pan translationInView:self];
-        self.graphOrigin=CGPointMake(self.graphOrigin.x+translation.x, self.graphOrigin.y+translation.y);
+        self.graphOrigin=CGPointMake([self easyCalculationXMoveFromRawXMove:self.graphOrigin.x+translation.x], self.graphOrigin.y+translation.y);
         [pan setTranslation:CGPointZero inView:self];
     }
 }
 
-
-
 - (void)zoom:(UIPinchGestureRecognizer *)pinch
 {
-    if (pinch.state==UIGestureRecognizerStateBegan) {
-        //CGPoint firstFingerLocation = [pinch locationOfTouch:0 inView:self];
-        //CGPoint secondFingerLocation = [pinch locationOfTouch:1 inView:self];
-        //distanceX = fabs(firstFingerLocation.x-secondFingerLocation.x);
-        //distanceY = fabs(firstFingerLocation.y-secondFingerLocation.y);
-        //NSLog(@"Pinch began distance apart is (%f, %f)", distanceX, distanceY);
-    } else if ((pinch.state==UIGestureRecognizerStateChanged)||(pinch.state==UIGestureRecognizerStateEnded)) {
-        pointToScaleAround=[pinch locationInView:self];
-        //CGPoint currentFirstFingerLocation;
-        //CGPoint currentSecondFingerLocation;
-        //if (pinch.numberOfTouches>=1) currentFirstFingerLocation = [pinch locationOfTouch:0 inView:self];
-        //if (pinch.numberOfTouches>=2) currentSecondFingerLocation = [pinch locationOfTouch:1 inView:self];
-        //if (!currentFirstFingerLocation.x||!currentSecondFingerLocation.x||!currentFirstFingerLocation.y||!currentSecondFingerLocation.y) { 
-            float scale = pinch.scale;
-            //self.xScale*=scale,
-            self.scale*=scale;
-            //_yScale*=scale;
-        //} else {
-            //float newDistanceX = fabs(currentFirstFingerLocation.x - currentSecondFingerLocation.x);
-            //float newDistanceY = fabs(currentFirstFingerLocation.y - currentSecondFingerLocation.y);
-            
-            //double newXScale = newDistanceX/distanceX;
-            //double newYScale = newDistanceY/distanceY;
-            
-            //self.xScale*=newXScale;
-            //_yScale*=newYScale;
-            
-            //distanceX=newDistanceX;
-            //distanceY=newDistanceY;
-        //}
-        [pinch setScale:1];
-    }
+    if ((pinch.state==UIGestureRecognizerStateChanged)||(pinch.state==UIGestureRecognizerStateEnded)) {
+         pointToScaleAround=[pinch locationInView:self];
+         float scale = [self easyCalculationScaleFromRawZoom:pinch.scale];
+         self.scale*=scale;
+         pinch.scale=1;
+     }
 }
 
 
@@ -99,32 +86,7 @@
         [self setNeedsDisplay];
     }
 }
-/*
-- (void)setXScale:(double)scale
-{
-    if (scale==0) {
-        scale=1;
-    }
-    if (scale!=_xScale) {
-        [self scaleXAroundPointToScale:scale];
-        _xScale=scale;
-        [self recalcDrawingValues];
-        [self setNeedsDisplay];
-    }
-}
 
-- (void)setYScale:(double)scale
-{
-    if (scale==0) {
-        scale=1;
-    }
-    if (scale!=_yScale) {
-        [self scaleYAroundPointToScale:scale];
-        _yScale=scale;
-        [self recalcDrawingValues];
-        [self setNeedsDisplay];
-    }
-}*/
 
 - (void)setGraphOrigin:(CGPoint)graphOrigin
 {
@@ -137,8 +99,7 @@
 
 - (id)initWithCoder:(NSCoder *)aDecoder {
     self = [super initWithCoder:aDecoder];
-    _scale=.5;
-    //_yScale=1;
+    _scale=[self.delegate.delegate valueForSettingTitle:@"Scale"];
     _graphOrigin=CGPointMake(self.bounds.size.width/2, self.bounds.size.height/2);
     [self recalcDrawingValues];
     return self;
@@ -165,11 +126,7 @@
     return self;
 }
 
-@synthesize xMin=_xMin;//in graph units
-@synthesize xMax=_xMax;
-@synthesize yMax=_yMax;
-@synthesize yMin=_yMin;
-@synthesize xStep=_xStep;
+
 
 - (void)recalcDrawingValues{
     _conversionFactorGraphUnitsXPerBoundUnit= (10/_scale) / self.bounds.size.width;
@@ -391,7 +348,7 @@
             NSNumber *yValueNumber =[values objectForKey:[NSNumber numberWithDouble:x]];
             while (!yValueNumber) {
                 [self.delegate functionIsMissing:(int)function xValue:(double)x];
-                yValueNumber = [[self.delegate functionValues:function] objectForKey:[NSNumber numberWithDouble:x]];
+                yValueNumber = [values objectForKey:[NSNumber numberWithDouble:x]];
             }
             yValue=[yValueNumber doubleValue];
             if ((previousYValue != NIL_VALUE) && (yValue != NIL_VALUE)){
@@ -431,13 +388,13 @@
         [[UIColor blueColor] setStroke];
         if (self.xStep) [self drawFunction:1 inContext:context];
         [[UIColor redColor] setStroke];
-        if (self.xStep) [self drawFunction:2 inContext:context];
+        if (_xStep) [self drawFunction:2 inContext:context];
         [[UIColor brownColor] setStroke];
-        if (self.xStep) [self drawFunction:3 inContext:context];
+        if (_xStep) [self drawFunction:3 inContext:context];
         [[UIColor orangeColor] setStroke];
-        if (self.xStep) [self drawFunction:4 inContext:context];
+        if (_xStep) [self drawFunction:4 inContext:context];
         [[UIColor purpleColor] setStroke];
-        if (self.xStep) [self drawFunction:5 inContext:context];
+        if (_xStep) [self drawFunction:5 inContext:context];
     } else if (self.parametric) {
         [[UIColor blueColor] setStroke];
         if (self.tStep) [self drawFunction:1 inContext:context];
@@ -450,3 +407,66 @@
 
 
 @end
+
+/*For independent x y zooming
+ if (pinch.state==UIGestureRecognizerStateBegan) {
+ CGPoint firstFingerLocation = [pinch locationOfTouch:0 inView:self];
+ CGPoint secondFingerLocation = [pinch locationOfTouch:1 inView:self];
+ distanceX = fabs(firstFingerLocation.x-secondFingerLocation.x);
+ distanceY = fabs(firstFingerLocation.y-secondFingerLocation.y);
+ NSLog(@"Pinch began distance apart is (%f, %f)", distanceX, distanceY);
+ } else if ((pinch.state==UIGestureRecognizerStateChanged)||(pinch.state==UIGestureRecognizerStateEnded)) {
+ pointToScaleAround=[pinch locationInView:self];
+ //CGPoint currentFirstFingerLocation;
+ //CGPoint currentSecondFingerLocation;
+ //if (pinch.numberOfTouches>=1) currentFirstFingerLocation = [pinch locationOfTouch:0 inView:self];
+ //if (pinch.numberOfTouches>=2) currentSecondFingerLocation = [pinch locationOfTouch:1 inView:self];
+ //if (!currentFirstFingerLocation.x||!currentSecondFingerLocation.x||!currentFirstFingerLocation.y||!currentSecondFingerLocation.y) { 
+ float scale = pinch.scale;
+ //self.xScale*=scale,
+ self.scale*=scale;
+ //_yScale*=scale;
+ //} else {
+ //float newDistanceX = fabs(currentFirstFingerLocation.x - currentSecondFingerLocation.x);
+ //float newDistanceY = fabs(currentFirstFingerLocation.y - currentSecondFingerLocation.y);
+ 
+ //double newXScale = newDistanceX/distanceX;
+ //double newYScale = newDistanceY/distanceY;
+ 
+ //self.xScale*=newXScale;
+ //_yScale*=newYScale;
+ 
+ //distanceX=newDistanceX;
+ //distanceY=newDistanceY;
+ //}
+ [pinch setScale:1];
+ }
+ */
+
+
+/*
+ - (void)setXScale:(double)scale
+ {
+ if (scale==0) {
+ scale=1;
+ }
+ if (scale!=_xScale) {
+ [self scaleXAroundPointToScale:scale];
+ _xScale=scale;
+ [self recalcDrawingValues];
+ [self setNeedsDisplay];
+ }
+ }
+ 
+ - (void)setYScale:(double)scale
+ {
+ if (scale==0) {
+ scale=1;
+ }
+ if (scale!=_yScale) {
+ [self scaleYAroundPointToScale:scale];
+ _yScale=scale;
+ [self recalcDrawingValues];
+ [self setNeedsDisplay];
+ }
+ }*/

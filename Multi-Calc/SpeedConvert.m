@@ -50,8 +50,12 @@
     self.ftpersecond = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate];
     self.mpersecond = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3] delegate:self.delegate];
     self.knots = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate];
+    mileperminute = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5] delegate:self.delegate];
+    mach = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:6] delegate:self.delegate];
+    milepersecond = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:7] delegate:self.delegate];
+    light = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:8] delegate:self.delegate];
     
-    if ((miperhour==NIL_VALUE)||(kmperhour==NIL_VALUE)||(ftpersecond==NIL_VALUE)||(mpersecond==NIL_VALUE)||(knots==NIL_VALUE)) {
+    if ((miperhour==NIL_VALUE)||(kmperhour==NIL_VALUE)||(ftpersecond==NIL_VALUE)||(mpersecond==NIL_VALUE)||(knots==NIL_VALUE)||(mileperminute==NIL_VALUE)||(mach==NIL_VALUE)||(milepersecond==NIL_VALUE)||(light==NIL_VALUE)) {
         [self setOutputsToNil];
         return;
     }
@@ -61,20 +65,37 @@
             kmperhour=miperhour*1.609344;
             ftpersecond=miperhour*1.4666667;
             knots=miperhour*0.86897624;
+            mileperminute=miperhour/60;
+            mach = miperhour/715.81961;
+            milepersecond=miperhour/3600;
+            light=miperhour/670616629.3844;
         }
-        if (kmperhour) {
+        if (kmperhour&&!(miperhour&&mpersecond)) {
             miperhour=kmperhour*0.62137119;
             mpersecond=kmperhour*0.27777778;
         }
-        if (mpersecond) {
+        if (mpersecond&&!kmperhour) {
             kmperhour=mpersecond*3.6;
         }
-        if (ftpersecond) {
+        if (ftpersecond&&!mpersecond) {
             mpersecond=ftpersecond*0.3048;
         }
-        if (knots) {
+        if (knots&&!miperhour) {
             miperhour=knots*1.1507794;
         }
+        if (mileperminute&&!miperhour) {
+            miperhour=mileperminute/0.01667;
+        }
+        if (milepersecond&&!miperhour) {
+            miperhour=milepersecond/(0.00027777778);
+        }
+        if (mach&&!miperhour) {
+            miperhour=mach/0.0014;
+        }
+        if (light&&!miperhour) {
+            miperhour=light*670616629.3844;
+        }
+        
     }
     
     [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", self.miperhour]];
@@ -82,6 +103,10 @@
     [self.outputs replaceObjectAtIndex:2 withObject:[NSString stringWithFormat:@"%g", self.ftpersecond]];
     [self.outputs replaceObjectAtIndex:3 withObject:[NSString stringWithFormat:@"%g", self.mpersecond]];
     [self.outputs replaceObjectAtIndex:4 withObject:[NSString stringWithFormat:@"%g", self.knots]];
+    [self.outputs replaceObjectAtIndex:5 withObject:[NSString stringWithFormat:@"%g", mileperminute]];
+    [self.outputs replaceObjectAtIndex:6 withObject:[NSString stringWithFormat:@"%g", mach]];
+    [self.outputs replaceObjectAtIndex:7 withObject:[NSString stringWithFormat:@"%g", milepersecond]];
+    [self.outputs replaceObjectAtIndex:8 withObject:[NSString stringWithFormat:@"%g", light]];
 }
 
 @synthesize inputs, outputs;
@@ -89,7 +114,7 @@
 - (NSArray *)inputs
 {
     if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"mi/h", @"km/h", @"ft/s", @"m/s", @"knots", nil];
+        inputs = [[NSMutableArray alloc] initWithObjects:@"mile/h", @"kilometer/h", @"feet/s", @"meter/s", @"knots", @"mile/minute", @"mach", @"mile/s", @"light", nil];
     }
     return inputs;
 }
@@ -97,7 +122,7 @@
 - (NSArray *)outputs
 {
     if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"mi/h", @"km/h", @"ft/s", @"m/s", @"knots", nil];
+        outputs = self.inputs;
     }
     return outputs;
 }

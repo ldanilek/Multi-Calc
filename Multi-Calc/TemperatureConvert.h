@@ -9,7 +9,9 @@
 #import <Foundation/Foundation.h>
 #import "ProgramBrain.h"
 
-@interface TemperatureConvert : ProgramBrain
+@interface TemperatureConvert : ProgramBrain {
+    double rankine;
+}
 
 @property (retain, nonatomic) NSMutableArray *inputs;
 @property (retain, nonatomic) NSMutableArray *outputs;

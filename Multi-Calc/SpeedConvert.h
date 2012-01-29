@@ -9,7 +9,12 @@
 #import <Foundation/Foundation.h>
 #import "ProgramBrain.h"
 
-@interface SpeedConvert : ProgramBrain
+@interface SpeedConvert : ProgramBrain {
+    double mileperminute;
+    double mach;
+    double milepersecond;
+    double light;
+}
 
 @property (retain, nonatomic) NSMutableArray *inputs;
 @property (retain, nonatomic) NSMutableArray *outputs;

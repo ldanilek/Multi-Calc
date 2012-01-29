@@ -46,7 +46,7 @@
 - (NSString *)formula
 {
     if (!formula){
-        formula = [NSString stringWithFormat:@"Enter a single value or multiple values to compile. For example, this program will tell you how many hours are in 2 weeks and 3 days. %@", [self passcodeString]];
+        formula = [NSString stringWithFormat:@"Enter a single value or multiple values to compile. For example, this program will tell you how many hours are in 2 weeks and 3 days. Years and months are averaged to account for leap years. %@", [self passcodeString]];
     }
     return formula;
 }
