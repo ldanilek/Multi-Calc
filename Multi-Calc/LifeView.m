@@ -180,7 +180,7 @@
 }
 - (int)yCoor:(NSString *)coor
 {
-    return [[[coor componentsSeparatedByString:@","] lastObject] intValue];
+    return [[[coor componentsSeparatedByString:@","] objectAtIndex:1] intValue];
 }
 
 

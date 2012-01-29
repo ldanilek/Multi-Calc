@@ -14,11 +14,13 @@
 
 - (NSArray *)outputsAndInputs {
     NSMutableArray *array = [[NSMutableArray alloc] init];
-    for (UILabel *outputLabel in self.outputTitles) {
-        if (outputLabel.text!=@"") {
-            [array addObject:outputLabel.text];
+    if (!onlyInputs) {
+        for (UILabel *outputLabel in self.outputTitles) {
+            if (outputLabel.text!=@"") {
+                [array addObject:outputLabel.text];
+            }
+            
         }
-        
     }
     for (UILabel *inputLabel in self.inputTitles) {
         if (inputLabel.text!=@"") {
@@ -31,9 +33,11 @@
 
 - (NSArray *)outputsAndInputValues {
     NSMutableArray *array = [[NSMutableArray alloc] init];
-    for (UILabel *outputLabel in self.outputLabels) {
-        if (outputLabel.hidden==NO) {
-            [array addObject:outputLabel.text];
+    if (!onlyInputs) {
+        for (UILabel *outputLabel in self.outputLabels) {
+            if (outputLabel.hidden==NO) {
+                [array addObject:outputLabel.text];
+            }
         }
     }
     for (UILabel *inputLabel in self.inputs) {
@@ -1110,6 +1114,7 @@
 
 - (void)checkSameInputsOutputs {
     if ([self sameInputsOutputs]&&![self.programBrain isKindOfClass:[PythagoreanBrain class]]&&[self.programBrain onlyOneInput]) {
+        onlyInputs=YES;
         //self.viewToScroll.bounds=CGRectMake(0, 0, 400, self.viewToScroll.bounds.size.height);
         //double width=(self.scrollView.bounds.size.width/2)-40;
         for (UILabel *inputTitle in [self inputTitles]) {
@@ -1125,6 +1130,8 @@
             outputTitle.textColor=[UIColor clearColor];
         }
         
+    } else {
+        onlyInputs=NO;
     }
 }
 
@@ -1224,8 +1231,10 @@
     }
     shouldAutoUpdate = [self.programBrain.delegate valueForSettingTitle:settingName];
     
-    UITapGestureRecognizer *tapSaveToAns = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(saveToAns:)];
-    [self.viewToScroll addGestureRecognizer:tapSaveToAns];
+    if (!onlyInputs){
+        UITapGestureRecognizer *tapSaveToAns = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(saveToAns:)];
+        [self.viewToScroll addGestureRecognizer:tapSaveToAns];
+    }
     
     [super viewWillAppear:animated];
 }

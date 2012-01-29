@@ -111,7 +111,7 @@
 - (NSArray *)inputs
 {
     if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"cm", @"in", @"ft", @"yd", @"m", @"km", @"nm", @"mi", nil];
+        inputs = [[NSMutableArray alloc] initWithObjects:@"centimeter", @"inch", @"foot", @"yard", @"meter", @"kilometer", @"nautical mile", @"mile", nil];
     }
     return inputs;
 }
@@ -119,7 +119,7 @@
 - (NSArray *)outputs
 {
     if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"cm", @"in", @"ft", @"yd", @"m", @"km", @"nm", @"mi", nil];
+        outputs = self.inputs;
     }
     return outputs;
 }

@@ -29,9 +29,10 @@
 
 - (double)easyCalculationXMoveFromRawXMove:(double)translationX
 {
-    double multipleOfXStep = translationX/_xStep;
+    double xStepInBoundCoords = 1/self.contentScaleFactor;
+    double multipleOfXStep = translationX/xStepInBoundCoords;
     double rounded = floor(multipleOfXStep);
-    return rounded*_xStep;
+    return rounded*xStepInBoundCoords;
 }
 
 - (double)easyCalculationScaleFromRawZoom:(double)scale {
@@ -99,7 +100,7 @@
 
 - (id)initWithCoder:(NSCoder *)aDecoder {
     self = [super initWithCoder:aDecoder];
-    _scale=[self.delegate.delegate valueForSettingTitle:@"Scale"];
+    _scale=.543212345;
     _graphOrigin=CGPointMake(self.bounds.size.width/2, self.bounds.size.height/2);
     [self recalcDrawingValues];
     return self;
@@ -178,6 +179,10 @@
 
 - (void)drawAxesInContext:(CGContextRef)context
 {
+    if (_scale==.543212345) {
+        _scale=[self.delegate.delegate valueForSettingTitle:@"Scale"];
+    }
+    
     UIGraphicsPushContext(context);
     CGContextBeginPath(context);
     

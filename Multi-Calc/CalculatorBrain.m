@@ -58,12 +58,13 @@
 
 - (id)functionValues:(int)function//NSMutableArray or NSMutableDictionary
 {
+    int index = function-1;
     if (_parametric) {
-        return [self.parametricValues objectAtIndex:(function-1)];
+        return [self.parametricValues objectAtIndex:index];
     } else if (_polar) {
-        return [self.polarValues objectAtIndex:(function-1)];
+        return [self.polarValues objectAtIndex:index];
     }
-    return [self.functionValues objectAtIndex:(function-1)];
+    return [self.functionValues objectAtIndex:index];
 }
 
 @synthesize tableXStep;
@@ -168,8 +169,8 @@
     NSString *functionString = [self.functions objectAtIndex:(function-1)];
     if (![functionString isEqual:@""]) {
         NSString *variable = @"x";
-        if (self.parametric) variable=@"t";
-        if (self.polar) variable=@"θ";
+        if (_parametric) variable=@"t";
+        if (_polar) variable=@"θ";
         answer = [ProgramBrain analyzeFunction:functionString withVariable:variable ofValue:x delegate:_delegate];
     } else {
         answer=NIL_VALUE;

@@ -68,6 +68,7 @@
 
 @interface ProgramViewController : UIViewController <UIScrollViewDelegate, UITextFieldDelegate, UIAlertViewDelegate> {
     BOOL shouldAutoUpdate;
+    BOOL onlyInputs;
 }
 
 @property (weak) id <ProgramBrainDelegateProtocol>calculationDelegate;

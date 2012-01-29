@@ -663,21 +663,9 @@
 {
     Setting *setting = [[Setting alloc] init];
     setting.name=[array objectAtIndex:0];
-    int editIndex = [[array objectAtIndex:1] intValue];
-    switch (editIndex) {
-        case 0:
-            setting.type=YesNO;
-            break;
-            
-        case 1:
-            setting.type=Number;
-            break;
-            
-        default:
-            break;
-    }
-    double valueDouble = [[array objectAtIndex:2] doubleValue];
-    setting.value=valueDouble;
+    setting.type=YesNO;
+    if ([[array objectAtIndex:1] intValue]) setting.type=Number;
+    setting.value=[[array objectAtIndex:2] doubleValue];
     return setting;
 }
 
@@ -706,7 +694,7 @@
     return array;
 }
 
-- (void)resetSettingForTitle:(NSString *)title
+- (Setting *)resetSettingForTitle:(NSString *)title
 {
     Setting *setting = [[Setting alloc] init];
     setting.name=title;
@@ -808,13 +796,13 @@
         setting.value=1;
         setting.type=Number;
     } else if ([title isEqualToString:@"Min θ"]) {
-        setting.value=0;
+        setting.value=-1*M_PI;
         setting.type=Number;
     } else if ([title isEqualToString:@"Max θ"]) {
-        setting.value=6.29;
+        setting.value=M_PI*3;
         setting.type=Number;
     } else if ([title isEqualToString:@"θ Increment"]) {
-        setting.value=.1;
+        setting.value=.05;
         setting.type=Number;
     } else if ([title isEqualToString:@"Line Thickness"]) {
         setting.value=2;
@@ -845,10 +833,11 @@
 
 - (Setting *)settingForTitle:(NSString *)title
 {
-    if (![[[NSUserDefaults standardUserDefaults] objectForKey:title] lastObject]) {
-        [self resetSettingForTitle:title];
+    NSArray *settingArray = [[NSUserDefaults standardUserDefaults] objectForKey:title];
+    if (!settingArray) {
+        return [self resetSettingForTitle:title];
     }
-    return [self settingFromArray:[[NSUserDefaults standardUserDefaults] objectForKey:title]];
+    return [self settingFromArray:settingArray];
 }
 
 - (double)valueForSettingTitle:(NSString *)settingTitle {
