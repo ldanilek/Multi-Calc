@@ -568,6 +568,7 @@
     self.graphView.thetaMax = [self.delegate valueForSettingTitle:@"Max θ"];
     self.graphView.parametric = [self.delegate valueForSettingTitle:@"Parametric"];
     self.graphView.polar = [self.delegate valueForSettingTitle:@"Polar"];
+    self.graphView.scale=[self.delegate valueForSettingTitle:@"Scale"];
     [self.brain setVariable];
     self.brain.radians = [self.delegate valueForSettingTitle:@"Radians"];
     [super viewDidAppear:animated];
@@ -707,7 +708,7 @@
 - (BOOL)stringFits:(NSString *)string
 {
     double length = [string sizeWithFont:self.display1.font].width;
-    return (length<300);
+    return (length<self.display1.bounds.size.width);
 }
 
 - (void)addToDisplayCharacter:(NSString *)character

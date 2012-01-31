@@ -285,7 +285,7 @@
     SettingsEditTable *settingChanger = [[SettingsEditTable alloc] init];
     settingChanger.title = title;
     settingChanger.settingNames = [self settingNamesForGroup:title];
-    settingChanger.delegate = (SettingsTableViewController <ProgramBrainDelegateProtocol> *) self;
+    settingChanger.delegate = (SettingsTableViewController <ProgramBrainDelegateProtocol> *) self.delegate;
     return settingChanger;
 }
 

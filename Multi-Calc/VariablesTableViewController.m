@@ -97,7 +97,7 @@
         constants.delegate = (id <VariablesProtocol>)self;
         constants.password=[self.delegate password];
         constants.constants = [self.delegate constants];
-        
+        [constants.tableView reloadData];
     }
 }
 

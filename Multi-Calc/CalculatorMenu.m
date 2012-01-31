@@ -796,13 +796,13 @@
         setting.value=1;
         setting.type=Number;
     } else if ([title isEqualToString:@"Min θ"]) {
-        setting.value=-1*M_PI;
+        setting.value=-.5;
         setting.type=Number;
     } else if ([title isEqualToString:@"Max θ"]) {
-        setting.value=M_PI*3;
+        setting.value=M_PI*2;
         setting.type=Number;
     } else if ([title isEqualToString:@"θ Increment"]) {
-        setting.value=.05;
+        setting.value=.1;
         setting.type=Number;
     } else if ([title isEqualToString:@"Line Thickness"]) {
         setting.value=2;
