@@ -16,7 +16,10 @@
 
 @property (weak) id <ProgramBrainDelegateProtocol> delegate;
 
-+ (double)analyzeFunction:(NSString *)input delegate:(id <ProgramBrainDelegateProtocol>)delegate;
++ (double)maybeAnalyzeFunction:(NSString *)input radians:(BOOL)radians;
++ (NSString *)replacementFor:(double)toReplace;
++ (BOOL)containLetters:(NSString *)input;
++ (double)analyzeFunction:(NSString *)input radians:(BOOL)radians;
 + (int)occurancesOfString:(NSString *)subString inString:(NSString *)superString;
 + (NSString *)decodeCode:(NSString *)code withCodeType:(CodeType)type variation:(int)variation;
 + (NSString *)codeClearText:(NSString *)clearText withCodeType:(CodeType)type variation:(int)variation;
@@ -26,8 +29,9 @@
 + (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polar;
 + (int)factorial:(int)factorial;
 + (void)sendMessage:(NSString *)message;
++ (BOOL)justDouble:(NSString *)string;
 //+ (double(^)(double x))analyzeExpression:(NSString *)expression;//uses blocks heavily
-+ (double)analyzeFunction:(NSString *)function withVariable:(NSString *)variable ofValue:(double)value delegate:(id <ProgramBrainDelegateProtocol>)delegate;
++ (double)analyzeFunction:(NSString *)function withVariable:(NSString *)variable ofValue:(double)value radians:(BOOL)radians;
 + (NSString *)letterBefore:(NSString *)sub inString:(NSString *)superString;
 + (BOOL)stringIsntOperation:(NSString *)string;
 + (double)analyzeVariableSetter:(NSString *)setter delegate:(id <ProgramBrainDelegateProtocol>)delegate;
@@ -40,6 +44,7 @@
 + (NSString *)analyzeOutput:(double)output;
 + (double)analyzeInput:(NSString *)input delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 + (double)analyzeAngle:(NSString *)angleString outputDefault:(BOOL)outputShouldBeDefault delegate:(id <ProgramBrainDelegateProtocol>)delegate;//returns radians, default input degrees
++ (double)analyzeFunctionAngle:(double)angle radians:(BOOL)radians;//returns radians
 + (double)analyzeConvert:(NSString *)convertString delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 + (BOOL)string:(NSString *)superString containsString:(NSString *)subString;
 + (NSMutableArray *)factor:(int)multiple;

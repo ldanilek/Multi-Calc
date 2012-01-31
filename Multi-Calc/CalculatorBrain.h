@@ -11,8 +11,11 @@
 #import "MultiCalcProtocol.h"
 
 
-@interface CalculatorBrain : NSObject
-
+@interface CalculatorBrain : NSObject {
+    NSString *variableName;
+}
+@property BOOL radians;
+- (void)setVariable;
 @property (weak) id <ProgramBrainDelegateProtocol> delegate;
 - (void)functionIsMissing:(int)function xValue:(double)x;
 @property (retain, nonatomic) NSMutableArray *parametricValues;
@@ -21,6 +24,7 @@
 - (int)usefulFunctions;
 - (id)functionValues:(int)function;
 @property (retain, nonatomic) NSMutableArray *functions;
+@property (retain, nonatomic) NSMutableArray *functionNames;
 @property SEL selectorToCallOnEnter;
 @property double operand;
 - (double)computeExpression:(NSString *)expression;

@@ -14,6 +14,7 @@
 
 
 @implementation CalculatorViewController
+@synthesize delegate=_delegate;
 @synthesize explanationLabel;
 
 #define ANIMATED YES
@@ -305,15 +306,84 @@
 @synthesize type;
 
 - (NSString *)analyzeFunctionInput:(NSString *)function {
+    
+    
     NSString *final = [[[function stringByReplacingOccurrencesOfString:@"Y=" withString:@""] stringByReplacingOccurrencesOfString:@"X=" withString:@""] stringByReplacingOccurrencesOfString:@"r=" withString:@""];
+    if ([final isEqualToString:@""]) {
+        return @"";
+    }
+    final = [final stringByReplacingOccurrencesOfString:@" " withString:@""];
+    final = [final stringByReplacingOccurrencesOfString:@"²" withString:@"^2"];
     while ([ProgramBrain occurancesOfString:@"(" inString:final]>[ProgramBrain occurancesOfString:@")" inString:final]) {
         final=[final stringByAppendingString:@")"];
     }
     while ([ProgramBrain occurancesOfString:@"(" inString:final]<[ProgramBrain occurancesOfString:@")" inString:final]) {
         final=[@"(" stringByAppendingString:final];
     }
+    
+    if ([_delegate valueForSettingTitle:@"Enable for Graph"]) {
+        final = [final stringByReplacingOccurrencesOfString:@"sec" withString:@"QW"];
+        final = [final stringByReplacingOccurrencesOfString:@"asec" withString:@"[WQ"];
+        final = [final stringByReplacingOccurrencesOfString:@"π" withString:@"pi"];
+        final = [final stringByReplacingOccurrencesOfString:@"Φ" withString:@"phi"];
+        BOOL should = [ProgramBrain containLetters:final];
+        NSDictionary *variables = nil;
+        NSDictionary *constants = nil;
+        NSDictionary *hiddenConstants = nil;
+        if ([_delegate valueForSettingTitle:@"Variables Enabled"]&&should) variables = [_delegate variables];
+        if ([_delegate valueForSettingTitle:@"Constants Enabled"]&&should) constants = [_delegate constants];
+        if ([_delegate valueForSettingTitle:@"Secrets Enabled"]&&should) hiddenConstants = [_delegate hiddenConstants];
+        for (NSString *variable in variables) {
+            if ([ProgramBrain string:final containsString:variable]) {
+                NSString *replacement = [NSString stringWithFormat:@"(%@)", [ProgramBrain replacementFor:[[variables objectForKey:variable] doubleValue]]];
+                final = [final stringByReplacingOccurrencesOfString:variable withString:replacement];
+            }
+        }
+        
+        for (NSString *hiddenConstant in hiddenConstants) {
+            if ([ProgramBrain string:final containsString:hiddenConstant]) {
+                NSString *replacement = [NSString stringWithFormat:@"(%@)", [ProgramBrain replacementFor:[[hiddenConstants objectForKey:hiddenConstant] doubleValue]]];
+                final = [final stringByReplacingOccurrencesOfString:hiddenConstant withString:replacement];
+            }
+        }
+        
+        for (NSString *constant in constants) {
+            if ([ProgramBrain string:final containsString:constant]&&![constant isEqual:@"e"]) {
+                NSString *replacement = [NSString stringWithFormat:@"(%@)", [ProgramBrain replacementFor:[[constants objectForKey:constant] doubleValue]]];
+                final = [final stringByReplacingOccurrencesOfString:constant withString:replacement];
+            }
+        }
+        
+        if ([ProgramBrain string:final containsString:@"e"]) {
+            final = [final stringByReplacingOccurrencesOfString:@"e" withString:[NSString stringWithFormat:@"(%g)", [[constants objectForKey:@"e"] doubleValue]]];
+        }
+        final = [final stringByReplacingOccurrencesOfString:@"QW" withString:@"sec"];
+        final = [final stringByReplacingOccurrencesOfString:@"[WQ" withString:@"asec"];
+    }
+    
+    final = [final stringByReplacingOccurrencesOfString:@"*-" withString:@"*@%!"];
+    final = [final stringByReplacingOccurrencesOfString:@"+-" withString:@"+@%!"];
+    final = [final stringByReplacingOccurrencesOfString:@"/-" withString:@"/@%!"];
+    final = [final stringByReplacingOccurrencesOfString:@"^-" withString:@"^@%!"];
+    final = [final stringByReplacingOccurrencesOfString:@"(-" withString:@"(@%!"];
+    
     return final;
 }
+
+- (NSString *)analyzeFunctionName:(NSString *)function {
+    NSString *final = [[[function stringByReplacingOccurrencesOfString:@"Y=" withString:@""] stringByReplacingOccurrencesOfString:@"X=" withString:@""] stringByReplacingOccurrencesOfString:@"r=" withString:@""];
+    return final;
+}
+
+- (NSString *)variable {
+    if ([self.delegate valueForSettingTitle:@"Polar"]) return @"θ";
+    if ([self.delegate valueForSettingTitle:@"Parametric"]) {
+        return @"t";
+    }
+    return @"x";
+    
+}
+
 
 - (void)setType:(GraphingCalculatorType)newType
 {
@@ -324,6 +394,12 @@
         [self.brain.functions replaceObjectAtIndex:2 withObject:[self analyzeFunctionInput:self.display3.text]];
         [self.brain.functions replaceObjectAtIndex:3 withObject:[self analyzeFunctionInput:self.display4.text]];
         [self.brain.functions replaceObjectAtIndex:4 withObject:[self analyzeFunctionInput:self.display5.text]];
+        
+        [self.brain.functionNames replaceObjectAtIndex:0 withObject:[self analyzeFunctionName:self.display1.text]];
+        [self.brain.functionNames replaceObjectAtIndex:1 withObject:[self analyzeFunctionName:self.display2.text]];
+        [self.brain.functionNames replaceObjectAtIndex:2 withObject:[self analyzeFunctionName:self.display3.text]];
+        [self.brain.functionNames replaceObjectAtIndex:3 withObject:[self analyzeFunctionName:self.display4.text]];
+        [self.brain.functionNames replaceObjectAtIndex:4 withObject:[self analyzeFunctionName:self.display5.text]];
     }
     
     if (newType==GraphingCalculatorTypeDefault) {
@@ -337,11 +413,11 @@
     } else if (newType==GraphingCalculatorTypeYEquals) {
         self.brain.selectorToCallOnEnter=@selector(analyzeExpression:);
         if ([self.delegate valueForSettingTitle:@"Function"]) {
-            self.display1.text=[@"Y=" stringByAppendingString:[[self.brain functions] objectAtIndex:0]];
-            self.display2.text=[@"Y=" stringByAppendingString:[[self.brain functions] objectAtIndex:1]];
-            self.display3.text=[@"Y=" stringByAppendingString:[[self.brain functions] objectAtIndex:2]];
-            self.display4.text=[@"Y=" stringByAppendingString:[[self.brain functions] objectAtIndex:3]];
-            self.display5.text=[@"Y=" stringByAppendingString:[[self.brain functions] objectAtIndex:4]];
+            self.display1.text=[@"Y=" stringByAppendingString:[[self.brain functionNames] objectAtIndex:0]];
+            self.display2.text=[@"Y=" stringByAppendingString:[[self.brain functionNames] objectAtIndex:1]];
+            self.display3.text=[@"Y=" stringByAppendingString:[[self.brain functionNames] objectAtIndex:2]];
+            self.display4.text=[@"Y=" stringByAppendingString:[[self.brain functionNames] objectAtIndex:3]];
+            self.display5.text=[@"Y=" stringByAppendingString:[[self.brain functionNames] objectAtIndex:4]];
             self.display1.textColor = [UIColor blueColor];
             self.display2.textColor = [UIColor redColor];
             self.display3.textColor = [UIColor brownColor];
@@ -492,6 +568,8 @@
     self.graphView.thetaMax = [self.delegate valueForSettingTitle:@"Max θ"];
     self.graphView.parametric = [self.delegate valueForSettingTitle:@"Parametric"];
     self.graphView.polar = [self.delegate valueForSettingTitle:@"Polar"];
+    [self.brain setVariable];
+    self.brain.radians = [self.delegate valueForSettingTitle:@"Radians"];
     [super viewDidAppear:animated];
     
     
@@ -515,7 +593,6 @@
 {
     self.shouldBlinkCursor=NO;
     [self deleteCursor];
-    //[cursorBlinkTimer invalidate];
     [super viewDidDisappear:animated];
 }
 
@@ -534,7 +611,7 @@
 
 
 @synthesize displayHidden;
-@synthesize delegate;
+
 @synthesize firstLineOfDisplayWithNewEquation, lastLineOfDisplayWithNewEquation;
 
 @synthesize display;
@@ -1076,7 +1153,7 @@
             }
             self.displayHidden=@"";
             [self addToDisplayCharacter:@"|"]; self.shouldBlinkCursor=YES;
-            [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%g→Ans", answer] delegate:delegate];
+            [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%g→Ans", answer] delegate:_delegate];
         }
     } else if ([operation isEqual:@"⬅"]) {
         [self.brain deleteCharacter:[self deleteLastCharacter]];

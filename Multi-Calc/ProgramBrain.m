@@ -495,16 +495,12 @@
     return ![ProgramBrain isInt:divided];
 }
 
-+ (double)analyzeFunction:(NSString *)function withVariable:(NSString *)variable ofValue:(double)value delegate:(id <ProgramBrainDelegateProtocol>)delegate
++ (double)analyzeFunction:(NSString *)function withVariable:(NSString *)variable ofValue:(double)value radians:(BOOL)radians
 {
     NSString *valueString = [NSString stringWithFormat:@"(%g)", value];
-     
     function = [function stringByReplacingOccurrencesOfString:variable withString:valueString];
-    double answer = [ProgramBrain analyzeFunction:function delegate:delegate];
-    return answer;
+    return [ProgramBrain analyzeFunction:function radians:radians];
 }
-                        
-
 
 + (BOOL)isPoint:(CGPoint)unknownPoint withinRadius:(double)radius ofPoint:(CGPoint)center//useful for games?
 {
@@ -545,7 +541,7 @@
     return toReturn;
 }
 
-+ (double)round:(double)toRound toDecimals:(int)decimalPlaces//!Doesn't work with Scientific Notation!
++ (double)round:(double)toRound toDecimals:(int)decimalPlaces//!Does work with Scientific Notation!
 {
     NSString *string = [NSString stringWithFormat:@"%g", toRound];
     if ([ProgramBrain string:string containsString:@"e"]) {//scientific notation
@@ -753,17 +749,20 @@
     else return angleInRadians;
 }
 
++ (double)analyzeFunctionAngle:(double)angle radians:(BOOL)radians
+{
+    if (!radians) angle = angle*M_PI/180;
+    return angle;
+}
+
 + (NSString *)letterBefore:(NSString *)sub inString:(NSString *)superString
 {
-    NSString *before = nil;
-    if ([ProgramBrain string:superString containsString:sub]) {
-        NSRange rangeOfStuff = [superString rangeOfString:sub];
-        if (rangeOfStuff.location>0) {
-            NSRange rangeOfLetter = NSMakeRange(rangeOfStuff.location-1, 1);
-            before = [superString substringWithRange:rangeOfLetter];
-        }
+    NSRange rangeOfStuff = [superString rangeOfString:sub];
+    if (rangeOfStuff.location>0) {
+        NSRange rangeOfLetter = NSMakeRange(rangeOfStuff.location-1, 1);
+        return [superString substringWithRange:rangeOfLetter];
     }
-    return before;
+    return nil;
 }
 
 + (void)sendMessage:(NSString *)message
@@ -780,7 +779,6 @@
     if ([string isEqualToString:@"/"]) returning = NO;
     if ([string isEqualToString:@"+"]) returning = NO;
     if ([string isEqualToString:@"-"]) returning = NO;
-    //if ([string isEqualToString:@"!"]) returning = NO;
     if (!string) returning=NO;
     return returning;
 }
@@ -810,10 +808,9 @@
 }
 
 
-+ (double)maybeAnalyzeFunction:(NSString *)input  delegate:(id <ProgramBrainDelegateProtocol>)delegate{//saves lots of time
-    double beginningOrEntireDouble = [input doubleValue];//2 for @"2" input or @"2-1" input
++ (double)maybeAnalyzeFunction:(NSString *)input radians:(BOOL)radians{//saves lots of time
     if ([ProgramBrain justDouble:input]) {
-        return beginningOrEntireDouble;
+        return [input doubleValue];//2 for @"2" input or @"2-1" input
     }
     if (input.length>=4) {
         NSString *first3Letters = [input substringToIndex:3];
@@ -825,14 +822,15 @@
     if ([input isEqualToString:NEGATIVE]) {
         return -1;
     }
-    return [ProgramBrain analyzeFunction:input delegate:delegate];
+    return [ProgramBrain analyzeFunction:input radians:radians];
 }
 
 + (NSString *)replacementFor:(double)toReplace
 {
     NSMutableString *string = [NSMutableString stringWithFormat:@"%g", toReplace];
     if (![ProgramBrain string:string containsString:@"e"]) return string;
-    NSString *exponentString = [string substringFromIndex:[string rangeOfString:@"e"].location+1];
+    int elocation = [string rangeOfString:@"e"].location;
+    NSString *exponentString = [string substringFromIndex:elocation+ 1];
     int exponent = [[exponentString stringByReplacingOccurrencesOfString:@"+" withString:@""] intValue];
     [string setString:[string substringToIndex:[string rangeOfString:@"e"].location]];
     if (![ProgramBrain string:string containsString:@"."]) [string appendString:@"."];
@@ -860,11 +858,9 @@
 }
 
 
-
-+ (double)analyzeFunction:(NSString *)input delegate:(id <ProgramBrainDelegateProtocol>)delegate {
-    input = [input stringByReplacingOccurrencesOfString:@" " withString:@""];
-    double analyzedInput = [input doubleValue];
++ (double)analyzeFunction:(NSString *)input radians:(BOOL)radians{//called directly from function variable for value
     
+    double analyzedInput;
     
     if (input.length>=3) {
         NSRange rangeOfBetweenParenthesis = NSMakeRange(1, input.length-2);
@@ -876,55 +872,6 @@
             }
         }
     }
-    
-    //input = [input stringByReplacingOccurrencesOfString:@"e-" withString:@"eNEGATIVE"];
-    input = [input stringByReplacingOccurrencesOfString:@"²" withString:@"^2"];
-    
-    if ([delegate valueForSettingTitle:@"Enable for Graph"]) {
-        input = [input stringByReplacingOccurrencesOfString:@"sec" withString:@"QW"];
-        input = [input stringByReplacingOccurrencesOfString:@"asec" withString:@"[WQ"];
-        input = [input stringByReplacingOccurrencesOfString:@"π" withString:@"pi"];
-        input = [input stringByReplacingOccurrencesOfString:@"Φ" withString:@"phi"];
-        BOOL should = [ProgramBrain containLetters:input];
-        NSDictionary *variables = nil;
-        NSDictionary *constants = nil;
-        NSDictionary *hiddenConstants = nil;
-        if ([delegate valueForSettingTitle:@"Variables Enabled"]&&should) variables = [delegate variables];
-        if ([delegate valueForSettingTitle:@"Constants Enabled"]&&should) constants = [delegate constants];
-        if ([delegate valueForSettingTitle:@"Secrets Enabled"]&&should) hiddenConstants = [delegate hiddenConstants];
-        for (NSString *variable in variables) {
-            if ([ProgramBrain string:input containsString:variable]) {
-                NSString *replacement = [NSString stringWithFormat:@"(%@)", [ProgramBrain replacementFor:[[variables objectForKey:variable] doubleValue]]];
-                input = [input stringByReplacingOccurrencesOfString:variable withString:replacement];
-            }
-        }
-        
-        for (NSString *hiddenConstant in hiddenConstants) {
-            if ([ProgramBrain string:input containsString:hiddenConstant]) {
-                NSString *replacement = [NSString stringWithFormat:@"(%@)", [ProgramBrain replacementFor:[[hiddenConstants objectForKey:hiddenConstant] doubleValue]]];
-                input = [input stringByReplacingOccurrencesOfString:hiddenConstant withString:replacement];
-            }
-        }
-        
-        for (NSString *constant in constants) {
-            if ([ProgramBrain string:input containsString:constant]&&![constant isEqual:@"e"]) {
-                NSString *replacement = [NSString stringWithFormat:@"(%@)", [ProgramBrain replacementFor:[[constants objectForKey:constant] doubleValue]]];
-                input = [input stringByReplacingOccurrencesOfString:constant withString:replacement];
-            }
-        }
-        
-        if ([ProgramBrain string:input containsString:@"e"]) {
-            input = [input stringByReplacingOccurrencesOfString:@"e" withString:[NSString stringWithFormat:@"(%g)", [[constants objectForKey:@"e"] doubleValue]]];
-        }
-        input = [input stringByReplacingOccurrencesOfString:@"QW" withString:@"sec"];
-        input = [input stringByReplacingOccurrencesOfString:@"[WQ" withString:@"asec"];
-    }
-    
-    input = [input stringByReplacingOccurrencesOfString:@"*-" withString:@"*@%!"];
-    input = [input stringByReplacingOccurrencesOfString:@"+-" withString:@"+@%!"];
-    input = [input stringByReplacingOccurrencesOfString:@"/-" withString:@"/@%!"];
-    input = [input stringByReplacingOccurrencesOfString:@"^-" withString:@"^@%!"];
-    input = [input stringByReplacingOccurrencesOfString:@"(-" withString:@"(@%!"];
     
     int howManyTimes = 1;
     int nested = 0;
@@ -940,317 +887,305 @@
             nested--;
         }
     }
-    for (int n=1; n<=howManyTimes; n++) {//many times
-        
-        
-        if (![input isEqualToString:@""]) {//if something is in the string
-            analyzedInput = [input doubleValue];
+    
+    for (int iterations=1; iterations<=howManyTimes; iterations++) {//many times
+        analyzedInput = [input doubleValue];
+        ///PEMDAS!
+        if ([ProgramBrain string:input containsString:@"("]) {
+            NSRange rangeOfEnd = [input rangeOfString:@")"];
+            int rangeOfEndLocation = rangeOfEnd.location+1;
+            if (input.length>rangeOfEndLocation) {
+                NSRange rangeOfAfter = NSMakeRange(rangeOfEndLocation, 1);
+                NSString *after = [input substringWithRange:rangeOfAfter];
+                if ([ProgramBrain stringIsntOperation:after]&&![after isEqualToString:@")"]&&![after isEqualToString:@"%"]&&![after isEqualToString:@"!"]) {
+                    input = [input stringByReplacingCharactersInRange:rangeOfEnd withString:@")*"];
+                }
+            }
+            int locationOfFirstParenthesis = [input rangeOfString:@"("].location;
+            NSString *beforeParenthesis = [input substringToIndex:locationOfFirstParenthesis];
+            if ([ProgramBrain stringIsntOperation:[ProgramBrain letterBefore:@"(" inString:input]]&& ![beforeParenthesis hasSuffix:@"sqrt"] && ![beforeParenthesis hasSuffix:@"sin"] && ![beforeParenthesis hasSuffix:@"csc"] && ![beforeParenthesis hasSuffix:@"cos"] && ![beforeParenthesis hasSuffix:@"sec"] && ![beforeParenthesis hasSuffix:@"tan"] && ![beforeParenthesis hasSuffix:@"cot"] && ![beforeParenthesis hasSuffix:@"abs"] && ![beforeParenthesis hasSuffix:@"log"] && ![beforeParenthesis hasSuffix:@"int"] && ![beforeParenthesis hasSuffix:@"ln"] && ![beforeParenthesis hasSuffix:NEGATIVE]) {//no asin because it has prefix sin already
+                input = [NSString stringWithFormat:@"%@*%@", [input substringToIndex:locationOfFirstParenthesis], [input substringFromIndex:locationOfFirstParenthesis]];
+                locationOfFirstParenthesis++;
+            }
             
-            ///PEMDAS!
-            if ([ProgramBrain string:input containsString:@"("]) {
-                NSRange rangeOfEnd = [input rangeOfString:@")"];
-                int rangeOfEndLocation = rangeOfEnd.location+1;
-                if (input.length>rangeOfEndLocation) {
-                    NSRange rangeOfAfter = NSMakeRange(rangeOfEndLocation, 1);
-                    NSString *after = [input substringWithRange:rangeOfAfter];
-                    if ([ProgramBrain stringIsntOperation:after]&&![after isEqualToString:@")"]&&![after isEqualToString:@"%"]&&![after isEqualToString:@"!"]) {
-                        input = [input stringByReplacingCharactersInRange:rangeOfEnd withString:@")*"];
-                    }
-                }
-                int locationOfFirstParenthesis = [input rangeOfString:@"("].location;
-                NSString *beforeParenthesis = [input substringToIndex:locationOfFirstParenthesis];
-                if ([ProgramBrain stringIsntOperation:[ProgramBrain letterBefore:@"(" inString:input]]&& ![beforeParenthesis hasSuffix:@"sqrt"] && ![beforeParenthesis hasSuffix:@"sin"] && ![beforeParenthesis hasSuffix:@"csc"] && ![beforeParenthesis hasSuffix:@"cos"] && ![beforeParenthesis hasSuffix:@"sec"] && ![beforeParenthesis hasSuffix:@"tan"] && ![beforeParenthesis hasSuffix:@"cot"] && ![beforeParenthesis hasSuffix:@"abs"] && ![beforeParenthesis hasSuffix:@"log"] && ![beforeParenthesis hasSuffix:@"int"] && ![beforeParenthesis hasSuffix:@"ln"] && ![beforeParenthesis hasSuffix:NEGATIVE]) {//no asin because it has prefix sin already
-                    input = [NSString stringWithFormat:@"%@*%@", [input substringToIndex:locationOfFirstParenthesis], [input substringFromIndex:locationOfFirstParenthesis]];
-                    locationOfFirstParenthesis++;
-                }
-                
-                NSUInteger endLocation = [input rangeOfString:@")"].location;
-                NSUInteger startLocation = locationOfFirstParenthesis+1;
-                NSRange letterSearch = NSMakeRange(startLocation, 1);
-                int nestedParenthesis = 1;
-                while ((letterSearch.location+1)<=input.length) {
-                    if (nestedParenthesis>-2) {
-                        NSString *letterToCheck = [input substringWithRange:letterSearch];
-                        if ([letterToCheck isEqualToString:@")"]) {
-                            nestedParenthesis--;
-                            if (!nestedParenthesis) {
-                                endLocation=letterSearch.location;
-                                nestedParenthesis=-100;
-                            }
-                        } else if ([letterToCheck isEqualToString:@"("]) {
-                            nestedParenthesis++;
+            NSUInteger endLocation = [input rangeOfString:@")"].location;
+            NSUInteger startLocation = locationOfFirstParenthesis+1;
+            NSRange letterSearch = NSMakeRange(startLocation, 1);
+            int nestedParenthesis = 1;
+            while ((letterSearch.location+1)<=input.length) {
+                if (nestedParenthesis>-2) {
+                    NSString *letterToCheck = [input substringWithRange:letterSearch];
+                    if ([letterToCheck isEqualToString:@")"]) {
+                        nestedParenthesis--;
+                        if (!nestedParenthesis) {
+                            endLocation=letterSearch.location;
+                            nestedParenthesis=-100;
                         }
-                        NSUInteger nextLetter = letterSearch.location + 1;
-                        letterSearch = NSMakeRange(nextLetter, 1);
+                    } else if ([letterToCheck isEqualToString:@"("]) {
+                        nestedParenthesis++;
                     }
-                }
-                
-                
-                
-                if (!startLocation) startLocation = locationOfFirstParenthesis+1;
-                if (endLocation>100) endLocation = input.length;
-                NSRange rangeOfParenthesis = NSMakeRange(startLocation, (endLocation-startLocation));
-                NSString *inParenthesis = [input substringWithRange:rangeOfParenthesis];
-                
-                double numberInParenthesis=[ProgramBrain maybeAnalyzeFunction:inParenthesis delegate:delegate];
-                if (numberInParenthesis==NIL_VALUE) return NIL_VALUE;
-                
-                BOOL specialBeginning = NO;
-                int rangeOfParenthesisLocation = rangeOfParenthesis.location;
-                
-                if (startLocation>=5 && !specialBeginning) {
-                    NSRange range4before = NSMakeRange((startLocation-5), 4);
-                    NSString *beforeParenthesis4 = [input substringWithRange:range4before];
                     
+                }
+                NSUInteger nextLetter = letterSearch.location + 1;
+                letterSearch = NSMakeRange(nextLetter, 1);
+            }
+            
+            
+            
+            if (!startLocation) startLocation = locationOfFirstParenthesis+1;
+            if (endLocation>100) endLocation = input.length;
+            NSRange rangeOfParenthesis = NSMakeRange(startLocation, (endLocation-startLocation));
+            NSString *inParenthesis = [input substringWithRange:rangeOfParenthesis];
+            
+            double numberInParenthesis=[ProgramBrain maybeAnalyzeFunction:inParenthesis radians:radians];
+            if (numberInParenthesis==NIL_VALUE) return NIL_VALUE;
+            
+            BOOL specialBeginning = NO;
+            int rangeOfParenthesisLocation = rangeOfParenthesis.location;
+            
+            if (startLocation>=5 && !specialBeginning) {
+                NSRange range4before = NSMakeRange((startLocation-5), 4);
+                NSString *beforeParenthesis4 = [input substringWithRange:range4before];
+                
+                
+                if ([beforeParenthesis4 isEqualToString:@"sqrt"]) {
                     
-                    if ([beforeParenthesis4 isEqualToString:@"sqrt"]) {
-                        
-                        specialBeginning=YES;
-                        if (numberInParenthesis<0) return NIL_VALUE;
-                        numberInParenthesis = sqrt(numberInParenthesis);
-                        input = [input stringByReplacingCharactersInRange:range4before withString:@""];
-                        rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-4), rangeOfParenthesis.length);
-                    } else if ([beforeParenthesis4 isEqualToString:@"atan"]) {
-                        specialBeginning=YES;
-                        numberInParenthesis = atan(numberInParenthesis);//radians
-                        BOOL inDegrees = ![delegate valueForSettingTitle:@"Radians"];
-                        if (inDegrees) numberInParenthesis = numberInParenthesis*180/M_PI;
-                        input = [input stringByReplacingCharactersInRange:range4before withString:@""];
-                        rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-4), rangeOfParenthesis.length);
-                    } else if ([beforeParenthesis4 isEqualToString:@"acot"]) {
-                        specialBeginning=YES;
-                        numberInParenthesis = atan(1/numberInParenthesis);//radians
-                        BOOL inDegrees = ![delegate valueForSettingTitle:@"Radians"];
-                        if (inDegrees) numberInParenthesis = numberInParenthesis*180/M_PI;
-                        input = [input stringByReplacingCharactersInRange:range4before withString:@""];
-                        rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-4), rangeOfParenthesis.length);
-                    } else if ([beforeParenthesis4 isEqualToString:@"asin"]) {
-                        specialBeginning=YES;
-                        if ((numberInParenthesis<-1)||(numberInParenthesis>1))return NIL_VALUE;
-                        numberInParenthesis = asin(numberInParenthesis);//radians
-                        BOOL inDegrees = ![delegate valueForSettingTitle:@"Radians"];
-                        if (inDegrees) numberInParenthesis = numberInParenthesis*180/M_PI;
-                        input = [input stringByReplacingCharactersInRange:range4before withString:@""];
-                        rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-4), rangeOfParenthesis.length);
-                    } else if ([beforeParenthesis4 isEqualToString:@"acsc"]) {
-                        specialBeginning=YES;
-                        if ((numberInParenthesis>-1)&&(numberInParenthesis<1))return NIL_VALUE;
-                        numberInParenthesis = asin(1/numberInParenthesis);//radians
-                        BOOL inDegrees = ![delegate valueForSettingTitle:@"Radians"];
-                        if (inDegrees) numberInParenthesis = numberInParenthesis*180/M_PI;
-                        input = [input stringByReplacingCharactersInRange:range4before withString:@""];
-                        rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-4), rangeOfParenthesis.length);
-                    } else if ([beforeParenthesis4 isEqualToString:@"acos"]) {
-                        specialBeginning=YES;
-                        if ((numberInParenthesis<-1)||(numberInParenthesis>1))return NIL_VALUE;
-                        numberInParenthesis = acos(numberInParenthesis);//radians
-                        BOOL inDegrees = ![delegate valueForSettingTitle:@"Radians"];
-                        if (inDegrees) numberInParenthesis = numberInParenthesis*180/M_PI;
-                        input = [input stringByReplacingCharactersInRange:range4before withString:@""];
-                        rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-4), rangeOfParenthesis.length);
-                    } else if ([beforeParenthesis4 isEqualToString:@"asec"]) {
-                        specialBeginning=YES;
-                        if ((numberInParenthesis>-1)&&(numberInParenthesis<1))return NIL_VALUE;
-                        numberInParenthesis = acos(1/numberInParenthesis);//radians
-                        BOOL inDegrees = ![delegate valueForSettingTitle:@"Radians"];
-                        if (inDegrees) numberInParenthesis = numberInParenthesis*180/M_PI;
-                        input = [input stringByReplacingCharactersInRange:range4before withString:@""];
-                        rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-4), rangeOfParenthesis.length);
-                    }
-                    if (specialBeginning) {
-                        if ([ProgramBrain stringIsntOperation:[ProgramBrain letterBefore:beforeParenthesis4 inString:input]]){
-                            input = [input stringByReplacingOccurrencesOfString:beforeParenthesis4 withString:[@"*" stringByAppendingString:beforeParenthesis4]];
-                            range4before=NSMakeRange(range4before.location+1, range4before.length);
-                            rangeOfParenthesis=NSMakeRange(rangeOfParenthesisLocation+1, rangeOfParenthesis.length);
-                        }
+                    specialBeginning=YES;
+                    if (numberInParenthesis<0) return NIL_VALUE;
+                    numberInParenthesis = sqrt(numberInParenthesis);
+                    input = [input stringByReplacingCharactersInRange:range4before withString:@""];
+                    rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-4), rangeOfParenthesis.length);
+                } else if ([beforeParenthesis4 isEqualToString:@"atan"]) {
+                    specialBeginning=YES;
+                    numberInParenthesis = atan(numberInParenthesis);//radians
+                    if (!radians) numberInParenthesis = numberInParenthesis*180/M_PI;
+                    input = [input stringByReplacingCharactersInRange:range4before withString:@""];
+                    rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-4), rangeOfParenthesis.length);
+                } else if ([beforeParenthesis4 isEqualToString:@"acot"]) {
+                    specialBeginning=YES;
+                    numberInParenthesis = atan(1/numberInParenthesis);//radians
+                    if (!radians) numberInParenthesis = numberInParenthesis*180/M_PI;
+                    input = [input stringByReplacingCharactersInRange:range4before withString:@""];
+                    rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-4), rangeOfParenthesis.length);
+                } else if ([beforeParenthesis4 isEqualToString:@"asin"]) {
+                    specialBeginning=YES;
+                    if ((numberInParenthesis<-1)||(numberInParenthesis>1))return NIL_VALUE;
+                    numberInParenthesis = asin(numberInParenthesis);//radians
+                    if (!radians) numberInParenthesis = numberInParenthesis*180/M_PI;
+                    input = [input stringByReplacingCharactersInRange:range4before withString:@""];
+                    rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-4), rangeOfParenthesis.length);
+                } else if ([beforeParenthesis4 isEqualToString:@"acsc"]) {
+                    specialBeginning=YES;
+                    if ((numberInParenthesis>-1)&&(numberInParenthesis<1))return NIL_VALUE;
+                    numberInParenthesis = asin(1/numberInParenthesis);//radians
+                    if (!radians) numberInParenthesis = numberInParenthesis*180/M_PI;
+                    input = [input stringByReplacingCharactersInRange:range4before withString:@""];
+                    rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-4), rangeOfParenthesis.length);
+                } else if ([beforeParenthesis4 isEqualToString:@"acos"]) {
+                    specialBeginning=YES;
+                    if ((numberInParenthesis<-1)||(numberInParenthesis>1))return NIL_VALUE;
+                    numberInParenthesis = acos(numberInParenthesis);//radians
+                    if (!radians) numberInParenthesis = numberInParenthesis*180/M_PI;
+                    input = [input stringByReplacingCharactersInRange:range4before withString:@""];
+                    rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-4), rangeOfParenthesis.length);
+                } else if ([beforeParenthesis4 isEqualToString:@"asec"]) {
+                    specialBeginning=YES;
+                    if ((numberInParenthesis>-1)&&(numberInParenthesis<1))return NIL_VALUE;
+                    numberInParenthesis = acos(1/numberInParenthesis);//radians
+                    if (!radians) numberInParenthesis = numberInParenthesis*180/M_PI;
+                    input = [input stringByReplacingCharactersInRange:range4before withString:@""];
+                    rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-4), rangeOfParenthesis.length);
+                }
+                if (specialBeginning) {
+                    if ([ProgramBrain stringIsntOperation:[ProgramBrain letterBefore:beforeParenthesis4 inString:input]]){
+                        input = [input stringByReplacingOccurrencesOfString:beforeParenthesis4 withString:[@"*" stringByAppendingString:beforeParenthesis4]];
+                        range4before=NSMakeRange(range4before.location+1, range4before.length);
+                        rangeOfParenthesis=NSMakeRange(rangeOfParenthesisLocation+1, rangeOfParenthesis.length);
                     }
                 }
-                if (startLocation>=4 && !specialBeginning) {
-                    NSRange range3before = NSMakeRange((startLocation-4), 3);
-                    NSString *beforeParenthesis3 = [input substringWithRange:range3before];
-                    
-                    if ([beforeParenthesis3 isEqualToString:@"log"]) {
-                        specialBeginning=YES;
-                        if (numberInParenthesis>0) numberInParenthesis = log10(numberInParenthesis);
-                        else return NIL_VALUE;
-                        input = [input stringByReplacingCharactersInRange:range3before withString:@""];
-                        rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-3), rangeOfParenthesis.length);
-                    } else if ([beforeParenthesis3 isEqualToString:@"sin"]) {
-                        specialBeginning=YES;
-                        NSString *string = [NSString stringWithFormat:@"%g", numberInParenthesis];
-                        numberInParenthesis = sin([ProgramBrain analyzeAngle:string outputDefault:NO delegate:delegate]);
-                        input = [input stringByReplacingCharactersInRange:range3before withString:@""];
-                        rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-3), rangeOfParenthesis.length);
-                    } else if ([beforeParenthesis3 isEqualToString:@"csc"]) {
-                        specialBeginning=YES;
-                        NSString *string = [NSString stringWithFormat:@"%g", numberInParenthesis];
-                        numberInParenthesis = 1/sin([ProgramBrain analyzeAngle:string outputDefault:NO delegate:delegate]);
-                        input = [input stringByReplacingCharactersInRange:range3before withString:@""];
-                        rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-3), rangeOfParenthesis.length);
-                    } else if ([beforeParenthesis3 isEqualToString:@"cos"]) {
-                        specialBeginning=YES;
-                        NSString *angle = [NSString stringWithFormat:@"%g", numberInParenthesis];
-                        numberInParenthesis = cos([ProgramBrain analyzeAngle:angle outputDefault:NO delegate:delegate]);
-                        input = [input stringByReplacingCharactersInRange:range3before withString:@""];
-                        rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-3), rangeOfParenthesis.length);
-                    } else if ([beforeParenthesis3 isEqualToString:@"sec"]) {
-                        specialBeginning=YES;
-                        NSString *angle = [NSString stringWithFormat:@"%g", numberInParenthesis];
-                        numberInParenthesis = 1/cos([ProgramBrain analyzeAngle:angle outputDefault:NO delegate:delegate]);
-                        input = [input stringByReplacingCharactersInRange:range3before withString:@""];
-                        rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-3), rangeOfParenthesis.length);
-                    } else if ([beforeParenthesis3 isEqualToString:@"tan"]) {
-                        specialBeginning=YES;
-                        NSString *angle = [NSString stringWithFormat:@"%g", numberInParenthesis];
-                        numberInParenthesis = tan([ProgramBrain analyzeAngle:angle outputDefault:NO delegate:delegate]);
-                        input = [input stringByReplacingCharactersInRange:range3before withString:@""];
-                        rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-3), rangeOfParenthesis.length);
-                    } else if ([beforeParenthesis3 isEqualToString:@"cot"]) {
-                        specialBeginning=YES;
-                        NSString *angle = [NSString stringWithFormat:@"%g", numberInParenthesis];
-                        numberInParenthesis = 1/tan([ProgramBrain analyzeAngle:angle outputDefault:NO delegate:delegate]);
-                        input = [input stringByReplacingCharactersInRange:range3before withString:@""];
-                        rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-3), rangeOfParenthesis.length);
-                    } else if ([beforeParenthesis3 isEqualToString:@"abs"]) {
-                        specialBeginning=YES;
-                        numberInParenthesis = [ProgramBrain absoluteValue:numberInParenthesis];
-                        input = [input stringByReplacingCharactersInRange:range3before withString:@""];
-                        rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-3), rangeOfParenthesis.length);
-                    } else if ([beforeParenthesis3 isEqualToString:@"int"]) {
-                        specialBeginning=YES;
-                        double old = numberInParenthesis;
-                        numberInParenthesis = [ProgramBrain leastInteger:numberInParenthesis];
-                        double difference = old-numberInParenthesis;
-                        if (difference>=.92) return NIL_VALUE;
-                        input = [input stringByReplacingCharactersInRange:range3before withString:@""];
-                        rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-3), rangeOfParenthesis.length);
-                    } else if ([beforeParenthesis3 isEqualToString:NEGATIVE]) {
-                        specialBeginning=YES;
-                        numberInParenthesis = -1*numberInParenthesis;
-                        input = [input stringByReplacingCharactersInRange:range3before withString:@""];
-                        rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-3), rangeOfParenthesis.length);
-                    }
-                    if (specialBeginning) {
-                        if ([ProgramBrain stringIsntOperation:[ProgramBrain letterBefore:beforeParenthesis3 inString:input]]){
-                            input = [input stringByReplacingOccurrencesOfString:beforeParenthesis3 withString:[@"*" stringByAppendingString:beforeParenthesis3]];
-                            range3before=NSMakeRange(range3before.location+1, range3before.length);
-                            rangeOfParenthesis=NSMakeRange(rangeOfParenthesisLocation+1, rangeOfParenthesis.length);
-                        }
-                    }
-                }
-                if (startLocation>=3 && !specialBeginning) {
-                    NSRange range2before = NSMakeRange((startLocation-3), 2);
-                    NSString *beforeParenthesis2 = [input substringWithRange:range2before];
-                    
-                    if ([beforeParenthesis2 isEqualToString:@"ln"]) {
-                        specialBeginning=YES;
-                        if (numberInParenthesis>0) numberInParenthesis = log(numberInParenthesis);
-                        else return NIL_VALUE;
-                        input = [input stringByReplacingCharactersInRange:range2before withString:@""];
-                        rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-2), rangeOfParenthesis.length);
-                    }
-                    if (specialBeginning) {
-                        if ([ProgramBrain stringIsntOperation:[ProgramBrain letterBefore:beforeParenthesis2 inString:input]]){
-                            input = [input stringByReplacingOccurrencesOfString:beforeParenthesis2 withString:[@"*" stringByAppendingString:beforeParenthesis2]];
-                            range2before=NSMakeRange(range2before.location+1, range2before.length);
-                            rangeOfParenthesis=NSMakeRange(rangeOfParenthesisLocation+1, rangeOfParenthesis.length);
-                        }
-                    }
-                }
-                NSString *toReplace = [ProgramBrain replacementFor:numberInParenthesis];
-                if (numberInParenthesis<0) toReplace = [@"@%!" stringByAppendingString:[toReplace stringByReplacingOccurrencesOfString:@"-" withString:@""]];
+            }
+            if (startLocation>=4 && !specialBeginning) {
+                NSRange range3before = NSMakeRange((startLocation-4), 3);
+                NSString *beforeParenthesis3 = [input substringWithRange:range3before];
                 
-                BOOL onlyParenthesis=([[input stringByReplacingOccurrencesOfString:inParenthesis withString:@""] isEqual:@"()"]);
-                
-                input = [input stringByReplacingCharactersInRange:rangeOfParenthesis withString:toReplace];
-                
-                if ([ProgramBrain stringIsntOperation:[ProgramBrain letterBefore:@"(" inString:input]]){
-                    input = [input stringByReplacingOccurrencesOfString:@"(" withString:@"*("];
-                }
-                if ([input rangeOfString:@"("].length) {
-                    input = [input stringByReplacingCharactersInRange:[input rangeOfString:@"("] withString:@""];
-                }
-                
-                if ([input rangeOfString:@")"].length) {
-                    input = [input stringByReplacingCharactersInRange:[input rangeOfString:@")"] withString:@""];
-                }
-                
-                if (onlyParenthesis) {
-                    return numberInParenthesis;
-                }
-            } else if ([ProgramBrain string:input containsString:@"+"]/* && ![ProgramBrain string:input containsString:@"e+"]*/) {
-                
-                NSArray *partsToAdd = [input componentsSeparatedByString:@"+"];
-                
-                double sum = 0;
-                
-                for (NSString *partToAdd in partsToAdd) {
-                    double nextPart = [ProgramBrain maybeAnalyzeFunction:partToAdd delegate:delegate];
-                    if (nextPart!=NIL_VALUE) sum += nextPart;
+                if ([beforeParenthesis3 isEqualToString:@"log"]) {
+                    specialBeginning=YES;
+                    if (numberInParenthesis>0) numberInParenthesis = log10(numberInParenthesis);
                     else return NIL_VALUE;
-                    
+                    input = [input stringByReplacingCharactersInRange:range3before withString:@""];
+                    rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-3), rangeOfParenthesis.length);
+                } else if ([beforeParenthesis3 isEqualToString:@"sin"]) {
+                    specialBeginning=YES;
+                    numberInParenthesis = sin([ProgramBrain analyzeFunctionAngle:numberInParenthesis radians:radians]);
+                    input = [input stringByReplacingCharactersInRange:range3before withString:@""];
+                    rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-3), rangeOfParenthesis.length);
+                } else if ([beforeParenthesis3 isEqualToString:@"csc"]) {
+                    specialBeginning=YES;
+                    numberInParenthesis = 1/sin([ProgramBrain analyzeFunctionAngle:numberInParenthesis radians:radians]);
+                    input = [input stringByReplacingCharactersInRange:range3before withString:@""];
+                    rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-3), rangeOfParenthesis.length);
+                } else if ([beforeParenthesis3 isEqualToString:@"cos"]) {
+                    specialBeginning=YES;
+                    numberInParenthesis = cos([ProgramBrain analyzeFunctionAngle:numberInParenthesis radians:radians]);
+                    input = [input stringByReplacingCharactersInRange:range3before withString:@""];
+                    rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-3), rangeOfParenthesis.length);
+                } else if ([beforeParenthesis3 isEqualToString:@"sec"]) {
+                    specialBeginning=YES;
+                    numberInParenthesis = 1/cos([ProgramBrain analyzeFunctionAngle:numberInParenthesis radians:radians]);
+                    input = [input stringByReplacingCharactersInRange:range3before withString:@""];
+                    rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-3), rangeOfParenthesis.length);
+                } else if ([beforeParenthesis3 isEqualToString:@"tan"]) {
+                    specialBeginning=YES;
+                    numberInParenthesis = tan([ProgramBrain analyzeFunctionAngle:numberInParenthesis radians:radians]);
+                    input = [input stringByReplacingCharactersInRange:range3before withString:@""];
+                    rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-3), rangeOfParenthesis.length);
+                } else if ([beforeParenthesis3 isEqualToString:@"cot"]) {
+                    specialBeginning=YES;
+                    numberInParenthesis = 1/tan([ProgramBrain analyzeFunctionAngle:numberInParenthesis radians:radians]);
+                    input = [input stringByReplacingCharactersInRange:range3before withString:@""];
+                    rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-3), rangeOfParenthesis.length);
+                } else if ([beforeParenthesis3 isEqualToString:@"abs"]) {
+                    specialBeginning=YES;
+                    numberInParenthesis = [ProgramBrain absoluteValue:numberInParenthesis];
+                    input = [input stringByReplacingCharactersInRange:range3before withString:@""];
+                    rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-3), rangeOfParenthesis.length);
+                } else if ([beforeParenthesis3 isEqualToString:@"int"]) {
+                    specialBeginning=YES;
+                    double old = numberInParenthesis;
+                    numberInParenthesis = [ProgramBrain leastInteger:numberInParenthesis];
+                    double difference = old-numberInParenthesis;
+                    if (difference>=.92) return NIL_VALUE;
+                    input = [input stringByReplacingCharactersInRange:range3before withString:@""];
+                    rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-3), rangeOfParenthesis.length);
+                } else if ([beforeParenthesis3 isEqualToString:NEGATIVE]) {
+                    specialBeginning=YES;
+                    numberInParenthesis = -1*numberInParenthesis;
+                    input = [input stringByReplacingCharactersInRange:range3before withString:@""];
+                    rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-3), rangeOfParenthesis.length);
                 }
-                return sum;
-            } else if ([ProgramBrain string:input containsString:@"-"]) {
-                NSArray *partsToSubtract = [input componentsSeparatedByString:@"-"];
-                double start = [ProgramBrain maybeAnalyzeFunction:[partsToSubtract objectAtIndex:0] delegate:delegate];
-                double difference = 2*start;//will subtract start in enumeration
-                for (NSString *part in partsToSubtract) {
-                    double nextPart = [ProgramBrain maybeAnalyzeFunction:part delegate:delegate];
-                    if (nextPart!=NIL_VALUE) difference -= nextPart;
+                if (specialBeginning) {
+                    if ([ProgramBrain stringIsntOperation:[ProgramBrain letterBefore:beforeParenthesis3 inString:input]]){
+                        input = [input stringByReplacingOccurrencesOfString:beforeParenthesis3 withString:[@"*" stringByAppendingString:beforeParenthesis3]];
+                        //range3before=NSMakeRange(range3before.location+1, range3before.length);
+                        rangeOfParenthesis=NSMakeRange(rangeOfParenthesisLocation+1, rangeOfParenthesis.length);
+                    }
+                }
+            }
+            if (startLocation>=3 && !specialBeginning) {
+                NSRange range2before = NSMakeRange((startLocation-3), 2);
+                NSString *beforeParenthesis2 = [input substringWithRange:range2before];
+                
+                if ([beforeParenthesis2 isEqualToString:@"ln"]) {
+                    specialBeginning=YES;
+                    if (numberInParenthesis>0) numberInParenthesis = log(numberInParenthesis);
                     else return NIL_VALUE;
+                    input = [input stringByReplacingCharactersInRange:range2before withString:@""];
+                    rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-2), rangeOfParenthesis.length);
                 }
-                return difference;
-            } else if ([ProgramBrain string:input containsString:@"*"]) {
-                NSArray *partsToMultiply = [input componentsSeparatedByString:@"*"];
-                double product = 1;
-                for (int n=0; n<partsToMultiply.count; n++) {//for every string
-                    double nextPart = [ProgramBrain maybeAnalyzeFunction:[partsToMultiply objectAtIndex:n] delegate:delegate];
-                    if (nextPart!=NIL_VALUE) product *= nextPart;
-                    else return NIL_VALUE;
+                if (specialBeginning) {
+                    if ([ProgramBrain stringIsntOperation:[ProgramBrain letterBefore:beforeParenthesis2 inString:input]]){
+                        input = [input stringByReplacingOccurrencesOfString:beforeParenthesis2 withString:[@"*" stringByAppendingString:beforeParenthesis2]];
+                        //range2before=NSMakeRange(range2before.location+1, range2before.length);
+                        rangeOfParenthesis=NSMakeRange(rangeOfParenthesisLocation+1, rangeOfParenthesis.length);
+                    }
                 }
-                return product;
-            } else if ([ProgramBrain string:input containsString:@"/"]) {
-                NSArray *partsToDivide = [input componentsSeparatedByString:@"/"];
-                double quotient = [ProgramBrain maybeAnalyzeFunction:[partsToDivide objectAtIndex:0] delegate:delegate];
-                quotient=quotient*quotient;
-                for (NSString *divisorString in partsToDivide) {//for every string
-                    double divisor = [ProgramBrain maybeAnalyzeFunction:divisorString delegate:delegate];
+            }
+            NSString *toReplace = [ProgramBrain replacementFor:numberInParenthesis];
+            if (numberInParenthesis<0) toReplace = [@"@%!" stringByAppendingString:[toReplace stringByReplacingOccurrencesOfString:@"-" withString:@""]];
+            
+            BOOL onlyParenthesis=([[input stringByReplacingOccurrencesOfString:inParenthesis withString:@""] isEqual:@"()"]);
+            
+            input = [input stringByReplacingCharactersInRange:rangeOfParenthesis withString:toReplace];
+            
+            if ([ProgramBrain stringIsntOperation:[ProgramBrain letterBefore:@"(" inString:input]]){
+                input = [input stringByReplacingOccurrencesOfString:@"(" withString:@"*("];
+            }
+            if ([input rangeOfString:@"("].length) {
+                input = [input stringByReplacingCharactersInRange:[input rangeOfString:@"("] withString:@""];
+            }
+            
+            if ([input rangeOfString:@")"].length) {
+                input = [input stringByReplacingCharactersInRange:[input rangeOfString:@")"] withString:@""];
+            }
+            
+            if (onlyParenthesis) {
+                return numberInParenthesis;
+            }
+        } else if ([ProgramBrain string:input containsString:@"+"]) {
+            
+            NSArray *partsToAdd = [input componentsSeparatedByString:@"+"];
+            
+            double sum = 0;
+            
+            for (NSString *partToAdd in partsToAdd) {
+                double nextPart = [ProgramBrain maybeAnalyzeFunction:partToAdd radians:radians];
+                if (nextPart!=NIL_VALUE) sum += nextPart;
+                else return NIL_VALUE;
+                
+            }
+            return sum;
+        } else if ([ProgramBrain string:input containsString:@"-"]) {
+            NSArray *partsToSubtract = [input componentsSeparatedByString:@"-"];
+            double start = [ProgramBrain maybeAnalyzeFunction:[partsToSubtract objectAtIndex:0] radians:radians];
+            double difference = 2*start;//will subtract start in enumeration
+            for (NSString *part in partsToSubtract) {
+                double nextPart = [ProgramBrain maybeAnalyzeFunction:part radians:radians];
+                if (nextPart!=NIL_VALUE) difference -= nextPart;
+                else return NIL_VALUE;
+            }
+            return difference;
+        } else if ([ProgramBrain string:input containsString:@"*"]) {
+            NSArray *partsToMultiply = [input componentsSeparatedByString:@"*"];
+            double product = 1;
+            for (int n=0; n<partsToMultiply.count; n++) {//for every string
+                double nextPart = [ProgramBrain maybeAnalyzeFunction:[partsToMultiply objectAtIndex:n] radians:radians];
+                if (nextPart!=NIL_VALUE) product *= nextPart;
+                else return NIL_VALUE;
+            }
+            return product;
+        } else if ([ProgramBrain string:input containsString:@"/"]) {
+            NSArray *partsToDivide = [input componentsSeparatedByString:@"/"];
+            double quotient = [ProgramBrain maybeAnalyzeFunction:[partsToDivide objectAtIndex:0] radians:radians];
+            BOOL n=NO;
+            for (NSString *divisorString in partsToDivide) {//for every string
+                if (n) {
+                    double divisor = [ProgramBrain maybeAnalyzeFunction:divisorString radians:radians];
                     if ((divisor<.07) && (divisor>-.07)) {
                         return NIL_VALUE;
                     }
                     quotient /= divisor;
                 }
-                return quotient;
-            } else if ([ProgramBrain string:input containsString:@"^"]) {
-                NSArray *partsToExponent = [input componentsSeparatedByString:@"^"];
-                double decimalLonghand = [ProgramBrain maybeAnalyzeFunction:[partsToExponent objectAtIndex:0] delegate:delegate];
-                BOOL n=NO;
-                for (NSString *exponentPart in partsToExponent) {
-                    if (n) {//not the first one
-                        double exponent = [ProgramBrain maybeAnalyzeFunction:exponentPart delegate:delegate];
-                        double test = pow(decimalLonghand, exponent);
-                        if (decimalLonghand<0) {
-                            if (![[NSString stringWithFormat:@"%g", test] doubleValue]) {
-                                return NIL_VALUE;
-                            }
+                n=YES;
+            }
+            return quotient;
+        } else if ([ProgramBrain string:input containsString:@"^"]) {
+            NSArray *partsToExponent = [input componentsSeparatedByString:@"^"];
+            double decimalLonghand = [ProgramBrain maybeAnalyzeFunction:[partsToExponent objectAtIndex:0] radians:radians];
+            BOOL n=NO;
+            for (NSString *exponentPart in partsToExponent) {
+                if (n) {//not the first one
+                    double exponent = [ProgramBrain maybeAnalyzeFunction:exponentPart radians:radians];
+                    double test = pow(decimalLonghand, exponent);
+                    if (decimalLonghand<0) {
+                        if (![[NSString stringWithFormat:@"%g", test] doubleValue]) {
+                            return NIL_VALUE;
                         }
-                        decimalLonghand = test;
                     }
-                    n=YES;
+                    decimalLonghand = test;
                 }
-                return decimalLonghand;
-            } else {
-                if ([input hasSuffix:@"%"]) {
-                    analyzedInput=[input doubleValue];
-                    analyzedInput/=100;
-                    input=[NSString stringWithFormat:@"%g", analyzedInput];
-                } else if ([input hasSuffix:@"!"]) {
-                    int factorialNumber =floor([input doubleValue]);
-                    analyzedInput=factorial(factorialNumber);
-                    if (!analyzedInput) return NIL_VALUE;
-                    return analyzedInput;
-                }
+                n=YES;
+            }
+            return decimalLonghand;
+        } else {
+            if ([input hasSuffix:@"%"]) {
+                analyzedInput=[input doubleValue];
+                analyzedInput/=100;
+                input=[NSString stringWithFormat:@"%g", analyzedInput];
+            } else if ([input hasSuffix:@"!"]) {
+                int factorialNumber =floor([input doubleValue]);
+                analyzedInput=factorial(factorialNumber);
+                if (!analyzedInput) return NIL_VALUE;
+                return analyzedInput;
             }
         }
     }
@@ -1726,7 +1661,7 @@
                  NSArray *partsToScientificNotate = [input componentsSeparatedByString:@"e"];
                  double decimalLonghand = [ProgramBrain maybeAnalyzeInput:[partsToScientificNotate objectAtIndex:0] delegate:delegate];
                 decimalLonghand *= pow(10, [[[[partsToScientificNotate objectAtIndex:1] stringByReplacingOccurrencesOfString:@"+" withString:@""] stringByReplacingOccurrencesOfString:@"-" withString:@""] doubleValue]);
-                 analyzedInput=decimalLonghand;//[ProgramBrain round:decimalLonghand toDecimals:5];
+                 analyzedInput=decimalLonghand;
                  input = [NSString stringWithFormat:@"%g", analyzedInput];
                  
                  //analyzedInput=[input doubleValue];
@@ -1768,7 +1703,6 @@
         if (!graphing) [ProgramBrain sendMessage:[NSString stringWithFormat:@"AnalyzeInput Progress Ending Next"]];
     }
     NSLog(@"Evaluated %g", analyzedInput);
-    //analyzedInput = [ProgramBrain round:analyzedInput toDecimals:10];
     return analyzedInput;
 }
 
@@ -1907,11 +1841,7 @@
 
 + (BOOL)string:(NSString *)superString containsString:(NSString *)subString
 {
-    BOOL final = NO;
-    if ([superString rangeOfString:subString].length > 0) {
-        final = YES;
-    }
-    return final;
+    return [superString rangeOfString:subString].length > 0;
 }
 
 + (double)leastInteger:(double)number

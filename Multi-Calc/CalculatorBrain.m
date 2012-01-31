@@ -21,12 +21,22 @@
 
 @synthesize functions;
 
+@synthesize functionNames=_functionNames;
+
 - (NSMutableArray *)functions
 {
     if (!functions) {
         functions=[[NSMutableArray alloc] initWithObjects:@"", @"", @"", @"", @"", nil];
     }
     return functions;
+}
+
+- (NSMutableArray *)functionNames
+{
+    if (!_functionNames) {
+        _functionNames=[[NSMutableArray alloc] initWithObjects:@"", @"", @"", @"", @"", nil];
+    }
+    return _functionNames;
 }
 
 @synthesize parametricValues = _parametricValues;
@@ -161,26 +171,20 @@
     [self.functionValues replaceObjectAtIndex:(function-1) withObject:functionToAddTo];
 }
 
+- (void)setVariable {
+    variableName = @"x";
+    if (_parametric) variableName=@"t";
+    if (_polar) variableName=@"θ";
+}
 
+@synthesize radians=_radians;
 
 - (double)function:(int)function forX:(double)x
 {
-    double answer = 0;
     NSString *functionString = [self.functions objectAtIndex:(function-1)];
-    if (![functionString isEqual:@""]) {
-        NSString *variable = @"x";
-        if (_parametric) variable=@"t";
-        if (_polar) variable=@"θ";
-        answer = [ProgramBrain analyzeFunction:functionString withVariable:variable ofValue:x delegate:_delegate];
-    } else {
-        answer=NIL_VALUE;
-    }
-    
-    
-    return answer;
+    if ([functionString isEqualToString:@""]) return NIL_VALUE;
+    return [ProgramBrain analyzeFunction:functionString withVariable:variableName ofValue:x radians:_radians];
 }
-
-
 
 - (void)deleteCharacter:(NSString *)character
 {

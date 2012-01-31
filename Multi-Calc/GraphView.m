@@ -330,45 +330,22 @@
 
 - (void)drawFunction:(int)function inContext:(CGContextRef)context
 {
-    //[self.delegate computeFunction:function starting:xMin ending:xMax step:xStep];
-    if (_parametric) {
-        [self drawParametric:function inContext:context];
-        return;
-    }
     if (_polar) {
         [self drawPolar:function inContext:context];
         return;
     }
-    
-    //BOOL functionBOOL = !self.parametric&&!self.polar;
     UIGraphicsPushContext(context);
     CGContextBeginPath(context);
-    
-    NSMutableDictionary *values=[self.delegate functionValues:function];
-    if (values.count) {
-        double yValue = [[values objectForKey:[NSNumber numberWithDouble:_xMin]] doubleValue];
-        CGContextMoveToPoint(context, [self xInBoundsFromGraphX:_xMin], [self yInBoundsFromGraphY:yValue]);
-        for (double x=_xMin; x<=(_xMax+_xStep); x+=_xStep) {
-            double previousYValue=yValue;
-            NSNumber *yValueNumber =[values objectForKey:[NSNumber numberWithDouble:x]];
-            while (!yValueNumber) {
-                [self.delegate functionIsMissing:(int)function xValue:(double)x];
-                yValueNumber = [values objectForKey:[NSNumber numberWithDouble:x]];
-            }
-            yValue=[yValueNumber doubleValue];
-            if ((previousYValue != NIL_VALUE) && (yValue != NIL_VALUE)){
-                float toMoveTo = [self yInBoundsFromGraphY:yValue];
-                if (((_yMin<yValue)&&(yValue<_yMax))||((_yMin<previousYValue)&&(previousYValue<_yMax))) {
-                    CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:x], toMoveTo);
-                    //NSLog(@"Plot (%g, %g)", x, yValue);
-                }
-                else {
-                    CGContextMoveToPoint(context, [self xInBoundsFromGraphX:x], toMoveTo);
-                }
-            } else {
-                CGContextMoveToPoint(context, [self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:yValue]);
-            }
-            //index++;
+
+    double yValue = 0;
+    CGContextMoveToPoint(context, [self xInBoundsFromGraphX:_xMin], [self yInBoundsFromGraphY:yValue]);
+    for (double x=_xMin; x<=(_xMax+_xStep); x+=_xStep) {
+        double previousYValue=yValue;
+        yValue=[_delegate function:function forX:x];//[yValueNumber doubleValue];
+        if ((previousYValue != NIL_VALUE) && (yValue != NIL_VALUE)){
+            CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:x],[self yInBoundsFromGraphY:yValue]);
+        } else {
+            CGContextMoveToPoint(context, [self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:yValue]);
         }
     }
     
@@ -377,12 +354,11 @@
 }
 
 
+
 // Only override drawRect: if you perform custom drawing.
 // An empty implementation adversely affects performance during animation.
 - (void)drawRect:(CGRect)rect
 {
-    
-    
     CGContextRef context = UIGraphicsGetCurrentContext();
     double width = [_delegate.delegate valueForSettingTitle:@"Line Thickness"];
     CGContextSetLineWidth(context, width);
@@ -400,11 +376,11 @@
         if (_xStep) [self drawFunction:4 inContext:context];
         [[UIColor purpleColor] setStroke];
         if (_xStep) [self drawFunction:5 inContext:context];
-    } else if (self.parametric) {
+    } else {
         [[UIColor blueColor] setStroke];
-        if (self.tStep) [self drawFunction:1 inContext:context];
+        if (self.tStep) [self drawParametric:1 inContext:context];
         [[UIColor redColor] setStroke];
-        if (self.tStep) [self drawFunction:3 inContext:context];
+        if (self.tStep) [self drawParametric:3 inContext:context];
     }
         
     // Drawing code
@@ -412,6 +388,57 @@
 
 
 @end
+
+
+/*
+ - (void)drawFunction:(int)function inContext:(CGContextRef)context
+ {
+ //[self.delegate computeFunction:function starting:xMin ending:xMax step:xStep];
+ if (_parametric) {
+ [self drawParametric:function inContext:context];
+ return;
+ }
+ if (_polar) {
+ [self drawPolar:function inContext:context];
+ return;
+ }
+ 
+ //BOOL functionBOOL = !self.parametric&&!self.polar;
+ UIGraphicsPushContext(context);
+ CGContextBeginPath(context);
+ 
+ //NSMutableDictionary *values=[self.delegate functionValues:function];
+ //if (values.count) {
+ double yValue = 0;//[[values objectForKey:[NSNumber numberWithDouble:_xMin]] doubleValue];
+ CGContextMoveToPoint(context, [self xInBoundsFromGraphX:_xMin], [self yInBoundsFromGraphY:yValue]);
+ for (double x=_xMin; x<=(_xMax+_xStep); x+=_xStep) {
+ double previousYValue=yValue;
+ //NSNumber *yValueNumber =[values objectForKey:[NSNumber numberWithDouble:x]];
+ //while (!yValueNumber) {
+ //    [self.delegate functionIsMissing:(int)function xValue:(double)x];
+ //    yValueNumber = [values objectForKey:[NSNumber numberWithDouble:x]];
+ //}
+ yValue=[_delegate function:function forX:x];//[yValueNumber doubleValue];
+ if ((previousYValue != NIL_VALUE) && (yValue != NIL_VALUE)){
+ float toMoveTo = [self yInBoundsFromGraphY:yValue];
+ //if (((_yMin<yValue)&&(yValue<_yMax))||((_yMin<previousYValue)&&(previousYValue<_yMax))) {
+ CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:x], toMoveTo);
+ //NSLog(@"Plot (%g, %g)", x, yValue);
+ //}
+ //else {
+ //    CGContextMoveToPoint(context, [self xInBoundsFromGraphX:x], toMoveTo);
+ //}
+ } else {
+ CGContextMoveToPoint(context, [self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:yValue]);
+ }
+ //index++;
+ }
+ 
+ 
+ CGContextStrokePath(context);
+ UIGraphicsPopContext();
+ }
+ */
 
 /*For independent x y zooming
  if (pinch.state==UIGestureRecognizerStateBegan) {
