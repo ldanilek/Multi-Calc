@@ -388,7 +388,7 @@
         [self.outputs replaceObjectAtIndex:5 withObject:@"And Angle"];
         [self.outputs replaceObjectAtIndex:6 withObject:@"Sum"];
         
-        formula = [@" Not Possible. Input different values and try again.  " stringByAppendingString:self.formula];
+        //formula = [@" Not Possible. Input different values and try again.  " stringByAppendingString:self.formula];
     }
     
 }

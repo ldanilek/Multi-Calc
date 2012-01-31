@@ -120,7 +120,7 @@
 - (NSString *)formula
 {
     if (!formula){
-        formula = @"Input:\nVelocity, Angle, Desired Height or Desired Distance, Gravity, Initial Position.\nOutputs: Time and location (x or y, depending on which was inputted),\nVertex (time, location) of fall.\nDefault: Velocity - 0; Angle - vertical; Desired Height - 0;\n Gravity - 16 or 9.8 depending on Metric setting (Earth);\nInitial Position - (0, 0).";
+        formula = @"Input:\n  Initial speed, Angle from ground, Desired Height OR Desired Distance OR Desired Time, Initial Position, Gravity.\n  Outputs: Time and location (x or y or t, depending which other is desired), Vertex (time, place (h,k)) of fall.\n\nDefaults: Velocity - 0; Angle - vertical; Desired Height - 0; Gravity - 32 or 9.8 depending on Metric setting (Earth); Initial Position - (0, 0). This program is to find the location of an object in freefall in a two-dimenstional plane. Enter a point like usual (x, y).";
     }
     return formula;
 }
