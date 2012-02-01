@@ -18,11 +18,16 @@
 
 @implementation GraphView
 
+@synthesize loadXStep=_loadXStep;
+@synthesize loadXMax=_loadXMax;
+@synthesize loadXMin =_loadXMin;
+
 @synthesize xMin=_xMin;//in graph units
 @synthesize xMax=_xMax;
 @synthesize yMax=_yMax;
 @synthesize yMin=_yMin;
 @synthesize xStep=_xStep;
+@synthesize preloadFunction=_preloadFunction;
 
 @synthesize graphOrigin=_graphOrigin;
 @synthesize scale=_scale;
@@ -179,10 +184,6 @@
 
 - (void)drawAxesInContext:(CGContextRef)context
 {
-    if (_scale==.543212345) {
-        _scale=[self.delegate.delegate valueForSettingTitle:@"Scale"];
-    }
-    
     UIGraphicsPushContext(context);
     CGContextBeginPath(context);
     
@@ -191,8 +192,6 @@
     CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:_xMax], [self yInBoundsFromGraphY:0]);
     CGContextMoveToPoint(context, [self xInBoundsFromGraphX:0], [self yInBoundsFromGraphY:_yMin]);
     CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:0], [self yInBoundsFromGraphY:_yMax]);
-    
-    //double TICK_WIDTH = [[(CalculatorAppDelegate *)[UIApplication sharedApplication].delegate mainMenu] valueForSettingTitle:@"Tick Mark Width"];
     if ([_delegate.delegate valueForSettingTitle:@"Tick Marks"]) {
         double yincrement = [_delegate.delegate valueForSettingTitle:@"Y Tick Mark Increments"];
         double xincrement = [_delegate.delegate valueForSettingTitle:@"X Tick Mark Increments"];
@@ -328,15 +327,54 @@
     UIGraphicsPopContext();
 }
 
-- (void)drawFunction:(int)function inContext:(CGContextRef)context
+- (void)drawPreloadedFunction:(int)function inContext:(CGContextRef)context {
+    UIGraphicsPushContext(context);
+    CGContextBeginPath(context);
+    
+    BOOL(^shouldDraw)(double, double) = ^(double y, double previousY) {
+        BOOL notNil = (previousY !=NIL_VALUE)&&(y != NIL_VALUE);//draw is yes if not nil
+        BOOL yInBounds=(_yMin<y)&&(y<_yMax);
+        BOOL previousInBounds=(_yMin<previousY)&&(previousY<_yMax);
+        BOOL partInBounds = yInBounds||previousInBounds;
+        BOOL draw = notNil&&partInBounds;
+        return draw;
+    };
+    
+    NSDictionary *values = [self.delegate functionValues:function];
+    if (values.count) {
+        double y = 0;
+        CGContextMoveToPoint(context, [self xInBoundsFromGraphX:_loadXMin], [self yInBoundsFromGraphY:[[values objectForKey:[NSNumber numberWithDouble:_loadXMin]] doubleValue]]);
+        for (double x=_loadXMin; x<=_loadXMax; x+=_loadXStep) {
+            double previousY = y;
+            NSNumber *xNumber = [NSNumber numberWithDouble:x];
+            y = [[values objectForKey:xNumber] doubleValue];
+            double boundsX = [self xInBoundsFromGraphX:x];
+            double boundsY = [self yInBoundsFromGraphY:y];
+            if (shouldDraw(y, previousY)) {
+                CGContextAddLineToPoint(context, boundsX, boundsY);
+            } else {
+                CGContextMoveToPoint(context, boundsX, boundsY);
+            }
+        }
+    }
+    
+    CGContextStrokePath(context);
+    UIGraphicsPopContext();
+}
+
+- (void)drawFunction:(int)function inContext:(CGContextRef)context//only called for polar and function
 {
+    if (_preloadFunction) {
+        [self drawPreloadedFunction:function inContext:context];
+        return;
+    }
     if (_polar) {
         [self drawPolar:function inContext:context];
         return;
     }
     UIGraphicsPushContext(context);
     CGContextBeginPath(context);
-
+    
     double yValue = 0;
     CGContextMoveToPoint(context, [self xInBoundsFromGraphX:_xMin], [self yInBoundsFromGraphY:yValue]);
     for (double x=_xMin; x<=(_xMax+_xStep); x+=_xStep) {
@@ -359,6 +397,10 @@
 // An empty implementation adversely affects performance during animation.
 - (void)drawRect:(CGRect)rect
 {
+    if (_scale==.543212345||!_scale) {
+        _scale=[self.delegate.delegate valueForSettingTitle:@"Scale"];
+        [self recalcDrawingValues];
+    }
     CGContextRef context = UIGraphicsGetCurrentContext();
     double width = [_delegate.delegate valueForSettingTitle:@"Line Thickness"];
     CGContextSetLineWidth(context, width);

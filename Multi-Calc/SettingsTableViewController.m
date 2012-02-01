@@ -15,46 +15,13 @@
 
 @synthesize returnTo;
 
-/*#define TUTORIALDONE @"SettingGroupTutorialDone"
-
-- (UIView *)tutorialView
-{
-    UIView *tutorialView = nil;
-    
-    if (![[NSUserDefaults standardUserDefaults] valueForKey:TUTORIALDONE]) {
-        
-        CGRect rect = self.view.bounds;
-        rect.origin.x+=10;
-        rect.origin.y+=10;
-        rect.size.width-=20;
-        rect.size.height-=20;
-        tutorialView = [[UIView alloc] initWithFrame:rect];
-        rect.origin.x=5;
-        rect.origin.y=5;
-        rect.size.width-=10;
-        rect.size.height-=10;
-        
-        UITextView *textView = [[UITextView alloc] initWithFrame:rect];
-        textView.text = @"This is the menu. It is organized with generic calculators on top, organised by complexity, and specialized programs below, also organized by complexity. Tap to access a calculator.";
-        tutorialView.backgroundColor = [UIColor colorWithWhite:1 alpha:.7];
-        textView.backgroundColor= [UIColor clearColor];
-        
-        [tutorialView addSubview:textView];
-        
-    }
-    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:TUTORIALDONE];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-    
-    return tutorialView;
-}*/
-
 - (NSDictionary *)settingNamesForGroup:(NSString *)group//array of settings
 {
     if ([group isEqualToString:@"Display"]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects: @"T Increment", @"θ Increment", nil], @"Precision", [NSArray arrayWithObjects:@"Axes", @"Tick Marks", @"X Tick Mark Increments", @"Y Tick Mark Increments", nil], @"Axes", [NSArray arrayWithObjects:@"Line Thickness", nil], @"Lines", [NSArray arrayWithObjects:@"Scale", nil], @"Size", nil];
+        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects: @"T Increment", @"θ Increment", @"X Step", nil], @"Precision", [NSArray arrayWithObjects:@"Axes", @"Tick Marks", @"X Tick Mark Increments", @"Y Tick Mark Increments", nil], @"Axes", [NSArray arrayWithObjects:@"Line Thickness", nil], @"Lines", [NSArray arrayWithObjects:@"Scale", nil], @"Size", nil];
         
     } else if ([group isEqualToString:GRAPH_VIEW_NAME]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"T Min", @"T Max", nil], @"Parametric", [NSArray arrayWithObjects:@"Min θ", @"Max θ", nil], @"Polar", nil];
+        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"T Min", @"T Max", nil], @"Parametric", [NSArray arrayWithObjects:@"Min θ", @"Max θ", nil], @"Polar", [NSArray arrayWithObjects:@"Pre-Load Function", @"Min X", @"Max X", nil], @"Function", nil];
         
     } else if ([group isEqualToString:@"Y ="]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Function", @"Parametric", @"Polar", nil], @"Input type", nil];

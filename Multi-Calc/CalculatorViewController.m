@@ -493,13 +493,16 @@
     [self.graphView setNeedsDisplay];
     self.brain.selectorToCallOnEnter=nil;
     BOOL function = [self.delegate valueForSettingTitle:@"Function"];
+     BOOL preloadfunction = [self.delegate valueForSettingTitle:@"Pre-Load Function"];
     BOOL parametric = [self.delegate valueForSettingTitle:@"Parametric"];
     BOOL polar = [self.delegate valueForSettingTitle:@"Polar"];
     void(^update)(void) = ^(void) {
         if (function) {
-            for (int n=1; n<=[self.brain usefulFunctions]; n++) {
-                [self.brain computeFunction:n starting:self.graphView.xMin ending:self.graphView.xMax step:self.graphView.xStep];
-                [ProgramBrain sendMessage:@"GraphAnalyzeDone"];
+            if (preloadfunction) {
+                for (int n=1; n<=[self.brain usefulFunctions]; n++) {
+                    [self.brain computeFunction:n starting:self.graphView.loadXMin ending:self.graphView.loadXMax step:self.graphView.loadXStep];
+                    [ProgramBrain sendMessage:@"GraphAnalyzeDone"];
+                }
             }
         } else if (parametric) {
             double tMin = [self.delegate valueForSettingTitle:@"T Min"];
@@ -568,6 +571,10 @@
     self.graphView.thetaMax = [self.delegate valueForSettingTitle:@"Max θ"];
     self.graphView.parametric = [self.delegate valueForSettingTitle:@"Parametric"];
     self.graphView.polar = [self.delegate valueForSettingTitle:@"Polar"];
+    self.graphView.preloadFunction = [self.delegate valueForSettingTitle:@"Pre-Load Function"];
+    self.graphView.loadXMax=[self.delegate valueForSettingTitle:@"Max X"];
+    self.graphView.loadXMin = [self.delegate valueForSettingTitle:@"Min X"];
+    self.graphView.loadXStep = [self.delegate valueForSettingTitle:@"X Step"];
     self.graphView.scale=[self.delegate valueForSettingTitle:@"Scale"];
     [self.brain setVariable];
     self.brain.radians = [self.delegate valueForSettingTitle:@"Radians"];

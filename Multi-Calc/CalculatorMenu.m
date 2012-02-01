@@ -822,6 +822,15 @@
     } else if ([title isEqualToString:@"Shake Sensitivity"]) {
         setting.value=1.7;
         setting.type=Number;
+    } else if ([title isEqualToString:@"Pre-Load Function"]) {
+        setting.value=NO;
+        setting.type=YesNO;
+    } else if ([title isEqualToString:@"Min X"]) {
+        setting.value=-10;
+        setting.type=Number;
+    } else if ([title isEqualToString:@"Max X"]) {
+        setting.value=10;
+        setting.type=Number;
     }
     [[NSUserDefaults standardUserDefaults] setObject:[self arrayFromSetting:setting] forKey:title];
     return setting;

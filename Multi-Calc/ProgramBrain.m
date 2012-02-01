@@ -758,9 +758,11 @@
 + (NSString *)letterBefore:(NSString *)sub inString:(NSString *)superString
 {
     NSRange rangeOfStuff = [superString rangeOfString:sub];
-    if (rangeOfStuff.location>0) {
-        NSRange rangeOfLetter = NSMakeRange(rangeOfStuff.location-1, 1);
-        return [superString substringWithRange:rangeOfLetter];
+    if (rangeOfStuff.length>0) {
+        if (rangeOfStuff.location>0) {
+            NSRange rangeOfLetter = NSMakeRange(rangeOfStuff.location-1, 1);
+            return [superString substringWithRange:rangeOfLetter];
+        }
     }
     return nil;
 }
