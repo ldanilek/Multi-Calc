@@ -71,7 +71,7 @@
     BOOL onlyInputs;
 }
 
-@property (weak) id <ProgramBrainDelegateProtocol>calculationDelegate;
+@property (weak) id <ProgramBrainDelegateProtocol, DurationConvertDelegateProtocol>calculationDelegate;
 
 @property (retain) IBOutlet UIButton *storeButton;
 //@property (weak) id <ProgramBrainDelegateProtocol> calculateDelegate;
@@ -198,6 +198,6 @@
 
 
 @property (retain) ProgramBrain  <hasInputs> *programBrain;
-- (id)initWithProgramName:(NSString *)programName;
+- (id)initWithProgramName:(NSString *)programName delegate:(id <DurationConvertDelegateProtocol, ProgramBrainDelegateProtocol>)delegate;
 
 @end

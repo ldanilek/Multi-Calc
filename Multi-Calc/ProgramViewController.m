@@ -12,6 +12,8 @@
 
 @implementation ProgramViewController
 
+@synthesize calculationDelegate = _calculationDelegate;
+
 - (NSArray *)outputsAndInputs {
     NSMutableArray *array = [[NSMutableArray alloc] init];
     if (!onlyInputs) {
@@ -685,7 +687,7 @@
     //NSLog(@"%@", notification.name);
 }
 
-@synthesize calculationDelegate;
+
 
 - (void)theKeyboardDisappeared:(NSNotification *)notification
 {
@@ -697,10 +699,11 @@
 
 //@synthesize calculateDelegate;
 
-- (id)initWithProgramName:(NSString *)programName
+- (id)initWithProgramName:(NSString *)programName delegate:(id <DurationConvertDelegateProtocol, ProgramBrainDelegateProtocol>)delegate
 {
     self = [super init];
     if (self){
+        
         if ([programName isEqualToString:@"Pythagorean Theorem"]){
             self.programBrain = (id <hasInputs>)[[PythagoreanBrain alloc] init];
         } else if ([programName isEqualToString:@"Quadratic Formula"]){
@@ -747,7 +750,9 @@
             self.programBrain = (id <hasInputs>)[[WeightConvert alloc] init];
         } else if ([programName isEqualToString:@"Pressure"]) {
             self.programBrain = (id <hasInputs>)[[PressureConvert alloc] init];
-        }//!brains are released when dealloced
+        }//!brains are released when dealloc
+        self.calculationDelegate=delegate;
+        self.programBrain.delegate = self.calculationDelegate;
         
         //notifications
         [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(theKeyboardAppeared:) name:UIKeyboardDidShowNotification object:self.view.window];//run theKeyboardAppeared: when self.view.window sends out UIKeyboardDidShowNotification (not needed)
@@ -1187,6 +1192,8 @@
 {
     [self setUpInputsAndOutputs];
     [self setScrollViewSize];
+    //id list = [[self.navigationController viewControllers] objectAtIndex:0];
+    self.programBrain.delegate =self.calculationDelegate;
     self.formulaDisplay.text = self.programBrain.formula;
     self.formulaDisplay.editable=NO;
     self.title = self.programBrain.name;
@@ -1205,6 +1212,7 @@
 {
     id list = [[self.navigationController viewControllers] objectAtIndex:0];
     self.programBrain.delegate=(id <ProgramBrainDelegateProtocol>)[list delegate];
+    //self.programBrain.delegate=(id <ProgramBrainDelegateProtocol>)[list delegate];
     self.keyboardOnScreen=NO;
     self.scrollViewIsShort=NO;
     if (self.navigationController.navigationBar.barStyle==UIBarStyleDefault) {

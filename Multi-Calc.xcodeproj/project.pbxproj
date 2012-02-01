@@ -100,6 +100,10 @@
 		9B70364C14CFE0FE000D5F41 /* VariablesTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363F14CFE0FD000D5F41 /* VariablesTableViewController.m */; };
 		9B70364D14CFE0FE000D5F41 /* WeightConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70364114CFE0FE000D5F41 /* WeightConvert.m */; };
 		9BAF760114D8ADE400AFD82D /* SecondConvertIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAF760014D8ADE400AFD82D /* SecondConvertIcon.png */; };
+		9BAF760314D8B9D400AFD82D /* ScientificIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAF760214D8B9D300AFD82D /* ScientificIcon.png */; };
+		9BAF760514D8BDE800AFD82D /* SecondScientificIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAF760414D8BDE800AFD82D /* SecondScientificIcon.png */; };
+		9BAF760814D8C7C200AFD82D /* BasicProgramIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAF760614D8C7C200AFD82D /* BasicProgramIcon.png */; };
+		9BAF760914D8C7C200AFD82D /* SecondBasicProgramIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAF760714D8C7C200AFD82D /* SecondBasicProgramIcon.png */; };
 		9BE7E0BA14D22743001A905D /* iPad Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BE7E0B714D2260F001A905D /* iPad Icon.png */; };
 		9BE7E0BB14D22751001A905D /* default Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B9DCDB514D224A100BDEC9E /* default Icon.png */; };
 		9BE7E0BC14D227C5001A905D /* default Icon1.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B9DCDB814D224B200BDEC9E /* default Icon1.png */; };
@@ -264,6 +268,10 @@
 		9B9DCDB514D224A100BDEC9E /* default Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "default Icon.png"; sourceTree = "<group>"; };
 		9B9DCDB814D224B200BDEC9E /* default Icon1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "default Icon1.png"; sourceTree = "<group>"; };
 		9BAF760014D8ADE400AFD82D /* SecondConvertIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondConvertIcon.png; sourceTree = "<group>"; };
+		9BAF760214D8B9D300AFD82D /* ScientificIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ScientificIcon.png; sourceTree = "<group>"; };
+		9BAF760414D8BDE800AFD82D /* SecondScientificIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondScientificIcon.png; sourceTree = "<group>"; };
+		9BAF760614D8C7C200AFD82D /* BasicProgramIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BasicProgramIcon.png; sourceTree = "<group>"; };
+		9BAF760714D8C7C200AFD82D /* SecondBasicProgramIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondBasicProgramIcon.png; sourceTree = "<group>"; };
 		9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MultiCalcProtocol.h; sourceTree = "<group>"; };
 		9BE7E0B714D2260F001A905D /* iPad Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "iPad Icon.png"; sourceTree = "<group>"; };
 		9BE7E0BD14D22ABD001A905D /* CalculatorViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CalculatorViewController.xib; sourceTree = "<group>"; };
@@ -574,6 +582,10 @@
 				9B70358E14CFDEAC000D5F41 /* Default@2x.png */,
 				9B2AA7D714D0BED600AC5675 /* ConvertIcon.png */,
 				9BAF760014D8ADE400AFD82D /* SecondConvertIcon.png */,
+				9BAF760214D8B9D300AFD82D /* ScientificIcon.png */,
+				9BAF760414D8BDE800AFD82D /* SecondScientificIcon.png */,
+				9BAF760614D8C7C200AFD82D /* BasicProgramIcon.png */,
+				9BAF760714D8C7C200AFD82D /* SecondBasicProgramIcon.png */,
 				9B70358F14CFDEAC000D5F41 /* GrapherIcon.png */,
 				9B70359014CFDEAC000D5F41 /* photo-13.png */,
 				9B70359114CFDEAC000D5F41 /* SecondAdvancedIcon.png */,
@@ -696,6 +708,10 @@
 				9BE7E0BE14D22ABD001A905D /* CalculatorViewController.xib in Resources */,
 				9B06050F14D52AE000C00CF0 /* Logo.png in Resources */,
 				9BAF760114D8ADE400AFD82D /* SecondConvertIcon.png in Resources */,
+				9BAF760314D8B9D400AFD82D /* ScientificIcon.png in Resources */,
+				9BAF760514D8BDE800AFD82D /* SecondScientificIcon.png in Resources */,
+				9BAF760814D8C7C200AFD82D /* BasicProgramIcon.png in Resources */,
+				9BAF760914D8C7C200AFD82D /* SecondBasicProgramIcon.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

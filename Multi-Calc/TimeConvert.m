@@ -20,7 +20,7 @@
     return name;
 }
 
-@synthesize delegate;
+//@synthesize delegate;
 
 @synthesize onlyOneInput;
 
@@ -30,7 +30,7 @@
 
 - (NSArray *)passCode
 {
-    NSArray *full = [self.delegate password];
+    NSArray *full = [(id <DurationConvertDelegateProtocol>)self.delegate password];
     NSArray *onePlus = [NSArray array];
     for (int n=0; n<full.count; n++) {
         onePlus = [onePlus arrayByAddingObject:[NSNumber numberWithInt:[[full objectAtIndex:n] intValue]+1]];
@@ -152,15 +152,5 @@
     
     return self;
 }
-
-- (void)dealloc
-{/*
-    [name release];
-    [formula release];
-    [inputs release];
-    [outputs release];
-    [super dealloc];*/
-}
-
 @end
 
