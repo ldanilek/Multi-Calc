@@ -705,51 +705,53 @@
     if (self){
         
         if ([programName isEqualToString:@"Pythagorean Theorem"]){
-            self.programBrain = (id <hasInputs>)[[PythagoreanBrain alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[PythagoreanBrain alloc] init];
         } else if ([programName isEqualToString:@"Quadratic Formula"]){
-            self.programBrain = (id <hasInputs>)[[QuadraticFormulaBrain alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[QuadraticFormulaBrain alloc] init];
         } else if ([programName isEqualToString:@"Solve Triangle"]){
-            self.programBrain = (id <hasInputs>)[[CosinesBrain alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[CosinesBrain alloc] init];
         } else if ([programName isEqualToString:@"Logarithmic Base Change"]){
-            self.programBrain = (id <hasInputs>)[[LogBaseChangeBrain alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[LogBaseChangeBrain alloc] init];
         } else if ([programName isEqualToString:@"Function Roots"]){
-            self.programBrain = (id <hasInputs>)[[RootsBrain alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[RootsBrain alloc] init];
         } else if ([programName isEqualToString:@"Distance Formula"]){
-            self.programBrain = (id <hasInputs>)[[DistanceBrain alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[DistanceBrain alloc] init];
         } else if ([programName isEqualToString:@"Common Factors"]) {
-            self.programBrain = (id <hasInputs>)[[FactorBrain alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[FactorBrain alloc] init];
         } else if ([programName isEqualToString:@"Random Number"]) {
-            self.programBrain = (id <hasInputs>)[[RandomBrain alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[RandomBrain alloc] init];
         } else if ([programName isEqualToString:@"System of Three Equations"]) {
-            self.programBrain = (id <hasInputs>)[[System3EquationsBrain alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[System3EquationsBrain alloc] init];
         } else if ([programName isEqualToString:@"System of Two Equations"]) {
-            self.programBrain = (id <hasInputs>)[[System2EquationsBrain alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[System2EquationsBrain alloc] init];
         } else if ([programName isEqualToString:@"Function from Roots"]) {
-            self.programBrain = (id <hasInputs>)[[RootsToFunctionBrain alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[RootsToFunctionBrain alloc] init];
         } else if ([programName isEqualToString:@"Temperature"]) {
-            self.programBrain = (id <hasInputs>)[[TemperatureConvert alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[TemperatureConvert alloc] init];
         } else if ([programName isEqualToString:@"Speed"]) {
-            self.programBrain = (id <hasInputs>)[[SpeedConvert alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[SpeedConvert alloc] init];
         } else if ([programName isEqualToString:@"Length"]) {
-            self.programBrain = (id <hasInputs>)[[LengthConvert alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[LengthConvert alloc] init];
         } else if ([programName isEqualToString:@"Duration"]) {
-            self.programBrain = (id <hasInputs>)[[TimeConvert alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[TimeConvert alloc] init];
         } else if ([programName isEqualToString:@"Gravity"]) {
-            self.programBrain = (id <hasInputs>)[[GravityBrain alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[GravityBrain alloc] init];
         } else if ([programName isEqualToString:@"Work / Rate"]) {
-            self.programBrain = (id <hasInputs>)[[RateBrain alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[RateBrain alloc] init];
         } else if ([programName isEqualToString:@"Base"]) {
-            self.programBrain = (id <hasInputs>)[[BaseConvert alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[BaseConvert alloc] init];
         } else if ([programName isEqualToString:@"Permutation/Combination"]) {
-            self.programBrain = (id <hasInputs>)[[PermutComboBrain alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[PermutComboBrain alloc] init];
         } else if ([programName isEqualToString:@"Set Analyze"]) {
-            self.programBrain = (id <hasInputs>)[[SetBrain alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[SetBrain alloc] init];
         } else if ([programName isEqualToString:@"Code"]) {
-            self.programBrain = (id <hasInputs>)[[CodeBrain alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[CodeBrain alloc] init];
         } else if ([programName isEqualToString:@"Weight"]) {
-            self.programBrain = (id <hasInputs>)[[WeightConvert alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[WeightConvert alloc] init];
         } else if ([programName isEqualToString:@"Pressure"]) {
-            self.programBrain = (id <hasInputs>)[[PressureConvert alloc] init];
+            self.programBrain = (id <ProgramBrainProtocol>)[[PressureConvert alloc] init];
+        } else if ([programName isEqualToString:@"Vectors"]) {
+            self.programBrain = (id <ProgramBrainProtocol>)[[VectorBrain alloc] init];
         }//!brains are released when dealloc
         self.calculationDelegate=delegate;
         self.programBrain.delegate = self.calculationDelegate;

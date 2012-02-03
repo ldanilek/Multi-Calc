@@ -130,6 +130,7 @@
 		9B44A9CE14D09FE100FFBE6A /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
 		9B48170414DB9FD80083770F /* VariableIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = VariableIcon.png; sourceTree = "<group>"; };
 		9B48171914DBA7F50083770F /* SecondVariableIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondVariableIcon.png; sourceTree = "<group>"; };
+		9B48171F14DC812B0083770F /* ProgramBrainProtocol.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProgramBrainProtocol.h; sourceTree = "<group>"; };
 		9B70354B14CFDE1F000D5F41 /* Multi-Calc.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Multi-Calc.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B70354F14CFDE1F000D5F41 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		9B70355114CFDE1F000D5F41 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
@@ -395,6 +396,7 @@
 			children = (
 				9B7035FF14CFE0E3000D5F41 /* ProgramBrain.h */,
 				9B70360014CFE0E3000D5F41 /* ProgramBrain.m */,
+				9B48171F14DC812B0083770F /* ProgramBrainProtocol.h */,
 				9B70360114CFE0E3000D5F41 /* ProgramList.h */,
 				9B70360214CFE0E3000D5F41 /* ProgramList.m */,
 				9B70360314CFE0E3000D5F41 /* ProgramQuikCalc.h */,

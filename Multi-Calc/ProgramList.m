@@ -26,7 +26,7 @@
                 self.programList = [[NSArray alloc] initWithObjects:@"Pythagorean Theorem", @"Quadratic Formula", @"Distance Formula", @"Common Factors", @"Random Number", @"System of Two Equations", @"Work / Rate", @"Permutation/Combination", nil];
             }
         } else {//advanced
-            self.programList = [[NSArray alloc] initWithObjects:@"Solve Triangle", @"Gravity", @"Code", @"Logarithmic Base Change", @"Function Roots", @"Distance Formula", @"Set Analyze", @"System of Three Equations", @"Function from Roots", @"Vectors", nil];
+            self.programList = [[NSArray alloc] initWithObjects:@"Solve Triangle", @"Gravity", /*@"Code",*/ @"Logarithmic Base Change", @"Function Roots", @"Distance Formula", @"Set Analyze", @"System of Three Equations", @"Function from Roots", /*@"Vectors",*/ nil];
         }
     }
     return _programList;
