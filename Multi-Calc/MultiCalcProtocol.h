@@ -27,6 +27,20 @@ typedef struct {
 } Cartesian;
 
 typedef struct {
+    double x;
+    double y;
+    double z;
+} ThreeD;
+
+static ThreeD ThreeDCoordinate(double x, double y, double z) {
+    ThreeD coord;
+    coord.x=x;
+    coord.y=y;
+    coord.z=z;
+    return coord;
+}
+
+typedef struct {
     double theta;
     double r;
 }Polar;

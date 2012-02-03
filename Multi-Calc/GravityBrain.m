@@ -23,11 +23,13 @@
 {
     self.velocity = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
     self.angle = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:1] outputDefault:NO delegate:self.delegate];
-    self.desiredDistance = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3]  delegate:self.delegate];
     self.desiredHeight = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2]  delegate:self.delegate];
-    self.gravity = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5]  delegate:self.delegate];
-    self.initialX = [ProgramBrain analyzeCoordinateX:[self.inputs objectAtIndex:4] delegate:self.delegate];
-    self.initialY = [ProgramBrain analyzeCoordinateY:[self.inputs objectAtIndex:4] delegate:self.delegate];
+    self.desiredDistance = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3]  delegate:self.delegate];
+    desiredTime = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate];
+    self.initialX = [ProgramBrain analyzeCoordinateX:[self.inputs objectAtIndex:5] delegate:self.delegate];
+    self.initialY = [ProgramBrain analyzeCoordinateY:[self.inputs objectAtIndex:5] delegate:self.delegate];
+    self.gravity = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:6]  delegate:self.delegate];
+   
     if ((velocity==NIL_VALUE)||(angle==NIL_VALUE)||(desiredDistance==NIL_VALUE)||(desiredHeight==NIL_VALUE)||(gravity==NIL_VALUE)||(initialX==NIL_VALUE)||(initialY==NIL_VALUE)) {
         [self setOutputsToNil];
         return;
@@ -58,6 +60,8 @@
         time1=(desiredDistance-initialX)/velocityX;
         distance1=-gravity/2*square(time1) + velocityY*time1 + initialY;
         distance1=[ProgramBrain round:distance1 toDecimals:6];
+    } else if (desiredTime) {
+#warning DESIRED_TIME
     } else {
         //t=(velocityY - sqrt(velocityY²+2*gravity*(initialY-Y)))/gravity
         //t=(velocityY + sqrt(velocityY²+2*gravity*(initialY-Y)))/gravity
@@ -94,7 +98,7 @@
 - (NSArray *)inputs
 {
     if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"V", @"θ", @"H₁", @"D₁", @"P₀", @"G", nil];
+        inputs = [[NSMutableArray alloc] initWithObjects:@"V", @"θ", @"H₁", @"D₁", @"T₁", @"P₀", @"G", nil];
     }
     return inputs;
 }
