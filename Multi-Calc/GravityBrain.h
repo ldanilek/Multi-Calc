@@ -9,7 +9,9 @@
 #import <Foundation/Foundation.h>
 #import "ProgramBrain.h"
 
-@interface GravityBrain : ProgramBrain
+@interface GravityBrain : ProgramBrain {
+    double desiredTime;
+}
 
 @property (retain, nonatomic) NSMutableArray *inputs;
 @property (retain, nonatomic) NSMutableArray *outputs;

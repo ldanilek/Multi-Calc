@@ -105,6 +105,7 @@
 		9BAF760514D8BDE800AFD82D /* SecondScientificIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAF760414D8BDE800AFD82D /* SecondScientificIcon.png */; };
 		9BAF760814D8C7C200AFD82D /* BasicProgramIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAF760614D8C7C200AFD82D /* BasicProgramIcon.png */; };
 		9BAF760914D8C7C200AFD82D /* SecondBasicProgramIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAF760714D8C7C200AFD82D /* SecondBasicProgramIcon.png */; };
+		9BAF761414D8FF5B00AFD82D /* VectorBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BAF761314D8FF5A00AFD82D /* VectorBrain.m */; };
 		9BE7E0BA14D22743001A905D /* iPad Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BE7E0B714D2260F001A905D /* iPad Icon.png */; };
 		9BE7E0BB14D22751001A905D /* default Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B9DCDB514D224A100BDEC9E /* default Icon.png */; };
 		9BE7E0BC14D227C5001A905D /* default Icon1.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B9DCDB814D224B200BDEC9E /* default Icon1.png */; };
@@ -274,6 +275,8 @@
 		9BAF760414D8BDE800AFD82D /* SecondScientificIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondScientificIcon.png; sourceTree = "<group>"; };
 		9BAF760614D8C7C200AFD82D /* BasicProgramIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BasicProgramIcon.png; sourceTree = "<group>"; };
 		9BAF760714D8C7C200AFD82D /* SecondBasicProgramIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondBasicProgramIcon.png; sourceTree = "<group>"; };
+		9BAF761214D8FF5A00AFD82D /* VectorBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VectorBrain.h; sourceTree = "<group>"; };
+		9BAF761314D8FF5A00AFD82D /* VectorBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VectorBrain.m; sourceTree = "<group>"; };
 		9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MultiCalcProtocol.h; sourceTree = "<group>"; };
 		9BE7E0B714D2260F001A905D /* iPad Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "iPad Icon.png"; sourceTree = "<group>"; };
 		9BE7E0BD14D22ABD001A905D /* CalculatorViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CalculatorViewController.xib; sourceTree = "<group>"; };
@@ -409,6 +412,8 @@
 			children = (
 				9B7035B414CFE05B000D5F41 /* CosinesBrain.h */,
 				9B7035B514CFE05B000D5F41 /* CosinesBrain.m */,
+				9BAF761214D8FF5A00AFD82D /* VectorBrain.h */,
+				9BAF761314D8FF5A00AFD82D /* VectorBrain.m */,
 				9B7035B814CFE05C000D5F41 /* DistanceBrain.h */,
 				9B7035B914CFE05C000D5F41 /* DistanceBrain.m */,
 				9B7035BE14CFE05C000D5F41 /* FactorBrain.h */,
@@ -799,6 +804,7 @@
 				9B70364B14CFE0FE000D5F41 /* TimeConvert.m in Sources */,
 				9B70364C14CFE0FE000D5F41 /* VariablesTableViewController.m in Sources */,
 				9B70364D14CFE0FE000D5F41 /* WeightConvert.m in Sources */,
+				9BAF761414D8FF5B00AFD82D /* VectorBrain.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

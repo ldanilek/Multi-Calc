@@ -79,7 +79,7 @@
 - (NSString *)formula
 {
     if (!formula){
-        formula = @"Work = Rate * Time; Rate = Distance/Time; Time = Distance/Rate. Work can be distance or another action. Units for inuts are not necessary. Outputs will be in the same units";
+        formula = @"Work = Rate * Time; Rate = Distance/Time; Time = Distance/Rate. Work can be distance or another action. Units for inputs are not necessary. Outputs will be in the same units";
     }
     return formula;
 }
