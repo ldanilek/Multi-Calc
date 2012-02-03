@@ -44,11 +44,15 @@
     double xMultiplier = 1;
     BOOL iPad = UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad;
     if (iPad) {
-        xMultiplier=3.4;
+        xMultiplier=3;
+    }
+    double yMultiplier = 1;
+    if (iPad) {
+        yMultiplier=xMultiplier;
     }
     int fontMultiplier = 1;
     if (iPad) {
-        fontMultiplier=2;
+        fontMultiplier=4;
     }
     UIFont *buttonFont = [UIFont fontWithName:@"Marker Felt" size:36*fontMultiplier];
     UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
@@ -212,8 +216,11 @@
     
     if (buttonPage==1) toSend=@selector(operationPressed:);
     if (!buttonPage&&![title doubleValue]) toSend=@selector(operationPressed:);
-    
-    CGRect buttonRect = CGRectMake(buttonPlace.x*xMultiplier, buttonPlace.y, 40*xMultiplier, 40);
+    double biggerFontMultiplier = 1;
+    if (iPad) {
+        biggerFontMultiplier=3.2;
+    }
+    CGRect buttonRect = CGRectMake(buttonPlace.x*xMultiplier, buttonPlace.y*yMultiplier, 40*xMultiplier, 40*yMultiplier);
     switch ([title length]) {
         case 2:
             buttonRect.size.width=45*xMultiplier;
@@ -221,12 +228,12 @@
             
         case 3:
             buttonRect.size.width=45*xMultiplier;
-            buttonFont = [UIFont fontWithName:@"Marker Felt" size:30*fontMultiplier];
+            buttonFont = [UIFont fontWithName:@"Marker Felt" size:30*biggerFontMultiplier];
             break;
             
         case 4:
             buttonRect.size.width=45*xMultiplier;
-            buttonFont = [UIFont fontWithName:@"Marker Felt" size:23*fontMultiplier];
+            buttonFont = [UIFont fontWithName:@"Marker Felt" size:23*biggerFontMultiplier];
             break;
             
         default:

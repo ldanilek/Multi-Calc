@@ -20,7 +20,7 @@
 		9B70355C14CFDE1F000D5F41 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70355B14CFDE1F000D5F41 /* main.m */; };
 		9B70356014CFDE1F000D5F41 /* MultiCalcAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70355F14CFDE1F000D5F41 /* MultiCalcAppDelegate.m */; };
 		9B70356314CFDE1F000D5F41 /* MainStoryboard_iPhone.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9B70356114CFDE1F000D5F41 /* MainStoryboard_iPhone.storyboard */; };
-		9B70356614CFDE1F000D5F41 /* MainStoryboard_iPad.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9B70356414CFDE1F000D5F41 /* MainStoryboard_iPad.storyboard */; };
+		9B70356614CFDE1F000D5F41 /* MainStoryboard_iPadCalc.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9B70356414CFDE1F000D5F41 /* MainStoryboard_iPadCalc.storyboard */; };
 		9B70356914CFDE1F000D5F41 /* MultiCalcViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70356814CFDE1F000D5F41 /* MultiCalcViewController.m */; };
 		9B70357114CFDE20000D5F41 /* SenTestingKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B70357014CFDE20000D5F41 /* SenTestingKit.framework */; };
 		9B70357214CFDE20000D5F41 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B70354F14CFDE1F000D5F41 /* UIKit.framework */; };
@@ -142,7 +142,7 @@
 		9B70355E14CFDE1F000D5F41 /* MultiCalcAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MultiCalcAppDelegate.h; sourceTree = "<group>"; };
 		9B70355F14CFDE1F000D5F41 /* MultiCalcAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MultiCalcAppDelegate.m; sourceTree = "<group>"; };
 		9B70356214CFDE1F000D5F41 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPhone.storyboard; sourceTree = "<group>"; };
-		9B70356514CFDE1F000D5F41 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPad.storyboard; sourceTree = "<group>"; };
+		9B70356514CFDE1F000D5F41 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPadCalc.storyboard; sourceTree = "<group>"; };
 		9B70356714CFDE1F000D5F41 /* MultiCalcViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MultiCalcViewController.h; sourceTree = "<group>"; };
 		9B70356814CFDE1F000D5F41 /* MultiCalcViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MultiCalcViewController.m; sourceTree = "<group>"; };
 		9B70356F14CFDE20000D5F41 /* Multi-CalcTests.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Multi-CalcTests.octest"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -534,7 +534,7 @@
 				9B70355E14CFDE1F000D5F41 /* MultiCalcAppDelegate.h */,
 				9B70355F14CFDE1F000D5F41 /* MultiCalcAppDelegate.m */,
 				9B70356114CFDE1F000D5F41 /* MainStoryboard_iPhone.storyboard */,
-				9B70356414CFDE1F000D5F41 /* MainStoryboard_iPad.storyboard */,
+				9B70356414CFDE1F000D5F41 /* MainStoryboard_iPadCalc.storyboard */,
 				9B70356714CFDE1F000D5F41 /* MultiCalcViewController.h */,
 				9B70356814CFDE1F000D5F41 /* MultiCalcViewController.m */,
 				9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */,
@@ -685,7 +685,7 @@
 			files = (
 				9B70355A14CFDE1F000D5F41 /* InfoPlist.strings in Resources */,
 				9B70356314CFDE1F000D5F41 /* MainStoryboard_iPhone.storyboard in Resources */,
-				9B70356614CFDE1F000D5F41 /* MainStoryboard_iPad.storyboard in Resources */,
+				9B70356614CFDE1F000D5F41 /* MainStoryboard_iPadCalc.storyboard in Resources */,
 				9B70359314CFDEAC000D5F41 /* BasicCalcIcon.png in Resources */,
 				9B70359414CFDEAC000D5F41 /* Basso.aiff in Resources */,
 				9B70359514CFDEAC000D5F41 /* Blow.aiff in Resources */,
@@ -849,12 +849,12 @@
 			name = MainStoryboard_iPhone.storyboard;
 			sourceTree = "<group>";
 		};
-		9B70356414CFDE1F000D5F41 /* MainStoryboard_iPad.storyboard */ = {
+		9B70356414CFDE1F000D5F41 /* MainStoryboard_iPadCalc.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (
 				9B70356514CFDE1F000D5F41 /* en */,
 			);
-			name = MainStoryboard_iPad.storyboard;
+			name = MainStoryboard_iPadCalc.storyboard;
 			sourceTree = "<group>";
 		};
 		9B70357914CFDE20000D5F41 /* InfoPlist.strings */ = {
