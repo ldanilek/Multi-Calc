@@ -11,6 +11,7 @@
 		9B2AA7D814D0BED600AC5675 /* ConvertIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B2AA7D714D0BED600AC5675 /* ConvertIcon.png */; };
 		9B44A9CC14D09FC600FFBE6A /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */; };
 		9B44A9CF14D09FE100FFBE6A /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B44A9CE14D09FE100FFBE6A /* CoreData.framework */; };
+		9B48170514DB9FD80083770F /* VariableIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B48170414DB9FD80083770F /* VariableIcon.png */; };
 		9B70355014CFDE1F000D5F41 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B70354F14CFDE1F000D5F41 /* UIKit.framework */; };
 		9B70355214CFDE1F000D5F41 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B70355114CFDE1F000D5F41 /* Foundation.framework */; };
 		9B70355414CFDE1F000D5F41 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B70355314CFDE1F000D5F41 /* CoreGraphics.framework */; };
@@ -125,6 +126,7 @@
 		9B2AA7D714D0BED600AC5675 /* ConvertIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ConvertIcon.png; sourceTree = "<group>"; };
 		9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
 		9B44A9CE14D09FE100FFBE6A /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
+		9B48170414DB9FD80083770F /* VariableIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = VariableIcon.png; sourceTree = "<group>"; };
 		9B70354B14CFDE1F000D5F41 /* Multi-Calc.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Multi-Calc.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B70354F14CFDE1F000D5F41 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		9B70355114CFDE1F000D5F41 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
@@ -591,6 +593,7 @@
 				9B70359114CFDEAC000D5F41 /* SecondAdvancedIcon.png */,
 				9B70359214CFDEAC000D5F41 /* SecondGrapherIcon.png */,
 				9B7035A014CFE05A000D5F41 /* AdvancedIcon.png */,
+				9B48170414DB9FD80083770F /* VariableIcon.png */,
 				9B7035B614CFE05C000D5F41 /* CosineView.xib */,
 				9B06050E14D52AE000C00CF0 /* Logo.png */,
 				9B7035B714CFE05C000D5F41 /* Description.rtf */,
@@ -712,6 +715,7 @@
 				9BAF760514D8BDE800AFD82D /* SecondScientificIcon.png in Resources */,
 				9BAF760814D8C7C200AFD82D /* BasicProgramIcon.png in Resources */,
 				9BAF760914D8C7C200AFD82D /* SecondBasicProgramIcon.png in Resources */,
+				9B48170514DB9FD80083770F /* VariableIcon.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -905,7 +909,9 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Multi-Calc/Multi-Calc-Prefix.pch";
 				INFOPLIST_FILE = "Multi-Calc/Multi-Calc-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 5.0;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Debug;
@@ -916,7 +922,9 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Multi-Calc/Multi-Calc-Prefix.pch";
 				INFOPLIST_FILE = "Multi-Calc/Multi-Calc-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 5.0;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
 			name = Release;

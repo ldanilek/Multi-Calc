@@ -10,6 +10,9 @@
 #import "CalculatorViewController.h"
 #define CURSOR_BLINK_TIME .56
 
+@interface ScientificCalcController() <UITableViewDelegate, UITableViewDataSource>
+@end
+
 @implementation ScientificCalcController
 
 @synthesize shouldBlinkCursor;
@@ -40,38 +43,6 @@
     [self deleteCursor];
     [super viewDidDisappear:animated];
 }
-/*
-#define TUTORIALDONE @"ScientificTutorialDone"
-
-- (UIView *)tutorialView
-{
-    UIView *tutorialView = nil;
-    
-    if (![[NSUserDefaults standardUserDefaults] valueForKey:TUTORIALDONE]) {
-        
-        CGRect rect = self.view.bounds;
-        rect.origin.x+=10;
-        rect.origin.y+=10;
-        rect.size.width-=20;
-        rect.size.height-=20;
-        tutorialView = [[UIView alloc] initWithFrame:rect];
-        rect.origin.x+=5;
-        rect.origin.y+=5;
-        rect.size.width-=10;
-        rect.size.height-=10;
-        
-        UITextView *textView = [[UITextView alloc] initWithFrame:rect];
-        textView.text = @"This is the menu. It is organized with generic calculators on top, organised by complexity, and specialized programs below, also organized by complexity. Tap to access a calculator.";
-        tutorialView.backgroundColor = [UIColor colorWithWhite:1 alpha:.4];
-        
-        [tutorialView addSubview:textView];
-        
-    }
-    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:TUTORIALDONE];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-    
-    return tutorialView;
-}*/
 
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
@@ -83,7 +54,7 @@
 
 @synthesize spinner;
 
-@synthesize delegate;
+@synthesize delegate=_delegate;
 
 @synthesize display;
 
@@ -94,7 +65,61 @@
         [self.delegate dismissModalViewControllerAnimated:YES];
     } else if ([mode isEqual:@"Ans"]) {
         [self addToDisplayCharacter:@"Ans"];
+    } else if ([mode isEqualToString:@"Vars"]) {
+        UITableViewController *tablecontroller = [[UITableViewController alloc] initWithStyle:UITableViewStylePlain];
+        tablecontroller.tableView.delegate=self;
+        tablecontroller.tableView.dataSource=self;
+        UIBarButtonItem *button = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel target:self action:@selector(dismissModalViewControllerAnimated:)];
+        tablecontroller.navigationItem.leftBarButtonItem=button;
+        UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:tablecontroller];
+        [self presentModalViewController:navcon animated:YES];
     }
+}
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    if (section) {
+        return [_delegate constants].count;
+    }
+    return [_delegate variables].count;
+}
+
+- (int)numberOfSectionsInTableView:(UITableView *)tableView {
+    return 2;
+}
+
+- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
+    if (section) {
+        return @"Constants";
+        
+    }
+    
+    return @"Variables";
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    static NSString *cellIdentifier = @"ConstVarCell";
+
+    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+    if (cell == nil) {
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:cellIdentifier];
+    }
+
+    NSDictionary *dict = [_delegate variables];
+    if (indexPath.section) dict = [_delegate constants];
+    NSArray *organized = [[dict allKeys] sortedArrayUsingSelector:@selector(localizedCaseInsensitiveCompare:)];
+    NSString *varorconst = [organized objectAtIndex:indexPath.row];
+    NSNumber *value = [dict objectForKey:varorconst];
+    NSString *valueString = [NSString stringWithFormat:@"%@", value];
+    cell.textLabel.text = varorconst;
+    cell.detailTextLabel.text=valueString;
+
+    return cell;
+}
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    NSString *varorconst = [[tableView cellForRowAtIndexPath:indexPath] textLabel].text;
+    [self addToDisplayCharacter:varorconst];
+    [self dismissModalViewControllerAnimated:YES];
 }
 
 - (BOOL)newExpression
