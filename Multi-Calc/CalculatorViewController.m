@@ -15,6 +15,7 @@
 
 @implementation CalculatorViewController
 @synthesize delegate=_delegate;
+@synthesize tableViewDisplay;
 @synthesize explanationLabel;
 @synthesize buttonsAboveGraph;
 
@@ -236,6 +237,7 @@
 - (void)hideTablesView
 {
     [self.tablesView removeFromSuperview];
+    [self.tableViewDisplay setHidden:YES];
     self.tablesView.hidden=YES;
     //[self.tablesView release];
 }
@@ -480,11 +482,16 @@
     } else if (newType==GraphingCalculatorTypeTable) {
         self.brain.selectorToCallOnEnter=nil;
         self.graphView.hidden=YES;
-        self.tablesView = [[UITableView alloc] initWithFrame:self.displayView.bounds style:UITableViewStylePlain];
+        UIView *superView = self.displayView;
+        if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
+            superView=self.tableViewDisplay;
+            superView.hidden=NO;
+        }
+        self.tablesView = [[UITableView alloc] initWithFrame:superView.bounds style:UITableViewStylePlain];
         tablesView.delegate=self;
         tablesView.dataSource=self;
         self.tablesView.autoresizingMask=UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight;
-        [self.displayView insertSubview:tablesView belowSubview:self.spinner];
+        [superView insertSubview:tablesView belowSubview:self.spinner];
     }
     if ((type==GraphingCalculatorTypeTable) && (type!=newType)) {
         [self hideTablesView];
@@ -1254,6 +1261,7 @@
     [self setOperationProgressBar:nil];
     [self setExplanationLabel:nil];
     [self setButtonsAboveGraph:nil];
+    [self setTableViewDisplay:nil];
     [super viewDidUnload];
     // Release any retained subviews of the main view.
     // e.g. self.myOutlet = nil;
@@ -1308,39 +1316,7 @@
     int amount = [[self tableViewXValues] count];
     return amount;
 }
-/*
-#define TUTORIALDONE @"GraphingTutorialDone"
 
-- (UIView *)tutorialView
-{
-    UIView *tutorialView = nil;
-    
-    if (![[NSUserDefaults standardUserDefaults] valueForKey:TUTORIALDONE]) {
-        
-        CGRect rect = self.view.bounds;
-        rect.origin.x+=10;
-        rect.origin.y+=10;
-        rect.size.width-=20;
-        rect.size.height-=20;
-        tutorialView = [[UIView alloc] initWithFrame:rect];
-        rect.origin.x+=5;
-        rect.origin.y+=5;
-        rect.size.width-=10;
-        rect.size.height-=10;
-        
-        UITextView *textView = [[UITextView alloc] initWithFrame:rect];
-        textView.text = @"This is the menu. It is organized with generic calculators on top, organised by complexity, and specialized programs below, also organized by complexity. Tap to access a calculator.";
-        tutorialView.backgroundColor = [UIColor colorWithWhite:1 alpha:.4];
-        
-        [tutorialView addSubview:textView];
-        
-    }
-    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:TUTORIALDONE];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-    
-    return tutorialView;
-}
-*/
 - (NSString *)analyzeNumber:(double)number//for table
 {
     double value = number;
@@ -1353,19 +1329,25 @@
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
 {
+    NSString *spaces = @"       ";
+    NSString *startingSpace = @"";
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
+        spaces = @"               ";
+        startingSpace = @"                                     ";
+    }
     if ([self.delegate valueForSettingTitle:@"Function"]) {
-        return @"x       y1       y2       y3       y4      y5";
+        return [NSString stringWithFormat:@"%@x%@y1%@y2%@y3%@y4%@y5",startingSpace, spaces, spaces, spaces, spaces,spaces];
     } else if ([self.delegate valueForSettingTitle:@"Parametric"]) {
-        return @"t       x1       y1       x2       y2";
+        return [NSString stringWithFormat:@"%@t%@x1%@y1%@x2%@y2",startingSpace, spaces, spaces, spaces, spaces];
     } else if ([self.delegate valueForSettingTitle:@"Polar"]) {
-        return @"θ       r1       r2       r3       r4      r5";
+        return [NSString stringWithFormat:@"%@θ%@r1%@r2%@r3%@r4%@r5",startingSpace, spaces, spaces, spaces, spaces,spaces];
     } else {
         return @"";
     }
     
 }
 
-#define OFFSET_TABLE_LABELS 50
+#define IPHONE_OFFSET_TABLE_LABELS 50
 #define LABELS_HEIGHT 30
 #define LABELS_WIDTH 50
 #define LABELS_TOP_DISTANCE 5
@@ -1379,35 +1361,41 @@
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];
     }
     UIFont *font = [UIFont fontWithName:@"Courier New" size:16];
+    double OFFSET_TABLE_LABELS = IPHONE_OFFSET_TABLE_LABELS;
+    double originX = 5;
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        OFFSET_TABLE_LABELS=90;
+        originX = 190;
+    }
     
-    int offset = 5;
-    UILabel *xLabel = [[UILabel alloc] initWithFrame:CGRectMake(offset, LABELS_TOP_DISTANCE, LABELS_WIDTH, LABELS_HEIGHT)];
+    CGRect labelFrame = CGRectMake(originX, LABELS_TOP_DISTANCE, LABELS_WIDTH, LABELS_HEIGHT);
+    UILabel *xLabel = [[UILabel alloc] initWithFrame:labelFrame];
     xLabel.text=[self analyzeNumber:[[[self tableViewXValues] objectAtIndex:indexPath.row] doubleValue]];
     double x=[xLabel.text doubleValue];
     xLabel.font=font;
     
-    offset+=OFFSET_TABLE_LABELS;
-    UILabel *y1Label = [[UILabel alloc] initWithFrame:CGRectMake(offset, LABELS_TOP_DISTANCE, LABELS_WIDTH, LABELS_HEIGHT)];
+   labelFrame.origin.x+=OFFSET_TABLE_LABELS;
+    UILabel *y1Label = [[UILabel alloc] initWithFrame:labelFrame];
     y1Label.text=[self analyzeNumber:[self.brain function:1 forX:x]];
     y1Label.font=font;
     
-    offset+=OFFSET_TABLE_LABELS;
-    UILabel *y2Label = [[UILabel alloc] initWithFrame:CGRectMake(offset, LABELS_TOP_DISTANCE, LABELS_WIDTH, LABELS_HEIGHT)];
+    labelFrame.origin.x+=OFFSET_TABLE_LABELS;
+    UILabel *y2Label = [[UILabel alloc] initWithFrame:labelFrame];
     y2Label.text=[self analyzeNumber:[self.brain function:2 forX:x]];
     y2Label.font=font;
     
-    offset+=OFFSET_TABLE_LABELS;
-    UILabel *y3Label = [[UILabel alloc] initWithFrame:CGRectMake(offset, LABELS_TOP_DISTANCE, LABELS_WIDTH, LABELS_HEIGHT)];
+    labelFrame.origin.x+=OFFSET_TABLE_LABELS;
+    UILabel *y3Label = [[UILabel alloc] initWithFrame:labelFrame];
     y3Label.text=[self analyzeNumber:[self.brain function:3 forX:x]];
     y3Label.font=font;
     
-    offset+=OFFSET_TABLE_LABELS;
-    UILabel *y4Label = [[UILabel alloc] initWithFrame:CGRectMake(offset, LABELS_TOP_DISTANCE, LABELS_WIDTH, LABELS_HEIGHT)];
+    labelFrame.origin.x+=OFFSET_TABLE_LABELS;
+    UILabel *y4Label = [[UILabel alloc] initWithFrame:labelFrame];
     y4Label.text=[self analyzeNumber:[self.brain function:4 forX:x]];
     y4Label.font=font;
     
-    offset+=OFFSET_TABLE_LABELS;
-    UILabel *y5Label = [[UILabel alloc] initWithFrame:CGRectMake(offset, LABELS_TOP_DISTANCE, LABELS_WIDTH, LABELS_HEIGHT)];
+    labelFrame.origin.x+=OFFSET_TABLE_LABELS;
+    UILabel *y5Label = [[UILabel alloc] initWithFrame:labelFrame];
     y5Label.text=[self analyzeNumber:[self.brain function:5 forX:x]];
     y5Label.font=font;
     
@@ -1423,13 +1411,6 @@
     [cell.contentView addSubview:y4Label];
     [cell.contentView addSubview:y5Label];
     }
-    /*
-    [xLabel release];
-    [y1Label release];
-    [y2Label release];
-    [y3Label release];
-    [y4Label release];
-    [y5Label release];*/
     
     cell.detailTextLabel.text = @"";
     cell.textLabel.text = @"";

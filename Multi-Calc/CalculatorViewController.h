@@ -28,6 +28,7 @@
     UIColor *defaultDisplayColor;
     //NSString *totalDisplay;
 }
+@property (weak, nonatomic) IBOutlet UIView *tableViewDisplay;
 
 @property (retain, nonatomic) IBOutlet UILabel *explanationLabel;
 
