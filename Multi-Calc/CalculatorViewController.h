@@ -25,11 +25,13 @@
     double currentProgress;
     //NSTimer *updateTimer;
     NSSet *operationsWhichNeedArgumentBefore;
+    UIColor *defaultDisplayColor;
     //NSString *totalDisplay;
 }
 
 @property (retain, nonatomic) IBOutlet UILabel *explanationLabel;
 
+@property (strong, nonatomic) IBOutletCollection(UIButton) NSArray *buttonsAboveGraph;
 
 - (void)blinkCursor:(NSTimer *)timer;
 - (void)sendMessage:(NSArray *)message;

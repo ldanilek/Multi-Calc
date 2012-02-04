@@ -16,6 +16,7 @@
 @implementation CalculatorViewController
 @synthesize delegate=_delegate;
 @synthesize explanationLabel;
+@synthesize buttonsAboveGraph;
 
 #define ANIMATED YES
 
@@ -384,6 +385,14 @@
     
 }
 
+- (UIColor *)yequalsbackgroundColor
+{
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
+        return [UIColor colorWithRed:.8 green:.8 blue:1 alpha:1];
+    } else {
+        return [UIColor clearColor];
+    }
+}
 
 - (void)setType:(GraphingCalculatorType)newType
 {
@@ -423,6 +432,11 @@
             self.display3.textColor = [UIColor brownColor];
             self.display4.textColor = [UIColor orangeColor];
             self.display5.textColor = [UIColor purpleColor];
+            self.display1.backgroundColor = [self yequalsbackgroundColor];
+            self.display2.backgroundColor = [self yequalsbackgroundColor];
+            self.display3.backgroundColor = [self yequalsbackgroundColor];
+            self.display4.backgroundColor = [self yequalsbackgroundColor];
+            self.display5.backgroundColor = [self yequalsbackgroundColor];
         } else if ([self.delegate valueForSettingTitle:@"Parametric"]) {
             self.display1.text=[@"X=" stringByAppendingString:[[self.brain functions] objectAtIndex:0]];
             self.display2.text=[@"Y=" stringByAppendingString:[[self.brain functions] objectAtIndex:1]];
@@ -433,6 +447,10 @@
             self.display2.textColor = [UIColor blueColor];
             self.display3.textColor = [UIColor redColor];
             self.display4.textColor = [UIColor redColor];
+            self.display1.backgroundColor = [self yequalsbackgroundColor];
+            self.display2.backgroundColor = [self yequalsbackgroundColor];
+            self.display3.backgroundColor = [self yequalsbackgroundColor];
+            self.display4.backgroundColor = [self yequalsbackgroundColor];
         } else if ([self.delegate valueForSettingTitle:@"Polar"]) {
             self.display1.text=[@"r=" stringByAppendingString:[[self.brain functions] objectAtIndex:0]];
             self.display2.text=[@"r=" stringByAppendingString:[[self.brain functions] objectAtIndex:1]];
@@ -456,7 +474,7 @@
         self.graphView.hidden=NO;
         [self updateFunctionValuesAndThen:^{
             [self.graphView setNeedsDisplay];
-            [self.spinner stopAnimating];
+            //[self.spinner stopAnimating];
             [self sendMessage:[NSArray arrayWithObject:@"AllProcessesComplete"]];
         }];
     } else if (newType==GraphingCalculatorTypeTable) {
@@ -479,11 +497,16 @@
         [self.answerKey setTitle:@"Ans" forState:UIControlStateNormal];
     }
     if (newType!=GraphingCalculatorTypeYEquals) {
-        self.display1.textColor = [UIColor blackColor];
-        self.display2.textColor = [UIColor blackColor];
-        self.display3.textColor = [UIColor blackColor];
-        self.display4.textColor = [UIColor blackColor];
-        self.display5.textColor = [UIColor blackColor];
+        self.display1.textColor = defaultDisplayColor;
+        self.display2.textColor = defaultDisplayColor;
+        self.display3.textColor = defaultDisplayColor;
+        self.display4.textColor = defaultDisplayColor;
+        self.display5.textColor = defaultDisplayColor;
+        self.display1.backgroundColor = [UIColor clearColor];
+        self.display2.backgroundColor = [UIColor clearColor];
+        self.display3.backgroundColor = [UIColor clearColor];
+        self.display4.backgroundColor = [UIColor clearColor];
+        self.display5.backgroundColor = [UIColor clearColor];
     }
     type=newType;
     
@@ -916,7 +939,7 @@
     return deleted;
 }
 
-@synthesize graphView;
+@synthesize graphView=_graphView;
 
 - (IBAction)operationPressed:(UIButton *)sender
 {
@@ -1213,6 +1236,7 @@
      self.display3.text = @"";
      self.display4.text = @"";
      self.display5.text = @"";
+     defaultDisplayColor = [UIColor whiteColor];
      self.displayHidden = @"";
      self.explanationLabel.text=@"";
      self.graphView.hidden=YES;
@@ -1229,26 +1253,42 @@
     [self releaseOutlets];
     [self setOperationProgressBar:nil];
     [self setExplanationLabel:nil];
+    [self setButtonsAboveGraph:nil];
     [super viewDidUnload];
     // Release any retained subviews of the main view.
     // e.g. self.myOutlet = nil;
 }
-
-
-
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
 {
     // Return YES for supported orientations
-    if ((interfaceOrientation == UIInterfaceOrientationPortrait)||(interfaceOrientation == UIInterfaceOrientationPortraitUpsideDown)) {
+    BOOL portrait = (interfaceOrientation == UIInterfaceOrientationPortrait)||(interfaceOrientation == UIInterfaceOrientationPortraitUpsideDown);
+    if (portrait) {
         self.displayView.frame=CGRectMake(6, 5, 307, 194);
     } else {
         CGRect screen = [[UIScreen mainScreen] bounds];
         CGRect newRect = CGRectMake(5, 5, screen.size.height-10, screen.size.width-30);
         self.displayView.frame=newRect;
     }
-    self.graphView.bounds=self.displayView.bounds;
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPhone) {
+        self.graphView.bounds=self.displayView.bounds;
+    }
+    
     [self.graphView setNeedsDisplay];
-    return YES;
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPhone) return YES;
+    if ((self.type==GraphingCalculatorTypeDefault)||(self.type==GraphingCalculatorTypeYEquals)) {
+        return portrait;
+    } else if ((self.type==GraphingCalculatorTypeGraph)||(self.type==GraphingCalculatorTypeTable)) {
+        for (UIButton *button in self.buttonsAboveGraph) {
+            if (![button.currentTitle isEqualToString:@"Menu"]) {
+                button.hidden=!portrait;
+            } else {
+                if (!portrait) button.frame = CGRectMake(10, 640, button.bounds.size.width, button.bounds.size.height);
+                else button.frame=CGRectMake(10, 413, 155, 108);
+            }
+        }
+        return YES;
+    }
+    return NO;
 }
 
 - (NSArray *)tableViewXValues {
