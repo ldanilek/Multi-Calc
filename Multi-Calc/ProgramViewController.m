@@ -395,7 +395,6 @@
         }
     }
     
-    BOOL shouldCalculate = YES;
     if ([self.input1.text isEqualToString:@"Steve"]||[self.input1.text isEqualToString:@"Jobs"]||[self.input1.text isEqualToString:@"Steve Jobs"]) {
         self.title=@"Steve Jobs";
         [self.programBrain.outputs setArray:[NSArray arrayWithObjects:@"iGenius", @"Apple 1", @"Apple 2", @"Lisa", @"Macintosh", @"iMac", @"Macbook", @"Macbook Pro", @"iPod Classic", @"iPod Mini", @"Macbook Air", @"iPod Nano", @"iPod Shuffle", @"iPhone", @"iPod Touch", @"iPad", nil]];
@@ -560,8 +559,8 @@
                     self.output20.text = [self analyzeOutput:19];
                     if (completeOthers&&![editting isEqual:self.input20]) self.input20.text = [self analyzeOutput:19];
                 }
-                self.formulaDisplay.text = self.programBrain.formula;
-                self.title = self.programBrain.name;
+                if (shouldCalculate) self.formulaDisplay.text = self.programBrain.formula;
+                if (shouldCalculate) self.title = self.programBrain.name;
                 [self.spinner stopAnimating];
             });
         });
@@ -648,8 +647,8 @@
             self.output20.text = [self analyzeOutput:19];
             if (completeOthers&&![editting isEqual:self.input20]) self.input20.text = [self analyzeOutput:19];
         }
-        self.formulaDisplay.text = self.programBrain.formula;
-        self.title = self.programBrain.name;
+        if (shouldCalculate)self.formulaDisplay.text = self.programBrain.formula;
+        if (shouldCalculate)self.title = self.programBrain.name;
     }
     //[spinner stopAnimating];//Will spin until complete (not noticeable usually)
     
@@ -792,6 +791,7 @@
 
 - (void)setUpInputsAndOutputs
 {
+    shouldCalculate= YES;
     [self checkForCustomView];
     
     //inputs

@@ -1329,7 +1329,7 @@
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
 {
-    NSString *spaces = @"       ";
+    NSString *spaces = @"      ";
     NSString *startingSpace = @"";
     if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
         spaces = @"               ";

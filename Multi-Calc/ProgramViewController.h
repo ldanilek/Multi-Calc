@@ -14,17 +14,6 @@
 
 
 
-
-@protocol hasInputs <NSObject>
-
-
-
-
-
-
-
-@end
-
 @protocol customViewProtocol <NSObject>
 
 @required
@@ -35,6 +24,7 @@
 @interface ProgramViewController : UIViewController <UIScrollViewDelegate, UITextFieldDelegate, UIAlertViewDelegate> {
     BOOL shouldAutoUpdate;
     BOOL onlyInputs;
+    BOOL shouldCalculate;
 }
 
 @property (weak) id <ProgramBrainDelegateProtocol, DurationConvertDelegateProtocol>calculationDelegate;
