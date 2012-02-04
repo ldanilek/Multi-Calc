@@ -88,6 +88,13 @@
         variables.variableDictionary=[self variables];
         variables.delegate=(id <WorksWithVariables>)self;
         [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)variables];
+    } else if ([segue.identifier isEqualToString:@"Conversion"]) {
+        UINavigationController *nav = segue.destinationViewController;
+        ProgramList *list = [[nav viewControllers] objectAtIndex:0];
+        [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)list];
+        list.delegate = (id <MenuProtocol>)self;
+        list.basic=YES;
+        list.conversions=YES;
     }
 }
 
