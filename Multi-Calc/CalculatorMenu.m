@@ -26,6 +26,8 @@
 
 @implementation CalculatorMenu
 
+#pragma mark - Shake
+
 - (double)sensitivity {
     return [self valueForSettingTitle:@"Shake Sensitivity"];
 }
@@ -54,7 +56,7 @@
     self.lastAcceleration = acceleration;
 }
 
-
+#pragma mark - Buttons, Segues, Methods
 
 @synthesize GrapherButton=_GrapherButton;
 @synthesize advancedButton=_advancedButton;
@@ -112,152 +114,13 @@
         list.delegate = (id <MenuProtocol>)self;
         list.basic = YES;
         list.conversions=NO;
+    } else if ([segue.identifier isEqualToString:@"Settings"]) {
+        
     } else {
         NSLog(@"Segue Identifier Unrecognized");
     }
 }
 
-- (BOOL)coveredByButtonRect:(CGRect)lifeUnitViewFrame
-{
-    double unitWidth = self.view.bounds.size.width/(WIDTH_INITIAL)-SPACE_WIDTH;
-    double unitHeight = self.view.bounds.size.height/(HEIGHT_INITIAL)-SPACE_WIDTH;
-    for (int row=0; row<=3; row++) {
-        for (int column = 0; column<=1; column++) {
-            CGRect buttonFrame = [self buttonFrameForColumn:column Row:row];
-            CGRect shrunk = buttonFrame;
-            shrunk.origin.x+=unitWidth;
-            shrunk.origin.y+=unitHeight;
-            shrunk.size.width-=(unitWidth+unitWidth);
-            shrunk.size.height-=(unitHeight+unitHeight);
-            if (CGRectContainsRect(shrunk, lifeUnitViewFrame)) {
-                return YES;
-            }
-        }
-    }
-    return NO;
-}
-
-@synthesize lifeView=_lifeView;
-
-- (void)stopLife {
-    _lifeView.shouldRepeat = NO;
-}
-
-- (void)vibrate
-{
-    AudioServicesPlaySystemSound (kSystemSoundID_Vibrate);
-}
-
-- (void)playSound
-{
-    SystemSoundID alertSound;
-    NSString *soundFilePath = [[NSBundle mainBundle] pathForResource:@"Basso" ofType:@"aiff"];
-    NSURL *soundFileURL = [NSURL URLWithString:soundFilePath];  
-    AudioServicesCreateSystemSoundID ((__bridge CFURLRef)soundFileURL, &alertSound);
-    AudioServicesPlayAlertSound(alertSound);
-    AudioServicesDisposeSystemSoundID(alertSound);
-}
-
-- (void)playGoodSound
-{
-    SystemSoundID alertSound;
-    NSString *soundFilePath = [[NSBundle mainBundle] pathForResource:@"Blow" ofType:@"aiff"];
-    NSURL *soundFileURL = [NSURL URLWithString:soundFilePath];  
-    AudioServicesCreateSystemSoundID ((__bridge CFURLRef)soundFileURL, &alertSound);
-    AudioServicesPlayAlertSound(alertSound);
-    AudioServicesDisposeSystemSoundID(alertSound);
-}
-
-@synthesize variables;
-
-- (void)setStarterVariables {
-    NSDictionary *starter = [NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithDouble:.05], @"tax", [NSNumber numberWithDouble:.15], @"tip", [NSNumber numberWithDouble:0], @"X", [NSNumber numberWithDouble:0], @"Ans", nil];
-    [[NSUserDefaults standardUserDefaults] setObject:starter forKey:@"Variables"];
-}
-
-- (NSDictionary *)variables{
-    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
-        [self setStarterVariables];
-    }
-    return [[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"];
-}
-
-- (NSDictionary *)constants{
-    NSMutableDictionary *contants = [[NSMutableDictionary alloc] init];
-    [contants setValue:[NSNumber numberWithDouble:M_PI] forKey:@"pi"];
-    [contants setValue:[NSNumber numberWithDouble:M_E] forKey:@"e"];
-    [contants setValue:[NSNumber numberWithDouble:(6.023*pow(10, 23))] forKey:@"Avagadro"];
-    [contants setValue:[NSNumber numberWithDouble:4.184] forKey:@"specific"];
-    [contants setValue:[NSNumber numberWithDouble:334] forKey:@"fusion"];
-    [contants setValue:[NSNumber numberWithDouble:2260] forKey:@"vapor"];
-    [contants setValue:[NSNumber numberWithDouble:1.618033988749894848204586834365638117720309] forKey:@"phi"];
-    [contants setValue:[NSNumber numberWithDouble:12] forKey:@"dozen"];
-    [contants setValue:[NSNumber numberWithDouble:144] forKey:@"gross"];
-    [contants setValue:[NSNumber numberWithDouble:6.626*pow(10, -34)] forKey:@"Planck"];
-    [contants setValue:[NSNumber numberWithDouble:299792458] forKey:@"light"];
-    return [contants copy];
-}
-
-- (void)performSegueWithIdentifier:(NSString *)identifier sender:(id)sender {
-    //iPad
-}
-
-- (NSDictionary *)hiddenConstants{//non-useful, just fun
-    NSMutableDictionary *contants = [[NSMutableDictionary alloc] init];
-    [contants setValue:[NSNumber numberWithDouble:42] forKey:@"apple"];//hee hee
-    [contants setValue:[NSNumber numberWithDouble:911] forKey:@"HELP"];
-    [contants setValue:[NSNumber numberWithDouble:5] forKey:@"Riven"];
-    [contants setValue:[NSNumber numberWithDouble:3] forKey:@"charm"];
-    [contants setValue:[NSNumber numberWithDouble:(pow(10, 100))] forKey:@"googol"];
-    [contants setValue:[NSNumber numberWithDouble:112358] forKey:@"Fibonacci"];
-    [contants setValue:[NSNumber numberWithDouble:NIL_VALUE] forKey:@"calculator"];
-    [contants setValue:[NSNumber numberWithDouble:13] forKey:@"bakersdozen"];
-    [contants setValue:[NSNumber numberWithDouble:7] forKey:@"magic"];
-    
-    return [contants copy];
-}
-
-
-
-- (double)variable:(NSString *)variable
-{
-    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
-        [self setStarterVariables];
-    }
-    return [[[[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"] objectForKey:variable] doubleValue];
-}
-
-- (void)setVariable:(NSString *)variable toValue:(double)newMemoryValue
-{
-    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
-        [self setStarterVariables];
-    }
-    NSDictionary *variablesDictionaryBeforeUpdate = [[NSDictionary alloc] initWithDictionary:[self variables]];
-    NSMutableDictionary *changingVariables = [[NSMutableDictionary alloc] initWithDictionary:variablesDictionaryBeforeUpdate];
-    [changingVariables setObject:[NSNumber numberWithDouble:newMemoryValue] forKey:variable];
-    NSDictionary *variablesDictionary = [[NSDictionary alloc] initWithDictionary:changingVariables];
-    [[NSUserDefaults standardUserDefaults] setObject:variablesDictionary forKey:@"Variables"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-    //[changingVariables release];
-    //[variablesDictionary release];
-    //[variablesDictionaryBeforeUpdate release];
-}
-
-- (void)deleteVariable:(NSString *)variable
-{
-    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
-        [self setStarterVariables];
-    }
-    NSDictionary *variablesDictionaryBeforeUpdate = [[NSDictionary alloc] initWithDictionary:[self variables]];
-    NSMutableDictionary *changingVariables = [[NSMutableDictionary alloc] initWithDictionary:variablesDictionaryBeforeUpdate];
-    [changingVariables removeObjectForKey:variable];
-    NSDictionary *variablesDictionary = [[NSDictionary alloc] initWithDictionary:changingVariables];
-    [[NSUserDefaults standardUserDefaults] setObject:variablesDictionary forKey:@"Variables"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-    //[variablesDictionaryBeforeUpdate release];
-    //[changingVariables release];
-    //[variablesDictionary release];
-}
 
 - (IBAction)basicProgram
 {
@@ -337,6 +200,157 @@
     cvc.delegate = (id <MenuProtocol, ProgramBrainDelegateProtocol>)self;
     [self presentModalViewController:cvc animated:YES];
 }
+
+- (IBAction)basic
+{
+    [self stopLife];
+    BasicViewController *bvc = [[BasicViewController alloc] init];
+    [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)bvc];
+    bvc.delegate = (CalculatorMenu <BasicCalculatorDelegateProtocol> *) self;
+    [self presentModalViewController:bvc animated:YES];
+}
+
+#pragma mark - Life
+
+- (BOOL)coveredByButtonRect:(CGRect)lifeUnitViewFrame
+{
+    double unitWidth = self.view.bounds.size.width/(WIDTH_INITIAL)-SPACE_WIDTH;
+    double unitHeight = self.view.bounds.size.height/(HEIGHT_INITIAL)-SPACE_WIDTH;
+    for (int row=0; row<=3; row++) {
+        for (int column = 0; column<=1; column++) {
+            CGRect buttonFrame = [self buttonFrameForColumn:column Row:row];
+            CGRect shrunk = buttonFrame;
+            shrunk.origin.x+=unitWidth;
+            shrunk.origin.y+=unitHeight;
+            shrunk.size.width-=(unitWidth+unitWidth);
+            shrunk.size.height-=(unitHeight+unitHeight);
+            if (CGRectContainsRect(shrunk, lifeUnitViewFrame)) {
+                return YES;
+            }
+        }
+    }
+    return NO;
+}
+
+@synthesize lifeView=_lifeView;
+
+- (void)stopLife {
+    _lifeView.shouldRepeat = NO;
+}
+
+#pragma mark - Actions, Media
+
+- (void)vibrate
+{
+    AudioServicesPlaySystemSound (kSystemSoundID_Vibrate);
+}
+
+- (void)playSound
+{
+    SystemSoundID alertSound;
+    NSString *soundFilePath = [[NSBundle mainBundle] pathForResource:@"Basso" ofType:@"aiff"];
+    NSURL *soundFileURL = [NSURL URLWithString:soundFilePath];  
+    AudioServicesCreateSystemSoundID ((__bridge CFURLRef)soundFileURL, &alertSound);
+    AudioServicesPlayAlertSound(alertSound);
+    AudioServicesDisposeSystemSoundID(alertSound);
+}
+
+- (void)playGoodSound
+{
+    SystemSoundID alertSound;
+    NSString *soundFilePath = [[NSBundle mainBundle] pathForResource:@"Blow" ofType:@"aiff"];
+    NSURL *soundFileURL = [NSURL URLWithString:soundFilePath];  
+    AudioServicesCreateSystemSoundID ((__bridge CFURLRef)soundFileURL, &alertSound);
+    AudioServicesPlayAlertSound(alertSound);
+    AudioServicesDisposeSystemSoundID(alertSound);
+}
+
+#pragma mark - Variables, Constants, Secrets
+
+@synthesize variables;
+
+- (void)setStarterVariables {
+    NSDictionary *starter = [NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithDouble:.05], @"tax", [NSNumber numberWithDouble:.15], @"tip", [NSNumber numberWithDouble:0], @"X", [NSNumber numberWithDouble:0], @"Ans", nil];
+    [[NSUserDefaults standardUserDefaults] setObject:starter forKey:@"Variables"];
+}
+
+- (NSDictionary *)variables{
+    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
+        [self setStarterVariables];
+    }
+    return [[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"];
+}
+
+- (NSDictionary *)constants{
+    NSMutableDictionary *contants = [[NSMutableDictionary alloc] init];
+    [contants setValue:[NSNumber numberWithDouble:M_PI] forKey:@"pi"];
+    [contants setValue:[NSNumber numberWithDouble:M_E] forKey:@"e"];
+    [contants setValue:[NSNumber numberWithDouble:(6.023*pow(10, 23))] forKey:@"Avagadro"];
+    [contants setValue:[NSNumber numberWithDouble:4.184] forKey:@"specific"];
+    [contants setValue:[NSNumber numberWithDouble:334] forKey:@"fusion"];
+    [contants setValue:[NSNumber numberWithDouble:2260] forKey:@"vapor"];
+    [contants setValue:[NSNumber numberWithDouble:1.618033988749894848204586834365638117720309] forKey:@"phi"];
+    [contants setValue:[NSNumber numberWithDouble:12] forKey:@"dozen"];
+    [contants setValue:[NSNumber numberWithDouble:144] forKey:@"gross"];
+    [contants setValue:[NSNumber numberWithDouble:6.626*pow(10, -34)] forKey:@"Planck"];
+    [contants setValue:[NSNumber numberWithDouble:299792458] forKey:@"light"];
+    return [contants copy];
+}
+
+- (NSDictionary *)hiddenConstants{//non-useful, just fun
+    NSMutableDictionary *contants = [[NSMutableDictionary alloc] init];
+    [contants setValue:[NSNumber numberWithDouble:42] forKey:@"apple"];//hee hee
+    [contants setValue:[NSNumber numberWithDouble:911] forKey:@"HELP"];
+    [contants setValue:[NSNumber numberWithDouble:5] forKey:@"Riven"];
+    [contants setValue:[NSNumber numberWithDouble:3] forKey:@"charm"];
+    [contants setValue:[NSNumber numberWithDouble:(pow(10, 100))] forKey:@"googol"];
+    [contants setValue:[NSNumber numberWithDouble:112358] forKey:@"Fibonacci"];
+    [contants setValue:[NSNumber numberWithDouble:NIL_VALUE] forKey:@"calculator"];
+    [contants setValue:[NSNumber numberWithDouble:13] forKey:@"bakersdozen"];
+    [contants setValue:[NSNumber numberWithDouble:7] forKey:@"magic"];
+    
+    return [contants copy];
+}
+
+- (double)variable:(NSString *)variable
+{
+    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
+        [self setStarterVariables];
+    }
+    return [[[[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"] objectForKey:variable] doubleValue];
+}
+
+- (void)setVariable:(NSString *)variable toValue:(double)newMemoryValue
+{
+    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
+        [self setStarterVariables];
+    }
+    NSDictionary *variablesDictionaryBeforeUpdate = [[NSDictionary alloc] initWithDictionary:[self variables]];
+    NSMutableDictionary *changingVariables = [[NSMutableDictionary alloc] initWithDictionary:variablesDictionaryBeforeUpdate];
+    [changingVariables setObject:[NSNumber numberWithDouble:newMemoryValue] forKey:variable];
+    NSDictionary *variablesDictionary = [[NSDictionary alloc] initWithDictionary:changingVariables];
+    [[NSUserDefaults standardUserDefaults] setObject:variablesDictionary forKey:@"Variables"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    //[changingVariables release];
+    //[variablesDictionary release];
+    //[variablesDictionaryBeforeUpdate release];
+}
+
+- (void)deleteVariable:(NSString *)variable
+{
+    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
+        [self setStarterVariables];
+    }
+    NSDictionary *variablesDictionaryBeforeUpdate = [[NSDictionary alloc] initWithDictionary:[self variables]];
+    NSMutableDictionary *changingVariables = [[NSMutableDictionary alloc] initWithDictionary:variablesDictionaryBeforeUpdate];
+    [changingVariables removeObjectForKey:variable];
+    NSDictionary *variablesDictionary = [[NSDictionary alloc] initWithDictionary:changingVariables];
+    [[NSUserDefaults standardUserDefaults] setObject:variablesDictionary forKey:@"Variables"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    //[variablesDictionaryBeforeUpdate release];
+    //[changingVariables release];
+    //[variablesDictionary release];
+}
 @synthesize delegate=_delegate;
 
 - (id <CalculatorAppDelegate>)delegate {
@@ -347,15 +361,6 @@
 }
 
 
-
-- (IBAction)basic
-{
-    [self stopLife];
-    BasicViewController *bvc = [[BasicViewController alloc] init];
-    [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)bvc];
-    bvc.delegate = (CalculatorMenu <BasicCalculatorDelegateProtocol> *) self;
-    [self presentModalViewController:bvc animated:YES];
-}
 
 - (void)setPassword
 {
