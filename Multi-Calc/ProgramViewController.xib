@@ -1861,7 +1861,7 @@
 					</object>
 					<object class="IBUITextView" id="499792893">
 						<reference key="NSNextResponder" ref="191373211"/>
-						<int key="NSvFlags">286</int>
+						<int key="NSvFlags">282</int>
 						<string key="NSFrame">{{11, 227}, {298, 208}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
 						<reference key="NSNextKeyView" ref="532604060"/>
@@ -1945,7 +1945,6 @@
 						<int key="NSvFlags">265</int>
 						<string key="NSFrame">{{206, 434}, {103, 26}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSNextKeyView"/>
 						<string key="NSReuseIdentifierKey">_NS:225</string>
 						<bool key="IBUIOpaque">NO</bool>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>

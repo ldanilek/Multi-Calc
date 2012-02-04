@@ -17,6 +17,18 @@ typedef enum {
 } EdittingType;
 
 typedef enum {
+    DivideByZero,
+    Overflow,
+    NoError,
+} ErrorType;
+
+typedef struct {
+    double value;
+    double imaginaryPart;
+    ErrorType error;
+} NumberValue;
+
+typedef enum {
     BaseSwitch,//convert to binary, then back to letters
     Wrap,//wrap around stick, read down
 } CodeType;
