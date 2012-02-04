@@ -137,7 +137,10 @@
     //[cvc release];
 }
 
-
+- (void)help//:(UISwipeGestureRecognizer *)swipe
+{
+    [[UIApplication sharedApplication].delegate performSelector:@selector(helpViewController:) withObject:self];
+}
 
 - (IBAction)convertProgram
 {
@@ -210,198 +213,6 @@
     [self presentModalViewController:bvc animated:YES];
 }
 
-#pragma mark - Life
-
-- (BOOL)coveredByButtonRect:(CGRect)lifeUnitViewFrame
-{
-    double unitWidth = self.view.bounds.size.width/(WIDTH_INITIAL)-SPACE_WIDTH;
-    double unitHeight = self.view.bounds.size.height/(HEIGHT_INITIAL)-SPACE_WIDTH;
-    for (int row=0; row<=3; row++) {
-        for (int column = 0; column<=1; column++) {
-            CGRect buttonFrame = [self buttonFrameForColumn:column Row:row];
-            CGRect shrunk = buttonFrame;
-            shrunk.origin.x+=unitWidth;
-            shrunk.origin.y+=unitHeight;
-            shrunk.size.width-=(unitWidth+unitWidth);
-            shrunk.size.height-=(unitHeight+unitHeight);
-            if (CGRectContainsRect(shrunk, lifeUnitViewFrame)) {
-                return YES;
-            }
-        }
-    }
-    return NO;
-}
-
-@synthesize lifeView=_lifeView;
-
-- (void)stopLife {
-    _lifeView.shouldRepeat = NO;
-}
-
-#pragma mark - Actions, Media
-
-- (void)vibrate
-{
-    AudioServicesPlaySystemSound (kSystemSoundID_Vibrate);
-}
-
-- (void)playSound
-{
-    SystemSoundID alertSound;
-    NSString *soundFilePath = [[NSBundle mainBundle] pathForResource:@"Basso" ofType:@"aiff"];
-    NSURL *soundFileURL = [NSURL URLWithString:soundFilePath];  
-    AudioServicesCreateSystemSoundID ((__bridge CFURLRef)soundFileURL, &alertSound);
-    AudioServicesPlayAlertSound(alertSound);
-    AudioServicesDisposeSystemSoundID(alertSound);
-}
-
-- (void)playGoodSound
-{
-    SystemSoundID alertSound;
-    NSString *soundFilePath = [[NSBundle mainBundle] pathForResource:@"Blow" ofType:@"aiff"];
-    NSURL *soundFileURL = [NSURL URLWithString:soundFilePath];  
-    AudioServicesCreateSystemSoundID ((__bridge CFURLRef)soundFileURL, &alertSound);
-    AudioServicesPlayAlertSound(alertSound);
-    AudioServicesDisposeSystemSoundID(alertSound);
-}
-
-#pragma mark - Variables, Constants, Secrets
-
-@synthesize variables;
-
-- (void)setStarterVariables {
-    NSDictionary *starter = [NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithDouble:.05], @"tax", [NSNumber numberWithDouble:.15], @"tip", [NSNumber numberWithDouble:0], @"X", [NSNumber numberWithDouble:0], @"Ans", nil];
-    [[NSUserDefaults standardUserDefaults] setObject:starter forKey:@"Variables"];
-}
-
-- (NSDictionary *)variables{
-    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
-        [self setStarterVariables];
-    }
-    return [[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"];
-}
-
-- (NSDictionary *)constants{
-    NSMutableDictionary *contants = [[NSMutableDictionary alloc] init];
-    [contants setValue:[NSNumber numberWithDouble:M_PI] forKey:@"pi"];
-    [contants setValue:[NSNumber numberWithDouble:M_E] forKey:@"e"];
-    [contants setValue:[NSNumber numberWithDouble:(6.023*pow(10, 23))] forKey:@"Avagadro"];
-    [contants setValue:[NSNumber numberWithDouble:4.184] forKey:@"specific"];
-    [contants setValue:[NSNumber numberWithDouble:334] forKey:@"fusion"];
-    [contants setValue:[NSNumber numberWithDouble:2260] forKey:@"vapor"];
-    [contants setValue:[NSNumber numberWithDouble:1.618033988749894848204586834365638117720309] forKey:@"phi"];
-    [contants setValue:[NSNumber numberWithDouble:12] forKey:@"dozen"];
-    [contants setValue:[NSNumber numberWithDouble:144] forKey:@"gross"];
-    [contants setValue:[NSNumber numberWithDouble:6.626*pow(10, -34)] forKey:@"Planck"];
-    [contants setValue:[NSNumber numberWithDouble:299792458] forKey:@"light"];
-    return [contants copy];
-}
-
-- (NSDictionary *)hiddenConstants{//non-useful, just fun
-    NSMutableDictionary *contants = [[NSMutableDictionary alloc] init];
-    [contants setValue:[NSNumber numberWithDouble:42] forKey:@"apple"];//hee hee
-    [contants setValue:[NSNumber numberWithDouble:911] forKey:@"HELP"];
-    [contants setValue:[NSNumber numberWithDouble:5] forKey:@"Riven"];
-    [contants setValue:[NSNumber numberWithDouble:3] forKey:@"charm"];
-    [contants setValue:[NSNumber numberWithDouble:(pow(10, 100))] forKey:@"googol"];
-    [contants setValue:[NSNumber numberWithDouble:112358] forKey:@"Fibonacci"];
-    [contants setValue:[NSNumber numberWithDouble:NIL_VALUE] forKey:@"calculator"];
-    [contants setValue:[NSNumber numberWithDouble:13] forKey:@"bakersdozen"];
-    [contants setValue:[NSNumber numberWithDouble:7] forKey:@"magic"];
-    
-    return [contants copy];
-}
-
-- (double)variable:(NSString *)variable
-{
-    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
-        [self setStarterVariables];
-    }
-    return [[[[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"] objectForKey:variable] doubleValue];
-}
-
-- (void)setVariable:(NSString *)variable toValue:(double)newMemoryValue
-{
-    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
-        [self setStarterVariables];
-    }
-    NSDictionary *variablesDictionaryBeforeUpdate = [[NSDictionary alloc] initWithDictionary:[self variables]];
-    NSMutableDictionary *changingVariables = [[NSMutableDictionary alloc] initWithDictionary:variablesDictionaryBeforeUpdate];
-    [changingVariables setObject:[NSNumber numberWithDouble:newMemoryValue] forKey:variable];
-    NSDictionary *variablesDictionary = [[NSDictionary alloc] initWithDictionary:changingVariables];
-    [[NSUserDefaults standardUserDefaults] setObject:variablesDictionary forKey:@"Variables"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-    //[changingVariables release];
-    //[variablesDictionary release];
-    //[variablesDictionaryBeforeUpdate release];
-}
-
-- (void)deleteVariable:(NSString *)variable
-{
-    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
-        [self setStarterVariables];
-    }
-    NSDictionary *variablesDictionaryBeforeUpdate = [[NSDictionary alloc] initWithDictionary:[self variables]];
-    NSMutableDictionary *changingVariables = [[NSMutableDictionary alloc] initWithDictionary:variablesDictionaryBeforeUpdate];
-    [changingVariables removeObjectForKey:variable];
-    NSDictionary *variablesDictionary = [[NSDictionary alloc] initWithDictionary:changingVariables];
-    [[NSUserDefaults standardUserDefaults] setObject:variablesDictionary forKey:@"Variables"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-    //[variablesDictionaryBeforeUpdate release];
-    //[changingVariables release];
-    //[variablesDictionary release];
-}
-@synthesize delegate=_delegate;
-
-- (id <CalculatorAppDelegate>)delegate {
-    if (!_delegate) {
-        _delegate = (id <CalculatorAppDelegate>)[UIApplication sharedApplication].delegate;
-    }
-    return _delegate;
-}
-
-
-
-- (void)setPassword
-{
-    int first = [ProgramBrain randomBetweenMin:0 andMax:[[self constants] count]-1];
-    int second = [ProgramBrain randomBetweenMin:0 andMax:[[self constants] count]-1];
-    while (second==first) {
-        second=[ProgramBrain randomBetweenMin:0 andMax:[[self constants] count]]-1;
-    }
-    NSArray *password = [NSArray arrayWithObjects:[NSNumber numberWithInt:first], [NSNumber numberWithInt:second], nil];
-    [[NSUserDefaults standardUserDefaults] setObject:password forKey:@"Password"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-}
-
-- (NSArray *)password
-{
-    //[[NSUserDefaults standardUserDefaults] setObject:[NSArray arrayWithObjects:[NSNumber numberWithInt:2], [NSNumber numberWithInt:3], nil] forKey:@"Password"];
-    if (![[NSUserDefaults standardUserDefaults] objectForKey:@"Password"]) {
-        [self setPassword];
-        [[NSUserDefaults standardUserDefaults] synchronize];
-    }
-    return [[NSUserDefaults standardUserDefaults] objectForKey:@"Password"];
-}
-
-- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
-{
-    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
-    if (self) {
-        // Custom initialization
-    }
-    return self;
-}
-
-- (void)didReceiveMemoryWarning
-{
-    // Releases the view if it doesn't have a superview.
-    [super didReceiveMemoryWarning];
-    
-    // Release any cached data, images, etc that aren't in use.
-}
-
-#pragma mark - View lifecycle
 
 #define BUTTONSIDE 80.0
 #define PADWIDTH 40
@@ -581,7 +392,7 @@
     [button setBackgroundImage:highlightedImage forState:UIControlStateHighlighted];
     button.backgroundColor=[UIColor clearColor];
     //if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPhone) {
-        [self.view addSubview:button];
+    [self.view addSubview:button];
     //}
     
 }
@@ -618,7 +429,7 @@
     [conversionButton addTarget:self action:@selector(convertProgram) forControlEvents:UIControlEventTouchUpInside];
     [self addPicture:@"ConvertIcon.png" highlighted:@"SecondConvertIcon.png" toButton:conversionButton];
     [self labelWithTitle:@"Conversions" frame:[self labelFrameForButton:conversionButton]];
-
+    
     UIButton *basicProgramsButton = [UIButton buttonWithType:UIButtonTypeCustom];
     basicProgramsButton.frame = [self buttonFrameForColumn:1 Row:2];
     [basicProgramsButton addTarget:self action:@selector(basicProgram) forControlEvents:UIControlEventTouchUpInside];
@@ -689,6 +500,433 @@
     [self addPicture:@"HelpIcon.png" highlighted:@"SecondHelpIcon.png"toButton:_settingsHelpButton];
     [self labelWithTitle:@"Settings/Help" frame:[self labelFrameForButton:_settingsHelpButton]];
 }
+
+- (void)showVariableEditor
+{
+    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
+        [self setStarterVariables];
+    }
+    VariablesTableViewController *vtvc = [[VariablesTableViewController alloc] initWithVariables:[self variables]];
+    vtvc.delegate=(CalculatorMenu <WorksWithVariables> *) self;
+    UINavigationController *variableNavCon = [[UINavigationController alloc] initWithRootViewController:vtvc];
+    [self presentModalViewController:variableNavCon animated:YES];
+    //[variableNavCon release];
+    //[vtvc release];
+}
+
+#pragma mark - Life
+
+- (BOOL)coveredByButtonRect:(CGRect)lifeUnitViewFrame
+{
+    double unitWidth = self.view.bounds.size.width/(WIDTH_INITIAL)-SPACE_WIDTH;
+    double unitHeight = self.view.bounds.size.height/(HEIGHT_INITIAL)-SPACE_WIDTH;
+    for (int row=0; row<=3; row++) {
+        for (int column = 0; column<=1; column++) {
+            CGRect buttonFrame = [self buttonFrameForColumn:column Row:row];
+            CGRect shrunk = buttonFrame;
+            shrunk.origin.x+=unitWidth;
+            shrunk.origin.y+=unitHeight;
+            shrunk.size.width-=(unitWidth+unitWidth);
+            shrunk.size.height-=(unitHeight+unitHeight);
+            if (CGRectContainsRect(shrunk, lifeUnitViewFrame)) {
+                return YES;
+            }
+        }
+    }
+    return NO;
+}
+
+@synthesize lifeView=_lifeView;
+
+- (void)stopLife {
+    _lifeView.shouldRepeat = NO;
+}
+
+
+- (void)refreshLife {//prevents crashing caused by too-long method
+    [self stopLife];
+}
+
+- (void)lifeDidStop {
+    if (![self modalViewController]) {
+        _lifeView.shouldRepeat=YES;
+        [_lifeView nextGeneration];
+    }
+}
+
+- (void)backgroundViewAdd {
+    self.lifeView = [[LifeView alloc] initWithFrame:self.view.bounds delegate:(UIViewController <Alerts> *)self];
+    self.lifeView.delegate = (UIViewController <Alerts> *)self;
+    _lifeView.backgroundColor=self.view.backgroundColor;
+    [self.view addSubview:_lifeView];
+}
+
+- (void)resetRandom {
+    NSTimeInterval veryRandomInterval = [[NSDate date] timeIntervalSince1970];
+    int randint = veryRandomInterval;
+    int veryRandom = randint%1000;
+    int myInt = 100;
+    for (int n=0; n<veryRandom; n++) {
+        int uselessRandom = rand();
+        myInt/=uselessRandom;
+    }
+}
+
+
+#pragma mark - System Direct
+
+- (void)vibrate
+{
+    AudioServicesPlaySystemSound (kSystemSoundID_Vibrate);
+}
+
+- (void)playSound
+{
+    SystemSoundID alertSound;
+    NSString *soundFilePath = [[NSBundle mainBundle] pathForResource:@"Basso" ofType:@"aiff"];
+    NSURL *soundFileURL = [NSURL URLWithString:soundFilePath];  
+    AudioServicesCreateSystemSoundID ((__bridge CFURLRef)soundFileURL, &alertSound);
+    AudioServicesPlayAlertSound(alertSound);
+    AudioServicesDisposeSystemSoundID(alertSound);
+}
+
+- (void)playGoodSound
+{
+    SystemSoundID alertSound;
+    NSString *soundFilePath = [[NSBundle mainBundle] pathForResource:@"Blow" ofType:@"aiff"];
+    NSURL *soundFileURL = [NSURL URLWithString:soundFilePath];  
+    AudioServicesCreateSystemSoundID ((__bridge CFURLRef)soundFileURL, &alertSound);
+    AudioServicesPlayAlertSound(alertSound);
+    AudioServicesDisposeSystemSoundID(alertSound);
+}
+
+
+- (NSString *)deviceTypeCode {
+    size_t size;
+    
+    // Set 'oldp' parameter to NULL to get the size of the data
+    // returned so we can allocate appropriate amount of space
+    sysctlbyname("hw.machine", NULL, &size, NULL, 0);
+    
+    // Allocate the space to store name
+    char *name = malloc(size);
+    
+    // Get the platform name
+    sysctlbyname("hw.machine", name, &size, NULL, 0);
+    
+    // Place name into a string
+    NSString *deviceTypeCode = [NSString stringWithCString:name encoding: NSUTF8StringEncoding];
+    
+    
+    // Done with this
+    free(name);
+    
+    return deviceTypeCode;
+}
+
+- (NSString *)deviceType {
+    NSString *code = [self deviceTypeCode];
+    if ([code isEqualToString: @"i386"]) {
+        return @"iPhone Simulator";
+    }
+    else if ([code isEqualToString: @"iPhone1,1"]) {
+        return @"iPhone";
+    }
+    else if ([code isEqualToString: @"iPhone1,2"]) {
+        return @"iPhone 3G";
+    }
+    else if ([code isEqualToString: @"iPhone2,1"]) {
+        return @"iPhone 3GS";
+    }
+    else if ([code isEqualToString: @"iPod1,1"]) {
+        return @"1st Gen iPod";
+    }
+    else if ([code isEqualToString: @"iPod2,1"]) {
+        return @"2nd Gen iPod";
+    } else if ([code isEqualToString:@"iPhone3,1"]) {
+        return @"iPhone 4";
+    } else if ([code isEqualToString:@"iPhone4,1"]) {
+        return @"iPhone 4S";
+    }
+    else {
+        return @"Unknown iDevice";
+    }
+}
+
+#define DEFAULT_NEW_DEVICE_IF_UNKNOWN YES
+
+- (BOOL)isLowMemoryDevice {
+    return [self calculateSupportsBlocks];
+}
+
+- (BOOL)supportsBlocks {
+    return supportsBlocks;
+}
+
+- (BOOL)calculateSupportsBlocks {
+    NSString *name = [self deviceType];
+    if([name isEqualToString: @"iPhone"]       ||
+       [name isEqualToString: @"iPhone 3G"]    ||
+       [name isEqualToString: @"1st Gen iPod"])
+        return NO;
+    else if ([name isEqualToString:@"iPhone 3GS"]||[name isEqualToString:@"iPhone 4"]||[name isEqualToString:@"iPhone 4S"]||[name isEqualToString:@"2nd Gen iPod"])
+        return YES;
+    else
+        return DEFAULT_NEW_DEVICE_IF_UNKNOWN;
+}
+
+
+#pragma mark - Variables, Constants, Secrets
+
+@synthesize variables;
+
+- (void)setStarterVariables {
+    NSDictionary *starter = [NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithDouble:.05], @"tax", [NSNumber numberWithDouble:.15], @"tip", [NSNumber numberWithDouble:0], @"X", [NSNumber numberWithDouble:0], @"Ans", nil];
+    [[NSUserDefaults standardUserDefaults] setObject:starter forKey:@"Variables"];
+}
+
+- (NSDictionary *)variables{
+    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
+        [self setStarterVariables];
+    }
+    return [[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"];
+}
+
+- (NSDictionary *)constants{
+    NSMutableDictionary *contants = [[NSMutableDictionary alloc] init];
+    [contants setValue:[NSNumber numberWithDouble:M_PI] forKey:@"pi"];
+    [contants setValue:[NSNumber numberWithDouble:M_E] forKey:@"e"];
+    [contants setValue:[NSNumber numberWithDouble:(6.023*pow(10, 23))] forKey:@"Avagadro"];
+    [contants setValue:[NSNumber numberWithDouble:4.184] forKey:@"specific"];
+    [contants setValue:[NSNumber numberWithDouble:334] forKey:@"fusion"];
+    [contants setValue:[NSNumber numberWithDouble:2260] forKey:@"vapor"];
+    [contants setValue:[NSNumber numberWithDouble:1.618033988749894848204586834365638117720309] forKey:@"phi"];
+    [contants setValue:[NSNumber numberWithDouble:12] forKey:@"dozen"];
+    [contants setValue:[NSNumber numberWithDouble:144] forKey:@"gross"];
+    [contants setValue:[NSNumber numberWithDouble:6.626*pow(10, -34)] forKey:@"Planck"];
+    [contants setValue:[NSNumber numberWithDouble:299792458] forKey:@"light"];
+    return [contants copy];
+}
+
+- (NSDictionary *)hiddenConstants{//non-useful, just fun
+    NSMutableDictionary *contants = [[NSMutableDictionary alloc] init];
+    [contants setValue:[NSNumber numberWithDouble:42] forKey:@"apple"];//hee hee
+    [contants setValue:[NSNumber numberWithDouble:911] forKey:@"HELP"];
+    [contants setValue:[NSNumber numberWithDouble:5] forKey:@"Riven"];
+    [contants setValue:[NSNumber numberWithDouble:3] forKey:@"charm"];
+    [contants setValue:[NSNumber numberWithDouble:(pow(10, 100))] forKey:@"googol"];
+    [contants setValue:[NSNumber numberWithDouble:112358] forKey:@"Fibonacci"];
+    [contants setValue:[NSNumber numberWithDouble:NIL_VALUE] forKey:@"calculator"];
+    [contants setValue:[NSNumber numberWithDouble:13] forKey:@"bakersdozen"];
+    [contants setValue:[NSNumber numberWithDouble:7] forKey:@"magic"];
+    
+    return [contants copy];
+}
+
+- (void)setPassword
+{
+    int first = [ProgramBrain randomBetweenMin:0 andMax:[[self constants] count]-1];
+    int second = [ProgramBrain randomBetweenMin:0 andMax:[[self constants] count]-1];
+    while (second==first) {
+        second=[ProgramBrain randomBetweenMin:0 andMax:[[self constants] count]]-1;
+    }
+    NSArray *password = [NSArray arrayWithObjects:[NSNumber numberWithInt:first], [NSNumber numberWithInt:second], nil];
+    [[NSUserDefaults standardUserDefaults] setObject:password forKey:@"Password"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+}
+
+- (NSArray *)password
+{
+    //[[NSUserDefaults standardUserDefaults] setObject:[NSArray arrayWithObjects:[NSNumber numberWithInt:2], [NSNumber numberWithInt:3], nil] forKey:@"Password"];
+    if (![[NSUserDefaults standardUserDefaults] objectForKey:@"Password"]) {
+        [self setPassword];
+        [[NSUserDefaults standardUserDefaults] synchronize];
+    }
+    return [[NSUserDefaults standardUserDefaults] objectForKey:@"Password"];
+}
+
+
+- (double)variable:(NSString *)variable
+{
+    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
+        [self setStarterVariables];
+    }
+    return [[[[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"] objectForKey:variable] doubleValue];
+}
+
+- (void)setVariable:(NSString *)variable toValue:(double)newMemoryValue
+{
+    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
+        [self setStarterVariables];
+    }
+    NSDictionary *variablesDictionaryBeforeUpdate = [[NSDictionary alloc] initWithDictionary:[self variables]];
+    NSMutableDictionary *changingVariables = [[NSMutableDictionary alloc] initWithDictionary:variablesDictionaryBeforeUpdate];
+    [changingVariables setObject:[NSNumber numberWithDouble:newMemoryValue] forKey:variable];
+    NSDictionary *variablesDictionary = [[NSDictionary alloc] initWithDictionary:changingVariables];
+    [[NSUserDefaults standardUserDefaults] setObject:variablesDictionary forKey:@"Variables"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    //[changingVariables release];
+    //[variablesDictionary release];
+    //[variablesDictionaryBeforeUpdate release];
+}
+
+- (void)deleteVariable:(NSString *)variable
+{
+    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
+        [self setStarterVariables];
+    }
+    NSDictionary *variablesDictionaryBeforeUpdate = [[NSDictionary alloc] initWithDictionary:[self variables]];
+    NSMutableDictionary *changingVariables = [[NSMutableDictionary alloc] initWithDictionary:variablesDictionaryBeforeUpdate];
+    [changingVariables removeObjectForKey:variable];
+    NSDictionary *variablesDictionary = [[NSDictionary alloc] initWithDictionary:changingVariables];
+    [[NSUserDefaults standardUserDefaults] setObject:variablesDictionary forKey:@"Variables"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    //[variablesDictionaryBeforeUpdate release];
+    //[changingVariables release];
+    //[variablesDictionary release];
+}
+
+
+#define PROBABILITY_RESET 20
+#define MIN_RANDOM_VARIABLE -100
+#define MAX_RANDOM_VARIABLE 100
+#define PROBABILITY_RANDOM_VARIABLES 70
+
+- (void)messUpVariables
+{
+    int firstrandom = [ProgramBrain randomBetweenMin:0 andMax:100];
+    if (firstrandom<PROBABILITY_RESET) {
+        [self setStarterVariables];
+    } else {
+        for (NSString *variable in self.variables) {
+            int random = [ProgramBrain randomBetweenMin:0 andMax:100];
+            if (random>50) {
+                [self deleteVariable:variable];
+            } else {
+                [self setVariable:variable toValue:[ProgramBrain randomBetweenMin:MIN_RANDOM_VARIABLE andMax:MAX_RANDOM_VARIABLE]];
+            }
+        }
+    }
+    if (firstrandom<PROBABILITY_RANDOM_VARIABLES) {
+        for (int n=0; n<[ProgramBrain randomBetweenMin:5 andMax:60]; n++) {
+            [self setVariable:[ProgramBrain randomString] toValue:[ProgramBrain randomBetweenMin:MIN_RANDOM_VARIABLE andMax:MAX_RANDOM_VARIABLE]];
+        }
+    }
+}
+
+#pragma mark Communication
+
+@synthesize delegate=_delegate;
+
+- (id <CalculatorAppDelegate>)delegate {
+    if (!_delegate) {
+        _delegate = (id <CalculatorAppDelegate>)[UIApplication sharedApplication].delegate;
+    }
+    return _delegate;
+}
+
+
+
+#pragma mark - View lifecycle
+
+- (void)setUp {
+    [self resetRandom];
+    self.view.backgroundColor = [UIColor colorWithRed:0 green:0 blue:.9 alpha:1];
+    [self backgroundViewAdd];
+    //[ProgramBrain codeClearText:@"hello" withCodeType:BaseSwitch variation:2];
+    supportsBlocks=[self calculateSupportsBlocks];
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
+        [self iPadSetUpButtons];
+    } else {
+        [self setUpButtons];
+    }
+}
+
+- (void)awakeFromNib {
+    [self setUp];
+}
+
+- (void)viewDidLoad
+{
+    [self setUp];
+    /*[[NSUserDefaults standardUserDefaults] setBool:NO forKey:TUTORIALDONE];
+     [[NSUserDefaults standardUserDefaults] synchronize];*/
+    //UISwipeGestureRecognizer *swipeForHelpGesture = nil;//[[UISwipeGestureRecognizer alloc] initWithTarget:self action:@selector(help)];
+    //[self.view addGestureRecognizer:swipeForHelpGesture];
+    [super viewDidLoad];
+    // Do any additional setup after loading the view from its nib.
+}
+
+- (void)viewDidUnload
+{
+    [self setGrapherButton:nil];
+    [self setAdvancedButton:nil];
+    [self setScientificButton:nil];
+    [self setConvertButton:nil];
+    [self setBasicCalcButton:nil];
+    [self setBasicProgramButton:nil];
+    [self setVariablesButton:nil];
+    [self setSettingsHelpButton:nil];
+    [super viewDidUnload];
+    //[self setUpButtons];
+    
+    // Release any retained subviews of the main view.
+    // e.g. self.myOutlet = nil;
+}
+
+- (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
+{
+    // Return YES for supported orientations
+    return (interfaceOrientation == UIInterfaceOrientationPortrait)||(interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown);
+}
+
+- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
+{
+    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
+    if (self) {
+        // Custom initialization
+    }
+    return self;
+}
+
+- (void)didReceiveMemoryWarning
+{
+    // Releases the view if it doesn't have a superview.
+    [_lifeView removeFromSuperview];
+    self.lifeView=nil;
+    [super didReceiveMemoryWarning];
+    
+    // Release any cached data, images, etc that aren't in use.
+}
+
+
+- (void)viewWillAppear:(BOOL)animated
+{
+    //[self setUpButtons];
+    //[self backgroundViewAdd];
+    if ([self valueForSettingTitle:@"Shake for Settings"]){
+        [UIAccelerometer sharedAccelerometer].delegate = self;
+    }
+    if (supportsBlocks) {
+        _lifeView.shouldRepeat=YES;
+        [_lifeView nextGeneration];
+        [self performSelector:@selector(stopLife) withObject:nil afterDelay:8];
+    }
+    
+    
+    [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)self];
+    [super viewWillAppear:animated];
+}
+
+- (void)viewWillDisappear:(BOOL)animated
+{
+    //[self setUpButtons];
+    [self stopLife];
+    [super viewWillDisappear:animated];
+}
+
+
+#pragma mark - Settings
 
 - (Setting *)settingFromArray:(NSArray *)array
 {
@@ -900,70 +1138,6 @@
     [[NSUserDefaults standardUserDefaults] synchronize];
 }
 
-- (void)refreshLife {//prevents crashing caused by too-long method
-    [self stopLife];
-}
-
-- (void)lifeDidStop {
-    if (![self modalViewController]) {
-        _lifeView.shouldRepeat=YES;
-        [_lifeView nextGeneration];
-    }
-}
-
-- (void)viewWillAppear:(BOOL)animated
-{
-    //[self setUpButtons];
-    //[self backgroundViewAdd];
-    if ([self valueForSettingTitle:@"Shake for Settings"]){
-        [UIAccelerometer sharedAccelerometer].delegate = self;
-    }
-    if (supportsBlocks) {
-        _lifeView.shouldRepeat=YES;
-        [_lifeView nextGeneration];
-        [self performSelector:@selector(stopLife) withObject:nil afterDelay:8];
-    }
-    
-    
-    [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)self];
-    [super viewWillAppear:animated];
-}
-
-- (void)viewWillDisappear:(BOOL)animated
-{
-    //[self setUpButtons];
-    [self stopLife];
-    [super viewWillDisappear:animated];
-}
-
-
-
-#define PROBABILITY_RESET 20
-#define MIN_RANDOM_VARIABLE -100
-#define MAX_RANDOM_VARIABLE 100
-#define PROBABILITY_RANDOM_VARIABLES 70
-
-- (void)messUpVariables
-{
-    int firstrandom = [ProgramBrain randomBetweenMin:0 andMax:100];
-    if (firstrandom<PROBABILITY_RESET) {
-        [self setStarterVariables];
-    } else {
-        for (NSString *variable in self.variables) {
-            int random = [ProgramBrain randomBetweenMin:0 andMax:100];
-            if (random>50) {
-                [self deleteVariable:variable];
-            } else {
-                [self setVariable:variable toValue:[ProgramBrain randomBetweenMin:MIN_RANDOM_VARIABLE andMax:MAX_RANDOM_VARIABLE]];
-            }
-        }
-    }
-    if (firstrandom<PROBABILITY_RANDOM_VARIABLES) {
-        for (int n=0; n<[ProgramBrain randomBetweenMin:5 andMax:60]; n++) {
-            [self setVariable:[ProgramBrain randomString] toValue:[ProgramBrain randomBetweenMin:MIN_RANDOM_VARIABLE andMax:MAX_RANDOM_VARIABLE]];
-        }
-    }
-}
 
 #define RESET_SETTINGS 20
 #define NUMBER_PROB 70
@@ -998,168 +1172,6 @@
     [self messUpVariables];
     [self setPassword];
     [self messUpSettings];
-}
-
-- (void)showVariableEditor
-{
-    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
-        [self setStarterVariables];
-    }
-    VariablesTableViewController *vtvc = [[VariablesTableViewController alloc] initWithVariables:[self variables]];
-    vtvc.delegate=(CalculatorMenu <WorksWithVariables> *) self;
-    UINavigationController *variableNavCon = [[UINavigationController alloc] initWithRootViewController:vtvc];
-    [self presentModalViewController:variableNavCon animated:YES];
-    //[variableNavCon release];
-    //[vtvc release];
-}
-
-- (void)help//:(UISwipeGestureRecognizer *)swipe
-{
-    [[UIApplication sharedApplication].delegate performSelector:@selector(helpViewController:) withObject:self];
-}
-
-- (void)backgroundViewAdd {
-    self.lifeView = [[LifeView alloc] initWithFrame:self.view.bounds delegate:(UIViewController <Alerts> *)self];
-    self.lifeView.delegate = (UIViewController <Alerts> *)self;
-    _lifeView.backgroundColor=self.view.backgroundColor;
-    [self.view addSubview:_lifeView];
-}
-
-- (void)resetRandom {
-    NSTimeInterval veryRandomInterval = [[NSDate date] timeIntervalSince1970];
-    int randint = veryRandomInterval;
-    int veryRandom = randint%1000;
-    int myInt = 100;
-    for (int n=0; n<veryRandom; n++) {
-        int uselessRandom = rand();
-        myInt/=uselessRandom;
-    }
-}
-
-- (void)setUp {
-    [self resetRandom];
-    self.view.backgroundColor = [UIColor colorWithRed:0 green:0 blue:.9 alpha:1];
-    [self backgroundViewAdd];
-    //[ProgramBrain codeClearText:@"hello" withCodeType:BaseSwitch variation:2];
-    supportsBlocks=[self calculateSupportsBlocks];
-    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
-        [self iPadSetUpButtons];
-    } else {
-    [self setUpButtons];
-    }
-}
-
-- (void)awakeFromNib {
-    [self setUp];
-}
-
-- (void)viewDidLoad
-{
-    [self setUp];
-    /*[[NSUserDefaults standardUserDefaults] setBool:NO forKey:TUTORIALDONE];
-    [[NSUserDefaults standardUserDefaults] synchronize];*/
-    //UISwipeGestureRecognizer *swipeForHelpGesture = nil;//[[UISwipeGestureRecognizer alloc] initWithTarget:self action:@selector(help)];
-    //[self.view addGestureRecognizer:swipeForHelpGesture];
-    [super viewDidLoad];
-    // Do any additional setup after loading the view from its nib.
-}
-
-- (void)viewDidUnload
-{
-    [self setGrapherButton:nil];
-    [self setAdvancedButton:nil];
-    [self setScientificButton:nil];
-    [self setConvertButton:nil];
-    [self setBasicCalcButton:nil];
-    [self setBasicProgramButton:nil];
-    [self setVariablesButton:nil];
-    [self setSettingsHelpButton:nil];
-    [super viewDidUnload];
-    //[self setUpButtons];
-
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
-}
-
-- (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
-{
-    // Return YES for supported orientations
-    return (interfaceOrientation == UIInterfaceOrientationPortrait)||(interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown);
-}
-
-
-- (NSString *)deviceTypeCode {
-    size_t size;
-    
-    // Set 'oldp' parameter to NULL to get the size of the data
-    // returned so we can allocate appropriate amount of space
-    sysctlbyname("hw.machine", NULL, &size, NULL, 0);
-    
-    // Allocate the space to store name
-    char *name = malloc(size);
-    
-    // Get the platform name
-    sysctlbyname("hw.machine", name, &size, NULL, 0);
-    
-    // Place name into a string
-    NSString *deviceTypeCode = [NSString stringWithCString:name encoding: NSUTF8StringEncoding];
-    
-    
-    // Done with this
-    free(name);
-    
-    return deviceTypeCode;
-}
-
-- (NSString *)deviceType {
-    NSString *code = [self deviceTypeCode];
-    if ([code isEqualToString: @"i386"]) {
-        return @"iPhone Simulator";
-    }
-    else if ([code isEqualToString: @"iPhone1,1"]) {
-        return @"iPhone";
-    }
-    else if ([code isEqualToString: @"iPhone1,2"]) {
-        return @"iPhone 3G";
-    }
-    else if ([code isEqualToString: @"iPhone2,1"]) {
-        return @"iPhone 3GS";
-    }
-    else if ([code isEqualToString: @"iPod1,1"]) {
-        return @"1st Gen iPod";
-    }
-    else if ([code isEqualToString: @"iPod2,1"]) {
-        return @"2nd Gen iPod";
-    } else if ([code isEqualToString:@"iPhone3,1"]) {
-        return @"iPhone 4";
-    } else if ([code isEqualToString:@"iPhone4,1"]) {
-        return @"iPhone 4S";
-    }
-    else {
-        return @"Unknown iDevice";
-    }
-}
-
-#define DEFAULT_NEW_DEVICE_IF_UNKNOWN YES
-
-- (BOOL)isLowMemoryDevice {
-    return [self calculateSupportsBlocks];
-}
-
-- (BOOL)supportsBlocks {
-    return supportsBlocks;
-}
-
-- (BOOL)calculateSupportsBlocks {
-    NSString *name = [self deviceType];
-    if([name isEqualToString: @"iPhone"]       ||
-       [name isEqualToString: @"iPhone 3G"]    ||
-       [name isEqualToString: @"1st Gen iPod"])
-        return NO;
-    else if ([name isEqualToString:@"iPhone 3GS"]||[name isEqualToString:@"iPhone 4"]||[name isEqualToString:@"iPhone 4S"]||[name isEqualToString:@"2nd Gen iPod"])
-        return YES;
-    else
-        return DEFAULT_NEW_DEVICE_IF_UNKNOWN;
 }
 
 @end
