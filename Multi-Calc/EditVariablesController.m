@@ -11,37 +11,6 @@
 
 @implementation EditVariablesController
 
-/*#define TUTORIALDONE @"VariableEditTutorialDone"
-
-- (UIView *)tutorialView
-{
-    UIView *tutorialView = nil;
-    
-    if (![[NSUserDefaults standardUserDefaults] valueForKey:TUTORIALDONE]) {
-        
-        CGRect rect = self.view.bounds;
-        rect.origin.x+=10;
-        rect.origin.y+=10;
-        rect.size.width-=20;
-        rect.size.height-=20;
-        tutorialView = [[UIView alloc] initWithFrame:rect];
-        rect.origin.x+=5;
-        rect.origin.y+=5;
-        rect.size.width-=10;
-        rect.size.height-=10;
-        
-        UITextView *textView = [[UITextView alloc] initWithFrame:rect];
-        textView.text = @"This is the menu. It is organized with generic calculators on top, organised by complexity, and specialized programs below, also organized by complexity. Tap to access a calculator.";
-        tutorialView.backgroundColor = [UIColor colorWithWhite:1 alpha:.4];
-        
-        [tutorialView addSubview:textView];
-        
-    }
-    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:TUTORIALDONE];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-    
-    return tutorialView;
-}*/
 
 - (BOOL)textFieldShouldBeginEditing:(UITextField *)textField
 {
@@ -100,29 +69,22 @@
 @synthesize oldVariable;
 @synthesize oldValue;
 
-
-
-
 @synthesize delegate;
-
-- (void)dealloc
-{/*
-    [variableName release];
-    [variableValue release];
-    [super dealloc];*/
-}
-
 
 
 // Implement viewDidLoad to do additional setup after loading the view, typically from a nib.
 - (void)viewDidLoad
 {
+    double multiplier = 1;
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
+        multiplier=3;
+    }
     self.title = @"Edit";
     self.view.backgroundColor=[UIColor blueColor];
-    self.variableName = [[UITextField alloc] initWithFrame:CGRectMake(100, 60, 200, 30)];
+    self.variableName = [[UITextField alloc] initWithFrame:CGRectMake(100, 60*multiplier, 200*multiplier, 30*multiplier)];
     self.variableName.delegate=self;
     self.variableName.borderStyle=UITextBorderStyleRoundedRect;
-    self.variableValue = [[UITextField alloc] initWithFrame:CGRectMake(100, 100, 200, 30)];
+    self.variableValue = [[UITextField alloc] initWithFrame:CGRectMake(100, 100*multiplier, 200*multiplier, 30*multiplier)];
     self.variableValue.delegate=self;
     self.variableName.placeholder=@"Name";
     self.variableName.text = self.oldVariable;
@@ -134,8 +96,9 @@
     UIBarButtonItem *button = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(finished)];
     self.navigationItem.rightBarButtonItem=button;
     //[button release];
-    UILabel *name = [[UILabel alloc] initWithFrame:CGRectMake(10, 60, 100, 30)];
-    UILabel *value = [[UILabel alloc] initWithFrame:CGRectMake(10, 100, 100, 30)];
+    
+    UILabel *name = [[UILabel alloc] initWithFrame:CGRectMake(10*multiplier, 60*multiplier, 100*multiplier, 30*multiplier)];
+    UILabel *value = [[UILabel alloc] initWithFrame:CGRectMake(10*multiplier, 100*multiplier, 100*multiplier, 30*multiplier)];
     name.text=@"Variable:";
     value.text=@"Value:";
     name.backgroundColor=[UIColor clearColor];
@@ -144,10 +107,10 @@
     value.textColor=[UIColor whiteColor];
     [self.view addSubview:name];
     [self.view addSubview:value];
-    UILabel *title = [[UILabel alloc] initWithFrame:CGRectMake(40, 10, 200, 40)];
+    UILabel *title = [[UILabel alloc] initWithFrame:CGRectMake(40*multiplier, 10*multiplier, 200*multiplier, 40*multiplier)];
     title.backgroundColor=[UIColor clearColor];
     title.textColor=[UIColor whiteColor];
-    title.font=[UIFont fontWithName:@"Courier" size:30];
+    title.font=[UIFont fontWithName:@"Courier" size:30*multiplier];
     title.text=@"Variable";
     title.textAlignment=UITextAlignmentCenter;
     [self.view addSubview:title];

@@ -88,13 +88,32 @@
         variables.variableDictionary=[self variables];
         variables.delegate=(id <WorksWithVariables>)self;
         [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)variables];
-    } else if ([segue.identifier isEqualToString:@"Conversion"]) {
+    } else if ([segue.identifier isEqualToString:@"Convert"]) {
         UINavigationController *nav = segue.destinationViewController;
-        ProgramList *list = [[nav viewControllers] objectAtIndex:0];
+        nav.navigationBar.barStyle = UIBarStyleBlackTranslucent;
+        ProgramList *list = [[nav viewControllers] lastObject];
         [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)list];
         list.delegate = (id <MenuProtocol>)self;
         list.basic=YES;
         list.conversions=YES;
+    } else if ([segue.identifier isEqualToString:@"Advanced"]) {
+        UINavigationController *navcon = segue.destinationViewController;
+        ProgramList *list = [[navcon viewControllers] lastObject];
+        navcon.navigationBar.barStyle = UIBarStyleBlackTranslucent;
+        [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)list];
+        list.delegate = (id <MenuProtocol>)self;
+        list.basic=NO;
+        list.conversions=NO;
+    } else if ([segue.identifier isEqualToString:@"BasicProgram"]) {
+        UINavigationController *navcon = segue.destinationViewController;
+        ProgramList *list = [[navcon viewControllers] lastObject];
+        navcon.navigationBar.barStyle=UIBarStyleDefault;
+        [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)list];
+        list.delegate = (id <MenuProtocol>)self;
+        list.basic = YES;
+        list.conversions=NO;
+    } else {
+        NSLog(@"Segue Identifier Unrecognized");
     }
 }
 
