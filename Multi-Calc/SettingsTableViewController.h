@@ -14,7 +14,9 @@
 
 
 
-@interface SettingsTableViewController : UITableViewController
+
+
+@interface SettingsTableViewController : UITableViewController //<UISplitViewControllerDelegate>
 
 @property (assign) id <ProgramBrainDelegateProtocol> delegate;
 @property (assign) UIViewController *returnTo;

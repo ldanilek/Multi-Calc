@@ -164,6 +164,7 @@
 
 - (void)changeScrollView
 {
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) return;
     CGRect newFrame = self.scrollView.frame;
     if (self.navigationController.navigationBar.barStyle==UIBarStyleDefault) {
         if ([self landscape]) {
@@ -1122,13 +1123,17 @@
 - (void)checkSameInputsOutputs {
     if ([self sameInputsOutputs]&&![self.programBrain isKindOfClass:[PythagoreanBrain class]]&&[self.programBrain onlyOneInput]) {
         onlyInputs=YES;
+        double multiplier = 1;
+        if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
+            multiplier=2.5;
+        }
         //self.viewToScroll.bounds=CGRectMake(0, 0, 400, self.viewToScroll.bounds.size.height);
         //double width=(self.scrollView.bounds.size.width/2)-40;
         for (UILabel *inputTitle in [self inputTitles]) {
-            inputTitle.frame=CGRectMake(INPUT_TITLE_X, inputTitle.frame.origin.y, INPUT_WIDTH_CONVERT, inputTitle.frame.size.height);
+            inputTitle.frame=CGRectMake(INPUT_TITLE_X*multiplier, inputTitle.frame.origin.y, INPUT_WIDTH_CONVERT*multiplier, inputTitle.frame.size.height);
         }
         for (UITextField *input in [self inputs]) {
-            input.frame=CGRectMake(INPUT_TITLE_X+self.inputTitle1.frame.size.width+7, input.frame.origin.y, 130, input.frame.size.height);
+            input.frame=CGRectMake(INPUT_TITLE_X+self.inputTitle1.frame.size.width+27, input.frame.origin.y, 130*multiplier, input.frame.size.height);
         }
         for (UILabel *output in [self outputLabels]) {
             output.textColor=[UIColor clearColor];

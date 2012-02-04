@@ -55,6 +55,13 @@ static int factorial(unsigned int n)
 
 #define NIL_VALUE 12374218.75
 #define NEGATIVE @"@%!"
+/*
+@protocol SplitViewBarButtonItemPresenterProtocol <NSObject>
+
+@property (nonatomic, strong) UIBarButtonItem *splitViewBarButtonItem;
+
+@end
+ */
 
 @protocol CalculatorAppDelegate;
 @protocol MenuProtocol;

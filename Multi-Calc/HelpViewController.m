@@ -70,38 +70,7 @@
     
     return webView;
 }
-/*
-#define TUTORIALDONE @"HelpTutorialDone"
 
-- (UIView *)tutorialView
-{
-    UIView *tutorialView = nil;
-    
-    if (![[NSUserDefaults standardUserDefaults] valueForKey:TUTORIALDONE]) {
-        
-        CGRect rect = self.view.bounds;
-        rect.origin.x+=10;
-        rect.origin.y+=10;
-        rect.size.width-=20;
-        rect.size.height-=20;
-        tutorialView = [[UIView alloc] initWithFrame:rect];
-        rect.origin.x+=5;
-        rect.origin.y+=5;
-        rect.size.width-=10;
-        rect.size.height-=10;
-        
-        UITextView *textView = [[UITextView alloc] initWithFrame:rect];
-        textView.text = @"This is the menu. It is organized with generic calculators on top, organised by complexity, and specialized programs below, also organized by complexity. Tap to access a calculator.";
-        tutorialView.backgroundColor = [UIColor colorWithWhite:1 alpha:.4];
-        
-        [tutorialView addSubview:textView];
-        
-    }
-    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:TUTORIALDONE];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-    
-    return tutorialView;
-}*/
 
 - (void)viewDidLoad
 {

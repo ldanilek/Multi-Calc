@@ -71,6 +71,6 @@ static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* curren
 - (BOOL)supportsBlocks;
 - (BOOL)calculateSupportsBlocks;
 
-- (void)resetRandom
+- (void)resetRandom;
 
 @end

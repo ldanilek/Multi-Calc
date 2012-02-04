@@ -12,6 +12,8 @@
 
 @implementation SettingsEditTable
 
+//@synthesize splitViewBarButtonItem=_splitViewBarButtonItem;
+
 #pragma mark - For Sorting through self.sections
 
 

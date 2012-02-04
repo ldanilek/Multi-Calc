@@ -8,10 +8,53 @@
 
 #import "SettingsTableViewController.h"
 #import "SettingsEditTable.h"
+#import "HelpViewController.h"
 
 #define GRAPH_VIEW_NAME @"Display of Data"
 
 @implementation SettingsTableViewController
+
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
+    if ([segue.identifier isEqualToString:@"HELP"]) {
+        UINavigationController *navcon = segue.destinationViewController;
+        HelpViewController *helpViewController = [navcon.viewControllers lastObject];
+        helpViewController.delegate=(UIViewController <HelpDelegateProtocol> *)self;
+    }
+}
+/*
+- (id <SplitViewBarButtonItemPresenterProtocol>)splitViewBarButtonItemPresenter {
+    id detailVC = [self.splitViewController.viewControllers lastObject];
+    if (![detailVC conformsToProtocol:@protocol(SplitViewBarButtonItemPresenterProtocol)]) {
+        detailVC=nil;
+    }
+    return detailVC;
+}
+
+- (void)awakeFromNib {
+    [super awakeFromNib];
+    self.splitViewController.delegate = self;
+}
+
+- (BOOL)splitViewController:(UISplitViewController *)svc 
+   shouldHideViewController:(UIViewController *)vc 
+              inOrientation:(UIInterfaceOrientation)orientation
+{
+    return NO;
+}
+//not called
+- (void)splitViewController:(UISplitViewController *)svc 
+     willHideViewController:(UIViewController *)aViewController 
+          withBarButtonItem:(UIBarButtonItem *)barButtonItem 
+       forPopoverController:(UIPopoverController *)pc {
+    barButtonItem.title = self.title;
+    [self splitViewBarButtonItemPresenter].splitViewBarButtonItem = barButtonItem;
+}
+
+- (void)splitViewController:(UISplitViewController *)svc
+     willShowViewController:(UIViewController *)aViewController 
+  invalidatingBarButtonItem:(UIBarButtonItem *)barButtonItem {
+    [self splitViewBarButtonItemPresenter].splitViewBarButtonItem = nil;
+}*/
 
 @synthesize returnTo;
 
@@ -106,8 +149,10 @@
 {
     UIBarButtonItem *backButton = [[UIBarButtonItem alloc] initWithTitle:@"Back" style:UIBarButtonItemStyleBordered target:self.returnTo action:@selector(dismissModalViewControllerAnimated:)];
     self.navigationItem.leftBarButtonItem = backButton;
-    UIBarButtonItem *helpButton = [[UIBarButtonItem alloc] initWithTitle:@"Help" style:UIBarButtonItemStyleBordered target:self action:@selector(help)];
-    self.navigationItem.rightBarButtonItem = helpButton;
+    if (UIUserInterfaceIdiomPhone==UI_USER_INTERFACE_IDIOM()) {
+        UIBarButtonItem *helpButton = [[UIBarButtonItem alloc] initWithTitle:@"Help" style:UIBarButtonItemStyleBordered target:self action:@selector(help)];
+        self.navigationItem.rightBarButtonItem = helpButton;
+    }
     //[helpButton release];
     self.navigationController.navigationBar.barStyle = UIBarStyleBlackTranslucent;
     //[backButton release];

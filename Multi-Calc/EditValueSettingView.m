@@ -90,7 +90,11 @@
     UIBarButtonItem *doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(done)];
     self.navigationItem.rightBarButtonItem = doneButton;
     //[doneButton release];
-    field=[[UITextField alloc] initWithFrame:CGRectMake(25, 40, 275, 30)];
+    double multiplier = 1;
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
+        multiplier=2.5;
+    }
+    field=[[UITextField alloc] initWithFrame:CGRectMake(25, 40, 275*multiplier, 30)];
     field.autoresizingMask=UIViewAutoresizingFlexibleWidth;
     field.delegate=self;
     field.backgroundColor=[UIColor whiteColor];

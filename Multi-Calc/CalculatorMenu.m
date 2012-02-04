@@ -114,8 +114,16 @@
         list.delegate = (id <MenuProtocol>)self;
         list.basic = YES;
         list.conversions=NO;
-    } else if ([segue.identifier isEqualToString:@"Settings"]) {
-        
+    }/* else if ([segue.identifier isEqualToString:@"Settings"]) {
+        UISplitViewController *splitView = segue.destinationViewController;
+        UINavigationController *masterNavigationController = [splitView.viewControllers objectAtIndex:0];
+        SettingsTableViewController *settingsTableViewController = [[masterNavigationController viewControllers] lastObject];
+        settingsTableViewController.delegate=(CalculatorMenu <ProgramBrainDelegateProtocol> *) self;
+      *///discovered that splitViewControllers can't be presented modally.
+    else if ([segue.identifier isEqualToString:@"Settings"]) {
+        UINavigationController *navigation = segue.destinationViewController;
+        SettingsTableViewController *settings = [[navigation viewControllers] lastObject];
+        settings.delegate = (CalculatorMenu <ProgramBrainDelegateProtocol> *)self;
     } else {
         NSLog(@"Segue Identifier Unrecognized");
     }
@@ -211,6 +219,14 @@
     [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)bvc];
     bvc.delegate = (CalculatorMenu <BasicCalculatorDelegateProtocol> *) self;
     [self presentModalViewController:bvc animated:YES];
+}
+
+- (void)settings
+{
+    SettingsTableViewController *svc = [[SettingsTableViewController alloc] init];
+    svc.delegate=(CalculatorMenu <ProgramBrainDelegateProtocol> *) self;
+    UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:svc];
+    [self presentModalViewController:nav animated:YES];
 }
 
 
@@ -1123,13 +1139,7 @@
     return [self settingForTitle:settingTitle].value;
 }
             
-- (void)settings
-{
-    SettingsTableViewController *svc = [[SettingsTableViewController alloc] init];
-    svc.delegate=(CalculatorMenu <ProgramBrainDelegateProtocol> *) self;
-    UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:svc];
-    [self presentModalViewController:nav animated:YES];
-}
+
 
 - (void)setSetting:(Setting *)setting {
     NSString *name =setting.name;
