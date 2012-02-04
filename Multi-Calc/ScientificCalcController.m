@@ -133,7 +133,7 @@
 - (NSSet *)operationsWhichNeedArgumentBefore
 {
     if (!operationsWhichNeedArgumentBefore) {
-        operationsWhichNeedArgumentBefore=[[NSSet alloc] initWithObjects:@"=", @"+", @"×", @"÷", @"^", @")", @"²", @"→", nil];
+        operationsWhichNeedArgumentBefore=[[NSSet alloc] initWithObjects:@"=", @"+", @"×", @"÷", @"^", @")", @"²", @"→", @"-", nil];
     }
     return operationsWhichNeedArgumentBefore;
 }
