@@ -36,7 +36,6 @@
 
 @property BOOL basic;
 @property BOOL convert;
-@property BOOL scrollViewIsShort;
 @property BOOL keyboardOnScreen;
 
 - (NSArray *)inputTitles;

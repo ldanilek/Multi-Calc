@@ -9,15 +9,15 @@
 #import "SettingsTableViewController.h"
 #import "SettingsEditTable.h"
 #import "HelpViewController.h"
+#import "MathTableViewController.h"
 
-#define GRAPH_VIEW_NAME @"Display of Data"
+#define GRAPH_VIEW_NAME @"Data"
 
 @implementation SettingsTableViewController
 
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
-    if ([segue.identifier isEqualToString:@"HELP"]) {
-        UINavigationController *navcon = segue.destinationViewController;
-        HelpViewController *helpViewController = [navcon.viewControllers lastObject];
+    if ([segue.identifier isEqualToString:@"App Help"]) {
+        HelpViewController *helpViewController = segue.destinationViewController;
         helpViewController.delegate=(UIViewController <HelpDelegateProtocol> *)self;
     }
 }
@@ -106,7 +106,7 @@
     NSArray *system = [NSArray arrayWithObjects: @"System", @"Units", @"Variables", nil];
     NSArray *graph = [NSArray arrayWithObjects:@"Display", GRAPH_VIEW_NAME, @"Y =", nil];
     NSArray *tableArray = [NSArray arrayWithObjects:@"View", @"Data", nil];
-    NSArray *programs = [NSArray arrayWithObjects:@"Basic", @"Conversion", @"Advanced", nil];
+    NSArray *programs = [NSArray arrayWithObjects:@"Basic", @"Advanced", nil];
     NSArray *sectionArray = [NSArray arrayWithObjects:system, graph, tableArray, programs, nil];
     return sectionArray;
 }
@@ -141,7 +141,10 @@
 
 
 
-
+- (void)mathReference {
+    MathTableViewController *tablevc = [[MathTableViewController alloc] init];
+    [self.navigationController pushViewController:tablevc animated:YES];
+}
 
 #pragma mark - View lifecycle
 
@@ -150,8 +153,13 @@
     UIBarButtonItem *backButton = [[UIBarButtonItem alloc] initWithTitle:@"Back" style:UIBarButtonItemStyleBordered target:self.returnTo action:@selector(dismissModalViewControllerAnimated:)];
     self.navigationItem.leftBarButtonItem = backButton;
     if (UIUserInterfaceIdiomPhone==UI_USER_INTERFACE_IDIOM()) {
-        UIBarButtonItem *helpButton = [[UIBarButtonItem alloc] initWithTitle:@"Help" style:UIBarButtonItemStyleBordered target:self action:@selector(help)];
+        UIBarButtonItem *helpButton = [[UIBarButtonItem alloc] initWithTitle:@"Reference" style:UIBarButtonItemStyleBordered target:self action:@selector(mathReference)];
         self.navigationItem.rightBarButtonItem = helpButton;
+        UIBarButtonItem *flexible = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil];
+        UIBarButtonItem *help = [[UIBarButtonItem alloc] initWithTitle:@"Multi-Calc Help" style:UIBarButtonItemStyleBordered target:self action:@selector(help)];
+        self.toolbarItems = [NSArray arrayWithObjects:flexible, help, nil];
+        
+        self.navigationController.toolbar.barStyle=UIBarStyleBlackTranslucent;
     }
     //[helpButton release];
     self.navigationController.navigationBar.barStyle = UIBarStyleBlackTranslucent;
@@ -176,6 +184,7 @@
 - (void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
+    self.navigationController.toolbarHidden=NO;
 }
 
 - (void)viewDidAppear:(BOOL)animated
@@ -305,14 +314,15 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    NSString *cellTitle = [[[self sectionArray] objectAtIndex:indexPath.section] objectAtIndex:indexPath.row];
-        
+    NSString *cellTitle = [[[tableView cellForRowAtIndexPath:indexPath] textLabel] text];
     [self.navigationController pushViewController:[self settingChangerForTitle:cellTitle] animated:YES];
+        
+    
     
     
     // Navigation logic may go here. Create and push another view controller.
     /*
-     <#DetailViewController#> *detailViewController = [[<#DetailViewController#> alloc] initWithNibName:@"<#Nib name#>" bundle:nil];
+     ] *detailViewController = [[<#DetailViewController#> alloc] initWithNibName:@"<#Nib name#>" bundle:nil];
      // ...
      // Pass the selected object to the new view controller.
      [self.navigationController pushViewController:detailViewController animated:YES];

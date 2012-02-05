@@ -9,26 +9,40 @@
 #import "ProgramViewController.h"
 #import <AudioToolbox/AudioToolbox.h>
 
+@interface ProgramViewController()
+
+- (void)resetFrames;
+
+@end
+
 
 @implementation ProgramViewController
+
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+    [self resetFrames];
+}
 
 
 - (CGRect)formulaFrameIPad:(BOOL)iPad keyboardUp:(BOOL)keyboard portrait:(BOOL)portrait
 {
     CGRect final = self.formulaDisplay.frame;
     final.origin.x = 10;
+    if (portrait) {
+        final.size.width=[[UIScreen mainScreen] bounds].size.width-20;
+    } else {
+        final.size.width=[[UIScreen mainScreen] bounds].size.height-20;
+    }
     if (iPad) {
         if (portrait) {
-            final.size.width=[[UIScreen mainScreen] bounds].size.width-20;
-            final.size.height=300;
+            final.size.height=400;
             if (keyboard) {
                 final.origin.y=800;
             } else {
                 final.origin.y=600;
             }
-        } else {
-            final.size.width=[[UIScreen mainScreen] bounds].size.height-20;
-            final.size.height=200;
+        } else {;
+            final.size.height=300;
             if (keyboard) {
                 final.origin.y=600;
             } else {
@@ -37,15 +51,13 @@
         }
     } else {//phone
         if (portrait) {
-            final.size.width=300;
             final.size.height=180;
             if (keyboard) {
                 final.origin.y = 300;
             } else {
                 final.origin.y = 255;
             }
-        } else {
-            final.size.width=[[UIScreen mainScreen] bounds].size.height-20;
+        } else {;
             final.size.height=100;
             if (keyboard) {
                 final.origin.y=200;
@@ -57,40 +69,60 @@
     return final;
 }
 #warning SCROLLVIEWFRAME
-- (CGRect)scrollViewFrameIPad:(BOOL)iPad keyboardUp:(BOOL)keyboard portrait:(BOOL)portrait
+- (CGRect)scrollViewFrameIPad:(BOOL)iPad keyboardUp:(BOOL)keyboard portrait:(BOOL)portrait navigationBarWhite:(BOOL)white
 {
-    CGRect final = self.formulaDisplay.frame;
+    CGRect final = self.scrollView.frame;
     final.origin.x = 0;
-    if (iPad) {
+    if (portrait) {
+        final.size.width=[[UIScreen mainScreen] bounds].size.width;
+    } else {
+        final.size.width=[[UIScreen mainScreen] bounds].size.height;
+    }
+    if (white) {
+        final.origin.y=0;
+    } else {
         if (portrait) {
-            final.size.width=[[UIScreen mainScreen] bounds].size.width;
-            final.size.height=300;
-            if (keyboard) {
-                final.origin.y=600;
+            if (iPad) {
+                final.origin.y=45;
             } else {
-                final.origin.y=400;
+                final.origin.y=45;
             }
         } else {
-            final.size.width=[[UIScreen mainScreen] bounds].size.height;
-            final.size.height=200;
+            if (iPad) {
+                final.origin.y=45;
+            } else {
+                final.origin.y=33;
+            }
+            
+        }
+    }
+    if (iPad) {
+        if (portrait) {
+            if (keyboard) {
+                final.size.height=700;
+            } else {
+                final.size.height=550;
+            }
+        } else {
+            if (keyboard) {
+                final.size.height=350;
+            } else {
+                final.size.height=400;
+            }
         }
     } else {//phone
         if (portrait) {
-            final.size.width=300;
-            final.size.height=180;
             if (keyboard) {
-                final.origin.y = 300;
+                final.size.height=200;
             } else {
-                final.origin.y = 255;
+                final.size.height=215;
             }
-        } else {
-            final.size.width=[[UIScreen mainScreen] bounds].size.height;
-            final.size.height=100;
+        } else {//landscape
             if (keyboard) {
-                final.origin.y=200;
+                final.size.height=105;
             } else {
-                final.origin.y=180;
-            }
+                final.size.height=150;
+            }      
         }
     }
     return final;
@@ -244,69 +276,6 @@
     return ([[UIApplication sharedApplication] statusBarOrientation]==UIInterfaceOrientationLandscapeLeft)||([[UIApplication sharedApplication] statusBarOrientation]==UIInterfaceOrientationLandscapeRight);
 }
 
-@synthesize scrollViewIsShort;
-/*
-- (void)changeScrollView
-{
-    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) return;
-    CGRect newFrame = self.scrollView.frame;
-    if (self.navigationController.navigationBar.barStyle==UIBarStyleDefault) {
-        if ([self landscape]) {
-            newFrame.origin.y=-4;
-            if (self.keyboardOnScreen) {
-                if (!self.scrollViewIsShort) {
-                    newFrame.size.height=115;
-                    self.scrollViewIsShort=YES;
-                }
-            } else {
-                if (self.scrollViewIsShort) {
-                    newFrame.size.height=135;
-                    self.scrollViewIsShort=NO;
-                }
-            }
-            
-        } else {
-            if (newFrame.origin.y<1) {
-                newFrame.origin.y=-4;
-            }
-        }
-    } else {
-        if ([self landscape]) {
-            newFrame.origin.y=30;
-                if (self.keyboardOnScreen) {
-                    if (!self.scrollViewIsShort) {
-                        newFrame.size.height=115;
-                        self.scrollViewIsShort=YES;
-                    }
-                } else {
-                    if (self.scrollViewIsShort) {
-                        newFrame.size.height=135;
-                        self.scrollViewIsShort=NO;
-                    }
-                }
-        
-        } else {
-            newFrame.origin.y=40;
-        }
-    }
-    
-    self.scrollView.frame=newFrame;
-    
-    if (!self.scrollViewIsShort) {//long
-        //if (self.keyboardOnScreen) {//keyboard
-            if ([self landscape]) {//landscape
-                self.scrollView.frame = CGRectMake(self.scrollView.frame.origin.x, self.scrollView.frame.origin.y-10, self.scrollView.frame.size.width, self.scrollView.frame.size.height-23);
-                self.scrollViewIsShort=YES;
-            }
-        //}
-    } else {//short
-        if (!self.keyboardOnScreen) {//no keyboard
-            self.scrollView.frame = CGRectMake(self.scrollView.frame.origin.x, self.scrollView.frame.origin.y+10, self.scrollView.frame.size.width, self.scrollView.frame.size.height+23);
-            self.scrollViewIsShort=NO;
-        }
-    }
-}*/
-
 - (BOOL)textFieldShouldBeginEditing:(UITextField *)textField
 {
     self.firstResponding=textField;
@@ -322,10 +291,29 @@
         textField.keyboardAppearance=UIKeyboardAppearanceAlert;
     }
     self.keyboardOnScreen=YES;
-    [self viewDidLayoutSubviews];
+    [self resetFrames];
     //[self changeScrollView];
     
     return YES;
+}
+
+- (void)resetFrames {
+    BOOL iPad = UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad;
+    BOOL portrait = self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown;
+    for (UILabel *inputTitleLabel in [self inputTitles]) {
+        inputTitleLabel.frame=[self.programBrain frameForType:inputTitle index:[[self inputTitles] indexOfObject:inputTitleLabel] iPad:iPad orientationPortrait:portrait convert:onlyInputs];
+    }
+    for (UITextField *inputTextField in [self inputs]) {
+        inputTextField.frame=[self.programBrain frameForType:input index:[[self inputs] indexOfObject:inputTextField] iPad:iPad orientationPortrait:portrait convert:onlyInputs];
+    }
+    for (UILabel *outputTitleLabel in [self outputTitles]) {
+        outputTitleLabel.frame=[self.programBrain frameForType:outputTitle index:[[self outputTitles] indexOfObject:outputTitleLabel] iPad:iPad orientationPortrait:portrait convert:onlyInputs];
+    }
+    for (UILabel *outputLabel in [self outputLabels]) {
+        outputLabel.frame=[self.programBrain frameForType:output index:[[self outputLabels] indexOfObject:outputLabel] iPad:iPad orientationPortrait:portrait convert:onlyInputs];
+    }
+    self.formulaDisplay.frame=[self formulaFrameIPad:iPad keyboardUp:self.keyboardOnScreen portrait:portrait];
+    self.scrollView.frame=[self scrollViewFrameIPad:iPad keyboardUp:self.keyboardOnScreen portrait:portrait navigationBarWhite:self.navigationController.navigationBar.barStyle==UIBarStyleDefault];
 }
 
 - (BOOL)textFieldShouldEndEditing:(UITextField *)textField
@@ -757,7 +745,7 @@
 - (void)theKeyboardAppeared:(NSNotification *)notification
 {
     self.keyboardOnScreen=YES;
-    [self viewDidLayoutSubviews];
+    [self resetFrames];
     
     //[self changeScrollView];
     //[self performSelector:@selector(changeScrollView) withObject:nil afterDelay:.2];
@@ -784,7 +772,7 @@
 - (void)theKeyboardDisappeared:(NSNotification *)notification
 {
     self.keyboardOnScreen=NO;
-    [self viewDidLayoutSubviews];
+    [self resetFrames];
     
     //[self changeScrollView];
     [scrollView scrollRectToVisible:self.output1.frame animated:YES];
@@ -885,21 +873,7 @@
 #pragma mark - View lifecycle
 
 - (void)viewDidLayoutSubviews {
-    BOOL iPad = UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad;
-    BOOL portrait = self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown;
-    for (UILabel *inputTitleLabel in [self inputTitles]) {
-        inputTitleLabel.frame=[self.programBrain frameForType:inputTitle index:[[self inputTitles] indexOfObject:inputTitleLabel] iPad:iPad orientationPortrait:portrait convert:onlyInputs];
-    }
-    for (UITextField *inputTextField in [self inputs]) {
-        inputTextField.frame=[self.programBrain frameForType:input index:[[self inputs] indexOfObject:inputTextField] iPad:iPad orientationPortrait:portrait convert:onlyInputs];
-    }
-    for (UILabel *outputTitleLabel in [self outputTitles]) {
-        outputTitleLabel.frame=[self.programBrain frameForType:outputTitle index:[[self outputTitles] indexOfObject:outputTitleLabel] iPad:iPad orientationPortrait:portrait convert:onlyInputs];
-    }
-    for (UILabel *outputLabel in [self outputLabels]) {
-        outputLabel.frame=[self.programBrain frameForType:output index:[[self outputLabels] indexOfObject:outputLabel] iPad:iPad orientationPortrait:portrait convert:onlyInputs];
-    }
-    self.formulaDisplay.frame=[self formulaFrameIPad:iPad keyboardUp:self.keyboardOnScreen portrait:portrait];
+    [self resetFrames];
 }
 
 - (void)setUpInputsAndOutputs
@@ -1068,17 +1042,12 @@
     self.programBrain.delegate=(id <ProgramBrainDelegateProtocol>)[list delegate];
     //self.programBrain.delegate=(id <ProgramBrainDelegateProtocol>)[list delegate];
     self.keyboardOnScreen=NO;
-    self.scrollViewIsShort=NO;
+    [self resetFrames];
     if (self.navigationController.navigationBar.barStyle==UIBarStyleDefault) {
         self.view.backgroundColor=[UIColor colorWithRed:0 green:0 blue:.9 alpha:1];
         [UIApplication sharedApplication].statusBarStyle=UIStatusBarStyleDefault;
         [self move:self.storeButton down:-45];
-        [self move:self.scrollView down:-20];
-        self.scrollView.frame = CGRectMake(self.scrollView.frame.origin.x, self.scrollView.frame.origin.y, self.scrollView.frame.size.width, self.scrollView.frame.size.height+19);
     } else {
-        [self move:self.scrollView down:40];
-        [self move:self.formulaDisplay down:40];
-        self.formulaDisplay.frame = CGRectMake(self.formulaDisplay.frame.origin.x, self.formulaDisplay.frame.origin.y-10, self.formulaDisplay.frame.size.width, self.formulaDisplay.frame.size.height-40);
         [UIApplication sharedApplication].statusBarStyle=UIStatusBarStyleBlackOpaque;
     }
     NSString *settingName = nil;
@@ -1466,3 +1435,65 @@
  self.outputTitle20.text = [[self.programBrain.outputs objectAtIndex:19] stringByAppendingString:@" ="];
  }
  */
+
+/*
+ - (void)changeScrollView
+ {
+ if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) return;
+ CGRect newFrame = self.scrollView.frame;
+ if (self.navigationController.navigationBar.barStyle==UIBarStyleDefault) {
+ if ([self landscape]) {
+ newFrame.origin.y=-4;
+ if (self.keyboardOnScreen) {
+ if (!self.scrollViewIsShort) {
+ newFrame.size.height=115;
+ self.scrollViewIsShort=YES;
+ }
+ } else {
+ if (self.scrollViewIsShort) {
+ newFrame.size.height=135;
+ self.scrollViewIsShort=NO;
+ }
+ }
+ 
+ } else {
+ if (newFrame.origin.y<1) {
+ newFrame.origin.y=-4;
+ }
+ }
+ } else {
+ if ([self landscape]) {
+ newFrame.origin.y=30;
+ if (self.keyboardOnScreen) {
+ if (!self.scrollViewIsShort) {
+ newFrame.size.height=115;
+ self.scrollViewIsShort=YES;
+ }
+ } else {
+ if (self.scrollViewIsShort) {
+ newFrame.size.height=135;
+ self.scrollViewIsShort=NO;
+ }
+ }
+ 
+ } else {
+ newFrame.origin.y=40;
+ }
+ }
+ 
+ self.scrollView.frame=newFrame;
+ 
+ if (!self.scrollViewIsShort) {//long
+ //if (self.keyboardOnScreen) {//keyboard
+ if ([self landscape]) {//landscape
+ self.scrollView.frame = CGRectMake(self.scrollView.frame.origin.x, self.scrollView.frame.origin.y-10, self.scrollView.frame.size.width, self.scrollView.frame.size.height-23);
+ self.scrollViewIsShort=YES;
+ }
+ //}
+ } else {//short
+ if (!self.keyboardOnScreen) {//no keyboard
+ self.scrollView.frame = CGRectMake(self.scrollView.frame.origin.x, self.scrollView.frame.origin.y+10, self.scrollView.frame.size.width, self.scrollView.frame.size.height+23);
+ self.scrollViewIsShort=NO;
+ }
+ }
+ }*/

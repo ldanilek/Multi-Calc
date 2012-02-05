@@ -103,6 +103,19 @@
 		9B70364D14CFE0FE000D5F41 /* WeightConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70364114CFE0FE000D5F41 /* WeightConvert.m */; };
 		9BA0B03D14DD1D94009A0244 /* SecondHelpIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA0B03C14DD1D93009A0244 /* SecondHelpIcon.png */; };
 		9BA0B04014DD1F59009A0244 /* HelpIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA0B03F14DD1F59009A0244 /* HelpIcon.png */; };
+		9BA66E6314DF331A00FF8122 /* MathTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BA66E6114DF331A00FF8122 /* MathTableViewController.m */; };
+		9BA66E6914DF3C0D00FF8122 /* RotatableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BA66E6814DF3C0D00FF8122 /* RotatableViewController.m */; };
+		9BA66E6B14DF3C9900FF8122 /* FunctionsReference.html in Resources */ = {isa = PBXBuildFile; fileRef = 9BA66E6A14DF3C9900FF8122 /* FunctionsReference.html */; };
+		9BA66E6D14DF3DF900FF8122 /* Reference.css in Resources */ = {isa = PBXBuildFile; fileRef = 9BA66E6C14DF3DF800FF8122 /* Reference.css */; };
+		9BA66E6F14DF3F1900FF8122 /* SystemsReference.html in Resources */ = {isa = PBXBuildFile; fileRef = 9BA66E6E14DF3F1900FF8122 /* SystemsReference.html */; };
+		9BA66E7114DF3F3C00FF8122 /* MatricesReference.html in Resources */ = {isa = PBXBuildFile; fileRef = 9BA66E7014DF3F3C00FF8122 /* MatricesReference.html */; };
+		9BA66E7314DF3F6F00FF8122 /* VectorsReference.html in Resources */ = {isa = PBXBuildFile; fileRef = 9BA66E7214DF3F6E00FF8122 /* VectorsReference.html */; };
+		9BA66E7514DF3F8A00FF8122 /* ProofsReference.html in Resources */ = {isa = PBXBuildFile; fileRef = 9BA66E7414DF3F8A00FF8122 /* ProofsReference.html */; };
+		9BA66E7714DF3FB000FF8122 /* RelationshipsReference.html in Resources */ = {isa = PBXBuildFile; fileRef = 9BA66E7614DF3FB000FF8122 /* RelationshipsReference.html */; };
+		9BA66E7914DF3FC700FF8122 /* AreaReference.html in Resources */ = {isa = PBXBuildFile; fileRef = 9BA66E7814DF3FC600FF8122 /* AreaReference.html */; };
+		9BA66E7B14DF400100FF8122 /* RatiosReference.html in Resources */ = {isa = PBXBuildFile; fileRef = 9BA66E7A14DF400000FF8122 /* RatiosReference.html */; };
+		9BA66E7D14DF401400FF8122 /* IdentitiesReference.html in Resources */ = {isa = PBXBuildFile; fileRef = 9BA66E7C14DF401400FF8122 /* IdentitiesReference.html */; };
+		9BA66E7F14DF402A00FF8122 /* FormulasReference.html in Resources */ = {isa = PBXBuildFile; fileRef = 9BA66E7E14DF402A00FF8122 /* FormulasReference.html */; };
 		9BAF760114D8ADE400AFD82D /* SecondConvertIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAF760014D8ADE400AFD82D /* SecondConvertIcon.png */; };
 		9BAF760314D8B9D400AFD82D /* ScientificIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAF760214D8B9D300AFD82D /* ScientificIcon.png */; };
 		9BAF760514D8BDE800AFD82D /* SecondScientificIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAF760414D8BDE800AFD82D /* SecondScientificIcon.png */; };
@@ -277,6 +290,21 @@
 		9B9DCDB814D224B200BDEC9E /* default Icon1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "default Icon1.png"; sourceTree = "<group>"; };
 		9BA0B03C14DD1D93009A0244 /* SecondHelpIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondHelpIcon.png; sourceTree = "<group>"; };
 		9BA0B03F14DD1F59009A0244 /* HelpIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = HelpIcon.png; sourceTree = "<group>"; };
+		9BA66E6014DF331900FF8122 /* MathTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MathTableViewController.h; sourceTree = "<group>"; };
+		9BA66E6114DF331A00FF8122 /* MathTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MathTableViewController.m; sourceTree = "<group>"; };
+		9BA66E6714DF3C0D00FF8122 /* RotatableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RotatableViewController.h; sourceTree = "<group>"; };
+		9BA66E6814DF3C0D00FF8122 /* RotatableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RotatableViewController.m; sourceTree = "<group>"; };
+		9BA66E6A14DF3C9900FF8122 /* FunctionsReference.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = FunctionsReference.html; sourceTree = "<group>"; };
+		9BA66E6C14DF3DF800FF8122 /* Reference.css */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.css; path = Reference.css; sourceTree = "<group>"; };
+		9BA66E6E14DF3F1900FF8122 /* SystemsReference.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = SystemsReference.html; sourceTree = "<group>"; };
+		9BA66E7014DF3F3C00FF8122 /* MatricesReference.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = MatricesReference.html; sourceTree = "<group>"; };
+		9BA66E7214DF3F6E00FF8122 /* VectorsReference.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = VectorsReference.html; sourceTree = "<group>"; };
+		9BA66E7414DF3F8A00FF8122 /* ProofsReference.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = ProofsReference.html; sourceTree = "<group>"; };
+		9BA66E7614DF3FB000FF8122 /* RelationshipsReference.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = RelationshipsReference.html; sourceTree = "<group>"; };
+		9BA66E7814DF3FC600FF8122 /* AreaReference.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = AreaReference.html; sourceTree = "<group>"; };
+		9BA66E7A14DF400000FF8122 /* RatiosReference.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = RatiosReference.html; sourceTree = "<group>"; };
+		9BA66E7C14DF401400FF8122 /* IdentitiesReference.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = IdentitiesReference.html; sourceTree = "<group>"; };
+		9BA66E7E14DF402A00FF8122 /* FormulasReference.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = FormulasReference.html; sourceTree = "<group>"; };
 		9BAF760014D8ADE400AFD82D /* SecondConvertIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondConvertIcon.png; sourceTree = "<group>"; };
 		9BAF760214D8B9D300AFD82D /* ScientificIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ScientificIcon.png; sourceTree = "<group>"; };
 		9BAF760414D8BDE800AFD82D /* SecondScientificIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondScientificIcon.png; sourceTree = "<group>"; };
@@ -542,6 +570,7 @@
 				9B70356714CFDE1F000D5F41 /* MultiCalcViewController.h */,
 				9B70356814CFDE1F000D5F41 /* MultiCalcViewController.m */,
 				9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */,
+				9BA66E6614DF332A00FF8122 /* Reference */,
 				9B44A9D214D0A43800FFBE6A /* Menu */,
 				9B2AA7D314D0AB2300AC5675 /* Program */,
 				9B44A9D114D0A36900FFBE6A /* Grapher */,
@@ -616,6 +645,28 @@
 				9B70363B14CFE0FD000D5F41 /* Template.rtf */,
 			);
 			name = Media;
+			sourceTree = "<group>";
+		};
+		9BA66E6614DF332A00FF8122 /* Reference */ = {
+			isa = PBXGroup;
+			children = (
+				9BA66E6014DF331900FF8122 /* MathTableViewController.h */,
+				9BA66E6114DF331A00FF8122 /* MathTableViewController.m */,
+				9BA66E6714DF3C0D00FF8122 /* RotatableViewController.h */,
+				9BA66E6814DF3C0D00FF8122 /* RotatableViewController.m */,
+				9BA66E6C14DF3DF800FF8122 /* Reference.css */,
+				9BA66E6A14DF3C9900FF8122 /* FunctionsReference.html */,
+				9BA66E6E14DF3F1900FF8122 /* SystemsReference.html */,
+				9BA66E7014DF3F3C00FF8122 /* MatricesReference.html */,
+				9BA66E7214DF3F6E00FF8122 /* VectorsReference.html */,
+				9BA66E7414DF3F8A00FF8122 /* ProofsReference.html */,
+				9BA66E7614DF3FB000FF8122 /* RelationshipsReference.html */,
+				9BA66E7814DF3FC600FF8122 /* AreaReference.html */,
+				9BA66E7A14DF400000FF8122 /* RatiosReference.html */,
+				9BA66E7C14DF401400FF8122 /* IdentitiesReference.html */,
+				9BA66E7E14DF402A00FF8122 /* FormulasReference.html */,
+			);
+			name = Reference;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -735,6 +786,17 @@
 				9B48171A14DBA7F50083770F /* SecondVariableIcon.png in Resources */,
 				9BA0B03D14DD1D94009A0244 /* SecondHelpIcon.png in Resources */,
 				9BA0B04014DD1F59009A0244 /* HelpIcon.png in Resources */,
+				9BA66E6B14DF3C9900FF8122 /* FunctionsReference.html in Resources */,
+				9BA66E6D14DF3DF900FF8122 /* Reference.css in Resources */,
+				9BA66E6F14DF3F1900FF8122 /* SystemsReference.html in Resources */,
+				9BA66E7114DF3F3C00FF8122 /* MatricesReference.html in Resources */,
+				9BA66E7314DF3F6F00FF8122 /* VectorsReference.html in Resources */,
+				9BA66E7514DF3F8A00FF8122 /* ProofsReference.html in Resources */,
+				9BA66E7714DF3FB000FF8122 /* RelationshipsReference.html in Resources */,
+				9BA66E7914DF3FC700FF8122 /* AreaReference.html in Resources */,
+				9BA66E7B14DF400100FF8122 /* RatiosReference.html in Resources */,
+				9BA66E7D14DF401400FF8122 /* IdentitiesReference.html in Resources */,
+				9BA66E7F14DF402A00FF8122 /* FormulasReference.html in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -819,6 +881,8 @@
 				9B70364C14CFE0FE000D5F41 /* VariablesTableViewController.m in Sources */,
 				9B70364D14CFE0FE000D5F41 /* WeightConvert.m in Sources */,
 				9BAF761414D8FF5B00AFD82D /* VectorBrain.m in Sources */,
+				9BA66E6314DF331A00FF8122 /* MathTableViewController.m in Sources */,
+				9BA66E6914DF3C0D00FF8122 /* RotatableViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
