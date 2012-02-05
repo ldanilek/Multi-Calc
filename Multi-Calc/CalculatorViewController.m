@@ -1243,7 +1243,8 @@
      self.display3.text = @"";
      self.display4.text = @"";
      self.display5.text = @"";
-     defaultDisplayColor = [UIColor whiteColor];
+     if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) defaultDisplayColor = [UIColor whiteColor];
+     else defaultDisplayColor = [UIColor blackColor];
      self.displayHidden = @"";
      self.explanationLabel.text=@"";
      self.graphView.hidden=YES;

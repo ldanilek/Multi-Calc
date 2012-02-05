@@ -9,12 +9,17 @@
 #import <Foundation/Foundation.h>
 #import "MultiCalcProtocol.h"
 
-
-
+typedef enum{
+    input,
+    inputTitle,
+    output,
+    outputTitle,
+}ProgramViewType;
 
 @interface ProgramBrain : NSObject
 
 @property (weak) id <ProgramBrainDelegateProtocol> delegate;
+- (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait convert:(BOOL)convert;
 
 + (double)maybeAnalyzeFunction:(NSString *)input radians:(BOOL)radians;
 + (NSString *)replacementFor:(double)toReplace;

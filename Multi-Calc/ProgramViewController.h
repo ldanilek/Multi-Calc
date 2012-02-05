@@ -32,9 +32,6 @@
 @property (retain) IBOutlet UIButton *storeButton;
 //@property (weak) id <ProgramBrainDelegateProtocol> calculateDelegate;
 
-- (BOOL)sameInputsOutputs;
-- (void)checkSameInputsOutputs;
-
 - (void)setUpInputsAndOutputs;
 
 @property BOOL basic;

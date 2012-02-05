@@ -10,11 +10,221 @@
 #import "MultiCalcAppDelegate.h"
 
 
+
 @implementation ProgramBrain
+
+
+#pragma mark - Methods to use in subclasses
+#warning PROGRAM_FRAMES
+
+#define IPAD_Y_INITIAL 15
+#define IPAD_Y_INCREMENT 65
+#define IPHONE_Y_INITIAL 15
+#define IPHONE_Y_INCREMENT 34
+#define IPAD_HEIGHT 45
+#define IPHONE_HEIGHT 31
+
+#define INPUT_TITLE_X 10
+#define INPUT_OFFSET 5
+
+#define IPHONE_CONVERT_PORTRAIT_INPUTTITLE_WIDTH 117
+#define IPHONE_CONVERT_LANDSCAPE_INPUTTITLE_WIDTH 180
+#define IPHONE_CONVERT_PORTRAIT_INPUT_WIDTH 130
+#define IPHONE_CONVERT_LANDSCAPE_INPUT_WIDTH 200
+
+#define IPAD_CONVERT_PORTRAIT_INPUTTITLE_WIDTH 350
+#define IPAD_CONVERT_LANDSCAPE_INPUTTITLE_WIDTH 400
+#define IPAD_CONVERT_PORTRAIT_INPUT_WIDTH 300
+#define IPAD_CONVERT_LANDSCAPE_INPUT_WIDTH 450
+
+#define IPHONE_PORTRAIT_INPUTTITLE_WIDTH 42
+#define IPHONE_LANDSCAPE_INPUTTITLE_WIDTH 50
+#define IPHONE_PORTRAIT_INPUT_WIDTH 100
+#define IPHONE_LANDSCAPE_INPUT_WIDTH 150
+
+#define IPHONE_PORTRAIT_OUTPUTTITLE_OFFSET 7
+#define IPHONE_LANDSCAPE_OUTPUTTITLE_OFFSET 10
+
+#define IPAD_PORTRAIT_OUTPUTTITLE_OFFSET 10
+#define IPAD_LANDSCAPE_OUTPUTTITLE_OFFSET 12
+
+#define IPAD_PORTRAIT_OUTPUTTITLE_WIDTH 50
+#define IPAD_LANDSCAPE_OUTPUTTITLE_WIDTH 60
+
+#define IPHONE_PORTRAIT_OUTPUTTITLE_WIDTH 40
+#define IPHONE_LANDSCAPE_OUTPUTTITLE_WIDTH 40
+
+#define IPAD_PORTRAIT_INPUTTITLE_WIDTH 100
+#define IPAD_LANDSCAPE_INPUTTITLE_WIDTH 180
+#define IPAD_PORTRAIT_INPUT_WIDTH 300
+#define IPAD_LANDSCAPE_INPUT_WIDTH 300
+
+#define IPHONE_PORTRAIT_OUTPUT_WIDTH 100
+#define IPHONE_LANDSCAPE_OUTPUT_WIDTH 150
+
+#define IPAD_PORTRAIT_OUTPUT_WIDTH 250
+#define IPAD_LANDSCAPE_OUTPUT_WIDTH 300
+
+
+//evenly spaced vertically
+//fixed height
+- (CGRect)outsideOfBoundsRect {
+    return CGRectMake(40000, 40000, 10, 10);
+}
+- (CGRect)fullScreenRect {
+    return [[UIScreen mainScreen] bounds];
+}
+- (CGRect)frameForType:(ProgramViewType)type 
+                 index:(unsigned int)index 
+                  iPad:(BOOL)iPad //bigger
+   orientationPortrait:(BOOL)portrait //not stretched
+               convert:(BOOL)convert{//centered
+    CGRect final=[self outsideOfBoundsRect];
+    
+    if (iPad) {
+        final.origin.y=IPAD_Y_INITIAL + IPAD_Y_INCREMENT*index;
+        final.size.height = IPAD_HEIGHT;
+    } else {//iPhone
+        final.origin.y=IPHONE_Y_INITIAL + IPHONE_Y_INCREMENT*index;
+        final.size.height=IPHONE_HEIGHT;
+    }
+    
+    int screenWidth = [self fullScreenRect].size.width;
+    if (!portrait) screenWidth = [self fullScreenRect].size.height;
+    
+    switch (type) {
+        case inputTitle:
+            final.origin.x = INPUT_TITLE_X;
+            if (convert) {
+                if (iPad) {
+                    if (portrait) {
+                        final.size.width = IPAD_CONVERT_PORTRAIT_INPUTTITLE_WIDTH;
+                    } else {
+                        final.size.width = IPAD_CONVERT_LANDSCAPE_INPUTTITLE_WIDTH;
+                    }
+                } else {
+                    if (portrait) {
+                        final.size.width = IPHONE_CONVERT_PORTRAIT_INPUTTITLE_WIDTH;
+                    } else {
+                        final.size.width = IPHONE_CONVERT_LANDSCAPE_INPUTTITLE_WIDTH;
+                    }
+                }
+            } else {
+                if (iPad) {
+                    if (portrait) {
+                        final.size.width = IPAD_PORTRAIT_INPUTTITLE_WIDTH;
+                    } else {
+                        final.size.width = IPAD_LANDSCAPE_INPUTTITLE_WIDTH;
+                    }
+                } else {
+                    if (portrait) {
+                        final.size.width = IPHONE_PORTRAIT_INPUTTITLE_WIDTH;
+                    } else {
+                        final.size.width = IPHONE_LANDSCAPE_INPUTTITLE_WIDTH;
+                    }
+                }
+            }
+            break;
+            
+        case input:
+            if (convert) {
+                if (iPad) {
+                    if (portrait) {
+                        final.origin.x = IPAD_CONVERT_PORTRAIT_INPUTTITLE_WIDTH + INPUT_TITLE_X + INPUT_OFFSET;
+                        final.size.width = IPAD_CONVERT_PORTRAIT_INPUT_WIDTH;
+                    } else {
+                        final.origin.x = IPAD_CONVERT_LANDSCAPE_INPUTTITLE_WIDTH + INPUT_TITLE_X + INPUT_OFFSET;
+                        final.size.width = IPAD_CONVERT_LANDSCAPE_INPUT_WIDTH;
+                    }
+                } else {
+                    if (portrait) {
+                        final.origin.x = IPHONE_CONVERT_PORTRAIT_INPUTTITLE_WIDTH + INPUT_TITLE_X + INPUT_OFFSET;
+                        final.size.width = IPHONE_CONVERT_PORTRAIT_INPUT_WIDTH;
+                    } else {
+                        final.origin.x = IPHONE_CONVERT_LANDSCAPE_INPUTTITLE_WIDTH + INPUT_TITLE_X + INPUT_OFFSET;
+                        final.size.width = IPHONE_CONVERT_LANDSCAPE_INPUT_WIDTH;
+                    }
+                }
+            } else {
+                if (iPad) {
+                    if (portrait) {
+                        final.origin.x = IPAD_PORTRAIT_INPUTTITLE_WIDTH + INPUT_TITLE_X + INPUT_OFFSET;
+                        final.size.width = IPAD_PORTRAIT_INPUT_WIDTH;
+                    } else {
+                        final.origin.x = IPAD_LANDSCAPE_INPUTTITLE_WIDTH + INPUT_TITLE_X + INPUT_OFFSET;
+                        final.size.width = IPAD_LANDSCAPE_INPUT_WIDTH;
+                    }
+                } else {
+                    if (portrait) {
+                        final.origin.x = IPHONE_PORTRAIT_INPUTTITLE_WIDTH + INPUT_TITLE_X + INPUT_OFFSET;
+                        final.size.width = IPHONE_PORTRAIT_INPUT_WIDTH;
+                    } else {
+                        final.origin.x = IPHONE_LANDSCAPE_INPUTTITLE_WIDTH + INPUT_TITLE_X + INPUT_OFFSET;
+                        final.size.width = IPHONE_LANDSCAPE_INPUT_WIDTH;
+                    }
+                }
+            }
+            break;
+            
+        case outputTitle:
+            if (convert) {//won't appear
+                return [self outsideOfBoundsRect];
+            } else {
+                if (iPad) {
+                    if (portrait) {
+                        final.origin.x= screenWidth-IPAD_PORTRAIT_OUTPUT_WIDTH - IPAD_PORTRAIT_OUTPUTTITLE_OFFSET - IPAD_PORTRAIT_OUTPUTTITLE_WIDTH;
+                        final.size.width=IPAD_PORTRAIT_OUTPUTTITLE_WIDTH;
+                    } else {
+                        final.origin.x = screenWidth-IPAD_LANDSCAPE_OUTPUT_WIDTH - IPAD_LANDSCAPE_OUTPUTTITLE_OFFSET - IPAD_LANDSCAPE_OUTPUTTITLE_WIDTH;
+                        final.size.width=IPAD_LANDSCAPE_OUTPUTTITLE_WIDTH;
+                    }
+                } else {
+                    if (portrait) {
+                        final.origin.x= screenWidth-IPHONE_PORTRAIT_OUTPUT_WIDTH - IPHONE_PORTRAIT_OUTPUTTITLE_OFFSET - IPHONE_PORTRAIT_OUTPUTTITLE_WIDTH;
+                        final.size.width=IPHONE_PORTRAIT_OUTPUTTITLE_WIDTH;
+                    } else {
+                        final.origin.x = screenWidth-IPHONE_LANDSCAPE_OUTPUT_WIDTH -IPHONE_LANDSCAPE_OUTPUTTITLE_OFFSET - IPHONE_LANDSCAPE_OUTPUTTITLE_WIDTH;
+                        final.size.width=IPHONE_LANDSCAPE_OUTPUTTITLE_WIDTH;
+                    }
+                }
+            }
+            break;
+            
+        case output:
+            if (convert) {
+                return [self outsideOfBoundsRect];
+            } else {
+                if (iPad) {
+                    if (portrait) {
+                        final.origin.x= screenWidth-IPAD_PORTRAIT_OUTPUT_WIDTH;
+                        final.size.width=IPAD_PORTRAIT_OUTPUT_WIDTH;
+                    } else {
+                        final.origin.x = screenWidth-IPAD_LANDSCAPE_OUTPUT_WIDTH;
+                        final.size.width=IPAD_LANDSCAPE_OUTPUT_WIDTH;
+                    }
+                } else {
+                    if (portrait) {
+                        final.origin.x= screenWidth-IPHONE_PORTRAIT_OUTPUT_WIDTH;
+                        final.size.width=IPHONE_PORTRAIT_OUTPUT_WIDTH;
+                    } else {
+                        final.origin.x = screenWidth-IPHONE_LANDSCAPE_OUTPUT_WIDTH;
+                        final.size.width=IPHONE_LANDSCAPE_OUTPUT_WIDTH;
+                    }
+                }
+            }
+            break;
+            
+        default:
+            return [self outsideOfBoundsRect];
+            break;
+    }
+    NSLog(@"Item at %@", NSStringFromCGRect(final));
+    return final;
+}
 
 @synthesize delegate=_delegate;
 
-
+#pragma mark - Computation methods
 
 + (NSString *)letter:(int)letterindex
 {
