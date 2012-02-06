@@ -3,6 +3,25 @@
         <link rel="stylesheet" type="text/css" href="Reference.css" />
     </head>
     <body>
-        <h1>Functions</h1>
+        <h1>Definition</h1>
+        <p>A matrix is an array of values. It has columns and rows. A matrix's dimensions can be described as AxB where A is the amount of rows and B is the amount of columns. A square matrix has dimensions AxA. An element in a matrix has a place m,n where m is the row and n is the column. This place can be written in subscript on the matrix name to idenify the value in relationship to its matrix.</p>
+        <p>This is a 2x2 matrix (inconsistencies in iOS necessitate the [ instead of the ⎡, see?):</p>
+        <p>[14 3]</p>
+        <p>[21 4]</p>
+        <h1>Matrix arithmetic</h1>
+        <h2>Scalar multiplication</h2>
+        <p>Any matrix can be multiplied by a constant written just outside of the brackets. When a matrix is multiplied by a scalar, every element in the matrix is multiplied by that number. For example:</p>
+        <p>[14 3]*3</p>
+        <p>[21 4]</p>
+        <p>This is the same as:</p>
+        <p>[14*3 3*3]</p>
+        <p>[21*3 4*3]</p>
+        <p>And equivalent to:</p>
+        <p>[42  9]</p>
+        <p>[63 12]</p>
+        <h1>Addition and subtraction</h1>
+        <p>Matrix addition and subtraction is simple. The answer is a matrix with the same dimensions as both original matrices (you can't add or subtract matrices with different dimensions). Simply add or subtract the elements in each place in the first place with each place in the second and place the answer in the corresponding place in the sum or difference matrix.For example:</p>
+        <p>[3 2] + [4 -3] = [7 -1]</p>
+        <p>[4 5] - [1 -7] = [3 12]</p>
     </body>
 </html>

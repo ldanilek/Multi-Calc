@@ -9,6 +9,9 @@ h2 	{
 p {
     text-indent:2em;
 }
+pre {
+    text-indent:2em;
+}
 body {
     background: #000000;
     color: #FFFFFF;

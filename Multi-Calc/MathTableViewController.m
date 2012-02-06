@@ -183,7 +183,7 @@
         screen.size.width=width;
     }
     int sizeOfNavBar = self.navigationController.navigationBar.bounds.size.height;
-    CGRect webViewFrame = CGRectMake(screen.origin.x, sizeOfNavBar, screen.size.width, screen.size.height-sizeOfNavBar);
+    CGRect webViewFrame = CGRectMake(screen.origin.x, sizeOfNavBar, screen.size.width, screen.size.height-sizeOfNavBar-10);
     UIWebView *webView = [[UIWebView alloc] initWithFrame:webViewFrame];
     webView.backgroundColor=[UIColor blackColor];
     [webView loadHTMLString:htmlString baseURL:baseURL];
