@@ -138,7 +138,7 @@
 - (NSArray *)outputs
 {
     if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"sec", @"min", @"hr", @"day", @"week", @"month", @"year", nil];
+        outputs = [[NSMutableArray alloc] initWithObjects:@"second", @"minute", @"hour", @"day", @"week", @"month", @"year", nil];
     }
     return outputs;
 }

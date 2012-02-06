@@ -65,7 +65,7 @@
 - (NSArray *)inputs
 {
     if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"g", @"oz", @"lb", @"kg", @"ton", @"metric ton", nil];
+        inputs = [[NSMutableArray alloc] initWithObjects:@"gram", @"ounce", @"pound", @"kilogram", @"ton", @"metric ton", nil];
     }
     return inputs;
 }

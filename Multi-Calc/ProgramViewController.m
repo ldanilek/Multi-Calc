@@ -69,7 +69,6 @@
     }
     return final;
 }
-#warning SCROLLVIEWFRAME
 - (CGRect)scrollViewFrameIPad:(BOOL)iPad keyboardUp:(BOOL)keyboard portrait:(BOOL)portrait navigationBarWhite:(BOOL)white
 {
     CGRect final = self.scrollView.frame;
