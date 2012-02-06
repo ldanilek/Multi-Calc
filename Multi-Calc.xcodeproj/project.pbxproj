@@ -117,6 +117,7 @@
 		9BA66E7D14DF401400FF8122 /* IdentitiesReference.html in Resources */ = {isa = PBXBuildFile; fileRef = 9BA66E7C14DF401400FF8122 /* IdentitiesReference.html */; };
 		9BA66E7F14DF402A00FF8122 /* FormulasReference.html in Resources */ = {isa = PBXBuildFile; fileRef = 9BA66E7E14DF402A00FF8122 /* FormulasReference.html */; };
 		9BA66E8214DF48B100FF8122 /* PolygonAreaBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BA66E8114DF48B100FF8122 /* PolygonAreaBrain.m */; };
+		9BA66E8414DF7BA900FF8122 /* matrixMultiplication.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA66E8314DF7BA800FF8122 /* matrixMultiplication.png */; };
 		9BAF760114D8ADE400AFD82D /* SecondConvertIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAF760014D8ADE400AFD82D /* SecondConvertIcon.png */; };
 		9BAF760314D8B9D400AFD82D /* ScientificIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAF760214D8B9D300AFD82D /* ScientificIcon.png */; };
 		9BAF760514D8BDE800AFD82D /* SecondScientificIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAF760414D8BDE800AFD82D /* SecondScientificIcon.png */; };
@@ -308,6 +309,7 @@
 		9BA66E7E14DF402A00FF8122 /* FormulasReference.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = FormulasReference.html; sourceTree = "<group>"; };
 		9BA66E8014DF48B100FF8122 /* PolygonAreaBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PolygonAreaBrain.h; sourceTree = "<group>"; };
 		9BA66E8114DF48B100FF8122 /* PolygonAreaBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PolygonAreaBrain.m; sourceTree = "<group>"; };
+		9BA66E8314DF7BA800FF8122 /* matrixMultiplication.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = matrixMultiplication.png; sourceTree = "<group>"; };
 		9BAF760014D8ADE400AFD82D /* SecondConvertIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondConvertIcon.png; sourceTree = "<group>"; };
 		9BAF760214D8B9D300AFD82D /* ScientificIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ScientificIcon.png; sourceTree = "<group>"; };
 		9BAF760414D8BDE800AFD82D /* SecondScientificIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondScientificIcon.png; sourceTree = "<group>"; };
@@ -646,6 +648,7 @@
 				9BA0B03C14DD1D93009A0244 /* SecondHelpIcon.png */,
 				9B7035B614CFE05C000D5F41 /* CosineView.xib */,
 				9B06050E14D52AE000C00CF0 /* Logo.png */,
+				9BA66E8314DF7BA800FF8122 /* matrixMultiplication.png */,
 				9B7035B714CFE05C000D5F41 /* Description.rtf */,
 				9B70363B14CFE0FD000D5F41 /* Template.rtf */,
 			);
@@ -802,6 +805,7 @@
 				9BA66E7B14DF400100FF8122 /* RatiosReference.html in Resources */,
 				9BA66E7D14DF401400FF8122 /* IdentitiesReference.html in Resources */,
 				9BA66E7F14DF402A00FF8122 /* FormulasReference.html in Resources */,
+				9BA66E8414DF7BA900FF8122 /* matrixMultiplication.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
