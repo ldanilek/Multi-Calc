@@ -15,7 +15,6 @@
 
 
 #pragma mark - Methods to use in subclasses
-#warning PROGRAM_FRAMES
 
 #define IPAD_Y_INITIAL 15
 #define IPAD_Y_INCREMENT 65

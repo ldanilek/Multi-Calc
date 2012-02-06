@@ -23,6 +23,13 @@ typedef enum {
 } ErrorType;
 
 typedef struct {
+    double topLeft;
+    double topRight;
+    double bottomLeft;
+    double bottomRight;
+}Matrix22;
+
+typedef struct {
     double value;
     double imaginaryPart;
     ErrorType error;

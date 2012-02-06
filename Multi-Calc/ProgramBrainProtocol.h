@@ -32,6 +32,7 @@
 #import "WeightConvert.h"
 #import "PressureConvert.h"
 #import "VectorBrain.h"
+#import "PolygonAreaBrain.h"
 
 @protocol ProgramBrainProtocol <NSObject>
 

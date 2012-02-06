@@ -834,6 +834,8 @@
             self.programBrain = (id <ProgramBrainProtocol>)[[PressureConvert alloc] init];
         } else if ([programName isEqualToString:@"Vectors"]) {
             self.programBrain = (id <ProgramBrainProtocol>)[[VectorBrain alloc] init];
+        } else if ([programName isEqualToString:@"Polygon Area"]) {
+            self.programBrain = (id <ProgramBrainProtocol>)[[PolygonAreaBrain alloc] init];
         }//!brains are released when dealloc
         self.calculationDelegate=delegate;
         self.programBrain.delegate = self.calculationDelegate;

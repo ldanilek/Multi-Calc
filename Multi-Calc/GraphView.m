@@ -364,14 +364,15 @@
 
 - (void)drawFunction:(int)function inContext:(CGContextRef)context//only called for polar and function
 {
-    if (_preloadFunction) {
-        [self drawPreloadedFunction:function inContext:context];
-        return;
-    }
     if (_polar) {
         [self drawPolar:function inContext:context];
         return;
     }
+    if (_preloadFunction) {
+        [self drawPreloadedFunction:function inContext:context];
+        return;
+    }
+    
     UIGraphicsPushContext(context);
     CGContextBeginPath(context);
     
