@@ -21,6 +21,7 @@
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
     [self resetFrames];
+    [self.scrollView flashScrollIndicators];
 }
 
 
