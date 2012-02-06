@@ -618,12 +618,24 @@
     [self.buttonScrollView flashScrollIndicators];
 }
 
+- (void)scrollBack {
+    CGRect rect = CGRectMake(self.buttonScrollView.bounds.size.width*0, 0, self.buttonScrollView.bounds.size.width, self.buttonScrollView.bounds.size.height);
+    [self.buttonScrollView scrollRectToVisible:rect animated:YES];
+}
+
+- (void)performScroll {
+    CGRect rect = CGRectMake(self.buttonScrollView.bounds.size.width*1, 0, self.buttonScrollView.bounds.size.width, self.buttonScrollView.bounds.size.height);
+    [self.buttonScrollView scrollRectToVisible:rect animated:YES];
+    [self performSelector:@selector(scrollBack) withObject:nil afterDelay:.5];
+}
+
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
 {
     NSString *title = [alertView buttonTitleAtIndex:buttonIndex];
     if ([title isEqualToString:@"Ok"]) {
         [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"Has Started Grapher Up Before"];
         [[NSUserDefaults standardUserDefaults] synchronize];
+        [self performScroll];
     }
 }
 

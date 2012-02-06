@@ -1108,7 +1108,7 @@
         setting.value=1.7;
         setting.type=Number;
     } else if ([title isEqualToString:@"Pre-Load Function"]) {
-        setting.value=NO;
+        setting.value=YES;
         setting.type=YesNO;
     } else if ([title isEqualToString:@"Min X"]) {
         setting.value=-10;
