@@ -17,12 +17,12 @@
     }
 }
 
-@synthesize velocity, angle, gravity, initialX, initialY, desiredHeight, desiredDistance, time1, time2, distance1, distance2;
+@synthesize velocity, gravity, initialX, initialY, desiredHeight, desiredDistance, time1, time2, distance1, distance2;
 
 - (void)compute
 {
     self.velocity = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
-    self.angle = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:1] outputDefault:NO delegate:self.delegate];
+    angle = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:1] outputDefault:NO delegate:self.delegate];
     self.desiredHeight = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2]  delegate:self.delegate];
     self.desiredDistance = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3]  delegate:self.delegate];
     //desiredTime = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate];
@@ -37,14 +37,14 @@
     
     //add programming stuff
     if (!gravity) {//if no gravity input, f/s^2
-        if ([self.delegate valueForSettingTitle:@"Metric"]!=0) {
+        if ([self.delegate valueForSettingTitle:@"Metric"]) {
             gravity=9.8;
         } else {
             gravity=32;
         }
     }
     if (!angle) {
-        angle=[ProgramBrain analyzeAngle:@"90degrees" outputDefault:NO delegate:self.delegate];
+        angle=[ProgramBrain analyzeAngle:@"90°" outputDefault:NO delegate:self.delegate];
     }
     double velocityX = cos(angle)*velocity;
     double velocityY = sin(angle)*velocity;

@@ -11,7 +11,7 @@
 #import "HelpViewController.h"
 #import "MathTableViewController.h"
 
-#define GRAPH_VIEW_NAME @"Data"
+#define GRAPH_VIEW_NAME @"Graph Data"
 
 @implementation SettingsTableViewController
 

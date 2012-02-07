@@ -14,9 +14,7 @@
 
 - (BOOL)textFieldShouldBeginEditing:(UITextField *)textField
 {
-    if ([textField isEqual:self.variableValue]) {
-        textField.keyboardType=UIKeyboardTypeDecimalPad;
-    }
+    textField.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
     textField.autocapitalizationType=UITextAutocapitalizationTypeNone;
     textField.autocorrectionType=UITextAutocorrectionTypeNo;
     textField.returnKeyType=UIReturnKeyDone;

@@ -947,6 +947,7 @@
     double angleInRadians = 0;
     BOOL inDegrees = ![delegate valueForSettingTitle:@"Radians"];
     if ([angleString hasSuffix:@"degrees"]) inDegrees=YES;
+    if ([angleString hasSuffix:@"°"]) inDegrees=YES;
     if (inDegrees) {
         angleInDegrees = [ProgramBrain maybeAnalyzeInput:angleString delegate:delegate];
         angleInRadians=angleInDegrees * M_PI / 180;

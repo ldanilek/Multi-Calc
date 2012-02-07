@@ -11,6 +11,7 @@
 
 @interface GravityBrain : ProgramBrain {
     double desiredTime;
+    double angle;
 }
 
 @property (retain, nonatomic) NSMutableArray *inputs;
@@ -19,7 +20,6 @@
 @property (retain, nonatomic, readonly) NSString *name;
 - (void)compute;
 @property double velocity;
-@property double angle;
 @property double gravity;
 @property double initialX;
 @property double initialY;
