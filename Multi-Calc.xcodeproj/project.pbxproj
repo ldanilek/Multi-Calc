@@ -119,6 +119,8 @@
 		9BA66E8214DF48B100FF8122 /* PolygonAreaBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BA66E8114DF48B100FF8122 /* PolygonAreaBrain.m */; };
 		9BA66E8414DF7BA900FF8122 /* matrixMultiplication.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA66E8314DF7BA800FF8122 /* matrixMultiplication.png */; };
 		9BA66E8614DF82B700FF8122 /* SecondBasicCalcIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA66E8514DF82B700FF8122 /* SecondBasicCalcIcon.png */; };
+		9BA6B2B514E0F288005C7B2F /* WebViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BA6B2B314E0F288005C7B2F /* WebViewController.m */; };
+		9BA6B2B614E0F288005C7B2F /* WebViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9BA6B2B414E0F288005C7B2F /* WebViewController.xib */; };
 		9BAF760114D8ADE400AFD82D /* SecondConvertIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAF760014D8ADE400AFD82D /* SecondConvertIcon.png */; };
 		9BAF760314D8B9D400AFD82D /* ScientificIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAF760214D8B9D300AFD82D /* ScientificIcon.png */; };
 		9BAF760514D8BDE800AFD82D /* SecondScientificIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAF760414D8BDE800AFD82D /* SecondScientificIcon.png */; };
@@ -312,6 +314,9 @@
 		9BA66E8114DF48B100FF8122 /* PolygonAreaBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PolygonAreaBrain.m; sourceTree = "<group>"; };
 		9BA66E8314DF7BA800FF8122 /* matrixMultiplication.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = matrixMultiplication.png; sourceTree = "<group>"; };
 		9BA66E8514DF82B700FF8122 /* SecondBasicCalcIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondBasicCalcIcon.png; sourceTree = "<group>"; };
+		9BA6B2B214E0F288005C7B2F /* WebViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WebViewController.h; sourceTree = "<group>"; };
+		9BA6B2B314E0F288005C7B2F /* WebViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WebViewController.m; sourceTree = "<group>"; };
+		9BA6B2B414E0F288005C7B2F /* WebViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = WebViewController.xib; sourceTree = "<group>"; };
 		9BAF760014D8ADE400AFD82D /* SecondConvertIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondConvertIcon.png; sourceTree = "<group>"; };
 		9BAF760214D8B9D300AFD82D /* ScientificIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ScientificIcon.png; sourceTree = "<group>"; };
 		9BAF760414D8BDE800AFD82D /* SecondScientificIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondScientificIcon.png; sourceTree = "<group>"; };
@@ -663,6 +668,9 @@
 			children = (
 				9BA66E6014DF331900FF8122 /* MathTableViewController.h */,
 				9BA66E6114DF331A00FF8122 /* MathTableViewController.m */,
+				9BA6B2B214E0F288005C7B2F /* WebViewController.h */,
+				9BA6B2B314E0F288005C7B2F /* WebViewController.m */,
+				9BA6B2B414E0F288005C7B2F /* WebViewController.xib */,
 				9BA66E6714DF3C0D00FF8122 /* RotatableViewController.h */,
 				9BA66E6814DF3C0D00FF8122 /* RotatableViewController.m */,
 				9BA66E6C14DF3DF800FF8122 /* Reference.css */,
@@ -810,6 +818,7 @@
 				9BA66E7F14DF402A00FF8122 /* FormulasReference.html in Resources */,
 				9BA66E8414DF7BA900FF8122 /* matrixMultiplication.png in Resources */,
 				9BA66E8614DF82B700FF8122 /* SecondBasicCalcIcon.png in Resources */,
+				9BA6B2B614E0F288005C7B2F /* WebViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -897,6 +906,7 @@
 				9BA66E6314DF331A00FF8122 /* MathTableViewController.m in Sources */,
 				9BA66E6914DF3C0D00FF8122 /* RotatableViewController.m in Sources */,
 				9BA66E8214DF48B100FF8122 /* PolygonAreaBrain.m in Sources */,
+				9BA6B2B514E0F288005C7B2F /* WebViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

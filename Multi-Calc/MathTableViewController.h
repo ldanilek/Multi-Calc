@@ -7,7 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "RotatableViewController.h"
+#import "WebViewController.h"
 
 @interface MathTableViewController : UITableViewController
 

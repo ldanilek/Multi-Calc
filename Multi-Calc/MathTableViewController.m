@@ -171,29 +171,13 @@
 {
     NSString *title = [tableView cellForRowAtIndexPath:indexPath].textLabel.text;
     NSString *sourceTitle = [title stringByAppendingString:@"Reference.html"];
-    NSString *path = [[NSBundle mainBundle] pathForResource:sourceTitle ofType:nil];
-    NSURL *url = [NSURL fileURLWithPath:path];
-    NSString *basePath = [[NSBundle mainBundle] bundlePath];
-    NSURL *baseURL = [NSURL fileURLWithPath:basePath];
-    NSString *htmlString = [NSString stringWithContentsOfURL:url encoding:NSUTF8StringEncoding error:NULL];
-    CGRect screen = [[UIScreen mainScreen] bounds];
-    if (self.interfaceOrientation==UIInterfaceOrientationLandscapeLeft||self.interfaceOrientation==UIInterfaceOrientationLandscapeRight) {
-        int width = screen.size.height;
-        screen.size.height=screen.size.width;
-        screen.size.width=width;
-    }
-    int sizeOfNavBar = self.navigationController.navigationBar.bounds.size.height;
-    CGRect webViewFrame = CGRectMake(screen.origin.x, sizeOfNavBar, screen.size.width, screen.size.height-sizeOfNavBar-10);
-    UIWebView *webView = [[UIWebView alloc] initWithFrame:webViewFrame];
-    webView.contentMode=UIViewContentModeRedraw;
-    webView.autoresizingMask=UIViewAutoresizingFlexibleHeight|UIViewAutoresizingFlexibleWidth;
-    webView.backgroundColor=[UIColor blackColor];
-    [webView loadHTMLString:htmlString baseURL:baseURL];
     
-    RotatableViewController *viewController = [[RotatableViewController alloc] init];
+    
+    
+    WebViewController *viewController = [[WebViewController alloc] init];
     viewController.view.backgroundColor=[UIColor blackColor];
     viewController.title=title;
-    [viewController.view addSubview:webView];
+    viewController.fileName=sourceTitle;
     
     [self.navigationController pushViewController:viewController animated:YES];
     
