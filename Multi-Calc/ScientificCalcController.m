@@ -205,6 +205,9 @@
 - (IBAction)digitPressed:(UIButton *)sender
 {
     NSString *digit = sender.titleLabel.text;
+    if ([digit isEqualToString:@""]||!digit) {
+        digit=@"42";
+    }
     [self addToDisplayCharacter:digit];
 }
 

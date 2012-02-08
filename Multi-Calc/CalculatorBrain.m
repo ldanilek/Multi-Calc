@@ -21,7 +21,16 @@
 
 @synthesize functions;
 
+@synthesize parametricValues = _parametricValues;
+@synthesize polarValues=_polarValues;
+@synthesize functionValues=_functionValues;
 @synthesize functionNames=_functionNames;
+
+- (void)deleteAllFunctionValues {
+    _functionValues=[[NSMutableArray alloc] initWithObjects:[[NSMutableDictionary alloc] init], [[NSMutableDictionary alloc] init], [[NSMutableDictionary alloc] init], [[NSMutableDictionary alloc] init], [[NSMutableDictionary alloc] init], nil];
+    _parametricValues=[[NSMutableArray alloc] initWithObjects:[[NSMutableArray alloc] init], [[NSMutableArray alloc] init], [[NSMutableArray alloc] init], [[NSMutableArray alloc] init], nil];
+    _polarValues=[[NSMutableArray alloc] initWithObjects:[[NSMutableArray alloc] init], [[NSMutableArray alloc] init], [[NSMutableArray alloc] init], [[NSMutableArray alloc] init], [[NSMutableArray alloc] init], nil];
+}
 
 - (NSMutableArray *)functions
 {
@@ -39,9 +48,7 @@
     return _functionNames;
 }
 
-@synthesize parametricValues = _parametricValues;
-@synthesize polarValues=_polarValues;
-@synthesize functionValues=_functionValues;
+
 
 - (NSMutableArray *)parametricValues {
     if (!_parametricValues) {

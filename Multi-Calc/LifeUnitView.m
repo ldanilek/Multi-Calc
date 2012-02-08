@@ -11,7 +11,7 @@
 @implementation LifeUnitView
 
 @synthesize alive=_black;
-
+/*
 - (void)setAlive:(BOOL)newAlive
 {
     _black=newAlive;
@@ -20,6 +20,10 @@
     } else {
         self.backgroundColor=[UIColor clearColor];
     }
+}*/
+- (void)setAlive:(BOOL)alive {
+    _black=alive;
+    self.hidden=!alive;
 }
 
 - (BOOL)alive {
@@ -30,6 +34,7 @@
 {
     self = [super initWithFrame:frame];
     if (self) {
+        self.backgroundColor=[UIColor colorWithRed:0 green:0 blue:0 alpha:.3];
         // Initialization code
     }
     return self;

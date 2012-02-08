@@ -11,5 +11,6 @@
 @interface WebViewController : UIViewController
 @property (weak, nonatomic) IBOutlet UIWebView *webView;
 @property (strong) NSString *fileName;
+@property BOOL html;
 
 @end

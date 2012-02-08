@@ -121,6 +121,9 @@
 		9BA66E8614DF82B700FF8122 /* SecondBasicCalcIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA66E8514DF82B700FF8122 /* SecondBasicCalcIcon.png */; };
 		9BA6B2B514E0F288005C7B2F /* WebViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BA6B2B314E0F288005C7B2F /* WebViewController.m */; };
 		9BA6B2B614E0F288005C7B2F /* WebViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9BA6B2B414E0F288005C7B2F /* WebViewController.xib */; };
+		9BA6B2BB14E0FA8C005C7B2F /* matrixDeterminant3x3.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA6B2BA14E0FA8C005C7B2F /* matrixDeterminant3x3.png */; };
+		9BA6B2BD14E1E202005C7B2F /* matrixDeterminant2x2.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA6B2BC14E1E202005C7B2F /* matrixDeterminant2x2.png */; };
+		9BA6B2BF14E20E50005C7B2F /* Todo.html in Resources */ = {isa = PBXBuildFile; fileRef = 9BA6B2BE14E20E50005C7B2F /* Todo.html */; };
 		9BAF760114D8ADE400AFD82D /* SecondConvertIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAF760014D8ADE400AFD82D /* SecondConvertIcon.png */; };
 		9BAF760314D8B9D400AFD82D /* ScientificIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAF760214D8B9D300AFD82D /* ScientificIcon.png */; };
 		9BAF760514D8BDE800AFD82D /* SecondScientificIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAF760414D8BDE800AFD82D /* SecondScientificIcon.png */; };
@@ -317,6 +320,9 @@
 		9BA6B2B214E0F288005C7B2F /* WebViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WebViewController.h; sourceTree = "<group>"; };
 		9BA6B2B314E0F288005C7B2F /* WebViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WebViewController.m; sourceTree = "<group>"; };
 		9BA6B2B414E0F288005C7B2F /* WebViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = WebViewController.xib; sourceTree = "<group>"; };
+		9BA6B2BA14E0FA8C005C7B2F /* matrixDeterminant3x3.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = matrixDeterminant3x3.png; sourceTree = "<group>"; };
+		9BA6B2BC14E1E202005C7B2F /* matrixDeterminant2x2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = matrixDeterminant2x2.png; sourceTree = "<group>"; };
+		9BA6B2BE14E20E50005C7B2F /* Todo.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = Todo.html; sourceTree = "<group>"; };
 		9BAF760014D8ADE400AFD82D /* SecondConvertIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondConvertIcon.png; sourceTree = "<group>"; };
 		9BAF760214D8B9D300AFD82D /* ScientificIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ScientificIcon.png; sourceTree = "<group>"; };
 		9BAF760414D8BDE800AFD82D /* SecondScientificIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondScientificIcon.png; sourceTree = "<group>"; };
@@ -584,6 +590,7 @@
 				9B70356714CFDE1F000D5F41 /* MultiCalcViewController.h */,
 				9B70356814CFDE1F000D5F41 /* MultiCalcViewController.m */,
 				9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */,
+				9BA6B2BE14E20E50005C7B2F /* Todo.html */,
 				9BA66E6614DF332A00FF8122 /* Reference */,
 				9B44A9D214D0A43800FFBE6A /* Menu */,
 				9B2AA7D314D0AB2300AC5675 /* Program */,
@@ -657,6 +664,8 @@
 				9B7035B614CFE05C000D5F41 /* CosineView.xib */,
 				9B06050E14D52AE000C00CF0 /* Logo.png */,
 				9BA66E8314DF7BA800FF8122 /* matrixMultiplication.png */,
+				9BA6B2BC14E1E202005C7B2F /* matrixDeterminant2x2.png */,
+				9BA6B2BA14E0FA8C005C7B2F /* matrixDeterminant3x3.png */,
 				9B7035B714CFE05C000D5F41 /* Description.rtf */,
 				9B70363B14CFE0FD000D5F41 /* Template.rtf */,
 			);
@@ -819,6 +828,9 @@
 				9BA66E8414DF7BA900FF8122 /* matrixMultiplication.png in Resources */,
 				9BA66E8614DF82B700FF8122 /* SecondBasicCalcIcon.png in Resources */,
 				9BA6B2B614E0F288005C7B2F /* WebViewController.xib in Resources */,
+				9BA6B2BB14E0FA8C005C7B2F /* matrixDeterminant3x3.png in Resources */,
+				9BA6B2BD14E1E202005C7B2F /* matrixDeterminant2x2.png in Resources */,
+				9BA6B2BF14E20E50005C7B2F /* Todo.html in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

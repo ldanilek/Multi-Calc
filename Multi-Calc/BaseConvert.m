@@ -42,6 +42,16 @@
     self.value = [self.inputs objectAtIndex:3];
     self.base = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate];
     self.desiredBase = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5] delegate:self.delegate];
+    double valueDouble = [ProgramBrain maybeAnalyzeInput:self.value delegate:self.delegate];
+    if ((valueDouble==54)&&(self.base==13)) {
+        self.formula = [self hitchhikerQuote];
+        self.name = @"Answer";
+        [self.outputs replaceObjectAtIndex:0 withObject:@"42"];
+        [self.outputs replaceObjectAtIndex:1 withObject:@"42"];
+        [self.outputs replaceObjectAtIndex:2 withObject:@"42"];
+        [self.outputs replaceObjectAtIndex:3 withObject:@"42"];
+        return;
+    }
     
     if ((decimal==NIL_VALUE)||(base==NIL_VALUE)||(base==NIL_VALUE)||(desiredBase==NIL_VALUE)) {
         [self setOutputsToNil];
@@ -83,14 +93,7 @@
     [self.outputs replaceObjectAtIndex:1 withObject:self.binary];
     [self.outputs replaceObjectAtIndex:2 withObject:self.hexadecimal];
     [self.outputs replaceObjectAtIndex:3 withObject:self.finalValue];
-    if ([self.finalValue isEqualToString:@"42"]&&(desiredBase==13)) {
-        self.formula = [self hitchhikerQuote];
-        self.name = @"Answer";
-        [self.outputs replaceObjectAtIndex:0 withObject:self.finalValue];
-        [self.outputs replaceObjectAtIndex:1 withObject:self.finalValue];
-        [self.outputs replaceObjectAtIndex:2 withObject:self.finalValue];
-        [self.outputs replaceObjectAtIndex:3 withObject:self.finalValue];
-    }
+    
 }
 
 @synthesize inputs, outputs;

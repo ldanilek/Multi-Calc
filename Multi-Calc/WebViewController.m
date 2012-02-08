@@ -15,6 +15,7 @@
 @implementation WebViewController
 @synthesize webView=_webView;
 @synthesize fileName=_fileName;
+@synthesize html=_html;
 
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
     [self reloadWebView];

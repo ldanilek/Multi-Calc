@@ -171,9 +171,6 @@
 {
     NSString *title = [tableView cellForRowAtIndexPath:indexPath].textLabel.text;
     NSString *sourceTitle = [title stringByAppendingString:@"Reference.html"];
-    
-    
-    
     WebViewController *viewController = [[WebViewController alloc] init];
     viewController.view.backgroundColor=[UIColor blackColor];
     viewController.title=title;

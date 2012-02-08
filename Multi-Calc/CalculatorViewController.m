@@ -522,6 +522,7 @@
 {
     [self.graphView setNeedsDisplay];
     self.brain.selectorToCallOnEnter=nil;
+    [self.brain deleteAllFunctionValues];
     BOOL function = [self.delegate valueForSettingTitle:@"Function"];
      BOOL preloadfunction = [self.delegate valueForSettingTitle:@"Pre-Load Function"];
     BOOL parametric = [self.delegate valueForSettingTitle:@"Parametric"];
@@ -682,9 +683,18 @@
     } else if ([mode isEqualToString:@"2nd"]) {
         //sender.highlighted=YES;
         self.firstOperationLayoutShowing = !self.firstOperationLayoutShowing;
+        [sender setTitle:@"1st" forState:UIControlStateNormal];
         /*for (CalculatorButtonsView  *buttonView in self.buttonScrollView.subviews) {
             buttonView.second=!self.firstOperationLayoutShowing;
         }*/
+        [self loadButtons];
+    } else if ([mode isEqualToString:@"1st"]) {
+        //sender.highlighted=YES;
+        self.firstOperationLayoutShowing = !self.firstOperationLayoutShowing;
+        [sender setTitle:@"2nd" forState:UIControlStateNormal];
+        /*for (CalculatorButtonsView  *buttonView in self.buttonScrollView.subviews) {
+         buttonView.second=!self.firstOperationLayoutShowing;
+         }*/
         [self loadButtons];
     } else if ([mode isEqual:@"Y="]) {
         if (self.type!=GraphingCalculatorTypeYEquals) {

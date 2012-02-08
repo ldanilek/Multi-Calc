@@ -12,6 +12,7 @@
 @interface ProgramViewController()
 
 - (void)resetFrames;
+- (CGRect)scrollViewFrameIPad:(BOOL)iPad keyboardUp:(BOOL)keyboard portrait:(BOOL)portrait navigationBarWhite:(BOOL)white;
 
 @end
 
@@ -23,7 +24,21 @@
     [self resetFrames];
     [self.scrollView flashScrollIndicators];
 }
-
+#define STOREBUTTONSIZE 30
+- (CGRect)storeButtonFrameIPad:(BOOL)iPad keyboardUp:(BOOL)keyboard portrait:(BOOL)portrait navigationBarWhite:(BOOL)white {
+    CGRect final = self.storeButton.frame;
+    if (keyboard) {
+        CGRect scrollFrame = [self scrollViewFrameIPad:iPad keyboardUp:YES portrait:portrait navigationBarWhite:white];
+        final.size.width=STOREBUTTONSIZE;
+        final.size.height=STOREBUTTONSIZE;
+        final.origin.x=scrollFrame.size.width-STOREBUTTONSIZE + scrollFrame.origin.x;
+        final.origin.y=scrollFrame.size.height-STOREBUTTONSIZE + scrollFrame.origin.y;
+        return final;
+    } else {
+        return CGRectMake(-100, -100, 10, 10);
+    }
+    return final;
+}
 
 - (CGRect)formulaFrameIPad:(BOOL)iPad keyboardUp:(BOOL)keyboard portrait:(BOOL)portrait
 {
@@ -300,6 +315,7 @@
 - (void)resetFrames {
     BOOL iPad = UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad;
     BOOL portrait = self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown;
+    BOOL white = self.navigationController.navigationBar.barStyle==UIBarStyleDefault;
     for (UILabel *inputTitleLabel in [self inputTitles]) {
         inputTitleLabel.frame=[self.programBrain frameForType:inputTitle index:[[self inputTitles] indexOfObject:inputTitleLabel] iPad:iPad orientationPortrait:portrait convert:onlyInputs];
     }
@@ -313,7 +329,8 @@
         outputLabel.frame=[self.programBrain frameForType:output index:[[self outputLabels] indexOfObject:outputLabel] iPad:iPad orientationPortrait:portrait convert:onlyInputs];
     }
     self.formulaDisplay.frame=[self formulaFrameIPad:iPad keyboardUp:self.keyboardOnScreen portrait:portrait];
-    self.scrollView.frame=[self scrollViewFrameIPad:iPad keyboardUp:self.keyboardOnScreen portrait:portrait navigationBarWhite:self.navigationController.navigationBar.barStyle==UIBarStyleDefault];
+    self.scrollView.frame=[self scrollViewFrameIPad:iPad keyboardUp:self.keyboardOnScreen portrait:portrait navigationBarWhite:white];
+    self.storeButton.frame=[self storeButtonFrameIPad:iPad keyboardUp:self.keyboardOnScreen portrait:portrait navigationBarWhite:white];
 }
 
 - (BOOL)textFieldShouldEndEditing:(UITextField *)textField

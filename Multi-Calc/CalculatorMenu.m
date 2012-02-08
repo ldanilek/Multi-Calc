@@ -570,10 +570,58 @@
     }
 }
 
+- (void)randomInfo {
+    int randomint = rand()%4;
+    WebViewController *controller = [[WebViewController alloc] init];
+    NSString *fileName=nil;
+    switch (randomint) {
+        case 0:
+            fileName = @"Description.rtf";
+            break;
+            
+        case 1:
+            fileName=@"Todo.html";
+            break;
+            
+        case 2:
+            fileName=@"Template.rtf";
+            break;
+            
+        case 3:
+            fileName=@"Template.rtf";
+            break;
+            
+        default:
+            break;
+    }
+    controller.fileName=fileName;
+    controller.title=fileName;
+    controller.navigationItem.leftBarButtonItem=[[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(dismissModalViewControllerAnimated:)];
+    UINavigationController *navcontroller=[[UINavigationController alloc] initWithRootViewController:controller];
+    navcontroller.navigationBar.barStyle=UIBarStyleBlackTranslucent;
+    [self presentModalViewController:navcontroller animated:YES];
+}
+
+- (void)lifePan:(UIPanGestureRecognizer *)gesture {
+    if (gesture.state==UIGestureRecognizerStateEnded) {
+        CGPoint translation = [gesture translationInView:_lifeView];
+        if (translation.x<30) {
+            if (translation.x>-30) {
+                if (translation.y<-400) {
+                    [self randomInfo];
+                }
+            }
+        }
+        [gesture setTranslation:CGPointZero inView:_lifeView];
+    }
+}
+
 - (void)backgroundViewAdd {
     self.lifeView = [[LifeView alloc] initWithFrame:self.view.bounds delegate:(UIViewController <Alerts> *)self];
     self.lifeView.delegate = (UIViewController <Alerts> *)self;
     _lifeView.backgroundColor=self.view.backgroundColor;
+    UIPanGestureRecognizer *panGesture=[[UIPanGestureRecognizer alloc] initWithTarget:self action:@selector(lifePan:)];
+    [_lifeView addGestureRecognizer:panGesture];
     [self.view addSubview:_lifeView];
 }
 

@@ -13,6 +13,7 @@
 #import "VariablesTableViewController.h"
 #import "LifeView.h"
 #import "MultiCalcProtocol.h"
+#import "WebViewController.h"
 
 
 static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* current, double threshold) {

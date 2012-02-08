@@ -14,6 +14,7 @@
 @interface CalculatorBrain : NSObject {
     NSString *variableName;
 }
+- (void)deleteAllFunctionValues;
 @property BOOL radians;
 - (void)setVariable;
 @property (weak) id <ProgramBrainDelegateProtocol> delegate;
