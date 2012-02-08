@@ -9,13 +9,14 @@
 #import "ProgramViewController.h"
 #import <AudioToolbox/AudioToolbox.h>
 
-@interface ProgramViewController()
+@interface ProgramViewController() <UIAlertViewDelegate>
 
 - (void)resetFrames;
 - (CGRect)scrollViewFrameIPad:(BOOL)iPad keyboardUp:(BOOL)keyboard portrait:(BOOL)portrait navigationBarWhite:(BOOL)white;
 
 @end
 
+#define FIRST_TIME_KEY @"ProgramOpenedBefore"
 
 @implementation ProgramViewController
 
@@ -23,7 +24,12 @@
     [super viewDidAppear:animated];
     [self resetFrames];
     [self.scrollView flashScrollIndicators];
+    if (![[NSUserDefaults standardUserDefaults] boolForKey:FIRST_TIME_KEY]) {
+        UIAlertView *alert=[[UIAlertView alloc] initWithTitle:@"Welcome to Programs!" message:@"Type inputs on the left, hit compute or done, and read outputs on the right. Formula/Information about the program is below." delegate:self cancelButtonTitle:@"Later" otherButtonTitles:@"OK!", nil];
+        [alert show];
+    }
 }
+
 #define STOREBUTTONSIZE 30
 - (CGRect)storeButtonFrameIPad:(BOOL)iPad keyboardUp:(BOOL)keyboard portrait:(BOOL)portrait navigationBarWhite:(BOOL)white {
     CGRect final = self.storeButton.frame;
@@ -253,7 +259,12 @@
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
     if (!buttonIndex==[alertView cancelButtonIndex]) {
-        [ProgramBrain analyzeVariableSetter:[alertView.message stringByReplacingOccurrencesOfString:@"?" withString:@""] delegate:self.programBrain.delegate];
+        if ([alertView.title isEqualToString:@"Set Ans"]) {
+            [ProgramBrain analyzeVariableSetter:[alertView.message stringByReplacingOccurrencesOfString:@"?" withString:@""] delegate:self.programBrain.delegate];
+        } else {
+            [[NSUserDefaults standardUserDefaults] setBool:YES forKey:FIRST_TIME_KEY];
+            [[NSUserDefaults standardUserDefaults] synchronize];
+        }
     }
 }
 
