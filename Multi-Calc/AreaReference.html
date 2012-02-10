@@ -3,6 +3,27 @@
         <link rel="stylesheet" type="text/css" href="Reference.css" />
     </head>
     <body>
-        <h1>Functions</h1>
+        <h1>Given Sides, Angles</h1>
+        <h2>Triangle</h2>
+        <p>A=bh/2 b=base h=height (traditional)</p>
+        <p>A=sqrt(s(s-a)(s-b)(s-c)) a,b,c are sides, s is semiperimeter (heron's formula)</p>
+        <p>A=&frac12;bc*sin(A) b,c are sides, A is angle between b,c (trigonometric formula)</p>
+        <h2>Square</h2>
+        <p>A=s^2</p>
+        <h2>Parallelogram (and Rectangle)</h2>
+        <p>A=b*h</p>
+        <h2>Kite</h2>
+        <p>A=(diagonal1+diagonal2)/2</p>
+        <h2>Trapezoid</h2>
+        <p>A=average(base1+base2)*height</p>
+        <h1>Given Coordinates</h1>
+        <h2>Parallelogram</h2>
+        <p>Find components of vectors representing sides of the Parallelogram stemming from a single vertex. Make a matrix of these vector components. Find the determinant of the matrix</p>
+        <p>A=abs(determinant)</p>
+        <h2>Triangle</h2>
+        <p>Find components of any 2 vectors representing sides of the triangle. Put these components in a matrix and find the determinant</p>
+        <p>A=abs(determinant)/2</p>
+        <h2>Polygon (any)</h2>
+        <p>Take coordinates of vertices of polygon in order (if counterclockwise, determinant is positive, otherwise negative). Make matrices with the coordinates as follows: X coordinates go in left part of matrices, Y coordinates in the right. Each point must be in the bottom of one matrix and the top of the next (the last point is carried over to be the first point). Place the points in a string of matrices. Add the determinants of the matrices together and divide by 2. This is the area.</p>
     </body>
 </html>

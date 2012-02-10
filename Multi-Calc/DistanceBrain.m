@@ -30,7 +30,7 @@
 - (NSString *)formula
 {
     if (!formula){
-        formula = @"Distance between A and B";
+        formula = @"D is Distance between A and B, where A and B are points in 1, 2, or 3 dimensions. Represent points like x or (x,y) or (x,y,z). M is midpoint between A and B. D=sqrt((x1-x0)^2+(y1-y0)^2); M=((x1+x0)/2, (y1-y0)/2).";
     }
     return formula;
 }
@@ -50,14 +50,26 @@
         return;
     }
     
+    double(^square)(double) = ^(double toSquare) {
+        return toSquare*toSquare;
+    };
+    double(^average)(double, double) = ^(double first, double second) {
+        return (first+second)/2;
+    };
     
-    double zChangeSquared = pow((z1-z0), 2);
-    double xChangeSquared = pow((x1-x0), 2);
-    double yChangeSquared = pow((y1-y0), 2);
+    double zChangeSquared = square(z1-z0);
+    double xChangeSquared = square(x1-x0);
+    double yChangeSquared = square(y1-y0);
     double distance = sqrt(xChangeSquared + yChangeSquared + zChangeSquared);
     self.d=distance;
     
+    double averageX=average(x0,x1);
+    double averageY=average(y0,y1);
+    double averageZ=average(z0,z1);
+    NSString *midpointOfSegment=[NSString stringWithFormat:@"(%g ,%g ,%g)", averageX,averageY,averageZ];
+    
     [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", self.d]];
+    [self.outputs replaceObjectAtIndex:1 withObject:midpointOfSegment];
 }
 
 @synthesize inputs, outputs;
@@ -73,28 +85,10 @@
 - (NSArray *)outputs
 {
     if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"d", nil];
+        outputs = [[NSMutableArray alloc] initWithObjects:@"d",@"M", nil];
     }
     return outputs;
 }
 
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
-
-- (void)dealloc
-{/*
-    [name release];
-    [formula release];
-    [inputs release];
-    [outputs release];
-    [super dealloc];*/
-}
 
 @end

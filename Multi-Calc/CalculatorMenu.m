@@ -608,7 +608,11 @@
         if (translation.x<30) {
             if (translation.x>-30) {
                 if (translation.y<-400) {
-                    [self randomInfo];
+                    timesSwiped++;
+                    if (timesSwiped>4) {
+                        timesSwiped=0;
+                        [self randomInfo];
+                    }
                 }
             }
         }
@@ -617,6 +621,7 @@
 }
 
 - (void)backgroundViewAdd {
+    timesSwiped=0;
     self.lifeView = [[LifeView alloc] initWithFrame:self.view.bounds delegate:(UIViewController <Alerts> *)self];
     self.lifeView.delegate = (UIViewController <Alerts> *)self;
     _lifeView.backgroundColor=self.view.backgroundColor;
@@ -757,6 +762,9 @@
 }
 
 - (NSDictionary *)constants{
+    double(^scientificnotation)(double, int) = ^(double P, int E) {
+        return P*pow(10, E);
+    };
     NSMutableDictionary *contants = [[NSMutableDictionary alloc] init];
     [contants setValue:[NSNumber numberWithDouble:M_PI] forKey:@"pi"];
     [contants setValue:[NSNumber numberWithDouble:M_E] forKey:@"e"];
@@ -769,6 +777,10 @@
     [contants setValue:[NSNumber numberWithDouble:144] forKey:@"gross"];
     [contants setValue:[NSNumber numberWithDouble:6.626*pow(10, -34)] forKey:@"Planck"];
     [contants setValue:[NSNumber numberWithDouble:299792458] forKey:@"light"];
+    [contants setValue:[NSNumber numberWithDouble:scientificnotation(6.67,-11)] forKey:@"gravity"];
+    [contants setValue:[NSNumber numberWithDouble:8.314] forKey:@"gas"];
+    [contants setValue:[NSNumber numberWithDouble:scientificnotation(1.38,-23)] forKey:@"boltzmann"];
+    [contants setValue:[NSNumber numberWithDouble:scientificnotation(1.6,-19)] forKey:@"electroncharge"];
     return [contants copy];
 }
 

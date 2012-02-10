@@ -83,6 +83,10 @@
     self.variableName.delegate=self;
     self.variableName.borderStyle=UITextBorderStyleRoundedRect;
     self.variableValue = [[UITextField alloc] initWithFrame:CGRectMake(100, 100*multiplier, 200*multiplier, 30*multiplier)];
+    UIFont *oldFont=self.variableName.font;
+    UIFont *font = [UIFont fontWithName:@"It needs a name?" size:oldFont.pointSize*multiplier];
+    self.variableName.font=font;
+    self.variableValue.font=font;
     self.variableValue.delegate=self;
     self.variableName.placeholder=@"Name";
     self.variableName.text = self.oldVariable;

@@ -31,6 +31,7 @@ static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* curren
 @interface CalculatorMenu : UIViewController <UIAccelerometerDelegate>{
     BOOL supportsBlocks;
     BOOL histeresisExcited;
+    unsigned int timesSwiped;
 }
 
 @property(strong) UIAcceleration* lastAcceleration;
