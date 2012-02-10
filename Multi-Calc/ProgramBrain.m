@@ -1021,14 +1021,20 @@
 
 
 + (double)maybeAnalyzeFunction:(NSString *)input radians:(BOOL)radians{//saves lots of time
-    if ([ProgramBrain justDouble:input]) {
-        return [input doubleValue];//2 for @"2" input or @"2-1" input
+    double originalInputDoubleValue = [input doubleValue];
+    NSString *stringMayBeDouble = [NSString stringWithFormat:@"%g",originalInputDoubleValue];
+    if ([stringMayBeDouble isEqualToString:input]) {
+        return originalInputDoubleValue;//2 for @"2" input or @"2-1" input
     }
     if (input.length>=4) {
         NSString *first3Letters = [input substringToIndex:3];
-        NSString *positive = [input substringFromIndex:3];
-        if ([first3Letters isEqual:NEGATIVE] && [ProgramBrain justDouble:positive]) {
-            return -1*[positive doubleValue];
+        if ([first3Letters isEqual:NEGATIVE]) {
+            NSString *positive = [input substringFromIndex:3];
+            double positiveDoubleValue = [positive doubleValue];
+            NSString *stringFromPositiveDoubleValue = [NSString stringWithFormat:@"%g", positiveDoubleValue];
+            if ([stringFromPositiveDoubleValue isEqualToString:positive]) {
+                return -1*positiveDoubleValue;
+            }
         }
     }
     if ([input isEqualToString:NEGATIVE]) {
@@ -1079,8 +1085,10 @@
         NSString *between = [input substringWithRange:rangeOfBetweenParenthesis];
         NSString *left = [input stringByReplacingOccurrencesOfString:between withString:@""];
         if ([left isEqualToString:@"()"]) {
-            if ([ProgramBrain justDouble:between]) {
-                return [between doubleValue];
+            double betweendoublevalue = [between doubleValue];
+            NSString *betweenStringFromDouble=[NSString stringWithFormat:@"%g", betweendoublevalue];
+            if ([between isEqualToString:betweenStringFromDouble]) {
+                return betweendoublevalue;
             }
         }
     }

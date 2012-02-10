@@ -31,7 +31,7 @@
 - (NSString *)formula
 {
     if (!formula){
-        formula= @"ax²+bx+c=y (x,0) (h,k) (x,0)";
+        formula= @"ax²+bx+c=y (x,0) (h,k) (x,0) D=b²-4ac x=(-b±√(D))/(2a)";
     }
     return formula;
 }
@@ -47,8 +47,9 @@
         [self setOutputsToNil];
         return;
     }
+    double discriminant=0;
     if (a) {
-        double discriminant = sqrt((b*b)-4*a*c);
+        discriminant = sqrt((b*b)-4*a*c);
         double negativeB = (-1*b);
         double twoA = (2*a);
         self.x1 = ((negativeB+discriminant)/twoA);
@@ -68,6 +69,7 @@
     [self.outputs replaceObjectAtIndex:1 withObject:[NSString stringWithFormat:@"%g", self.x2]];
     [self.outputs replaceObjectAtIndex:2 withObject:[NSString stringWithFormat:@"%g", self.h]];
     [self.outputs replaceObjectAtIndex:3 withObject:[NSString stringWithFormat:@"%g", self.k]];
+    [self.outputs replaceObjectAtIndex:4 withObject:[NSString stringWithFormat:@"%g", discriminant]];
 }
 
 @synthesize inputs, outputs;
@@ -83,7 +85,7 @@
 - (NSArray *)outputs
 {
     if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"x", @"x", @"h", @"k", nil];
+        outputs = [[NSMutableArray alloc] initWithObjects:@"x", @"x", @"h", @"k", @"D", nil];
     }
     return outputs;
 }

@@ -71,12 +71,19 @@
     //[button release];
     [super viewDidLoad];
     if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPhone) {
+        /*
         UIButton *constants = [UIButton buttonWithType:UIButtonTypeRoundedRect];
         constants.frame = CGRectMake(200, 430, 100, 40);
         [constants setTitle:@"Constants" forState:UIControlStateNormal];
         constants.titleLabel.font = [UIFont fontWithName:@"Marker Felt" size:24];
         [constants addTarget:self action:@selector(constantViewControllerAdd) forControlEvents:UIControlEventTouchUpInside];
         [self.navigationController.view addSubview:constants];
+         */
+        UIBarButtonItem *constants = [[UIBarButtonItem alloc] initWithTitle:@"Constants" style:UIBarButtonItemStyleBordered target:self action:@selector(constantViewControllerAdd)];
+        UIBarButtonItem *space = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil];
+        self.navigationController.toolbarHidden=NO;
+        self.toolbarItems=[NSArray arrayWithObjects:space, constants, nil];
+        self.navigationController.toolbar.barStyle=UIBarStyleBlackOpaque;
     }
     
     
