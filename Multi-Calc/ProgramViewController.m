@@ -76,18 +76,18 @@
         }
     } else {//phone
         if (portrait) {
-            final.size.height=170;
+            final.size.height=160;
             if (keyboard) {
                 final.origin.y = 300;
             } else {
-                final.origin.y = 255;
+                final.origin.y = 260;
             }
         } else {;
-            final.size.height=100;
+            final.size.height=90;
             if (keyboard) {
                 final.origin.y=200;
             } else {
-                final.origin.y=180;
+                final.origin.y=185;
             }
         }
     }
