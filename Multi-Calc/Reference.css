@@ -7,10 +7,7 @@ h2 	{
     font-family: "Times New Roman";
 }
 p {
-    text-indent:2em;
-}
-pre {
-    text-indent:2em;
+    text-indent:1em;
 }
 body {
     background: #000000;

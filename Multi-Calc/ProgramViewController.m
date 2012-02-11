@@ -22,6 +22,9 @@
 
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
+    if (onlyInputs) {
+        self.storeButton.hidden=YES;
+    }
     [self resetFrames];
     [self.scrollView flashScrollIndicators];
     if (![[NSUserDefaults standardUserDefaults] boolForKey:FIRST_TIME_KEY]) {
@@ -73,7 +76,7 @@
         }
     } else {//phone
         if (portrait) {
-            final.size.height=180;
+            final.size.height=170;
             if (keyboard) {
                 final.origin.y = 300;
             } else {

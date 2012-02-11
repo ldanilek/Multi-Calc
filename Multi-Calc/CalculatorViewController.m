@@ -440,10 +440,10 @@
             self.display4.backgroundColor = [self yequalsbackgroundColor];
             self.display5.backgroundColor = [self yequalsbackgroundColor];
         } else if ([self.delegate valueForSettingTitle:@"Parametric"]) {
-            self.display1.text=[@"X=" stringByAppendingString:[[self.brain functions] objectAtIndex:0]];
-            self.display2.text=[@"Y=" stringByAppendingString:[[self.brain functions] objectAtIndex:1]];
-            self.display3.text=[@"X=" stringByAppendingString:[[self.brain functions] objectAtIndex:2]];
-            self.display4.text=[@"Y=" stringByAppendingString:[[self.brain functions] objectAtIndex:3]];
+            self.display1.text=[@"X=" stringByAppendingString:[[self.brain functionNames] objectAtIndex:0]];
+            self.display2.text=[@"Y=" stringByAppendingString:[[self.brain functionNames] objectAtIndex:1]];
+            self.display3.text=[@"X=" stringByAppendingString:[[self.brain functionNames] objectAtIndex:2]];
+            self.display4.text=[@"Y=" stringByAppendingString:[[self.brain functionNames] objectAtIndex:3]];
             self.display5.text=@"";
             self.display1.textColor = [UIColor blueColor];
             self.display2.textColor = [UIColor blueColor];
@@ -454,11 +454,11 @@
             self.display3.backgroundColor = [self yequalsbackgroundColor];
             self.display4.backgroundColor = [self yequalsbackgroundColor];
         } else if ([self.delegate valueForSettingTitle:@"Polar"]) {
-            self.display1.text=[@"r=" stringByAppendingString:[[self.brain functions] objectAtIndex:0]];
-            self.display2.text=[@"r=" stringByAppendingString:[[self.brain functions] objectAtIndex:1]];
-            self.display3.text=[@"r=" stringByAppendingString:[[self.brain functions] objectAtIndex:2]];
-            self.display4.text=[@"r=" stringByAppendingString:[[self.brain functions] objectAtIndex:3]];
-            self.display5.text=[@"r=" stringByAppendingString:[[self.brain functions] objectAtIndex:4]];
+            self.display1.text=[@"r=" stringByAppendingString:[[self.brain functionNames] objectAtIndex:0]];
+            self.display2.text=[@"r=" stringByAppendingString:[[self.brain functionNames] objectAtIndex:1]];
+            self.display3.text=[@"r=" stringByAppendingString:[[self.brain functionNames] objectAtIndex:2]];
+            self.display4.text=[@"r=" stringByAppendingString:[[self.brain functionNames] objectAtIndex:3]];
+            self.display5.text=[@"r=" stringByAppendingString:[[self.brain functionNames] objectAtIndex:4]];
             self.display1.textColor = [UIColor blueColor];
             self.display2.textColor = [UIColor redColor];
             self.display3.textColor = [UIColor brownColor];

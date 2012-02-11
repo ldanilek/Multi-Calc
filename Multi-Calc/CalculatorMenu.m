@@ -609,7 +609,9 @@
             if (translation.x>-30) {
                 if (translation.y<-400) {
                     timesSwiped++;
+                    NSLog(@"Times Swiped=%d", timesSwiped);
                     if (timesSwiped>4) {
+                        NSLog(@"Showing random info");
                         timesSwiped=0;
                         [self randomInfo];
                     }
@@ -750,7 +752,7 @@
 @synthesize variables;
 
 - (void)setStarterVariables {
-    NSDictionary *starter = [NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithDouble:.05], @"tax", [NSNumber numberWithDouble:.15], @"tip", [NSNumber numberWithDouble:0], @"X", [NSNumber numberWithDouble:0], @"Ans", nil];
+    NSDictionary *starter = [NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithDouble:.35], @"tax", [NSNumber numberWithDouble:.15], @"tip", [NSNumber numberWithDouble:42], @"X", [NSNumber numberWithDouble:42], @"Ans", nil];
     [[NSUserDefaults standardUserDefaults] setObject:starter forKey:@"Variables"];
 }
 
