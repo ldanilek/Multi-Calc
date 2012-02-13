@@ -4,7 +4,7 @@
     </head>
     <body>
         <h1>Definition</h1>
-        <p>A matrix is an array of values. It has columns and rows. A matrix's dimensions can be described as AxB where A is the amount of rows and B is the amount of columns. A square matrix has dimensions AxA. An element in a matrix has a place m,n where m is the row and n is the column. This place can be written in subscript on the matrix name to idenify the value in relationship to its matrix.</p>
+        <p>A matrix is an array of values. It has columns and rows. A matrix's dimensions can be described as AxB where A is the amount of rows and B is the amount of columns. A square matrix has dimensions AxA. An element in a matrix has a place m,n where m is the row and n is the column. This place can be written in subscript on the matrix name to identify the value in relationship to its matrix.</p>
         <p>This is a 2x2 matrix (inconsistencies in iOS necessitate the [ instead of the ⎡, see?):</p>
         <p>[14 3]</p>
         <p>[21 4]</p>
@@ -21,13 +21,13 @@
         <p>[63 12]</p>
         
         <h1>Addition and subtraction</h1>
-        <p>Matrix addition and subtraction is simple. The answer is a matrix with the same dimensions as both original matrices (you can't add or subtract matrices with different dimensions). Simply add or subtract the elements in each place in the first place with each place in the second and place the answer in the corresponding place in the sum or difference matrix.For example:</p>
+        <p>Matrix addition and subtraction is simple. The answer is a matrix with the same dimensions as both original matrices (you can't add or subtract matrices with different dimensions). Simply add or subtract the elements in each place in the first matrix with each corresponding place in the second and put the answer in the corresponding location in the sum or difference matrix. For example:</p>
         <p>[3 2] + [4 -3] = [7 -1]</p>
         <p>Subtraction:</p>
         <p>[4 5] - [1 -7] = [3 12]</p>
         
         <h1>Multiplication</h1>
-        <p>Matrix multiplication is hard to understand and takes longer than one might expect. First come the rules: 2 matrices can only be multiplied if the 1st's column count is the same as the second's row count. For example, a 2x4 matrix (2 rows 4 columns) can only be multiplied by a matrix with 4 rows. Multiplication is not commutative. The easiest way to multiply matrices is to put the second matrix above and to the right of the first matrix so that they touch one corner. Draw a grid in the space vacated by the second matrix which has the same number of rows as the first matrix and the same number of columns as the second matrix. These are the dimensions of the final matrix. For each value in the first row of the first matrix, multiply by each corresponding value in the first column of the second matrix, and add all of these together to get the top left value in the product matrix. Sound difficult yet? Do the same for each row in the first and each column in the second until every element in the final is filled. Perhaps a picture: <img src="matrixMultiplication.png" height="250" width="250">. As you can see, each element in the final is obtained by adding the products of each value in the row of the first and column of the second. Every row of the first is multiplied and added by every column of the second to get a unique value for the element in the final.</p>
+        <p>Matrix multiplication is hard to understand and takes longer than one might expect. First come the rules: 2 matrices can only be multiplied if the first's column count is the same as the second's row count. For example, a 2x4 matrix (2 rows 4 columns) can only be multiplied by a matrix with 4 rows. Multiplication is not commutative. The easiest way to multiply matrices is to put the second matrix above and to the right of the first matrix so that they touch one corner. Draw a grid in the space vacated by the second matrix which has the same number of rows as the first matrix and the same number of columns as the second matrix. These are the dimensions of the final matrix. For each value in the first row of the first matrix, multiply by each corresponding value in the first column of the second matrix, and add all of these together to get the top left value in the product matrix. Sound difficult yet? Do the same for each row in the first and each column in the second until every element in the final is filled. Perhaps a picture: <img src="matrixMultiplication.png" height="250" width="250">. As you can see, each element in the final is obtained by adding the products of each value in the row of the first and column of the second. Every row of the first is multiplied and added by every column of the second to get a unique value for the element in the final.</p>
         
         <h1>Determinant</h1>
             
