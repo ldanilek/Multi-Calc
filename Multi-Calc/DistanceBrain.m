@@ -66,7 +66,7 @@
     double averageX=average(x0,x1);
     double averageY=average(y0,y1);
     double averageZ=average(z0,z1);
-    NSString *midpointOfSegment=[NSString stringWithFormat:@"(%g ,%g ,%g)", averageX,averageY,averageZ];
+    NSString *midpointOfSegment=[NSString stringWithFormat:@"(%g, %g, %g)", averageX,averageY,averageZ];
     
     [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", self.d]];
     [self.outputs replaceObjectAtIndex:1 withObject:midpointOfSegment];

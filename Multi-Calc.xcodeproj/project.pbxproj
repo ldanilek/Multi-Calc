@@ -32,9 +32,6 @@
 		9B70359414CFDEAC000D5F41 /* Basso.aiff in Resources */ = {isa = PBXBuildFile; fileRef = 9B70358814CFDEAB000D5F41 /* Basso.aiff */; };
 		9B70359514CFDEAC000D5F41 /* Blow.aiff in Resources */ = {isa = PBXBuildFile; fileRef = 9B70358914CFDEAB000D5F41 /* Blow.aiff */; };
 		9B70359814CFDEAC000D5F41 /* default Icon1.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B70358C14CFDEAB000D5F41 /* default Icon1.png */; };
-		9B70359914CFDEAC000D5F41 /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B70358D14CFDEAB000D5F41 /* Default.png */; };
-		9B70359A14CFDEAC000D5F41 /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B70358E14CFDEAC000D5F41 /* Default@2x.png */; };
-		9B70359B14CFDEAC000D5F41 /* GrapherIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B70358F14CFDEAC000D5F41 /* GrapherIcon.png */; };
 		9B70359C14CFDEAC000D5F41 /* photo-13.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B70359014CFDEAC000D5F41 /* photo-13.png */; };
 		9B70359D14CFDEAC000D5F41 /* SecondAdvancedIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B70359114CFDEAC000D5F41 /* SecondAdvancedIcon.png */; };
 		9B70359E14CFDEAC000D5F41 /* SecondGrapherIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B70359214CFDEAC000D5F41 /* SecondGrapherIcon.png */; };
@@ -102,6 +99,10 @@
 		9B70364B14CFE0FE000D5F41 /* TimeConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363D14CFE0FD000D5F41 /* TimeConvert.m */; };
 		9B70364C14CFE0FE000D5F41 /* VariablesTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363F14CFE0FD000D5F41 /* VariablesTableViewController.m */; };
 		9B70364D14CFE0FE000D5F41 /* WeightConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70364114CFE0FE000D5F41 /* WeightConvert.m */; };
+		9BA026DE14E764180009E17C /* GrapherIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA026DD14E764180009E17C /* GrapherIcon.png */; };
+		9BA026E014E797570009E17C /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA026DF14E797570009E17C /* Default.png */; };
+		9BA026ED14E799840009E17C /* Default-Portrait~ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA026EC14E799840009E17C /* Default-Portrait~ipad.png */; };
+		9BA026EF14E79F470009E17C /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA026EE14E79F470009E17C /* Default@2x.png */; };
 		9BA0B03D14DD1D94009A0244 /* SecondHelpIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA0B03C14DD1D93009A0244 /* SecondHelpIcon.png */; };
 		9BA0B04014DD1F59009A0244 /* HelpIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA0B03F14DD1F59009A0244 /* HelpIcon.png */; };
 		9BA66E6314DF331A00FF8122 /* MathTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BA66E6114DF331A00FF8122 /* MathTableViewController.m */; };
@@ -180,9 +181,6 @@
 		9B70358814CFDEAB000D5F41 /* Basso.aiff */ = {isa = PBXFileReference; lastKnownFileType = audio.aiff; path = Basso.aiff; sourceTree = "<group>"; };
 		9B70358914CFDEAB000D5F41 /* Blow.aiff */ = {isa = PBXFileReference; lastKnownFileType = audio.aiff; path = Blow.aiff; sourceTree = "<group>"; };
 		9B70358C14CFDEAB000D5F41 /* default Icon1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "default Icon1.png"; sourceTree = "<group>"; };
-		9B70358D14CFDEAB000D5F41 /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = "<group>"; };
-		9B70358E14CFDEAC000D5F41 /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x.png"; sourceTree = "<group>"; };
-		9B70358F14CFDEAC000D5F41 /* GrapherIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = GrapherIcon.png; sourceTree = "<group>"; };
 		9B70359014CFDEAC000D5F41 /* photo-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "photo-13.png"; sourceTree = "<group>"; };
 		9B70359114CFDEAC000D5F41 /* SecondAdvancedIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondAdvancedIcon.png; sourceTree = "<group>"; };
 		9B70359214CFDEAC000D5F41 /* SecondGrapherIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondGrapherIcon.png; sourceTree = "<group>"; };
@@ -298,6 +296,10 @@
 		9B70364114CFE0FE000D5F41 /* WeightConvert.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WeightConvert.m; sourceTree = "<group>"; };
 		9B9DCDB514D224A100BDEC9E /* default Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "default Icon.png"; sourceTree = "<group>"; };
 		9B9DCDB814D224B200BDEC9E /* default Icon1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "default Icon1.png"; sourceTree = "<group>"; };
+		9BA026DD14E764180009E17C /* GrapherIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = GrapherIcon.png; sourceTree = "<group>"; };
+		9BA026DF14E797570009E17C /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = "<group>"; };
+		9BA026EC14E799840009E17C /* Default-Portrait~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-Portrait~ipad.png"; sourceTree = "<group>"; };
+		9BA026EE14E79F470009E17C /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x.png"; sourceTree = "<group>"; };
 		9BA0B03C14DD1D93009A0244 /* SecondHelpIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondHelpIcon.png; sourceTree = "<group>"; };
 		9BA0B03F14DD1F59009A0244 /* HelpIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = HelpIcon.png; sourceTree = "<group>"; };
 		9BA66E6014DF331900FF8122 /* MathTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MathTableViewController.h; sourceTree = "<group>"; };
@@ -550,6 +552,9 @@
 		9B70354014CFDE1D000D5F41 = {
 			isa = PBXGroup;
 			children = (
+				9BA026EE14E79F470009E17C /* Default@2x.png */,
+				9BA026EC14E799840009E17C /* Default-Portrait~ipad.png */,
+				9BA026DF14E797570009E17C /* Default.png */,
 				9B6BCAAF14E5F7DB001C8820 /* PolarCircle-Landscape@2x.png */,
 				9BE7E0B714D2260F001A905D /* iPad Icon.png */,
 				9B9DCDB814D224B200BDEC9E /* default Icon1.png */,
@@ -647,17 +652,15 @@
 				9B70358814CFDEAB000D5F41 /* Basso.aiff */,
 				9B70358914CFDEAB000D5F41 /* Blow.aiff */,
 				9B70358C14CFDEAB000D5F41 /* default Icon1.png */,
-				9B70358D14CFDEAB000D5F41 /* Default.png */,
-				9B70358E14CFDEAC000D5F41 /* Default@2x.png */,
 				9B2AA7D714D0BED600AC5675 /* ConvertIcon.png */,
 				9BAF760014D8ADE400AFD82D /* SecondConvertIcon.png */,
 				9BAF760214D8B9D300AFD82D /* ScientificIcon.png */,
 				9BAF760414D8BDE800AFD82D /* SecondScientificIcon.png */,
 				9BAF760614D8C7C200AFD82D /* BasicProgramIcon.png */,
 				9BAF760714D8C7C200AFD82D /* SecondBasicProgramIcon.png */,
-				9B70358F14CFDEAC000D5F41 /* GrapherIcon.png */,
 				9B70359014CFDEAC000D5F41 /* photo-13.png */,
 				9B70359114CFDEAC000D5F41 /* SecondAdvancedIcon.png */,
+				9BA026DD14E764180009E17C /* GrapherIcon.png */,
 				9B70359214CFDEAC000D5F41 /* SecondGrapherIcon.png */,
 				9B7035A014CFE05A000D5F41 /* AdvancedIcon.png */,
 				9B48170414DB9FD80083770F /* VariableIcon.png */,
@@ -778,9 +781,6 @@
 				9B70359414CFDEAC000D5F41 /* Basso.aiff in Resources */,
 				9B70359514CFDEAC000D5F41 /* Blow.aiff in Resources */,
 				9B70359814CFDEAC000D5F41 /* default Icon1.png in Resources */,
-				9B70359914CFDEAC000D5F41 /* Default.png in Resources */,
-				9B70359A14CFDEAC000D5F41 /* Default@2x.png in Resources */,
-				9B70359B14CFDEAC000D5F41 /* GrapherIcon.png in Resources */,
 				9B70359C14CFDEAC000D5F41 /* photo-13.png in Resources */,
 				9B70359D14CFDEAC000D5F41 /* SecondAdvancedIcon.png in Resources */,
 				9B70359E14CFDEAC000D5F41 /* SecondGrapherIcon.png in Resources */,
@@ -835,6 +835,10 @@
 				9BA6B2BD14E1E202005C7B2F /* matrixDeterminant2x2.png in Resources */,
 				9BA6B2BF14E20E50005C7B2F /* Todo.html in Resources */,
 				9B6BCAB014E5F7DB001C8820 /* PolarCircle-Landscape@2x.png in Resources */,
+				9BA026DE14E764180009E17C /* GrapherIcon.png in Resources */,
+				9BA026E014E797570009E17C /* Default.png in Resources */,
+				9BA026ED14E799840009E17C /* Default-Portrait~ipad.png in Resources */,
+				9BA026EF14E79F470009E17C /* Default@2x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

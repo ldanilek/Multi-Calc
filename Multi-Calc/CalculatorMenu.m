@@ -69,6 +69,7 @@
 
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
     if ([segue.identifier isEqualToString:@"Basic Calculator from Menu"]) {
+        [self stopLife];
         BasicViewController *basicViewController = segue.destinationViewController;
         basicViewController.delegate = (id <BasicCalculatorDelegateProtocol>)self;
         [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)basicViewController];
@@ -1164,7 +1165,7 @@
         setting.value=1;
         setting.type=Number;
     } else if ([title isEqualToString:@"Shake for Settings"]) {
-        setting.value=NO;
+        setting.value=YES;
         setting.type=YesNO;
     } else if ([title isEqualToString:@"Shake Sensitivity"]) {
         setting.value=1.7;

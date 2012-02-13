@@ -12,6 +12,9 @@
 #define CURSOR_BLINK_TIME .56
 #import "ProgramBrain.h"
 
+@interface CalculatorViewController()
+- (void)performScroll;
+@end
 
 @implementation CalculatorViewController
 @synthesize delegate=_delegate;
@@ -613,8 +616,12 @@
     
     
     if (![[NSUserDefaults standardUserDefaults] boolForKey:@"Has Started Grapher Up Before"]) {
+        [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"Has Started Grapher Up Before"];
+        [[NSUserDefaults standardUserDefaults] synchronize];
+        [self performScroll];
+        /*
         UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Tips" message:@"Scroll the keypad to see more possibilities. Scroll and zoom graph (may be slow) and shake for settings." delegate:self cancelButtonTitle:@"Later" otherButtonTitles:@"Ok", nil];
-        [alertView show];
+        [alertView show];*/
     }
     [self.buttonScrollView flashScrollIndicators];
 }
@@ -634,9 +641,7 @@
 {
     NSString *title = [alertView buttonTitleAtIndex:buttonIndex];
     if ([title isEqualToString:@"Ok"]) {
-        [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"Has Started Grapher Up Before"];
-        [[NSUserDefaults standardUserDefaults] synchronize];
-        [self performScroll];
+        
     }
 }
 

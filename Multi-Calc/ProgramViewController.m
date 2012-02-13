@@ -27,10 +27,11 @@
     }
     [self resetFrames];
     [self.scrollView flashScrollIndicators];
+    /*
     if (![[NSUserDefaults standardUserDefaults] boolForKey:FIRST_TIME_KEY]) {
         UIAlertView *alert=[[UIAlertView alloc] initWithTitle:@"Welcome to Programs!" message:@"Type inputs on the left, hit compute or done, and read outputs on the right. Formula/Information about the program is below." delegate:self cancelButtonTitle:@"Later" otherButtonTitles:@"OK!", nil];
         [alert show];
-    }
+    }*/
 }
 
 #define STOREBUTTONSIZE 30
