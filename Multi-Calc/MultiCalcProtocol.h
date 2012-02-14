@@ -51,6 +51,35 @@ typedef struct {
     double z;
 } ThreeD;
 
+typedef struct {
+    double deltaX;
+    double deltaY;
+    double deltaZ;
+} Vector;
+
+static Vector VectorWithComponents(double x, double y, double z) {
+    Vector vect;
+    vect.deltaX=x;
+    vect.deltaY=y;
+    vect.deltaZ=z;
+    return vect;
+}
+
+static double DotProduct(Vector u, Vector v) {
+    return u.deltaX*v.deltaX + u.deltaY*v.deltaY + u.deltaZ*v.deltaZ;
+}
+
+static Vector CrossProduct(Vector u, Vector v) {
+    double icoefficient = u.deltaY*v.deltaZ - u.deltaZ*v.deltaY;
+    double jcoefficient = -1*(u.deltaX*v.deltaZ - u.deltaZ*v.deltaX);
+    double kcoefficient = u.deltaX*v.deltaY - u.deltaY*v.deltaX;
+    return VectorWithComponents(icoefficient, jcoefficient, kcoefficient);
+}
+
+static Vector VectorFromAToB(ThreeD a, ThreeD b) {
+    return VectorWithComponents(b.x-a.x, b.y-a.y, b.z-a.z);
+}
+
 static ThreeD ThreeDCoordinate(double x, double y, double z) {
     ThreeD coord;
     coord.x=x;
