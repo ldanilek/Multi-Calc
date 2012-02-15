@@ -21,7 +21,6 @@
 		<dict>
 			<key>CFBundleIconFiles</key>
 			<array>
-				<string>default Icon1 copy.png</string>
 				<string>iPad Icon.png</string>
 				<string>default Icon.png</string>
 				<string>default Icon1.png</string>
@@ -31,7 +30,7 @@
 		</dict>
 	</dict>
 	<key>CFBundleIdentifier</key>
-	<string>Lee-Danilek.${PRODUCT_NAME:rfc1034identifier}</string>
+	<string>Multi-Calcrfc1034identifier</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
