@@ -136,6 +136,7 @@
 		9BE7E0BB14D22751001A905D /* default Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B9DCDB514D224A100BDEC9E /* default Icon.png */; };
 		9BE7E0BC14D227C5001A905D /* default Icon1.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B9DCDB814D224B200BDEC9E /* default Icon1.png */; };
 		9BE7E0BE14D22ABD001A905D /* CalculatorViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9BE7E0BD14D22ABD001A905D /* CalculatorViewController.xib */; };
+		9BEF974914EB1CD300360B71 /* PlaneBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BEF974814EB1CD300360B71 /* PlaneBrain.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -337,6 +338,8 @@
 		9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MultiCalcProtocol.h; sourceTree = "<group>"; };
 		9BE7E0B714D2260F001A905D /* iPad Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "iPad Icon.png"; sourceTree = "<group>"; };
 		9BE7E0BD14D22ABD001A905D /* CalculatorViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CalculatorViewController.xib; sourceTree = "<group>"; };
+		9BEF974714EB1CD300360B71 /* PlaneBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PlaneBrain.h; sourceTree = "<group>"; };
+		9BEF974814EB1CD300360B71 /* PlaneBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PlaneBrain.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -472,6 +475,8 @@
 				9B7035B514CFE05B000D5F41 /* CosinesBrain.m */,
 				9BAF761214D8FF5A00AFD82D /* VectorBrain.h */,
 				9BAF761314D8FF5A00AFD82D /* VectorBrain.m */,
+				9BEF974714EB1CD300360B71 /* PlaneBrain.h */,
+				9BEF974814EB1CD300360B71 /* PlaneBrain.m */,
 				9B7035B814CFE05C000D5F41 /* DistanceBrain.h */,
 				9B7035B914CFE05C000D5F41 /* DistanceBrain.m */,
 				9B7035BE14CFE05C000D5F41 /* FactorBrain.h */,
@@ -927,6 +932,7 @@
 				9BA66E6914DF3C0D00FF8122 /* RotatableViewController.m in Sources */,
 				9BA66E8214DF48B100FF8122 /* PolygonAreaBrain.m in Sources */,
 				9BA6B2B514E0F288005C7B2F /* WebViewController.m in Sources */,
+				9BEF974914EB1CD300360B71 /* PlaneBrain.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

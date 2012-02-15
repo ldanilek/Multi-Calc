@@ -12,11 +12,15 @@
 @interface VectorBrain : ProgramBrain{
 	ThreeD point1;
 	ThreeD point2;
-	ThreeD vector1;
-    ThreeD vector2;
+	Vector vector1;
+    Vector vector2;
     double magnitude;
     double direction;
     double angle;
+    Vector answerVector;
+    NumberValue directionAnswer;
+    Vector cross;
+    double dot;
 }
 
 @property (strong, nonatomic) NSMutableArray *inputs;

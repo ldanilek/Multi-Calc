@@ -49,7 +49,7 @@ static inline LifeCoord lifeCoordMake(int x, int y, BOOL alive) {//unused
 
 - (id)initWithFrame:(CGRect)frame delegate:(UIViewController <Alerts> *)delegate;
 
-@property (assign, nonatomic) UIViewController  <Alerts> *delegate;
+@property (weak, nonatomic) UIViewController  <Alerts> *delegate;
 
 @property BOOL shouldRepeat;
 

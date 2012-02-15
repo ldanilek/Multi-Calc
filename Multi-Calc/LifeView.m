@@ -69,7 +69,21 @@
     return self;
 }
 
+#define ABSOLUTEBOUNDRY 15
+
 - (BOOL)isAliveX:(int)x Y:(int)y {
+    if (x<-1*ABSOLUTEBOUNDRY) {
+        return NO;
+    }
+    if (x>WIDTH_INITIAL+ABSOLUTEBOUNDRY) {
+        return NO;
+    }
+    if (y<-1*ABSOLUTEBOUNDRY) {
+        return NO;
+    }
+    if (y>HEIGHT_INITIAL+ABSOLUTEBOUNDRY) {
+        return NO;
+    }
     NSString *coord = [self coordinateX:x Y:y];
     NSNumber *value = [currentValues objectForKey:coord];
     if (!value) {

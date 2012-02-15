@@ -21,6 +21,12 @@ typedef enum{
 @property (weak) id <ProgramBrainDelegateProtocol> delegate;
 - (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait convert:(BOOL)convert;
 
++ (NSString *)displayOfVector:(Vector)vector;
++ (double)magnitudeOfVector:(Vector)vector;
++ (NSString *)displayForValue:(NumberValue)number delegate:(id <ProgramBrainDelegateProtocol>)delegate;
++ (NumberValue)directionOfVector:(Vector)vector;
++ (Vector)analyzeVector:(NSString *)vector delegate:(id <ProgramBrainDelegateProtocol>)delegate;
++ (ThreeD)analyzeCoordinate:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 + (double)maybeAnalyzeFunction:(NSString *)input radians:(BOOL)radians;
 + (NSString *)replacementFor:(double)toReplace;
 + (BOOL)containLetters:(NSString *)input;

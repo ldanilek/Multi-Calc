@@ -809,6 +809,60 @@
     return count;
 }
 
++ (NSString *)displayForValue:(NumberValue)number delegate:(id <ProgramBrainDelegateProtocol>)delegate {
+    if (number.unit==Radian) {
+        if ([delegate valueForSettingTitle:@"Radians"]) {
+            return [NSString stringWithFormat:@"%g", number.value];
+        } else {
+            return [NSString stringWithFormat:@"%g°", (number.value*180/M_PI)];
+        }
+    } else if (number.unit==Degree) {
+        if ([delegate valueForSettingTitle:@"Radians"]) {
+            return [NSString stringWithFormat:@"%g", (number.value/180*M_PI)];
+        } else {
+            return [NSString stringWithFormat:@"%g°", number.value];
+        }
+    }
+    return [NSString stringWithFormat:@"%g", number.value];
+}
+
++ (NSString *)displayOfVector:(Vector)vector {
+    return [NSString stringWithFormat:@"<%g, %g, %g>", vector.deltaX, vector.deltaY, vector.deltaZ];
+}
+
++ (double)magnitudeOfVector:(Vector)vector {
+    double(^square)(double) = ^(double tosquare) {
+        return tosquare*tosquare;
+    };
+    double(^distance)(double, double, double) = ^(double one, double two, double three) {
+        return sqrt(square(one)+square(two)+square(three));
+    };
+    return distance(vector.deltaX, vector.deltaY, vector.deltaZ);
+}
+
++ (NumberValue)directionOfVector:(Vector)vector {
+    double inversetan=atan(vector.deltaY/vector.deltaX);
+    NumberValue direction= value(inversetan);
+    direction.unit=Radian;
+    return direction;
+}
+
++ (ThreeD)analyzeCoordinate:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate {
+    if (!coordinate.length) {
+        return ThreeDCoordinate(NIL_VALUE, NIL_VALUE, NIL_VALUE);
+    }
+    return ThreeDCoordinate([self analyzeCoordinateX:coordinate delegate:delegate], [self analyzeCoordinateY:coordinate delegate:delegate], [self analyzeCoordinateZ:coordinate delegate:delegate]);
+}
+
++ (Vector)analyzeVector:(NSString *)vector delegate:(id <ProgramBrainDelegateProtocol>)delegate {
+    if (!vector.length) {
+        return VectorWithComponents(NIL_VALUE, NIL_VALUE, NIL_VALUE);
+    }
+    vector=[vector stringByReplacingOccurrencesOfString:@"<" withString:@""];
+    vector=[vector stringByReplacingOccurrencesOfString:@">" withString:@""];
+    return VectorWithComponents([ProgramBrain analyzeCoordinateX:vector delegate:delegate], [ProgramBrain analyzeCoordinateY:vector delegate:delegate], [ProgramBrain analyzeCoordinateZ:vector delegate:delegate]);
+}
+
 + (double)analyzeCoordinateX:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate
 {
     NSString *toAnalyze = @"";

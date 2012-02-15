@@ -22,6 +22,13 @@ typedef enum {
     NoError,
 } ErrorType;
 
+typedef enum {
+    Double,
+    Int,
+    Radian,
+    Degree,
+} UnitType;
+
 typedef struct {
     double topLeft;
     double topRight;
@@ -32,8 +39,18 @@ typedef struct {
 typedef struct {
     double value;
     double imaginaryPart;
+    UnitType unit;
     ErrorType error;
 } NumberValue;
+
+static NumberValue value(double value) {
+    NumberValue number;
+    number.value=value;
+    number.imaginaryPart=0;
+    number.unit=Double;
+    number.error=NoError;
+    return number;
+}
 
 typedef enum {
     BaseSwitch,//convert to binary, then back to letters
