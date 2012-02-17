@@ -1075,7 +1075,7 @@
                     case 5:
                         if (parametric)self.display5.text=@"";
                         else if (polar)self.display5.text=@"r=";
-                        else self.display5.text=@"Y";
+                        else self.display5.text=@"Y=";
                         break;
                         
                     default:

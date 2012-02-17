@@ -832,6 +832,9 @@
                                 <state key="highlighted">
                                     <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
+                                <connections>
+                                    <action selector="operationPressed:" destination="Xsr-wn-U7F" eventType="touchUpInside" id="Do8-Jn-4c6"/>
+                                </connections>
                             </button>
                             <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="0" lineBreakMode="tailTruncation" minimumFontSize="10" id="H2B-9u-RCT">
                                 <rect key="frame" x="20" y="-5" width="728" height="172"/>

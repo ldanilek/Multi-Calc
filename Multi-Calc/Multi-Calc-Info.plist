@@ -10,7 +10,6 @@
 	<string>${EXECUTABLE_NAME}</string>
 	<key>CFBundleIconFiles</key>
 	<array>
-		<string>default Icon1 copy.png</string>
 		<string>iPad Icon.png</string>
 		<string>default Icon.png</string>
 		<string>default Icon1.png</string>
