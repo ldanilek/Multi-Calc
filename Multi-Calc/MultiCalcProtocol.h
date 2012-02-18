@@ -8,6 +8,8 @@
 
 #import <Foundation/Foundation.h>
 
+#define NIL_VALUE 12374218.75
+
 @class Setting;
 @protocol ProgramBrainDelegateProtocol;
 
@@ -17,8 +19,10 @@ typedef enum {
 } EdittingType;
 
 typedef enum {
+    BlankInput,
     DivideByZero,
     Overflow,
+    ValueError,//squareroot of imaginary, trig function of imaginary
     NoError,
 } ErrorType;
 
@@ -52,6 +56,16 @@ static NumberValue value(double value) {
     return number;
 }
 
+static BOOL GoodValue(NumberValue value) {
+    if (value.value==NIL_VALUE) {
+        return NO;
+    }
+    if (value.error!=NoError) {
+        return NO;
+    }
+    return YES;
+}
+
 typedef enum {
     BaseSwitch,//convert to binary, then back to letters
     Wrap,//wrap around stick, read down
@@ -63,41 +77,16 @@ typedef struct {
 } Cartesian;
 
 typedef struct {
-    double x;
-    double y;
-    double z;
+    NumberValue x;
+    NumberValue y;
+    NumberValue z;
 } ThreeD;
 
-typedef struct {
-    double deltaX;
-    double deltaY;
-    double deltaZ;
-} Vector;
-
-static Vector VectorWithComponents(double x, double y, double z) {
-    Vector vect;
-    vect.deltaX=x;
-    vect.deltaY=y;
-    vect.deltaZ=z;
-    return vect;
+static BOOL GoodCoordinate(ThreeD coord) {
+    return GoodValue(coord.x)&&GoodValue(coord.y)&&GoodValue(coord.z);
 }
 
-static double DotProduct(Vector u, Vector v) {
-    return u.deltaX*v.deltaX + u.deltaY*v.deltaY + u.deltaZ*v.deltaZ;
-}
-
-static Vector CrossProduct(Vector u, Vector v) {
-    double icoefficient = u.deltaY*v.deltaZ - u.deltaZ*v.deltaY;
-    double jcoefficient = -1*(u.deltaX*v.deltaZ - u.deltaZ*v.deltaX);
-    double kcoefficient = u.deltaX*v.deltaY - u.deltaY*v.deltaX;
-    return VectorWithComponents(icoefficient, jcoefficient, kcoefficient);
-}
-
-static Vector VectorFromAToB(ThreeD a, ThreeD b) {
-    return VectorWithComponents(b.x-a.x, b.y-a.y, b.z-a.z);
-}
-
-static ThreeD ThreeDCoordinate(double x, double y, double z) {
+static ThreeD ThreeDCoordinate(NumberValue x, NumberValue y, NumberValue z) {
     ThreeD coord;
     coord.x=x;
     coord.y=y;
@@ -110,15 +99,76 @@ typedef struct {
     double r;
 }Polar;
 
-static int factorial(unsigned int n) 
-{
-    if (n <= 1) 
-        return 1;
-    else
-        return n * factorial(n-1);
+static BOOL JustNumber(NumberValue number) {
+    if (number.unit==Double) {
+        return YES;
+    }
+    if (number.unit==Int) {
+        return YES;
+    }
+    return NO;
 }
 
-#define NIL_VALUE 12374218.75
+static NumberValue BasicOperation(NumberValue num1, NumberValue num2) {
+    NumberValue number;
+    number.value=0;
+    number.imaginaryPart=0;
+    if (!GoodValue(num1)){
+        number.error=num1.error;
+    } else if (!GoodValue(num2)) {
+        number.error=num2.error;
+    } else {
+        number.error=NoError;
+    }
+    if (!JustNumber(num1)) {
+        number.unit=num1.unit;
+    } else if (!JustNumber(num2)) {
+        number.unit=num2.unit;
+    } else {
+        number.unit=Double;
+    }
+    return number;
+}
+
+static NumberValue Multiply(NumberValue num1, NumberValue num2) {
+    NumberValue number=BasicOperation(num1, num2);
+    number.value=num1.value*num2.value-(num1.imaginaryPart*num2.imaginaryPart);
+    number.imaginaryPart=num1.value*num2.imaginaryPart+num1.imaginaryPart*num2.value;
+    return number;
+}
+
+static NumberValue Divide(NumberValue num1, NumberValue num2) {
+    NumberValue number=BasicOperation(num1, num2);
+    if (num2.imaginaryPart) {
+        num2.imaginaryPart*=-1;
+        NumberValue numerator=Multiply(num1, num2);
+        double denominator=num1.value*num1.value+num2.value*num2.value;
+        number.value=numerator.value/denominator;
+        number.imaginaryPart=numerator.imaginaryPart/denominator;
+    } else {
+        number.value=num1.value/num2.value;
+        number.imaginaryPart=num1.imaginaryPart/num2.value;
+    }
+    return number;
+}
+
+static NumberValue Add(NumberValue num1, NumberValue num2) {
+    NumberValue number=BasicOperation(num1, num2);
+    number.value=num1.value+num2.value;
+    number.imaginaryPart=num1.imaginaryPart+num2.imaginaryPart;
+    return number;
+}
+
+static NumberValue Subtract(NumberValue num1, NumberValue num2) {
+    NumberValue number=BasicOperation(num1, num2);
+    number.value=num1.value-num2.value;
+    number.imaginaryPart=num1.imaginaryPart-num2.imaginaryPart;
+    return number;
+}
+
+
+
+
 #define NEGATIVE @"@%!"
 /*
 @protocol SplitViewBarButtonItemPresenterProtocol <NSObject>

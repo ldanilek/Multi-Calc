@@ -9,10 +9,7 @@
 #import "ProgramBrain.h"
 #import "MultiCalcAppDelegate.h"
 
-
-
 @implementation ProgramBrain
-
 
 #pragma mark - Methods to use in subclasses
 
@@ -802,11 +799,30 @@
     return toReturn;
 }
 
++ (NumberValue)inverseCosine:(NumberValue)ratio {
+    NumberValue angle = value(acos(ratio.value));
+    angle.unit=Radian;
+    return angle;
+}
+
++ (NumberValue)angleBetweenVector1:(Vector)vector1 andVector:(Vector)vector2 {
+    NumberValue numerator = DotProduct(vector1, vector2);
+    NumberValue magnitude1= [self magnitudeOfVector:vector1];
+    NumberValue magnitude2= [self magnitudeOfVector:vector2];
+    NumberValue denominator= Multiply(magnitude1, magnitude2);
+    NumberValue cosinetheta=Divide(numerator, denominator);
+    return [self inverseCosine:cosinetheta];
+}
+
 + (int)occurancesOfString:(NSString *)subString inString:(NSString *)superString
 {
     NSArray *array = [superString componentsSeparatedByString:subString];
     int count = array.count-1;
     return count;
+}
+
++ (Vector)sumOfVector1:(Vector)vector1 andVector2:(Vector)vector2 {
+    return VectorWithComponents(Add(vector1.deltaX, vector2.deltaX), Add(vector1.deltaY, vector2.deltaY), Add(vector1.deltaZ, vector2.deltaZ));
 }
 
 + (NSString *)displayForValue:(NumberValue)number delegate:(id <ProgramBrainDelegateProtocol>)delegate {
@@ -826,41 +842,83 @@
     return [NSString stringWithFormat:@"%g", number.value];
 }
 
-+ (NSString *)displayOfVector:(Vector)vector {
-    return [NSString stringWithFormat:@"<%g, %g, %g>", vector.deltaX, vector.deltaY, vector.deltaZ];
++ (NSString *)displayOfVector:(Vector)vector delegate:(id <ProgramBrainDelegateProtocol>)delegate {
+    if (GoodVector(vector)) {
+        return [NSString stringWithFormat:@"<%@, %@, %@>", [self displayForValue:vector.deltaX delegate:delegate], [self displayForValue:vector.deltaY delegate:delegate], [self displayForValue:vector.deltaZ delegate:delegate]];
+    }
+    else {
+        return @"";
+    }
 }
 
-+ (double)magnitudeOfVector:(Vector)vector {
-    double(^square)(double) = ^(double tosquare) {
-        return tosquare*tosquare;
++ (NumberValue)magnitudeOfVector:(Vector)vector {
+    NumberValue(^square)(NumberValue) = ^(NumberValue tosquare) {
+        return Multiply(tosquare,tosquare);
     };
-    double(^distance)(double, double, double) = ^(double one, double two, double three) {
-        return sqrt(square(one)+square(two)+square(three));
+    NumberValue(^squareroot)(NumberValue) = ^(NumberValue squared) {
+        NumberValue number;
+        number.error=squared.error;
+        if (squared.imaginaryPart) {
+            number.error=Overflow;
+        }
+        number.unit=squared.unit;
+        if (squared.value<0) {
+            number.value=0;
+            number.imaginaryPart=squared.value;
+        } else {
+            number.value=sqrt(squared.value);
+        }
+        return number;
+    };
+    NumberValue(^distance)(NumberValue, NumberValue, NumberValue) = ^(NumberValue one, NumberValue two, NumberValue three) {
+        NumberValue thevalue= squareroot(Add(Add(square(one),square(two)),square(three)));
+        return thevalue;
     };
     return distance(vector.deltaX, vector.deltaY, vector.deltaZ);
 }
 
 + (NumberValue)directionOfVector:(Vector)vector {
-    double inversetan=atan(vector.deltaY/vector.deltaX);
+    double inversetan=atan(vector.deltaY.value/vector.deltaX.value);
     NumberValue direction= value(inversetan);
+    if (vector.deltaY.imaginaryPart||vector.deltaX.imaginaryPart) {
+        direction.error=ValueError;
+    }
     direction.unit=Radian;
     return direction;
 }
 
 + (ThreeD)analyzeCoordinate:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate {
+    ThreeD(^emptyCoordinate)() = ^ {
+        NumberValue x=value(NIL_VALUE);
+        x.error=BlankInput;
+        NumberValue y=value(NIL_VALUE);
+        y.error=BlankInput;
+        NumberValue z=value(NIL_VALUE);
+        z.error=BlankInput;
+        return ThreeDCoordinate(x, y, z);
+    };
     if (!coordinate.length) {
-        return ThreeDCoordinate(NIL_VALUE, NIL_VALUE, NIL_VALUE);
+        return emptyCoordinate();
     }
-    return ThreeDCoordinate([self analyzeCoordinateX:coordinate delegate:delegate], [self analyzeCoordinateY:coordinate delegate:delegate], [self analyzeCoordinateZ:coordinate delegate:delegate]);
+    return ThreeDCoordinate(value([self analyzeCoordinateX:coordinate delegate:delegate]), value([self analyzeCoordinateY:coordinate delegate:delegate]), value([self analyzeCoordinateZ:coordinate delegate:delegate]));
 }
 
 + (Vector)analyzeVector:(NSString *)vector delegate:(id <ProgramBrainDelegateProtocol>)delegate {
+    Vector(^emptyVector)() = ^ {
+        NumberValue x=value(NIL_VALUE);
+        x.error=BlankInput;
+        NumberValue y=value(NIL_VALUE);
+        y.error=BlankInput;
+        NumberValue z=value(NIL_VALUE);
+        z.error=BlankInput;
+        return VectorWithComponents(x, y, z);
+    };
     if (!vector.length) {
-        return VectorWithComponents(NIL_VALUE, NIL_VALUE, NIL_VALUE);
+        return emptyVector();
     }
     vector=[vector stringByReplacingOccurrencesOfString:@"<" withString:@""];
     vector=[vector stringByReplacingOccurrencesOfString:@">" withString:@""];
-    return VectorWithComponents([ProgramBrain analyzeCoordinateX:vector delegate:delegate], [ProgramBrain analyzeCoordinateY:vector delegate:delegate], [ProgramBrain analyzeCoordinateZ:vector delegate:delegate]);
+    return VectorWithComponents(value([ProgramBrain analyzeCoordinateX:vector delegate:delegate]), value([ProgramBrain analyzeCoordinateY:vector delegate:delegate]), value([ProgramBrain analyzeCoordinateZ:vector delegate:delegate]));
 }
 
 + (double)analyzeCoordinateX:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate

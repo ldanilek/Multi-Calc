@@ -11,6 +11,30 @@
 @implementation VectorBrain
 @synthesize inputs=_inputs;
 @synthesize outputs=_outputs;
+@synthesize formula=_formula;
+@synthesize name=_name;
+
+- (void)onlyOneVector {
+    Vector(^emptyVector)() = ^ {
+        NumberValue x=value(NIL_VALUE);
+        x.error=BlankInput;
+        NumberValue y=value(NIL_VALUE);
+        y.error=BlankInput;
+        NumberValue z=value(NIL_VALUE);
+        z.error=BlankInput;
+        return VectorWithComponents(x, y, z);
+    };
+    dot=value(NIL_VALUE);
+    angleBetween=value(NIL_VALUE);
+    cross=emptyVector();
+}
+
+- (void)computeFromAnswerVector {
+    directionAnswer=[self.class directionOfVector:answerVector];
+    magnitude=[self.class magnitudeOfVector:answerVector];
+    [self onlyOneVector];
+}
+
 
 - (void)compute
 {
@@ -18,30 +42,47 @@
     vector2 = [[self class] analyzeVector:[self.inputs objectAtIndex:1] delegate:self.delegate];
     point1 = [[self class] analyzeCoordinate:[self.inputs objectAtIndex:2] delegate:self.delegate];
     point2 = [[self class] analyzeCoordinate:[self.inputs objectAtIndex:3] delegate:self.delegate];
-    magnitude = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate];
-    direction = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:5] outputDefault:NO delegate:self.delegate];
+    magnitude = value([ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate]);
+    direction = value([ProgramBrain analyzeAngle:[self.inputs objectAtIndex:5] outputDefault:NO delegate:self.delegate]);
+    direction.unit=Degree;
+    if ([self.delegate valueForSettingTitle:@"Radian"]) {
+        direction.unit=Radian;
+    }
     
-	if ((vector1.deltaX==NIL_VALUE)||(vector1.deltaY==NIL_VALUE)||(vector1.deltaZ==NIL_VALUE)||(vector2.deltaX==NIL_VALUE)||(vector2.deltaY==NIL_VALUE)||(vector2.deltaZ==NIL_VALUE)||(magnitude==NIL_VALUE)||(direction==NIL_VALUE)) {
+	if (!(GoodVector(vector1)||GoodVector(vector2)||GoodValue(magnitude)||GoodValue(direction))) {
         [self setOutputsToNil];
         return;
     }
     //add programming stuff
-    if (point1.x!=NIL_VALUE && point2.x!=NIL_VALUE) {//given both points
+    if (GoodCoordinate(point1)&&GoodCoordinate(point2)) {//given both points
         //find vector from points
         answerVector=VectorFromAToB(point1, point2);
-        directionAnswer=[self.class directionOfVector:answerVector];
-        magnitude=[self.class magnitudeOfVector:answerVector];
-    } else if (vector1.deltaX!=NIL_VALUE && vector2.deltaX!=NIL_VALUE) {
+        [self computeFromAnswerVector];
+    } else if (GoodValue(magnitude)&&GoodValue(direction)) {
+        //sin(direction)=y/magnitude
+        NumberValue deltaY= Multiply(magnitude,value(sin(direction.value)));
+        //cos(direction)=y/magnitude
+        NumberValue deltaX= Multiply(magnitude, value(cos(direction.value)));
+        NumberValue deltaZ=value(0);
+        answerVector=VectorWithComponents(deltaX, deltaY, deltaZ);
+        [self computeFromAnswerVector];
+    } else if (GoodVector(vector1)&&GoodVector(vector2)) {
         cross=CrossProduct(vector1, vector2);
         dot = DotProduct(vector1, vector2);
+        angleBetween = [self.class angleBetweenVector1:vector1 andVector:vector2];
+        answerVector=[self.class sumOfVector1:vector1 andVector2:vector2];
+        [self computeFromAnswerVector];
     }
-    
-    [_outputs replaceObjectAtIndex:0 withObject:[self.class displayOfVector:answerVector]];
+    NSString *vectorString=[self.class displayOfVector:answerVector delegate:self.delegate];
+    NSString *crossString=[self.class displayOfVector:cross delegate:self.delegate];
+    [_outputs replaceObjectAtIndex:0 withObject:vectorString];
     [_outputs replaceObjectAtIndex:1 withObject:[self.class displayForValue:directionAnswer delegate:self.delegate]];
-    [_outputs replaceObjectAtIndex:2 withObject:[NSString stringWithFormat:@"%g", magnitude]];
+    [_outputs replaceObjectAtIndex:2 withObject:[self.class displayForValue:magnitude delegate:self.delegate]];
+    [_outputs replaceObjectAtIndex:3 withObject:[self.class displayForValue:angleBetween delegate:self.delegate]];
+    [_outputs replaceObjectAtIndex:4 withObject:crossString];
+    [_outputs replaceObjectAtIndex:5 withObject:[self.class displayForValue:dot delegate:self.delegate]];
+    _formula=[NSString stringWithFormat:@"Vector:%@\nCross Product:%@", vectorString, crossString];
 }
-
-
 
 - (NSArray *)inputs
 {
@@ -65,9 +106,6 @@
     return NO;
 }
 
-@synthesize formula=_formula;
-@synthesize name=_name;
-
 - (void)setOutputsToNil
 {
     for (int n=0; n<self.outputs.count; n++) {
@@ -86,7 +124,7 @@
 - (NSString *)formula
 {
     if (!_formula){
-        _formula = @"Find a vector from start point to endpoint, magnitude, or direction (any working combination), and find the dot product and cross product of two vectors as well as the angle between them. Vectors have magnitude and direction and can be described as <∆x,∆y>, because they have no location. Velocity is a vector, including speed and direction. Vectors can be represented by arrows in 2D or 3D space.";
+        _formula = @"Find a vector from start point to endpoint, magnitude and direction, or sum of 2 other vectors, and find the dot product and cross product of two vectors as well as the angle between them. Vectors have magnitude and direction and can be described as <∆x,∆y,∆z>, because they have no location. Velocity is a vector, including speed and direction. Vectors can be represented by arrows in 2D or 3D space.";
     }
     return _formula;
 }

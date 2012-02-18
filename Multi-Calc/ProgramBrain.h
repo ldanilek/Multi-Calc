@@ -9,6 +9,50 @@
 #import <Foundation/Foundation.h>
 #import "MultiCalcProtocol.h"
 
+
+typedef struct {
+    NumberValue deltaX;
+    NumberValue deltaY;
+    NumberValue deltaZ;
+} Vector;
+
+static Vector VectorWithComponents(NumberValue deltax, NumberValue deltay, NumberValue deltaz) {
+    Vector vect;
+    vect.deltaX=deltax;
+    vect.deltaY=deltay;
+    vect.deltaZ=deltaz;
+    return vect;
+}
+
+static BOOL GoodVector(Vector vect) {
+    return GoodValue(vect.deltaX)&&GoodValue(vect.deltaY)&&GoodValue(vect.deltaZ);
+}
+
+static NumberValue DotProduct(Vector u, Vector v) {
+    return Add(Add(Multiply(u.deltaX,v.deltaX),Multiply(u.deltaY,v.deltaY)),Multiply(u.deltaZ,v.deltaZ));
+}
+
+static Vector CrossProduct(Vector u, Vector v) {
+    NumberValue icoefficient = Subtract(Multiply(u.deltaY,v.deltaZ),Multiply(u.deltaZ,v.deltaY));
+    NumberValue jcoefficient = Subtract(Multiply(u.deltaX, v.deltaZ), Multiply(u.deltaZ, v.deltaX));
+    jcoefficient.value*=-1;
+    jcoefficient.imaginaryPart*=-1;
+    NumberValue kcoefficient = Subtract(Multiply(u.deltaX, v.deltaY), Multiply(u.deltaY, v.deltaX));
+    return VectorWithComponents(icoefficient, jcoefficient, kcoefficient);
+}
+
+static Vector VectorFromAToB(ThreeD a, ThreeD b) {
+    return VectorWithComponents(Subtract(b.x,a.x), Subtract(b.y,a.y), Subtract(b.z,a.z));
+}
+
+static int factorial(unsigned int n) 
+{
+    if (n <= 1) 
+        return 1;
+    else
+        return n * factorial(n-1);
+}
+
 typedef enum{
     input,
     inputTitle,
@@ -21,8 +65,10 @@ typedef enum{
 @property (weak) id <ProgramBrainDelegateProtocol> delegate;
 - (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait convert:(BOOL)convert;
 
-+ (NSString *)displayOfVector:(Vector)vector;
-+ (double)magnitudeOfVector:(Vector)vector;
++ (NumberValue)angleBetweenVector1:(Vector)vector1 andVector:(Vector)vector2;
++ (Vector)sumOfVector1:(Vector)vector1 andVector2:(Vector)vector2;
++ (NSString *)displayOfVector:(Vector)vector delegate:(id <ProgramBrainDelegateProtocol>)delegate;
++ (NumberValue)magnitudeOfVector:(Vector)vector;
 + (NSString *)displayForValue:(NumberValue)number delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 + (NumberValue)directionOfVector:(Vector)vector;
 + (Vector)analyzeVector:(NSString *)vector delegate:(id <ProgramBrainDelegateProtocol>)delegate;

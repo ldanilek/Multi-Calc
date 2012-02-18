@@ -33,6 +33,7 @@
 #import "PressureConvert.h"
 #import "VectorBrain.h"
 #import "PolygonAreaBrain.h"
+#import "PlaneBrain.h"
 
 @protocol ProgramBrainProtocol <NSObject>
 

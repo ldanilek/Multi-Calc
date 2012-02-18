@@ -8,19 +8,18 @@
 #import <Foundation/Foundation.h>
 #import "MultiCalcProtocol.h"
 #import "ProgramBrain.h"
-#warning VECTORS
 @interface VectorBrain : ProgramBrain{
 	ThreeD point1;
 	ThreeD point2;
 	Vector vector1;
     Vector vector2;
-    double magnitude;
-    double direction;
-    double angle;
+    NumberValue magnitude;
+    NumberValue direction;
     Vector answerVector;
     NumberValue directionAnswer;
     Vector cross;
-    double dot;
+    NumberValue dot;
+    NumberValue angleBetween;
 }
 
 @property (strong, nonatomic) NSMutableArray *inputs;
