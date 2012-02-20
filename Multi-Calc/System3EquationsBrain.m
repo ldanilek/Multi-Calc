@@ -41,18 +41,18 @@
 
 - (void)compute
 {
-    self.a = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
-    self.b = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
-    self.c = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate];
-    self.d = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3] delegate:self.delegate];
-    self.e = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate];
-    self.f = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5] delegate:self.delegate];
-    self.g = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:6] delegate:self.delegate];
-    self.h = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:7] delegate:self.delegate];
-    self.i = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:8] delegate:self.delegate];
-    self.j = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:9] delegate:self.delegate];
-    self.k = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:10] delegate:self.delegate];
-    self.l = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:11] delegate:self.delegate];
+    self.a = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate].value;
+    self.b = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate].value;
+    self.c = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate].value;
+    self.d = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3] delegate:self.delegate].value;
+    self.e = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate].value;
+    self.f = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5] delegate:self.delegate].value;
+    self.g = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:6] delegate:self.delegate].value;
+    self.h = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:7] delegate:self.delegate].value;
+    self.i = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:8] delegate:self.delegate].value;
+    self.j = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:9] delegate:self.delegate].value;
+    self.k = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:10] delegate:self.delegate].value;
+    self.l = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:11] delegate:self.delegate].value;
     if ((a==NIL_VALUE)||(b==NIL_VALUE)||(c==NIL_VALUE)||(d==NIL_VALUE)||(e==NIL_VALUE)||(f==NIL_VALUE)||(g==NIL_VALUE)||(h==NIL_VALUE)||(i==NIL_VALUE)||(j==NIL_VALUE)||(k==NIL_VALUE)||(l==NIL_VALUE)) {
         [self setOutputsToNil];
         return;

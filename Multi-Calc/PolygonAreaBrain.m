@@ -15,19 +15,19 @@
 @synthesize outputs=_outputs;
 
 - (NSString *)pointForString:(NSString *)point {
-    double x=[ProgramBrain analyzeCoordinateX:point delegate:self.delegate];
-    double y = [ProgramBrain analyzeCoordinateY:point delegate:self.delegate];;
+    NumberValue x=[ProgramBrain analyzeCoordinateX:point delegate:self.delegate];
+    NumberValue y=[ProgramBrain analyzeCoordinateY:point delegate:self.delegate];
     if ([point isEqualToString:@""]) {
         return nil;
     }
-    return [NSString stringWithFormat:@"%g,%g",x,y];
+    return [NSString stringWithFormat:@"%g,%g",x.value,y.value];
 }
 
 - (void)compute
 {
     points=[[NSMutableArray alloc] initWithCapacity:20];
-    perimeter=0;
-    area=0;
+    perimeter=value(0);
+    area=value(0);
     for (NSString *input in self.inputs) {
         NSString *point = [self pointForString:input];
         if (point)[points addObject:point];
@@ -65,16 +65,16 @@
         } else {
             secondPoint=pointForString([points objectAtIndex:n+1]);
         }
-        perimeter+= distance(firstPoint, secondPoint);
-        area+=determinant(matrixFromPoints(firstPoint, secondPoint));
+        perimeter.value+= distance(firstPoint, secondPoint);
+        area.value+=determinant(matrixFromPoints(firstPoint, secondPoint));
     }
-    area/=2;
-    if (area<0) {
-        area=-1*area;
+    area=Divide(area, value(2));
+    if (area.value<0) {
+        area=Multiply(value(-1), area);
     }
     
-    [_outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", area]];
-    [_outputs replaceObjectAtIndex:1 withObject:[NSString stringWithFormat:@"%g", perimeter]];
+    [_outputs replaceObjectAtIndex:0 withObject:[self.class displayForValue:area delegate:self.delegate]];
+    [_outputs replaceObjectAtIndex:1 withObject:[self.class displayForValue:perimeter delegate:self.delegate]];
 }
 
 

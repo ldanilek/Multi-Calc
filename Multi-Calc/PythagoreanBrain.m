@@ -46,22 +46,22 @@
     self.a = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
     self.b = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
     self.c = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate];
-    if ((a==NIL_VALUE)||(b==NIL_VALUE)||(c==NIL_VALUE)) {
+    if ((!GoodValue(a))||(!GoodValue(b))||(!GoodValue(c))) {
         [self setOutputsToNil];
         return;
     }
-    if (!self.c){
-        self.c = sqrt((a*a)+(b*b));
+    if (!self.c.value){
+        self.c = value(sqrt(Add(Multiply(a, a), Multiply(b, b)).value));
     }
-    if (!self.b){
-        self.b = sqrt((c*c)-(a*a));
+    if (!self.b.value){
+        self.b = value(sqrt(Subtract(Multiply(c,c),Multiply(a,a)).value));
     }
-    if (!self.a){
-        self.a = sqrt((c*c)-(b*b));
+    if (!self.a.value){
+        self.a = value(sqrt(Subtract(Multiply(c,c),Multiply(b,b)).value));
     }
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", self.a]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[NSString stringWithFormat:@"%g", self.b]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[NSString stringWithFormat:@"%g", self.c]];
+    [self.outputs replaceObjectAtIndex:0 withObject:[self.class displayForValue:self.a delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:1 withObject:[self.class displayForValue:self.b delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:2 withObject:[self.class displayForValue:self.c delegate:self.delegate]];
 }
 
 @synthesize inputs, outputs;

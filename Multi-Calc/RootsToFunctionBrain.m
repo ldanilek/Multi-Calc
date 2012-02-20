@@ -41,12 +41,12 @@
 
 - (void)compute
 {
-    self.x1 = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
-    self.x2 = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
-    self.x3 = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate];
-    self.x4 = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3] delegate:self.delegate];
-    self.h = [ProgramBrain analyzeCoordinateX:[self.inputs objectAtIndex:4] delegate:self.delegate];
-    self.k = [ProgramBrain analyzeCoordinateY:[self.inputs objectAtIndex:4] delegate:self.delegate];
+    self.x1 = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate].value;
+    self.x2 = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate].value;
+    self.x3 = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate].value;
+    self.x4 = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3] delegate:self.delegate].value;
+    self.h = [ProgramBrain analyzeCoordinateX:[self.inputs objectAtIndex:4] delegate:self.delegate].value;
+    self.k = [ProgramBrain analyzeCoordinateY:[self.inputs objectAtIndex:4] delegate:self.delegate].value;
     if ((x1==NIL_VALUE)||(x2==NIL_VALUE)||(x3==NIL_VALUE)||(x4==NIL_VALUE)||(h==NIL_VALUE)||(k==NIL_VALUE)) {
         [self setOutputsToNil];
         return;

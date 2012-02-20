@@ -13,8 +13,8 @@
 @interface ScientificBrain : NSObject
 
 @property (weak) id <ProgramBrainDelegateProtocol> computeDelegate;
-@property double operand;
-- (double)computeExpression:(NSString *)expression;
+@property NumberValue operand;
+- (NumberValue)computeExpression:(NSString *)expression;
 @property int nestedParenthesis;
 - (void)deleteCharacter:(NSString *)character;
 

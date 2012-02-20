@@ -135,24 +135,30 @@
 - (void)ratio {//maybe make ratio a=1
     [self AA];
     if (!a && !b && !c && angleA && angleB) {//no sides, ratio
-        self.a=1;
+        a=1;
         [self AAS];
     }
 }
 
 - (void)compute
 {
-    self.a = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
-    self.b = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
-    self.c = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate];
-    self.angleA = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:3] outputDefault:NO delegate:self.delegate];//default input degrees
-    self.angleB = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:4] outputDefault:NO delegate:self.delegate];//output radians
-    self.angleC = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:5] outputDefault:NO delegate:self.delegate];
+    anumber = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
+    bnumber = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
+    cnumber = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate];
+    angleAnumber = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:3] outputDefault:NO delegate:self.delegate];//default input degrees
+    angleBnumber = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:4] outputDefault:NO delegate:self.delegate];//output radians
+    angleCnumber = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:5] outputDefault:NO delegate:self.delegate];
     
-    if ((a==NIL_VALUE)||(b==NIL_VALUE)||(c==NIL_VALUE)||(angleA==NIL_VALUE)||(angleB==NIL_VALUE)||(angleC==NIL_VALUE)) {
+    if ((!GoodValue(anumber))||(!GoodValue(bnumber))||(!GoodValue(cnumber))||(!GoodValue(angleAnumber))||(!GoodValue(angleBnumber))||(!GoodValue(angleCnumber))) {
         [self setOutputsToNil];
         return;
     }
+    self.a=anumber.value;
+    self.b=bnumber.value;
+    self.c=cnumber.value;
+    self.angleA=angleAnumber.value;
+    self.angleB=angleBnumber.value;
+    self.angleC=angleCnumber.value;
     
     while (angleA>M_PI) {
         angleA=2*M_PI-angleA;
@@ -189,7 +195,7 @@
             } else if (a<c) {
                 ambiguous=YES;
                 double constant = sin(angleA)/a;
-                self.angleC = asin(constant * c);
+                angleC = asin(constant * c);
                 angleC2 = M_PI-angleC;
                 a2=a;
                 c2=c;
@@ -197,7 +203,7 @@
                 [self AAS2];
             } else if (a>=c) {
                 double constant = sin(angleA)/a;
-                self.angleC = asin(constant * c);
+                angleC = asin(constant * c);
             }
             
         } else if (b && c && angleB && !angleC) {//ass solve for angle
@@ -209,7 +215,7 @@
             } else if (b<c) {
                 ambiguous=YES;
                 double constant = sin(angleB)/b;
-                self.angleC = asin(constant * c);
+                angleC = asin(constant * c);
                 angleC2 = M_PI-angleC;
                 b2=b;
                 c2=c;
@@ -217,7 +223,7 @@
                 [self AAS2];
             } else if (b>=c) {
                 double constant = sin(angleB)/b;
-                self.angleC = asin(constant * c);
+                angleC = asin(constant * c);
             }
             
         } else if (a && b && angleA && !angleB) {//ass solve for angle
@@ -229,7 +235,7 @@
             } else if (a<b) {
                 ambiguous=YES;
                 double constant = sin(angleA)/a;
-                self.angleB = asin(constant * b);
+                angleB = asin(constant * b);
                 angleB2 = M_PI-angleB;
                 a2=a;
                 b2=b;
@@ -237,7 +243,7 @@
                 [self AAS2];
             } else if (a>=b) {
                 double constant = sin(angleA)/a;
-                self.angleB = asin(constant * b);
+                angleB = asin(constant * b);
             }
         } else if (a && b && angleB && !angleA) {//ass solve for angle
             double height = a*sin(angleB);
@@ -248,7 +254,7 @@
             } else if (b<a) {
                 ambiguous=YES;
                 double constant = sin(angleB)/b;
-                self.angleA = asin(constant * a);
+                angleA = asin(constant * a);
                 angleA2 = M_PI-angleA;
                 b2=b;
                 a2=a;
@@ -256,7 +262,7 @@
                 [self AAS2];
             } else if (b>=a) {
                 double constant = sin(angleB)/b;
-                self.angleA = asin(constant * a);
+                angleA = asin(constant * a);
             }
         } else if (b && c && angleC && !angleB) {//ass solve for angle
             double height = b*sin(angleC);
@@ -267,7 +273,7 @@
             } else if (c<b) {
                 ambiguous=YES;
                 double constant = sin(angleC)/c;
-                self.angleB = asin(constant * b);
+                angleB = asin(constant * b);
                 angleB2 = M_PI-angleB;
                 c2=c;
                 b2=b;
@@ -275,7 +281,7 @@
                 [self AAS2];
             } else if (c>=b) {
                 double constant = sin(angleC)/c;
-                self.angleB = asin(constant * b);
+                angleB = asin(constant * b);
             }
         } else if (c && a && angleC && !angleA) {//ass solve for angle
             double height = a*sin(angleC);
@@ -286,7 +292,7 @@
             } else if (c<a) {
                 ambiguous=YES;
                 double constant = sin(angleC)/c;
-                self.angleA = asin(constant * a);
+                angleA = asin(constant * a);
                 angleA2 = M_PI-angleA;
                 c2=c;
                 a2=a;
@@ -294,32 +300,26 @@
                 [self AAS2];
             } else if (c>=a) {
                 double constant = sin(angleC)/c;
-                self.angleA = asin(constant * a);
+                angleA = asin(constant * a);
             }
         }
     }
     if (impossible) {
-        [self.outputs replaceObjectAtIndex:0 withObject:@"No"];
-        [self.outputs replaceObjectAtIndex:1 withObject:@"Possible"];
-        [self.outputs replaceObjectAtIndex:2 withObject:@"Triangle,"];
-        [self.outputs replaceObjectAtIndex:3 withObject:@"SSA Side"];
-        [self.outputs replaceObjectAtIndex:4 withObject:@"Length"];
-        [self.outputs replaceObjectAtIndex:5 withObject:@"Incompatable"];
-        [self.outputs replaceObjectAtIndex:6 withObject:@"Thank you"];
+        self.outputs = [NSMutableArray arrayWithObjects:@"No", @"Possible", @"Triangle,", @"SSA Side", @"Length", @"Incompatable", @"Thank You", nil];
         return;
     }
     
     
-    if (!self.area) self.area=(b*sin(angleC)*a/2);
+    if (!self.area) area=(b*sin(angleC)*a/2);
     
     //convert to degrees
     if (![self.delegate valueForSettingTitle:@"Radians"]) {//convert to degrees
-        self.angleA *= 180;
-        self.angleA /= M_PI;
-        self.angleB *= 180;
-        self.angleB /= M_PI;
-        self.angleC *= 180;
-        self.angleC /= M_PI;
+        angleA *= 180;
+        angleA /= M_PI;
+        angleB *= 180;
+        angleB /= M_PI;
+        angleC *= 180;
+        angleC /= M_PI;
         if (ambiguous) {
             angleA2 *= 180;
             angleA2 /= M_PI;
@@ -380,13 +380,7 @@
         [self.outputs replaceObjectAtIndex:5 withObject:output6];
         [self.outputs replaceObjectAtIndex:6 withObject:[NSString stringWithFormat:@"%g", self.area]];
     } else {
-        [self.outputs replaceObjectAtIndex:0 withObject:@"Not"];
-        [self.outputs replaceObjectAtIndex:1 withObject:@"Viable"];
-        [self.outputs replaceObjectAtIndex:2 withObject:@"Triangle,"];
-        [self.outputs replaceObjectAtIndex:3 withObject:@"Check Side"];
-        [self.outputs replaceObjectAtIndex:4 withObject:@"Inequality"];
-        [self.outputs replaceObjectAtIndex:5 withObject:@"And Angle"];
-        [self.outputs replaceObjectAtIndex:6 withObject:@"Sum"];
+        self.outputs=[NSMutableArray arrayWithObjects:@"Not", @"Viable", @"Triangle", @"Check Side", @"Inequality", @"And Angle", @"Sum", nil];
         
         //formula = [@" Not Possible. Input different values and try again.  " stringByAppendingString:self.formula];
     }

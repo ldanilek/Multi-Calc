@@ -1115,20 +1115,20 @@
             [spinner startAnimating];
             dispatch_queue_t calculateQueue = dispatch_queue_create("Calculate on Graphing Calculator", NULL);//create queue
             dispatch_async(calculateQueue, ^{
-                double answer = [self.brain computeExpression:toCalculate];//may take a while, send to other queue (allow other interface to work)
+                NumberValue answer = [self.brain computeExpression:toCalculate];//may take a while, send to other queue (allow other interface to work)
                 NSString *answerString = nil;
-                double compare = NIL_VALUE;
-                double otherCompare = [[[self.delegate hiddenConstants] objectForKey:@"calculator"] doubleValue];
-                double reallyOther = [[NSString stringWithFormat:@"%g", compare] doubleValue];
                 int decimals = [self.delegate valueForSettingTitle:@"Decimal Place Value"];
-                if (!((answer<pow(10, -1*decimals))&&(answer>-1*pow(10, -1*decimals))) && !((answer>pow(10,decimals))||(-1*answer<-1*pow(10, decimals)))) answer = [ProgramBrain round:answer toDecimals:decimals];
-                if ((answer!=compare)&&(answer!=otherCompare)&&(answer!=reallyOther)) {
-                    if (answer==42) {
+                /*if (!((answer.value<pow(10, -1*decimals))&&(answer.value>-1*pow(10, -1*decimals))) && !((answer.value>pow(10,decimals))||(-1*answer.value<-1*pow(10, decimals)))){
+                    
+                }*/
+                answer.value = [ProgramBrain round:answer.value toDecimals:decimals];
+                if (GoodValue(answer)) {
+                    if (answer.value==42) {
                         [self.delegate playGoodSound];
                     }
-                    answerString = [NSString stringWithFormat:@"%g", answer];
+                    answerString = [ProgramBrain displayForValue:answer delegate:self.delegate];
                 } else {
-                    answerString=@"Invalid";
+                    answerString=[ProgramBrain displayForValue:answer delegate:self.delegate];
                     //sound
                     [self.delegate playSound];
                 }
@@ -1187,9 +1187,8 @@
             });
             dispatch_release(calculateQueue);
         } else {//old phones
-            double answer = [self.brain computeExpression:self.display];
-            NSString *answerString = [NSString stringWithFormat:@"%g", [ProgramBrain round:answer toDecimals:[self.delegate valueForSettingTitle:@"Decimal Place Value"]]];
-            if (answer==NIL_VALUE) answerString = @"Invalid";
+            NumberValue answer = [self.brain computeExpression:self.display];
+            NSString *answerString = [ProgramBrain displayForValue:answer delegate:self.delegate];
             [self sendMessage:[NSArray arrayWithObject:@"AllProcessesComplete"]];
             [self addToDisplayCharacter:[@"=" stringByAppendingString:answerString]];//adds "=<#answer#>"
             if ([self.display1.text isEqualToString:@""]) {

@@ -16,8 +16,8 @@
 @property (retain, nonatomic, readonly) NSString *formula;
 @property (retain, nonatomic, readonly) NSString *name;
 - (void)compute;
-@property double max;
-@property double min;
-@property double x;
+@property NumberValue max;
+@property NumberValue min;
+@property NumberValue x;
 
 @end

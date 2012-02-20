@@ -27,8 +27,8 @@
 @property (retain, nonatomic) NSMutableArray *functions;
 @property (retain, nonatomic) NSMutableArray *functionNames;
 @property SEL selectorToCallOnEnter;
-@property double operand;
-- (double)computeExpression:(NSString *)expression;
+@property NumberValue operand;
+- (NumberValue)computeExpression:(NSString *)expression;
 @property int nestedParenthesis;
 - (void)deleteCharacter:(NSString *)character;
 - (double)function:(int)function forX:(double)x;

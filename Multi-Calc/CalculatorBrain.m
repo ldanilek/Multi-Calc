@@ -202,7 +202,7 @@
     }
 }
 
-- (double)computeExpression:(NSString *)expression
+- (NumberValue)computeExpression:(NSString *)expression
 {
     while (nestedParenthesis>0) {
         expression = [expression stringByAppendingString:@")"];
@@ -215,8 +215,6 @@
     if (self.selectorToCallOnEnter == @selector(maybeAnalyzeInput:)) {
         self.operand = [ProgramBrain maybeAnalyzeInput:expression delegate:_delegate];
     }
-    
-    
     return operand;
 }
 
@@ -236,7 +234,7 @@
 {
     if (self=[super init]) {
         self.nestedParenthesis = 0;
-        self.operand=0;
+        self.operand=value(0);
         self.selectorToCallOnEnter=nil;
         if ([[NSUserDefaults standardUserDefaults] objectForKey:@"FunctionOne"]) {
             [self.functions replaceObjectAtIndex:0 withObject:[[NSUserDefaults standardUserDefaults] objectForKey:@"FunctionOne"]];

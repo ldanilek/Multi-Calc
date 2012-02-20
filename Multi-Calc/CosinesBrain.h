@@ -16,6 +16,12 @@
     double angleB2;
     double c2;
     double angleC2;
+    NumberValue anumber;
+    NumberValue angleAnumber;
+    NumberValue bnumber;
+    NumberValue angleBnumber;
+    NumberValue cnumber;
+    NumberValue angleCnumber;
     int possibleTriangles;
 }
 

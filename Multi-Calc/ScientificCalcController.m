@@ -161,13 +161,9 @@
     if (![character isEqualToString:@"|"])  [self blink];
 }
 
-- (void)displayAnswer:(double)answer
+- (void)displayAnswer:(NumberValue)answer
 {
-    NSString *answerString = [NSString stringWithFormat:@"%g", answer];
-    if (answer==NIL_VALUE) {
-        answerString=@"Invalid";
-        [self.delegate playSound];
-    }
+    NSString *answerString = [ProgramBrain displayForValue:answer delegate:self.brain.computeDelegate];
     self.display2.text = answerString;
 }
 
@@ -251,7 +247,7 @@
             [spinner startAnimating];
             dispatch_queue_t calculateQueue = dispatch_queue_create("Calculate on Scientific Calculator", NULL);//create queue
             dispatch_async(calculateQueue, ^{
-                double answer = [self.brain computeExpression:toCalculate];//may take a while, send to other queue (allow other interface to work)
+                NumberValue answer = [self.brain computeExpression:toCalculate];//may take a while, send to other queue (allow other interface to work)
                 
                 dispatch_async(dispatch_get_main_queue(), ^{//update UI in main thread
                     
@@ -271,7 +267,7 @@
             [self deleteCursor];
             self.isEdittingEquation=NO;
             NSString *toCalculate = self.display;
-            double answer = [self.brain computeExpression:toCalculate];
+            NumberValue answer = [self.brain computeExpression:toCalculate];
             [self displayAnswer:answer];
             [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%g→Ans", answer] delegate:self.delegate];
         }
@@ -318,7 +314,7 @@
 {
     self.isEdittingEquation=YES;
     self.display1.text = @"";
-    [self displayAnswer:0];
+    [self displayAnswer:value(0)];
     [super viewDidLoad];
 }
 

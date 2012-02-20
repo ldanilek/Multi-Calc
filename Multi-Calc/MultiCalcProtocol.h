@@ -22,8 +22,10 @@ typedef enum {
     BlankInput,
     DivideByZero,
     Overflow,
-    ValueError,//squareroot of imaginary, trig function of imaginary
+    ComplexError,//squareroot of imaginary, trig function of imaginary
+    DomainError,
     NoError,
+    InvalidInput,
 } ErrorType;
 
 typedef enum {
@@ -56,7 +58,21 @@ static NumberValue value(double value) {
     return number;
 }
 
+static NumberValue error(ErrorType error) {
+    NumberValue number;
+    if (error!=BlankInput){
+        number=value(NIL_VALUE);
+    } else {
+        number=value(0);
+    }
+    number.error=error;
+    return number;
+}
+
 static BOOL GoodValue(NumberValue value) {
+    if (value.error==BlankInput) {
+        return YES;
+    }
     if (value.value==NIL_VALUE) {
         return NO;
     }
@@ -143,9 +159,15 @@ static NumberValue Divide(NumberValue num1, NumberValue num2) {
         num2.imaginaryPart*=-1;
         NumberValue numerator=Multiply(num1, num2);
         double denominator=num1.value*num1.value+num2.value*num2.value;
+        if (!denominator) {
+            return error(DivideByZero);
+        }
         number.value=numerator.value/denominator;
         number.imaginaryPart=numerator.imaginaryPart/denominator;
     } else {
+        if (!num2.value) {
+            return error(DivideByZero);
+        }
         number.value=num1.value/num2.value;
         number.imaginaryPart=num1.imaginaryPart/num2.value;
     }

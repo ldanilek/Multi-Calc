@@ -45,30 +45,29 @@
     self.x1 = [ProgramBrain analyzeCoordinateX:[self.inputs objectAtIndex:1] delegate:self.delegate];
     self.y1 = [ProgramBrain analyzeCoordinateY:[self.inputs objectAtIndex:1] delegate:self.delegate];
     self.z1 = [ProgramBrain analyzeCoordinateZ:[self.inputs objectAtIndex:1] delegate:self.delegate];
-    if ((x0==NIL_VALUE)||(x1==NIL_VALUE)||(y0==NIL_VALUE)||(y1==NIL_VALUE)||(z0==NIL_VALUE)||(z1==NIL_VALUE)) {
+    if ((!GoodValue(x0))||(!GoodValue(x1))||(!GoodValue(y0))||(!GoodValue(y1))||(!GoodValue(z0))||(!GoodValue(z1))) {
         [self setOutputsToNil];
         return;
     }
     
-    double(^square)(double) = ^(double toSquare) {
-        return toSquare*toSquare;
+    NumberValue(^square)(NumberValue) = ^(NumberValue toSquare) {
+        return Multiply(toSquare, toSquare);
     };
-    double(^average)(double, double) = ^(double first, double second) {
-        return (first+second)/2;
+    NumberValue(^average)(NumberValue, NumberValue) = ^(NumberValue first, NumberValue second) {
+        return Divide(Add(first,second),value(2));
     };
     
-    double zChangeSquared = square(z1-z0);
-    double xChangeSquared = square(x1-x0);
-    double yChangeSquared = square(y1-y0);
-    double distance = sqrt(xChangeSquared + yChangeSquared + zChangeSquared);
+    NumberValue zChangeSquared = square(Subtract(z1,z0));
+    NumberValue xChangeSquared = square(Subtract(x1,x0));
+    NumberValue yChangeSquared = square(Subtract(y1,y0));
+    NumberValue distance = value(sqrt(Add(Add(xChangeSquared,yChangeSquared),zChangeSquared).value));
     self.d=distance;
     
-    double averageX=average(x0,x1);
-    double averageY=average(y0,y1);
-    double averageZ=average(z0,z1);
-    NSString *midpointOfSegment=[NSString stringWithFormat:@"(%g, %g, %g)", averageX,averageY,averageZ];
-    
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", self.d]];
+    NumberValue averageX=average(x0,x1);
+    NumberValue averageY=average(y0,y1);
+    NumberValue averageZ=average(z0,z1);
+    NSString *midpointOfSegment=[NSString stringWithFormat:@"(%@, %@, %@)", [self.class displayForValue:averageX delegate:self.delegate], [self.class displayForValue:averageY delegate:self.delegate], [self.class displayForValue:averageZ delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:0 withObject:[self.class displayForValue:self.d delegate:self.delegate]];
     [self.outputs replaceObjectAtIndex:1 withObject:midpointOfSegment];
 }
 

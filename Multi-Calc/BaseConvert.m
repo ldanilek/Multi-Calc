@@ -36,13 +36,13 @@
 
 - (void)compute
 {
-    self.decimal = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
+    self.decimal = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate].value;
     self.binary = [self.inputs objectAtIndex:1];
     self.hexadecimal = [self.inputs objectAtIndex:2];
     self.value = [self.inputs objectAtIndex:3];
-    self.base = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate];
-    self.desiredBase = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5] delegate:self.delegate];
-    double valueDouble = [ProgramBrain maybeAnalyzeInput:self.value delegate:self.delegate];
+    self.base = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate].value;
+    self.desiredBase = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5] delegate:self.delegate].value;
+    double valueDouble = [ProgramBrain maybeAnalyzeInput:self.value delegate:self.delegate].value;
     if ((valueDouble==54)&&(self.base==13)) {
         self.formula = [self hitchhikerQuote];
         self.name = @"Answer";

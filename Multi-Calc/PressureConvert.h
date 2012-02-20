@@ -10,14 +10,14 @@
 #import "ProgramBrain.h"
 
 @interface PressureConvert : ProgramBrain {
-	double poundpersquareinch;
-	double poundpersquarefoot;
-	double atmosphere;
-	double bars;
-    double inchesOfMercury;
-    double centimetersOfMercury;
-    double kilogramspersquaremeter;
-    double pascals;
+	NumberValue poundpersquareinch;
+	NumberValue poundpersquarefoot;
+	NumberValue atmosphere;
+	NumberValue bars;
+    NumberValue inchesOfMercury;
+    NumberValue centimetersOfMercury;
+    NumberValue kilogramspersquaremeter;
+    NumberValue pascals;
 }
 
 @property (retain, nonatomic) NSMutableArray *inputs;

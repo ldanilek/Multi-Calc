@@ -43,33 +43,33 @@
     self.a = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
     self.b = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
     self.c = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate];
-    if ((a==NIL_VALUE)||(b==NIL_VALUE)||(c==NIL_VALUE)) {
+    if ((!GoodValue(a))||(!GoodValue(b))||(!GoodValue(c))) {
         [self setOutputsToNil];
         return;
     }
-    double discriminant=0;
-    if (a) {
-        discriminant = sqrt((b*b)-4*a*c);
-        double negativeB = (-1*b);
-        double twoA = (2*a);
-        self.x1 = ((negativeB+discriminant)/twoA);
-        self.x2 = ((negativeB-discriminant)/twoA);
-        self.h = (negativeB/twoA);
-        self.k = a*(h*h)+b*h+c;
+    NumberValue discriminant=value(0);
+    if (a.value) {
+        discriminant = value(sqrt(Subtract(Multiply(b, b),Multiply(Multiply(value(4),a),c)).value));
+        NumberValue negativeB = Multiply(value(-1),b);
+        NumberValue twoA = Multiply(value(2),a);
+        self.x1 = Divide(Add(negativeB,discriminant),twoA);
+        self.x2 = Divide(Subtract(negativeB,discriminant),twoA);
+        self.h = Divide(negativeB,twoA);
+        self.k = Add(Add(Multiply(a,Multiply(h,h)),Multiply(b,h)),c);
     } else {
         //bx+c=0
-        self.x1 = -c/b;
-        self.x1 = -c/b;
+        self.x1 = Multiply(value(-1),Divide(c,b));
+        self.x1 = Multiply(value(-1),Divide(c,b));
         self.k=c;
-        self.h=0;
+        self.h=value(0);
     }
     
     
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", self.x1]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[NSString stringWithFormat:@"%g", self.x2]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[NSString stringWithFormat:@"%g", self.h]];
-    [self.outputs replaceObjectAtIndex:3 withObject:[NSString stringWithFormat:@"%g", self.k]];
-    [self.outputs replaceObjectAtIndex:4 withObject:[NSString stringWithFormat:@"%g", discriminant]];
+    [self.outputs replaceObjectAtIndex:0 withObject:[self.class displayForValue:self.x1 delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:1 withObject:[self.class displayForValue:self.x2 delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:2 withObject:[self.class displayForValue:self.h delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:3 withObject:[self.class displayForValue:self.k delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:4 withObject:[self.class displayForValue:discriminant delegate:self.delegate]];
 }
 
 @synthesize inputs, outputs;

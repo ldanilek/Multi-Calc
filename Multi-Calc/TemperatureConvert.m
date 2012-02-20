@@ -45,34 +45,34 @@
     self.celsius = [ProgramBrain analyzeConvert:[self.inputs objectAtIndex:1] delegate:self.delegate];
     self.kelvin = [ProgramBrain analyzeConvert:[self.inputs objectAtIndex:2] delegate:self.delegate];
     rankine = [ProgramBrain analyzeConvert:[self.inputs objectAtIndex:3] delegate:self.delegate];
-    
-    if (_kelvin<0) {
+    //add programming stuff
+    if (_fahrenheit.error!=BlankInput) {//if not blank
+        _celsius.value=((_fahrenheit.value-32)/(1.8));
+        _kelvin=Add(_celsius,value(ABSOLUTE_ZERO_CELSUIS));
+        rankine=Multiply(_kelvin,value(1.8));
+    } else if (_celsius.error!=BlankInput) {
+        _fahrenheit.value=((_celsius.value*1.8)+32);
+        _kelvin=Add(_celsius,value(ABSOLUTE_ZERO_CELSUIS));
+        rankine=Multiply(_kelvin,value(1.8));
+    } else if (_kelvin.error!=BlankInput) {
+        _celsius=Subtract(_kelvin,value(ABSOLUTE_ZERO_CELSUIS));
+        _fahrenheit.value=((_celsius.value*1.8)+32);
+        rankine=Multiply(_kelvin,value(1.8));
+    } else if (rankine.error!=BlankInput) {
+        _kelvin=Divide(rankine,value(1.8));
+        _celsius=Subtract(_kelvin,value(ABSOLUTE_ZERO_CELSUIS));
+        _fahrenheit.value=((_celsius.value*1.8)+32);
+    } else {
+        _kelvin=value(0);
+        _celsius=Subtract(_kelvin,value(ABSOLUTE_ZERO_CELSUIS));
+        _fahrenheit.value=((_celsius.value*1.8)+32);
+        rankine=value(0);
+    }
+    if (_kelvin.value<0) {
         [self.outputs replaceObjectAtIndex:0 withObject:@"Negative"];
         [self.outputs replaceObjectAtIndex:1 withObject:@"Density"];
         [self.outputs replaceObjectAtIndex:2 withObject:@"Retry"];
-    }
-    //add programming stuff
-    if (_fahrenheit!=NIL_VALUE) {//if not blank
-        _celsius=((_fahrenheit-32)/(1.8));
-        _kelvin=_celsius+ABSOLUTE_ZERO_CELSUIS;
-        rankine=_kelvin*1.8;
-    } else if (_celsius!=NIL_VALUE) {
-        _fahrenheit=((_celsius*1.8)+32);
-        _kelvin=_celsius+ABSOLUTE_ZERO_CELSUIS;
-        rankine=_kelvin*1.8;
-    } else if (_kelvin!=NIL_VALUE) {
-        _celsius=_kelvin-ABSOLUTE_ZERO_CELSUIS;
-        _fahrenheit=((_celsius*1.8)+32);
-        rankine=_kelvin*1.8;
-    } else if (rankine!=NIL_VALUE) {
-        _kelvin=rankine/1.8;
-        _celsius=_kelvin-ABSOLUTE_ZERO_CELSUIS;
-        _fahrenheit=((_celsius*1.8)+32);
-    } else {
-        _kelvin=0;
-        _celsius=_kelvin-ABSOLUTE_ZERO_CELSUIS;
-        _fahrenheit=((_celsius*1.8)+32);
-        rankine=0;
+        [self.outputs replaceObjectAtIndex:3 withObject:@"Please"];
     }
     [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", self.fahrenheit]];
     [self.outputs replaceObjectAtIndex:1 withObject:[NSString stringWithFormat:@"%g", self.celsius]];

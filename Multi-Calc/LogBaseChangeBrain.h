@@ -16,9 +16,9 @@
 @property (retain, nonatomic, readonly) NSString *formula;
 @property (retain, nonatomic, readonly) NSString *name;
 - (void)compute;
-@property double b;
-@property double y;
-@property double x;
+@property NumberValue b;
+@property NumberValue y;
+@property NumberValue x;
 
 
 @end

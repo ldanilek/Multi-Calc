@@ -15,36 +15,36 @@
     combo = [[self.inputs objectAtIndex:2] hasPrefix:@"c"];
     n = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
     r = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
-    int k = n-r;
-	if ((n==NIL_VALUE)||(r==NIL_VALUE)) {
+    NumberValue k = Subtract(n,r);
+	if ((!GoodValue(n))||(!GoodValue(r))) {
         [self setOutputsToNil];
         return;
     }
     //add programming stuff
     if (combo) {
-        if (k>r) {
+        if (k.value>r.value) {
             int number=1;
-            for (int num=k+1; num<=n; num++) {
+            for (int num=k.value+1; num<=n.value; num++) {
                 number*=num;
             }
-            int rFactorial = [ProgramBrain factorial:r];
-            answer=number/rFactorial;
+            int rFactorial = [ProgramBrain factorial:r.value];
+            answer.value=number/rFactorial;
         } else {
-            if (n==r) {
-                answer=1;
+            if (n.value==r.value) {
+                answer=value(1);
             } else {
                 int number=1;
-                for (int num=r+1; num<=n; num++) {
+                for (int num=r.value+1; num<=n.value; num++) {
                     number*=num;
                 }
-                int kFactorial = [ProgramBrain factorial:k];
-                answer=number/kFactorial;
+                int kFactorial = [ProgramBrain factorial:k.value];
+                answer.value=number/kFactorial;
             }
         }
     } else {
-        answer=1;
-        for (int num=k+1; num<=n; num++) {
-            answer*=num;
+        answer=value(1);
+        for (int num=k.value+1; num<=n.value; num++) {
+            answer.value*=num;
         }
     }
     
@@ -79,7 +79,7 @@
 
 - (void)setOutputsToNil
 {
-    for (int s=0; n<self.outputs.count; n++) {
+    for (int s=0; s<self.outputs.count; s++) {
         [self.outputs replaceObjectAtIndex:s withObject:[NSNumber numberWithDouble:NIL_VALUE]];
     }
 }

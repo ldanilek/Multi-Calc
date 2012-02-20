@@ -42,8 +42,8 @@
     vector2 = [[self class] analyzeVector:[self.inputs objectAtIndex:1] delegate:self.delegate];
     point1 = [[self class] analyzeCoordinate:[self.inputs objectAtIndex:2] delegate:self.delegate];
     point2 = [[self class] analyzeCoordinate:[self.inputs objectAtIndex:3] delegate:self.delegate];
-    magnitude = value([ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate]);
-    direction = value([ProgramBrain analyzeAngle:[self.inputs objectAtIndex:5] outputDefault:NO delegate:self.delegate]);
+    magnitude = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate];
+    direction = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:5] outputDefault:NO delegate:self.delegate];
     direction.unit=Degree;
     if ([self.delegate valueForSettingTitle:@"Radian"]) {
         direction.unit=Radian;

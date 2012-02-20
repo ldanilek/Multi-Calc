@@ -35,7 +35,7 @@
 - (void)releaseOutlets;
 - (void)addToDisplayCharacter:(NSString *)character;
 - (void)blink;
-- (void)displayAnswer:(double)answer;
+- (void)displayAnswer:(NumberValue)answer;
 
 
 - (void)deleteCursor;

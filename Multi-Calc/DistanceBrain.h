@@ -17,12 +17,12 @@
 @property (retain, nonatomic) NSMutableArray *inputs;
 @property (retain, nonatomic) NSMutableArray *outputs;
 - (void)compute;
-@property double x0;
-@property double x1;
-@property double y0;
-@property double y1;
-@property double z0;
-@property double z1;
-@property double d;
+@property NumberValue x0;
+@property NumberValue x1;
+@property NumberValue y0;
+@property NumberValue y1;
+@property NumberValue z0;
+@property NumberValue z1;
+@property NumberValue d;
 
 @end

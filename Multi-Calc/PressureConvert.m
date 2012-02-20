@@ -21,54 +21,53 @@
     kilogramspersquaremeter = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:6] delegate:self.delegate];
     pascals = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:7] delegate:self.delegate];
     
-	if ((poundpersquarefoot==NIL_VALUE)||(poundpersquareinch==NIL_VALUE)||(atmosphere==NIL_VALUE)||(bars==NIL_VALUE)||(inchesOfMercury==NIL_VALUE)||(centimetersOfMercury==NIL_VALUE)||(kilogramspersquaremeter==NIL_VALUE)||(pascals==NIL_VALUE)) {
+	if ((!GoodValue(poundpersquarefoot))||(!GoodValue(poundpersquareinch))||(!GoodValue(atmosphere))||(!GoodValue(bars))||(!GoodValue(inchesOfMercury))||(!GoodValue(centimetersOfMercury))||(!GoodValue(kilogramspersquaremeter))||(!GoodValue(pascals))) {
         [self setOutputsToNil];
         return;
     }
     //add programming stuff
     
     for (int n=0; n<20; n++) {
-        if (atmosphere) {
-            pascals=atmosphere*101325;
-            kilogramspersquaremeter=atmosphere*10332.274;
-            centimetersOfMercury=atmosphere*76;
-            inchesOfMercury=atmosphere*19.921255;
-            bars=atmosphere*1.01325;
-            poundpersquareinch=atmosphere*14.695949;
-            poundpersquarefoot=atmosphere*2116.2166;
+        if (atmosphere.value||atmosphere.imaginaryPart) {
+            pascals=Multiply(atmosphere,value(101325));
+            kilogramspersquaremeter=Multiply(atmosphere,value(10332.274));
+            centimetersOfMercury=Multiply(atmosphere,value(76));
+            inchesOfMercury=Multiply(atmosphere,value(19.921255));
+            bars=Multiply(atmosphere,value(1.01325));
+            poundpersquareinch=Multiply(atmosphere,value(14.695949));
+            poundpersquarefoot=Multiply(atmosphere,value(2116.2166));
         }
-        if (pascals) {
-            atmosphere=pascals/101325;
+        if (pascals.value||pascals.imaginaryPart) {
+            atmosphere=Divide(pascals,value(101325));
         }
-        if (kilogramspersquaremeter) {
-            atmosphere=kilogramspersquaremeter/10332.274;
+        if (kilogramspersquaremeter.value||kilogramspersquaremeter.imaginaryPart) {
+            atmosphere=Divide(kilogramspersquaremeter,value(10332.274));
         }
-        if (centimetersOfMercury) {
-            atmosphere=centimetersOfMercury/76;
+        if (centimetersOfMercury.value||centimetersOfMercury.imaginaryPart) {
+            atmosphere=Divide(centimetersOfMercury,value(76));
         }
-        if (inchesOfMercury) {
-            atmosphere=inchesOfMercury/19.921255;
+        if (inchesOfMercury.value||inchesOfMercury.imaginaryPart) {
+            atmosphere=Divide(inchesOfMercury,value(19.921255));
         }
-        if (bars) {
-            atmosphere=bars/1.01325;
+        if (bars.value||bars.imaginaryPart) {
+            atmosphere=Divide(bars,value(1.01325));
         }
-        if (poundpersquareinch) {
-            atmosphere=poundpersquareinch/14.695949;
+        if (poundpersquareinch.value||poundpersquareinch.imaginaryPart) {
+            atmosphere=Divide(poundpersquareinch,value(14.695949));
         }
-        if (poundpersquarefoot) {
-            atmosphere=poundpersquarefoot/2116.2166;
+        if (poundpersquarefoot.value) {
+            atmosphere=Divide(poundpersquarefoot,value(2116.2166));
         }
     }
     
-    
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", poundpersquarefoot]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[NSString stringWithFormat:@"%g", poundpersquareinch]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[NSString stringWithFormat:@"%g", atmosphere]];
-    [self.outputs replaceObjectAtIndex:3 withObject:[NSString stringWithFormat:@"%g", bars]];
-    [self.outputs replaceObjectAtIndex:4 withObject:[NSString stringWithFormat:@"%g", inchesOfMercury]];
-    [self.outputs replaceObjectAtIndex:5 withObject:[NSString stringWithFormat:@"%g", centimetersOfMercury]];
-    [self.outputs replaceObjectAtIndex:6 withObject:[NSString stringWithFormat:@"%g", kilogramspersquaremeter]];
-    [self.outputs replaceObjectAtIndex:7 withObject:[NSString stringWithFormat:@"%g", pascals]];
+    [self.outputs replaceObjectAtIndex:0 withObject:[self.class displayForValue:poundpersquarefoot delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:1 withObject:[self.class displayForValue:poundpersquareinch delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:2 withObject:[self.class displayForValue:atmosphere delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:3 withObject:[self.class displayForValue:bars delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:4 withObject:[self.class displayForValue:inchesOfMercury delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:5 withObject:[self.class displayForValue:centimetersOfMercury delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:6 withObject:[self.class displayForValue:kilogramspersquaremeter delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:7 withObject:[self.class displayForValue:pascals delegate:self.delegate]];
 }
 
 @synthesize inputs, outputs;

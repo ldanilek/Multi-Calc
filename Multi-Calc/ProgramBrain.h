@@ -88,21 +88,22 @@ typedef enum{
 + (void)sendMessage:(NSString *)message;
 + (BOOL)justDouble:(NSString *)string;
 //+ (double(^)(double x))analyzeExpression:(NSString *)expression;//uses blocks heavily
++ (NumberValue)numberAbsoluteValue:(NumberValue)number;
 + (double)analyzeFunction:(NSString *)function withVariable:(NSString *)variable ofValue:(double)value radians:(BOOL)radians;
 + (NSString *)letterBefore:(NSString *)sub inString:(NSString *)superString;
 + (BOOL)stringIsntOperation:(NSString *)string;
-+ (double)analyzeVariableSetter:(NSString *)setter delegate:(id <ProgramBrainDelegateProtocol>)delegate;
++ (NumberValue)analyzeVariableSetter:(NSString *)setter delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 //+ (double)analyzePossibleEquation:(NSString *)equation;
-+ (double)maybeAnalyzeInput:(NSString *)input delegate:(id <ProgramBrainDelegateProtocol>)delegate;
++ (NumberValue)maybeAnalyzeInput:(NSString *)input delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 + (double)round:(double)toRound toDecimals:(int)decimalPlaces;
-+ (double)analyzeCoordinateX:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate;
-+ (double)analyzeCoordinateY:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate;
-+ (double)analyzeCoordinateZ:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate;
++ (NumberValue)analyzeCoordinateX:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate;
++ (NumberValue)analyzeCoordinateY:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate;
++ (NumberValue)analyzeCoordinateZ:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 + (NSString *)analyzeOutput:(double)output;
-+ (double)analyzeInput:(NSString *)input delegate:(id <ProgramBrainDelegateProtocol>)delegate;
-+ (double)analyzeAngle:(NSString *)angleString outputDefault:(BOOL)outputShouldBeDefault delegate:(id <ProgramBrainDelegateProtocol>)delegate;//returns radians, default input degrees
++ (NumberValue)analyzeInput:(NSString *)input delegate:(id <ProgramBrainDelegateProtocol>)delegate;
++ (NumberValue)analyzeAngle:(NSString *)angleString outputDefault:(BOOL)outputShouldBeDefault delegate:(id <ProgramBrainDelegateProtocol>)delegate;//returns radians, default input degrees
 + (double)analyzeFunctionAngle:(double)angle radians:(BOOL)radians;//returns radians
-+ (double)analyzeConvert:(NSString *)convertString delegate:(id <ProgramBrainDelegateProtocol>)delegate;
++ (NumberValue)analyzeConvert:(NSString *)convertString delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 + (BOOL)string:(NSString *)superString containsString:(NSString *)subString;
 + (NSMutableArray *)factor:(int)multiple;
 + (NSMutableArray *)commonFactorsOf:(int)one andOf:(int)two;

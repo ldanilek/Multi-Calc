@@ -41,13 +41,13 @@
 {
     self.min = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
     self.max = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
-    if ((min==NIL_VALUE)||(max==NIL_VALUE)) {
+    if ((!GoodValue(min))||(!GoodValue(max))) {
         [self setOutputsToNil];
         return;
     }
-    self.x = [ProgramBrain randomBetweenMin:self.min andMax:self.max];
+    self.x = value([ProgramBrain randomBetweenMin:self.min.value andMax:self.max.value]);
     
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", self.x]];
+    [self.outputs replaceObjectAtIndex:0 withObject:[self.class displayForValue:self.x delegate:self.delegate]];
 }
 
 @synthesize inputs, outputs;

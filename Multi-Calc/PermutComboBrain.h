@@ -10,9 +10,9 @@
 #import "ProgramBrain.h"
 
 @interface PermutComboBrain : ProgramBrain {
-	double n;
-	double r;
-	double answer;
+	NumberValue n;
+	NumberValue r;
+    NumberValue answer;
     BOOL combo;
 }
 

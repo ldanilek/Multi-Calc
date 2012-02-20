@@ -15,8 +15,8 @@
 {
     clearText = [self.inputs objectAtIndex:0];
     hazyText = [self.inputs objectAtIndex:1];
-    type = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate];
-    variance = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3] delegate:self.delegate];
+    type = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate].value;
+    variance = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3] delegate:self.delegate].value;
     if (!variance) variance=2;
     BOOL inputClearText = ![clearText isEqualToString:@""];
 	if ((type==NIL_VALUE)||(variance==NIL_VALUE)) {

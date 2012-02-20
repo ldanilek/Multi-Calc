@@ -17,8 +17,8 @@
 @property (retain, nonatomic) NSMutableArray *inputs;
 @property (retain, nonatomic) NSMutableArray *outputs;
 - (void)compute;
-@property double a;
-@property double b;
-@property double c;
+@property NumberValue a;
+@property NumberValue b;
+@property NumberValue c;
 
 @end

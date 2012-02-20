@@ -16,12 +16,12 @@
 @property (retain, nonatomic, readonly) NSString *formula;
 @property (retain, nonatomic, readonly) NSString *name;
 - (void)compute;
-@property double a;
-@property double b;
-@property double c;
-@property double x1;
-@property double x2;
-@property double h;
-@property double k;
+@property NumberValue a;
+@property NumberValue b;
+@property NumberValue c;
+@property NumberValue x1;
+@property NumberValue x2;
+@property NumberValue h;
+@property NumberValue k;
 
 @end

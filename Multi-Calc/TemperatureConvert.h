@@ -10,7 +10,7 @@
 #import "ProgramBrain.h"
 
 @interface TemperatureConvert : ProgramBrain {
-    double rankine;
+    NumberValue rankine;
 }
 
 @property (retain, nonatomic) NSMutableArray *inputs;
@@ -18,9 +18,9 @@
 @property (retain, nonatomic, readonly) NSString *formula;
 @property (retain, nonatomic, readonly) NSString *name;
 - (void)compute;
-@property double fahrenheit;
-@property double celsius;
-@property double kelvin;
+@property NumberValue fahrenheit;
+@property NumberValue celsius;
+@property NumberValue kelvin;
 @property (readonly, nonatomic) BOOL onlyOneInput;
 
 @end

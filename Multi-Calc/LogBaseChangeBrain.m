@@ -41,14 +41,14 @@
 {
     self.b = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
     self.y = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
-    if ((b==NIL_VALUE)||(y==NIL_VALUE)) {
+    if ((!GoodValue(b))||(!GoodValue(y))) {
         [self setOutputsToNil];
         return;
     }
     
-    self.x = log(y)/log(b);
+    self.x = value(log(y.value)/log(b.value));
     
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", self.x]];
+    [self.outputs replaceObjectAtIndex:0 withObject:[self.class displayForValue:self.x delegate:self.delegate]];
 }
 
 @synthesize inputs, outputs;

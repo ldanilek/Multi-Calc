@@ -10,8 +10,8 @@
 
 @interface PolygonAreaBrain : ProgramBrain {
 	NSMutableArray *points;
-    double area;
-    double perimeter;
+    NumberValue area;
+    NumberValue perimeter;
 }
 
 @property (strong, nonatomic) NSMutableArray *inputs;

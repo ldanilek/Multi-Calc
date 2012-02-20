@@ -108,7 +108,7 @@
 }
 
 - (void)done {
-    double value = [ProgramBrain maybeAnalyzeInput:field.text delegate:self.calculateDelegate];
+    double value = [ProgramBrain maybeAnalyzeInput:field.text delegate:self.calculateDelegate].value;
     [self.delegate returnedWithValue:value forIndexPath:self.edittingIndexPath];
 }
 

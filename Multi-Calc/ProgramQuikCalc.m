@@ -132,8 +132,8 @@ numberOfRowsInComponent:(NSInteger)component {
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
     [textField resignFirstResponder];
-    double answer = [ProgramBrain maybeAnalyzeInput:textField.text delegate:self.calculateDelegate];
-    NSString *answerString = [NSString stringWithFormat:@"%g", answer];
+    NumberValue answer = [ProgramBrain maybeAnalyzeInput:textField.text delegate:self.calculateDelegate];
+    NSString *answerString = [ProgramBrain displayForValue:answer delegate:self.calculateDelegate];
     _answerLabel.text=answerString;
     return YES;
 }

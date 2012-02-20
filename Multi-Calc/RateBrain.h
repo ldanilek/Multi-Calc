@@ -15,8 +15,8 @@
 @property (retain, nonatomic, readonly) NSString *formula;
 @property (retain, nonatomic, readonly) NSString *name;
 - (void)compute;
-@property double distance;
-@property double rate;
-@property double time;
+@property NumberValue distance;
+@property NumberValue rate;
+@property NumberValue time;
 
 @end
