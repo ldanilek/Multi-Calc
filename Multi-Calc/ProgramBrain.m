@@ -843,10 +843,16 @@
     }
     NSString *(^realimagDisplay)(double, double) = ^(double real, double imag) {
         if (imag) {
+            NSString *imagDisplay=[NSString stringWithFormat:@"%g", imag];
+            if (imag==1) {
+                imagDisplay=@"";
+            } else if (imag==-1) {
+                imagDisplay=@"-";
+            }
             if (real) {
-                return [NSString stringWithFormat:@"%g+%gi", real, imag];
+                return [NSString stringWithFormat:@"%g+%@i", real, imagDisplay];
             } else {
-                return [NSString stringWithFormat:@"%gi", imag];
+                return [NSString stringWithFormat:@"%@i", imagDisplay];
             }
         }
         else {
@@ -2089,7 +2095,17 @@
                      analyzedInput.unit=Int;
                      if (!analyzedInput.value) return error(Overflow);
                      return analyzedInput;
-                 } else if ([input hasSuffix:@"i"]) {
+                 } else if ([input hasSuffix:@"i"]) {//imaginary!
+                     NSString *allbutI=[input substringToIndex:input.length-1];
+                     if (!allbutI.length) {//only i in input
+                         analyzedInput.value=1;
+                     } else if ([allbutI isEqualToString:NEGATIVE]) {
+                         analyzedInput.value=-1;
+                     } else if ([allbutI isEqualToString:@"-"]) {
+                         analyzedInput.value=-1;
+                     } else {
+                         analyzedInput.value=[allbutI doubleValue];
+                     }
                      analyzedInput.imaginaryPart=analyzedInput.value;
                      analyzedInput.value=0;
                  }
@@ -2168,7 +2184,14 @@
         if ([first3Letters isEqual:@"@%!"] && ![ProgramBrain string:input containsString:@"+"] && ([ProgramBrain occurancesOfString:@"-" inString:input]==[ProgramBrain occurancesOfString:@"e-" inString:input]) && ![ProgramBrain string:input containsString:@"*"] && ![ProgramBrain string:input containsString:@"/"] && ![ProgramBrain string:input containsString:@"^"] && ![ProgramBrain string:input containsString:@"²"] && ![ProgramBrain string:input containsString:@")"] && ![ProgramBrain string:input containsString:@"("]) {
             NSString *positive = [input substringFromIndex:3];
             if ([positive isEqualToString:@""]) return value(-1);
-            return value(-1*[positive doubleValue]);
+            if ([positive hasSuffix:@"i"]) {
+                NumberValue number = value(0);
+                number.imaginaryPart=-1*[positive doubleValue];
+                return number;
+            } else {
+                return value(-1*[positive doubleValue]);
+            }
+            
             
             //negative=YES;
         }

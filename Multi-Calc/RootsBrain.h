@@ -31,16 +31,16 @@
 @property double c0;
 @property double d0;
 @property double e0;
-@property double x1;
-@property double x2;
-@property double x3;
-@property double x4;
-@property double x5;
-@property double x6;
-@property double x7;
-@property double x8;
-@property double x9;
-@property double x10;
+@property NumberValue x1;
+@property NumberValue x2;
+@property NumberValue x3;
+@property NumberValue x4;
+@property NumberValue x5;
+@property NumberValue x6;
+@property NumberValue x7;
+@property NumberValue x8;
+@property NumberValue x9;
+@property NumberValue x10;
 
 
 

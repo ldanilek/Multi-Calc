@@ -47,7 +47,7 @@
     
     double calculatedExpression = self.a0*pow(possible, 10) + self.b0*pow(possible, 9) + self.c0*pow(possible, 8) + self.d0*pow(possible, 7) + self.e0*pow(possible, 6) + self.a*pow(possible, 5) + self.b*pow(possible, 4) + self.c*cube(possible) + self.d*square(possible) + self.e*possible + self.f;//finds y value with possible
     if (!calculatedExpression) {//if possible is a root (no remainder)
-        [factors addObject:[NSNumber numberWithDouble:possible]];//add to factors
+        [factors addObject:[self.class displayForValue:value(possible) delegate:self.delegate]];//add to factors
         //synthetic division
         double root = possible;
         double h = self.a0;
@@ -131,17 +131,20 @@
     
     if (leadingCoefficientName==@"f") {
         if (self.f!=1) {
-            [factors addObject:[NSNumber numberWithDouble:42]];
+            [factors addObject:[self.class displayForValue:value(42) delegate:self.delegate]];
         }
     } else if (leadingCoefficientName==@"e") {//1 degree (division)
-        [factors addObject:[NSNumber numberWithDouble:(-1*constant/self.e)]];
+        [factors addObject:[self.class displayForValue:value((-1*constant/self.e)) delegate:self.delegate]];
         
     } else if (leadingCoefficientName == @"d") {//2 degree (quadratic formula)
-        double discriminant = sqrt(square(self.e)-4*self.d*constant);
-        double negativeB = (-1*self.e);
-        double twoA = (2*self.d);
-        [factors addObject:[NSNumber numberWithDouble:((negativeB+discriminant)/twoA)]];
-        [factors addObject:[NSNumber numberWithDouble:((negativeB-discriminant)/twoA)]];
+        double realdiscriminant=square(self.e)-4*self.d*constant;
+        NumberValue discriminant = SquareRoot(value(realdiscriminant));
+        NumberValue negativeB = Multiply(value(-1),value(self.e));
+        NumberValue twoA = Multiply(value(2),value(self.d));
+        NumberValue first=Divide(Add(negativeB,discriminant),twoA);
+        NumberValue second=Divide(Subtract(negativeB,discriminant),twoA);
+        [factors addObject:[self.class displayForValue:first delegate:self.delegate]];
+        [factors addObject:[self.class displayForValue:second delegate:self.delegate]];
         
     } else if ((leadingCoefficientName == @"c") && !(forceRationalRoot)) {//3 degree (cubic formula)
         double(^cbrt)(double) = ^(double cubed) {
@@ -235,40 +238,40 @@
         [self setOutputsToNil];
         return;
     }
-    self.x1 = NIL_VALUE;
-    self.x2 = NIL_VALUE;
-    self.x3 = NIL_VALUE;
-    self.x4 = NIL_VALUE;
-    self.x5 = NIL_VALUE;
-    self.x6 = NIL_VALUE;
-    self.x7 = NIL_VALUE;
-    self.x8 = NIL_VALUE;
-    self.x9 = NIL_VALUE;
-    self.x10 = NIL_VALUE;
+    self.x1 = error(BlankInput);
+    self.x2 = error(BlankInput);
+    self.x3 = error(BlankInput);
+    self.x4 = error(BlankInput);
+    self.x5 = error(BlankInput);
+    self.x6 = error(BlankInput);
+    self.x7 = error(BlankInput);
+    self.x8 = error(BlankInput);
+    self.x9 = error(BlankInput);
+    self.x10 = error(BlankInput);
     NSMutableArray *factors = [[NSMutableArray alloc] init];
-    factors = [self computeRationalRootsAndQuadraticAndLinearToArray:factors];
+    factors = [self computeRationalRootsAndQuadraticAndLinearToArray:factors];///will be full of STRINGS!
     
     
     if (factors.count>=1) {
-        self.x1 = [[factors objectAtIndex:0] doubleValue];
+        self.x1 = [self.class maybeAnalyzeInput:[factors objectAtIndex:0] delegate:self.delegate];
         if (factors.count>=2) {
-            self.x2 = [[factors objectAtIndex:1] doubleValue];
+            self.x2 = [self.class maybeAnalyzeInput:[factors objectAtIndex:1] delegate:self.delegate];
             if (factors.count>=3) {
-                self.x3 = [[factors objectAtIndex:2] doubleValue];
+                self.x3 = [self.class maybeAnalyzeInput:[factors objectAtIndex:2] delegate:self.delegate];
                 if (factors.count>=4) {
-                    self.x4 = [[factors objectAtIndex:3] doubleValue];
+                    self.x4 = [self.class maybeAnalyzeInput:[factors objectAtIndex:3] delegate:self.delegate];
                     if (factors.count>=5) {
-                        self.x5 = [[factors objectAtIndex:4] doubleValue];
+                        self.x5 = [self.class maybeAnalyzeInput:[factors objectAtIndex:4] delegate:self.delegate];
                         if (factors.count>=6) {
-                            self.x6 = [[factors objectAtIndex:5] doubleValue];
+                            self.x6 = [self.class maybeAnalyzeInput:[factors objectAtIndex:5] delegate:self.delegate];
                             if (factors.count>=7) {
-                                self.x7 = [[factors objectAtIndex:6] doubleValue];
+                                self.x7 = [self.class maybeAnalyzeInput:[factors objectAtIndex:6] delegate:self.delegate];
                                 if (factors.count>=8) {
-                                    self.x8 = [[factors objectAtIndex:7] doubleValue];
+                                    self.x8 = [self.class maybeAnalyzeInput:[factors objectAtIndex:7] delegate:self.delegate];
                                     if (factors.count>=9) {
-                                        self.x9 = [[factors objectAtIndex:8] doubleValue];
+                                        self.x9 = [self.class maybeAnalyzeInput:[factors objectAtIndex:8] delegate:self.delegate];
                                         if (factors.count>=10) {
-                                            self.x10 = [[factors objectAtIndex:9] doubleValue];
+                                            self.x10 = [self.class maybeAnalyzeInput:[factors objectAtIndex:9] delegate:self.delegate];
                                         }
                                     }
                                 }
@@ -284,16 +287,16 @@
     
     
     //[factors release];
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", self.x1]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[NSString stringWithFormat:@"%g", self.x2]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[NSString stringWithFormat:@"%g", self.x3]];
-    [self.outputs replaceObjectAtIndex:3 withObject:[NSString stringWithFormat:@"%g", self.x4]];
-    [self.outputs replaceObjectAtIndex:4 withObject:[NSString stringWithFormat:@"%g", self.x5]];
-    [self.outputs replaceObjectAtIndex:5 withObject:[NSString stringWithFormat:@"%g", self.x6]];
-    [self.outputs replaceObjectAtIndex:6 withObject:[NSString stringWithFormat:@"%g", self.x7]];
-    [self.outputs replaceObjectAtIndex:7 withObject:[NSString stringWithFormat:@"%g", self.x8]];
-    [self.outputs replaceObjectAtIndex:8 withObject:[NSString stringWithFormat:@"%g", self.x9]];
-    [self.outputs replaceObjectAtIndex:9 withObject:[NSString stringWithFormat:@"%g", self.x10]];
+    [self.outputs replaceObjectAtIndex:0 withObject:[self.class displayForValue:self.x1 delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:1 withObject:[self.class displayForValue:self.x2 delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:2 withObject:[self.class displayForValue:self.x3 delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:3 withObject:[self.class displayForValue:self.x4 delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:4 withObject:[self.class displayForValue:self.x5 delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:5 withObject:[self.class displayForValue:self.x6 delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:6 withObject:[self.class displayForValue:self.x7 delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:7 withObject:[self.class displayForValue:self.x8 delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:8 withObject:[self.class displayForValue:self.x9 delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:9 withObject:[self.class displayForValue:self.x10 delegate:self.delegate]];
 }
 
 @synthesize inputs, outputs;

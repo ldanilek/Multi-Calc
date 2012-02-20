@@ -204,6 +204,33 @@ static NumberValue SquareRoot(NumberValue squared) {
     return number;
 }
 
+static NumberValue Power(NumberValue base, NumberValue exponent) {
+    NumberValue initialDecimal = base;
+    if (exponent.imaginaryPart) {
+        return error(ComplexError);
+    }
+    if (exponent.value==floor(exponent.value)) {
+        if (exponent.value<0) {
+            exponent.value*=-1;
+            base=Divide(value(1),base);
+        }
+        if (exponent.value==0) {
+            return value(1);
+        }
+        for (int n=2; n<=exponent.value; n++) {
+            base=Multiply(base, initialDecimal);
+        }
+    } else {
+        double test = pow(base.value, exponent.value);
+        //double otherTest = pow(-10,(1/3));//return 1
+        if (![[NSString stringWithFormat:@"%g", test] doubleValue] && base.value<0) {
+            return error(ComplexError);
+        }
+        base.value = pow(base.value,exponent.value);
+    }
+    return base;
+}
+
 
 
 
