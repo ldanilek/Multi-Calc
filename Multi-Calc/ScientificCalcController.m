@@ -66,12 +66,12 @@
     } else if ([mode isEqual:@"Ans"]) {
         [self addToDisplayCharacter:@"Ans"];
     } else if ([mode isEqualToString:@"Vars"]) {
-        UITableViewController *tablecontroller = [[UITableViewController alloc] initWithStyle:UITableViewStylePlain];
-        tablecontroller.tableView.delegate=self;
-        tablecontroller.tableView.dataSource=self;
+        RotatableTableViewController *tablecontroller = [[RotatableTableViewController alloc] initWithStyle:UITableViewStylePlain delegate:self];
         UIBarButtonItem *button = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel target:self action:@selector(dismissModalViewControllerAnimated:)];
         tablecontroller.navigationItem.leftBarButtonItem=button;
+        tablecontroller.title=@"Vars";
         UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:tablecontroller];
+        navcon.navigationBar.barStyle=UIBarStyleBlackTranslucent;
         [self presentModalViewController:navcon animated:YES];
     }
 }

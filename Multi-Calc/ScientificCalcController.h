@@ -12,6 +12,7 @@
 #import "CalculatorMenu.h"
 #import "ProgramBrain.h"
 #import "CalculatorViewController.h"
+#import "RotatableTableViewController.h"
 
 @interface ScientificCalcController : UIViewController 
 {

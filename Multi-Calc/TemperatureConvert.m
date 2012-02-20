@@ -30,7 +30,7 @@
 - (NSString *)formula
 {
     if (!formula){
-        formula = @"C=(F-32)/1.8=273+K";
+        formula = @"C=(F-32)/1.8=273.15+K\nK=R/1.8";
     }
     return formula;
 }
@@ -51,33 +51,38 @@
         _kelvin=Add(_celsius,value(ABSOLUTE_ZERO_CELSUIS));
         rankine=Multiply(_kelvin,value(1.8));
     } else if (_celsius.error!=BlankInput) {
+        _fahrenheit.error=NoError;
         _fahrenheit.value=((_celsius.value*1.8)+32);
         _kelvin=Add(_celsius,value(ABSOLUTE_ZERO_CELSUIS));
         rankine=Multiply(_kelvin,value(1.8));
     } else if (_kelvin.error!=BlankInput) {
         _celsius=Subtract(_kelvin,value(ABSOLUTE_ZERO_CELSUIS));
+        _fahrenheit.error=NoError;
         _fahrenheit.value=((_celsius.value*1.8)+32);
         rankine=Multiply(_kelvin,value(1.8));
     } else if (rankine.error!=BlankInput) {
         _kelvin=Divide(rankine,value(1.8));
         _celsius=Subtract(_kelvin,value(ABSOLUTE_ZERO_CELSUIS));
+        _fahrenheit.error=NoError;
         _fahrenheit.value=((_celsius.value*1.8)+32);
     } else {
         _kelvin=value(0);
         _celsius=Subtract(_kelvin,value(ABSOLUTE_ZERO_CELSUIS));
+        _fahrenheit.error=NoError;
         _fahrenheit.value=((_celsius.value*1.8)+32);
         rankine=value(0);
     }
+    _celsius.error=NoError;
     if (_kelvin.value<0) {
         [self.outputs replaceObjectAtIndex:0 withObject:@"Negative"];
         [self.outputs replaceObjectAtIndex:1 withObject:@"Density"];
         [self.outputs replaceObjectAtIndex:2 withObject:@"Retry"];
         [self.outputs replaceObjectAtIndex:3 withObject:@"Please"];
     }
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", self.fahrenheit]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[NSString stringWithFormat:@"%g", self.celsius]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[NSString stringWithFormat:@"%g", self.kelvin]];
-    [self.outputs replaceObjectAtIndex:3 withObject:[NSString stringWithFormat:@"%g", rankine]];
+    [self.outputs replaceObjectAtIndex:0 withObject:[self.class displayForValue:self.fahrenheit delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:1 withObject:[self.class displayForValue:self.celsius delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:2 withObject:[self.class displayForValue:self.kelvin delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:3 withObject:[self.class displayForValue:rankine delegate:self.delegate]];
 }
 
 @synthesize onlyOneInput;

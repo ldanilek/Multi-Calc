@@ -123,19 +123,21 @@
             }
         }
     }
+    double(^square)(double) = ^(double sqrt) {
+        return sqrt*sqrt;
+    };
     
     double constant = self.f;
     
     if (leadingCoefficientName==@"f") {
         if (self.f!=1) {
-            [factors addObject:[NSNumber numberWithDouble:sqrt(-1)]];
+            [factors addObject:[NSNumber numberWithDouble:42]];
         }
-        
     } else if (leadingCoefficientName==@"e") {//1 degree (division)
         [factors addObject:[NSNumber numberWithDouble:(-1*constant/self.e)]];
         
     } else if (leadingCoefficientName == @"d") {//2 degree (quadratic formula)
-        double discriminant = sqrt((self.e*self.e)-4*self.d*constant);
+        double discriminant = sqrt(square(self.e)-4*self.d*constant);
         double negativeB = (-1*self.e);
         double twoA = (2*self.d);
         [factors addObject:[NSNumber numberWithDouble:((negativeB+discriminant)/twoA)]];
@@ -204,7 +206,6 @@
             double possible = [[possibleRationalRoots objectAtIndex:n] doubleValue];//to check
             factors = [self syntheticDivisionPossibleRoot:possible toList:factors];//check and add to factors and do synthetic division
         }//all rational factors have been found
-        //[possibleRationalRoots release];
         
         if ((factors.count>=1)&&(searches<10)) {//otherwise no way to find factors
             factors = [self computeRationalRootsAndQuadraticAndLinearToArray:factors];

@@ -130,6 +130,14 @@ numberOfRowsInComponent:(NSInteger)component {
     //[_calculateExpression becomeFirstResponder];
 }
 
+- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
+    if (toInterfaceOrientation==UIInterfaceOrientationPortrait||toInterfaceOrientation==UIInterfaceOrientationPortraitUpsideDown) {
+        self.answerLabel.textColor=[UIColor whiteColor];
+    } else {
+        self.answerLabel.textColor=[UIColor blackColor];
+    }
+}
+
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
     [textField resignFirstResponder];
     NumberValue answer = [ProgramBrain maybeAnalyzeInput:textField.text delegate:self.calculateDelegate];

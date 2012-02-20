@@ -843,7 +843,11 @@
     }
     NSString *(^realimagDisplay)(double, double) = ^(double real, double imag) {
         if (imag) {
-            return [NSString stringWithFormat:@"%@+%@i", [NSString stringWithFormat:@"%g",real], [NSString stringWithFormat:@"%g",imag]];
+            if (real) {
+                return [NSString stringWithFormat:@"%g+%gi", real, imag];
+            } else {
+                return [NSString stringWithFormat:@"%gi", imag];
+            }
         }
         else {
             return [NSString stringWithFormat:@"%g",real];
@@ -859,7 +863,7 @@
         if ([delegate valueForSettingTitle:@"Radians"]) {
             return realimagDisplay((number.value/180*M_PI),(number.imaginaryPart/180*M_PI));
         } else {
-            return [NSString stringWithFormat:@"%g°", realimagDisplay(number.value, number.imaginaryPart)];
+            return [NSString stringWithFormat:@"%@°", realimagDisplay(number.value, number.imaginaryPart)];
         }
     }
     return realimagDisplay(number.value, number.imaginaryPart);
@@ -1679,7 +1683,7 @@
              //PEMDAS!
              if ([ProgramBrain string:input containsString:@"("]) {
                  NSString *beforeParenthesis = [input substringToIndex:[input rangeOfString:@"("].location];
-                 if ([ProgramBrain stringIsntOperation:[ProgramBrain letterBefore:@"(" inString:input]]&& ![beforeParenthesis hasSuffix:@"sqrt"] && ![beforeParenthesis hasSuffix:@"sin"] && ![beforeParenthesis hasSuffix:@"csc"] && ![beforeParenthesis hasSuffix:@"cos"] && ![beforeParenthesis hasSuffix:@"sec"] && ![beforeParenthesis hasSuffix:@"tan"] && ![beforeParenthesis hasSuffix:@"cot"] && ![beforeParenthesis hasSuffix:@"abs"] && ![beforeParenthesis hasSuffix:@"log"] && ![beforeParenthesis hasSuffix:@"int"] && ![beforeParenthesis hasSuffix:@"sqrt"] && ![beforeParenthesis hasSuffix:@"sin"] && ![beforeParenthesis hasSuffix:@"ln"] && ![beforeParenthesis hasSuffix:@"@%!"]) {
+                 if ([ProgramBrain stringIsntOperation:[ProgramBrain letterBefore:@"(" inString:input]]&& ![beforeParenthesis hasSuffix:@"sqrt"] && ![beforeParenthesis hasSuffix:@"sin"] && ![beforeParenthesis hasSuffix:@"csc"] && ![beforeParenthesis hasSuffix:@"cos"] && ![beforeParenthesis hasSuffix:@"sec"] && ![beforeParenthesis hasSuffix:@"tan"] && ![beforeParenthesis hasSuffix:@"cot"] && ![beforeParenthesis hasSuffix:@"abs"] && ![beforeParenthesis hasSuffix:@"log"] && ![beforeParenthesis hasSuffix:@"int"] && ![beforeParenthesis hasSuffix:@"sin"] && ![beforeParenthesis hasSuffix:@"ln"] && ![beforeParenthesis hasSuffix:@"@%!"]) {
                      NSRange rangeOfFirstParenthesisToDoPhantom = [input rangeOfString:@"("];
                      input = [NSString stringWithFormat:@"%@*%@", [input substringToIndex:rangeOfFirstParenthesisToDoPhantom.location], [input substringFromIndex:rangeOfFirstParenthesisToDoPhantom.location]];
                      //lengthOfInput=input.length;
@@ -1727,12 +1731,13 @@
                          if (numberInParenthesis.imaginaryPart) {
                              return error(ComplexError);
                          }
+                         numberInParenthesis=SquareRoot(numberInParenthesis);/*
                          if (numberInParenthesis.value<0) {
                              numberInParenthesis.imaginaryPart = sqrt(-1*numberInParenthesis.value);
                              numberInParenthesis.value = 0;
                          } else {
                              numberInParenthesis.value = sqrt(numberInParenthesis.value);
-                         }
+                         }*/
                          input = [input stringByReplacingCharactersInRange:range4before withString:@""];
                          rangeOfParenthesis = NSMakeRange((rangeOfParenthesis.location-4), rangeOfParenthesis.length);
                      } else if ([beforeParenthesis4 isEqualToString:@"atan"]) {//input ratio output radian or degree, depending on setting
@@ -1772,7 +1777,7 @@
                          numberInParenthesis.value = asin(numberInParenthesis.value);//radians
                          numberInParenthesis.unit=Radian;
                          BOOL inDegrees = ![delegate valueForSettingTitle:@"Radians"];
-                         numberInParenthesis.unit=Radian;
+                         //numberInParenthesis.unit=Radian;
                          if (inDegrees) {
                              numberInParenthesis = Multiply(numberInParenthesis,value(180/M_PI));
                              numberInParenthesis.unit=Degree;
@@ -2084,6 +2089,9 @@
                      analyzedInput.unit=Int;
                      if (!analyzedInput.value) return error(Overflow);
                      return analyzedInput;
+                 } else if ([input hasSuffix:@"i"]) {
+                     analyzedInput.imaginaryPart=analyzedInput.value;
+                     analyzedInput.value=0;
                  }
              }
             

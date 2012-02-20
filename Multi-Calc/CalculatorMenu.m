@@ -29,7 +29,14 @@
 #pragma mark - Shake
 
 - (double)sensitivity {
-    return [self valueForSettingTitle:@"Shake Sensitivity"];
+    double user=[self valueForSettingTitle:@"Shake Sensitivity"];//0-10
+    if (user>10) {
+        user=10;
+    } else if (user<0) {
+        user=0;
+    }
+    double rawsensitivity=3-(3*user/10);
+    return rawsensitivity;
 }
 
 @synthesize lastAcceleration=_lastAcceleration;
@@ -1168,7 +1175,7 @@
         setting.value=YES;
         setting.type=YesNO;
     } else if ([title isEqualToString:@"Shake Sensitivity"]) {
-        setting.value=1.7;
+        setting.value=5;
         setting.type=Number;
     } else if ([title isEqualToString:@"Pre-Load Function"]) {
         setting.value=YES;

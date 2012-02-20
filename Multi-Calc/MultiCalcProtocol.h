@@ -188,6 +188,22 @@ static NumberValue Subtract(NumberValue num1, NumberValue num2) {
     return number;
 }
 
+static NumberValue SquareRoot(NumberValue squared) {
+    NumberValue number=value(0);
+    number.unit=squared.unit;
+    number.error=squared.error;
+    if (squared.imaginaryPart) {
+        return error(ComplexError);
+    } else {
+        if (squared.value<0) {
+            number.imaginaryPart=sqrt(-1*squared.value);
+        } else if (squared.value>0) {
+            number.value=sqrt(squared.value);
+        }
+    }
+    return number;
+}
+
 
 
 

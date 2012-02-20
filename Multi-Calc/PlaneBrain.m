@@ -81,7 +81,7 @@
 - (NSString *)formula
 {
     if (!_formula){
-        _formula = @"Find plane from 3 points";
+        _formula = @"Find plane from 3 points in 3D space. To do this longhand, find the cross-product of 2 vectors formed by the points. The components of the cross-product are the coefficients of x, y, and z in the plane. Plug in any point to find the plane equation's constant. To find the cross product, set up a matrix with the following rows: 3 cardinal unit vectors, coefficients of first vector, coefficients of second vector. The determinant of this 3x3 matrix is the cross product, a vector with special relationships to its crossed vectors.";
     }
     return _formula;
 }

@@ -31,7 +31,7 @@
 - (NSString *)formula
 {
     if (!formula){
-        formula= @"ax²+bx+c=y (x,0) (h,k) (x,0) D=b²-4ac x=(-b±√(D))/(2a)";
+        formula= @"ax²+bx+c=y (x,0) (h,k) (x,0)\nD=b²-4ac\nx=(-b±√(D))/(2a)";
     }
     return formula;
 }
@@ -47,15 +47,20 @@
         [self setOutputsToNil];
         return;
     }
+    NumberValue(^square)(NumberValue) = ^(NumberValue toSquare) {
+        return Multiply(toSquare, toSquare);
+    };
     NumberValue discriminant=value(0);
+    NumberValue underSQRT=value(0);
     if (a.value) {
-        discriminant = value(sqrt(Subtract(Multiply(b, b),Multiply(Multiply(value(4),a),c)).value));
+        underSQRT = Subtract(square(b),Multiply(Multiply(value(4),a),c));
+        discriminant = SquareRoot(underSQRT);
         NumberValue negativeB = Multiply(value(-1),b);
         NumberValue twoA = Multiply(value(2),a);
         self.x1 = Divide(Add(negativeB,discriminant),twoA);
         self.x2 = Divide(Subtract(negativeB,discriminant),twoA);
         self.h = Divide(negativeB,twoA);
-        self.k = Add(Add(Multiply(a,Multiply(h,h)),Multiply(b,h)),c);
+        self.k = Add(Add(Multiply(a,square(h)),Multiply(b,h)),c);
     } else {
         //bx+c=0
         self.x1 = Multiply(value(-1),Divide(c,b));
@@ -69,7 +74,7 @@
     [self.outputs replaceObjectAtIndex:1 withObject:[self.class displayForValue:self.x2 delegate:self.delegate]];
     [self.outputs replaceObjectAtIndex:2 withObject:[self.class displayForValue:self.h delegate:self.delegate]];
     [self.outputs replaceObjectAtIndex:3 withObject:[self.class displayForValue:self.k delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:4 withObject:[self.class displayForValue:discriminant delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:4 withObject:[self.class displayForValue:underSQRT delegate:self.delegate]];
 }
 
 @synthesize inputs, outputs;

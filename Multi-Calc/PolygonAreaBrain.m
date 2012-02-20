@@ -121,7 +121,7 @@
 - (NSString *)formula
 {
     if (!_formula){
-        _formula = @"Area and perimeter of polygon given coordinates of vertices in order.";
+        _formula = @"Area and perimeter of polygon given 2D coordinates of vertices in order.";
     }
     return _formula;
 }
