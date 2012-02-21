@@ -110,7 +110,7 @@
     NSString *varorconst = [organized objectAtIndex:indexPath.row];
     NSString *value = [dict objectForKey:varorconst];
     cell.textLabel.text = varorconst;
-    cell.detailTextLabel.text=value;
+    cell.detailTextLabel.text=[NSString stringWithFormat:@"%@", value];
     return cell;
 }
 

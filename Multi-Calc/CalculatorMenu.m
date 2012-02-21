@@ -753,7 +753,7 @@
 
 #pragma mark - Variables, Constants, Secrets
 
-@synthesize variables;
+@synthesize variables=_variables;
 
 - (void)setStarterVariables {
     NSDictionary *starter = [NSDictionary dictionaryWithObjectsAndKeys:[ProgramBrain displayForValue:value(.35) delegate:self], @"tax", [ProgramBrain displayForValue:value(.15) delegate:self], @"tip", [ProgramBrain displayForValue:value(42) delegate:self], @"X", [ProgramBrain displayForValue:value(42) delegate:self], @"Ans", nil];
@@ -924,6 +924,7 @@
 - (void)viewDidLoad
 {
     [self setUp];
+    //[self setStarterVariables];
     /*[[NSUserDefaults standardUserDefaults] setBool:NO forKey:TUTORIALDONE];
      [[NSUserDefaults standardUserDefaults] synchronize];*/
     //UISwipeGestureRecognizer *swipeForHelpGesture = nil;//[[UISwipeGestureRecognizer alloc] initWithTarget:self action:@selector(help)];

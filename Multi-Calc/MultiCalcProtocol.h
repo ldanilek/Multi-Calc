@@ -8,6 +8,13 @@
 
 #import <Foundation/Foundation.h>
 
+#define DIVIDEBYZEROERROR @"Divide By Zero"
+#define BLANKINPUTERROR @"No Input"
+#define OVERFLOWERROR @"Overflow"
+#define COMPLEXERROR @"Complex Error"
+#define DOMAINERROR @"Domain Error"
+#define INVALIDINPUT @"Invalid Input"
+
 #define NIL_VALUE 12374218.75
 
 @class Setting;
@@ -322,9 +329,9 @@ typedef enum {
 @protocol ProgramBrainDelegateProtocol <NSObject>
 
 @property (weak, nonatomic) id <CalculatorAppDelegate> delegate;
-- (void)setVariable:(NSString *)variable toValue:(double)value;
+- (void)setVariable:(NSString *)variable toValue:(NumberValue)value;
 - (double)valueForSettingTitle:(NSString *)settingTitle;
-- (double)variable:(NSString *)variable;
+- (NumberValue)variable:(NSString *)variable;
 - (NSDictionary *)constants;
 - (NSDictionary *)hiddenConstants;
 - (void)setStarterVariables;

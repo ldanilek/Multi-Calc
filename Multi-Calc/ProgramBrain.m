@@ -830,19 +830,19 @@
 
 + (NSString *)displayForValue:(NumberValue)number delegate:(id <ProgramBrainDelegateProtocol>)delegate {
     if (number.error==Overflow) {
-        return @"Overflow";
+        return OVERFLOWERROR;
     }
     if (number.error==BlankInput) {
-        return @"No Input";
+        return BLANKINPUTERROR;
     }
     if (number.error==DivideByZero) {
-        return @"Divide By Zero";
+        return DIVIDEBYZEROERROR;
     }
     if (number.error==ComplexError) {
-        return @"Complex Error";
+        return COMPLEXERROR;
     }
     if (number.error==DomainError) {
-        return @"Domain Error";
+        return DOMAINERROR;
     }
     NSString *(^realimagDisplay)(double, double) = ^(double real, double imag) {
         double minimum=-1*pow(10,-50);
@@ -1565,27 +1565,6 @@
     return analyzedInput;
 }
 
-///Uncomment following for single letter function. Input after 2 letter function in functionanalyze
-/*
- if (startLocation>=2 && !specialBeginning) {
- NSRange range1before = NSMakeRange((startLocation-2), 1);
- NSString *beforeParenthesis1 = [input substringWithRange:range1before];
- 
- if ([beforeParenthesis1 isEqualToString:@"2"]) {
- specialBeginning=YES;
- numberInParenthesis = 2*(numberInParenthesis);
- input = [input stringByReplacingCharactersInRange:range1before withString:@""];
- rangeOfParenthesis = NSMakeRange((rangeOfParenthesisLocation-1), rangeOfParenthesis.length);
- }
- if (specialBeginning) {
- if ([ProgramBrain stringIsntOperation:[ProgramBrain letterBefore:beforeParenthesis1 inString:input]]){
- input = [input stringByReplacingOccurrencesOfString:beforeParenthesis1 withString:[@"*" stringByAppendingString:beforeParenthesis1]];
- range1before=NSMakeRange(range1before.location+1, range1before.length);
- rangeOfParenthesis=NSMakeRange(rangeOfParenthesisLocation+1, rangeOfParenthesis.length);
- }
- }
- }*/
-
 + (NumberValue)analyzeInput:(NSString *)input delegate:(id <ProgramBrainDelegateProtocol>)delegate
 {
     input = [input stringByReplacingOccurrencesOfString:@" " withString:@""];
@@ -1629,7 +1608,21 @@
     if ([delegate valueForSettingTitle:@"Secrets Enabled"]&&should) hiddenConstants = [delegate hiddenConstants];
     for (NSString *variable in variables) {
         if ([ProgramBrain string:input containsString:variable]) {
-            NSString *replacement = [NSString stringWithFormat:@"(%@)", [variables objectForKey:variable]];
+            NSString *value = [variables objectForKey:variable];
+            if ([value isEqualToString:DIVIDEBYZEROERROR]) {
+                return error(DivideByZero);
+            } else if ([value isEqualToString:BLANKINPUTERROR]) {
+                return error(BlankInput);
+            } else if ([value isEqualToString:OVERFLOWERROR]) {
+                return error(Overflow);
+            } else if ([value isEqualToString:COMPLEXERROR]) {
+                return error(ComplexError);
+            } else if ([value isEqualToString:DOMAINERROR]) {
+                return error(DomainError);
+            } else if ([value isEqualToString:INVALIDINPUT]) {
+                return error(InvalidInput);
+            }
+            NSString *replacement = [NSString stringWithFormat:@"(%@)", value];
             input = [input stringByReplacingOccurrencesOfString:variable withString:replacement];
         }
     }
@@ -2170,13 +2163,12 @@
     NSArray *array = [setter componentsSeparatedByString:@"→"];
     
     NumberValue variableValue = [ProgramBrain maybeAnalyzeInput:[array objectAtIndex:0] delegate:delegate];
-    [delegate setVariable:[array objectAtIndex:1] toValue:variableValue.value];
+    [delegate setVariable:[array objectAtIndex:1] toValue:variableValue];
     return variableValue;
 }
 
-
-
 + (NumberValue)maybeAnalyzeInput:(NSString *)input  delegate:(id <ProgramBrainDelegateProtocol>)delegate{//saves lots of time
+    
     NumberValue analyzed = value(0);
     double beginningOrEntireDouble = [input doubleValue];//2 for @"2" input or @"2-1" input
     NSString *beginningString=[NSString stringWithFormat:@"%g", beginningOrEntireDouble];
