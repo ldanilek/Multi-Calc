@@ -11,10 +11,10 @@
 #import "CalculatorMenu.h"
 #import "EditVariablesController.h"
 
-@protocol WorksWithVariables <NSObject>
+@protocol WorksWithVariables <ProgramBrainDelegateProtocol>
 
 - (void)deleteVariable:(NSString *)variable;
-- (void)setVariable:(NSString *)variable toValue:(double)newMemoryValue;
+- (void)setVariable:(NSString *)variable toValue:(NumberValue)newMemoryValue;
 - (void)dismissModalViewControllerAnimated:(BOOL)animated;
 - (NSDictionary *)constants;
 - (NSArray *)password;
@@ -27,6 +27,6 @@
 @property (assign) id <WorksWithVariables> delegate;
 @property (retain) NSDictionary *variableDictionary;
 - (id)initWithVariables:(NSDictionary *)variables;
-- (void)editVariableController:(EditVariablesController *)evc changedVariable:(NSString *)variable toVariable:(NSString *)newVariable andValue:(double)value toValue:(double)newValue;
+- (void)editVariableController:(EditVariablesController *)evc changedVariable:(NSString *)variable toVariable:(NSString *)newVariable andValue:(NumberValue)value toValue:(NumberValue)newValue;
 
 @end

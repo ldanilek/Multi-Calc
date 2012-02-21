@@ -108,11 +108,9 @@
     if (indexPath.section) dict = [_delegate constants];
     NSArray *organized = [[dict allKeys] sortedArrayUsingSelector:@selector(localizedCaseInsensitiveCompare:)];
     NSString *varorconst = [organized objectAtIndex:indexPath.row];
-    NSNumber *value = [dict objectForKey:varorconst];
-    NSString *valueString = [NSString stringWithFormat:@"%@", value];
+    NSString *value = [dict objectForKey:varorconst];
     cell.textLabel.text = varorconst;
-    cell.detailTextLabel.text=valueString;
-
+    cell.detailTextLabel.text=value;
     return cell;
 }
 

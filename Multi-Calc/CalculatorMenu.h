@@ -28,7 +28,7 @@ static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* curren
     (deltaY > threshold && deltaZ > threshold);
 }
 
-@interface CalculatorMenu : UIViewController <UIAccelerometerDelegate>{
+@interface CalculatorMenu : UIViewController <UIAccelerometerDelegate, ProgramBrainDelegateProtocol>{
     BOOL supportsBlocks;
     BOOL histeresisExcited;
     unsigned int timesSwiped;
@@ -51,9 +51,9 @@ static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* curren
 - (void)setStarterVariables;
 - (void)resetAllSettings;
 - (void)messUpStuff;
-- (void)setVariable:(NSString *)variable toValue:(double)value;
+- (void)setVariable:(NSString *)variable toValue:(NumberValue)value;
 - (double)valueForSettingTitle:(NSString *)settingTitle;
-- (double)variable:(NSString *)variable;
+- (NumberValue)variable:(NSString *)variable;
 - (void)deleteVariable:(NSString *)variable;
 @property (retain, nonatomic) NSDictionary *variables;
 - (NSDictionary *)constants;

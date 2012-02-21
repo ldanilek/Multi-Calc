@@ -184,10 +184,7 @@
     cvc.basic=NO;
     cvc.conversions=NO;
     [self presentModalViewController:navcon animated:YES];
-    //[navcon release];
-    //[cvc release];
 }
-
 
 - (void)presentModalViewController:(UIViewController *)modalViewController animated:(BOOL)animated {
     [self stopLife];
@@ -236,7 +233,6 @@
     UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:svc];
     [self presentModalViewController:nav animated:YES];
 }
-
 
 #define BUTTONSIDE 80.0
 #define PADWIDTH 40
@@ -760,7 +756,7 @@
 @synthesize variables;
 
 - (void)setStarterVariables {
-    NSDictionary *starter = [NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithDouble:.35], @"tax", [NSNumber numberWithDouble:.15], @"tip", [NSNumber numberWithDouble:42], @"X", [NSNumber numberWithDouble:42], @"Ans", nil];
+    NSDictionary *starter = [NSDictionary dictionaryWithObjectsAndKeys:[ProgramBrain displayForValue:value(.35) delegate:self], @"tax", [ProgramBrain displayForValue:value(.15) delegate:self], @"tip", [ProgramBrain displayForValue:value(42) delegate:self], @"X", [ProgramBrain displayForValue:value(42) delegate:self], @"Ans", nil];
     [[NSUserDefaults standardUserDefaults] setObject:starter forKey:@"Variables"];
 }
 
@@ -823,7 +819,6 @@
 
 - (NSArray *)password
 {
-    //[[NSUserDefaults standardUserDefaults] setObject:[NSArray arrayWithObjects:[NSNumber numberWithInt:2], [NSNumber numberWithInt:3], nil] forKey:@"Password"];
     if (![[NSUserDefaults standardUserDefaults] objectForKey:@"Password"]) {
         [self setPassword];
         [[NSUserDefaults standardUserDefaults] synchronize];
@@ -832,28 +827,25 @@
 }
 
 
-- (double)variable:(NSString *)variable
+- (NumberValue)variable:(NSString *)variable
 {
     if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
         [self setStarterVariables];
     }
-    return [[[[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"] objectForKey:variable] doubleValue];
+    return [ProgramBrain maybeAnalyzeInput:[[[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"] objectForKey:variable] delegate:self];
 }
 
-- (void)setVariable:(NSString *)variable toValue:(double)newMemoryValue
+- (void)setVariable:(NSString *)variable toValue:(NumberValue)newMemoryValue
 {
     if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
         [self setStarterVariables];
     }
     NSDictionary *variablesDictionaryBeforeUpdate = [[NSDictionary alloc] initWithDictionary:[self variables]];
     NSMutableDictionary *changingVariables = [[NSMutableDictionary alloc] initWithDictionary:variablesDictionaryBeforeUpdate];
-    [changingVariables setObject:[NSNumber numberWithDouble:newMemoryValue] forKey:variable];
+    [changingVariables setObject:[ProgramBrain displayForValue:newMemoryValue delegate:(id <ProgramBrainDelegateProtocol>)self] forKey:variable];
     NSDictionary *variablesDictionary = [[NSDictionary alloc] initWithDictionary:changingVariables];
     [[NSUserDefaults standardUserDefaults] setObject:variablesDictionary forKey:@"Variables"];
     [[NSUserDefaults standardUserDefaults] synchronize];
-    //[changingVariables release];
-    //[variablesDictionary release];
-    //[variablesDictionaryBeforeUpdate release];
 }
 
 - (void)deleteVariable:(NSString *)variable
@@ -867,9 +859,6 @@
     NSDictionary *variablesDictionary = [[NSDictionary alloc] initWithDictionary:changingVariables];
     [[NSUserDefaults standardUserDefaults] setObject:variablesDictionary forKey:@"Variables"];
     [[NSUserDefaults standardUserDefaults] synchronize];
-    //[variablesDictionaryBeforeUpdate release];
-    //[changingVariables release];
-    //[variablesDictionary release];
 }
 
 
@@ -889,13 +878,13 @@
             if (random>50) {
                 [self deleteVariable:variable];
             } else {
-                [self setVariable:variable toValue:[ProgramBrain randomBetweenMin:MIN_RANDOM_VARIABLE andMax:MAX_RANDOM_VARIABLE]];
+                [self setVariable:variable toValue:value([ProgramBrain randomBetweenMin:MIN_RANDOM_VARIABLE andMax:MAX_RANDOM_VARIABLE])];
             }
         }
     }
     if (firstrandom<PROBABILITY_RANDOM_VARIABLES) {
         for (int n=0; n<[ProgramBrain randomBetweenMin:5 andMax:60]; n++) {
-            [self setVariable:[ProgramBrain randomString] toValue:[ProgramBrain randomBetweenMin:MIN_RANDOM_VARIABLE andMax:MAX_RANDOM_VARIABLE]];
+            [self setVariable:[ProgramBrain randomString] toValue:value([ProgramBrain randomBetweenMin:MIN_RANDOM_VARIABLE andMax:MAX_RANDOM_VARIABLE])];
         }
     }
 }

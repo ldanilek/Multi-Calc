@@ -704,6 +704,9 @@
 + (double)analyzeFunction:(NSString *)function withVariable:(NSString *)variable ofValue:(double)value radians:(BOOL)radians
 {
     NSString *valueString = [NSString stringWithFormat:@"(%g)", value];
+    if (!variable) {
+        variable=@"x";
+    }
     function = [function stringByReplacingOccurrencesOfString:variable withString:valueString];
     return [ProgramBrain analyzeFunction:function radians:radians];
 }
@@ -842,14 +845,16 @@
         return @"Domain Error";
     }
     NSString *(^realimagDisplay)(double, double) = ^(double real, double imag) {
-        if (imag) {
+        double minimum=-1*pow(10,-50);
+        double maximum=pow(10, -50);
+        if (!((minimum<imag)&&(imag<maximum))) {
             NSString *imagDisplay=[NSString stringWithFormat:@"%g", imag];
             if (imag==1) {
                 imagDisplay=@"";
             } else if (imag==-1) {
                 imagDisplay=@"-";
             }
-            if (real) {
+            if (!((minimum<real)&&(real<maximum))) {
                 return [NSString stringWithFormat:@"%g+%@i", real, imagDisplay];
             } else {
                 return [NSString stringWithFormat:@"%@i", imagDisplay];
@@ -1624,7 +1629,7 @@
     if ([delegate valueForSettingTitle:@"Secrets Enabled"]&&should) hiddenConstants = [delegate hiddenConstants];
     for (NSString *variable in variables) {
         if ([ProgramBrain string:input containsString:variable]) {
-            NSString *replacement = [NSString stringWithFormat:@"(%@)", [ProgramBrain replacementFor:[[variables objectForKey:variable] doubleValue]]];
+            NSString *replacement = [NSString stringWithFormat:@"(%@)", [variables objectForKey:variable]];
             input = [input stringByReplacingOccurrencesOfString:variable withString:replacement];
         }
     }
@@ -2186,7 +2191,11 @@
             if ([positive isEqualToString:@""]) return value(-1);
             if ([positive hasSuffix:@"i"]) {
                 NumberValue number = value(0);
-                number.imaginaryPart=-1*[positive doubleValue];
+                double positiveImaginary = [positive doubleValue];
+                if (!positiveImaginary) {
+                    positiveImaginary=1;
+                }
+                number.imaginaryPart=-1*positiveImaginary;
                 return number;
             } else {
                 return value(-1*[positive doubleValue]);

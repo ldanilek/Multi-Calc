@@ -133,8 +133,8 @@
             if (fitsOnLine) {
                 _cursorIndex=cursorIndex;
             } else {
+                if (!(cursorIndex-_cursorIndex>4 && self.cursorLine==5)) self.cursorLine++;
                 _cursorIndex=[self minimumCursorIndex];
-                self.cursorLine++;
             }
         } else {
             self.cursorLine--;
@@ -286,7 +286,7 @@
             return;
         }
         if ([message containsObject:@"GraphAnalyzeDone"]) {
-            [self.graphView setNeedsDisplay];
+            if (self.type==GraphingCalculatorTypeGraph)[self.graphView setNeedsDisplay];
             return;
         }
         NSString *type = [message objectAtIndex:0];
@@ -567,6 +567,7 @@
     }
     
     if (newType==GraphingCalculatorTypeDefault) {
+        self.cursorIndex=[self minimumCursorIndex];
         self.brain.selectorToCallOnEnter=@selector(maybeAnalyzeInput:);
         self.display1.text=@"";
         self.display2.text=@"";
@@ -575,6 +576,7 @@
         self.display5.text=@"";
         self.graphView.hidden=YES;
     } else if (newType==GraphingCalculatorTypeYEquals) {
+        self.cursorIndex=[self minimumCursorIndex];
         self.brain.selectorToCallOnEnter=@selector(analyzeExpression:);
         if ([self.delegate valueForSettingTitle:@"Function"]) {
             self.display1.text=[@"Y=" stringByAppendingString:[[self.brain functionNames] objectAtIndex:0]];
@@ -628,7 +630,7 @@
     } else if (newType==GraphingCalculatorTypeGraph) {
         self.graphView.hidden=NO;
         [self updateFunctionValuesAndThen:^{
-            [self.graphView setNeedsDisplay];
+            if (self.type==GraphingCalculatorTypeGraph)[self.graphView setNeedsDisplay];
             [self sendMessage:[NSArray arrayWithObject:@"AllProcessesComplete"]];
         }];
     } else if (newType==GraphingCalculatorTypeTable) {
@@ -668,11 +670,12 @@
         self.display5.backgroundColor = [UIColor clearColor];
     }
     type=newType;
-    
+    self.cursorLine=1;
+    self.cursorIndex=100;
 }
 - (void)updateFunctionValuesAndThen:(void(^)(void))block
 {
-    [self.graphView setNeedsDisplay];
+    if (self.type==GraphingCalculatorTypeGraph)[self.graphView setNeedsDisplay];
     self.brain.selectorToCallOnEnter=nil;
     [self.brain deleteAllFunctionValues];
     BOOL function = [self.delegate valueForSettingTitle:@"Function"];
@@ -718,7 +721,7 @@
 }
 - (void)viewDidAppear:(BOOL)animated
 {
-    [self.graphView setNeedsDisplay];
+    [self.brain setVariable];
     [self blink];
     self.brain.parametric = [self.delegate valueForSettingTitle:@"Parametric"];
     self.brain.polar = [self.delegate valueForSettingTitle:@"Polar"];
@@ -735,7 +738,6 @@
     self.graphView.loadXMin = [self.delegate valueForSettingTitle:@"Min X"];
     self.graphView.loadXStep = [self.delegate valueForSettingTitle:@"X Step"];
     self.graphView.scale=[self.delegate valueForSettingTitle:@"Scale"];
-    [self.brain setVariable];
     self.brain.radians = [self.delegate valueForSettingTitle:@"Radians"];
     [super viewDidAppear:animated];
     
@@ -830,8 +832,10 @@
         self.cursorLine++;
     } else if ([mode isEqualToString:@"<"]) {
         self.cursorIndex--;
+        self.expressionCursorIndex--;
     } else if ([mode isEqualToString:@">"]) {
         self.cursorIndex++;
+        self.expressionCursorIndex++;
     }
 }
 
@@ -886,9 +890,6 @@
             self.expressionCursorIndex=0;
         }
     } else if (self.type==GraphingCalculatorTypeYEquals) {
-        if ([self newExpression]) {
-            character = [@"Y=" stringByAppendingString:character];
-        }
         [self addTextToDisplay:character];
     }
     [self blink];
@@ -1133,7 +1134,9 @@
         self.graphView.bounds=self.displayView.bounds;
     }
     
-    [self.graphView setNeedsDisplay];
+    if (self.type==GraphingCalculatorTypeGraph){
+        [self.graphView setNeedsDisplay];
+    }
     if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPhone) return YES;
     if ((self.type==GraphingCalculatorTypeDefault)||(self.type==GraphingCalculatorTypeYEquals)) {
         return portrait;

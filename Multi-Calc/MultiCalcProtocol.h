@@ -158,7 +158,7 @@ static NumberValue Divide(NumberValue num1, NumberValue num2) {
     if (num2.imaginaryPart) {
         num2.imaginaryPart*=-1;
         NumberValue numerator=Multiply(num1, num2);
-        double denominator=num1.value*num1.value+num2.value*num2.value;
+        double denominator=num2.value*num2.value+num2.imaginaryPart*num2.imaginaryPart;
         if (!denominator) {
             return error(DivideByZero);
         }
@@ -264,13 +264,13 @@ typedef enum {
 
 @protocol MenuProtocol <NSObject>
 
-- (double)variable:(NSString *)variable;
+- (NumberValue)variable:(NSString *)variable;
 - (BOOL)supportsBlocks;
 @property (weak, nonatomic) id <CalculatorAppDelegate> delegate;
 - (void)setStarterVariables;
 - (void)resetAllSettings;
 - (void)messUpStuff;
-- (void)setVariable:(NSString *)variable toValue:(double)value;
+- (void)setVariable:(NSString *)variable toValue:(NumberValue)value;
 - (double)valueForSettingTitle:(NSString *)settingTitle;
 - (void)playSound;
 - (void)dismissModalViewControllerAnimated:(BOOL)animated;
@@ -315,7 +315,7 @@ typedef enum {
 
 @protocol EditVariableDelegateProtocol <NSObject>
 
-- (void)editVariableController:(EditVariablesController *)evc changedVariable:(NSString *)variable toVariable:(NSString *)newVariable andValue:(double)value toValue:(double)newValue;
+- (void)editVariableController:(EditVariablesController *)evc changedVariable:(NSString *)variable toVariable:(NSString *)newVariable andValue:(NumberValue)value toValue:(NumberValue)newValue;
 
 @end
 

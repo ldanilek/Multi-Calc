@@ -13,19 +13,17 @@
 @implementation VariablesTableViewController
 
 
-- (void)editVariableController:(EditVariablesController *)evc changedVariable:(NSString *)variable toVariable:(NSString *)newVariable andValue:(double)value toValue:(double)newValue
+- (void)editVariableController:(EditVariablesController *)evc changedVariable:(NSString *)variable toVariable:(NSString *)newVariable andValue:(NumberValue)value toValue:(NumberValue)newValue
 {
     [self.delegate deleteVariable:variable];
     [self.delegate setVariable:newVariable toValue:newValue];
     NSMutableDictionary *mutable = [[NSMutableDictionary alloc] initWithDictionary:self.variableDictionary];
     [mutable removeObjectForKey:variable];
-    [mutable setObject:[NSNumber numberWithDouble:newValue] forKey:newVariable];
+    [mutable setObject:[ProgramBrain displayForValue:newValue delegate:self.delegate] forKey:newVariable];
     self.variableDictionary=[[NSDictionary alloc] initWithDictionary:mutable];
     [self.tableView reloadData];
     [self.navigationController popToRootViewControllerAnimated:YES];
 }
-
-
 
 - (id)initWithVariables:(NSDictionary *)variables
 {
@@ -113,7 +111,7 @@
     EditVariablesController *editVC = [[EditVariablesController alloc] init];
     editVC.delegate = self;
     editVC.oldVariable=@"";
-    editVC.oldValue=0;
+    editVC.oldValue=value(0);
     [self.navigationController pushViewController:editVC animated:YES];
 }
 
@@ -193,11 +191,14 @@
     NSArray *titles=[self variablesOrdered];
     NSMutableArray *values = [[NSMutableArray alloc] init];
     for (NSString *variable in titles) {
-        [values addObject:[NSString stringWithFormat:@"%g", [[self.variableDictionary objectForKey:variable] doubleValue]]];
+        NSString *valueText = [self.variableDictionary objectForKey:variable];
+        if (!valueText) {
+            valueText=@"";
+        }
+        [values addObject:valueText];
     }
     cell.textLabel.text=[titles objectAtIndex:indexPath.row];
     cell.detailTextLabel.text=[values objectAtIndex:indexPath.row];
-    //[values release];
     cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
     
     return cell;
@@ -267,7 +268,7 @@
     EditVariablesController *editVC = [[EditVariablesController alloc] init];
     editVC.delegate = self;
     editVC.oldVariable=[[self variablesOrdered] objectAtIndex:indexPath.row];
-    editVC.oldValue=[[self.variableDictionary objectForKey:editVC.oldVariable] doubleValue];
+    editVC.oldValue=[ProgramBrain maybeAnalyzeInput:[self.variableDictionary objectForKey:editVC.oldVariable] delegate:self.delegate];
     [self.navigationController pushViewController:editVC animated:YES];
 }
 

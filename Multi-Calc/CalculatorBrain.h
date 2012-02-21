@@ -11,9 +11,9 @@
 #import "MultiCalcProtocol.h"
 
 
-@interface CalculatorBrain : NSObject {
-    NSString *variableName;
-}
+@interface CalculatorBrain : NSObject 
+
+@property (strong, nonatomic) NSString *variableName;
 - (void)deleteAllFunctionValues;
 @property BOOL radians;
 - (void)setVariable;

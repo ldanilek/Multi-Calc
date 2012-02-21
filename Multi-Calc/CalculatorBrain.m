@@ -178,11 +178,13 @@
     [self.functionValues replaceObjectAtIndex:(function-1) withObject:functionToAddTo];
 }
 
+@synthesize variableName=_variableName;
 - (void)setVariable {
-    variableName = @"x";
-    if (_parametric) variableName=@"t";
-    if (_polar) variableName=@"θ";
+    _variableName = @"x";
+    if (_parametric) _variableName=@"t";
+    if (_polar) _variableName=@"θ";
 }
+
 
 @synthesize radians=_radians;
 
@@ -190,7 +192,7 @@
 {
     NSString *functionString = [self.functions objectAtIndex:(function-1)];
     if ([functionString isEqualToString:@""]) return NIL_VALUE;
-    return [ProgramBrain analyzeFunction:functionString withVariable:variableName ofValue:x radians:_radians];
+    return [ProgramBrain analyzeFunction:functionString withVariable:self.variableName ofValue:x radians:_radians];
 }
 
 - (void)deleteCharacter:(NSString *)character
