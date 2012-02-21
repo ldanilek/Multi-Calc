@@ -721,7 +721,7 @@
 }
 - (void)viewDidAppear:(BOOL)animated
 {
-    [self.brain setVariable];
+    
     [self blink];
     self.brain.parametric = [self.delegate valueForSettingTitle:@"Parametric"];
     self.brain.polar = [self.delegate valueForSettingTitle:@"Polar"];
@@ -739,6 +739,7 @@
     self.graphView.loadXStep = [self.delegate valueForSettingTitle:@"X Step"];
     self.graphView.scale=[self.delegate valueForSettingTitle:@"Scale"];
     self.brain.radians = [self.delegate valueForSettingTitle:@"Radians"];
+    [self.brain setVariable];
     [super viewDidAppear:animated];
     
     

@@ -52,7 +52,7 @@
 
 @property (nonatomic) GraphingCalculatorType type;
 - (void)updateFunctionValuesAndThen:(void(^)(void))block;
-@property (retain, readonly) CalculatorBrain *brain;
+@property (strong, readonly) CalculatorBrain *brain;
 @property (weak) id <CalculatorViewControllerDelegateProtocol,ProgramBrainDelegateProtocol> delegate;
 @property (weak, nonatomic) IBOutlet UILabel *display1;
 @property (weak, nonatomic) IBOutlet UILabel *display2;
