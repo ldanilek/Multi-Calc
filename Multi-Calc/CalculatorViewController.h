@@ -15,72 +15,63 @@
 #import "CalculatorButtonsView.h"
 #import "MultiCalcProtocol.h"
 
-
-
+#define CURSOR @"|"
 
 @interface CalculatorViewController : UIViewController <UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate, UIAlertViewDelegate>
 {
     CalculatorBrain *brain;
-    double totalProgress;
-    double currentProgress;
     //NSTimer *updateTimer;
-    NSSet *operationsWhichNeedArgumentBefore;
     UIColor *defaultDisplayColor;
     //NSString *totalDisplay;
 }
+- (void)blink;
+- (void)insertCursor;
+
+@property (strong, nonatomic) NSString *expressionToCompute;
++ (NSSet *)operationsWhichNeedArgumentBefore;
 @property (weak, nonatomic) IBOutlet UIView *tableViewDisplay;
 
-@property (retain, nonatomic) IBOutlet UILabel *explanationLabel;
+@property (weak, nonatomic) IBOutlet UILabel *explanationLabel;
 
-@property (strong, nonatomic) IBOutletCollection(UIButton) NSArray *buttonsAboveGraph;
+@property (weak, nonatomic) IBOutletCollection(UIButton) NSArray *buttonsAboveGraph;
 
-- (void)blinkCursor:(NSTimer *)timer;
 - (void)sendMessage:(NSArray *)message;
 
-@property (retain) IBOutlet UITableView *tablesView;
-@property (retain, nonatomic) IBOutlet UIProgressView *operationProgressBar;
+@property (weak) IBOutlet UITableView *tablesView;
+@property (weak, nonatomic) IBOutlet UIProgressView *operationProgressBar;
 
-//- (void)setGraphFrame;
-@property (retain) CalculatorButtonsView *firstButtonView;
-@property (retain) CalculatorButtonsView *secondButtonView;
-@property (retain) CalculatorButtonsView *thirdButtonView;
-@property (retain) CalculatorButtonsView *fourthButtonView;
+@property (weak) CalculatorButtonsView *firstButtonView;
+@property (weak) CalculatorButtonsView *secondButtonView;
+@property (weak) CalculatorButtonsView *thirdButtonView;
+@property (weak) CalculatorButtonsView *fourthButtonView;
 
-@property (retain) IBOutlet UIView *displayView;
+@property (weak) IBOutlet UIView *displayView;
 
-@property (retain) IBOutlet GraphView *graphView;
+@property (weak) IBOutlet GraphView *graphView;
 - (void)operationName:(NSString *)operation;
 
-@property BOOL shouldBlinkCursor;
-
 @property (nonatomic) GraphingCalculatorType type;
-
-@property (retain) IBOutlet UIActivityIndicatorView *spinner;
-
 - (void)updateFunctionValuesAndThen:(void(^)(void))block;
 @property (retain, readonly) CalculatorBrain *brain;
-@property (retain) id <CalculatorViewControllerDelegateProtocol,ProgramBrainDelegateProtocol> delegate;
-@property (retain, nonatomic) NSString *displayHidden;
-@property (retain) IBOutlet UILabel *display1;
-@property (retain) IBOutlet UILabel *display2;
-@property (retain) IBOutlet UILabel *display3;
-@property (retain) IBOutlet UILabel *display4;
-@property (retain) IBOutlet UILabel *display5;
-@property (retain, nonatomic) NSString *display;
-@property (retain) IBOutlet UIScrollView *buttonScrollView;
+@property (weak) id <CalculatorViewControllerDelegateProtocol,ProgramBrainDelegateProtocol> delegate;
+@property (weak, nonatomic) IBOutlet UILabel *display1;
+@property (weak, nonatomic) IBOutlet UILabel *display2;
+@property (weak, nonatomic) IBOutlet UILabel *display3;
+@property (weak, nonatomic) IBOutlet UILabel *display4;
+@property (weak, nonatomic) IBOutlet UILabel *display5;
+@property (weak, nonatomic) IBOutlet UIScrollView *buttonScrollView;
 - (IBAction)digitPressed:(UIButton *)sender;
 - (IBAction)operationPressed:(UIButton *)sender;
 - (IBAction)modePressed:(UIButton *)sender;
-- (void)releaseOutlets;
 - (void)addToDisplayCharacter:(NSString *)character;
 
-@property int firstLineOfDisplayWithNewEquation;
-@property int lastLineOfDisplayWithNewEquation;
+@property (nonatomic) unsigned int cursorLine;
+@property (nonatomic) unsigned int cursorIndex;
+@property (nonatomic) unsigned int expressionCursorIndex;
 
-- (void)deleteCursor;
+- (void)removeCursor;
 
-@property (retain) IBOutlet UIButton *answerKey;
-
+@property (weak) IBOutlet UIButton *answerKey;
 @property BOOL firstOperationLayoutShowing;
 
 @end

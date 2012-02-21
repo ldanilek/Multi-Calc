@@ -213,7 +213,7 @@
         nestedParenthesis++;
     }
     if (self.selectorToCallOnEnter == @selector(maybeAnalyzeInput:)) {
-        self.operand = [ProgramBrain maybeAnalyzeInput:expression delegate:_delegate];
+        self.operand = [ProgramBrain maybeAnalyzeInput:expression delegate:self.delegate];
     }
     return operand;
 }

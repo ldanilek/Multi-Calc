@@ -12,15 +12,177 @@
 #define CURSOR_BLINK_TIME .56
 #import "ProgramBrain.h"
 
-@interface CalculatorViewController()
+@interface CalculatorViewController() {
+    double totalProgress;//these are variables to speed graphing
+    double currentProgress;
+}
++ (NSString *)insertString:(NSString *)inserted intoString:(NSString *)superstring atIndex:(unsigned int)index;
+- (void)moveDisplayUp;
+- (BOOL)stringFits:(NSString *)string;
 - (void)performScroll;
+- (NSString *)textOfLine:(unsigned int)line;
+- (UILabel *)displayLine:(unsigned int)line;
+- (void)noBlinkingOrCursor;
 @end
 
 @implementation CalculatorViewController
+@synthesize expressionToCompute=_expressionToCompute;
 @synthesize delegate=_delegate;
-@synthesize tableViewDisplay;
-@synthesize explanationLabel;
-@synthesize buttonsAboveGraph;
+@synthesize tableViewDisplay=_tableViewDisplay;
+@synthesize explanationLabel=_explanationLabel;
+@synthesize buttonsAboveGraph=_buttonsAboveGraph;
+
+@synthesize cursorLine=_cursorLine;
+- (void)setCursorLine:(unsigned int)cursorLine {
+    if (cursorLine>5) {//check bounds
+        [self moveDisplayUp];
+        cursorLine=5;
+    }
+    if (cursorLine<1) {
+        cursorLine=1;
+    }
+    if (cursorLine!=_cursorLine) {//has changed
+        _cursorLine=cursorLine;
+        [self blink];
+    }
+}
+
+- (void)moveDisplayUp {
+    for (int n=1; n<5; n++) {
+        [self displayLine:n].text=[self textOfLine:n+1];
+    }
+    self.display5.text=@"";
+}
+
+- (NSString *)textOfLine:(unsigned int)line {
+    if (line<1) {
+        line=1;
+    }
+    if (line>5) {
+        line=5;
+    }
+    switch (line) {
+        case 1:
+            return self.display1.text;
+            
+        case 2:
+            return self.display2.text;
+            
+        case 3:
+            return self.display3.text;
+            
+        case 4:
+            return self.display4.text;
+            
+        case 5:
+            return self.display5.text;
+            
+        default:
+            NSLog(@"This is an impossible state");
+            abort();
+    }
+}
+
+- (UILabel *)displayLine:(unsigned int)line {
+    if (line<1) {
+        line=1;
+    }
+    if (line>5) {
+        line=5;
+    }
+    switch (line) {
+        case 1:
+            return self.display1;
+            
+        case 2:
+            return self.display2;
+            
+        case 3:
+            return self.display3;
+            
+        case 4:
+            return self.display4;
+            
+        case 5:
+            return self.display5;
+            
+        default:
+            NSLog(@"This is an impossible state");
+            abort();
+    }
+}
+
+- (int)minimumCursorIndex {
+    if (self.type==GraphingCalculatorTypeYEquals) {
+        return 2;
+    } else {
+        return 0;
+    }
+}
+
+@synthesize cursorIndex=_cursorIndex;
+- (void)setCursorIndex:(unsigned int)cursorIndex {//range: 0 to end of screen
+    if (cursorIndex!=_cursorIndex) {
+        if (cursorIndex>=[self minimumCursorIndex]) {
+            NSString *currentTextAtLine = [self textOfLine:self.cursorLine];
+            if (cursorIndex>currentTextAtLine.length) {
+                cursorIndex=currentTextAtLine.length;
+            }
+            NSString *proposedText = [currentTextAtLine stringByAppendingString:CURSOR];
+            BOOL fitsOnLine = [self stringFits:proposedText];
+            if (fitsOnLine) {
+                _cursorIndex=cursorIndex;
+            } else {
+                _cursorIndex=[self minimumCursorIndex];
+                self.cursorLine++;
+            }
+        } else {
+            self.cursorLine--;
+            unsigned int endOfCursorLine=[self textOfLine:self.cursorLine].length;
+            _cursorIndex=endOfCursorLine;
+        }
+        [self blink];
+    }
+}
+
+- (void)insertCursor {
+    NSString *currentTextAtLine = [self textOfLine:self.cursorLine];
+    NSString *newLineText = [CalculatorViewController insertString:CURSOR intoString:currentTextAtLine atIndex:self.cursorIndex];
+    [self displayLine:self.cursorLine].text=newLineText;
+    [self performSelector:@selector(removeCursor) withObject:nil afterDelay:CURSOR_BLINK_TIME];
+}
+
+- (void)blink {
+    [self noBlinkingOrCursor];
+    [self insertCursor];
+}
+
++ (NSString *)string:(NSString *)string remove:(NSString *)substring {
+    return [string stringByReplacingOccurrencesOfString:substring withString:@""];
+}
+
+- (void)noBlinkingOrCursor {
+    [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(insertCursor) object:nil];
+    [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(removeCursor) object:nil];
+    self.display1.text=[self.class string:self.display1.text remove:CURSOR];
+    self.display2.text=[self.class string:self.display2.text remove:CURSOR];
+    self.display3.text=[self.class string:self.display3.text remove:CURSOR];
+    self.display4.text=[self.class string:self.display4.text remove:CURSOR];
+    self.display5.text=[self.class string:self.display5.text remove:CURSOR];
+}
+
+- (void)removeCursor {
+    self.display1.text=[self.class string:self.display1.text remove:CURSOR];
+    self.display2.text=[self.class string:self.display2.text remove:CURSOR];
+    self.display3.text=[self.class string:self.display3.text remove:CURSOR];
+    self.display4.text=[self.class string:self.display4.text remove:CURSOR];
+    self.display5.text=[self.class string:self.display5.text remove:CURSOR];
+    [self performSelector:@selector(insertCursor) withObject:nil afterDelay:CURSOR_BLINK_TIME];
+}
+
++ (NSSet *)operationsWhichNeedArgumentBefore {
+    return [[NSSet alloc] initWithObjects:@"+", @"*", @"/", @"^", @"²", @"→", nil];
+}
 
 #define ANIMATED YES
 
@@ -224,71 +386,62 @@
     
 }
 
-@synthesize displayView;
+@synthesize displayView=_displayView;
 
-@synthesize answerKey;
-@synthesize firstButtonView;
-@synthesize secondButtonView;
-@synthesize thirdButtonView;
-@synthesize fourthButtonView;
+@synthesize answerKey=_answerKey;
+@synthesize firstButtonView=_firstButtonView;
+@synthesize secondButtonView=_secondButtonView;
+@synthesize thirdButtonView=_thirdButtonView;
+@synthesize fourthButtonView=_fourthButtonView;
 
-@synthesize tablesView;
-@synthesize operationProgressBar;
-
-
+@synthesize tablesView=_tablesView;
+@synthesize operationProgressBar=_operationProgressBar;
 
 - (void)hideTablesView
 {
     [self.tablesView removeFromSuperview];
     [self.tableViewDisplay setHidden:YES];
-    self.tablesView.hidden=YES;
-    //[self.tablesView release];
 }
 
 - (void)loadButtons
 {
-    BOOL loadedAlready = YES;
     if (!self.firstButtonView) {
-        loadedAlready=NO;
-        firstButtonView = [[CalculatorButtonsView alloc] initWithFrame:self.buttonScrollView.bounds];
-        firstButtonView.calculatorViewController=self;
-    }
-    firstButtonView.second = !self.firstOperationLayoutShowing;
-    [firstButtonView setUpButtonPage:0];
-    if (!loadedAlready) [self.buttonScrollView addSubview:firstButtonView];
-    
-    CGRect newFrame = firstButtonView.frame;
-    if (!loadedAlready) {
+        CGRect newFrame = self.buttonScrollView.bounds;
+        CalculatorButtonsView *firstButtons=[[CalculatorButtonsView alloc] initWithFrame:newFrame];
+        self.firstButtonView = firstButtons;
+        self.firstButtonView.calculatorViewController=self;
+        [self.buttonScrollView addSubview:self.firstButtonView];
+        
         newFrame.origin.x+=self.buttonScrollView.bounds.size.width;
-        secondButtonView = [[CalculatorButtonsView alloc] initWithFrame:newFrame];
-        secondButtonView.calculatorViewController=self;
-    }
-    secondButtonView.second = !self.firstOperationLayoutShowing;
-    [secondButtonView setUpButtonPage:1];
-    if (!loadedAlready) [self.buttonScrollView addSubview:secondButtonView];
-    
-    if (!loadedAlready) {
+        CalculatorButtonsView *secondButtons=[[CalculatorButtonsView alloc] initWithFrame:newFrame];
+        self.secondButtonView = secondButtons;
+        self.secondButtonView.calculatorViewController=self;
+        [self.buttonScrollView addSubview:self.secondButtonView];
+        
         newFrame.origin.x+=self.buttonScrollView.bounds.size.width;
-        thirdButtonView = [[CalculatorButtonsView alloc] initWithFrame:newFrame];
-        thirdButtonView.calculatorViewController=self;
-    }
-    thirdButtonView.second = !self.firstOperationLayoutShowing;
-    [thirdButtonView setUpButtonPage:2];
-    if (!loadedAlready) [self.buttonScrollView addSubview:thirdButtonView];
-    
-    if (!loadedAlready) {
+        CalculatorButtonsView *thirdButtons = [[CalculatorButtonsView alloc] initWithFrame:newFrame];
+        self.thirdButtonView = thirdButtons;
+        self.thirdButtonView.calculatorViewController=self;
+        [self.buttonScrollView addSubview:self.thirdButtonView];
+        
         newFrame.origin.x+=self.buttonScrollView.bounds.size.width;
-        fourthButtonView = [[CalculatorButtonsView alloc] initWithFrame:newFrame];
-        fourthButtonView.calculatorViewController=self;
-    }
-    fourthButtonView.second = !self.firstOperationLayoutShowing;
-    [fourthButtonView setUpButtonPage:3];
-    if (!loadedAlready) [self.buttonScrollView addSubview:fourthButtonView];
-    
-    if (!loadedAlready) {
+        CalculatorButtonsView *fourthButtons=[[CalculatorButtonsView alloc] initWithFrame:newFrame];
+        self.fourthButtonView = fourthButtons;
+        self.fourthButtonView.calculatorViewController=self;
+        [self.buttonScrollView addSubview:self.fourthButtonView];
+        
         self.buttonScrollView.pagingEnabled=YES;
         self.buttonScrollView.contentSize = CGSizeMake(self.buttonScrollView.bounds.size.width*4, self.buttonScrollView.bounds.size.height);
     }
+    BOOL secondKeyboards = !self.firstOperationLayoutShowing;
+    self.firstButtonView.second = secondKeyboards;
+    [self.firstButtonView setUpButtonPage:0];
+    self.secondButtonView.second = secondKeyboards;
+    [self.secondButtonView setUpButtonPage:1];
+    self.thirdButtonView.second = secondKeyboards;
+    [self.thirdButtonView setUpButtonPage:2];
+    self.fourthButtonView.second = secondKeyboards;
+    [self.fourthButtonView setUpButtonPage:3];
 }
 
 - (void)setUpGraph {
@@ -306,9 +459,6 @@
     [super viewWillAppear:animated];
 }
 @synthesize buttonScrollView;
-
-@synthesize shouldBlinkCursor;
-
 @synthesize type;
 
 - (NSString *)analyzeFunctionInput:(NSString *)function {
@@ -402,7 +552,7 @@
 - (void)setType:(GraphingCalculatorType)newType
 {
     if (self.type==GraphingCalculatorTypeYEquals) {//always updates equations when leaving y=
-        [self deleteCursor];
+        [self noBlinkingOrCursor];
         [self.brain.functions replaceObjectAtIndex:0 withObject:[self analyzeFunctionInput:self.display1.text]];
         [self.brain.functions replaceObjectAtIndex:1 withObject:[self analyzeFunctionInput:self.display2.text]];
         [self.brain.functions replaceObjectAtIndex:2 withObject:[self analyzeFunctionInput:self.display3.text]];
@@ -468,18 +618,17 @@
             self.display4.textColor = [UIColor orangeColor];
             self.display5.textColor = [UIColor purpleColor];
         }
-        self.displayHidden=@"";
-        self.firstLineOfDisplayWithNewEquation=1;
-        self.lastLineOfDisplayWithNewEquation=1;
+        self.expressionToCompute=@"";
+        self.cursorLine=1;
+        self.cursorIndex=[self minimumCursorIndex];
+        self.expressionCursorIndex=0;
         self.brain.nestedParenthesis=0;
-        [self addToDisplayCharacter:@"|"];
-        self.shouldBlinkCursor=YES;
+        [self blink];
         self.graphView.hidden=YES;
     } else if (newType==GraphingCalculatorTypeGraph) {
         self.graphView.hidden=NO;
         [self updateFunctionValuesAndThen:^{
             [self.graphView setNeedsDisplay];
-            //[self.spinner stopAnimating];
             [self sendMessage:[NSArray arrayWithObject:@"AllProcessesComplete"]];
         }];
     } else if (newType==GraphingCalculatorTypeTable) {
@@ -491,10 +640,10 @@
             superView.hidden=NO;
         }
         self.tablesView = [[UITableView alloc] initWithFrame:superView.bounds style:UITableViewStylePlain];
-        tablesView.delegate=self;
-        tablesView.dataSource=self;
+        self.tablesView.delegate=self;
+        self.tablesView.dataSource=self;
         self.tablesView.autoresizingMask=UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight;
-        [superView insertSubview:tablesView belowSubview:self.spinner];
+        [superView addSubview:self.tablesView];
     }
     if ((type==GraphingCalculatorTypeTable) && (type!=newType)) {
         [self hideTablesView];
@@ -557,7 +706,6 @@
         }
     };
     if ([self.delegate supportsBlocks]) {
-        [self.spinner startAnimating];
         dispatch_queue_t functionValueCompute = dispatch_queue_create("Compute Function Values", NULL);
         dispatch_async(functionValueCompute, ^{
             update();
@@ -568,33 +716,10 @@
         block();
     }
 }
-- (void)blink{
-    [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(blinkCursor:) object:nil];
-    [self performSelector:@selector(blinkCursor:) withObject:nil afterDelay:CURSOR_BLINK_TIME];
-    [self addToDisplayCharacter:@"|"];
-}
-
-- (void)blinkCursor:(NSTimer *)timer
-{
-    [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(blinkCursor:) object:nil];
-    if (self.shouldBlinkCursor) {
-        BOOL cursorOnScreen = [ProgramBrain string:self.display1.text containsString:@"|"] || [ProgramBrain string:self.display2.text containsString:@"|"] || [ProgramBrain string:self.display3.text containsString:@"|"] || [ProgramBrain string:self.display4.text containsString:@"|"] || [ProgramBrain string:self.display5.text containsString:@"|"];
-        if (cursorOnScreen) {
-            [self deleteCursor];
-        } else {
-            [self addToDisplayCharacter:@"|"];
-        }
-    } else {
-        [self deleteCursor];
-    }
-    [self performSelector:@selector(blinkCursor:) withObject:timer afterDelay:CURSOR_BLINK_TIME];
-}
-
 - (void)viewDidAppear:(BOOL)animated
 {
     [self.graphView setNeedsDisplay];
-    [self addToDisplayCharacter:@"|"]; self.shouldBlinkCursor=YES;
-    [self performSelector:@selector(blinkCursor:) withObject:nil afterDelay:CURSOR_BLINK_TIME];
+    [self blink];
     self.brain.parametric = [self.delegate valueForSettingTitle:@"Parametric"];
     self.brain.polar = [self.delegate valueForSettingTitle:@"Polar"];
     self.graphView.tStep= [self.delegate valueForSettingTitle:@"T Increment"];
@@ -647,8 +772,7 @@
 
 - (void)viewDidDisappear:(BOOL)animated
 {
-    self.shouldBlinkCursor=NO;
-    [self deleteCursor];
+    [self noBlinkingOrCursor];
     [super viewDidDisappear:animated];
 }
 
@@ -659,26 +783,7 @@
     self.modalTransitionStyle=UIModalTransitionStyleFlipHorizontal;
     return self;
 }
-
-
-@synthesize spinner;
-
-@synthesize firstOperationLayoutShowing;
-
-
-@synthesize displayHidden;
-
-@synthesize firstLineOfDisplayWithNewEquation, lastLineOfDisplayWithNewEquation;
-
-@synthesize display;
-
-- (NSString *)displayHidden
-{
-    if (!displayHidden) {
-        displayHidden = @"";
-    }
-    return displayHidden;
-}
+@synthesize firstOperationLayoutShowing=_firstOperationLayoutShowing;
 
 - (IBAction)modePressed:(UIButton *)sender
 {
@@ -719,55 +824,31 @@
         } else {
             self.type=GraphingCalculatorTypeYEquals;
         }
-    } else if ([mode isEqual:@"up"]) {
-        if (self.type==GraphingCalculatorTypeYEquals){
-            if (self.firstLineOfDisplayWithNewEquation==1){
-                self.firstLineOfDisplayWithNewEquation=5;
-                self.lastLineOfDisplayWithNewEquation=5;
-            } else {
-                self.firstLineOfDisplayWithNewEquation-=1;
-                self.lastLineOfDisplayWithNewEquation=self.firstLineOfDisplayWithNewEquation;
-            }
-            [self deleteCursor];
-            
-        }
-    } else if ([mode isEqual:@"down"]) {
-        if (self.firstLineOfDisplayWithNewEquation==5){
-            self.firstLineOfDisplayWithNewEquation=1;
-            self.lastLineOfDisplayWithNewEquation=1;
-        } else {
-            self.firstLineOfDisplayWithNewEquation+=1;
-            self.lastLineOfDisplayWithNewEquation=self.firstLineOfDisplayWithNewEquation;
-        }
-        [self deleteCursor];
+    } else if ([mode isEqual:@"^"]) {
+        self.cursorLine--;
+    } else if ([mode isEqual:@"v"]) {
+        self.cursorLine++;
+    } else if ([mode isEqualToString:@"<"]) {
+        self.cursorIndex--;
+    } else if ([mode isEqualToString:@">"]) {
+        self.cursorIndex++;
     }
 }
 
 - (BOOL)newExpression
 {
-    int searchLine=firstLineOfDisplayWithNewEquation;
-    NSString *display1WithoutCursor = [self.display1.text stringByReplacingOccurrencesOfString:@"|" withString:@""];
-    NSString *display2WithoutCursor = [self.display2.text stringByReplacingOccurrencesOfString:@"|" withString:@""];
-    NSString *display3WithoutCursor = [self.display3.text stringByReplacingOccurrencesOfString:@"|" withString:@""];
-    NSString *display4WithoutCursor = [self.display4.text stringByReplacingOccurrencesOfString:@"|" withString:@""];
-    NSString *display5WithoutCursor = [self.display5.text stringByReplacingOccurrencesOfString:@"|" withString:@""];
-    BOOL firstLineIsNew = ((searchLine<=1)&&([display1WithoutCursor isEqual:@""]));
-    BOOL secondLineIsNew = ((searchLine==2)&&([display2WithoutCursor isEqual:@""]));
-    BOOL thirdLineIsNew = ((searchLine==3)&&([display3WithoutCursor isEqual:@""]));
-    BOOL fourthLineIsNew = ((searchLine==4)&&([display4WithoutCursor isEqual:@""]));
-    BOOL fifthLineIsNew = ((searchLine==5)&&([display5WithoutCursor isEqual:@""]));
-    BOOL oneIsNew = (firstLineIsNew||secondLineIsNew||thirdLineIsNew||fourthLineIsNew||fifthLineIsNew);
-    return oneIsNew;
-    [self addToDisplayCharacter:@"|"]; self.shouldBlinkCursor=YES;
+    return [self.expressionToCompute isEqualToString:@""];
 }
 
-- (NSSet *)operationsWhichNeedArgumentBefore
-{
-    if (!operationsWhichNeedArgumentBefore) {
-        operationsWhichNeedArgumentBefore=[[NSSet alloc] initWithObjects:@"+", @"*", @"/", @"^", @"²", @"→", nil];
++ (NSString *)insertString:(NSString *)inserted intoString:(NSString *)superstring atIndex:(unsigned int)index {
+    if (index>superstring.length) {
+        return [superstring stringByAppendingString:inserted];
     }
-    return operationsWhichNeedArgumentBefore;
+    NSString *beforeIndex = [superstring substringToIndex:index];
+    NSString *afterIndex = [superstring substringFromIndex:index];
+    return [NSString stringWithFormat:@"%@%@%@", beforeIndex, inserted, afterIndex];
 }
+
 
 - (BOOL)stringFits:(NSString *)string
 {
@@ -775,134 +856,45 @@
     return (length<self.display1.bounds.size.width);
 }
 
+@synthesize expressionCursorIndex;
+
+- (void)addTextToDisplay:(NSString *)text {
+    UILabel *label = [self displayLine:self.cursorLine];
+    label.text=[CalculatorViewController insertString:text intoString:[self textOfLine:self.cursorLine] atIndex:self.cursorIndex];
+    self.expressionToCompute = [CalculatorViewController insertString:text intoString:self.expressionToCompute atIndex:self.expressionCursorIndex];
+    if (![[text substringToIndex:1] isEqualToString:@"="]) self.cursorIndex+=text.length;
+    self.expressionCursorIndex+=text.length;
+}
+
 - (void)addToDisplayCharacter:(NSString *)character
 {
 #define LENGTH_OF_LINE 14
-    if (![character isEqual:@""]) {
-        self.shouldBlinkCursor=NO;
-        [self deleteCursor];
-        
-        
-        if (self.type==GraphingCalculatorTypeDefault) {
-            if ([[self operationsWhichNeedArgumentBefore] containsObject:[character substringToIndex:1]]) {//uses Ans
-                if ([self newExpression]) {
-                    character = [@"Ans" stringByAppendingString:character];
-                }
-            }
-            if (([self stringFits:[self.display1.text stringByAppendingString:character]]) && (lastLineOfDisplayWithNewEquation<=1)) {
-                self.display1.text = [self.display1.text stringByAppendingString:character];
-                lastLineOfDisplayWithNewEquation=1;
-            } else if (([self stringFits:[self.display2.text stringByAppendingString:character]]) && (lastLineOfDisplayWithNewEquation<=2)) {
-                self.display2.text = [self.display2.text stringByAppendingString:character];
-                lastLineOfDisplayWithNewEquation=2;
-            } else if (([self stringFits:[self.display3.text stringByAppendingString:character]]) && (lastLineOfDisplayWithNewEquation<=3)) {
-                self.display3.text = [self.display3.text stringByAppendingString:character];
-                lastLineOfDisplayWithNewEquation=3;
-            } else if (([self stringFits:[self.display4.text stringByAppendingString:character]]) && (lastLineOfDisplayWithNewEquation<=4)) {
-                self.display4.text = [self.display4.text stringByAppendingString:character];
-                lastLineOfDisplayWithNewEquation=4;
-            } else if (([self stringFits:[self.display5.text stringByAppendingString:character]]) && (lastLineOfDisplayWithNewEquation<=5)) {
-                self.display5.text = [self.display5.text stringByAppendingString:character];
-                lastLineOfDisplayWithNewEquation=5;
-            } else {
-                if (firstLineOfDisplayWithNewEquation!=2) {
-                    self.displayHidden = [self.displayHidden stringByAppendingString:self.display1.text];
-                }
-                self.display1.text = self.display2.text;
-                self.display2.text = self.display3.text;
-                self.display3.text = self.display4.text;
-                self.display4.text = self.display5.text;
-                self.display5.text = character;
-                firstLineOfDisplayWithNewEquation--;
-                lastLineOfDisplayWithNewEquation=5;
-            }
-            //totalDisplay = [totalDisplay stringByAppendingString:character];
-        } else if (self.type==GraphingCalculatorTypeYEquals) {
-            if (![character isEqual:@"|"]) {
-                if ([self newExpression]) {
-                    character = [@"Y=" stringByAppendingString:character];
-                }
-            }
-            switch (self.lastLineOfDisplayWithNewEquation) {
-                case 1:
-                    self.display1.text = [self.display1.text stringByAppendingString:character];
-                    break;
-                    
-                case 2:
-                    self.display2.text = [self.display2.text stringByAppendingString:character];
-                    break;
-                    
-                case 3:
-                    self.display3.text = [self.display3.text stringByAppendingString:character];
-                    break;
-                    
-                case 4:
-                    self.display4.text = [self.display4.text stringByAppendingString:character];
-                    break;
-                    
-                case 5:
-                    self.display5.text = [self.display5.text stringByAppendingString:character];
-                    break;
-                    
-                default:
-                    self.display1.text = [self.display1.text stringByAppendingString:character];
-                    break;
+    if ([character isEqualToString:@""]) {
+        NSLog(@"No Character"); return;
+    }
+    [self noBlinkingOrCursor];
+    if (self.type==GraphingCalculatorTypeDefault) {
+        if ([[self.class operationsWhichNeedArgumentBefore] containsObject:character]) {//auto-insert Ans
+            if ([self newExpression]) {
+                character = [@"Ans" stringByAppendingString:character];
             }
         }
+        [self addTextToDisplay:character];
         
-        
-        
-        NSString *firstLetter = [character substringToIndex:1];
-        if (![firstLetter isEqualToString:@"="]) {
-            if (![character isEqualToString:@"|"]) [self addToDisplayCharacter:@"|"];
-            self.shouldBlinkCursor=YES;
-            //[self blink];
-        }/* else {
-            totalDisplay=@"";
-        }*/
+        if ([[character substringToIndex:1] isEqualToString:@"="]) {
+            self.cursorIndex=0;
+            self.expressionCursorIndex=0;
+        }
+    } else if (self.type==GraphingCalculatorTypeYEquals) {
+        if ([self newExpression]) {
+            character = [@"Y=" stringByAppendingString:character];
+        }
+        [self addTextToDisplay:character];
     }
-    
-    
+    [self blink];
 }
 
-- (void)releaseOutlets {
-    self.display1 = nil;
-    self.display2 = nil;
-    self.display3 = nil;
-    self.display4 = nil;
-    self.display5 = nil;
-    self.answerKey=nil;
-    //[self.firstButtonView release];
-    //[self.secondButtonView release];
-    //[self.thirdButtonView release];
-    //[self.fourthButtonView release];
-    self.buttonScrollView = nil;
-}
-
-@synthesize display1, display2, display3, display4, display5;
-
-- (NSString *)display
-{
-    NSString *firstLine = [self.display1.text stringByReplacingOccurrencesOfString:@"Y=" withString:@""];
-    NSString *secondLine = [self.display2.text stringByReplacingOccurrencesOfString:@"Y=" withString:@""];
-    NSString *thirdLine = [self.display3.text stringByReplacingOccurrencesOfString:@"Y=" withString:@""];
-    NSString *fourthLine = [self.display4.text stringByReplacingOccurrencesOfString:@"Y=" withString:@""];
-    NSString *fifthLine = [self.display5.text stringByReplacingOccurrencesOfString:@"Y=" withString:@""];
-    NSString *hiddenLine = self.displayHidden;
-    NSString *theDisplay = nil;
-    if (firstLineOfDisplayWithNewEquation<=1) {
-        theDisplay = [[[[[hiddenLine stringByAppendingString:firstLine] stringByAppendingString:secondLine] stringByAppendingString:thirdLine] stringByAppendingString:fourthLine] stringByAppendingString:fifthLine];
-    } else if (firstLineOfDisplayWithNewEquation==2) {
-        theDisplay = [[[self.display2.text stringByAppendingString:self.display3.text] stringByAppendingString:fourthLine] stringByAppendingString:fifthLine];
-    } else if (firstLineOfDisplayWithNewEquation==3) {
-        theDisplay = [[self.display3.text stringByAppendingString:fourthLine] stringByAppendingString:fifthLine];
-    } else if (firstLineOfDisplayWithNewEquation==4) {
-        theDisplay = [self.display4.text stringByAppendingString:fifthLine];
-    } else if (firstLineOfDisplayWithNewEquation==5) {
-        theDisplay = self.display5.text;
-    }
-    return theDisplay;
-}
+@synthesize display1=_display1, display2=_display2, display3=_display3, display4=_display4, display5=_display5;
 
 - (CalculatorBrain *)brain{
     if (!brain)
@@ -919,57 +911,21 @@
     [self addToDisplayCharacter:digit];
 }
 
-- (void)deleteCursor{
-    self.display1.text = [self.display1.text stringByReplacingOccurrencesOfString:@"|" withString:@""];
-    self.display2.text = [self.display2.text stringByReplacingOccurrencesOfString:@"|" withString:@""];
-    self.display3.text = [self.display3.text stringByReplacingOccurrencesOfString:@"|" withString:@""];
-    self.display4.text = [self.display4.text stringByReplacingOccurrencesOfString:@"|" withString:@""];
-    self.display5.text = [self.display5.text stringByReplacingOccurrencesOfString:@"|" withString:@""];
-}
-
 - (NSString *)deleteLastCharacter//returns character deleted
 {
-    self.shouldBlinkCursor=NO;
-    [self deleteCursor];
-    NSString *deleted = nil;
-    if (self.type==GraphingCalculatorTypeDefault) {
-        if (![self.display5.text isEqualToString:@""] && self.firstLineOfDisplayWithNewEquation<=5) {
-            deleted = [self.display5.text substringFromIndex:(self.display5.text.length-1)];
-            self.display5.text = [self.display5.text substringToIndex:(self.display5.text.length-1)];
-        } else if (![self.display4.text isEqualToString:@""] && self.firstLineOfDisplayWithNewEquation<=4) {
-            deleted = [self.display4.text substringFromIndex:(self.display4.text.length-1)];
-            self.display4.text = [self.display4.text substringToIndex:(self.display4.text.length-1)];
-        } else if (![self.display3.text isEqualToString:@""] && self.firstLineOfDisplayWithNewEquation<=3) {
-            deleted = [self.display3.text substringFromIndex:(self.display3.text.length-1)];
-            self.display3.text = [self.display3.text substringToIndex:(self.display3.text.length-1)];
-        } else if (![self.display2.text isEqualToString:@""] && self.firstLineOfDisplayWithNewEquation<=2) {
-            deleted = [self.display2.text substringFromIndex:(self.display2.text.length-1)];
-            self.display2.text = [self.display2.text substringToIndex:(self.display2.text.length-1)];
-        } else if (![self.display1.text isEqualToString:@""] && self.firstLineOfDisplayWithNewEquation<=1) {
-            deleted = [self.display1.text substringFromIndex:(self.display1.text.length-1)];
-            self.display1.text = [self.display1.text substringToIndex:(self.display1.text.length-1)];
-        }
-    } else if (self.type==GraphingCalculatorTypeYEquals) {
-        if (![self.display5.text isEqualToString:@""] && self.firstLineOfDisplayWithNewEquation==5) {
-            deleted = [self.display5.text substringFromIndex:(self.display5.text.length-1)];
-            self.display5.text = [self.display5.text substringToIndex:(self.display5.text.length-1)];
-        } else if (![self.display4.text isEqualToString:@""] && self.firstLineOfDisplayWithNewEquation==4) {
-            deleted = [self.display4.text substringFromIndex:(self.display4.text.length-1)];
-            self.display4.text = [self.display4.text substringToIndex:(self.display4.text.length-1)];
-        } else if (![self.display3.text isEqualToString:@""] && self.firstLineOfDisplayWithNewEquation==3) {
-            deleted = [self.display3.text substringFromIndex:(self.display3.text.length-1)];
-            self.display3.text = [self.display3.text substringToIndex:(self.display3.text.length-1)];
-        } else if (![self.display2.text isEqualToString:@""] && self.firstLineOfDisplayWithNewEquation==2) {
-            deleted = [self.display2.text substringFromIndex:(self.display2.text.length-1)];
-            self.display2.text = [self.display2.text substringToIndex:(self.display2.text.length-1)];
-        } else if (![self.display1.text isEqualToString:@""] && self.firstLineOfDisplayWithNewEquation==1) {
-            deleted = [self.display1.text substringFromIndex:(self.display1.text.length-1)];
-            self.display1.text = [self.display1.text substringToIndex:(self.display1.text.length-1)];
-        }
-    }
-    
-    [self addToDisplayCharacter:@"|"];
-    self.shouldBlinkCursor=YES;
+    [self noBlinkingOrCursor];
+    UILabel *cursorLabel = [self displayLine:self.cursorLine];
+    NSString *current= [self textOfLine:self.cursorLine];
+    NSRange range = NSMakeRange(self.cursorIndex-1, 1);
+    NSString *deleted = [current substringWithRange:range];
+    NSString *beginning = [current substringToIndex:self.cursorIndex-1];
+    NSString *after = [current substringFromIndex:self.cursorIndex];
+    cursorLabel.text=[beginning stringByAppendingString:after];
+    NSString *expressionBeginning = [self.expressionToCompute substringToIndex:self.expressionCursorIndex-1];
+    NSString *expressionAfter = [self.expressionToCompute substringFromIndex:self.expressionCursorIndex];
+    self.expressionToCompute=[expressionBeginning stringByAppendingString:expressionAfter];
+    self.cursorIndex--;
+    self.expressionCursorIndex--;
     return deleted;
 }
 
@@ -981,269 +937,140 @@
     [self operationName:operation];
 }
 
+- (void)clear {
+    if (self.type==GraphingCalculatorTypeDefault) {
+        //if (self.firstOperationLayoutShowing) {//C
+        if ([self newExpression]||self.cursorLine==1) {//clear all
+            [self.display1 setText:@""];
+            [self.display2 setText:@""];
+            [self.display3 setText:@""];
+            self.display4.text = @"";
+            self.cursorLine=1;
+        } else {//clear lines working
+            if (self.cursorLine==2) {
+                self.display2.text = @"";
+                self.display3.text = @"";
+                self.display4.text = @"";
+            } else if (self.cursorLine==3) {
+                self.display3.text = @"";
+                self.display4.text = @"";
+            } else if (self.cursorLine==4) {
+                self.display4.text = @"";
+            }
+        }
+        self.brain.nestedParenthesis=0;
+        self.expressionToCompute=@"";
+        self.display5.text=@"";//need somewhere to type
+        [self blink];
+    } else if (self.type==GraphingCalculatorTypeYEquals) {
+        BOOL parametric = [self.delegate valueForSettingTitle:@"Parametric"];
+        BOOL polar = [self.delegate valueForSettingTitle:@"Polar"];
+        switch (self.cursorLine) {
+            case 1:
+                if (parametric)self.display1.text=@"X=";
+                else if (polar)self.display1.text=@"r=";
+                else self.display1.text=@"Y=";
+                break;
+                
+            case 2:
+                if (polar)self.display2.text = @"r=";
+                else self.display2.text=@"Y=";//function or parametric
+                break;
+                
+            case 3:
+                if (parametric)self.display3.text=@"X=";
+                else if (polar)self.display3.text=@"r=";
+                else self.display3.text=@"Y=";
+                break;
+                
+            case 4:
+                if (polar)self.display4.text=@"r=";
+                else self.display4.text=@"Y=";
+                break;
+                
+            case 5:
+                if (parametric)self.display5.text=@"";
+                else if (polar)self.display5.text=@"r=";
+                else self.display5.text=@"Y=";
+                break;
+                
+            default:
+                NSLog(@"Check firstLineOfDisplayWithNewEquation");
+                abort();
+        }
+    }
+    self.cursorIndex=[self minimumCursorIndex];
+    self.expressionCursorIndex=0;
+}
+
+- (void)equals {
+    if (self.type==GraphingCalculatorTypeYEquals) {
+        return;
+    }
+    if ([self newExpression]) {
+        [self addToDisplayCharacter:@"Ans"];
+    }
+    
+    int oldCursorLine=self.cursorLine;
+    [self noBlinkingOrCursor];
+    NSString *toCalculate = self.expressionToCompute;
+    dispatch_queue_t calculateQueue = dispatch_queue_create("Calculate on Graphing Calculator", NULL);//create queue
+    dispatch_async(calculateQueue, ^{
+        NumberValue answer = [self.brain computeExpression:toCalculate];//may take a while, send to other queue (allow other interface to work)
+        NSString *answerString = nil;
+        int decimals = [self.delegate valueForSettingTitle:@"Decimal Place Value"];
+        answer.value = [ProgramBrain round:answer.value toDecimals:decimals];
+        if (GoodValue(answer)) {
+            if (answer.value==42) {
+                [self.delegate playGoodSound];
+            }
+            answerString = [ProgramBrain displayForValue:answer delegate:self.delegate];
+        } else {
+            answerString=[ProgramBrain displayForValue:answer delegate:self.delegate];
+            //sound
+            [self.delegate playSound];
+        }
+        
+        dispatch_async(dispatch_get_main_queue(), ^{//update UI in main thread
+            if (self.type==GraphingCalculatorTypeDefault) {
+                BOOL hasNotChanged = NO;
+                NSString *mayBeChanged = self.expressionToCompute;
+                hasNotChanged = [mayBeChanged isEqualToString:toCalculate];
+                if (hasNotChanged) {//if user hasn't changed equation
+                    [self addToDisplayCharacter:[@"=" stringByAppendingString:answerString]];//adds "=<#answer#>"
+                    if (oldCursorLine==self.cursorLine) self.cursorLine++;
+                    self.expressionToCompute=@"";
+                    [self blink];
+                    [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%g→Ans", answer] delegate:self.delegate];
+                }
+                [self sendMessage:[NSArray arrayWithObject:@"AllProcessesComplete"]];
+            }
+        });
+    });
+    dispatch_release(calculateQueue);
+}
+
 - (void)operationName:(NSString *)operation
 {
-    if ([operation isEqual:@"C"])
-    {
-        if (self.type==GraphingCalculatorTypeDefault) {
-            //if (self.firstOperationLayoutShowing) {//C
-            if ([self newExpression]) {//clear all
-                [self.display1 setText:@""];
-                [self.display2 setText:@""];
-                [self.display3 setText:@""];
-                self.display4.text = @"";
-                self.display5.text = @"";
-                self.displayHidden = @"";
-                firstLineOfDisplayWithNewEquation=1;
-                lastLineOfDisplayWithNewEquation=1;
-                self.brain.nestedParenthesis=0;
-                [self addToDisplayCharacter:@"|"];
-                self.shouldBlinkCursor=YES;
-            } else {//clear lines working
-                if (self.firstLineOfDisplayWithNewEquation<=1) {
-                    [self.display1 setText:@""];
-                    [self.display2 setText:@""];
-                    [self.display3 setText:@""];
-                    self.display4.text = @"";
-                    self.display5.text = @"";
-                    self.displayHidden = @"";
-                    firstLineOfDisplayWithNewEquation=1;
-                    lastLineOfDisplayWithNewEquation=1;
-                    self.brain.nestedParenthesis=0;
-                    [self addToDisplayCharacter:@"|"];
-                    [self addToDisplayCharacter:@"|"]; self.shouldBlinkCursor=YES;
-                } else if (self.firstLineOfDisplayWithNewEquation==2) {
-                    self.display2.text = @"";
-                    self.display3.text = @"";
-                    self.display4.text = @"";
-                    self.display5.text = @"";
-                    self.brain.nestedParenthesis=0;
-                    lastLineOfDisplayWithNewEquation=2;
-                    [self addToDisplayCharacter:@"|"]; self.shouldBlinkCursor=YES;
-                    self.displayHidden=@"";
-                } else if (self.firstLineOfDisplayWithNewEquation==3) {
-                    self.display3.text = @"";
-                    self.display4.text = @"";
-                    self.display5.text = @"";
-                    self.brain.nestedParenthesis=0;
-                    lastLineOfDisplayWithNewEquation=3;
-                    [self addToDisplayCharacter:@"|"]; self.shouldBlinkCursor=YES;
-                    self.displayHidden=@"";
-                } else if (self.firstLineOfDisplayWithNewEquation==4) {
-                    self.display4.text = @"";
-                    self.display5.text = @"";
-                    self.brain.nestedParenthesis=0;
-                    lastLineOfDisplayWithNewEquation=4;
-                    [self addToDisplayCharacter:@"|"]; self.shouldBlinkCursor=YES;
-                    self.displayHidden=@"";
-                } else if (self.firstLineOfDisplayWithNewEquation==5) {
-                    self.display5.text = @"";
-                    self.brain.nestedParenthesis=0;
-                    lastLineOfDisplayWithNewEquation=5;
-                    [self addToDisplayCharacter:@"|"]; self.shouldBlinkCursor=YES;
-                    self.displayHidden=@"";
-                }
-            }
-        } else if (self.type==GraphingCalculatorTypeYEquals) {
-            BOOL parametric = [self.delegate valueForSettingTitle:@"Parametric"];
-            BOOL polar = [self.delegate valueForSettingTitle:@"Polar"];
-            if (![self newExpression]) {
-                self.displayHidden=@"";
-                switch (self.firstLineOfDisplayWithNewEquation) {
-                    case 1:
-                        if (parametric)self.display1.text=@"X=";
-                        else if (polar)self.display1.text=@"r=";
-                        else self.display1.text=@"Y=";
-                        break;
-                        
-                    case 2:
-                        if (polar)self.display2.text = @"r=";
-                        else self.display2.text=@"Y=";
-                        break;
-                        
-                    case 3:
-                        if (parametric)self.display3.text=@"X=";
-                        else if (polar)self.display3.text=@"r=";
-                        else self.display3.text=@"Y=";
-                        break;
-                        
-                    case 4:
-                        if (polar)self.display4.text=@"r=";
-                        else self.display4.text=@"Y=";
-                        break;
-                        
-                    case 5:
-                        if (parametric)self.display5.text=@"";
-                        else if (polar)self.display5.text=@"r=";
-                        else self.display5.text=@"Y=";
-                        break;
-                        
-                    default:
-                        NSLog(@"Check firstLineOfDisplayWithNewEquation");
-                        abort();
-                        self.display1.text=@"Y=";
-                        self.display2.text=@"Y=";
-                        self.display3.text=@"Y=";
-                        self.display4.text=@"Y=";
-                        self.display5.text=@"Y=";
-                        break;
-                }
-            } else {
-                self.display1.text=@"Y=";
-                self.display2.text=@"Y=";
-                self.display3.text=@"Y=";
-                self.display4.text=@"Y=";
-                self.display5.text=@"Y=";
-                self.displayHidden=@"";
-                firstLineOfDisplayWithNewEquation=1;
-                lastLineOfDisplayWithNewEquation=1;
-                self.brain.nestedParenthesis=0;
-                [self addToDisplayCharacter:@"|"];
-                self.shouldBlinkCursor=YES;
-            }
-            lastLineOfDisplayWithNewEquation=firstLineOfDisplayWithNewEquation;
-        }
+    [self noBlinkingOrCursor];
+    if ([operation isEqual:@"C"]) {
+        [self clear];
     } else if ([operation isEqualToString:@"="]) {//=
-        if ([self newExpression]) {
-            [self addToDisplayCharacter:@"Ans"];
-        }
-        self.shouldBlinkCursor=NO;
-        [self deleteCursor];
-        NSString *toCalculate = self.display;
-        
-        if ([self.delegate supportsBlocks]) {
-            [spinner startAnimating];
-            dispatch_queue_t calculateQueue = dispatch_queue_create("Calculate on Graphing Calculator", NULL);//create queue
-            dispatch_async(calculateQueue, ^{
-                NumberValue answer = [self.brain computeExpression:toCalculate];//may take a while, send to other queue (allow other interface to work)
-                NSString *answerString = nil;
-                int decimals = [self.delegate valueForSettingTitle:@"Decimal Place Value"];
-                /*if (!((answer.value<pow(10, -1*decimals))&&(answer.value>-1*pow(10, -1*decimals))) && !((answer.value>pow(10,decimals))||(-1*answer.value<-1*pow(10, decimals)))){
-                    
-                }*/
-                answer.value = [ProgramBrain round:answer.value toDecimals:decimals];
-                if (GoodValue(answer)) {
-                    if (answer.value==42) {
-                        [self.delegate playGoodSound];
-                    }
-                    answerString = [ProgramBrain displayForValue:answer delegate:self.delegate];
-                } else {
-                    answerString=[ProgramBrain displayForValue:answer delegate:self.delegate];
-                    //sound
-                    [self.delegate playSound];
-                }
-                
-                dispatch_async(dispatch_get_main_queue(), ^{//update UI in main thread
-                    if (self.type==GraphingCalculatorTypeDefault) {
-                        BOOL hasNotChanged = NO;
-                        NSString *mayBeChanged = self.display;
-                        hasNotChanged = [mayBeChanged isEqualToString:toCalculate];
-                        if (hasNotChanged) {//if user hasn't changed equation
-                            
-                            [self addToDisplayCharacter:[@"=" stringByAppendingString:answerString]];//adds "=<#answer#>"
-                            if ([self.display1.text isEqualToString:@""]) {
-                                firstLineOfDisplayWithNewEquation=1;
-                                lastLineOfDisplayWithNewEquation=1;
-                            } else if ([self.display2.text isEqualToString:@""]) {
-                                firstLineOfDisplayWithNewEquation=2;
-                                lastLineOfDisplayWithNewEquation=2;
-                            } else if ([self.display3.text isEqualToString:@""]) {
-                                firstLineOfDisplayWithNewEquation=3;
-                                lastLineOfDisplayWithNewEquation=3;
-                            } else if ([self.display4.text isEqualToString:@""]) {
-                                firstLineOfDisplayWithNewEquation=4;
-                                lastLineOfDisplayWithNewEquation=4;
-                            } else if ([self.display5.text isEqualToString:@""]) {
-                                firstLineOfDisplayWithNewEquation=5;
-                                lastLineOfDisplayWithNewEquation=5;
-                            } else {
-                                firstLineOfDisplayWithNewEquation=5;
-                                lastLineOfDisplayWithNewEquation=5;
-                                self.display1.text = self.display2.text;
-                                self.display2.text = self.display3.text;
-                                self.display3.text = self.display4.text;
-                                self.display4.text = self.display5.text;
-                                self.display5.text = @"";
-                            }
-                            self.displayHidden=@"";
-                            [self addToDisplayCharacter:@"|"]; self.shouldBlinkCursor=YES;
-                            [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%g→Ans", answer] delegate:self.delegate];
-                        }
-                        [self sendMessage:[NSArray arrayWithObject:@"AllProcessesComplete"]];
-                    
-                    } else if (self.type == GraphingCalculatorTypeYEquals) {
-                        BOOL hasNotChanged = NO;
-                        NSString *mayBeChanged = self.display;
-                        hasNotChanged = [mayBeChanged isEqualToString:toCalculate];
-                        if (hasNotChanged) {
-                            //[self.brain.functions replaceObjectAtIndex:(firstLineOfDisplayWithNewEquation-1) withObject:[toCalculate stringByReplacingOccurrencesOfString:@"Y=" withString:@""]];
-                        }
-                        firstLineOfDisplayWithNewEquation++;
-                        lastLineOfDisplayWithNewEquation++;
-                        [self addToDisplayCharacter:@"|"]; self.shouldBlinkCursor=YES;
-                    }
-                    [spinner stopAnimating];//stop spinning
-                });
-            });
-            dispatch_release(calculateQueue);
-        } else {//old phones
-            NumberValue answer = [self.brain computeExpression:self.display];
-            NSString *answerString = [ProgramBrain displayForValue:answer delegate:self.delegate];
-            [self sendMessage:[NSArray arrayWithObject:@"AllProcessesComplete"]];
-            [self addToDisplayCharacter:[@"=" stringByAppendingString:answerString]];//adds "=<#answer#>"
-            if ([self.display1.text isEqualToString:@""]) {
-                firstLineOfDisplayWithNewEquation=1;
-                lastLineOfDisplayWithNewEquation=1;
-            } else if ([self.display2.text isEqualToString:@""]) {
-                firstLineOfDisplayWithNewEquation=2;
-                lastLineOfDisplayWithNewEquation=2;
-            } else if ([self.display3.text isEqualToString:@""]) {
-                firstLineOfDisplayWithNewEquation=3;
-                lastLineOfDisplayWithNewEquation=3;
-            } else if ([self.display4.text isEqualToString:@""]) {
-                firstLineOfDisplayWithNewEquation=4;
-                lastLineOfDisplayWithNewEquation=4;
-            } else if ([self.display5.text isEqualToString:@""]) {
-                firstLineOfDisplayWithNewEquation=5;
-                lastLineOfDisplayWithNewEquation=5;
-            } else {
-                firstLineOfDisplayWithNewEquation=5;
-                lastLineOfDisplayWithNewEquation=5;
-                self.display1.text = self.display2.text;
-                self.display2.text = self.display3.text;
-                self.display3.text = self.display4.text;
-                self.display4.text = self.display5.text;
-                self.display5.text = @"";
-            }
-            self.displayHidden=@"";
-            [self addToDisplayCharacter:@"|"]; self.shouldBlinkCursor=YES;
-            [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%g→Ans", answer] delegate:_delegate];
-        }
+        [self equals];
     } else if ([operation isEqual:@"⬅"]) {
         [self.brain deleteCharacter:[self deleteLastCharacter]];
     } else if ([[CalculatorButtonsView operationsWithParenthesisValue] containsObject:operation]) {
         [self addToDisplayCharacter:[operation stringByAppendingString:@"("]];
         self.brain.nestedParenthesis++;
+    } else if ([operation isEqualToString:@")"]) {
+        [self addToDisplayCharacter:@")"];
+        self.brain.nestedParenthesis--;
+    } else if ([operation isEqualToString:@"("]) {
+        [self addToDisplayCharacter:@"("];
+        self.brain.nestedParenthesis++;
     } else {
-        if ([operation isEqualToString:@")"]) {
-            [self addToDisplayCharacter:@")"];
-            self.brain.nestedParenthesis--;
-        } else if ([operation isEqualToString:@"("]) {
-            [self addToDisplayCharacter:@"("];
-            self.brain.nestedParenthesis++;
-        } else {
-            [self addToDisplayCharacter:operation];
-        }
+        [self addToDisplayCharacter:operation];
     }
-}
-
-- (void)dealloc
-{
-    [self releaseOutlets];
-    /*[brain release];
-    [operationProgressBar release];
-    [explanationLabel release];
-    [super dealloc];*/
 }
 
 - (void)didReceiveMemoryWarning
@@ -1256,35 +1083,33 @@
 
 #pragma mark - View lifecycle
 
-
-
  // Implement viewDidLoad to do additional setup after loading the view, typically from a nib.
  - (void)viewDidLoad
  {
      self.firstOperationLayoutShowing=YES;
-     self.lastLineOfDisplayWithNewEquation=1;
-     //totalDisplay=@"";
+     self.cursorLine=1;
+     self.cursorIndex=0;
+     self.expressionCursorIndex=0;
      self.display1.text = @"";
      self.display2.text = @"";
      self.display3.text = @"";
      self.display4.text = @"";
      self.display5.text = @"";
-     if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) defaultDisplayColor = [UIColor whiteColor];
-     else defaultDisplayColor = [UIColor blackColor];
-     self.displayHidden = @"";
+     if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
+         defaultDisplayColor = [UIColor whiteColor];
+     } else {
+         defaultDisplayColor = [UIColor blackColor];
+     }
+     self.expressionToCompute = @"";
      self.explanationLabel.text=@"";
      self.graphView.hidden=YES;
      self.graphView.delegate=(CalculatorBrain <GraphEquationsDelegate> *)self.brain;
-     self.firstLineOfDisplayWithNewEquation=1;
-     self.shouldBlinkCursor=YES;
      self.firstOperationLayoutShowing=YES;
      [super viewDidLoad];
  }
- 
 
 - (void)viewDidUnload
 {
-    [self releaseOutlets];
     [self setOperationProgressBar:nil];
     [self setExplanationLabel:nil];
     [self setButtonsAboveGraph:nil];
