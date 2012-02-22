@@ -924,11 +924,6 @@
 - (void)viewDidLoad
 {
     [self setUp];
-    //[self setStarterVariables];
-    /*[[NSUserDefaults standardUserDefaults] setBool:NO forKey:TUTORIALDONE];
-     [[NSUserDefaults standardUserDefaults] synchronize];*/
-    //UISwipeGestureRecognizer *swipeForHelpGesture = nil;//[[UISwipeGestureRecognizer alloc] initWithTarget:self action:@selector(help)];
-    //[self.view addGestureRecognizer:swipeForHelpGesture];
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 }

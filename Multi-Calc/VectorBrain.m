@@ -48,17 +48,19 @@
     if ([self.delegate valueForSettingTitle:@"Radian"]) {
         direction.unit=Radian;
     }
-    
-	if (!(GoodVector(vector1)||GoodVector(vector2)||GoodValue(magnitude)||GoodValue(direction))) {
+    BOOL from2Points=nonBlankGoodCoordinate(point1)&&nonBlankGoodCoordinate(point2);
+    BOOL fromMagAndDir = nonBlankGoodValue(magnitude)&&nonBlankGoodValue(direction);
+    BOOL fromVectors= nonBlankGoodVector(vector1)&&nonBlankGoodVector(vector2);
+	if (!(from2Points||fromMagAndDir||fromVectors)) {
         [self setOutputsToNil];
         return;
     }
     //add programming stuff
-    if (GoodCoordinate(point1)&&GoodCoordinate(point2)) {//given both points
+    if (from2Points) {//given both points
         //find vector from points
         answerVector=VectorFromAToB(point1, point2);
         [self computeFromAnswerVector];
-    } else if (GoodValue(magnitude)&&GoodValue(direction)) {
+    } else if (fromMagAndDir) {
         //sin(direction)=y/magnitude
         NumberValue deltaY= Multiply(magnitude,value(sin(direction.value)));
         //cos(direction)=y/magnitude
@@ -66,12 +68,12 @@
         NumberValue deltaZ=value(0);
         answerVector=VectorWithComponents(deltaX, deltaY, deltaZ);
         [self computeFromAnswerVector];
-    } else if (GoodVector(vector1)&&GoodVector(vector2)) {
+    } else if (fromVectors) {
+        answerVector=[self.class sumOfVector1:vector1 andVector2:vector2];
+        [self computeFromAnswerVector];
         cross=CrossProduct(vector1, vector2);
         dot = DotProduct(vector1, vector2);
         angleBetween = [self.class angleBetweenVector1:vector1 andVector:vector2];
-        answerVector=[self.class sumOfVector1:vector1 andVector2:vector2];
-        [self computeFromAnswerVector];
     }
     NSString *vectorString=[self.class displayOfVector:answerVector delegate:self.delegate];
     NSString *crossString=[self.class displayOfVector:cross delegate:self.delegate];

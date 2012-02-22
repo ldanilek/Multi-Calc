@@ -198,7 +198,7 @@
         [values addObject:valueText];
     }
     cell.textLabel.text=[titles objectAtIndex:indexPath.row];
-    cell.detailTextLabel.text=[values objectAtIndex:indexPath.row];
+    cell.detailTextLabel.text=[NSString stringWithFormat:@"%@",[values objectAtIndex:indexPath.row]];
     cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
     
     return cell;

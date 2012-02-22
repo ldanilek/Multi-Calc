@@ -750,7 +750,7 @@
     return toReturn;
 }
 
-+ (double)round:(double)toRound toDecimals:(int)decimalPlaces//!Does work with Scientific Notation!
++ (double)round:(double)toRound toDecimals:(int)decimalPlaces//!Does work with Scientific Notation! Not with imaginary!
 {
     NSString *string = [NSString stringWithFormat:@"%g", toRound];
     if ([ProgramBrain string:string containsString:@"e"]) {//scientific notation
@@ -861,6 +861,9 @@
             }
         }
         else {
+            if (real==-1*0) {//get rid of -0?
+                real=0;
+            }
             return [NSString stringWithFormat:@"%g",real];
         }
     };
@@ -985,8 +988,6 @@
 {
     NSString *toAnalyze = @"";
     if (![coordinate isEqualToString:@""]) {
-        //coordinate = [coordinate stringByReplacingOccurrencesOfString:@"(" withString:@""];
-        //coordinate= [coordinate stringByReplacingOccurrencesOfString:@")" withString:@""];
         if ([[coordinate substringToIndex:1] isEqualToString:@"("]) {
             coordinate = [coordinate stringByReplacingCharactersInRange:NSMakeRange(0, 1) withString:@""];
         }
@@ -1869,7 +1870,7 @@
                          rangeOfParenthesis = NSMakeRange((rangeOfParenthesis.location-3), rangeOfParenthesis.length);
                      } else if ([beforeParenthesis3 isEqualToString:@"csc"]) {
                          specialBeginning=YES;
-                         NSString *string = [NSString stringWithFormat:@"%g", numberInParenthesis];
+                         NSString *string = [self displayForValue:numberInParenthesis delegate:delegate];
                          numberInParenthesis.value = 1/sin([ProgramBrain analyzeAngle:string outputDefault:NO delegate:delegate].value);
                          input = [input stringByReplacingCharactersInRange:range3before withString:@""];
                          rangeOfParenthesis = NSMakeRange((rangeOfParenthesis.location-3), rangeOfParenthesis.length);

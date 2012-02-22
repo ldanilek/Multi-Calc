@@ -238,8 +238,17 @@ static NumberValue Power(NumberValue base, NumberValue exponent) {
     return base;
 }
 
+static BOOL nonBlankGoodValue(NumberValue value) {
+    if (value.error!=NoError) {
+        return NO;
+    } else {
+        return YES;
+    }
+}
 
-
+static BOOL nonBlankGoodCoordinate(ThreeD coord) {
+    return nonBlankGoodValue(coord.x)&&nonBlankGoodValue(coord.y);
+}
 
 #define NEGATIVE @"@%!"
 /*

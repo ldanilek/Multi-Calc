@@ -14,7 +14,8 @@
 
 - (BOOL)textFieldShouldBeginEditing:(UITextField *)textField
 {
-    textField.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
+    if ([textField isEqual:self.variableValue]) textField.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
+    else textField.keyboardType=UIKeyboardTypeDefault;
     textField.autocapitalizationType=UITextAutocapitalizationTypeNone;
     textField.autocorrectionType=UITextAutocorrectionTypeNo;
     textField.returnKeyType=UIReturnKeyDone;
@@ -26,8 +27,6 @@
 - (void)textFieldDidBeginEditing:(UITextField *)textField{
     
 }
-
-
 
 - (void)textFieldDidEndEditing:(UITextField *)textField{
     
@@ -69,7 +68,6 @@
 
 @synthesize delegate;
 
-
 // Implement viewDidLoad to do additional setup after loading the view, typically from a nib.
 - (void)viewDidLoad
 {
@@ -92,7 +90,7 @@
     self.variableName.text = self.oldVariable;
     self.variableValue.borderStyle=UITextBorderStyleRoundedRect;
     self.variableValue.placeholder=@"Value";
-    self.variableValue.text = [NSString stringWithFormat:@"%g", self.oldValue];
+    self.variableValue.text = [ProgramBrain displayForValue:self.oldValue delegate:self.calculateDelegate];
     [self.view addSubview:variableName];
     [self.view addSubview:variableValue];
     UIBarButtonItem *button = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(finished)];

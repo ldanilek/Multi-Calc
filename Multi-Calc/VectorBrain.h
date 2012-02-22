@@ -8,6 +8,11 @@
 #import <Foundation/Foundation.h>
 #import "MultiCalcProtocol.h"
 #import "ProgramBrain.h"
+
+static BOOL nonBlankGoodVector(Vector vect) {
+    return nonBlankGoodValue(vect.deltaX)&&nonBlankGoodValue(vect.deltaY);
+}
+
 @interface VectorBrain : ProgramBrain{
 	ThreeD point1;
 	ThreeD point2;
