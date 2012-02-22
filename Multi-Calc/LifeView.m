@@ -9,20 +9,9 @@
 #import "LifeView.h"
 #import "LifeUnitView.h"
 
-
-
-
-
 @implementation LifeView
 
 @synthesize delegate=_delegate;
-
-
-- (NSString *)coordinateX:(int)x Y:(int)y
-{
-    return [NSString stringWithFormat:@"%d,%d", x, y];
-}
-
 
 - (void)initializationInRect:(CGRect)frame {
     minimumX=0;
@@ -35,8 +24,12 @@
     height = frame.size.height/(HEIGHT_INITIAL)-SPACE_WIDTH;
     for (int h=0; h<=WIDTH_INITIAL; h++) {
         int xCoor = width*h + SPACE_WIDTH*h + 1;
+        NSNumber *xCoorNumber = [NSNumber numberWithInt:h];
+        NSMutableDictionary *xCoorDictionary = [[NSMutableDictionary alloc] init];
+        NSMutableDictionary *xCoorViewDictionary = [[NSMutableDictionary alloc] initWithCapacity:WIDTH_INITIAL];
         for (int k=0; k<=HEIGHT_INITIAL-1; k++) {
             int yCoor = height*k + SPACE_WIDTH*k + 1;
+            NSNumber *yCoorNumber = [NSNumber numberWithInt:k];
             CGRect lifeUnitViewFrame = CGRectMake(xCoor, yCoor, width, height);
             LifeUnitView *unitView=nil;
             if (![self.delegate coveredByButtonRect:lifeUnitViewFrame]) {
@@ -44,17 +37,15 @@
             }
             BOOL on = rand()%2;
             unitView.alive=on;
-            NSString *coordinate = [self coordinateX:h Y:k];
-            if (unitView) [unitViewDictionary setObject:unitView forKey:coordinate];
-            [currentValues setObject:[NSNumber numberWithBool:on] forKey:coordinate];
+            if (unitView) [xCoorViewDictionary setObject:unitView forKey:yCoorNumber];
+            [xCoorDictionary setObject:[NSNumber numberWithBool:on] forKey:yCoorNumber];
             [self addSubview:unitView];
         }
+        [currentValues setObject:xCoorDictionary forKey:xCoorNumber];
+        [unitViewDictionary setObject:xCoorViewDictionary forKey:xCoorNumber];
     }
-    //oldValues = [[NSMutableDictionary alloc] initWithDictionary:currentValues copyItems:YES];
     updatingValues = [[NSMutableDictionary alloc] initWithDictionary:currentValues copyItems:YES];
-    
 }
-
 
 - (id)initWithFrame:(CGRect)frame delegate:(UIViewController <Alerts> *)delegate
 {
@@ -63,7 +54,6 @@
         self.delegate=delegate;
         [self initializationInRect:frame];
         calculatingNow = NO;
-        
         // Initialization code
     }
     return self;
@@ -71,51 +61,63 @@
 
 #define ABSOLUTEBOUNDRY 15
 
-- (BOOL)isAliveX:(int)x Y:(int)y {
-    if (x<-1*ABSOLUTEBOUNDRY) {
+- (BOOL)isAliveX:(NSNumber *)x Y:(NSNumber *)y {
+    int xintvalue=[x intValue];
+    int yintvalue=[y intValue];
+    if (xintvalue<-1*ABSOLUTEBOUNDRY) {
         return NO;
     }
-    if (x>WIDTH_INITIAL+ABSOLUTEBOUNDRY) {
+    if (xintvalue>WIDTH_INITIAL+ABSOLUTEBOUNDRY) {
         return NO;
     }
-    if (y<-1*ABSOLUTEBOUNDRY) {
+    if (yintvalue<-1*ABSOLUTEBOUNDRY) {
         return NO;
     }
-    if (y>HEIGHT_INITIAL+ABSOLUTEBOUNDRY) {
+    if (yintvalue>HEIGHT_INITIAL+ABSOLUTEBOUNDRY) {
         return NO;
     }
-    NSString *coord = [self coordinateX:x Y:y];
-    NSNumber *value = [currentValues objectForKey:coord];
+    NSMutableDictionary *xCoorDictionary = [[NSMutableDictionary alloc] initWithDictionary:[currentValues objectForKey:x] copyItems:YES];
+    if (!xCoorDictionary) {
+        xCoorDictionary=[[NSMutableDictionary alloc] init];
+    }
+    NSNumber *value = [xCoorDictionary objectForKey:y];
     if (!value) {
-        //NSLog(@"Not in range %d, %d", x, y);
-        //[currentValues setObject:[NSNumber numberWithBool:NO] forKey:[self coordinateX:x Y:y]];
-        [updatingValues setObject:[NSNumber numberWithBool:NO] forKey:coord];
+        [xCoorDictionary setObject:[NSNumber numberWithBool:NO] forKey:y];
+        [updatingValues setObject:xCoorDictionary forKey:x];
         return NO;
     }
-    return [value boolValue];
+    BOOL valueBOOL = [value boolValue];
+    return valueBOOL;
 }
 
 - (BOOL)unitShouldBeAliveAtX:(int)x Y:(int)y {
-    //NSLog(@"Calculating coordinate %d %d", x, y);
-    /*BOOL topLeft = [self isAliveX:x-1 Y:y-1];
-    BOOL topMiddle = [self isAliveX:x Y:y-1];
-    BOOL topRight = [self isAliveX:x+1 Y:y-1];
-    BOOL middleLeft = [self isAliveX:x-1 Y:y];
-    BOOL middleRight = [self isAliveX:x+1 Y:y];
-    BOOL bottomLeft = [self isAliveX:x-1 Y:y+1];
-    BOOL bottomMiddle = [self isAliveX:x Y:y+1];
-    BOOL bottomRight = [self isAliveX:x+1 Y:y+1];*/
     int surrounding = 0;
-    if ([self isAliveX:x-1 Y:y-1])surrounding++;
-    if ([self isAliveX:x Y:y-1])surrounding++;
-    if ([self isAliveX:x+1 Y:y-1])surrounding++;
-    if ([self isAliveX:x-1 Y:y])surrounding++;
-    if ([self isAliveX:x+1 Y:y])surrounding++;
-    if ([self isAliveX:x-1 Y:y+1])surrounding++;
-    if ([self isAliveX:x Y:y+1])surrounding++;
-    if ([self isAliveX:x+1 Y:y+1])surrounding++;
+    NSNumber *top = [NSNumber numberWithInt:y-1];
+    NSNumber *horizmiddle = [NSNumber numberWithInt:y];
+    NSNumber *bottom = [NSNumber numberWithInt:y+1];
+    NSNumber *left = [NSNumber numberWithInt:x-1];
+    NSNumber *vertmiddle = [NSNumber numberWithInt:x];
+    NSNumber *right = [NSNumber numberWithInt:x+1];
     
-    BOOL currentUnitAlive = [self isAliveX:x Y:y];
+    BOOL topLeft = [self isAliveX:left Y:top];
+    BOOL topMiddle = [self isAliveX:vertmiddle Y:top];
+    BOOL topRight = [self isAliveX:right Y:top];
+    BOOL middleLeft = [self isAliveX:left Y:horizmiddle];
+    BOOL middleRight = [self isAliveX:right Y:horizmiddle];
+    BOOL bottomLeft = [self isAliveX:left Y:bottom];
+    BOOL bottomMiddle = [self isAliveX:vertmiddle Y:bottom];
+    BOOL bottomRight = [self isAliveX:right Y:bottom];
+    
+    if (topLeft)surrounding++;
+    if (topMiddle)surrounding++;
+    if (topRight)surrounding++;
+    if (middleLeft)surrounding++;
+    if (middleRight)surrounding++;
+    if (bottomLeft)surrounding++;
+    if (bottomMiddle)surrounding++;
+    if (bottomRight)surrounding++;
+    
+    BOOL currentUnitAlive = [self isAliveX:vertmiddle Y:horizmiddle];
     
     if (currentUnitAlive) {
         if (surrounding<2) {//underpopulation
@@ -133,70 +135,6 @@
         }
     }
 }
-/*
-- (void)pad
-{
-    BOOL shouldPadTop = NO;
-    BOOL shouldPadBottom = NO;
-    BOOL shouldPadLeft = NO;
-    BOOL shouldPadRight = NO;
-    
-    for (int x=minimumX; x<=maximumX; x++) {
-        if ([[currentValues objectForKey:[self coordinateX:x Y:minimumY]] boolValue]) {//top
-            shouldPadTop=YES;
-        }
-        if ([[currentValues objectForKey:[self coordinateX:x Y:maximumY]] boolValue]) {//bottom
-            shouldPadBottom=YES;
-        }
-    }
-    for (int y=minimumY; y<=maximumY; y++) {
-        if ([[currentValues objectForKey:[self coordinateX:minimumX Y:y]] boolValue]) {//left
-            shouldPadLeft=YES;
-        }
-        if ([[currentValues objectForKey:[self coordinateX:maximumX Y:y]] boolValue]) {//right
-            shouldPadRight=YES;
-        }
-    }
-    
-    if (shouldPadBottom) {
-        maximumY++;
-        for (int x=minimumX; x<=maximumX; x++) {
-            int xCoor = width*x + SPACE_WIDTH*x + 1;
-            int yCoor = height*maximumY + SPACE_WIDTH*maximumY + 1;
-            LifeUnitView *unitView = [[LifeUnitView alloc] initWithFrame:CGRectMake(xCoor, yCoor, width, height)];
-            unitView.alive=NO;
-            NSString *coordinate = [self coordinateX:x Y:maximumY];
-            [unitViewDictionary setObject:unitView forKey:coordinate];
-            [currentValues setObject:[NSNumber numberWithBool:NO] forKey:coordinate];
-            [self addSubview:unitView];
-        }
-        self.frame=CGRectMake(self.frame.origin.x, self.frame.origin.y, self.frame.size.width, self.frame.size.height+height+SPACE_WIDTH);
-    }
-    
-    if (shouldPadTop) {
-        for (int x=minimumX; x<=maximumX; x++) {
-            int xCoor = width*x + SPACE_WIDTH*x + 1;
-            int yCoor = height*minimumY + SPACE_WIDTH*minimumY + 1;
-            LifeUnitView *unitView = [[LifeUnitView alloc] initWithFrame:CGRectMake(xCoor, yCoor, width, height)];
-            unitView.alive=NO;
-            NSString *coordinate = [self coordinateX:x Y:maximumY];
-            [unitViewDictionary setObject:unitView forKey:coordinate];
-            [currentValues setObject:[NSNumber numberWithBool:NO] forKey:coordinate];
-            [self addSubview:unitView];
-        }
-        self.frame=CGRectMake(self.frame.origin.x, self.frame.origin.y, self.frame.size.width, self.frame.size.height+height+SPACE_WIDTH);
-    }
-}*/
-
-- (int)xCoor:(NSString *)coor
-{
-    return [[[coor componentsSeparatedByString:@","] objectAtIndex:0] intValue];
-}
-- (int)yCoor:(NSString *)coor
-{
-    return [[[coor componentsSeparatedByString:@","] objectAtIndex:1] intValue];
-}
-
 
 - (void)nextGeneration {
     dispatch_queue_t loadNewValues = dispatch_queue_create("To Reload For Next Generation", NULL);
@@ -206,32 +144,27 @@
         
         dispatch_async(loadNewValues, ^{
             do {
-                /*dispatch_async(dispatch_get_main_queue(), ^{
-                    [self.delegate totalCalculations:currentValues.count];
-                });*/
-                
-                for (NSString *coordinate in currentValues) {
-                    
-                    LifeUnitView *unit = [unitViewDictionary objectForKey:coordinate];
-                    BOOL shouldBeAlive = [self unitShouldBeAliveAtX:(int)[self xCoor:coordinate] Y:(int)[self yCoor:coordinate]];
-                    //NSLog(@"Coordinate %@ should be %d", coordinate, (int)shouldBeAlive);
-                    [updatingValues setObject:[NSNumber numberWithBool:shouldBeAlive] forKey:coordinate];
-                    if (unit) {
-                        dispatch_async(dispatch_get_main_queue(), ^{
-                            unit.alive = shouldBeAlive;
-                        });
+                for (NSNumber *xValue in currentValues) {
+                    NSMutableDictionary *xCoorDictionary = [currentValues objectForKey:xValue];
+                    if (!xCoorDictionary) {
+                        xCoorDictionary = [[NSMutableDictionary alloc] init];
                     }
-                    /*dispatch_async(dispatch_get_main_queue(), ^{
-                        [self.delegate nextCalculation];
-                    });*/
-                    
+                    NSDictionary *xCoorLifeDictionary = [unitViewDictionary objectForKey:xValue];
+                    NSMutableDictionary *newXCoorDictionary = [[NSMutableDictionary alloc] initWithDictionary:xCoorDictionary copyItems:YES];
+                    for (NSNumber *yValue in xCoorDictionary) {
+                        LifeUnitView *unit = [xCoorLifeDictionary objectForKey:yValue];
+                        BOOL shouldBeAlive = [self unitShouldBeAliveAtX:[xValue intValue] Y:[yValue intValue]];
+                        [newXCoorDictionary setObject:[NSNumber numberWithBool:shouldBeAlive] forKey:yValue];
+                        [updatingValues setObject:newXCoorDictionary forKey:xValue];
+                        if (unit) {
+                            dispatch_async(dispatch_get_main_queue(), ^{
+                                unit.alive = shouldBeAlive;
+                            });
+                        }
+                    }
                 }
                 currentValues=[[NSMutableDictionary alloc] initWithDictionary:[updatingValues copy]];
                 NSLog(@"Done Generation");
-                /*dispatch_async(dispatch_get_main_queue(), ^{
-                    [self.delegate generationComplete];
-                });*/
-                
             } while (self.shouldRepeat);
             dispatch_async(dispatch_get_current_queue(), ^{
                 [self.delegate lifeDidStop];
@@ -244,19 +177,6 @@
     
 }
 
-
 @synthesize shouldRepeat;
-
-
-// Only override drawRect: if you perform custom drawing.
-// An empty implementation adversely affects performance during animation.
-/*
-- (void)drawRect:(CGRect)rect
-{
-    //self.shouldRepeat=NO;
-    //[self initializationInRect:rect];
-    // Drawing code
-}*/
-
 
 @end

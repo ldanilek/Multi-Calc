@@ -11,16 +11,11 @@
 @implementation LifeUnitView
 
 @synthesize alive=_black;
-/*
-- (void)setAlive:(BOOL)newAlive
-{
-    _black=newAlive;
-    if (_black) {
-        self.backgroundColor=[UIColor colorWithRed:0 green:0 blue:0 alpha:.3];
-    } else {
-        self.backgroundColor=[UIColor clearColor];
-    }
-}*/
+
+- (NSString *)description {
+    return [NSString stringWithFormat:@"Life with point:%@, alive:%d", NSStringFromCGPoint(self.frame.origin), (int)self.alive];
+}
+
 - (void)setAlive:(BOOL)alive {
     _black=alive;
     self.hidden=!alive;
