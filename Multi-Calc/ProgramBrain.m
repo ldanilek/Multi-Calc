@@ -828,6 +828,67 @@
     return VectorWithComponents(Add(vector1.deltaX, vector2.deltaX), Add(vector1.deltaY, vector2.deltaY), Add(vector1.deltaZ, vector2.deltaZ));
 }
 
+#define PLUS @";;;;;"
+#define MINUS @":::::"
+
++ (NSString *)replacementForValue:(NumberValue)number delegate:(id <ProgramBrainDelegateProtocol>)delegate {
+    if (number.error==Overflow) {
+        return OVERFLOWERROR;
+    }
+    if (number.error==BlankInput) {
+        return BLANKINPUTERROR;
+    }
+    if (number.error==DivideByZero) {
+        return DIVIDEBYZEROERROR;
+    }
+    if (number.error==ComplexError) {
+        return COMPLEXERROR;
+    }
+    if (number.error==DomainError) {
+        return DOMAINERROR;
+    }
+    NSString *(^realimagDisplay)(double, double) = ^(double real, double imag) {
+        double minimum=-1*pow(10,-50);
+        double maximum=pow(10, -50);
+        if (!((minimum<imag)&&(imag<maximum))) {
+            NSString *imagDisplay=[NSString stringWithFormat:@"%f", imag];
+            NSString *plusOrMinus=PLUS;
+            if (imag==1) {
+                imagDisplay=@"1";
+            } else if (imag<0) {
+                plusOrMinus=MINUS;
+                imagDisplay=[imagDisplay stringByReplacingOccurrencesOfString:@"-" withString:@""];
+            }
+            if (!((minimum<real)&&(real<maximum))) {
+                return [NSString stringWithFormat:@"%f%@%@i", real, plusOrMinus, imagDisplay];
+            } else {
+                return [NSString stringWithFormat:@"%@i", imagDisplay];
+            }
+        }
+        else {
+            if (real==-1*0) {//get rid of -0?
+                real=0;
+            }
+            return [NSString stringWithFormat:@"%f",real];
+        }
+    };
+    if (number.unit==Radian) {
+        if ([delegate valueForSettingTitle:@"Radians"]) {
+            return realimagDisplay(number.value, number.imaginaryPart);
+        } else {
+            return [NSString stringWithFormat:@"%@°", realimagDisplay((number.value*180/M_PI),(number.imaginaryPart*180/M_PI))];
+        }
+    } else if (number.unit==Degree) {
+        if ([delegate valueForSettingTitle:@"Radians"]) {
+            return realimagDisplay((number.value/180*M_PI),(number.imaginaryPart/180*M_PI));
+        } else {
+            return [NSString stringWithFormat:@"%@°", realimagDisplay(number.value, number.imaginaryPart)];
+        }
+    }
+    return realimagDisplay(number.value, number.imaginaryPart);
+    
+}
+
 + (NSString *)displayForValue:(NumberValue)number delegate:(id <ProgramBrainDelegateProtocol>)delegate {
     if (number.error==Overflow) {
         return OVERFLOWERROR;
@@ -1648,6 +1709,7 @@
     
     input = [input stringByReplacingOccurrencesOfString:@"*-" withString:@"*@%!"];
     input = [input stringByReplacingOccurrencesOfString:@"+-" withString:@"+@%!"];
+    input = [input stringByReplacingOccurrencesOfString:@"--" withString:@"-@%!"];
     input = [input stringByReplacingOccurrencesOfString:@"/-" withString:@"/@%!"];
     input = [input stringByReplacingOccurrencesOfString:@"^-" withString:@"^@%!"];
     input = [input stringByReplacingOccurrencesOfString:@"(-" withString:@"(@%!"];
@@ -1970,7 +2032,7 @@
                          }
                      }
                  }*/
-                 NSString *toReplace = [ProgramBrain displayForValue:numberInParenthesis delegate:delegate];
+                 NSString *toReplace = [ProgramBrain replacementForValue:numberInParenthesis delegate:delegate];
                  if (numberInParenthesis.value<0) toReplace = [@"@%!" stringByAppendingString:[toReplace stringByReplacingOccurrencesOfString:@"-" withString:@""]];
                  
                  BOOL onlyParenthesis=NO;
@@ -2177,9 +2239,10 @@
         return value(beginningOrEntireDouble);
     }
     //BOOL negative = NO;
+    BOOL noOperations=(![ProgramBrain string:input containsString:@"+"] && ([ProgramBrain occurancesOfString:@"-" inString:input]==[ProgramBrain occurancesOfString:@"e-" inString:input]) && ![ProgramBrain string:input containsString:@"*"] && ![ProgramBrain string:input containsString:@"/"] && ![ProgramBrain string:input containsString:@"^"] && ![ProgramBrain string:input containsString:@"²"] && ![ProgramBrain string:input containsString:@")"] && ![ProgramBrain string:input containsString:@"("]);
     if (input.length>2) {
         NSString *first3Letters = [input substringToIndex:3];
-        if ([first3Letters isEqual:@"@%!"] && ![ProgramBrain string:input containsString:@"+"] && ([ProgramBrain occurancesOfString:@"-" inString:input]==[ProgramBrain occurancesOfString:@"e-" inString:input]) && ![ProgramBrain string:input containsString:@"*"] && ![ProgramBrain string:input containsString:@"/"] && ![ProgramBrain string:input containsString:@"^"] && ![ProgramBrain string:input containsString:@"²"] && ![ProgramBrain string:input containsString:@")"] && ![ProgramBrain string:input containsString:@"("]) {
+        if ([first3Letters isEqual:@"@%!"] && noOperations) {
             NSString *positive = [input substringFromIndex:3];
             if ([positive isEqualToString:@""]) return value(-1);
             if ([positive hasSuffix:@"i"]) {
@@ -2193,14 +2256,14 @@
             } else {
                 return value(-1*[positive doubleValue]);
             }
-            
-            
             //negative=YES;
         }
-    }/*
-    if ([[[[[[[[[[[[input stringByReplacingOccurrencesOfString:@"0" withString:@""] stringByReplacingOccurrencesOfString:@"1" withString:@""] stringByReplacingOccurrencesOfString:@"2" withString:@""] stringByReplacingOccurrencesOfString:@"3" withString:@""] stringByReplacingOccurrencesOfString:@"4" withString:@""]stringByReplacingOccurrencesOfString:@"5" withString:@""]stringByReplacingOccurrencesOfString:@"6" withString:@""] stringByReplacingOccurrencesOfString:@"7" withString:@""]stringByReplacingOccurrencesOfString:@"8" withString:@""] stringByReplacingOccurrencesOfString:@"9" withString:@""]stringByReplacingOccurrencesOfString:@"." withString:@""] isEqualToString:@""]) {
-        return beginningOrEntireDouble;
-    }*/
+    }
+    if ([ProgramBrain string:input containsString:PLUS]&&noOperations) {
+        return [ProgramBrain maybeAnalyzeInput:[input stringByReplacingOccurrencesOfString:PLUS withString:@"+"] delegate:delegate];
+    } else if ([ProgramBrain string:input containsString:MINUS]&&noOperations) {
+        return [ProgramBrain maybeAnalyzeInput:[input stringByReplacingOccurrencesOfString:MINUS withString:@"-"] delegate:delegate];
+    }
     if ([ProgramBrain string:input containsString:@"→"]) {
         analyzed = [ProgramBrain analyzeVariableSetter:input delegate:delegate];
     } else {
