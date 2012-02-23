@@ -54,7 +54,7 @@
     NSString *digit = sender.titleLabel.text;
     
     if ([digit isEqualToString:@"X"]) {
-        digit = [NSString stringWithFormat:@"%g", [self.delegate variable:@"X"]];
+        digit = [NSString stringWithFormat:@"%g", [self.delegate variable:@"X"].value];
         userIsInTheMiddleOfTypingANumber=NO;
         display.text=digit;
     } else {
@@ -65,9 +65,6 @@
                 if (aDouble == anInt) {
                     display.text = [display.text stringByAppendingString:@"."];
                 }
-            } else if ([digit isEqualToString:@"A"]) {
-                userIsInTheMiddleOfTypingANumber=NO;
-                [self.delegate setVariable:@"A" toValue:[display.text doubleValue]];
             } else {
                 display.text = [display.text stringByAppendingString:digit];
             }
@@ -91,7 +88,7 @@
             [self.brain performOperation:operation];
             dispatch_async(dispatch_get_main_queue(), ^{
                 display.text = [NSString stringWithFormat:@"%g", self.brain.operand];
-                [self.delegate setVariable:@"Ans" toValue:self.brain.operand];
+                [self.delegate setVariable:@"Ans" toValue:value(self.brain.operand)];
                 [spinner stopAnimating];
             });
         });

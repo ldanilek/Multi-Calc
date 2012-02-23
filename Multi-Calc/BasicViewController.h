@@ -9,8 +9,6 @@
 #import <UIKit/UIKit.h>
 #import "MultiCalcProtocol.h"
 
-
-
 @interface BasicViewController : UIViewController
 
 @property (retain) IBOutlet UIActivityIndicatorView *spinner;

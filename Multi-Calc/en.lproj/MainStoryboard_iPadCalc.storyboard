@@ -530,10 +530,10 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="b1T-v6-WmJ">
-                                <rect key="frame" x="588" y="413" width="155" height="50"/>
+                                <rect key="frame" x="643" y="413" width="60" height="62"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" name="MarkerFelt-Wide" family="Marker Felt" pointSize="41"/>
-                                <state key="normal" title="up">
+                                <fontDescription key="fontDescription" name="Copperplate-Bold" family="Copperplate" pointSize="96"/>
+                                <state key="normal" title="^">
                                     <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
@@ -544,11 +544,41 @@
                                     <action selector="modePressed:" destination="Afw-O2-fjf" eventType="touchUpInside" id="8dH-FM-K9D"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="fCf-Rb-Dhn">
-                                <rect key="frame" x="588" y="476" width="155" height="50"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="Ihd-Px-dXT">
+                                <rect key="frame" x="702" y="448" width="60" height="50"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" name="MarkerFelt-Wide" family="Marker Felt" pointSize="41"/>
-                                <state key="normal" title="down">
+                                <fontDescription key="fontDescription" name="Copperplate-Bold" family="Copperplate" pointSize="90"/>
+                                <state key="normal" title=">">
+                                    <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="modePressed:" destination="Afw-O2-fjf" eventType="touchUpInside" id="a5D-Pi-H1i"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="HKG-E9-eM1">
+                                <rect key="frame" x="582" y="448" width="60" height="50"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" name="Copperplate-Bold" family="Copperplate" pointSize="90"/>
+                                <state key="normal" title="&lt;">
+                                    <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="modePressed:" destination="Afw-O2-fjf" eventType="touchUpInside" id="zVo-Bc-hZv"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="fCf-Rb-Dhn">
+                                <rect key="frame" x="643" y="476" width="60" height="63"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" name="Copperplate" family="Copperplate" pointSize="88"/>
+                                <state key="normal" title="v">
                                     <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
@@ -684,17 +714,15 @@
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                             </view>
-                            <view hidden="YES" contentMode="scaleToFill" id="JII-23-j3O">
-                                <rect key="frame" x="11" y="7" width="745" height="983"/>
+                            <tableView hidden="YES" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="2TX-fp-eeV">
+                                <rect key="frame" x="0.0" y="0.0" width="768" height="1004"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                <subviews>
-                                    <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" style="gray" id="TTs-Ol-zJT">
-                                        <rect key="frame" x="440" y="349" width="20" height="20"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                    </activityIndicatorView>
-                                </subviews>
-                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
-                            </view>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                <connections>
+                                    <outlet property="dataSource" destination="Afw-O2-fjf" id="eer-0V-6tk"/>
+                                    <outlet property="delegate" destination="Afw-O2-fjf" id="pKc-s3-JJg"/>
+                                </connections>
+                            </tableView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="XeA-Qx-QWB">
                                 <rect key="frame" x="10" y="413" width="155" height="108"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
@@ -752,8 +780,7 @@
                         <outlet property="display4" destination="PC4-u8-RKl" id="kgU-in-0K9"/>
                         <outlet property="display5" destination="Mb6-5J-5db" id="707-YO-1sb"/>
                         <outlet property="graphView" destination="Fye-LI-dM0" id="TUV-zL-X58"/>
-                        <outlet property="spinner" destination="TTs-Ol-zJT" id="Iio-3R-ei7"/>
-                        <outlet property="tableViewDisplay" destination="JII-23-j3O" id="U7e-gy-eop"/>
+                        <outlet property="tablesView" destination="2TX-fp-eeV" id="ypZ-KV-Ub2"/>
                         <outletCollection property="buttonsAboveGraph" destination="j8K-Wg-byS" id="Vjy-4f-w9Z"/>
                         <outletCollection property="buttonsAboveGraph" destination="mfh-OJ-M8E" id="rnL-MB-ENU"/>
                         <outletCollection property="buttonsAboveGraph" destination="XeA-Qx-QWB" id="QAS-e6-P6p"/>
@@ -1764,8 +1791,6 @@
                 <relationship kind="outlet" name="explanationLabel" candidateClass="UILabel"/>
                 <relationship kind="outlet" name="graphView" candidateClass="GraphView"/>
                 <relationship kind="outlet" name="operationProgressBar" candidateClass="UIProgressView"/>
-                <relationship kind="outlet" name="spinner" candidateClass="UIActivityIndicatorView"/>
-                <relationship kind="outlet" name="tableViewDisplay" candidateClass="UIView"/>
                 <relationship kind="outlet" name="tablesView" candidateClass="UITableView"/>
                 <relationship kind="outletCollection" name="buttonsAboveGraph" candidateClass="UIButton"/>
             </relationships>

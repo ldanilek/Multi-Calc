@@ -28,7 +28,6 @@
 @implementation CalculatorViewController
 @synthesize expressionToCompute=_expressionToCompute;
 @synthesize delegate=_delegate;
-@synthesize tableViewDisplay=_tableViewDisplay;
 @synthesize explanationLabel=_explanationLabel;
 @synthesize buttonsAboveGraph=_buttonsAboveGraph;
 
@@ -48,6 +47,7 @@
 }
 
 - (void)moveDisplayUp {
+    if (self.type==GraphingCalculatorTypeYEquals)return;
     for (int n=1; n<5; n++) {
         [self displayLine:n].text=[self textOfLine:n+1];
     }
@@ -399,8 +399,7 @@
 
 - (void)hideTablesView
 {
-    [self.tablesView removeFromSuperview];
-    [self.tableViewDisplay setHidden:YES];
+    self.tablesView.hidden=YES;
 }
 
 - (void)loadButtons
@@ -454,6 +453,7 @@
 - (void)viewWillAppear:(BOOL)animated
 {
     //[self setGraphFrame];
+    [self hideTablesView];
     [self setUpGraph];
     [self loadButtons];
     [super viewWillAppear:animated];
@@ -567,6 +567,7 @@
     }
     
     if (newType==GraphingCalculatorTypeDefault) {
+        self.cursorLine=0;
         self.cursorIndex=[self minimumCursorIndex];
         self.brain.selectorToCallOnEnter=@selector(maybeAnalyzeInput:);
         self.display1.text=@"";
@@ -576,7 +577,8 @@
         self.display5.text=@"";
         self.graphView.hidden=YES;
     } else if (newType==GraphingCalculatorTypeYEquals) {
-        self.cursorIndex=[self minimumCursorIndex];
+        self.cursorLine=1;
+        self.cursorIndex=100;
         self.brain.selectorToCallOnEnter=@selector(analyzeExpression:);
         if ([self.delegate valueForSettingTitle:@"Function"]) {
             self.display1.text=[@"Y=" stringByAppendingString:[[self.brain functionNames] objectAtIndex:0]];
@@ -636,18 +638,11 @@
     } else if (newType==GraphingCalculatorTypeTable) {
         self.brain.selectorToCallOnEnter=nil;
         self.graphView.hidden=YES;
-        UIView *superView = self.displayView;
-        if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
-            superView=self.tableViewDisplay;
-            superView.hidden=NO;
-        }
-        self.tablesView = [[UITableView alloc] initWithFrame:superView.bounds style:UITableViewStylePlain];
-        self.tablesView.delegate=self;
-        self.tablesView.dataSource=self;
-        self.tablesView.autoresizingMask=UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight;
-        [superView addSubview:self.tablesView];
+        [self.tablesView reloadData];
+        self.tablesView.hidden=NO;
+        self.tablesView.superview.hidden=NO;
     }
-    if ((type==GraphingCalculatorTypeTable) && (type!=newType)) {
+    if ((self.type==GraphingCalculatorTypeTable) && (type!=newType)) {
         [self hideTablesView];
     }
     if (newType==GraphingCalculatorTypeYEquals) {
@@ -915,6 +910,7 @@
 
 - (NSString *)deleteLastCharacter//returns character deleted
 {
+    if (!self.cursorIndex) return @"";
     [self noBlinkingOrCursor];
     UILabel *cursorLabel = [self displayLine:self.cursorLine];
     NSString *current= [self textOfLine:self.cursorLine];
@@ -923,11 +919,13 @@
     NSString *beginning = [current substringToIndex:self.cursorIndex-1];
     NSString *after = [current substringFromIndex:self.cursorIndex];
     cursorLabel.text=[beginning stringByAppendingString:after];
-    NSString *expressionBeginning = [self.expressionToCompute substringToIndex:self.expressionCursorIndex-1];
-    NSString *expressionAfter = [self.expressionToCompute substringFromIndex:self.expressionCursorIndex];
-    self.expressionToCompute=[expressionBeginning stringByAppendingString:expressionAfter];
+    if (self.type==GraphingCalculatorTypeDefault) {
+        NSString *expressionBeginning = [self.expressionToCompute substringToIndex:self.expressionCursorIndex-1];
+        NSString *expressionAfter = [self.expressionToCompute substringFromIndex:self.expressionCursorIndex];
+        self.expressionToCompute=[expressionBeginning stringByAppendingString:expressionAfter];
+        self.expressionCursorIndex--;
+    }
     self.cursorIndex--;
-    self.expressionCursorIndex--;
     return deleted;
 }
 
@@ -1115,7 +1113,6 @@
     [self setOperationProgressBar:nil];
     [self setExplanationLabel:nil];
     [self setButtonsAboveGraph:nil];
-    [self setTableViewDisplay:nil];
     [super viewDidUnload];
     // Release any retained subviews of the main view.
     // e.g. self.myOutlet = nil;

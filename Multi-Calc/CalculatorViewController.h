@@ -29,7 +29,6 @@
 
 @property (strong, nonatomic) NSString *expressionToCompute;
 + (NSSet *)operationsWhichNeedArgumentBefore;
-@property (weak, nonatomic) IBOutlet UIView *tableViewDisplay;
 
 @property (weak, nonatomic) IBOutlet UILabel *explanationLabel;
 

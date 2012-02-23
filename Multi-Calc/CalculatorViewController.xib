@@ -12,12 +12,13 @@
 		</object>
 		<object class="NSArray" key="IBDocument.IntegratedClassDependencies">
 			<bool key="EncodedWithXMLCoder">YES</bool>
-			<string>IBUILabel</string>
 			<string>IBUIProgressView</string>
-			<string>IBUIButton</string>
 			<string>IBUIView</string>
-			<string>IBUIScrollView</string>
+			<string>IBUILabel</string>
 			<string>IBProxyObject</string>
+			<string>IBUITableView</string>
+			<string>IBUIScrollView</string>
+			<string>IBUIButton</string>
 		</object>
 		<object class="NSArray" key="IBDocument.PluginDependencies">
 			<bool key="EncodedWithXMLCoder">YES</bool>
@@ -47,7 +48,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{195, 207}, {30, 47}}</string>
 						<reference key="NSSuperview" ref="774585933"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="51093484"/>
 						<bool key="IBUIOpaque">NO</bool>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
@@ -84,7 +84,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{163, 207}, {30, 47}}</string>
 						<reference key="NSSuperview" ref="774585933"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="544240177"/>
 						<bool key="IBUIOpaque">NO</bool>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
@@ -106,7 +105,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{12, 357}, {40, 40}}</string>
 						<reference key="NSSuperview" ref="774585933"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="219712519"/>
 						<bool key="IBUIOpaque">NO</bool>
 						<object class="IBUIAccessibilityConfiguration" key="IBUIAccessibilityConfiguration">
@@ -140,7 +138,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{68, 207}, {42, 47}}</string>
 						<reference key="NSSuperview" ref="774585933"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="213038297"/>
 						<bool key="IBUIOpaque">NO</bool>
 						<object class="IBUIAccessibilityConfiguration" key="IBUIAccessibilityConfiguration">
@@ -178,7 +175,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{257, 405}, {52, 41}}</string>
 						<reference key="NSSuperview" ref="774585933"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="982320433"/>
 						<bool key="IBUIOpaque">NO</bool>
 						<object class="IBUIAccessibilityConfiguration" key="IBUIAccessibilityConfiguration">
@@ -212,7 +208,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{116, 206}, {42, 47}}</string>
 						<reference key="NSSuperview" ref="774585933"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="736702028"/>
 						<bool key="IBUIOpaque">NO</bool>
 						<object class="IBUIAccessibilityConfiguration" key="IBUIAccessibilityConfiguration">
@@ -250,7 +245,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{12, 261}, {40, 40}}</string>
 						<reference key="NSSuperview" ref="774585933"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="813991350"/>
 						<bool key="IBUIOpaque">NO</bool>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
@@ -281,7 +275,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{12, 309}, {40, 40}}</string>
 						<reference key="NSSuperview" ref="774585933"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="686285442"/>
 						<bool key="IBUIOpaque">NO</bool>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
@@ -303,7 +296,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{12, 405}, {40, 40}}</string>
 						<reference key="NSSuperview" ref="774585933"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="710539302"/>
 						<bool key="IBUIOpaque">NO</bool>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
@@ -334,7 +326,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{8, 207}, {52, 47}}</string>
 						<reference key="NSSuperview" ref="774585933"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="376632163"/>
 						<string key="NSReuseIdentifierKey">_NS:222</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -370,7 +361,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{257, 261}, {52, 40}}</string>
 						<reference key="NSSuperview" ref="774585933"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="529978453"/>
 						<string key="NSReuseIdentifierKey">_NS:222</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -406,7 +396,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{257, 309}, {52, 40}}</string>
 						<reference key="NSSuperview" ref="774585933"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="658950121"/>
 						<string key="NSReuseIdentifierKey">_NS:222</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -442,7 +431,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{257, 357}, {52, 40}}</string>
 						<reference key="NSSuperview" ref="774585933"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="522769218"/>
 						<string key="NSReuseIdentifierKey">_NS:222</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -475,8 +463,6 @@
 						<int key="NSvFlags">268</int>
 						<string key="NSFrame">{{61, 261}, {188, 185}}</string>
 						<reference key="NSSuperview" ref="774585933"/>
-						<reference key="NSWindow"/>
-						<reference key="NSNextKeyView"/>
 						<string key="NSReuseIdentifierKey">_NS:174</string>
 						<bool key="IBUIClipsSubviews">YES</bool>
 						<bool key="IBUIMultipleTouchEnabled">YES</bool>
@@ -487,7 +473,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{255, 199}, {30, 29}}</string>
 						<reference key="NSSuperview" ref="774585933"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="723438809"/>
 						<string key="NSReuseIdentifierKey">_NS:225</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -517,7 +502,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{256, 228}, {30, 28}}</string>
 						<reference key="NSSuperview" ref="774585933"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="262915850"/>
 						<string key="NSReuseIdentifierKey">_NS:225</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -547,7 +531,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{227, 216}, {31, 26}}</string>
 						<reference key="NSSuperview" ref="774585933"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="479181545"/>
 						<string key="NSReuseIdentifierKey">_NS:225</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -570,7 +553,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{283, 214}, {31, 26}}</string>
 						<reference key="NSSuperview" ref="774585933"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="955670621"/>
 						<string key="NSReuseIdentifierKey">_NS:225</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -598,7 +580,6 @@
 								<int key="NSvFlags">302</int>
 								<string key="NSFrame">{{5, 33}, {291, 44}}</string>
 								<reference key="NSSuperview" ref="372090358"/>
-								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="220883200"/>
 								<bool key="IBUIOpaque">NO</bool>
 								<bool key="IBUIClipsSubviews">YES</bool>
@@ -630,7 +611,6 @@
 								<int key="NSvFlags">302</int>
 								<string key="NSFrame">{{5, 69}, {291, 44}}</string>
 								<reference key="NSSuperview" ref="372090358"/>
-								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="481974426"/>
 								<bool key="IBUIOpaque">NO</bool>
 								<bool key="IBUIClipsSubviews">YES</bool>
@@ -650,7 +630,6 @@
 								<int key="NSvFlags">302</int>
 								<string key="NSFrame">{{5, 107}, {291, 44}}</string>
 								<reference key="NSSuperview" ref="372090358"/>
-								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="935946232"/>
 								<bool key="IBUIOpaque">NO</bool>
 								<bool key="IBUIClipsSubviews">YES</bool>
@@ -670,7 +649,6 @@
 								<int key="NSvFlags">302</int>
 								<string key="NSFrame">{{5, 145}, {282, 44}}</string>
 								<reference key="NSSuperview" ref="372090358"/>
-								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="550636619"/>
 								<bool key="IBUIOpaque">NO</bool>
 								<bool key="IBUIClipsSubviews">YES</bool>
@@ -690,7 +668,6 @@
 								<int key="NSvFlags">302</int>
 								<string key="NSFrame">{{5, -3}, {291, 44}}</string>
 								<reference key="NSSuperview" ref="372090358"/>
-								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="1049214565"/>
 								<bool key="IBUIOpaque">NO</bool>
 								<bool key="IBUIClipsSubviews">YES</bool>
@@ -708,9 +685,28 @@
 							<object class="IBUIView" id="767333996">
 								<reference key="NSNextResponder" ref="372090358"/>
 								<int key="NSvFlags">-2147483338</int>
+								<object class="NSMutableArray" key="NSSubviews">
+									<bool key="EncodedWithXMLCoder">YES</bool>
+									<object class="IBUITableView" id="507725081">
+										<reference key="NSNextResponder" ref="767333996"/>
+										<int key="NSvFlags">274</int>
+										<string key="NSFrameSize">{307, 194}</string>
+										<reference key="NSSuperview" ref="767333996"/>
+										<string key="NSReuseIdentifierKey">_NS:418</string>
+										<reference key="IBUIBackgroundColor" ref="416877043"/>
+										<bool key="IBUIClipsSubviews">YES</bool>
+										<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
+										<bool key="IBUIAlwaysBounceVertical">YES</bool>
+										<int key="IBUISeparatorStyle">1</int>
+										<int key="IBUISectionIndexMinimumDisplayRowCount">0</int>
+										<bool key="IBUIShowsSelectionImmediatelyOnTouchBegin">YES</bool>
+										<float key="IBUIRowHeight">44</float>
+										<float key="IBUISectionHeaderHeight">22</float>
+										<float key="IBUISectionFooterHeight">22</float>
+									</object>
+								</object>
 								<string key="NSFrameSize">{307, 194}</string>
 								<reference key="NSSuperview" ref="372090358"/>
-								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="208062524"/>
 								<string key="NSReuseIdentifierKey">_NS:180</string>
 								<object class="NSColor" key="IBUIBackgroundColor">
@@ -727,7 +723,6 @@
 								<int key="NSvFlags">292</int>
 								<string key="NSFrame">{{15, 102}, {275, 21}}</string>
 								<reference key="NSSuperview" ref="372090358"/>
-								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="759017203"/>
 								<string key="NSReuseIdentifierKey">_NS:328</string>
 								<bool key="IBUIOpaque">NO</bool>
@@ -756,7 +751,6 @@
 								<int key="NSvFlags">-2147483345</int>
 								<string key="NSFrame">{{15, 93}, {272, 9}}</string>
 								<reference key="NSSuperview" ref="372090358"/>
-								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="313440079"/>
 								<string key="NSReuseIdentifierKey">_NS:677</string>
 								<bool key="IBUIOpaque">NO</bool>
@@ -765,7 +759,6 @@
 						</object>
 						<string key="NSFrame">{{6, 5}, {307, 194}}</string>
 						<reference key="NSSuperview" ref="774585933"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="767333996"/>
 						<string key="NSReuseIdentifierKey">_NS:180</string>
 						<object class="NSColor" key="IBUIBackgroundColor">
@@ -777,7 +770,6 @@
 				</object>
 				<string key="NSFrame">{{0, 20}, {320, 460}}</string>
 				<reference key="NSSuperview"/>
-				<reference key="NSWindow"/>
 				<reference key="NSNextKeyView" ref="372090358"/>
 				<object class="NSColor" key="IBUIBackgroundColor">
 					<int key="NSColorSpace">1</int>
@@ -867,14 +859,6 @@
 				</object>
 				<object class="IBConnectionRecord">
 					<object class="IBCocoaTouchOutletConnection" key="connection">
-						<string key="label">operationProgressBar</string>
-						<reference key="source" ref="372490531"/>
-						<reference key="destination" ref="481974426"/>
-					</object>
-					<int key="connectionID">193</int>
-				</object>
-				<object class="IBConnectionRecord">
-					<object class="IBCocoaTouchOutletConnection" key="connection">
 						<string key="label">explanationLabel</string>
 						<reference key="source" ref="372490531"/>
 						<reference key="destination" ref="935946232"/>
@@ -888,6 +872,22 @@
 						<reference key="destination" ref="767333996"/>
 					</object>
 					<int key="connectionID">175</int>
+				</object>
+				<object class="IBConnectionRecord">
+					<object class="IBCocoaTouchOutletConnection" key="connection">
+						<string key="label">operationProgressBar</string>
+						<reference key="source" ref="372490531"/>
+						<reference key="destination" ref="481974426"/>
+					</object>
+					<int key="connectionID">193</int>
+				</object>
+				<object class="IBConnectionRecord">
+					<object class="IBCocoaTouchOutletConnection" key="connection">
+						<string key="label">tablesView</string>
+						<reference key="source" ref="372490531"/>
+						<reference key="destination" ref="507725081"/>
+					</object>
+					<int key="connectionID">205</int>
 				</object>
 				<object class="IBConnectionRecord">
 					<object class="IBCocoaTouchEventConnection" key="connection">
@@ -1041,6 +1041,22 @@
 						<int key="IBEventType">7</int>
 					</object>
 					<int key="connectionID">201</int>
+				</object>
+				<object class="IBConnectionRecord">
+					<object class="IBCocoaTouchOutletConnection" key="connection">
+						<string key="label">dataSource</string>
+						<reference key="source" ref="507725081"/>
+						<reference key="destination" ref="372490531"/>
+					</object>
+					<int key="connectionID">203</int>
+				</object>
+				<object class="IBConnectionRecord">
+					<object class="IBCocoaTouchOutletConnection" key="connection">
+						<string key="label">delegate</string>
+						<reference key="source" ref="507725081"/>
+						<reference key="destination" ref="372490531"/>
+					</object>
+					<int key="connectionID">204</int>
 				</object>
 			</object>
 			<object class="IBMutableOrderedSet" key="objectRecords">
@@ -1207,11 +1223,6 @@
 						<reference key="parent" ref="372090358"/>
 					</object>
 					<object class="IBObjectRecord">
-						<int key="objectID">191</int>
-						<reference key="object" ref="481974426"/>
-						<reference key="parent" ref="372090358"/>
-					</object>
-					<object class="IBObjectRecord">
 						<int key="objectID">194</int>
 						<reference key="object" ref="935946232"/>
 						<reference key="parent" ref="372090358"/>
@@ -1219,6 +1230,10 @@
 					<object class="IBObjectRecord">
 						<int key="objectID">162</int>
 						<reference key="object" ref="767333996"/>
+						<object class="NSMutableArray" key="children">
+							<bool key="EncodedWithXMLCoder">YES</bool>
+							<reference ref="507725081"/>
+						</object>
 						<reference key="parent" ref="372090358"/>
 					</object>
 					<object class="IBObjectRecord">
@@ -1240,6 +1255,16 @@
 						<int key="objectID">114</int>
 						<reference key="object" ref="529978453"/>
 						<reference key="parent" ref="774585933"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">191</int>
+						<reference key="object" ref="481974426"/>
+						<reference key="parent" ref="372090358"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">202</int>
+						<reference key="object" ref="507725081"/>
+						<reference key="parent" ref="767333996"/>
 					</object>
 				</object>
 			</object>
@@ -1276,6 +1301,7 @@
 					<string>196.IBPluginDependency</string>
 					<string>198.IBPluginDependency</string>
 					<string>200.IBPluginDependency</string>
+					<string>202.IBPluginDependency</string>
 					<string>33.IBPluginDependency</string>
 					<string>6.IBPluginDependency</string>
 					<string>97.IBPluginDependency</string>
@@ -1316,6 +1342,7 @@
 					<string>com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 					<string>com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 					<string>com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+					<string>com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				</object>
 			</object>
 			<object class="NSMutableDictionary" key="unlocalizedProperties">
@@ -1330,185 +1357,9 @@
 				<reference key="dict.values" ref="0"/>
 			</object>
 			<nil key="sourceID"/>
-			<int key="maxID">201</int>
+			<int key="maxID">205</int>
 		</object>
-		<object class="IBClassDescriber" key="IBDocument.Classes">
-			<object class="NSMutableArray" key="referencedPartialClassDescriptions">
-				<bool key="EncodedWithXMLCoder">YES</bool>
-				<object class="IBPartialClassDescription">
-					<string key="className">CalculatorViewController</string>
-					<string key="superclassName">UIViewController</string>
-					<object class="NSMutableDictionary" key="actions">
-						<bool key="EncodedWithXMLCoder">YES</bool>
-						<object class="NSArray" key="dict.sortedKeys">
-							<bool key="EncodedWithXMLCoder">YES</bool>
-							<string>digitPressed:</string>
-							<string>modePressed:</string>
-							<string>operationPressed:</string>
-						</object>
-						<object class="NSMutableArray" key="dict.values">
-							<bool key="EncodedWithXMLCoder">YES</bool>
-							<string>UIButton</string>
-							<string>UIButton</string>
-							<string>UIButton</string>
-						</object>
-					</object>
-					<object class="NSMutableDictionary" key="actionInfosByName">
-						<bool key="EncodedWithXMLCoder">YES</bool>
-						<object class="NSArray" key="dict.sortedKeys">
-							<bool key="EncodedWithXMLCoder">YES</bool>
-							<string>digitPressed:</string>
-							<string>modePressed:</string>
-							<string>operationPressed:</string>
-						</object>
-						<object class="NSMutableArray" key="dict.values">
-							<bool key="EncodedWithXMLCoder">YES</bool>
-							<object class="IBActionInfo">
-								<string key="name">digitPressed:</string>
-								<string key="candidateClassName">UIButton</string>
-							</object>
-							<object class="IBActionInfo">
-								<string key="name">modePressed:</string>
-								<string key="candidateClassName">UIButton</string>
-							</object>
-							<object class="IBActionInfo">
-								<string key="name">operationPressed:</string>
-								<string key="candidateClassName">UIButton</string>
-							</object>
-						</object>
-					</object>
-					<object class="NSMutableDictionary" key="outlets">
-						<bool key="EncodedWithXMLCoder">YES</bool>
-						<object class="NSArray" key="dict.sortedKeys">
-							<bool key="EncodedWithXMLCoder">YES</bool>
-							<string>answerKey</string>
-							<string>buttonScrollView</string>
-							<string>display1</string>
-							<string>display2</string>
-							<string>display3</string>
-							<string>display4</string>
-							<string>display5</string>
-							<string>displayView</string>
-							<string>explanationLabel</string>
-							<string>graphView</string>
-							<string>operationProgressBar</string>
-							<string>tableViewDisplay</string>
-							<string>tablesView</string>
-						</object>
-						<object class="NSMutableArray" key="dict.values">
-							<bool key="EncodedWithXMLCoder">YES</bool>
-							<string>UIButton</string>
-							<string>UIScrollView</string>
-							<string>UILabel</string>
-							<string>UILabel</string>
-							<string>UILabel</string>
-							<string>UILabel</string>
-							<string>UILabel</string>
-							<string>UIView</string>
-							<string>UILabel</string>
-							<string>GraphView</string>
-							<string>UIProgressView</string>
-							<string>UIView</string>
-							<string>UITableView</string>
-						</object>
-					</object>
-					<object class="NSMutableDictionary" key="toOneOutletInfosByName">
-						<bool key="EncodedWithXMLCoder">YES</bool>
-						<object class="NSArray" key="dict.sortedKeys">
-							<bool key="EncodedWithXMLCoder">YES</bool>
-							<string>answerKey</string>
-							<string>buttonScrollView</string>
-							<string>display1</string>
-							<string>display2</string>
-							<string>display3</string>
-							<string>display4</string>
-							<string>display5</string>
-							<string>displayView</string>
-							<string>explanationLabel</string>
-							<string>graphView</string>
-							<string>operationProgressBar</string>
-							<string>tableViewDisplay</string>
-							<string>tablesView</string>
-						</object>
-						<object class="NSMutableArray" key="dict.values">
-							<bool key="EncodedWithXMLCoder">YES</bool>
-							<object class="IBToOneOutletInfo">
-								<string key="name">answerKey</string>
-								<string key="candidateClassName">UIButton</string>
-							</object>
-							<object class="IBToOneOutletInfo">
-								<string key="name">buttonScrollView</string>
-								<string key="candidateClassName">UIScrollView</string>
-							</object>
-							<object class="IBToOneOutletInfo">
-								<string key="name">display1</string>
-								<string key="candidateClassName">UILabel</string>
-							</object>
-							<object class="IBToOneOutletInfo">
-								<string key="name">display2</string>
-								<string key="candidateClassName">UILabel</string>
-							</object>
-							<object class="IBToOneOutletInfo">
-								<string key="name">display3</string>
-								<string key="candidateClassName">UILabel</string>
-							</object>
-							<object class="IBToOneOutletInfo">
-								<string key="name">display4</string>
-								<string key="candidateClassName">UILabel</string>
-							</object>
-							<object class="IBToOneOutletInfo">
-								<string key="name">display5</string>
-								<string key="candidateClassName">UILabel</string>
-							</object>
-							<object class="IBToOneOutletInfo">
-								<string key="name">displayView</string>
-								<string key="candidateClassName">UIView</string>
-							</object>
-							<object class="IBToOneOutletInfo">
-								<string key="name">explanationLabel</string>
-								<string key="candidateClassName">UILabel</string>
-							</object>
-							<object class="IBToOneOutletInfo">
-								<string key="name">graphView</string>
-								<string key="candidateClassName">GraphView</string>
-							</object>
-							<object class="IBToOneOutletInfo">
-								<string key="name">operationProgressBar</string>
-								<string key="candidateClassName">UIProgressView</string>
-							</object>
-							<object class="IBToOneOutletInfo">
-								<string key="name">tableViewDisplay</string>
-								<string key="candidateClassName">UIView</string>
-							</object>
-							<object class="IBToOneOutletInfo">
-								<string key="name">tablesView</string>
-								<string key="candidateClassName">UITableView</string>
-							</object>
-						</object>
-					</object>
-					<object class="NSMutableDictionary" key="toManyOutletInfosByName">
-						<string key="NS.key.0">buttonsAboveGraph</string>
-						<object class="IBToManyOutletInfo" key="NS.object.0">
-							<string key="name">buttonsAboveGraph</string>
-							<string key="candidateClassName">UIButton</string>
-							<string key="collectionClassName">NSArray</string>
-						</object>
-					</object>
-					<object class="IBClassDescriptionSource" key="sourceIdentifier">
-						<string key="majorKey">IBProjectSource</string>
-						<string key="minorKey">./Classes/CalculatorViewController.h</string>
-					</object>
-				</object>
-				<object class="IBPartialClassDescription">
-					<string key="className">GraphView</string>
-					<string key="superclassName">UIView</string>
-					<object class="IBClassDescriptionSource" key="sourceIdentifier">
-						<string key="majorKey">IBProjectSource</string>
-						<string key="minorKey">./Classes/GraphView.h</string>
-					</object>
-				</object>
-			</object>
-		</object>
+		<object class="IBClassDescriber" key="IBDocument.Classes"/>
 		<int key="IBDocument.localizationMode">0</int>
 		<string key="IBDocument.TargetRuntimeIdentifier">IBCocoaTouchFramework</string>
 		<object class="NSMutableDictionary" key="IBDocument.PluginDeclaredDevelopmentDependencies">

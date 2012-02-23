@@ -162,7 +162,16 @@ static NumberValue Multiply(NumberValue num1, NumberValue num2) {
 
 static NumberValue Divide(NumberValue num1, NumberValue num2) {
     NumberValue number=BasicOperation(num1, num2);
-    if (num2.imaginaryPart) {
+    NumberValue complexConjugate=num2;
+    complexConjugate.imaginaryPart*=-1;
+    NumberValue numerator=Multiply(num1, complexConjugate);
+    double denominator=Multiply(num2, complexConjugate).value;
+    if (!denominator) {
+        return error(DivideByZero);
+    }
+    number.value=numerator.value/denominator;
+    number.imaginaryPart=numerator.imaginaryPart/denominator;
+    /*if (num2.imaginaryPart) {
         num2.imaginaryPart*=-1;
         NumberValue numerator=Multiply(num1, num2);
         double denominator=num2.value*num2.value+num2.imaginaryPart*num2.imaginaryPart;
@@ -177,7 +186,7 @@ static NumberValue Divide(NumberValue num1, NumberValue num2) {
         }
         number.value=num1.value/num2.value;
         number.imaginaryPart=num1.imaginaryPart/num2.value;
-    }
+    }*/
     return number;
 }
 
@@ -316,11 +325,10 @@ typedef enum {
 @protocol CalculatorViewControllerDelegateProtocol <NSObject>
 
 - (double)valueForSettingTitle:(NSString *)settingTitle;
-- (void)setVariable:(NSString *)variable toValue:(double)value;
-- (double)variable:(NSString *)variable;
+- (void)setVariable:(NSString *)variable toValue:(NumberValue)value;
+- (NumberValue)variable:(NSString *)variable;
 - (void)dismissModalViewControllerAnimated:(BOOL)animated;
 - (BOOL)supportsBlocks;
-- (double)variable:(NSString *)variable;
 - (NSDictionary *)hiddenConstants;
 - (void)playSound;
 - (void)playGoodSound;
@@ -360,7 +368,7 @@ typedef enum {
 
 @protocol VariablesDelegateProtocol <NSObject>
 
-- (double)variable:(NSString *)variable;
+- (NumberValue)variable:(NSString *)variable;
 - (void)deleteVariable:(NSString *)variable;
 @property (retain, nonatomic) NSDictionary *variables;
 - (NSDictionary *)constants;
@@ -377,8 +385,8 @@ typedef enum {
 
 @protocol BasicCalculatorDelegateProtocol <NSObject>
 
-- (void)setVariable:(NSString *)variable toValue:(double)value;
-- (double)variable:(NSString *)variable;
+- (void)setVariable:(NSString *)variable toValue:(NumberValue)value;
+- (NumberValue)variable:(NSString *)variable;
 - (void)dismissModalViewControllerAnimated:(BOOL)animated;
 - (BOOL)supportsBlocks;
 
