@@ -847,6 +847,9 @@
     if (number.error==DomainError) {
         return DOMAINERROR;
     }
+    if (number.error==InvalidInput) {
+        return INVALIDINPUT;
+    }
     NSString *(^realimagDisplay)(double, double) = ^(double real, double imag) {
         double minimum=-1*pow(10,-50);
         double maximum=pow(10, -50);
@@ -1684,7 +1687,8 @@
             } else if ([value isEqualToString:INVALIDINPUT]) {
                 return error(InvalidInput);
             }
-            NSString *replacement = [NSString stringWithFormat:@"(%@)", value];
+            NSString *toReplace = [self replacementForValue:[self maybeAnalyzeInput:value delegate:delegate] delegate:delegate];
+            NSString *replacement = [NSString stringWithFormat:@"(%@)", toReplace];
             input = [input stringByReplacingOccurrencesOfString:variable withString:replacement];
         }
     }
@@ -2256,7 +2260,6 @@
             } else {
                 return value(-1*[positive doubleValue]);
             }
-            //negative=YES;
         }
     }
     if ([ProgramBrain string:input containsString:PLUS]&&noOperations) {

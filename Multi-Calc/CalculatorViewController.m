@@ -124,7 +124,7 @@
 - (void)setCursorIndex:(unsigned int)cursorIndex {//range: 0 to end of screen
     if (cursorIndex!=_cursorIndex) {
         if (cursorIndex>=[self minimumCursorIndex]) {
-            NSString *currentTextAtLine = [self textOfLine:self.cursorLine];
+            NSString *currentTextAtLine = [[self textOfLine:self.cursorLine] stringByReplacingOccurrencesOfString:CURSOR withString:@""];
             if (cursorIndex>currentTextAtLine.length) {
                 cursorIndex=currentTextAtLine.length;
             }
@@ -551,6 +551,7 @@
 
 - (void)setType:(GraphingCalculatorType)newType
 {
+    [self noBlinkingOrCursor];
     if (self.type==GraphingCalculatorTypeYEquals) {//always updates equations when leaving y=
         [self noBlinkingOrCursor];
         [self.brain.functions replaceObjectAtIndex:0 withObject:[self analyzeFunctionInput:self.display1.text]];
@@ -1041,7 +1042,7 @@
                     if (oldCursorLine==self.cursorLine) self.cursorLine++;
                     self.expressionToCompute=@"";
                     [self blink];
-                    [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%g→Ans", answer] delegate:self.delegate];
+                    [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%@→Ans", [ProgramBrain replacementForValue:answer delegate:self.delegate]] delegate:self.delegate];
                 }
                 [self sendMessage:[NSArray arrayWithObject:@"AllProcessesComplete"]];
             }
@@ -1125,7 +1126,7 @@
         self.displayView.frame=CGRectMake(6, 5, 307, 194);
     } else {
         CGRect screen = [[UIScreen mainScreen] bounds];
-        CGRect newRect = CGRectMake(5, 5, screen.size.height-10, screen.size.width-30);
+        CGRect newRect = CGRectMake(0, 0, screen.size.height, screen.size.width);
         self.displayView.frame=newRect;
     }
     if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPhone) {

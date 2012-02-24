@@ -267,7 +267,7 @@
             NSString *toCalculate = self.display;
             NumberValue answer = [self.brain computeExpression:toCalculate];
             [self displayAnswer:answer];
-            [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%g→Ans", answer] delegate:self.delegate];
+            [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%@→Ans", [ProgramBrain replacementForValue:answer delegate:self.delegate]] delegate:self.delegate];
         }
         
     } else if ([operation isEqual:@"⬅"]) {

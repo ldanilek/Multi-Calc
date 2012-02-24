@@ -65,6 +65,7 @@ typedef enum{
 @property (weak) id <ProgramBrainDelegateProtocol> delegate;
 - (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait convert:(BOOL)convert;
 
++ (NSString *)replacementForValue:(NumberValue)number delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 + (NumberValue)angleBetweenVector1:(Vector)vector1 andVector:(Vector)vector2;
 + (Vector)sumOfVector1:(Vector)vector1 andVector2:(Vector)vector2;
 + (NSString *)displayOfVector:(Vector)vector delegate:(id <ProgramBrainDelegateProtocol>)delegate;
