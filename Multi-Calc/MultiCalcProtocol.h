@@ -15,6 +15,8 @@
 #define DOMAINERROR @"Domain Error"
 #define INVALIDINPUT @"Invalid Input"
 
+#define THETA @"θ"
+
 #define NIL_VALUE 12374218.75
 
 @class Setting;

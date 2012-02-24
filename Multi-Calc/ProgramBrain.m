@@ -754,12 +754,7 @@
 {
     NSString *string = [NSString stringWithFormat:@"%g", toRound];
     if ([ProgramBrain string:string containsString:@"e"]) {//scientific notation
-        double exponent = [[string substringFromIndex:[string rangeOfString:@"e"].location+1] doubleValue];
-        if (exponent<=-1*(decimalPlaces+1)) {
-            return 0;
-        } else {
-            return toRound;
-        }
+        return toRound;
     }
     if ([ProgramBrain string:string containsString:@"."]) {
         int index = [string rangeOfString:@"."].location+1;
@@ -854,7 +849,7 @@
         double minimum=-1*pow(10,-50);
         double maximum=pow(10, -50);
         if (!((minimum<imag)&&(imag<maximum))) {
-            NSString *imagDisplay=[NSString stringWithFormat:@"%f", imag];
+            NSString *imagDisplay=[self replacementFor:imag];
             NSString *plusOrMinus=PLUS;
             if (imag==1) {
                 imagDisplay=@"1";
@@ -863,7 +858,7 @@
                 imagDisplay=[imagDisplay stringByReplacingOccurrencesOfString:@"-" withString:@""];
             }
             if (!((minimum<real)&&(real<maximum))) {
-                return [NSString stringWithFormat:@"%f%@%@i", real, plusOrMinus, imagDisplay];
+                return [NSString stringWithFormat:@"%@%@%@i", [self replacementFor:real], plusOrMinus, imagDisplay];
             } else {
                 return [NSString stringWithFormat:@"%@i", imagDisplay];
             }
@@ -872,7 +867,7 @@
             if (real==-1*0) {//get rid of -0?
                 real=0;
             }
-            return [NSString stringWithFormat:@"%f",real];
+            return [self replacementFor:real];
         }
     };
     if (number.unit==Radian) {

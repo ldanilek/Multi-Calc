@@ -254,7 +254,7 @@
                     hasNotChanged = [mayBeChanged isEqualToString:toCalculate];
                     if (hasNotChanged) {//if user hasn't changed equation
                         [self displayAnswer:answer];
-                        [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%g→Ans", answer] delegate:self.delegate];
+                        [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%@→Ans", [ProgramBrain replacementForValue:answer delegate:self.delegate]] delegate:self.delegate];
                     }
                     [spinner stopAnimating];//stop spinning
                 });

@@ -17,6 +17,8 @@
 
 #import "Setting.h"
 
+#define NEW_APP @"Multi-Calc is a new App"
+
 @interface CalculatorMenu()
 
 - (CGRect)buttonFrameForColumn:(unsigned int)column Row:(unsigned int)row;//column 0-1, row 0-3
@@ -155,7 +157,7 @@
 
 - (void)help//:(UISwipeGestureRecognizer *)swipe
 {
-    [[UIApplication sharedApplication].delegate performSelector:@selector(helpViewController:) withObject:self];
+    [self.delegate performSelector:@selector(helpViewController:) withObject:self];
 }
 
 - (IBAction)convertProgram
@@ -756,7 +758,9 @@
 @synthesize variables=_variables;
 
 - (void)setStarterVariables {
-    NSDictionary *starter = [NSDictionary dictionaryWithObjectsAndKeys:[ProgramBrain displayForValue:value(.35) delegate:self], @"tax", [ProgramBrain displayForValue:value(.15) delegate:self], @"tip", [ProgramBrain displayForValue:value(42) delegate:self], @"X", [ProgramBrain displayForValue:value(42) delegate:self], @"Ans", nil];
+    NumberValue theta=value(42);
+    theta.unit=Degree;
+    NSDictionary *starter = [NSDictionary dictionaryWithObjectsAndKeys:[ProgramBrain displayForValue:value(.35) delegate:self], @"tax", [ProgramBrain displayForValue:value(.15) delegate:self], @"tip", [ProgramBrain displayForValue:value(42) delegate:self], @"X", [ProgramBrain displayForValue:value(42) delegate:self], @"Ans", [ProgramBrain displayForValue:theta delegate:self], THETA, nil];
     [[NSUserDefaults standardUserDefaults] setObject:starter forKey:@"Variables"];
 }
 
@@ -923,6 +927,11 @@
 
 - (void)viewDidLoad
 {
+    if (![[NSUserDefaults standardUserDefaults] boolForKey:NEW_APP]) {
+        [[NSUserDefaults standardUserDefaults] setBool:YES forKey:NEW_APP];
+        [[NSUserDefaults standardUserDefaults] synchronize];
+        [self setStarterVariables];
+    }
     [self setUp];
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.

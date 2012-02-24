@@ -31,35 +31,47 @@
 @synthesize explanationLabel=_explanationLabel;
 @synthesize buttonsAboveGraph=_buttonsAboveGraph;
 
+- (int)indexOfLastLineUsed {
+    if (![self.display5.text isEqualToString:@""]) return 5;
+    if (![self.display4.text isEqualToString:@""]) return 4;
+    if (![self.display3.text isEqualToString:@""]) return 3;
+    if (![self.display2.text isEqualToString:@""]) return 2;
+    return 1;
+}
+
 - (UILabel *)lastUsedLine {
-    if ([self.display1.text isEqualToString:@""]) return self.display1;
-    if ([self.display2.text isEqualToString:@""]) return self.display1;
-    if ([self.display3.text isEqualToString:@""]) return self.display2;
-    if ([self.display4.text isEqualToString:@""]) return self.display3;
-    if ([self.display5.text isEqualToString:@""]) return self.display4;
-    return self.display5;
+    return [self displayLine:[self indexOfLastLineUsed]];
 }
 
 - (int)firstBlankLineIndex {
-    if ([self.display1.text isEqualToString:@""]) return 1;
-    if ([self.display2.text isEqualToString:@""]) return 2;
-    if ([self.display3.text isEqualToString:@""]) return 3;
-    if ([self.display4.text isEqualToString:@""]) return 4;
-    if ([self.display5.text isEqualToString:@""]) return 5;
-    [self moveDisplayUp];
-    return 5;
+    int lastUsed = [self indexOfLastLineUsed];
+    if (lastUsed==5) {
+        [self moveDisplayUp];
+        return 5;
+    }
+    return lastUsed+1;
 }
 
+@synthesize cursorIndex=_cursorIndex;
 - (void)expressionAnswer:(NumberValue)answer {
     [self noBlinkingOrCursor];
     self.expressionToCompute=@"";
     self.expressionCursorIndex=0;
     NSString *answerString=[ProgramBrain displayForValue:answer delegate:self.delegate];
     [self lastUsedLine].text=[[self lastUsedLine].text stringByAppendingString:[@"=" stringByAppendingString:answerString]];
-    self.cursorIndex=0;
     self.cursorLine=[self firstBlankLineIndex];
+    self.cursorIndex=0;
+    
     [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%@→Ans", [ProgramBrain replacementForValue:answer delegate:self.delegate]] delegate:self.delegate];
     [self blink];
+}
+
+- (unsigned int)safeCursorIndex {
+    NSString *lineText = [self textOfLine:self.cursorLine];
+    if (_cursorIndex>lineText.length) {
+        _cursorIndex=lineText.length;
+    }
+    return _cursorIndex;
 }
 
 @synthesize cursorLine=_cursorLine;
@@ -73,6 +85,13 @@
     }
     if (cursorLine!=_cursorLine) {//has changed
         _cursorLine=cursorLine;
+        NSString *textAtNewCursorLine=[self textOfLine:cursorLine];
+        NSRange rangeBeforeCursor = NSMakeRange(0, self.safeCursorIndex);
+        NSString *textBeforeCursor = [textAtNewCursorLine substringWithRange:rangeBeforeCursor];
+        NSRange rangeOfBeforeCursorInExpression = [self.expressionToCompute rangeOfString:textBeforeCursor];
+        if (rangeOfBeforeCursorInExpression.length) {
+            self.expressionCursorIndex=rangeOfBeforeCursorInExpression.location+rangeOfBeforeCursorInExpression.length;
+        }
         [self blink];
     }
 }
@@ -151,7 +170,6 @@
     }
 }
 
-@synthesize cursorIndex=_cursorIndex;
 - (void)setCursorIndex:(unsigned int)cursorIndex {//range: 0 to end of screen
     if (cursorIndex!=_cursorIndex) {
         if (cursorIndex>=[self minimumCursorIndex]) {
@@ -164,8 +182,8 @@
             if (fitsOnLine) {
                 _cursorIndex=cursorIndex;
             } else {
-                if (!(cursorIndex-_cursorIndex>4 && self.cursorLine==5)) self.cursorLine++;
                 _cursorIndex=[self minimumCursorIndex];
+                self.cursorLine++;
             }
         } else {
             self.cursorLine--;
@@ -563,7 +581,7 @@
 }
 
 - (NSString *)variable {
-    if ([self.delegate valueForSettingTitle:@"Polar"]) return @"θ";
+    if ([self.delegate valueForSettingTitle:@"Polar"]) return THETA;
     if ([self.delegate valueForSettingTitle:@"Parametric"]) {
         return @"t";
     }
@@ -1038,7 +1056,7 @@
         [self addToDisplayCharacter:@"Ans"];
     }
     
-    int oldCursorLine=self.cursorLine;
+    //int oldCursorLine=self.cursorLine;
     [self noBlinkingOrCursor];
     NSString *toCalculate = self.expressionToCompute;
     dispatch_queue_t calculateQueue = dispatch_queue_create("Calculate on Graphing Calculator", NULL);//create queue
