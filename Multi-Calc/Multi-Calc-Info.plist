@@ -10,9 +10,9 @@
 	<string>${EXECUTABLE_NAME}</string>
 	<key>CFBundleIconFiles</key>
 	<array>
-		<string>iPad Icon.png</string>
-		<string>default Icon.png</string>
-		<string>default Icon1.png</string>
+		<string>iPhoneOldIcon.png</string>
+		<string>RetinaIcon.png</string>
+		<string>iPadIcon.png</string>
 	</array>
 	<key>CFBundleIcons</key>
 	<dict>
@@ -20,9 +20,9 @@
 		<dict>
 			<key>CFBundleIconFiles</key>
 			<array>
-				<string>iPad Icon.png</string>
-				<string>default Icon.png</string>
-				<string>default Icon1.png</string>
+				<string>iPhoneOldIcon.png</string>
+				<string>RetinaIcon.png</string>
+				<string>iPadIcon.png</string>
 			</array>
 			<key>UIPrerenderedIcon</key>
 			<false/>
