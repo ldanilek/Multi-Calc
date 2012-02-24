@@ -31,6 +31,37 @@
 @synthesize explanationLabel=_explanationLabel;
 @synthesize buttonsAboveGraph=_buttonsAboveGraph;
 
+- (UILabel *)lastUsedLine {
+    if ([self.display1.text isEqualToString:@""]) return self.display1;
+    if ([self.display2.text isEqualToString:@""]) return self.display1;
+    if ([self.display3.text isEqualToString:@""]) return self.display2;
+    if ([self.display4.text isEqualToString:@""]) return self.display3;
+    if ([self.display5.text isEqualToString:@""]) return self.display4;
+    return self.display5;
+}
+
+- (int)firstBlankLineIndex {
+    if ([self.display1.text isEqualToString:@""]) return 1;
+    if ([self.display2.text isEqualToString:@""]) return 2;
+    if ([self.display3.text isEqualToString:@""]) return 3;
+    if ([self.display4.text isEqualToString:@""]) return 4;
+    if ([self.display5.text isEqualToString:@""]) return 5;
+    [self moveDisplayUp];
+    return 5;
+}
+
+- (void)expressionAnswer:(NumberValue)answer {
+    [self noBlinkingOrCursor];
+    self.expressionToCompute=@"";
+    self.expressionCursorIndex=0;
+    NSString *answerString=[ProgramBrain displayForValue:answer delegate:self.delegate];
+    [self lastUsedLine].text=[[self lastUsedLine].text stringByAppendingString:[@"=" stringByAppendingString:answerString]];
+    self.cursorIndex=0;
+    self.cursorLine=[self firstBlankLineIndex];
+    [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%@→Ans", [ProgramBrain replacementForValue:answer delegate:self.delegate]] delegate:self.delegate];
+    [self blink];
+}
+
 @synthesize cursorLine=_cursorLine;
 - (void)setCursorLine:(unsigned int)cursorLine {
     if (cursorLine>5) {//check bounds
@@ -863,7 +894,7 @@
     UILabel *label = [self displayLine:self.cursorLine];
     label.text=[CalculatorViewController insertString:text intoString:[self textOfLine:self.cursorLine] atIndex:self.cursorIndex];
     self.expressionToCompute = [CalculatorViewController insertString:text intoString:self.expressionToCompute atIndex:self.expressionCursorIndex];
-    if (![[text substringToIndex:1] isEqualToString:@"="]) self.cursorIndex+=text.length;
+    self.cursorIndex+=text.length;
     self.expressionCursorIndex+=text.length;
 }
 
@@ -881,11 +912,6 @@
             }
         }
         [self addTextToDisplay:character];
-        
-        if ([[character substringToIndex:1] isEqualToString:@"="]) {
-            self.cursorIndex=0;
-            self.expressionCursorIndex=0;
-        }
     } else if (self.type==GraphingCalculatorTypeYEquals) {
         [self addTextToDisplay:character];
     }
@@ -1016,18 +1042,16 @@
     [self noBlinkingOrCursor];
     NSString *toCalculate = self.expressionToCompute;
     dispatch_queue_t calculateQueue = dispatch_queue_create("Calculate on Graphing Calculator", NULL);//create queue
+    
+    int decimals = [self.delegate valueForSettingTitle:@"Decimal Place Value"];
     dispatch_async(calculateQueue, ^{
         NumberValue answer = [self.brain computeExpression:toCalculate];//may take a while, send to other queue (allow other interface to work)
-        NSString *answerString = nil;
-        int decimals = [self.delegate valueForSettingTitle:@"Decimal Place Value"];
         answer.value = [ProgramBrain round:answer.value toDecimals:decimals];
         if (GoodValue(answer)) {
             if (answer.value==42) {
                 [self.delegate playGoodSound];
             }
-            answerString = [ProgramBrain displayForValue:answer delegate:self.delegate];
         } else {
-            answerString=[ProgramBrain displayForValue:answer delegate:self.delegate];
             //sound
             [self.delegate playSound];
         }
@@ -1038,11 +1062,11 @@
                 NSString *mayBeChanged = self.expressionToCompute;
                 hasNotChanged = [mayBeChanged isEqualToString:toCalculate];
                 if (hasNotChanged) {//if user hasn't changed equation
-                    [self addToDisplayCharacter:[@"=" stringByAppendingString:answerString]];//adds "=<#answer#>"
-                    if (oldCursorLine==self.cursorLine) self.cursorLine++;
-                    self.expressionToCompute=@"";
-                    [self blink];
-                    [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%@→Ans", [ProgramBrain replacementForValue:answer delegate:self.delegate]] delegate:self.delegate];
+                    [self expressionAnswer:answer];//adds "=<#answer#>"
+                    //if (oldCursorLine==self.cursorLine) self.cursorLine++;
+                    //self.expressionToCompute=@"";
+                    //[self blink];
+                    //[ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%@→Ans", [ProgramBrain replacementForValue:answer delegate:self.delegate]] delegate:self.delegate];
                 }
                 [self sendMessage:[NSArray arrayWithObject:@"AllProcessesComplete"]];
             }
