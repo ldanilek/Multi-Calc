@@ -9,6 +9,12 @@
 #import <Foundation/Foundation.h>
 #import "MultiCalcProtocol.h"
 
+#define ANALYZEINPUTPROGRESS @"AnalyzeInputProgress"
+#define TOTAL @"TotalProgressCount"
+#define STARTINGNEXT @"Starting Next"
+#define PROGRESSION @"Progression"
+#define PROGRESSPROPERTY @"Progress Property"
+#define ENDINGNEXT @"Ending Next"
 
 typedef struct {
     NumberValue deltaX;
@@ -86,7 +92,7 @@ typedef enum{
 + (BOOL)isOdd:(double)integer;
 + (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polar;
 + (int)factorial:(int)factorial;
-+ (void)sendMessage:(NSString *)message;
++ (void)sendMessage:(NSString *)message withObject:(id)object andUserInfo:(NSDictionary *)info;
 + (BOOL)justDouble:(NSString *)string;
 //+ (double(^)(double x))analyzeExpression:(NSString *)expression;//uses blocks heavily
 + (NumberValue)numberAbsoluteValue:(NumberValue)number;

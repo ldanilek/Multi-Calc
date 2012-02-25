@@ -42,6 +42,7 @@ typedef enum {
     Int,
     Radian,
     Degree,
+    Dollars,
 } UnitType;
 
 typedef struct {
@@ -144,6 +145,11 @@ static NumberValue BasicOperation(NumberValue num1, NumberValue num2) {
         number.error=num2.error;
     } else {
         number.error=NoError;
+    }
+    if (num1.error==BlankInput) {
+        number.error=BlankInput;
+    } else if (num2.error==BlankInput) {
+        number.error=BlankInput;
     }
     if (!JustNumber(num1)) {
         number.unit=num1.unit;

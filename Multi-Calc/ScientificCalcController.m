@@ -223,6 +223,10 @@
     return deleted;
 }
 
+- (void)deleteLetter {
+    [self.brain deleteCharacter:[self deleteLastCharacter]];
+}
+
 - (IBAction)operationPressed:(UIButton *)sender
 {
     NSString *operation = sender.currentTitle;//sender.titleLabel.text
@@ -271,7 +275,9 @@
         }
         
     } else if ([operation isEqual:@"⬅"]) {
-        [self.brain deleteCharacter:[self deleteLastCharacter]];
+        [self deleteLetter];
+    } else if ([operation isEqual:@"Del"]) {
+        [self deleteLetter];
     } else {
         if ([operation isEqual:@"√"]) {
             [self addToDisplayCharacter:@"√("];

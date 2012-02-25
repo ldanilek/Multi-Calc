@@ -70,8 +70,6 @@
      */
 }
 
-
-
 - (void)applicationWillTerminate:(UIApplication *)application
 {
     /*
@@ -79,14 +77,6 @@
      Save data if appropriate.
      See also applicationDidEnterBackground:.
      */
-}
-
-//!Message: Sender(origin) Process ValueIdentifier Value
-- (void)sendMessage:(NSString *)message {
-    if ([self.currentViewController respondsToSelector:@selector(sendMessage:)]) {
-        NSLog(@"Send Message: %@", message);
-        [self.currentViewController sendMessage:[message componentsSeparatedByString:@" "]];
-    }
 }
 
 @end

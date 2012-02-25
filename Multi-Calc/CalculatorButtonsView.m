@@ -26,6 +26,18 @@
     return [NSArray arrayWithObjects:@"sqrt", @"log", @"ln", @"cos", @"acos", @"tan", @"atan", @"sin", @"asin", @"abs", @"int", @"√", @"csc", @"acsc", @"cot", @"acot", @"sec", @"asec", nil];
 }
 
+- (CGFloat)randFraction {
+    CGFloat random = (rand()%11);
+    return (random/20)+0.5;
+}
+
+- (UIColor *)randomColor {
+    CGFloat red = [self randFraction];
+    CGFloat green = [self randFraction];
+    CGFloat blue = [self randFraction];
+    return [UIColor colorWithRed:red green:green blue:blue alpha:1];
+}
+
 @synthesize second;
 
 #define FIRST_COLUMN 0
@@ -55,6 +67,7 @@
         fontMultiplier=3;
     }
     UIFont *buttonFont = [UIFont fontWithName:@"Marker Felt" size:36*fontMultiplier];
+    UIColor *buttonColor = [self randomColor];
     UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
     CGPoint buttonPlace;
     NSArray *titles=nil;
@@ -251,6 +264,9 @@
     }
     
     button.frame = buttonRect;
+    if (iPad) {
+        [button setTitleColor:buttonColor forState:UIControlStateNormal];
+    }
     [button setTitle:title forState:UIControlStateNormal];
     button.titleLabel.font=buttonFont;
     [button addTarget:self.calculatorViewController action:toSend forControlEvents:UIControlEventTouchUpInside];

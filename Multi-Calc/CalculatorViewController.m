@@ -12,6 +12,8 @@
 #define CURSOR_BLINK_TIME .56
 #import "ProgramBrain.h"
 
+#define GRAPHANALYZEDONE @"Graph Analyze Done"
+
 @interface CalculatorViewController() {
     double totalProgress;//these are variables to speed graphing
     double currentProgress;
@@ -291,13 +293,12 @@
 }
 
 - (NSString *)explanationWord {
-    GraphingCalculatorType type = self.type;
     NSString *serious = @"";
-    if (type==GraphingCalculatorTypeDefault) {
+    if (self.type==GraphingCalculatorTypeDefault) {
         serious=@"Computing Expression";
-    } else if (type==GraphingCalculatorTypeGraph) {
+    } else if (self.type==GraphingCalculatorTypeGraph) {
         serious=@"Calculating Graph Values";
-    } else if (type==GraphingCalculatorTypeTable) {
+    } else if (self.type==GraphingCalculatorTypeTable) {
         serious=@"Calculating Table";
     }
     if ([ProgramBrain randomBetweenMin:0 andMax:100]<=PERCENTSERIOUS) {
@@ -308,10 +309,10 @@
 }
 
 - (void)setProgress:(double)newProgress {
-    self.operationProgressBar.hidden=NO;
+    if (self.operationProgressBar.isHidden) self.operationProgressBar.hidden=NO;
     [self.operationProgressBar setProgress:newProgress animated:NO];
     self.explanationLabel.text=[self explanationWord];
-    self.explanationLabel.hidden=NO;
+    if (self.explanationLabel.isHidden) self.explanationLabel.hidden=NO;
     if (newProgress==0) {
         self.operationProgressBar.hidden=YES;
         self.explanationLabel.hidden=YES;
@@ -320,7 +321,7 @@
         self.explanationLabel.hidden=YES;
     }
 }
-
+/*
 - (void)sendMessage:(NSArray *)message
 {
     void(^handleMessage)(void) = ^ {
@@ -431,9 +432,8 @@
     } else {
         handleMessage();
     }
-    
-    
 }
+*/
 
 @synthesize displayView=_displayView;
 
@@ -499,16 +499,93 @@
     [self.graphView addGestureRecognizer:pinchgesture];
 }
 
+- (void)generalProgress:(NSNotification *)notification {
+    NSString *general = [notification.userInfo objectForKey:GENERALINFO];
+    if ([general isEqualToString:ALLDONE]) {
+        NSLog(@"All Done");
+        currentProgress=0;
+        totalProgress=0;
+        [self setProgress:1];
+        [self.operationProgressBar setProgress:1 animated:NO];
+        self.operationProgressBar.hidden = YES;
+        self.operationProgressBar.progress = 0;
+    }
+}
+
+- (void)calculationProgress:(NSNotification *)notification {
+    if (self.type==GraphingCalculatorTypeDefault) {
+        NSString *progressPropertyOfNotification = [notification.userInfo objectForKey:PROGRESSPROPERTY];
+        if ([progressPropertyOfNotification isEqualToString:ENDINGNEXT]) {
+            double toSubtract = 1/(totalProgress*3);
+            double fraction = currentProgress/totalProgress;
+            fraction += toSubtract;
+            if (fraction>1) fraction=1;
+            if (fraction<0) fraction=0;
+            [self setProgress:fraction];
+        } else if ([progressPropertyOfNotification isEqualToString:STARTINGNEXT]) {
+            NSNumber *progressNumber = [notification.userInfo objectForKey:PROGRESSION];
+            currentProgress+=[progressNumber intValue];
+            double toSubtract = 1/(totalProgress*3);
+            double fraction = currentProgress/totalProgress;
+            fraction -= toSubtract;
+            if (fraction>1) fraction=1;
+            if (fraction<0) fraction=0;
+            [self setProgress:fraction];
+        } else if ([progressPropertyOfNotification isEqualToString:TOTAL]) {
+            NSNumber *totalNumber = [notification.userInfo objectForKey:TOTAL];
+            if (!totalProgress) {
+                totalProgress=[totalNumber intValue];
+            }
+        }
+    }
+}
+
+- (void)functionProgress:(NSNotification *)notification {
+    NSString *progressPropertyOfNotification = [notification.userInfo objectForKey:PROGRESSPROPERTY];
+    if ([progressPropertyOfNotification isEqualToString:GRAPHANALYZEDONE]) {
+        if (self.type==GraphingCalculatorTypeGraph) {
+            [self.graphView setNeedsDisplay];
+        }
+    } else if ([progressPropertyOfNotification isEqualToString:STARTINGNEXT]) {
+        NSNumber *progression = [notification.userInfo objectForKey:PROGRESSION];
+        self.operationProgressBar.hidden=NO;
+        currentProgress+=[progression intValue];
+        double toSubtract = 1/(totalProgress*3);
+        double fraction = currentProgress/totalProgress;
+        fraction-=toSubtract;
+        if (fraction>1) fraction=1;
+        if (fraction<0) fraction=0;
+        //NSLog(@"Set Progress to %g%@", fraction*100, @"%");
+        [self setProgress:fraction];
+    } else if ([progressPropertyOfNotification isEqualToString:TOTAL]) {
+        NSNumber *totalNumber = [notification.userInfo objectForKey:TOTAL];
+        if (!totalProgress) {
+            totalProgress=[totalNumber doubleValue];
+        }
+    }
+    NSString *general = [notification.userInfo objectForKey:GENERALINFO];
+    if ([general isEqualToString:ALLDONE]) {
+        NSLog(@"All Done");
+        currentProgress=0;
+        totalProgress=0;
+        [self setProgress:1];
+        [self.operationProgressBar setProgress:1 animated:NO];
+        self.operationProgressBar.hidden = YES;
+        self.operationProgressBar.progress = 0;
+    }
+}
+
 - (void)viewWillAppear:(BOOL)animated
 {
-    //[self setGraphFrame];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(functionProgress:) name:COMPUTEFUNCTIONPROGRESS object:self.delegate];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(calculationProgress:) name:ANALYZEINPUTPROGRESS object:self.delegate];
     [self hideTablesView];
     [self setUpGraph];
     [self loadButtons];
     [super viewWillAppear:animated];
 }
 @synthesize buttonScrollView;
-@synthesize type;
+@synthesize type=_type;
 
 - (NSString *)analyzeFunctionInput:(NSString *)function {
     
@@ -683,7 +760,8 @@
         self.graphView.hidden=NO;
         [self updateFunctionValuesAndThen:^{
             if (self.type==GraphingCalculatorTypeGraph)[self.graphView setNeedsDisplay];
-            [self sendMessage:[NSArray arrayWithObject:@"AllProcessesComplete"]];
+            //[self sendMessage:[NSArray arrayWithObject:@"AllProcessesComplete"]];
+            [ProgramBrain sendMessage:GENERALPROCESSINFORMATION withObject:self.delegate andUserInfo:[NSDictionary dictionaryWithObjectsAndKeys:ALLDONE, GENERALINFO, nil]];
         }];
     } else if (newType==GraphingCalculatorTypeTable) {
         self.brain.selectorToCallOnEnter=nil;
@@ -692,7 +770,7 @@
         self.tablesView.hidden=NO;
         self.tablesView.superview.hidden=NO;
     }
-    if ((self.type==GraphingCalculatorTypeTable) && (type!=newType)) {
+    if ((self.type==GraphingCalculatorTypeTable) && (self.type!=newType)) {
         [self hideTablesView];
     }
     if (newType==GraphingCalculatorTypeYEquals) {
@@ -714,7 +792,7 @@
         self.display4.backgroundColor = [UIColor clearColor];
         self.display5.backgroundColor = [UIColor clearColor];
     }
-    type=newType;
+    _type=newType;
     self.cursorLine=1;
     self.cursorIndex=100;
 }
@@ -732,7 +810,8 @@
             if (preloadfunction) {
                 for (int n=1; n<=[self.brain usefulFunctions]; n++) {
                     [self.brain computeFunction:n starting:self.graphView.loadXMin ending:self.graphView.loadXMax step:self.graphView.loadXStep];
-                    [ProgramBrain sendMessage:@"GraphAnalyzeDone"];
+                    //[ProgramBrain sendMessage:@"GraphAnalyzeDone"];
+                    [ProgramBrain sendMessage:COMPUTEFUNCTIONPROGRESS withObject:self.delegate andUserInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, GRAPHANALYZEDONE, PROGRESSPROPERTY, nil]];
                 }
             }
         } else if (parametric) {
@@ -741,7 +820,8 @@
             double tIncrement = [self.delegate valueForSettingTitle:@"T Increment"];
             for (int n=1; n<=[self.brain usefulFunctions]; n++) {
                 [self.brain compute:n starting:tMin ending:tMax step:tIncrement];
-                [ProgramBrain sendMessage:@"GraphAnalyzeDone"];
+                //[ProgramBrain sendMessage:@"GraphAnalyzeDone"];
+                [ProgramBrain sendMessage:COMPUTEFUNCTIONPROGRESS withObject:self.delegate andUserInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, GRAPHANALYZEDONE, PROGRESSPROPERTY, nil]];
             }
         } else if (polar) {
             double min= [self.delegate valueForSettingTitle:@"Min θ"];
@@ -749,7 +829,8 @@
             double increment = [self.delegate valueForSettingTitle:@"θ Increment"];
             for (int n=1; n<=[self.brain usefulFunctions]; n++) {
                 [self.brain compute:n starting:min ending:max step:increment];
-                [ProgramBrain sendMessage:@"GraphAnalyzeDone"];
+                [ProgramBrain sendMessage:COMPUTEFUNCTIONPROGRESS withObject:GRAPHANALYZEDONE andUserInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, GRAPHANALYZEDONE, PROGRESSPROPERTY, nil]];
+                //[ProgramBrain sendMessage:@"GraphAnalyzeDone"];
             }
         }
     };
@@ -799,14 +880,17 @@
     [self.buttonScrollView flashScrollIndicators];
 }
 
-- (void)scrollBack {
-    CGRect rect = CGRectMake(self.buttonScrollView.bounds.size.width*0, 0, self.buttonScrollView.bounds.size.width, self.buttonScrollView.bounds.size.height);
+- (void)scrollToButtonView:(unsigned int)index {
+    CGRect rect = CGRectMake(self.buttonScrollView.bounds.size.width*(index-1), 0, self.buttonScrollView.bounds.size.width, self.buttonScrollView.bounds.size.height);
     [self.buttonScrollView scrollRectToVisible:rect animated:YES];
 }
 
+- (void)scrollBack {
+    [self scrollToButtonView:1];
+}
+
 - (void)performScroll {
-    CGRect rect = CGRectMake(self.buttonScrollView.bounds.size.width*1, 0, self.buttonScrollView.bounds.size.width, self.buttonScrollView.bounds.size.height);
-    [self.buttonScrollView scrollRectToVisible:rect animated:YES];
+    [self scrollToButtonView:2];
     [self performSelector:@selector(scrollBack) withObject:nil afterDelay:.5];
 }
 
@@ -821,6 +905,7 @@
 - (void)viewDidDisappear:(BOOL)animated
 {
     [self noBlinkingOrCursor];
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
     [super viewDidDisappear:animated];
 }
 
@@ -840,6 +925,10 @@
         [self.delegate dismissModalViewControllerAnimated:YES];
     } else if ([mode isEqualToString:@"2nd"]) {
         //sender.highlighted=YES;
+        int x = [self buttonScrollView].contentOffset.x;
+        if (x<100) {
+            [self scrollToButtonView:2];
+        }
         self.firstOperationLayoutShowing = !self.firstOperationLayoutShowing;
         [sender setTitle:@"1st" forState:UIControlStateNormal];
         /*for (CalculatorButtonsView  *buttonView in self.buttonScrollView.subviews) {
@@ -1086,7 +1175,7 @@
                     //[self blink];
                     //[ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%@→Ans", [ProgramBrain replacementForValue:answer delegate:self.delegate]] delegate:self.delegate];
                 }
-                [self sendMessage:[NSArray arrayWithObject:@"AllProcessesComplete"]];
+                [ProgramBrain sendMessage:GENERALPROCESSINFORMATION withObject:self.delegate andUserInfo:[NSDictionary dictionaryWithObjectsAndKeys:ALLDONE, GENERALINFO, nil]];
             }
         });
     });

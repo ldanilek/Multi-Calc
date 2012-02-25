@@ -24,7 +24,7 @@
     NumberValue angleCnumber;
     int possibleTriangles;
 }
-
+/*
 @property (retain) IBOutlet UITextField *input1;
 @property (retain) IBOutlet UITextField *input2;
 @property (retain) IBOutlet UITextField *input3;
@@ -57,7 +57,7 @@
 @property (retain) IBOutlet UILabel *outputTitle7;
 
 @property (retain, nonatomic) UIView *customView;
-
+*/
 @property (retain, nonatomic) NSMutableArray *inputs;
 @property (retain, nonatomic) NSMutableArray *outputs;
 @property (retain, nonatomic, readonly) NSString *formula;

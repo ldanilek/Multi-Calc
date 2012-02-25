@@ -7,10 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		9B01C68714F82604003497E7 /* default Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B01C68614F82604003497E7 /* default Icon.png */; };
+		9B01C68914F82607003497E7 /* RetinaIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B01C68814F82607003497E7 /* RetinaIcon.png */; };
 		9B06050F14D52AE000C00CF0 /* Logo.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B06050E14D52AE000C00CF0 /* Logo.png */; };
-		9B1777BB14F80EA900601B17 /* iPhoneOldIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B1777BA14F80EA900601B17 /* iPhoneOldIcon.png */; };
-		9B1777BD14F80F1300601B17 /* RetinaIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B1777BC14F80F1300601B17 /* RetinaIcon.png */; };
-		9B1777BF14F80F1700601B17 /* iPadIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B1777BE14F80F1700601B17 /* iPadIcon.png */; };
 		9B44A9CC14D09FC600FFBE6A /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */; };
 		9B44A9CF14D09FE100FFBE6A /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B44A9CE14D09FE100FFBE6A /* CoreData.framework */; };
 		9B58415A14F1E255004A487A /* RotatableTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B58415914F1E254004A487A /* RotatableTableViewController.m */; };
@@ -135,6 +134,7 @@
 		9BAA40A814F5A202007F4308 /* SecondBasicCalcIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA40A714F5A202007F4308 /* SecondBasicCalcIcon.png */; };
 		9BAA40AA14F5A308007F4308 /* AdvancedIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA40A914F5A308007F4308 /* AdvancedIcon.png */; };
 		9BAF761414D8FF5B00AFD82D /* VectorBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BAF761314D8FF5A00AFD82D /* VectorBrain.m */; };
+		9BCA0FCE14F81DC300AFC34A /* default Icon-72.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BCA0FCD14F81DC300AFC34A /* default Icon-72.png */; };
 		9BE7E0BE14D22ABD001A905D /* CalculatorViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9BE7E0BD14D22ABD001A905D /* CalculatorViewController.xib */; };
 		9BEF974914EB1CD300360B71 /* PlaneBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BEF974814EB1CD300360B71 /* PlaneBrain.m */; };
 		9BF7680A14F69D1100BBE242 /* SecondGrapherIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BF7680914F69D1000BBE242 /* SecondGrapherIcon.png */; };
@@ -151,10 +151,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		9B01C68614F82604003497E7 /* default Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "default Icon.png"; sourceTree = "<group>"; };
+		9B01C68814F82607003497E7 /* RetinaIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = RetinaIcon.png; sourceTree = "<group>"; };
 		9B06050E14D52AE000C00CF0 /* Logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Logo.png; sourceTree = "<group>"; };
-		9B1777BA14F80EA900601B17 /* iPhoneOldIcon.png */ = {isa = PBXFileReference; explicitFileType = image.png; path = iPhoneOldIcon.png; sourceTree = "<group>"; };
-		9B1777BC14F80F1300601B17 /* RetinaIcon.png */ = {isa = PBXFileReference; explicitFileType = image.png; path = RetinaIcon.png; sourceTree = "<group>"; };
-		9B1777BE14F80F1700601B17 /* iPadIcon.png */ = {isa = PBXFileReference; explicitFileType = image.png; path = iPadIcon.png; sourceTree = "<group>"; };
 		9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
 		9B44A9CE14D09FE100FFBE6A /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
 		9B48171F14DC812B0083770F /* ProgramBrainProtocol.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProgramBrainProtocol.h; sourceTree = "<group>"; };
@@ -339,6 +338,7 @@
 		9BAF761214D8FF5A00AFD82D /* VectorBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VectorBrain.h; sourceTree = "<group>"; };
 		9BAF761314D8FF5A00AFD82D /* VectorBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VectorBrain.m; sourceTree = "<group>"; };
 		9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MultiCalcProtocol.h; sourceTree = "<group>"; };
+		9BCA0FCD14F81DC300AFC34A /* default Icon-72.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "default Icon-72.png"; sourceTree = "<group>"; };
 		9BE7E0BD14D22ABD001A905D /* CalculatorViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CalculatorViewController.xib; sourceTree = "<group>"; };
 		9BEF974714EB1CD300360B71 /* PlaneBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PlaneBrain.h; sourceTree = "<group>"; };
 		9BEF974814EB1CD300360B71 /* PlaneBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PlaneBrain.m; sourceTree = "<group>"; };
@@ -371,16 +371,6 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		9B1777C014F8113600601B17 /* Resources */ = {
-			isa = PBXGroup;
-			children = (
-				9B1777BC14F80F1300601B17 /* RetinaIcon.png */,
-				9B1777BE14F80F1700601B17 /* iPadIcon.png */,
-				9B1777BA14F80EA900601B17 /* iPhoneOldIcon.png */,
-			);
-			name = Resources;
-			sourceTree = "<group>";
-		};
 		9B2AA7CD14D0A7EC00AC5675 /* Variables */ = {
 			isa = PBXGroup;
 			children = (
@@ -570,7 +560,9 @@
 		9B70354014CFDE1D000D5F41 = {
 			isa = PBXGroup;
 			children = (
-				9B1777C014F8113600601B17 /* Resources */,
+				9B01C68814F82607003497E7 /* RetinaIcon.png */,
+				9B01C68614F82604003497E7 /* default Icon.png */,
+				9BCA0FCD14F81DC300AFC34A /* default Icon-72.png */,
 				9BA026EE14E79F470009E17C /* Default@2x.png */,
 				9BA026EC14E799840009E17C /* Default-Portrait~ipad.png */,
 				9BA026DF14E797570009E17C /* Default.png */,
@@ -766,7 +758,7 @@
 		9B70354214CFDE1D000D5F41 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 0420;
+				LastUpgradeCheck = 0430;
 				ORGANIZATIONNAME = "Ship Shape";
 			};
 			buildConfigurationList = 9B70354514CFDE1D000D5F41 /* Build configuration list for PBXProject "Multi-Calc" */;
@@ -854,9 +846,9 @@
 				9BAA40A814F5A202007F4308 /* SecondBasicCalcIcon.png in Resources */,
 				9BAA40AA14F5A308007F4308 /* AdvancedIcon.png in Resources */,
 				9BF7680A14F69D1100BBE242 /* SecondGrapherIcon.png in Resources */,
-				9B1777BB14F80EA900601B17 /* iPhoneOldIcon.png in Resources */,
-				9B1777BD14F80F1300601B17 /* RetinaIcon.png in Resources */,
-				9B1777BF14F80F1700601B17 /* iPadIcon.png in Resources */,
+				9BCA0FCE14F81DC300AFC34A /* default Icon-72.png in Resources */,
+				9B01C68714F82604003497E7 /* default Icon.png in Resources */,
+				9B01C68914F82607003497E7 /* RetinaIcon.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1010,8 +1002,8 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
 				CLANG_ENABLE_OBJC_ARC = YES;
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COPY_PHASE_STRIP = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
@@ -1039,8 +1031,8 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
 				CLANG_ENABLE_OBJC_ARC = YES;
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COPY_PHASE_STRIP = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
@@ -1060,8 +1052,8 @@
 		9B70358214CFDE20000D5F41 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Multi-Calc/Multi-Calc-Prefix.pch";
 				INFOPLIST_FILE = "Multi-Calc/Multi-Calc-Info.plist";
@@ -1077,8 +1069,8 @@
 		9B70358314CFDE20000D5F41 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Multi-Calc/Multi-Calc-Prefix.pch";
 				INFOPLIST_FILE = "Multi-Calc/Multi-Calc-Info.plist";

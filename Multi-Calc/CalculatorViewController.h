@@ -17,6 +17,10 @@
 
 #define CURSOR @"|"
 
+#define ALLDONE @"All processes complete"
+#define GENERALPROCESSINFORMATION @"General progress information"
+#define GENERALINFO @"GeneralProgressinfo"
+
 @interface CalculatorViewController : UIViewController <UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate, UIAlertViewDelegate>
 {
     CalculatorBrain *brain;
@@ -33,8 +37,6 @@
 @property (weak, nonatomic) IBOutlet UILabel *explanationLabel;
 
 @property (weak, nonatomic) IBOutletCollection(UIButton) NSArray *buttonsAboveGraph;
-
-- (void)sendMessage:(NSArray *)message;
 
 @property (weak) IBOutlet UITableView *tablesView;
 @property (weak, nonatomic) IBOutlet UIProgressView *operationProgressBar;

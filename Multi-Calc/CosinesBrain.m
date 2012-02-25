@@ -427,7 +427,7 @@
     [outputs release];
     [super dealloc];*/
 }
-
+/*
 @synthesize customView;
 
 @synthesize input1, input2, input3, input4, input5, input6;
@@ -435,5 +435,5 @@
 
 @synthesize output1, output2, output3, output4, output5, output6, output7;
 @synthesize outputTitle1, outputTitle2, outputTitle3, outputTitle4, outputTitle5, outputTitle6, outputTitle7;
-
+*/
 @end

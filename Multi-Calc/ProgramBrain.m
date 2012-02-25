@@ -924,7 +924,7 @@
                 real=0;
             }
             return [NSString stringWithFormat:@"%g",real];
-        }
+        } 
     };
     if (number.unit==Radian) {
         if ([delegate valueForSettingTitle:@"Radians"]) {
@@ -938,6 +938,8 @@
         } else {
             return [NSString stringWithFormat:@"%@°", realimagDisplay(number.value, number.imaginaryPart)];
         }
+    } else if (number.unit==Dollars) {
+        return [NSString stringWithFormat:@"$%@", realimagDisplay(number.value,number.imaginaryPart)];
     }
     return realimagDisplay(number.value, number.imaginaryPart);
 }
@@ -1190,22 +1192,22 @@
     return nil;
 }
 
-+ (void)sendMessage:(NSString *)message
++ (void)sendMessage:(NSString *)message withObject:(id)object andUserInfo:(NSDictionary *)info
 {
-    NSLog(@"Send Message: %@", message);
-    [(MultiCalcAppDelegate *)[UIApplication sharedApplication].delegate sendMessage:message];
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [[NSNotificationCenter defaultCenter] postNotificationName:message object:object userInfo:info];
+    });
 }
 
 + (BOOL)stringIsntOperation:(NSString *)string
 {
-    BOOL returning=YES;
-    if ([string isEqualToString:@"^"]) returning = NO;
-    if ([string isEqualToString:@"*"]) returning = NO;
-    if ([string isEqualToString:@"/"]) returning = NO;
-    if ([string isEqualToString:@"+"]) returning = NO;
-    if ([string isEqualToString:@"-"]) returning = NO;
-    if (!string) returning=NO;
-    return returning;
+    if ([string isEqualToString:@"^"]) return NO;
+    if ([string isEqualToString:@"*"]) return NO;
+    if ([string isEqualToString:@"/"]) return NO;
+    if ([string isEqualToString:@"+"]) return NO;
+    if ([string isEqualToString:@"-"]) return NO;
+    if (!string)return NO;
+    return YES;
 }
 
 + (NSArray *)bad
@@ -1730,9 +1732,9 @@
         }
     }
     int totalHowMany = [ProgramBrain occurancesOfString:@"(" inString:input]+1;
-    [ProgramBrain sendMessage:[NSString stringWithFormat:@"AnalyzeInput Progress TotalProcessCount %d", totalHowMany]];
+    [ProgramBrain sendMessage:ANALYZEINPUTPROGRESS withObject:delegate andUserInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:totalHowMany], TOTAL, TOTAL, PROGRESSPROPERTY, nil]];
     for (int n=1; n<=howManyTimes; n++) {//10 times
-        [ProgramBrain sendMessage:[NSString stringWithFormat:@"AnalyzeInput Progress Starting Next"]];
+        [ProgramBrain sendMessage:ANALYZEINPUTPROGRESS withObject:delegate andUserInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, STARTINGNEXT, PROGRESSPROPERTY, nil]];
         if ([ProgramBrain string:input containsString:@")"]) {
             NSRange rangeOfEnd = [input rangeOfString:@")"];
             if (input.length>rangeOfEnd.location+1) {
@@ -2177,7 +2179,7 @@
         } else {
             return error(BlankInput);
         }
-        [ProgramBrain sendMessage:[NSString stringWithFormat:@"AnalyzeInput Progress Ending Next"]];
+        [ProgramBrain sendMessage:ANALYZEINPUTPROGRESS withObject:delegate andUserInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, ENDINGNEXT, PROGRESSPROPERTY, nil]];
     }
     NSLog(@"Evaluated %g", analyzedInput);
     return analyzedInput;
@@ -2230,7 +2232,7 @@
 }
 
 + (NumberValue)maybeAnalyzeInput:(NSString *)input  delegate:(id <ProgramBrainDelegateProtocol>)delegate{//saves lots of time
-    
+    if (!input.length) return error(BlankInput);
     NumberValue analyzed = value(0);
     double beginningOrEntireDouble = [input doubleValue];//2 for @"2" input or @"2-1" input
     NSString *beginningString=[NSString stringWithFormat:@"%g", beginningOrEntireDouble];

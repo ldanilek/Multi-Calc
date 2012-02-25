@@ -10,6 +10,7 @@
 #import "ProgramBrain.h"
 #import "MultiCalcProtocol.h"
 
+#define COMPUTEFUNCTIONPROGRESS @"Compute Function Progress"
 
 @interface CalculatorBrain : NSObject 
 

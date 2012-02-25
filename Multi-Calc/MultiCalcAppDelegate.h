@@ -16,12 +16,6 @@
 @interface MultiCalcAppDelegate : UIResponder <UIApplicationDelegate> {
     
 }
-
-
-- (void)sendMessage:(NSString *)message;
-
-
-
 @property (weak) UIViewController  <CalculatorViewControllerDelegate> *currentViewController;
 
 //@property (retain) CalculatorMenu *mainMenu;
