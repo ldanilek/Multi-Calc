@@ -294,7 +294,7 @@
     return string;
 }
 
-- (unsigned int)occurancesOfSubstring:(NSString *)substring {
+- (unsigned int)occurancesOfString:(NSString *)substring {
     NSArray *array = [self componentsSeparatedByString:substring];
     int count = array.count-1;
     return count;

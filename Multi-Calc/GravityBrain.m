@@ -21,7 +21,7 @@
 
 - (void)compute
 {
-    self.velocity = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate].value;
+    self.velocity = [[self.inputs objectAtIndex:0] maybeAnalyzeExpressionDelegate:self.delegate].value;
     angle = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:1] outputDefault:NO delegate:self.delegate].value;
     self.desiredHeight = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2]  delegate:self.delegate].value;
     self.desiredDistance = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3]  delegate:self.delegate].value;

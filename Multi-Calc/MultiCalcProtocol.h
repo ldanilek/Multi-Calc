@@ -194,6 +194,10 @@ static NumberValue Multiply(NumberValue num1, NumberValue num2) {
     return number;
 }
 
+static NumberValue AbsoluteValue(NumberValue number) {
+    return value(sqrt(number.imaginaryPart*number.imaginaryPart+number.value*number.value));
+}
+
 static NumberValue Divide(NumberValue num1, NumberValue num2) {
     NumberValue number=BasicOperation(num1, num2);
     NumberValue complexConjugate=num2;

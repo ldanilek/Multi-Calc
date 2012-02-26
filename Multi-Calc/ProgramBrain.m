@@ -293,8 +293,8 @@
     for (int n=0; n<letters.count; n++) {
         NSString *letter = [letters objectAtIndex:n];
         NSString *decodedLetter = letter;
-        if (![ProgramBrain string:letter containsString:@"*"]) {
-            if ([ProgramBrain string:clearText containsString:letter]) {
+        if (![letter containsString:@"*"]) {
+            if ([clearText containsString:letter]) {
                 int index = [[ProgramBrain value:letter convertBase:variation toBase:10] intValue];
                 decodedLetter = [NSString letter:index];
                 
@@ -384,7 +384,7 @@
     double inDecimal = 0;
     //!convert to Decimal
     double startingPlaceValue = 1;
-    if ([ProgramBrain string:value containsString:@"."]) {
+    if ([value containsString:@"."]) {
         int decimalPlaces = [value substringFromIndex:[value rangeOfString:@"."].location+1].length;
         startingPlaceValue = 1/pow(base, decimalPlaces);
         value = [value stringByReplacingOccurrencesOfString:@"." withString:@""];
@@ -448,10 +448,10 @@
 + (double)round:(double)toRound toDecimals:(int)decimalPlaces//!Does work with Scientific Notation! Not with imaginary!
 {
     NSString *string = [NSString stringWithFormat:@"%g", toRound];
-    if ([ProgramBrain string:string containsString:@"e"]) {//scientific notation
+    if ([string containsString:@"e"]) {//scientific notation
         return toRound;
     }
-    if ([ProgramBrain string:string containsString:@"."]) {
+    if ([string containsString:@"."]) {
         int index = [string rangeOfString:@"."].location+1;
         int indexOfEnd = index+decimalPlaces;
         if (indexOfEnd>string.length) indexOfEnd=string.length;
@@ -574,7 +574,7 @@
     return realimagDisplay(number.value, number.imaginaryPart);
     
 }
-/*
+
 + (NSString *)displayForValue:(NumberValue)number delegate:(id <ProgramBrainDelegateProtocol>)delegate {
     if (number.error==Overflow) {
         return OVERFLOWERROR;
@@ -859,13 +859,13 @@
     BOOL outputDegree = (outputShouldBeDefault&&inDegrees);
     if (outputDegree) return angleInDegrees;
     else return angleInRadians;
-}*/
+}
 
 + (double)analyzeFunctionAngle:(double)angle radians:(BOOL)radians
 {
     if (!radians) angle = angle*M_PI/180;
     return angle;
-}
+}*/
 
 + (void)sendMessage:(NSString *)message withObject:(id)object andUserInfo:(NSDictionary *)info
 {
@@ -1263,7 +1263,7 @@
         }
     }
     return analyzedInput;
-}*/
+}
 
 + (NumberValue)analyzeInput:(NSString *)input delegate:(id <ProgramBrainDelegateProtocol>)delegate
 {
@@ -1433,13 +1433,13 @@
                          if (numberInParenthesis.imaginaryPart) {
                              return error(ComplexError);
                          }
-                         numberInParenthesis=SquareRoot(numberInParenthesis);/*
+                         numberInParenthesis=SquareRoot(numberInParenthesis);
                          if (numberInParenthesis.value<0) {
                              numberInParenthesis.imaginaryPart = sqrt(-1*numberInParenthesis.value);
                              numberInParenthesis.value = 0;
                          } else {
                              numberInParenthesis.value = sqrt(numberInParenthesis.value);
-                         }*/
+                         }
                          input = [input stringByReplacingCharactersInRange:range4before withString:@""];
                          rangeOfParenthesis = NSMakeRange((rangeOfParenthesis.location-4), rangeOfParenthesis.length);
                      } else if ([beforeParenthesis4 isEqualToString:@"atan"]) {//input ratio output radian or degree, depending on setting
@@ -1648,7 +1648,7 @@
                              }
                          }
                      }
-                 }/*
+                 }
                  if (startLocation>=2 && !specialBeginning) {
                      NSRange range1before = NSMakeRange((startLocation-2), 1);
                      NSString *beforeParenthesis1 = [input substringWithRange:range1before];
@@ -1666,7 +1666,7 @@
                              rangeOfParenthesis=NSMakeRange(rangeOfParenthesis.location+1, rangeOfParenthesis.length);
                          }
                      }
-                 }*/
+                 }
                  NSString *toReplace = [ProgramBrain replacementForValue:numberInParenthesis delegate:delegate];
                  if (numberInParenthesis.value<0) toReplace = [@"@%!" stringByAppendingString:[toReplace deleteSubstring:@"-"]];
                  
@@ -1690,7 +1690,7 @@
                  if (onlyParenthesis) {
                      return numberInParenthesis;
                  }
-             } else if ([ProgramBrain string:input containsString:@"+"]/* && ![ProgramBrain string:input containsString:@"e+"]*/) {
+             } else if ([ProgramBrain string:input containsString:@"+"] && ![ProgramBrain string:input containsString:@"e+"]) {
                  
                  NSArray *partsToAdd = [input componentsSeparatedByString:@"+"];
                  
@@ -1807,9 +1807,9 @@
                  }
              }
             
-            /*if ([ProgramBrain string:input containsString:@""]) {
+            if ([ProgramBrain string:input containsString:@""]) {
              input = [input stringByReplacingOccurrencesOfString:@"<#replace#>" withString:@"<#with#>"];
-             }*/
+             }
         } else {
             return error(BlankInput);
         }
@@ -1956,7 +1956,7 @@
 {
     return floor(number);
 }
-
+*/
 
 
 @end

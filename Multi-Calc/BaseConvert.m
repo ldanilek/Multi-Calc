@@ -36,7 +36,7 @@
 
 - (void)compute
 {
-    self.decimal = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate].value;
+    self.decimal = [[self.inputs objectAtIndex:0] maybeAnalyzeExpressionDelegate:self.delegate].value;
     self.binary = [self.inputs objectAtIndex:1];
     self.hexadecimal = [self.inputs objectAtIndex:2];
     self.value = [self.inputs objectAtIndex:3];

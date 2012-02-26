@@ -26,5 +26,6 @@
 - (NumberValue)maybeAnalyzeExpressionDelegate:(id <ProgramBrainDelegateProtocol>)delegate;
 - (double)analyzeFunctionWithVariable:(NSString *)variable ofValue:(double)value radians:(BOOL)radians;
 - (NumberValue)analyzeExpressionDelegate:(id<ProgramBrainDelegateProtocol>)delegate;
+- (NumberValue)analyzeVariableSetterDelegate:(id<ProgramBrainDelegateProtocol>)delegate;
 
 @end
