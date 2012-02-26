@@ -11,6 +11,7 @@
 #define VARIABLE_PREFIX @"%"//replaces all instances of VARIABLE_PREFIX with @"%"
 #define CURSOR_BLINK_TIME .56
 #import "ProgramBrain.h"
+#import "NSString+ConvenienceString.h"
 
 #define GRAPHANALYZEDONE @"Graph Analyze Done"
 
@@ -588,24 +589,21 @@
 @synthesize type=_type;
 
 - (NSString *)analyzeFunctionInput:(NSString *)function {
-    
-    
-    NSString *final = [[[function stringByReplacingOccurrencesOfString:@"Y=" withString:@""] stringByReplacingOccurrencesOfString:@"X=" withString:@""] stringByReplacingOccurrencesOfString:@"r=" withString:@""];
+    NSString *final = [[[function deleteSubstring:@"Y="] deleteSubstring:@"X="] deleteSubstring:@"r="];
     if ([final isEqualToString:@""]) {
         return @"";
     }
-    final = [final stringByReplacingOccurrencesOfString:@" " withString:@""];
+    final = [final deleteSubstring:@" "];
     final = [final stringByReplacingOccurrencesOfString:@"²" withString:@"^2"];
-    while ([ProgramBrain occurancesOfString:@"(" inString:final]>[ProgramBrain occurancesOfString:@")" inString:final]) {
+    while ([final occurancesOfString:@"("]>[final occurancesOfString:@")"]) {
         final=[final stringByAppendingString:@")"];
     }
-    while ([ProgramBrain occurancesOfString:@"(" inString:final]<[ProgramBrain occurancesOfString:@")" inString:final]) {
+    while ([final occurancesOfString:@"("]<[final occurancesOfString:@")"]) {
         final=[@"(" stringByAppendingString:final];
     }
     
-    if ([_delegate valueForSettingTitle:@"Enable for Graph"]) {
+    if ([self.delegate valueForSettingTitle:@"Enable for Graph"]) {
         final = [final stringByReplacingOccurrencesOfString:@"sec" withString:@"QW"];
-        final = [final stringByReplacingOccurrencesOfString:@"asec" withString:@"[WQ"];
         final = [final stringByReplacingOccurrencesOfString:@"π" withString:@"pi"];
         final = [final stringByReplacingOccurrencesOfString:@"Φ" withString:@"phi"];
         BOOL should = [ProgramBrain containLetters:final];
@@ -616,31 +614,30 @@
         if ([_delegate valueForSettingTitle:@"Constants Enabled"]&&should) constants = [_delegate constants];
         if ([_delegate valueForSettingTitle:@"Secrets Enabled"]&&should) hiddenConstants = [_delegate hiddenConstants];
         for (NSString *variable in variables) {
-            if ([ProgramBrain string:final containsString:variable]) {
-                NSString *replacement = [NSString stringWithFormat:@"(%@)", [ProgramBrain replacementFor:[[variables objectForKey:variable] doubleValue]]];
+            if ([final containsString:variable]) {
+                NSString *replacement = [NSString stringWithFormat:@"(%@)", [NSString stringForDouble:[[variables objectForKey:variable] doubleValue]]];
                 final = [final stringByReplacingOccurrencesOfString:variable withString:replacement];
             }
         }
         
         for (NSString *hiddenConstant in hiddenConstants) {
-            if ([ProgramBrain string:final containsString:hiddenConstant]) {
-                NSString *replacement = [NSString stringWithFormat:@"(%@)", [ProgramBrain replacementFor:[[hiddenConstants objectForKey:hiddenConstant] doubleValue]]];
+            if ([final containsString:hiddenConstant]) {
+                NSString *replacement = [NSString stringWithFormat:@"(%@)", [NSString stringForDouble:[[hiddenConstants objectForKey:hiddenConstant] doubleValue]]];
                 final = [final stringByReplacingOccurrencesOfString:hiddenConstant withString:replacement];
             }
         }
         
         for (NSString *constant in constants) {
-            if ([ProgramBrain string:final containsString:constant]&&![constant isEqual:@"e"]) {
-                NSString *replacement = [NSString stringWithFormat:@"(%@)", [ProgramBrain replacementFor:[[constants objectForKey:constant] doubleValue]]];
+            if ([final containsString:constant]&&![constant isEqual:@"e"]) {
+                NSString *replacement = [NSString stringWithFormat:@"(%@)", [NSString stringForDouble:[[constants objectForKey:constant] doubleValue]]];
                 final = [final stringByReplacingOccurrencesOfString:constant withString:replacement];
             }
         }
         
-        if ([ProgramBrain string:final containsString:@"e"]) {
+        if ([final containsString:@"e"]) {
             final = [final stringByReplacingOccurrencesOfString:@"e" withString:[NSString stringWithFormat:@"(%g)", [[constants objectForKey:@"e"] doubleValue]]];
         }
         final = [final stringByReplacingOccurrencesOfString:@"QW" withString:@"sec"];
-        final = [final stringByReplacingOccurrencesOfString:@"[WQ" withString:@"asec"];
     }
     
     final = [final stringByReplacingOccurrencesOfString:@"*-" withString:@"*@%!"];

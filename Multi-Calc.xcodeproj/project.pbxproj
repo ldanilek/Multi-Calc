@@ -135,6 +135,8 @@
 		9BAA40AA14F5A308007F4308 /* AdvancedIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA40A914F5A308007F4308 /* AdvancedIcon.png */; };
 		9BAF761414D8FF5B00AFD82D /* VectorBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BAF761314D8FF5A00AFD82D /* VectorBrain.m */; };
 		9BCA0FCE14F81DC300AFC34A /* default Icon-72.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BCA0FCD14F81DC300AFC34A /* default Icon-72.png */; };
+		9BE2314E14F97B98007B0465 /* NSString+ConvenienceString.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BE2314D14F97B98007B0465 /* NSString+ConvenienceString.m */; };
+		9BE2315114F9D658007B0465 /* NSString+MathematicAnalyzation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BE2315014F9D658007B0465 /* NSString+MathematicAnalyzation.m */; };
 		9BE7E0BE14D22ABD001A905D /* CalculatorViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9BE7E0BD14D22ABD001A905D /* CalculatorViewController.xib */; };
 		9BEF974914EB1CD300360B71 /* PlaneBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BEF974814EB1CD300360B71 /* PlaneBrain.m */; };
 		9BF7680A14F69D1100BBE242 /* SecondGrapherIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BF7680914F69D1000BBE242 /* SecondGrapherIcon.png */; };
@@ -339,6 +341,10 @@
 		9BAF761314D8FF5A00AFD82D /* VectorBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VectorBrain.m; sourceTree = "<group>"; };
 		9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MultiCalcProtocol.h; sourceTree = "<group>"; };
 		9BCA0FCD14F81DC300AFC34A /* default Icon-72.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "default Icon-72.png"; sourceTree = "<group>"; };
+		9BE2314C14F97B98007B0465 /* NSString+ConvenienceString.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSString+ConvenienceString.h"; sourceTree = "<group>"; };
+		9BE2314D14F97B98007B0465 /* NSString+ConvenienceString.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSString+ConvenienceString.m"; sourceTree = "<group>"; };
+		9BE2314F14F9D658007B0465 /* NSString+MathematicAnalyzation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSString+MathematicAnalyzation.h"; sourceTree = "<group>"; };
+		9BE2315014F9D658007B0465 /* NSString+MathematicAnalyzation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSString+MathematicAnalyzation.m"; sourceTree = "<group>"; };
 		9BE7E0BD14D22ABD001A905D /* CalculatorViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CalculatorViewController.xib; sourceTree = "<group>"; };
 		9BEF974714EB1CD300360B71 /* PlaneBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PlaneBrain.h; sourceTree = "<group>"; };
 		9BEF974814EB1CD300360B71 /* PlaneBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PlaneBrain.m; sourceTree = "<group>"; };
@@ -607,6 +613,10 @@
 				9B70356814CFDE1F000D5F41 /* MultiCalcViewController.m */,
 				9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */,
 				9BA6B2BE14E20E50005C7B2F /* Todo.html */,
+				9BE2314C14F97B98007B0465 /* NSString+ConvenienceString.h */,
+				9BE2314D14F97B98007B0465 /* NSString+ConvenienceString.m */,
+				9BE2314F14F9D658007B0465 /* NSString+MathematicAnalyzation.h */,
+				9BE2315014F9D658007B0465 /* NSString+MathematicAnalyzation.m */,
 				9BA66E6614DF332A00FF8122 /* Reference */,
 				9B44A9D214D0A43800FFBE6A /* Menu */,
 				9B2AA7D314D0AB2300AC5675 /* Program */,
@@ -939,6 +949,8 @@
 				9BA6B2B514E0F288005C7B2F /* WebViewController.m in Sources */,
 				9BEF974914EB1CD300360B71 /* PlaneBrain.m in Sources */,
 				9B58415A14F1E255004A487A /* RotatableTableViewController.m in Sources */,
+				9BE2314E14F97B98007B0465 /* NSString+ConvenienceString.m in Sources */,
+				9BE2315114F9D658007B0465 /* NSString+MathematicAnalyzation.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

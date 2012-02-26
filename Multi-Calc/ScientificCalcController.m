@@ -22,7 +22,7 @@
 - (void)blinkCursor
 {
     [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(blinkCursor) object:nil];
-    BOOL cursorOnScreen = [ProgramBrain string:self.display1.text containsString:@"|"];
+    BOOL cursorOnScreen = [self.display1.text containsString:@"|"];
     if (self.shouldBlinkCursor && !cursorOnScreen) {
         [self addToDisplayCharacter:@"|"];
     } else {

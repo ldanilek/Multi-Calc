@@ -888,7 +888,7 @@
     }
     if (firstrandom<PROBABILITY_RANDOM_VARIABLES) {
         for (int n=0; n<[ProgramBrain randomBetweenMin:5 andMax:60]; n++) {
-            [self setVariable:[ProgramBrain randomString] toValue:value([ProgramBrain randomBetweenMin:MIN_RANDOM_VARIABLE andMax:MAX_RANDOM_VARIABLE])];
+            [self setVariable:[NSString randomString] toValue:value([ProgramBrain randomBetweenMin:MIN_RANDOM_VARIABLE andMax:MAX_RANDOM_VARIABLE])];
         }
     }
 }

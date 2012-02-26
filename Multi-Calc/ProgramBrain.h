@@ -8,31 +8,11 @@
 
 #import <Foundation/Foundation.h>
 #import "MultiCalcProtocol.h"
+#import "NSString+ConvenienceString.h"
 
-#define ANALYZEINPUTPROGRESS @"AnalyzeInputProgress"
-#define TOTAL @"TotalProgressCount"
-#define STARTINGNEXT @"Starting Next"
-#define PROGRESSION @"Progression"
-#define PROGRESSPROPERTY @"Progress Property"
-#define ENDINGNEXT @"Ending Next"
 
-typedef struct {
-    NumberValue deltaX;
-    NumberValue deltaY;
-    NumberValue deltaZ;
-} Vector;
 
-static Vector VectorWithComponents(NumberValue deltax, NumberValue deltay, NumberValue deltaz) {
-    Vector vect;
-    vect.deltaX=deltax;
-    vect.deltaY=deltay;
-    vect.deltaZ=deltaz;
-    return vect;
-}
 
-static BOOL GoodVector(Vector vect) {
-    return GoodValue(vect.deltaX)&&GoodValue(vect.deltaY)&&GoodValue(vect.deltaZ);
-}
 
 static NumberValue DotProduct(Vector u, Vector v) {
     return Add(Add(Multiply(u.deltaX,v.deltaX),Multiply(u.deltaY,v.deltaY)),Multiply(u.deltaZ,v.deltaZ));
@@ -84,21 +64,16 @@ typedef enum{
 + (NSString *)replacementFor:(double)toReplace;
 + (BOOL)containLetters:(NSString *)input;
 + (double)analyzeFunction:(NSString *)input radians:(BOOL)radians;
-+ (int)occurancesOfString:(NSString *)subString inString:(NSString *)superString;
 + (NSString *)decodeCode:(NSString *)code withCodeType:(CodeType)type variation:(int)variation;
 + (NSString *)codeClearText:(NSString *)clearText withCodeType:(CodeType)type variation:(int)variation;
-+ (NSString *)letter:(int)letterIndex;
-+ (NSString *)randomString;
+
 + (BOOL)isOdd:(double)integer;
 + (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polar;
 + (int)factorial:(int)factorial;
 + (void)sendMessage:(NSString *)message withObject:(id)object andUserInfo:(NSDictionary *)info;
 + (BOOL)justDouble:(NSString *)string;
-//+ (double(^)(double x))analyzeExpression:(NSString *)expression;//uses blocks heavily
 + (NumberValue)numberAbsoluteValue:(NumberValue)number;
 + (double)analyzeFunction:(NSString *)function withVariable:(NSString *)variable ofValue:(double)value radians:(BOOL)radians;
-+ (NSString *)letterBefore:(NSString *)sub inString:(NSString *)superString;
-+ (BOOL)stringIsntOperation:(NSString *)string;
 + (NumberValue)analyzeVariableSetter:(NSString *)setter delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 //+ (double)analyzePossibleEquation:(NSString *)equation;
 + (NumberValue)maybeAnalyzeInput:(NSString *)input delegate:(id <ProgramBrainDelegateProtocol>)delegate;
@@ -111,7 +86,6 @@ typedef enum{
 + (NumberValue)analyzeAngle:(NSString *)angleString outputDefault:(BOOL)outputShouldBeDefault delegate:(id <ProgramBrainDelegateProtocol>)delegate;//returns radians, default input degrees
 + (double)analyzeFunctionAngle:(double)angle radians:(BOOL)radians;//returns radians
 + (NumberValue)analyzeConvert:(NSString *)convertString delegate:(id <ProgramBrainDelegateProtocol>)delegate;
-+ (BOOL)string:(NSString *)superString containsString:(NSString *)subString;
 + (NSMutableArray *)factor:(int)multiple;
 + (NSMutableArray *)commonFactorsOf:(int)one andOf:(int)two;
 + (NSString *)phantomMultiplicationOf:(NSString *)subString inString:(NSString *)superString;

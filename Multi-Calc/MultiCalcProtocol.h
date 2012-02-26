@@ -15,6 +15,13 @@
 #define DOMAINERROR @"Domain Error"
 #define INVALIDINPUT @"Invalid Input"
 
+#define ANALYZEINPUTPROGRESS @"AnalyzeInputProgress"
+#define TOTAL @"TotalProgressCount"
+#define STARTINGNEXT @"Starting Next"
+#define PROGRESSION @"Progression"
+#define PROGRESSPROPERTY @"Progress Property"
+#define ENDINGNEXT @"Ending Next"
+
 #define THETA @"θ"
 
 #define NIL_VALUE 12374218.75
@@ -118,6 +125,25 @@ static ThreeD ThreeDCoordinate(NumberValue x, NumberValue y, NumberValue z) {
     coord.y=y;
     coord.z=z;
     return coord;
+}
+
+
+typedef struct {
+    NumberValue deltaX;
+    NumberValue deltaY;
+    NumberValue deltaZ;
+} Vector;
+
+static Vector VectorWithComponents(NumberValue deltax, NumberValue deltay, NumberValue deltaz) {
+    Vector vect;
+    vect.deltaX=deltax;
+    vect.deltaY=deltay;
+    vect.deltaZ=deltaz;
+    return vect;
+}
+
+static BOOL GoodVector(Vector vect) {
+    return GoodValue(vect.deltaX)&&GoodValue(vect.deltaY)&&GoodValue(vect.deltaZ);
 }
 
 typedef struct {
