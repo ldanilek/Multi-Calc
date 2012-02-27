@@ -55,48 +55,18 @@ typedef enum{
 
 - (void)totalProcessCount:(int)processes;
 - (void)startingProcess:(int)processNumber;
-//+ (NSString *)replacementForValue:(NumberValue)number delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 + (NumberValue)angleBetweenVector1:(Vector)vector1 andVector:(Vector)vector2;
 + (Vector)sumOfVector1:(Vector)vector1 andVector2:(Vector)vector2;
-//+ (NSString *)displayOfVector:(Vector)vector delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 + (NumberValue)magnitudeOfVector:(Vector)vector;
-//+ (NSString *)displayForValue:(NumberValue)number delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 + (NumberValue)directionOfVector:(Vector)vector;
-//+ (Vector)analyzeVector:(NSString *)vector delegate:(id <ProgramBrainDelegateProtocol>)delegate;
-//+ (ThreeD)analyzeCoordinate:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate;
-//+ (double)maybeAnalyzeFunction:(NSString *)input radians:(BOOL)radians;
-//+ (NSString *)replacementFor:(double)toReplace;
-//+ (BOOL)containLetters:(NSString *)input;
-//+ (double)analyzeFunction:(NSString *)input radians:(BOOL)radians;
 + (NSString *)decodeCode:(NSString *)code withCodeType:(CodeType)type variation:(int)variation;
 + (NSString *)codeClearText:(NSString *)clearText withCodeType:(CodeType)type variation:(int)variation;
 + (BOOL)isOdd:(double)integer;
-//+ (BOOL)isOdd:(double)integer;
 + (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polar;
-//+ (int)factorial:(int)factorial;
-//+ (BOOL)justDouble:(NSString *)string;
-//+ (NumberValue)numberAbsoluteValue:(NumberValue)number;
-//+ (double)analyzeFunction:(NSString *)function withVariable:(NSString *)variable ofValue:(double)value radians:(BOOL)radians;
-//+ (NumberValue)analyzeVariableSetter:(NSString *)setter delegate:(id <ProgramBrainDelegateProtocol>)delegate;
-//+ (double)analyzePossibleEquation:(NSString *)equation;
-//+ (NumberValue)maybeAnalyzeInput:(NSString *)input delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 + (double)round:(double)toRound toDecimals:(int)decimalPlaces;
-//+ (NumberValue)analyzeCoordinateX:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate;
-//+ (NumberValue)analyzeCoordinateY:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate;
-//+ (NumberValue)analyzeCoordinateZ:(NSString *)coordinate delegate:(id <ProgramBrainDelegateProtocol>)delegate;
-//+ (NSString *)analyzeOutput:(double)output;
-//+ (NumberValue)analyzeInput:(NSString *)input delegate:(id <ProgramBrainDelegateProtocol>)delegate;
-//+ (NumberValue)analyzeAngle:(NSString *)angleString outputDefault:(BOOL)outputShouldBeDefault delegate:(id <ProgramBrainDelegateProtocol>)delegate;//returns radians, default input degrees
-//+ (double)analyzeFunctionAngle:(double)angle radians:(BOOL)radians;//returns radians
-//+ (NumberValue)analyzeConvert:(NSString *)convertString delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 + (NSMutableArray *)factor:(int)multiple;
 + (NSMutableArray *)commonFactorsOf:(int)one andOf:(int)two;
-//+ (NSString *)phantomMultiplicationOf:(NSString *)subString inString:(NSString *)superString;
 + (int)randomBetweenMin:(int)min andMax:(int)max;
-//+ (NSString *)enumerateThroughAlphabetWithBlock:(BOOL (^)(NSString *character))block;
-//+ (BOOL)isPoint:(CGPoint)unknownPoint withinRadius:(double)radius ofPoint:(CGPoint)center;
 + (NSString *)value:(NSString *)value convertBase:(int)base toBase:(int)newBase;
-//+ (double)absoluteValue:(double)number;
-//+ (double)leastInteger:(double)number;
 
 @end
