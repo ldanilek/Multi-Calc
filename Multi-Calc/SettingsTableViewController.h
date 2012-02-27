@@ -18,8 +18,8 @@
 
 @interface SettingsTableViewController : UITableViewController //<UISplitViewControllerDelegate>
 
-@property (assign) id <ProgramBrainDelegateProtocol> delegate;
-@property (assign) UIViewController *returnTo;
+@property (weak) id <MathematicAnalyzationDelegate> delegate;
+@property (weak) UIViewController *returnTo;
 - (IBAction)help;
 
 @end

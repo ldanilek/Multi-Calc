@@ -38,12 +38,12 @@
 
 - (void)compute
 {
-    vector1 = [[self class] analyzeVector:[self.inputs objectAtIndex:0] delegate:self.delegate];
-    vector2 = [[self class] analyzeVector:[self.inputs objectAtIndex:1] delegate:self.delegate];
-    point1 = [[self class] analyzeCoordinate:[self.inputs objectAtIndex:2] delegate:self.delegate];
-    point2 = [[self class] analyzeCoordinate:[self.inputs objectAtIndex:3] delegate:self.delegate];
-    magnitude = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate];
-    direction = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:5] outputDefault:NO delegate:self.delegate];
+    vector1 = [[self.inputs objectAtIndex:0] analyzeVectorDelegate:self.delegate];
+    vector2 = [[self.inputs objectAtIndex:1] analyzeVectorDelegate:self.delegate];
+    point1 = [[self.inputs objectAtIndex:2] analyzePointDelegate:self.delegate];
+    point2 = [[self.inputs objectAtIndex:3] analyzePointDelegate:self.delegate];
+    magnitude = [[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate];
+    direction = [[self.inputs objectAtIndex:5] analyzeAngleOutputDefault:NO delegate:self.delegate];
     direction.unit=Degree;
     if ([self.delegate valueForSettingTitle:@"Radian"]) {
         direction.unit=Radian;
@@ -75,14 +75,14 @@
         dot = DotProduct(vector1, vector2);
         angleBetween = [self.class angleBetweenVector1:vector1 andVector:vector2];
     }
-    NSString *vectorString=[self.class displayOfVector:answerVector delegate:self.delegate];
-    NSString *crossString=[self.class displayOfVector:cross delegate:self.delegate];
+    NSString *vectorString=[NSString displayOfVector:answerVector delegate:self.delegate];
+    NSString *crossString=[NSString displayOfVector:cross delegate:self.delegate];
     [_outputs replaceObjectAtIndex:0 withObject:vectorString];
-    [_outputs replaceObjectAtIndex:1 withObject:[self.class displayForValue:directionAnswer delegate:self.delegate]];
-    [_outputs replaceObjectAtIndex:2 withObject:[self.class displayForValue:magnitude delegate:self.delegate]];
-    [_outputs replaceObjectAtIndex:3 withObject:[self.class displayForValue:angleBetween delegate:self.delegate]];
+    [_outputs replaceObjectAtIndex:1 withObject:[NSString  displayOfValue:directionAnswer delegate:self.delegate]];
+    [_outputs replaceObjectAtIndex:2 withObject:[NSString  displayOfValue:magnitude delegate:self.delegate]];
+    [_outputs replaceObjectAtIndex:3 withObject:[NSString  displayOfValue:angleBetween delegate:self.delegate]];
     [_outputs replaceObjectAtIndex:4 withObject:crossString];
-    [_outputs replaceObjectAtIndex:5 withObject:[self.class displayForValue:dot delegate:self.delegate]];
+    [_outputs replaceObjectAtIndex:5 withObject:[NSString  displayOfValue:dot delegate:self.delegate]];
     _formula=[NSString stringWithFormat:@"Vector:%@\nCross Product:%@", vectorString, crossString];
 }
 

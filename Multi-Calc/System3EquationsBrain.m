@@ -41,18 +41,18 @@
 
 - (void)compute
 {
-    self.a = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate].value;
-    self.b = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate].value;
-    self.c = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate].value;
-    self.d = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3] delegate:self.delegate].value;
-    self.e = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate].value;
-    self.f = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5] delegate:self.delegate].value;
-    self.g = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:6] delegate:self.delegate].value;
-    self.h = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:7] delegate:self.delegate].value;
-    self.i = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:8] delegate:self.delegate].value;
-    self.j = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:9] delegate:self.delegate].value;
-    self.k = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:10] delegate:self.delegate].value;
-    self.l = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:11] delegate:self.delegate].value;
+    self.a = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
+    self.b = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate].value;
+    self.c = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate].value;
+    self.d = [[self.inputs objectAtIndex:3] analyzeExpressionDelegate:self.delegate].value;
+    self.e = [[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate].value;
+    self.f = [[self.inputs objectAtIndex:5] analyzeExpressionDelegate:self.delegate].value;
+    self.g = [[self.inputs objectAtIndex:6] analyzeExpressionDelegate:self.delegate].value;
+    self.h = [[self.inputs objectAtIndex:7] analyzeExpressionDelegate:self.delegate].value;
+    self.i = [[self.inputs objectAtIndex:8] analyzeExpressionDelegate:self.delegate].value;
+    self.j = [[self.inputs objectAtIndex:9] analyzeExpressionDelegate:self.delegate].value;
+    self.k = [[self.inputs objectAtIndex:10] analyzeExpressionDelegate:self.delegate].value;
+    self.l = [[self.inputs objectAtIndex:11] analyzeExpressionDelegate:self.delegate].value;
     if ((a==NIL_VALUE)||(b==NIL_VALUE)||(c==NIL_VALUE)||(d==NIL_VALUE)||(e==NIL_VALUE)||(f==NIL_VALUE)||(g==NIL_VALUE)||(h==NIL_VALUE)||(i==NIL_VALUE)||(j==NIL_VALUE)||(k==NIL_VALUE)||(l==NIL_VALUE)) {
         [self setOutputsToNil];
         return;
@@ -83,7 +83,7 @@
     y=h;
     z=l;
     
-    [self.outputs replaceObjectAtIndex:0 withObject:[ProgramBrain analyzeOutput:self.x]];
+    [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", self.x]];
     [self.outputs replaceObjectAtIndex:1 withObject:[NSString stringWithFormat:@"%g", self.y]];
     [self.outputs replaceObjectAtIndex:2 withObject:[NSString stringWithFormat:@"%g", self.z]];
 }

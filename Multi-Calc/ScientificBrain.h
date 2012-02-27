@@ -8,11 +8,10 @@
 
 #import <Foundation/Foundation.h>
 #import "MultiCalcProtocol.h"
-#import "ProgramBrain.h"
 
 @interface ScientificBrain : NSObject
 
-@property (weak) id <ProgramBrainDelegateProtocol> computeDelegate;
+@property (weak) id <MathematicAnalyzationDelegate> computeDelegate;
 @property NumberValue operand;
 - (NumberValue)computeExpression:(NSString *)expression;
 @property int nestedParenthesis;

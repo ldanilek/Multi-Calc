@@ -62,13 +62,13 @@
 
 - (void)compute
 {
-    self.second = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate].value;
-    self.minute = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate].value;
-    self.hour = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate].value;
-    self.day = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3] delegate:self.delegate].value;
-    self.week = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate].value;
-    self.month = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5] delegate:self.delegate].value;
-    self.year = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:6] delegate:self.delegate].value;
+    self.second = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
+    self.minute = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate].value;
+    self.hour = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate].value;
+    self.day = [[self.inputs objectAtIndex:3] analyzeExpressionDelegate:self.delegate].value;
+    self.week = [[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate].value;
+    self.month = [[self.inputs objectAtIndex:5] analyzeExpressionDelegate:self.delegate].value;
+    self.year = [[self.inputs objectAtIndex:6] analyzeExpressionDelegate:self.delegate].value;
     
     if ((second==NIL_VALUE)||(minute==NIL_VALUE)||(hour==NIL_VALUE)||(day==NIL_VALUE)||(week==NIL_VALUE)||(month==NIL_VALUE)||(year==NIL_VALUE)) {
         [self setOutputsToNil];

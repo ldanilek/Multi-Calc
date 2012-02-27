@@ -7,6 +7,9 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "NSString+ConvenienceString.h"
+
+#pragma mark Utility methods
 
 #define DIVIDEBYZEROERROR @"Divide By Zero"
 #define BLANKINPUTERROR @"No Input"
@@ -27,7 +30,6 @@
 #define NIL_VALUE 12374218.75
 
 @class Setting;
-@protocol ProgramBrainDelegateProtocol;
 
 typedef enum {
     YesNO,
@@ -84,6 +86,20 @@ static NumberValue error(ErrorType error) {
     }
     number.error=error;
     return number;
+}
+
+static double Round(double number, int decimals) {
+    NSString *string = [NSString stringWithFormat:@"%g", number];
+    if ([string containsString:@"e"]) {//scientific notation
+        return number;
+    }
+    if ([string containsString:@"."]) {
+        int index = [string rangeOfString:@"."].location+1;
+        int indexOfEnd = index+decimals;
+        if (indexOfEnd>string.length) indexOfEnd=string.length;
+        string = [string substringToIndex:indexOfEnd];
+    }
+    return [string doubleValue];
 }
 
 static BOOL GoodValue(NumberValue value) {
@@ -305,7 +321,7 @@ static BOOL nonBlankGoodCoordinate(ThreeD coord) {
 
 @end
  */
-
+#pragma mark Protocols
 @protocol CalculatorAppDelegate;
 @protocol MenuProtocol;
 
@@ -346,7 +362,7 @@ typedef enum {
 @property (nonatomic) GraphingCalculatorType type;
 
 @end
-
+@protocol MathematicAnalyzationDelegate;
 @protocol GraphEquationsDelegate <NSObject>
 
 - (double)function:(int)function forX:(double)x;
@@ -356,7 +372,7 @@ typedef enum {
 @property (retain, nonatomic) NSMutableArray *functionValues;//only function, not para or polar
 @property (retain, nonatomic) NSMutableArray *polarValues;
 - (void)functionIsMissing:(int)function xValue:(double)x;
-@property (weak) id <ProgramBrainDelegateProtocol> delegate;
+@property (weak) id <MathematicAnalyzationDelegate> delegate;
 
 @end
 
@@ -381,7 +397,7 @@ typedef enum {
 
 @end
 
-@protocol ProgramBrainDelegateProtocol <NSObject>
+@protocol MathematicAnalyzationDelegate <NSObject>
 
 @property (weak, nonatomic) id <CalculatorAppDelegate> delegate;
 - (void)setVariable:(NSString *)variable toValue:(NumberValue)value;

@@ -111,12 +111,12 @@
     total/=PROCESS_SPEED;
     double number = 0;
     //NSString *message = [NSString stringWithFormat:@"ComputeFunction GraphValues TotalProcessCount %g", total];
-    [ProgramBrain sendMessage:COMPUTEFUNCTIONPROGRESS withObject:self.delegate andUserInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:total], TOTAL, TOTAL, PROGRESSPROPERTY, nil]];
+    [[NSNotificationCenter defaultCenter] postNotificationName:COMPUTEFUNCTIONPROGRESS object:self userInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:total], TOTAL, TOTAL, PROGRESSPROPERTY, nil]];
     //[ProgramBrain sendMessage:message];
     for (double x=min; x<=(max+tStep); x+=tStep) {
         double divided = number/PROCESS_SPEED;
         if (divided==floor(divided)){
-            [ProgramBrain sendMessage:COMPUTEFUNCTIONPROGRESS withObject:self.delegate andUserInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, STARTINGNEXT, PROGRESSPROPERTY, nil]];
+            [[NSNotificationCenter defaultCenter] postNotificationName:COMPUTEFUNCTIONPROGRESS object:self userInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, STARTINGNEXT, PROGRESSPROPERTY, nil]];
         }
         double newValue = [self function:parametric forX:x];
         [functionToAddTo addObject:[NSNumber numberWithDouble:newValue]];
@@ -133,11 +133,11 @@
     double number = 0;
     //NSString *message = [NSString stringWithFormat:@"ComputeFunction GraphValues TotalProcessCount %g", total];
     //[ProgramBrain sendMessage:message];
-    [ProgramBrain sendMessage:COMPUTEFUNCTIONPROGRESS withObject:self.delegate andUserInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:total], TOTAL, TOTAL, PROGRESSPROPERTY, nil]];
+    [[NSNotificationCenter defaultCenter] postNotificationName:COMPUTEFUNCTIONPROGRESS object:self userInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:total], TOTAL, TOTAL, PROGRESSPROPERTY, nil]];
     for (double x=min; x<=(max+thetaStep); x+=thetaStep) {
         double divided = number/PROCESS_SPEED;
         if (divided==floor(divided)){
-            [ProgramBrain sendMessage:COMPUTEFUNCTIONPROGRESS withObject:self.delegate andUserInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, STARTINGNEXT, PROGRESSPROPERTY, nil]];
+            [[NSNotificationCenter defaultCenter] postNotificationName:COMPUTEFUNCTIONPROGRESS object:self userInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, STARTINGNEXT, PROGRESSPROPERTY, nil]];
             //[ProgramBrain sendMessage:[NSString stringWithFormat:@"ComputeFunction GraphValues Starting Next"]];
         }
         double newValue = [self function:polar forX:x];
@@ -169,11 +169,11 @@
     double number = 0;
     //NSString *message = [NSString stringWithFormat:@"ComputeFunction GraphValues TotalProcessCount %g", total];
     //[ProgramBrain sendMessage:message];
-    [ProgramBrain sendMessage:COMPUTEFUNCTIONPROGRESS withObject:self.delegate andUserInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:total], TOTAL, TOTAL, PROGRESSPROPERTY, nil]];
+    [[NSNotificationCenter defaultCenter] postNotificationName:COMPUTEFUNCTIONPROGRESS object:self userInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:total], TOTAL, TOTAL, PROGRESSPROPERTY, nil]];
     for (double x=min; x<=(max+xStep); x+=xStep) {
         double divided = number/PROCESS_SPEED;
         if (divided==floor(divided)){
-            [ProgramBrain sendMessage:COMPUTEFUNCTIONPROGRESS withObject:self.delegate andUserInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, STARTINGNEXT, PROGRESSPROPERTY, nil]];
+            [[NSNotificationCenter defaultCenter] postNotificationName:COMPUTEFUNCTIONPROGRESS object:self userInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, STARTINGNEXT, PROGRESSPROPERTY, nil]];
             //[ProgramBrain sendMessage:[NSString stringWithFormat:@"ComputeFunction GraphValues Starting Next"]];
         }
         double newValue = [self function:function forX:x];
@@ -197,7 +197,7 @@
 {
     NSString *functionString = [self.functions objectAtIndex:(function-1)];
     if ([functionString isEqualToString:@""]) return NIL_VALUE;
-    return [ProgramBrain analyzeFunction:functionString withVariable:self.variableName ofValue:x radians:_radians];
+    return [functionString analyzeFunctionWithVariable:self.variableName ofValue:x radians:_radians];
 }
 
 - (void)deleteCharacter:(NSString *)character
@@ -220,12 +220,10 @@
         nestedParenthesis++;
     }
     if (self.selectorToCallOnEnter == @selector(maybeAnalyzeInput:)) {
-        self.operand = [ProgramBrain maybeAnalyzeInput:expression delegate:self.delegate];
+        self.operand = [expression analyzeExpressionDelegate:self.delegate];
     }
     return operand;
 }
-
-
 
 - (void)dealloc
 {

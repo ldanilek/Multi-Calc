@@ -13,7 +13,7 @@
 
 @synthesize inputs=_inputs;
 @synthesize outputs=_outputs;
-
+/*
 - (NSString *)pointForString:(NSString *)point {
     NumberValue x=[ProgramBrain analyzeCoordinateX:point delegate:self.delegate];
     NumberValue y=[ProgramBrain analyzeCoordinateY:point delegate:self.delegate];
@@ -22,16 +22,12 @@
     }
     return [NSString stringWithFormat:@"%g,%g",x.value,y.value];
 }
-
+*/
 - (void)compute
 {
     points=[[NSMutableArray alloc] initWithCapacity:20];
     perimeter=value(0);
     area=value(0);
-    for (NSString *input in self.inputs) {
-        NSString *point = [self pointForString:input];
-        if (point)[points addObject:point];
-    }
     //add programming stuff
     double (^determinant)(Matrix22) = ^(Matrix22 matrix) {
         return (matrix.topLeft*matrix.bottomRight-matrix.topRight*matrix.bottomLeft);
@@ -44,9 +40,6 @@
         matrix.bottomRight=second.y;
         return matrix;
     };
-    CGPoint(^pointForString)(NSString *) = ^(NSString *string) {
-        return CGPointMake([[[string componentsSeparatedByString:@","] objectAtIndex:0] doubleValue], [[[string componentsSeparatedByString:@","] lastObject] doubleValue]);
-    };
     double (^square)(double) = ^(double tosquare) {
         return tosquare*tosquare;
     };
@@ -56,14 +49,17 @@
         double undersqrt = square(xdifference)+square(ydifference);
         return sqrt(undersqrt);
     };
+    CGPoint(^pointFromThreeD)(ThreeD) = ^(ThreeD point) {
+        return CGPointMake(point.x.value, point.y.value);
+    };
     
-    for (int n=0; n<points.count; n++) {
-        CGPoint firstPoint = pointForString([points objectAtIndex:n]);
+    for (int n=0; n<self.inputs.count; n++) {
+        CGPoint firstPoint = pointFromThreeD([[self.inputs objectAtIndex:n] analyzePointDelegate:self.delegate]);
         CGPoint secondPoint;
-        if (n==points.count-1) {
-            secondPoint=pointForString([points objectAtIndex:0]);
+        if (n==self.inputs.count-1) {
+            secondPoint=pointFromThreeD([[self.inputs objectAtIndex:0] analyzePointDelegate:self.delegate]);
         } else {
-            secondPoint=pointForString([points objectAtIndex:n+1]);
+            secondPoint=pointFromThreeD([[self.inputs objectAtIndex:n+1] analyzePointDelegate:self.delegate]);
         }
         perimeter.value+= distance(firstPoint, secondPoint);
         area.value+=determinant(matrixFromPoints(firstPoint, secondPoint));
@@ -73,8 +69,8 @@
         area=Multiply(value(-1), area);
     }
     
-    [_outputs replaceObjectAtIndex:0 withObject:[self.class displayForValue:area delegate:self.delegate]];
-    [_outputs replaceObjectAtIndex:1 withObject:[self.class displayForValue:perimeter delegate:self.delegate]];
+    [_outputs replaceObjectAtIndex:0 withObject:[NSString displayOfValue:area delegate:self.delegate]];
+    [_outputs replaceObjectAtIndex:1 withObject:[NSString displayOfValue:perimeter delegate:self.delegate]];
 }
 
 

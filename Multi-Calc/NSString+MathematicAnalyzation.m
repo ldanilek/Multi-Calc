@@ -15,7 +15,7 @@
 #define PLUS @";;;;;"
 #define MINUS @":::::"
 
-- (NumberValue)analyzeExpressionDelegate:(id<ProgramBrainDelegateProtocol>)delegate {
+- (NumberValue)maybeAnalyzeExpressionDelegate:(id<MathematicAnalyzationDelegate>)delegate {
     NSString *expression = [self deleteSubstring:@" "];
     NumberValue analyzedInput = value([expression doubleValue]);
     NSLog(@"Analyzing %@", expression);
@@ -68,7 +68,7 @@
             } else if ([value isEqualToString:INVALIDINPUT]) {
                 return error(InvalidInput);
             }
-            NSString *toReplace = [NSString replacementForValue:[value maybeAnalyzeExpressionDelegate:delegate] delegate:delegate];
+            NSString *toReplace = [NSString replacementForValue:[value analyzeExpressionDelegate:delegate] delegate:delegate];
             NSString *replacement = [NSString stringWithFormat:@"(%@)", toReplace];
             expression = [expression stringByReplacingOccurrencesOfString:variable withString:replacement];
         }
@@ -162,7 +162,7 @@
                 NSRange rangeOfParenthesis = NSMakeRange(startLocation, (endLocation-startLocation));
                 NSString *inParenthesis = [expression substringWithRange:rangeOfParenthesis];
                 
-                NumberValue numberInParenthesis=[inParenthesis maybeAnalyzeExpressionDelegate:delegate];
+                NumberValue numberInParenthesis=[inParenthesis analyzeExpressionDelegate:delegate];
                 if (!GoodValue(numberInParenthesis)) return error(numberInParenthesis.error);
                 
                 BOOL specialBeginning = NO;
@@ -383,7 +383,7 @@
                 NSArray *partsToAdd = [expression componentsSeparatedByString:@"+"];
                 NumberValue sum = value(0);
                 for (NSString *partToAdd in partsToAdd) {//for every string
-                    NumberValue nextPart = [partToAdd maybeAnalyzeExpressionDelegate:delegate];
+                    NumberValue nextPart = [partToAdd analyzeExpressionDelegate:delegate];
                     if (GoodValue(nextPart)) sum = Add(sum, nextPart);
                     else return error(nextPart.error);
                 }
@@ -393,7 +393,7 @@
                 NumberValue difference = value(0);
                 BOOL firstTime=YES;
                 for (NSString *part in partsToSubtract) {//for every string
-                    NumberValue nextPart = [part maybeAnalyzeExpressionDelegate:delegate];
+                    NumberValue nextPart = [part analyzeExpressionDelegate:delegate];
                     if (GoodValue(nextPart)) {
                         if (firstTime) {
                             difference=nextPart;
@@ -410,7 +410,7 @@
                 NSArray *partsToMultiply = [expression componentsSeparatedByString:@"*"];
                 NumberValue product = value(1);
                 for (NSString *toMultiply in partsToMultiply) {//for every string
-                    NumberValue nextPart = [toMultiply maybeAnalyzeExpressionDelegate:delegate];
+                    NumberValue nextPart = [toMultiply analyzeExpressionDelegate:delegate];
                     if (GoodValue(nextPart)) product = Multiply(product, nextPart);
                     else return error(nextPart.error);
                 }
@@ -420,7 +420,7 @@
                 NumberValue quotient=value(0);
                 BOOL firstTime=YES;
                 for (NSString *divisorstring in partsToDivide) {//for every string
-                    NumberValue divisor = [divisorstring maybeAnalyzeExpressionDelegate:delegate];
+                    NumberValue divisor = [divisorstring analyzeExpressionDelegate:delegate];
                     double divisorvalue=AbsoluteValue(divisor).value;
                     if ((divisorvalue<.007) && (divisorvalue>-.007)) {
                         return error(DivideByZero);
@@ -438,15 +438,15 @@
                 return quotient;
             } else if ([expression containsString:@"e"]) {
                 NSArray *partsToScientificNotate = [expression componentsSeparatedByString:@"e"];
-                NumberValue decimalLonghand = [[partsToScientificNotate objectAtIndex:0] maybeAnalyzeExpressionDelegate:delegate];
-                decimalLonghand = Multiply(decimalLonghand, value(pow(10, [[[[partsToScientificNotate objectAtIndex:1] deleteSubstring:@"+"] deleteSubstring:@"-"] maybeAnalyzeExpressionDelegate:delegate].value)));
+                NumberValue decimalLonghand = [[partsToScientificNotate objectAtIndex:0] analyzeExpressionDelegate:delegate];
+                decimalLonghand = Multiply(decimalLonghand, value(pow(10, [[[[partsToScientificNotate objectAtIndex:1] deleteSubstring:@"+"] deleteSubstring:@"-"] analyzeExpressionDelegate:delegate].value)));
                 return decimalLonghand;
             } else if ([expression containsString:@"^"]) {
                 NSArray *partsToExponent = [expression componentsSeparatedByString:@"^"];
-                NumberValue decimalLonghand = [[partsToExponent objectAtIndex:0] maybeAnalyzeExpressionDelegate:delegate];
+                NumberValue decimalLonghand = [[partsToExponent objectAtIndex:0] analyzeExpressionDelegate:delegate];
                 NumberValue initialDecimal = decimalLonghand;
                 for (int n=1; n<partsToExponent.count; n++) {
-                    NumberValue exponent = [[partsToExponent objectAtIndex:n] maybeAnalyzeExpressionDelegate:delegate];
+                    NumberValue exponent = [[partsToExponent objectAtIndex:n] analyzeExpressionDelegate:delegate];
                     if (exponent.imaginaryPart) {
                         return error(ComplexError);
                     }
@@ -474,7 +474,7 @@
             } else {
                 if ([expression hasSuffix:@"%"]) {
                     NSString *allbutPercent=[expression substringToIndex:expression.length-1];
-                    analyzedInput=[allbutPercent maybeAnalyzeExpressionDelegate:delegate];
+                    analyzedInput=[allbutPercent analyzeExpressionDelegate:delegate];
                     analyzedInput=Divide(analyzedInput, value(100));
                     return analyzedInput;
                 } else if ([expression hasSuffix:@"!"]) {
@@ -483,7 +483,7 @@
                         return tofactorial*factorial(tofactorial-1);
                     };
                     NSString *allbutExclamation=[expression substringToIndex:expression.length-1];
-                    int factorialNumber =floor([allbutExclamation maybeAnalyzeExpressionDelegate:delegate].value);
+                    int factorialNumber =floor([allbutExclamation analyzeExpressionDelegate:delegate].value);
                     if (abs(factorialNumber)>20) {
                         return error(Overflow);
                     }
@@ -516,7 +516,7 @@
     return analyzedInput;
 }
 
-- (NumberValue)maybeAnalyzeExpressionDelegate:(id<ProgramBrainDelegateProtocol>)delegate {
+- (NumberValue)analyzeExpressionDelegate:(id<MathematicAnalyzationDelegate>)delegate {
     if (!self.length) return error(BlankInput);
     NumberValue analyzed = value(0);
     double beginningOrEntireDouble = [self doubleValue];//2 for @"2" input or @"2-1" input
@@ -544,21 +544,21 @@
         }
     }
     if ([self containsString:PLUS]&&noOperations) {
-        return [[self stringByReplacingOccurrencesOfString:PLUS withString:@"+"] maybeAnalyzeExpressionDelegate:delegate];
+        return [[self stringByReplacingOccurrencesOfString:PLUS withString:@"+"] analyzeExpressionDelegate:delegate];
     } else if ([self containsString:MINUS]&&noOperations) {
-        return [[self stringByReplacingOccurrencesOfString:MINUS withString:@"-"] maybeAnalyzeExpressionDelegate:delegate];
+        return [[self stringByReplacingOccurrencesOfString:MINUS withString:@"-"] analyzeExpressionDelegate:delegate];
     }
     if ([self containsString:@"→"]) {
         analyzed = [self analyzeVariableSetterDelegate:delegate];
     } else {
-        analyzed = [self analyzeExpressionDelegate:delegate];
+        analyzed = [self maybeAnalyzeExpressionDelegate:delegate];
     }
     return analyzed;
 }
 
-- (NumberValue)analyzeVariableSetterDelegate:(id<ProgramBrainDelegateProtocol>)delegate {
+- (NumberValue)analyzeVariableSetterDelegate:(id<MathematicAnalyzationDelegate>)delegate {
     NSArray *array = [self componentsSeparatedByString:@"→"];
-    NumberValue variableValue = [[array objectAtIndex:0] maybeAnalyzeExpressionDelegate:delegate];
+    NumberValue variableValue = [[array objectAtIndex:0] analyzeExpressionDelegate:delegate];
     [delegate setVariable:[array objectAtIndex:1] toValue:variableValue];
     return variableValue;
 }
@@ -908,7 +908,7 @@
 
 #pragma mark Analyze Other Inputs
 
-- (ThreeD)analyzePointDelegate:(id<ProgramBrainDelegateProtocol>)delegate {
+- (ThreeD)analyzePointDelegate:(id<MathematicAnalyzationDelegate>)delegate {
     NSString *toAnalyze=[NSString stringWithString:self];
     ThreeD point;
     if ([[toAnalyze firstCharacter] equals:@"("]) {
@@ -920,24 +920,24 @@
     int partsInCoordinate = [self occurancesOfString:@","]+1;
     NSArray *coordinateParts = [toAnalyze componentsSeparatedByString:@","];
     if (partsInCoordinate>=1) {
-        point.x = [[coordinateParts objectAtIndex:0] maybeAnalyzeExpressionDelegate:delegate];
+        point.x = [[coordinateParts objectAtIndex:0] analyzeExpressionDelegate:delegate];
     } else {
         point.x=error(BlankInput);
     }
     if (partsInCoordinate>=2) {
-        point.y=[[coordinateParts objectAtIndex:1] maybeAnalyzeExpressionDelegate:delegate];
+        point.y=[[coordinateParts objectAtIndex:1] analyzeExpressionDelegate:delegate];
     } else {
         point.y=error(BlankInput);
     }
     if (partsInCoordinate>=3) {
-        point.z=[[coordinateParts objectAtIndex:2] maybeAnalyzeExpressionDelegate:delegate];
+        point.z=[[coordinateParts objectAtIndex:2] analyzeExpressionDelegate:delegate];
     } else {
         point.z=error(BlankInput);
     }
     return point;
 }
 
-- (Vector)analyzeVectorDelegate:(id <ProgramBrainDelegateProtocol>)delegate {
+- (Vector)analyzeVectorDelegate:(id <MathematicAnalyzationDelegate>)delegate {
     Vector(^emptyVector)() = ^ {
         NumberValue x=value(NIL_VALUE);
         x.error=BlankInput;
@@ -957,7 +957,7 @@
     return VectorWithComponents(pointFromVectorString.x, pointFromVectorString.y, pointFromVectorString.z);
 }
 
-- (NumberValue)analyzeAngleOutputDefault:(BOOL)outputShouldBeDefault delegate:(id<ProgramBrainDelegateProtocol>)delegate {
+- (NumberValue)analyzeAngleOutputDefault:(BOOL)outputShouldBeDefault delegate:(id<MathematicAnalyzationDelegate>)delegate {
     if (!self.length) {
         return error(BlankInput);
     }
@@ -967,10 +967,10 @@
     if ([self hasSuffix:@"degrees"]) inDegrees=YES;
     if ([self hasSuffix:@"°"]) inDegrees=YES;
     if (inDegrees) {
-        angleInDegrees = [self maybeAnalyzeExpressionDelegate:delegate];
+        angleInDegrees = [self analyzeExpressionDelegate:delegate];
         angleInRadians=Multiply(angleInDegrees, value(M_PI / 180));
     } else {
-        angleInRadians = [self maybeAnalyzeExpressionDelegate:delegate];
+        angleInRadians = [self analyzeExpressionDelegate:delegate];
     }
     BOOL outputDegree = (outputShouldBeDefault&&inDegrees);
     if (outputDegree) return angleInDegrees;
@@ -1014,7 +1014,7 @@
 
 #pragma mark Strings From Math Objects
 
-+ (NSString *)displayOfVector:(Vector)vector delegate:(id<ProgramBrainDelegateProtocol>)delegate
++ (NSString *)displayOfVector:(Vector)vector delegate:(id<MathematicAnalyzationDelegate>)delegate
 {
     if (GoodVector(vector)) {
         return [NSString stringWithFormat:@"<%@, %@, %@>", [self displayOfValue:vector.deltaX delegate:delegate], [self displayOfValue:vector.deltaY delegate:delegate], [self displayOfValue:vector.deltaZ delegate:delegate]];
@@ -1024,7 +1024,7 @@
     }
 }
 
-+ (NSString *)replacementForValue:(NumberValue)number delegate:(id <ProgramBrainDelegateProtocol>)delegate {
++ (NSString *)replacementForValue:(NumberValue)number delegate:(id <MathematicAnalyzationDelegate>)delegate {
     if (number.error==Overflow) {
         return OVERFLOWERROR;
     }
@@ -1084,7 +1084,7 @@
     return realimagDisplay(number.value, number.imaginaryPart);
 }
 
-+ (NSString *)displayOfValue:(NumberValue)number delegate:(id<ProgramBrainDelegateProtocol>)delegate {
++ (NSString *)displayOfValue:(NumberValue)number delegate:(id<MathematicAnalyzationDelegate>)delegate {
     if (number.error==Overflow) {
         return OVERFLOWERROR;
     }

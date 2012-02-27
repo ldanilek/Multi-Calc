@@ -51,7 +51,7 @@
             
             /* SHAKE DETECTED. DO HERE WHAT I WANT. */
             SettingsTableViewController *settings = [[SettingsTableViewController alloc] init];
-            settings.delegate = (CalculatorMenu <ProgramBrainDelegateProtocol> *) self;
+            settings.delegate = (CalculatorMenu <MathematicAnalyzationDelegate> *) self;
             settings.returnTo=self.delegate.currentViewController;
             UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:settings];
             [self.delegate.currentViewController presentModalViewController:navcon animated:YES];
@@ -84,12 +84,12 @@
         [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)basicViewController];
     } else if ([segue.identifier isEqualToString:@"Graphing Calculator"]) {
         CalculatorViewController *grapher = segue.destinationViewController;
-        grapher.delegate=(id <CalculatorViewControllerDelegateProtocol, ProgramBrainDelegateProtocol>)self;
+        grapher.delegate=(id <CalculatorViewControllerDelegateProtocol, MathematicAnalyzationDelegate>)self;
         grapher.type=GraphingCalculatorTypeDefault;
         [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)grapher];
     } else if ([segue.identifier isEqualToString:@"Scientific Calculator"]) {
         ScientificCalcController *scientific = segue.destinationViewController;
-        scientific.delegate = (id<MenuProtocol, ProgramBrainDelegateProtocol>)self;
+        scientific.delegate = (id<MenuProtocol, MathematicAnalyzationDelegate>)self;
         [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)scientific];
     } else if ([segue.identifier isEqualToString:@"Variables"]) {
         UINavigationController *nav = segue.destinationViewController;
@@ -133,7 +133,7 @@
     else if ([segue.identifier isEqualToString:@"Settings"]) {
         UINavigationController *navigation = segue.destinationViewController;
         SettingsTableViewController *settings = [[navigation viewControllers] lastObject];
-        settings.delegate = (CalculatorMenu <ProgramBrainDelegateProtocol> *)self;
+        settings.delegate = (CalculatorMenu <MathematicAnalyzationDelegate> *)self;
     } else {
         NSLog(@"Segue Identifier Unrecognized");
     }
@@ -205,7 +205,7 @@
     [self stopLife];
     CalculatorViewController *cvc = [[CalculatorViewController alloc] init];
     [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
-    cvc.delegate = (id <CalculatorViewControllerDelegateProtocol, ProgramBrainDelegateProtocol>)self;
+    cvc.delegate = (id <CalculatorViewControllerDelegateProtocol, MathematicAnalyzationDelegate>)self;
     cvc.type = GraphingCalculatorTypeDefault;
     [self presentModalViewController:cvc animated:YES];
 }
@@ -215,7 +215,7 @@
     [self stopLife];
     ScientificCalcController *cvc = [[ScientificCalcController alloc] init];
     [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
-    cvc.delegate = (id <MenuProtocol, ProgramBrainDelegateProtocol>)self;
+    cvc.delegate = (id <MenuProtocol,MathematicAnalyzationDelegate>)self;
     [self presentModalViewController:cvc animated:YES];
 }
 
@@ -231,7 +231,7 @@
 - (void)settings
 {
     SettingsTableViewController *svc = [[SettingsTableViewController alloc] init];
-    svc.delegate=(CalculatorMenu <ProgramBrainDelegateProtocol> *) self;
+    svc.delegate=(CalculatorMenu <MathematicAnalyzationDelegate> *) self;
     UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:svc];
     [self presentModalViewController:nav animated:YES];
 }
@@ -760,7 +760,7 @@
 - (void)setStarterVariables {
     NumberValue theta=value(42);
     theta.unit=Degree;
-    NSDictionary *starter = [NSDictionary dictionaryWithObjectsAndKeys:[ProgramBrain displayForValue:value(.35) delegate:self], @"tax", [ProgramBrain displayForValue:value(.15) delegate:self], @"tip", [ProgramBrain displayForValue:value(42) delegate:self], @"X", [ProgramBrain displayForValue:value(42) delegate:self], @"Ans", [ProgramBrain displayForValue:theta delegate:self], THETA, nil];
+    NSDictionary *starter = [NSDictionary dictionaryWithObjectsAndKeys:[NSString displayOfValue:value(.35) delegate:self], @"tax", [NSString displayOfValue:value(.15) delegate:self], @"tip", [NSString displayOfValue:value(42) delegate:self], @"X", [NSString displayOfValue:value(42) delegate:self], @"Ans", [NSString displayOfValue:theta delegate:self], THETA, nil];
     [[NSUserDefaults standardUserDefaults] setObject:starter forKey:@"Variables"];
 }
 
@@ -811,10 +811,20 @@
 
 - (void)setPassword
 {
-    int first = [ProgramBrain randomBetweenMin:0 andMax:[[self constants] count]-1];
-    int second = [ProgramBrain randomBetweenMin:0 andMax:[[self constants] count]-1];
+    int (^randomBetween)(int, int) = ^(int lower, int higher) {
+        int range = higher-lower+1;
+        int randomNumber = 0;
+        if (range>0) {
+            randomNumber = rand()%range+lower;
+        } else {
+            randomNumber = lower;
+        }
+        return randomNumber;
+    };
+    int first = randomBetween(0, [[self constants] count]-1);
+    int second = randomBetween(0, [[self constants] count]-1);
     while (second==first) {
-        second=[ProgramBrain randomBetweenMin:0 andMax:[[self constants] count]]-1;
+        second=randomBetween(0,[[self constants] count]-1);
     }
     NSArray *password = [NSArray arrayWithObjects:[NSNumber numberWithInt:first], [NSNumber numberWithInt:second], nil];
     [[NSUserDefaults standardUserDefaults] setObject:password forKey:@"Password"];
@@ -836,7 +846,7 @@
     if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
         [self setStarterVariables];
     }
-    return [ProgramBrain maybeAnalyzeInput:[[[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"] objectForKey:variable] delegate:self];
+    return [[[[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"] objectForKey:variable] analyzeExpressionDelegate:self];
 }
 
 - (void)setVariable:(NSString *)variable toValue:(NumberValue)newMemoryValue
@@ -846,7 +856,7 @@
     }
     NSDictionary *variablesDictionaryBeforeUpdate = [[NSDictionary alloc] initWithDictionary:[self variables]];
     NSMutableDictionary *changingVariables = [[NSMutableDictionary alloc] initWithDictionary:variablesDictionaryBeforeUpdate];
-    [changingVariables setObject:[ProgramBrain displayForValue:newMemoryValue delegate:(id <ProgramBrainDelegateProtocol>)self] forKey:variable];
+    [changingVariables setObject:[NSString displayOfValue:newMemoryValue delegate:(id <MathematicAnalyzationDelegate>)self] forKey:variable];
     NSDictionary *variablesDictionary = [[NSDictionary alloc] initWithDictionary:changingVariables];
     [[NSUserDefaults standardUserDefaults] setObject:variablesDictionary forKey:@"Variables"];
     [[NSUserDefaults standardUserDefaults] synchronize];
@@ -873,22 +883,32 @@
 
 - (void)messUpVariables
 {
-    int firstrandom = [ProgramBrain randomBetweenMin:0 andMax:100];
+    int (^randomBetween)(int, int) = ^(int lower, int higher) {
+        int range = higher-lower+1;
+        int randomNumber = 0;
+        if (range>0) {
+            randomNumber = rand()%range+lower;
+        } else {
+            randomNumber = lower;
+        }
+        return randomNumber;
+    };
+    int firstrandom = randomBetween(0,100);
     if (firstrandom<PROBABILITY_RESET) {
         [self setStarterVariables];
     } else {
         for (NSString *variable in self.variables) {
-            int random = [ProgramBrain randomBetweenMin:0 andMax:100];
+            int random = randomBetween(0,100);
             if (random>50) {
                 [self deleteVariable:variable];
             } else {
-                [self setVariable:variable toValue:value([ProgramBrain randomBetweenMin:MIN_RANDOM_VARIABLE andMax:MAX_RANDOM_VARIABLE])];
+                [self setVariable:variable toValue:value(randomBetween(MIN_RANDOM_VARIABLE,MAX_RANDOM_VARIABLE))];
             }
         }
     }
     if (firstrandom<PROBABILITY_RANDOM_VARIABLES) {
-        for (int n=0; n<[ProgramBrain randomBetweenMin:5 andMax:60]; n++) {
-            [self setVariable:[NSString randomString] toValue:value([ProgramBrain randomBetweenMin:MIN_RANDOM_VARIABLE andMax:MAX_RANDOM_VARIABLE])];
+        for (int n=0; n<randomBetween(5,60); n++) {
+            [self setVariable:[NSString randomString] toValue:value(randomBetween(MIN_RANDOM_VARIABLE,MAX_RANDOM_VARIABLE))];
         }
     }
 }
@@ -1156,7 +1176,7 @@
     } else if ([title isEqualToString:@"Line Thickness"]) {
         setting.value=2;
         setting.type=Number;
-    } else if ([title isEqualToString:@"Enable for Graph"]) {
+    } else if ([title isEqualToString:@"analyzeExpressionDelegate"]) {
         setting.value=NO;
         setting.type=YesNO;
     } else if ([title isEqualToString:@"Scale"]) {
@@ -1187,7 +1207,7 @@
 
 + (NSArray *)settingTitles
 {
-    return [NSArray arrayWithObjects:@"Function", @"Parametric", @"Polar", @"Radians", @"Metric", @"Constants Enabled", @"Variables Enabled", @"Secrets Enabled", @"Table Increment", @"Table Maximum", @"Table Minimum", @"Basic Auto-Calculate", @"Advanced Auto-Calculate", @"Round Decimal Place", @"Decimal Place Value", @"T Min", @"T Max", @"T Increment", @"Axes", @"Tick Marks", @"Y Tick Mark Increments", @"X Tick Mark Increments", @"Min θ", @"Max θ", @"θ Increment", @"Line Thickness", @"Enable for Graph", @"Scale", @"Shake for Settings", nil];
+    return [NSArray arrayWithObjects:@"Function", @"Parametric", @"Polar", @"Radians", @"Metric", @"Constants Enabled", @"Variables Enabled", @"Secrets Enabled", @"Table Increment", @"Table Maximum", @"Table Minimum", @"Basic Auto-Calculate", @"Advanced Auto-Calculate", @"Round Decimal Place", @"Decimal Place Value", @"T Min", @"T Max", @"T Increment", @"Axes", @"Tick Marks", @"Y Tick Mark Increments", @"X Tick Mark Increments", @"Min θ", @"Max θ", @"θ Increment", @"Line Thickness", @"analyzeExpressionDelegate", @"Scale", @"Shake for Settings", nil];
 }
 
 - (Setting *)settingForTitle:(NSString *)title
@@ -1225,15 +1245,25 @@
 
 - (void)messUpSettings
 {
-    int random = [ProgramBrain randomBetweenMin:0 andMax:100];
+    int (^randomBetween)(int, int) = ^(int lower, int higher) {
+        int range = higher-lower+1;
+        int randomNumber = 0;
+        if (range>0) {
+            randomNumber = rand()%range+lower;
+        } else {
+            randomNumber = lower;
+        }
+        return randomNumber;
+    };
+    int random = randomBetween(0,100);
     NSArray *settingTitles = [CalculatorMenu settingTitles];
     for (NSString *setting in settingTitles) {
-        random = [ProgramBrain randomBetweenMin:0 andMax:100];
+        random = randomBetween(0,100);
         Setting *fullSetting = [[Setting alloc] init];
         EdittingType type = YesNO;
         if (random<NUMBER_PROB) type=Number;
-        double value = [ProgramBrain randomBetweenMin:0 andMax:1];
-        if (random<NUMBER_PROB) value = [ProgramBrain randomBetweenMin:-30 andMax:30];
+        double value = randomBetween(0,1);
+        if (random<NUMBER_PROB) value = randomBetween(-30,30);
         fullSetting.name = setting;
         fullSetting.type = type;
         fullSetting.value = value;

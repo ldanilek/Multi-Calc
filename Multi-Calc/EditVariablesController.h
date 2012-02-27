@@ -16,7 +16,7 @@
 @property (strong, nonatomic) UITextField *variableValue;
 @property (strong, nonatomic) UITextField *variableName;
 @property (weak, nonatomic) id <EditVariableDelegateProtocol> delegate;
-@property (weak, nonatomic) id <ProgramBrainDelegateProtocol> calculateDelegate;
+@property (weak, nonatomic) id <MathematicAnalyzationDelegate> calculateDelegate;
 
 @property (strong, nonatomic) NSString *oldVariable;
 @property (nonatomic) NumberValue oldValue;

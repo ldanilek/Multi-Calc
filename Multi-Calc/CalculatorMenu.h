@@ -14,7 +14,8 @@
 #import "LifeView.h"
 #import "MultiCalcProtocol.h"
 #import "WebViewController.h"
-
+#import "NSString+ConvenienceString.h"
+#import "NSString+MathematicAnalyzation.h"
 
 static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* current, double threshold) {
     double
@@ -28,7 +29,7 @@ static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* curren
     (deltaY > threshold && deltaZ > threshold);
 }
 
-@interface CalculatorMenu : UIViewController <UIAccelerometerDelegate, ProgramBrainDelegateProtocol>{
+@interface CalculatorMenu : UIViewController <UIAccelerometerDelegate, MathematicAnalyzationDelegate>{
     BOOL supportsBlocks;
     BOOL histeresisExcited;
     unsigned int timesSwiped;

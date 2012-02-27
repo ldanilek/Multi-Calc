@@ -41,10 +41,10 @@
 
 - (void)compute
 {
-    self.fahrenheit = [ProgramBrain analyzeConvert:[self.inputs objectAtIndex:0] delegate:self.delegate];
-    self.celsius = [ProgramBrain analyzeConvert:[self.inputs objectAtIndex:1] delegate:self.delegate];
-    self.kelvin = [ProgramBrain analyzeConvert:[self.inputs objectAtIndex:2] delegate:self.delegate];
-    rankine = [ProgramBrain analyzeConvert:[self.inputs objectAtIndex:3] delegate:self.delegate];
+    self.fahrenheit = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate];
+    self.celsius = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
+    self.kelvin = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate];
+    rankine = [[self.inputs objectAtIndex:3] analyzeExpressionDelegate:self.delegate];
     //add programming stuff
     if (_fahrenheit.error!=BlankInput) {//if not blank
         _celsius.value=((_fahrenheit.value-32)/(1.8));
@@ -79,10 +79,10 @@
         [self.outputs replaceObjectAtIndex:2 withObject:@"Retry"];
         [self.outputs replaceObjectAtIndex:3 withObject:@"Please"];
     }
-    [self.outputs replaceObjectAtIndex:0 withObject:[self.class displayForValue:self.fahrenheit delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[self.class displayForValue:self.celsius delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[self.class displayForValue:self.kelvin delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:3 withObject:[self.class displayForValue:rankine delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:0 withObject:[NSString displayOfValue:self.fahrenheit delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:1 withObject:[NSString displayOfValue:self.celsius delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:2 withObject:[NSString displayOfValue:self.kelvin delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:3 withObject:[NSString displayOfValue:rankine delegate:self.delegate]];
 }
 
 @synthesize onlyOneInput;

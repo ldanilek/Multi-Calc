@@ -21,14 +21,14 @@
 
 - (void)compute
 {
-    self.velocity = [[self.inputs objectAtIndex:0] maybeAnalyzeExpressionDelegate:self.delegate].value;
-    angle = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:1] outputDefault:NO delegate:self.delegate].value;
-    self.desiredHeight = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2]  delegate:self.delegate].value;
-    self.desiredDistance = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3]  delegate:self.delegate].value;
-    //desiredTime = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate];
-    self.initialX = [ProgramBrain analyzeCoordinateX:[self.inputs objectAtIndex:4] delegate:self.delegate].value;
-    self.initialY = [ProgramBrain analyzeCoordinateY:[self.inputs objectAtIndex:4] delegate:self.delegate].value;
-    self.gravity = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5]  delegate:self.delegate].value;
+    self.velocity = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
+    angle = [[self.inputs objectAtIndex:1] analyzeAngleOutputDefault:NO delegate:self.delegate].value;
+    self.desiredHeight = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate].value;
+    self.desiredDistance = [[self.inputs objectAtIndex:3] analyzeExpressionDelegate:self.delegate].value;
+    desiredTime = [[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate].value;
+    self.initialX = [[self.inputs objectAtIndex:5] analyzePointDelegate:self.delegate].x.value;
+    self.initialY = [[self.inputs objectAtIndex:5] analyzePointDelegate:self.delegate].y.value;
+    self.gravity = [[self.inputs objectAtIndex:6] analyzeExpressionDelegate:self.delegate].value;
    
     if ((velocity==NIL_VALUE)||(angle==NIL_VALUE)||(desiredDistance==NIL_VALUE)||(desiredHeight==NIL_VALUE)||(gravity==NIL_VALUE)||(initialX==NIL_VALUE)||(initialY==NIL_VALUE)) {
         [self setOutputsToNil];
@@ -44,7 +44,7 @@
         }
     }
     if (!angle) {
-        angle=[ProgramBrain analyzeAngle:@"90°" outputDefault:NO delegate:self.delegate].value;
+        angle=[@"90°" analyzeAngleOutputDefault:NO delegate:self.delegate].value;
     }
     double velocityX = cos(angle)*velocity;
     double velocityY = sin(angle)*velocity;

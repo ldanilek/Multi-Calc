@@ -19,7 +19,7 @@
     [self.delegate setVariable:newVariable toValue:newValue];
     NSMutableDictionary *mutable = [[NSMutableDictionary alloc] initWithDictionary:self.variableDictionary];
     [mutable removeObjectForKey:variable];
-    [mutable setObject:[ProgramBrain displayForValue:newValue delegate:self.delegate] forKey:newVariable];
+    [mutable setObject:[NSString displayOfValue:newValue delegate:self.delegate] forKey:newVariable];
     self.variableDictionary=[[NSDictionary alloc] initWithDictionary:mutable];
     [self.tableView reloadData];
     [self.navigationController popToRootViewControllerAnimated:YES];
@@ -268,7 +268,7 @@
     EditVariablesController *editVC = [[EditVariablesController alloc] init];
     editVC.delegate = self;
     editVC.oldVariable=[[self variablesOrdered] objectAtIndex:indexPath.row];
-    editVC.oldValue=[ProgramBrain maybeAnalyzeInput:[self.variableDictionary objectForKey:editVC.oldVariable] delegate:self.delegate];
+    editVC.oldValue=[[self.variableDictionary objectForKey:editVC.oldVariable] analyzeExpressionDelegate:self.delegate];
     [self.navigationController pushViewController:editVC animated:YES];
 }
 

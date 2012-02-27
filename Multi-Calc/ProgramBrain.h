@@ -9,6 +9,12 @@
 #import <Foundation/Foundation.h>
 #import "MultiCalcProtocol.h"
 #import "NSString+ConvenienceString.h"
+#import "NSString+MathematicAnalyzation.h"
+
+#define TOTALPROCESSESCOUNTKEY @"This is a total program Process count key"
+#define TOTALPROGRAMPROCESSES @"This is a notification with a dictionary with TOTALPROCESSCOUNT key"
+#define STARTINGPROCESS @"Notification to say that this program is starting a new process"
+#define NEWPROCESSKEY @"Key for current (new)process"
 
 static NumberValue DotProduct(Vector u, Vector v) {
     return Add(Add(Multiply(u.deltaX,v.deltaX),Multiply(u.deltaY,v.deltaY)),Multiply(u.deltaZ,v.deltaZ));
@@ -44,9 +50,11 @@ typedef enum{
 
 @interface ProgramBrain : NSObject
 
-@property (weak) id <ProgramBrainDelegateProtocol> delegate;
+@property (weak) id <MathematicAnalyzationDelegate> delegate;
 - (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait convert:(BOOL)convert;
 
+- (void)totalProcessCount:(int)processes;
+- (void)startingProcess:(int)processNumber;
 //+ (NSString *)replacementForValue:(NumberValue)number delegate:(id <ProgramBrainDelegateProtocol>)delegate;
 + (NumberValue)angleBetweenVector1:(Vector)vector1 andVector:(Vector)vector2;
 + (Vector)sumOfVector1:(Vector)vector1 andVector2:(Vector)vector2;
@@ -62,11 +70,10 @@ typedef enum{
 //+ (double)analyzeFunction:(NSString *)input radians:(BOOL)radians;
 + (NSString *)decodeCode:(NSString *)code withCodeType:(CodeType)type variation:(int)variation;
 + (NSString *)codeClearText:(NSString *)clearText withCodeType:(CodeType)type variation:(int)variation;
-
++ (BOOL)isOdd:(double)integer;
 //+ (BOOL)isOdd:(double)integer;
 + (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polar;
 //+ (int)factorial:(int)factorial;
-+ (void)sendMessage:(NSString *)message withObject:(id)object andUserInfo:(NSDictionary *)info;
 //+ (BOOL)justDouble:(NSString *)string;
 //+ (NumberValue)numberAbsoluteValue:(NumberValue)number;
 //+ (double)analyzeFunction:(NSString *)function withVariable:(NSString *)variable ofValue:(double)value radians:(BOOL)radians;

@@ -21,42 +21,8 @@
         helpViewController.delegate=(UIViewController <HelpDelegateProtocol> *)self;
     }
 }
-/*
-- (id <SplitViewBarButtonItemPresenterProtocol>)splitViewBarButtonItemPresenter {
-    id detailVC = [self.splitViewController.viewControllers lastObject];
-    if (![detailVC conformsToProtocol:@protocol(SplitViewBarButtonItemPresenterProtocol)]) {
-        detailVC=nil;
-    }
-    return detailVC;
-}
 
-- (void)awakeFromNib {
-    [super awakeFromNib];
-    self.splitViewController.delegate = self;
-}
-
-- (BOOL)splitViewController:(UISplitViewController *)svc 
-   shouldHideViewController:(UIViewController *)vc 
-              inOrientation:(UIInterfaceOrientation)orientation
-{
-    return NO;
-}
-//not called
-- (void)splitViewController:(UISplitViewController *)svc 
-     willHideViewController:(UIViewController *)aViewController 
-          withBarButtonItem:(UIBarButtonItem *)barButtonItem 
-       forPopoverController:(UIPopoverController *)pc {
-    barButtonItem.title = self.title;
-    [self splitViewBarButtonItemPresenter].splitViewBarButtonItem = barButtonItem;
-}
-
-- (void)splitViewController:(UISplitViewController *)svc
-     willShowViewController:(UIViewController *)aViewController 
-  invalidatingBarButtonItem:(UIBarButtonItem *)barButtonItem {
-    [self splitViewBarButtonItemPresenter].splitViewBarButtonItem = nil;
-}*/
-
-@synthesize returnTo;
+@synthesize returnTo=_returnTo;
 
 - (NSDictionary *)settingNamesForGroup:(NSString *)group//array of settings
 {
@@ -73,7 +39,7 @@
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Radians", @"Metric", nil], @"Input type", [NSArray arrayWithObjects:@"Decimal Place Value", nil], @"Rounding", nil];
         
     } else if ([group isEqualToString:@"Variables"]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Variables Enabled", @"Constants Enabled", @"Secrets Enabled", @"Enable for Graph", nil], @"Enable", nil];
+        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Variables Enabled", @"Constants Enabled", @"Secrets Enabled", @"analyzeExpressionDelegate", nil], @"Enable", nil];
         
     } else if ([group isEqualToString:@"System"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Shake for Settings", nil], @"Shortcuts",[NSArray arrayWithObjects:@"Shake Sensitivity", nil], @"Sensitivity", nil];
@@ -306,7 +272,7 @@
     SettingsEditTable *settingChanger = [[SettingsEditTable alloc] init];
     settingChanger.title = title;
     settingChanger.settingNames = [self settingNamesForGroup:title];
-    settingChanger.delegate = (SettingsTableViewController <ProgramBrainDelegateProtocol> *) self.delegate;
+    settingChanger.delegate = (SettingsTableViewController <MathematicAnalyzationDelegate> *) self.delegate;
     return settingChanger;
 }
 

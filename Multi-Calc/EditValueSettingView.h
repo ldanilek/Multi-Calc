@@ -19,7 +19,7 @@
 
 @property (retain) UITextField *field;
 @property (assign) id <EditSettingViewDelegateProtocol> delegate;
-@property (weak) id <ProgramBrainDelegateProtocol> calculateDelegate;
+@property (weak) id <MathematicAnalyzationDelegate> calculateDelegate;
 @property double changing;
 @property (retain) NSIndexPath *edittingIndexPath;
 

@@ -8,7 +8,6 @@
 
 #import "ProgramBrain.h"
 #import "MultiCalcAppDelegate.h"
-#import "NSString+MathematicAnalyzation.h"
 
 @implementation ProgramBrain
 
@@ -420,6 +419,17 @@
     //!convert to New Base From Decimal
     NSString *answer = [stringAnswer copy];
     return answer;
+}
+
++ (BOOL)isInt:(double)mightBeInt
+{
+    return (floor(mightBeInt)==mightBeInt);
+}
+
++ (BOOL)isOdd:(double)integer
+{
+    double divided = integer/2;
+    return ![ProgramBrain isInt:divided];
 }
 /*
 + (BOOL)justDouble:(NSString *)string
@@ -867,10 +877,16 @@
     return angle;
 }*/
 
-+ (void)sendMessage:(NSString *)message withObject:(id)object andUserInfo:(NSDictionary *)info
+- (void)totalProcessCount:(int)processes
 {
     dispatch_async(dispatch_get_main_queue(), ^{
-        [[NSNotificationCenter defaultCenter] postNotificationName:message object:object userInfo:info];
+        [[NSNotificationCenter defaultCenter] postNotificationName:TOTALPROGRAMPROCESSES object:self userInfo:[NSDictionary dictionaryWithObject:[NSNumber numberWithInt:processes] forKey:TOTALPROCESSESCOUNTKEY]];
+    });
+}
+
+- (void)startingProcess:(int)processNumber {
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [[NSNotificationCenter defaultCenter] postNotificationName:STARTINGPROCESS object:self userInfo:[NSDictionary dictionaryWithObject:[NSNumber numberWithInt:processNumber] forKey:NEWPROCESSKEY]];
     });
 }
 /*

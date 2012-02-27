@@ -10,7 +10,6 @@
 #import "CalculatorViewController.h"
 #define VARIABLE_PREFIX @"%"//replaces all instances of VARIABLE_PREFIX with @"%"
 #define CURSOR_BLINK_TIME .56
-#import "ProgramBrain.h"
 #import "NSString+ConvenienceString.h"
 
 #define GRAPHANALYZEDONE @"Graph Analyze Done"
@@ -60,12 +59,12 @@
     [self noBlinkingOrCursor];
     self.expressionToCompute=@"";
     self.expressionCursorIndex=0;
-    NSString *answerString=[ProgramBrain displayForValue:answer delegate:self.delegate];
+    NSString *answerString=[NSString displayOfValue:answer delegate:self.delegate];
     [self lastUsedLine].text=[[self lastUsedLine].text stringByAppendingString:[@"=" stringByAppendingString:answerString]];
     self.cursorLine=[self firstBlankLineIndex];
     self.cursorIndex=0;
     
-    [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%@→Ans", [ProgramBrain replacementForValue:answer delegate:self.delegate]] delegate:self.delegate];
+    [[NSString stringWithFormat:@"%@→Ans", [NSString replacementForValue:answer delegate:self.delegate]] analyzeVariableSetterDelegate:self.delegate];
     [self blink];
 }
 
@@ -241,7 +240,17 @@
 #define PERCENTSERIOUS 90
 
 - (NSString *)randomFunnyExplanation {
-    int random = [ProgramBrain randomBetweenMin:0 andMax:10];
+    int (^randomBetween)(int, int) = ^(int lower, int higher) {
+        int range = higher-lower+1;
+        int randomNumber = 0;
+        if (range>0) {
+            randomNumber = rand()%range+lower;
+        } else {
+            randomNumber = lower;
+        }
+        return randomNumber;
+    };
+    int random = randomBetween(0,10);
     switch (random) {
         case 0:
             return @"Goofing Off";
@@ -294,6 +303,16 @@
 }
 
 - (NSString *)explanationWord {
+    int (^randomBetween)(int, int) = ^(int lower, int higher) {
+        int range = higher-lower+1;
+        int randomNumber = 0;
+        if (range>0) {
+            randomNumber = rand()%range+lower;
+        } else {
+            randomNumber = lower;
+        }
+        return randomNumber;
+    };
     NSString *serious = @"";
     if (self.type==GraphingCalculatorTypeDefault) {
         serious=@"Computing Expression";
@@ -302,7 +321,7 @@
     } else if (self.type==GraphingCalculatorTypeTable) {
         serious=@"Calculating Table";
     }
-    if ([ProgramBrain randomBetweenMin:0 andMax:100]<=PERCENTSERIOUS) {
+    if (randomBetween(0,100)<=PERCENTSERIOUS) {
         return serious;
     } else {
         return [self randomFunnyExplanation];
@@ -602,11 +621,11 @@
         final=[@"(" stringByAppendingString:final];
     }
     
-    if ([self.delegate valueForSettingTitle:@"Enable for Graph"]) {
+    if ([self.delegate valueForSettingTitle:@"analyzeExpressionDelegate"]) {
         final = [final stringByReplacingOccurrencesOfString:@"sec" withString:@"QW"];
         final = [final stringByReplacingOccurrencesOfString:@"π" withString:@"pi"];
         final = [final stringByReplacingOccurrencesOfString:@"Φ" withString:@"phi"];
-        BOOL should = [ProgramBrain containLetters:final];
+        BOOL should = [final containsLetters];
         NSDictionary *variables = nil;
         NSDictionary *constants = nil;
         NSDictionary *hiddenConstants = nil;
@@ -758,7 +777,7 @@
         [self updateFunctionValuesAndThen:^{
             if (self.type==GraphingCalculatorTypeGraph)[self.graphView setNeedsDisplay];
             //[self sendMessage:[NSArray arrayWithObject:@"AllProcessesComplete"]];
-            [ProgramBrain sendMessage:GENERALPROCESSINFORMATION withObject:self.delegate andUserInfo:[NSDictionary dictionaryWithObjectsAndKeys:ALLDONE, GENERALINFO, nil]];
+            [[NSNotificationCenter defaultCenter] postNotificationName:GENERALPROCESSINFORMATION object:self userInfo:[NSDictionary dictionaryWithObjectsAndKeys:ALLDONE, GENERALINFO, nil]];
         }];
     } else if (newType==GraphingCalculatorTypeTable) {
         self.brain.selectorToCallOnEnter=nil;
@@ -808,7 +827,7 @@
                 for (int n=1; n<=[self.brain usefulFunctions]; n++) {
                     [self.brain computeFunction:n starting:self.graphView.loadXMin ending:self.graphView.loadXMax step:self.graphView.loadXStep];
                     //[ProgramBrain sendMessage:@"GraphAnalyzeDone"];
-                    [ProgramBrain sendMessage:COMPUTEFUNCTIONPROGRESS withObject:self.delegate andUserInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, GRAPHANALYZEDONE, PROGRESSPROPERTY, nil]];
+                    [[NSNotificationCenter defaultCenter] postNotificationName:COMPUTEFUNCTIONPROGRESS object:self userInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, GRAPHANALYZEDONE, PROGRESSPROPERTY, nil]];
                 }
             }
         } else if (parametric) {
@@ -818,7 +837,7 @@
             for (int n=1; n<=[self.brain usefulFunctions]; n++) {
                 [self.brain compute:n starting:tMin ending:tMax step:tIncrement];
                 //[ProgramBrain sendMessage:@"GraphAnalyzeDone"];
-                [ProgramBrain sendMessage:COMPUTEFUNCTIONPROGRESS withObject:self.delegate andUserInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, GRAPHANALYZEDONE, PROGRESSPROPERTY, nil]];
+                [[NSNotificationCenter defaultCenter] postNotificationName:COMPUTEFUNCTIONPROGRESS object:self userInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, GRAPHANALYZEDONE, PROGRESSPROPERTY, nil]];
             }
         } else if (polar) {
             double min= [self.delegate valueForSettingTitle:@"Min θ"];
@@ -826,7 +845,7 @@
             double increment = [self.delegate valueForSettingTitle:@"θ Increment"];
             for (int n=1; n<=[self.brain usefulFunctions]; n++) {
                 [self.brain compute:n starting:min ending:max step:increment];
-                [ProgramBrain sendMessage:COMPUTEFUNCTIONPROGRESS withObject:GRAPHANALYZEDONE andUserInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, GRAPHANALYZEDONE, PROGRESSPROPERTY, nil]];
+                [[NSNotificationCenter defaultCenter] postNotificationName:COMPUTEFUNCTIONPROGRESS object:self userInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, GRAPHANALYZEDONE, PROGRESSPROPERTY, nil]];
                 //[ProgramBrain sendMessage:@"GraphAnalyzeDone"];
             }
         }
@@ -1028,7 +1047,7 @@
     if (!brain)
     {
         brain = [[CalculatorBrain alloc] init];
-        brain.delegate=(id <ProgramBrainDelegateProtocol>) self.delegate;
+        brain.delegate=(id <MathematicAnalyzationDelegate>) self.delegate;
     }
     return brain;
 }
@@ -1150,7 +1169,7 @@
     int decimals = [self.delegate valueForSettingTitle:@"Decimal Place Value"];
     dispatch_async(calculateQueue, ^{
         NumberValue answer = [self.brain computeExpression:toCalculate];//may take a while, send to other queue (allow other interface to work)
-        answer.value = [ProgramBrain round:answer.value toDecimals:decimals];
+        answer.value = Round(answer.value,decimals);
         if (GoodValue(answer)) {
             if (answer.value==42) {
                 [self.delegate playGoodSound];
@@ -1172,7 +1191,7 @@
                     //[self blink];
                     //[ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%@→Ans", [ProgramBrain replacementForValue:answer delegate:self.delegate]] delegate:self.delegate];
                 }
-                [ProgramBrain sendMessage:GENERALPROCESSINFORMATION withObject:self.delegate andUserInfo:[NSDictionary dictionaryWithObjectsAndKeys:ALLDONE, GENERALINFO, nil]];
+                [[NSNotificationCenter defaultCenter] postNotificationName:GENERALPROCESSINFORMATION object:self userInfo:[NSDictionary dictionaryWithObjectsAndKeys:ALLDONE, GENERALINFO, nil]];
             }
         });
     });
@@ -1303,7 +1322,7 @@
 {
     double value = number;
     if (value!=NIL_VALUE) {
-        return [NSString stringWithFormat:@"%g", [ProgramBrain round:value toDecimals:[self.delegate valueForSettingTitle:@"Round Decimal Place"]]];
+        return [NSString stringWithFormat:@"%g", Round(value, [self.delegate valueForSettingTitle:@"Round Decimal Place"])];
     } else {
         return @"";
     }

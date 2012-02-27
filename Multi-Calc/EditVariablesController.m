@@ -90,7 +90,7 @@
     self.variableName.text = self.oldVariable;
     self.variableValue.borderStyle=UITextBorderStyleRoundedRect;
     self.variableValue.placeholder=@"Value";
-    self.variableValue.text = [ProgramBrain displayForValue:self.oldValue delegate:self.calculateDelegate];
+    self.variableValue.text = [NSString displayOfValue:self.oldValue delegate:self.calculateDelegate];
     [self.view addSubview:variableName];
     [self.view addSubview:variableValue];
     UIBarButtonItem *button = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(finished)];
@@ -125,7 +125,7 @@
 - (void)finished
 {
     if (self.variableName.text.length) {
-        [self.delegate editVariableController:(EditVariablesController *)self changedVariable:(NSString *)self.oldVariable toVariable:(NSString *)self.variableName.text andValue:self.oldValue toValue:[ProgramBrain maybeAnalyzeInput:self.variableValue.text delegate:self.calculateDelegate]];
+        [self.delegate editVariableController:(EditVariablesController *)self changedVariable:(NSString *)self.oldVariable toVariable:(NSString *)self.variableName.text andValue:self.oldValue toValue:[self.variableValue.text analyzeExpressionDelegate:self.calculateDelegate]];
     }
 }
 

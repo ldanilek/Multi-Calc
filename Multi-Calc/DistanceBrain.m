@@ -35,17 +35,13 @@
     return formula;
 }
 
-@synthesize x1, x0, y1, y0, z1, z0, d;
+@synthesize point1, point2, d;
 
 - (void)compute
 {
-    self.x0 = [ProgramBrain analyzeCoordinateX:[self.inputs objectAtIndex:0] delegate:self.delegate];
-    self.y0 = [ProgramBrain analyzeCoordinateY:[self.inputs objectAtIndex:0] delegate:self.delegate];
-    self.z0 = [ProgramBrain analyzeCoordinateZ:[self.inputs objectAtIndex:0] delegate:self.delegate];
-    self.x1 = [ProgramBrain analyzeCoordinateX:[self.inputs objectAtIndex:1] delegate:self.delegate];
-    self.y1 = [ProgramBrain analyzeCoordinateY:[self.inputs objectAtIndex:1] delegate:self.delegate];
-    self.z1 = [ProgramBrain analyzeCoordinateZ:[self.inputs objectAtIndex:1] delegate:self.delegate];
-    if ((!GoodValue(x0))||(!GoodValue(x1))||(!GoodValue(y0))||(!GoodValue(y1))||(!GoodValue(z0))||(!GoodValue(z1))) {
+    self.point1 = [[self.inputs objectAtIndex:0] analyzePointDelegate:self.delegate];
+    self.point2 = [[self.inputs objectAtIndex:1] analyzePointDelegate:self.delegate];
+    if ((!GoodCoordinate(self.point1))||(!GoodCoordinate(self.point2))) {
         [self setOutputsToNil];
         return;
     }
@@ -57,17 +53,17 @@
         return Divide(Add(first,second),value(2));
     };
     
-    NumberValue zChangeSquared = square(Subtract(z1,z0));
-    NumberValue xChangeSquared = square(Subtract(x1,x0));
-    NumberValue yChangeSquared = square(Subtract(y1,y0));
+    NumberValue zChangeSquared = square(Subtract(point2.z,point1.z));
+    NumberValue xChangeSquared = square(Subtract(point2.x,point1.x));
+    NumberValue yChangeSquared = square(Subtract(point2.y,point1.y));
     NumberValue distance = value(sqrt(Add(Add(xChangeSquared,yChangeSquared),zChangeSquared).value));
     self.d=distance;
     
-    NumberValue averageX=average(x0,x1);
-    NumberValue averageY=average(y0,y1);
-    NumberValue averageZ=average(z0,z1);
-    NSString *midpointOfSegment=[NSString stringWithFormat:@"(%@, %@, %@)", [self.class displayForValue:averageX delegate:self.delegate], [self.class displayForValue:averageY delegate:self.delegate], [self.class displayForValue:averageZ delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:0 withObject:[self.class displayForValue:self.d delegate:self.delegate]];
+    NumberValue averageX=average(point1.x,point2.x);
+    NumberValue averageY=average(point1.y,point2.y);
+    NumberValue averageZ=average(point1.z,point2.z);
+    NSString *midpointOfSegment=[NSString stringWithFormat:@"(%@, %@, %@)", [NSString displayOfValue:averageX delegate:self.delegate], [NSString displayOfValue:averageY delegate:self.delegate], [NSString displayOfValue:averageZ delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:0 withObject:[NSString displayOfValue:self.d delegate:self.delegate]];
     [self.outputs replaceObjectAtIndex:1 withObject:midpointOfSegment];
 }
 

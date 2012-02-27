@@ -17,12 +17,8 @@
 @property (retain, nonatomic) NSMutableArray *inputs;
 @property (retain, nonatomic) NSMutableArray *outputs;
 - (void)compute;
-@property NumberValue x0;
-@property NumberValue x1;
-@property NumberValue y0;
-@property NumberValue y1;
-@property NumberValue z0;
-@property NumberValue z1;
+@property ThreeD point1;
+@property ThreeD point2;
 @property NumberValue d;
 
 @end

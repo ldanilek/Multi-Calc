@@ -247,7 +247,7 @@
     } else if (cell.detailTextLabel.text.length) {
         EditValueSettingView *editValue = [[EditValueSettingView alloc] init];
         editValue.delegate = (SettingsEditTable <EditSettingViewDelegateProtocol> *)self;
-        editValue.calculateDelegate = (id <ProgramBrainDelegateProtocol>)self.delegate;
+        editValue.calculateDelegate = (id <MathematicAnalyzationDelegate>)self.delegate;
         editValue.changing = [cell.detailTextLabel.text doubleValue];
         editValue.edittingIndexPath = indexPath;
         editValue.title = [NSString stringWithFormat:@"Edit %@", cell.textLabel.text];

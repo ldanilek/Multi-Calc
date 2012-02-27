@@ -11,7 +11,7 @@
 #import "CalculatorMenu.h"
 #import "EditVariablesController.h"
 
-@protocol WorksWithVariables <ProgramBrainDelegateProtocol>
+@protocol WorksWithVariables <MathematicAnalyzationDelegate>
 
 - (void)deleteVariable:(NSString *)variable;
 - (void)setVariable:(NSString *)variable toValue:(NumberValue)newMemoryValue;

@@ -12,14 +12,14 @@
 
 - (void)compute
 {
-    poundpersquarefoot = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
-    poundpersquareinch = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
-    atmosphere = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate];
-    bars = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3] delegate:self.delegate];
-    inchesOfMercury = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate];
-    centimetersOfMercury = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5] delegate:self.delegate];
-    kilogramspersquaremeter = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:6] delegate:self.delegate];
-    pascals = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:7] delegate:self.delegate];
+    poundpersquarefoot = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate];
+    poundpersquareinch = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
+    atmosphere = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate];
+    bars = [[self.inputs objectAtIndex:3] analyzeExpressionDelegate:self.delegate];
+    inchesOfMercury = [[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate];
+    centimetersOfMercury = [[self.inputs objectAtIndex:5] analyzeExpressionDelegate:self.delegate];
+    kilogramspersquaremeter = [[self.inputs objectAtIndex:6] analyzeExpressionDelegate:self.delegate];
+    pascals = [[self.inputs objectAtIndex:7] analyzeExpressionDelegate:self.delegate];
     
 	if ((!GoodValue(poundpersquarefoot))||(!GoodValue(poundpersquareinch))||(!GoodValue(atmosphere))||(!GoodValue(bars))||(!GoodValue(inchesOfMercury))||(!GoodValue(centimetersOfMercury))||(!GoodValue(kilogramspersquaremeter))||(!GoodValue(pascals))) {
         [self setOutputsToNil];
@@ -60,14 +60,14 @@
         }
     }
     
-    [self.outputs replaceObjectAtIndex:0 withObject:[self.class displayForValue:poundpersquarefoot delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[self.class displayForValue:poundpersquareinch delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[self.class displayForValue:atmosphere delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:3 withObject:[self.class displayForValue:bars delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:4 withObject:[self.class displayForValue:inchesOfMercury delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:5 withObject:[self.class displayForValue:centimetersOfMercury delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:6 withObject:[self.class displayForValue:kilogramspersquaremeter delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:7 withObject:[self.class displayForValue:pascals delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:0 withObject:[NSString displayOfValue:poundpersquarefoot delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:1 withObject:[NSString displayOfValue:poundpersquareinch delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:2 withObject:[NSString displayOfValue:atmosphere delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:3 withObject:[NSString displayOfValue:bars delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:4 withObject:[NSString displayOfValue:inchesOfMercury delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:5 withObject:[NSString displayOfValue:centimetersOfMercury delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:6 withObject:[NSString displayOfValue:kilogramspersquaremeter delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:7 withObject:[NSString displayOfValue:pascals delegate:self.delegate]];
 }
 
 @synthesize inputs, outputs;

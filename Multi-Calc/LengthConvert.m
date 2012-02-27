@@ -45,14 +45,14 @@
 
 - (void)compute
 {
-    self.centimeter = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate].value;
-    self.inch = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate].value;
-    self.foot = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate].value;
-    self.yard = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3] delegate:self.delegate].value;
-    self.meter = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate].value;
-    self.kilometer = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5] delegate:self.delegate].value;
-    self.nauticalMile = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:6] delegate:self.delegate].value;
-    self.mile = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:7] delegate:self.delegate].value;
+    self.centimeter = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
+    self.inch = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate].value;
+    self.foot = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate].value;
+    self.yard = [[self.inputs objectAtIndex:3] analyzeExpressionDelegate:self.delegate].value;
+    self.meter =[[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate].value;
+    self.kilometer = [[self.inputs objectAtIndex:5] analyzeExpressionDelegate:self.delegate].value;
+    self.nauticalMile = [[self.inputs objectAtIndex:6] analyzeExpressionDelegate:self.delegate].value;
+    self.mile = [[self.inputs objectAtIndex:7] analyzeExpressionDelegate:self.delegate].value;
     
     if ((centimeter==NIL_VALUE)||(inch==NIL_VALUE)||(foot==NIL_VALUE)||(yard==NIL_VALUE)||(meter==NIL_VALUE)||(kilometer==NIL_VALUE)||(nauticalMile==NIL_VALUE)||(mile==NIL_VALUE)) {
         [self setOutputsToNil];

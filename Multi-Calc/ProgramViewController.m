@@ -264,7 +264,7 @@
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
     if (!buttonIndex==[alertView cancelButtonIndex]) {
         if ([alertView.title isEqualToString:@"Set Ans"]) {
-            [ProgramBrain analyzeVariableSetter:[alertView.message stringByReplacingOccurrencesOfString:@"?" withString:@""] delegate:self.programBrain.delegate];
+            [[alertView.message deleteFirst:@"?"] analyzeVariableSetterDelegate:self.programBrain.delegate];
         } else {
             [[NSUserDefaults standardUserDefaults] setBool:YES forKey:FIRST_TIME_KEY];
             [[NSUserDefaults standardUserDefaults] synchronize];
@@ -813,7 +813,7 @@
 
 //@synthesize calculateDelegate;
 
-- (id)initWithProgramName:(NSString *)programName delegate:(id <DurationConvertDelegateProtocol, ProgramBrainDelegateProtocol>)delegate
+- (id)initWithProgramName:(NSString *)programName delegate:(id <DurationConvertDelegateProtocol, MathematicAnalyzationDelegate>)delegate
 {
     self = [super init];
     if (self){
@@ -1075,7 +1075,7 @@
 - (void)viewWillAppear:(BOOL)animated
 {
     id list = [[self.navigationController viewControllers] objectAtIndex:0];
-    self.programBrain.delegate=(id <ProgramBrainDelegateProtocol>)[list delegate];
+    self.programBrain.delegate=(id <MathematicAnalyzationDelegate>)[list delegate];
     //self.programBrain.delegate=(id <ProgramBrainDelegateProtocol>)[list delegate];
     self.keyboardOnScreen=NO;
     [self resetFrames];

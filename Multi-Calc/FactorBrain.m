@@ -39,8 +39,8 @@
 
 - (void)compute
 {
-    self.multiple = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate].value;
-    self.other = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate].value;
+    self.multiple = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
+    self.other = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate].value;
     if ((multiple==NIL_VALUE)||(other==NIL_VALUE)) {
         [self setOutputsToNil];
         return;

@@ -142,12 +142,12 @@
 
 - (void)compute
 {
-    anumber = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
-    bnumber = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
-    cnumber = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate];
-    angleAnumber = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:3] outputDefault:NO delegate:self.delegate];//default input degrees
-    angleBnumber = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:4] outputDefault:NO delegate:self.delegate];//output radians
-    angleCnumber = [ProgramBrain analyzeAngle:[self.inputs objectAtIndex:5] outputDefault:NO delegate:self.delegate];
+    anumber = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate];
+    bnumber = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
+    cnumber = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate];
+    angleAnumber = [[self.inputs objectAtIndex:3] analyzeAngleOutputDefault:NO delegate:self.delegate];//default input degrees
+    angleBnumber = [[self.inputs objectAtIndex:4] analyzeAngleOutputDefault:NO delegate:self.delegate];//output radians
+    angleCnumber = [[self.inputs objectAtIndex:4] analyzeAngleOutputDefault:NO delegate:self.delegate];
     
     if ((!GoodValue(anumber))||(!GoodValue(bnumber))||(!GoodValue(cnumber))||(!GoodValue(angleAnumber))||(!GoodValue(angleBnumber))||(!GoodValue(angleCnumber))) {
         [self setOutputsToNil];

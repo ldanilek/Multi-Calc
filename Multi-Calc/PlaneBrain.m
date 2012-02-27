@@ -19,9 +19,9 @@
 
 - (void)compute
 {
-    point1=[ProgramBrain analyzeCoordinate:[self.inputs objectAtIndex:0] delegate:self.delegate];
-    point2=[ProgramBrain analyzeCoordinate:[self.inputs objectAtIndex:1] delegate:self.delegate];
-    point3=[ProgramBrain analyzeCoordinate:[self.inputs objectAtIndex:2] delegate:self.delegate];
+    point1=[[self.inputs objectAtIndex:0] analyzePointDelegate:self.delegate];
+    point2=[[self.inputs objectAtIndex:1] analyzePointDelegate:self.delegate];
+    point3=[[self.inputs objectAtIndex:2] analyzePointDelegate:self.delegate];
     //add programming stuff
     Vector vector1=VectorFromAToB(point1, point2);
     Vector vector2=VectorFromAToB(point1, point3);
@@ -31,10 +31,10 @@
     c=cross.deltaZ;
     d=Add(Add(Multiply(a,point1.x),Multiply(b,point1.y)),Multiply(c,point1.z));
     
-    NSString *astring=[self.class displayForValue:a delegate:self.delegate];
-    NSString *bstring=[self.class displayForValue:b delegate:self.delegate];
-    NSString *cstring=[self.class displayForValue:c delegate:self.delegate];
-    NSString *dstring=[self.class displayForValue:d delegate:self.delegate];
+    NSString *astring=[NSString displayOfValue:a delegate:self.delegate];
+    NSString *bstring=[NSString displayOfValue:b delegate:self.delegate];
+    NSString *cstring=[NSString displayOfValue:c delegate:self.delegate];
+    NSString *dstring=[NSString displayOfValue:d delegate:self.delegate];
     NSString *plane=[NSString stringWithFormat:@"%@x+%@y+%@z=%@", astring, bstring, cstring, dstring];
     [_outputs replaceObjectAtIndex:0 withObject:astring];
     [_outputs replaceObjectAtIndex:1 withObject:bstring];

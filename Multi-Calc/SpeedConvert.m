@@ -45,15 +45,15 @@
 
 - (void)compute
 {
-    self.miperhour = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate].value;
-    self.kmperhour = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate].value;
-    self.ftpersecond = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate].value;
-    self.mpersecond = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3] delegate:self.delegate].value;
-    self.knots = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate].value;
-    mileperminute = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5] delegate:self.delegate].value;
-    mach = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:6] delegate:self.delegate].value;
-    milepersecond = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:7] delegate:self.delegate].value;
-    light = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:8] delegate:self.delegate].value;
+    self.miperhour = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
+    self.kmperhour = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate].value;
+    self.ftpersecond = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate].value;
+    self.mpersecond = [[self.inputs objectAtIndex:3] analyzeExpressionDelegate:self.delegate].value;
+    self.knots = [[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate].value;
+    mileperminute = [[self.inputs objectAtIndex:5] analyzeExpressionDelegate:self.delegate].value;
+    mach = [[self.inputs objectAtIndex:6] analyzeExpressionDelegate:self.delegate].value;
+    milepersecond = [[self.inputs objectAtIndex:7] analyzeExpressionDelegate:self.delegate].value;
+    light = [[self.inputs objectAtIndex:8] analyzeExpressionDelegate:self.delegate].value;
     
     if ((miperhour==NIL_VALUE)||(kmperhour==NIL_VALUE)||(ftpersecond==NIL_VALUE)||(mpersecond==NIL_VALUE)||(knots==NIL_VALUE)||(mileperminute==NIL_VALUE)||(mach==NIL_VALUE)||(milepersecond==NIL_VALUE)||(light==NIL_VALUE)) {
         [self setOutputsToNil];

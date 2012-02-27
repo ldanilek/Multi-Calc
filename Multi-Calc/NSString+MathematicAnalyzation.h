@@ -12,20 +12,20 @@
 
 @interface NSString (MathematicAnalyzation)
 
+- (Vector)analyzeVectorDelegate:(id <MathematicAnalyzationDelegate>)delegate;
 - (double)analyzeFunctionRadians:(BOOL)radians;
 - (double)maybeAnalyzeFunctionRadians:(BOOL)radians;
-- (NumberValue)analyzeAngleOutputDefault:(BOOL)outputShouldBeDefault delegate:(id <ProgramBrainDelegateProtocol>)delegate;
+- (NumberValue)analyzeAngleOutputDefault:(BOOL)outputShouldBeDefault delegate:(id <MathematicAnalyzationDelegate>)delegate;
 - (BOOL)containsLetters;
 - (BOOL)justDouble;
 - (BOOL)letterBeforeIsntOperation:(NSString *)string;
 - (BOOL)isOperation;
-+ (NSString *)displayOfValue:(NumberValue)value delegate:(id <ProgramBrainDelegateProtocol>)delegate;
-+ (NSString *)displayOfVector:(Vector)vector delegate:(id<ProgramBrainDelegateProtocol>)delegate;
-+ (NSString *)replacementForValue:(NumberValue)number delegate:(id <ProgramBrainDelegateProtocol>)delegate;
-- (ThreeD)analyzePointDelegate:(id <ProgramBrainDelegateProtocol>)delegate;
-- (NumberValue)maybeAnalyzeExpressionDelegate:(id <ProgramBrainDelegateProtocol>)delegate;
++ (NSString *)displayOfValue:(NumberValue)value delegate:(id <MathematicAnalyzationDelegate>)delegate;
++ (NSString *)displayOfVector:(Vector)vector delegate:(id<MathematicAnalyzationDelegate>)delegate;
++ (NSString *)replacementForValue:(NumberValue)number delegate:(id <MathematicAnalyzationDelegate>)delegate;
+- (ThreeD)analyzePointDelegate:(id <MathematicAnalyzationDelegate>)delegate;
+- (NumberValue)analyzeExpressionDelegate:(id <MathematicAnalyzationDelegate>)delegate;
 - (double)analyzeFunctionWithVariable:(NSString *)variable ofValue:(double)value radians:(BOOL)radians;
-- (NumberValue)analyzeExpressionDelegate:(id<ProgramBrainDelegateProtocol>)delegate;
-- (NumberValue)analyzeVariableSetterDelegate:(id<ProgramBrainDelegateProtocol>)delegate;
+- (NumberValue)analyzeVariableSetterDelegate:(id<MathematicAnalyzationDelegate>)delegate;
 
 @end

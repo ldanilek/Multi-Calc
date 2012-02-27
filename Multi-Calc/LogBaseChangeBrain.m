@@ -39,8 +39,8 @@
 
 - (void)compute
 {
-    self.b = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
-    self.y = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
+    self.b = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate];
+    self.y = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
     if ((!GoodValue(b))||(!GoodValue(y))) {
         [self setOutputsToNil];
         return;
@@ -48,7 +48,7 @@
     
     self.x = value(log(y.value)/log(b.value));
     
-    [self.outputs replaceObjectAtIndex:0 withObject:[self.class displayForValue:self.x delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:0 withObject:[NSString displayOfValue:self.x delegate:self.delegate]];
 }
 
 @synthesize inputs, outputs;

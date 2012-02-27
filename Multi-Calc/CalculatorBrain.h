@@ -7,7 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "ProgramBrain.h"
+#import "NSString+MathematicAnalyzation.h"
 #import "MultiCalcProtocol.h"
 
 #define COMPUTEFUNCTIONPROGRESS @"Compute Function Progress"
@@ -18,7 +18,7 @@
 - (void)deleteAllFunctionValues;
 @property BOOL radians;
 - (void)setVariable;
-@property (weak) id <ProgramBrainDelegateProtocol> delegate;
+@property (weak) id <MathematicAnalyzationDelegate> delegate;
 - (void)functionIsMissing:(int)function xValue:(double)x;
 @property (retain, nonatomic) NSMutableArray *parametricValues;
 @property (retain, nonatomic) NSMutableArray *functionValues;//only function, not para or polar

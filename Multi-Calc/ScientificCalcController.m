@@ -161,7 +161,7 @@
 
 - (void)displayAnswer:(NumberValue)answer
 {
-    NSString *answerString = [ProgramBrain displayForValue:answer delegate:self.brain.computeDelegate];
+    NSString *answerString = [NSString displayOfValue:answer delegate:self.brain.computeDelegate];
     self.display2.text = answerString;
 }
 
@@ -258,7 +258,7 @@
                     hasNotChanged = [mayBeChanged isEqualToString:toCalculate];
                     if (hasNotChanged) {//if user hasn't changed equation
                         [self displayAnswer:answer];
-                        [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%@→Ans", [ProgramBrain replacementForValue:answer delegate:self.delegate]] delegate:self.delegate];
+                        [[NSString stringWithFormat:@"%@→Ans", [NSString replacementForValue:answer delegate:self.delegate]] analyzeVariableSetterDelegate:self.delegate];
                     }
                     [spinner stopAnimating];//stop spinning
                 });
@@ -271,7 +271,7 @@
             NSString *toCalculate = self.display;
             NumberValue answer = [self.brain computeExpression:toCalculate];
             [self displayAnswer:answer];
-            [ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%@→Ans", [ProgramBrain replacementForValue:answer delegate:self.delegate]] delegate:self.delegate];
+            [[NSString stringWithFormat:@"%@→Ans", [NSString replacementForValue:answer delegate:self.delegate]] analyzeVariableSetterDelegate:self.delegate];
         }
         
     } else if ([operation isEqual:@"⬅"]) {

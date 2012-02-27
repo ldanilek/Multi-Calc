@@ -21,9 +21,9 @@
 
 - (void)compute
 {
-    self.distance = [ProgramBrain analyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
-    self.time = [ProgramBrain analyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
-    self.rate = [ProgramBrain analyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate];
+    self.distance = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate];
+    self.time = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
+    self.rate = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate];
     if ((!GoodValue(distance))||(!GoodValue(time))||(!GoodValue(rate))) {
         [self setOutputsToNil];
         return;
@@ -39,9 +39,9 @@
         time=Divide(distance,rate);
     }
     
-    [self.outputs replaceObjectAtIndex:0 withObject:[self.class displayForValue:self.distance delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[self.class displayForValue:self.time delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[self.class displayForValue:self.rate delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:0 withObject:[NSString displayOfValue:self.distance delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:1 withObject:[NSString displayOfValue:self.time delegate:self.delegate]];
+    [self.outputs replaceObjectAtIndex:2 withObject:[NSString displayOfValue:self.rate delegate:self.delegate]];
 }
 
 - (BOOL)onlyOneInput {

@@ -10,7 +10,6 @@
 #import "CalculatorBrain.h"
 #import "BasicViewController.h"
 #import "CalculatorMenu.h"
-#import "ProgramBrain.h"
 #import "GraphView.h"
 #import "CalculatorButtonsView.h"
 #import "MultiCalcProtocol.h"
@@ -54,7 +53,7 @@
 @property (nonatomic) GraphingCalculatorType type;
 - (void)updateFunctionValuesAndThen:(void(^)(void))block;
 @property (strong, readonly) CalculatorBrain *brain;
-@property (weak) id <CalculatorViewControllerDelegateProtocol,ProgramBrainDelegateProtocol> delegate;
+@property (weak) id <CalculatorViewControllerDelegateProtocol,MathematicAnalyzationDelegate> delegate;
 @property (weak, nonatomic) IBOutlet UILabel *display1;
 @property (weak, nonatomic) IBOutlet UILabel *display2;
 @property (weak, nonatomic) IBOutlet UILabel *display3;

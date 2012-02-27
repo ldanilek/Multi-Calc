@@ -243,14 +243,14 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
     NSString *programName = [_programList objectAtIndex:indexPath.row];
-    ProgramViewController *pvc = [[ProgramViewController alloc] initWithProgramName:programName delegate:(id <ProgramBrainDelegateProtocol, DurationConvertDelegateProtocol>)self.delegate];
+    ProgramViewController *pvc = [[ProgramViewController alloc] initWithProgramName:programName delegate:(id <MathematicAnalyzationDelegate, DurationConvertDelegateProtocol>)self.delegate];
     [self.delegate.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)pvc];
     pvc.supportsBlocks=[self.delegate supportsBlocks];
     BOOL basicstuff = self.basic;
     pvc.basic = basicstuff;
     BOOL convertStuff = self.conversions;
     pvc.convert=convertStuff;
-    pvc.calculationDelegate=(id <ProgramBrainDelegateProtocol, DurationConvertDelegateProtocol>)self.delegate;
+    pvc.calculationDelegate=(id <MathematicAnalyzationDelegate, DurationConvertDelegateProtocol>)self.delegate;
     [self.navigationController pushViewController:pvc animated:YES];
     //[pvc release];
     // Navigation logic may go here. Create and push another view controller.

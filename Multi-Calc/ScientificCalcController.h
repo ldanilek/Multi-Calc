@@ -10,7 +10,6 @@
 #import "ScientificBrain.h"
 #import "BasicViewController.h"
 #import "CalculatorMenu.h"
-#import "ProgramBrain.h"
 #import "CalculatorViewController.h"
 #import "RotatableTableViewController.h"
 
@@ -26,7 +25,7 @@
 @property BOOL isEdittingEquation;
 
 @property (retain, readonly) ScientificBrain *brain;
-@property (retain) id <MenuProtocol, ProgramBrainDelegateProtocol> delegate;
+@property (retain) id <MenuProtocol, MathematicAnalyzationDelegate> delegate;
 @property (retain) IBOutlet UILabel *display1;
 @property (retain) IBOutlet UILabel *display2;
 @property (retain, nonatomic) NSString *display;

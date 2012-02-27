@@ -24,7 +24,7 @@
     NSMutableArray *mutableset = [NSMutableArray array];
     for (NSString *value in self.inputs) {
         if (value.length) {
-            double valueDouble = [ProgramBrain maybeAnalyzeInput:value delegate:self.delegate].value;
+            double valueDouble = [value analyzeExpressionDelegate:self.delegate].value;
             if (valueDouble==NIL_VALUE) {
                 [self setOutputsToNil];
                 return;

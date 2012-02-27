@@ -12,9 +12,13 @@
 
 - (void)compute
 {
+    long long(^factorial)(int) = ^(int tofactorial) {
+        if (tofactorial<=1) return (long long)1;
+        return tofactorial*factorial(tofactorial-1);
+    };
     combo = [[self.inputs objectAtIndex:2] hasPrefix:@"c"];
-    n = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate];
-    r = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate];
+    n = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate];
+    r = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
     NumberValue k = Subtract(n,r);
 	if ((!GoodValue(n))||(!GoodValue(r))) {
         [self setOutputsToNil];
@@ -27,17 +31,17 @@
             for (int num=k.value+1; num<=n.value; num++) {
                 number*=num;
             }
-            int rFactorial = [ProgramBrain factorial:r.value];
+            long long rFactorial = factorial(r.value);
             answer.value=number/rFactorial;
         } else {
             if (n.value==r.value) {
                 answer=value(1);
             } else {
-                int number=1;
-                for (int num=r.value+1; num<=n.value; num++) {
+                long long number=1;
+                for (long long num=r.value+1; num<=n.value; num++) {
                     number*=num;
                 }
-                int kFactorial = [ProgramBrain factorial:k.value];
+                long long kFactorial = factorial(k.value);
                 answer.value=number/kFactorial;
             }
         }
@@ -48,7 +52,7 @@
         }
     }
     
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", answer]];
+    [self.outputs replaceObjectAtIndex:0 withObject:[NSString displayOfValue:answer delegate:self.delegate]];
 }
 
 @synthesize inputs, outputs;

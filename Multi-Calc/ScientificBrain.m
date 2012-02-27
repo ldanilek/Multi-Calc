@@ -7,6 +7,7 @@
 //
 
 #import "ScientificBrain.h"
+#import "NSString+MathematicAnalyzation.h"
 
 @implementation ScientificBrain
 
@@ -36,7 +37,7 @@
         expression = [@"(" stringByAppendingString:expression];
         nestedParenthesis++;
     }
-    self.operand = [ProgramBrain maybeAnalyzeInput:expression delegate:self.computeDelegate];
+    self.operand = [expression analyzeExpressionDelegate:self.computeDelegate];
     
     return operand;
 }

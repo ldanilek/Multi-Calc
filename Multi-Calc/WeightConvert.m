@@ -12,12 +12,12 @@
 
 - (void)compute
 {
-    gram = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:0] delegate:self.delegate].value;
-    ounce = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:1] delegate:self.delegate].value;
-    pound = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:2] delegate:self.delegate].value;
-    kilogram = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:3] delegate:self.delegate].value;
-    ton = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:4] delegate:self.delegate].value;
-    metricTon = [ProgramBrain maybeAnalyzeInput:[self.inputs objectAtIndex:5] delegate:self.delegate].value;
+    gram = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
+    ounce = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate].value;
+    pound = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
+    kilogram = [[self.inputs objectAtIndex:3] analyzeExpressionDelegate:self.delegate].value;
+    ton = [[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate].value;
+    metricTon = [[self.inputs objectAtIndex:5] analyzeExpressionDelegate:self.delegate].value;
     
 	if ((gram==NIL_VALUE)||(ounce==NIL_VALUE)||(pound==NIL_VALUE)||(kilogram==NIL_VALUE)||(ton==NIL_VALUE)||(metricTon==NIL_VALUE)) {
         [self setOutputsToNil];

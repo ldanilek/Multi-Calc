@@ -7,7 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "ProgramBrain.h"
+#import "NSString+MathematicAnalyzation.h"
 
 @interface ProgramQuikCalc : UIViewController <UIPickerViewDelegate, UIPickerViewDataSource, UITextFieldDelegate, UIAlertViewDelegate>
 @property (retain, nonatomic) IBOutlet UIButton *backButton;
@@ -16,7 +16,7 @@
 @property (retain, nonatomic) IBOutlet UIView *tapSensitiveView;
 
 @property (assign) UIViewController *delegate;
-@property (weak) id <ProgramBrainDelegateProtocol> calculateDelegate;
+@property (weak) id <MathematicAnalyzationDelegate> calculateDelegate;
 
 @property (retain) NSArray *outputsAndInputsToUse;
 

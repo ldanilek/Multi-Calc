@@ -27,7 +27,7 @@
     BOOL shouldCalculate;
 }
 
-@property (weak) id <ProgramBrainDelegateProtocol, DurationConvertDelegateProtocol>calculationDelegate;
+@property (weak) id <MathematicAnalyzationDelegate, DurationConvertDelegateProtocol>calculationDelegate;
 
 @property (retain) IBOutlet UIButton *storeButton;
 //@property (weak) id <ProgramBrainDelegateProtocol> calculateDelegate;
@@ -149,7 +149,7 @@
 
 
 
-@property (retain) ProgramBrain  <ProgramBrainProtocol> *programBrain;
-- (id)initWithProgramName:(NSString *)programName delegate:(id <DurationConvertDelegateProtocol, ProgramBrainDelegateProtocol>)delegate;
+@property (strong) ProgramBrain  <ProgramBrainProtocol> *programBrain;
+- (id)initWithProgramName:(NSString *)programName delegate:(id <DurationConvertDelegateProtocol, MathematicAnalyzationDelegate>)delegate;
 
 @end
