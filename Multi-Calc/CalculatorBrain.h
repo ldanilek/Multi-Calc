@@ -10,7 +10,10 @@
 #import "NSString+MathematicAnalyzation.h"
 #import "MultiCalcProtocol.h"
 
-#define COMPUTEFUNCTIONPROGRESS @"Compute Function Progress"
+#define COMPUTEFUNCTIONTOTALPROGRESS @"Compute Function total Progress"
+#define COMPUTEFUNCTIONSTARTPROCESS @"Compute Function start process"
+#define FUNCTIONTOTALKEY @"key for function total"
+#define NEXTFUNCTIONPROCESSKEY @"key for next process in function"
 
 @interface CalculatorBrain : NSObject 
 

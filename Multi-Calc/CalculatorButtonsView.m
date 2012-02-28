@@ -28,7 +28,7 @@
 
 - (CGFloat)randFraction {
     CGFloat random = (rand()%11);
-    return (random/20)+0.5;
+    return (random/20);
 }
 
 - (UIColor *)randomColor {

@@ -11,7 +11,10 @@
 @implementation NSString (ConvenienceString)
 
 - (NSString *)insertString:(NSString *)string atIndex:(int)index {
-    return [NSString stringWithFormat:@"%@%@%@", [self substringToIndex:index], string, [self substringFromIndex:index]];
+    NSLog(@"Starting To Insert");
+    NSString *before = [self substringToIndex:index];
+    NSString *after = [self substringFromIndex:index];
+    return [NSString stringWithFormat:@"%@%@%@", before, string, after];
 }
 
 + (NSString *)letter:(int)letterindex {

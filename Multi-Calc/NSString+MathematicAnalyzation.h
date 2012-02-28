@@ -10,6 +10,11 @@
 #import "MultiCalcProtocol.h"
 #import "NSString+ConvenienceString.h"
 
+#define ANALYZEINPUTTOTAL @"notification name analyze input total"
+#define TOTALPROCESSCOUNTKEY @"key for total process count"
+#define ANALYZEINPUTSTARTING @"notification name analyze input starting process"
+#define CURRENTPROCESSKEY @"key for current process"
+
 @interface NSString (MathematicAnalyzation)
 
 - (Vector)analyzeVectorDelegate:(id <MathematicAnalyzationDelegate>)delegate;

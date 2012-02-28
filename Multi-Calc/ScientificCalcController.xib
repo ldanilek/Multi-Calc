@@ -2,13 +2,13 @@
 <archive type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="7.10">
 	<data>
 		<int key="IBDocument.SystemTarget">1280</int>
-		<string key="IBDocument.SystemVersion">11C74</string>
-		<string key="IBDocument.InterfaceBuilderVersion">1938</string>
-		<string key="IBDocument.AppKitVersion">1138.23</string>
-		<string key="IBDocument.HIToolboxVersion">567.00</string>
+		<string key="IBDocument.SystemVersion">11D50b</string>
+		<string key="IBDocument.InterfaceBuilderVersion">2177</string>
+		<string key="IBDocument.AppKitVersion">1138.32</string>
+		<string key="IBDocument.HIToolboxVersion">568.00</string>
 		<object class="NSMutableDictionary" key="IBDocument.PluginVersions">
 			<string key="NS.key.0">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-			<string key="NS.object.0">933</string>
+			<string key="NS.object.0">1173</string>
 		</object>
 		<object class="NSArray" key="IBDocument.IntegratedClassDependencies">
 			<bool key="EncodedWithXMLCoder">YES</bool>
@@ -60,7 +60,7 @@
 						</object>
 						<object class="NSColor" key="IBUINormalTitleColor">
 							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+							<bytes key="NSRGB">MC43OTI1NTAyMjMyIDAuMzk3OTk4NzU3OSAwLjAwMTYzOTE5NTU5OAA</bytes>
 						</object>
 						<object class="NSColor" key="IBUINormalTitleShadowColor" id="263816825">
 							<int key="NSColorSpace">3</int>
@@ -94,7 +94,7 @@
 						<reference key="IBUIHighlightedTitleColor" ref="651748318"/>
 						<object class="NSColor" key="IBUINormalTitleColor">
 							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+							<bytes key="NSRGB">MC43OTI1NTAyMjMyIDAuMzk3OTk4NzU3OSAwLjAwMTYzOTE5NTU5OAA</bytes>
 						</object>
 						<reference key="IBUINormalTitleShadowColor" ref="263816825"/>
 						<reference key="IBUIFontDescription" ref="229374681"/>
@@ -116,7 +116,7 @@
 						<reference key="IBUIHighlightedTitleColor" ref="651748318"/>
 						<object class="NSColor" key="IBUINormalTitleColor">
 							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+							<bytes key="NSRGB">MC42OTgwMzkyMzM3IDAuMTMzMzMzMzQwMyAwLjEzMzMzMzM0MDMAA</bytes>
 						</object>
 						<reference key="IBUINormalTitleShadowColor" ref="263816825"/>
 						<reference key="IBUIFontDescription" ref="229374681"/>
@@ -128,7 +128,7 @@
 						<string key="NSFrame">{{257, 333}, {50, 50}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
 						<reference key="NSWindow"/>
-						<reference key="NSNextKeyView" ref="1051140417"/>
+						<reference key="NSNextKeyView" ref="849964597"/>
 						<bool key="IBUIOpaque">NO</bool>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 						<int key="IBUIContentHorizontalAlignment">0</int>
@@ -138,7 +138,7 @@
 						<reference key="IBUIHighlightedTitleColor" ref="651748318"/>
 						<object class="NSColor" key="IBUINormalTitleColor">
 							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+							<bytes key="NSRGB">MC43OTI1NTAyMjMyIDAuMzk3OTk4NzU3OSAwLjAwMTYzOTE5NTU5OAA</bytes>
 						</object>
 						<reference key="IBUINormalTitleShadowColor" ref="263816825"/>
 						<reference key="IBUIFontDescription" ref="229374681"/>
@@ -160,7 +160,7 @@
 						<reference key="IBUIHighlightedTitleColor" ref="651748318"/>
 						<object class="NSColor" key="IBUINormalTitleColor">
 							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+							<bytes key="NSRGB">MC43OTI1NTAyMjMyIDAuMzk3OTk4NzU3OSAwLjAwMTYzOTE5NTU5OAA</bytes>
 						</object>
 						<reference key="IBUINormalTitleShadowColor" ref="263816825"/>
 						<reference key="IBUIFontDescription" ref="229374681"/>
@@ -172,6 +172,7 @@
 						<string key="NSFrame">{{257, 392}, {50, 50}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
 						<reference key="NSWindow"/>
+						<reference key="NSNextKeyView"/>
 						<bool key="IBUIOpaque">NO</bool>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 						<int key="IBUIContentHorizontalAlignment">0</int>
@@ -179,9 +180,9 @@
 						<int key="IBUIButtonType">1</int>
 						<string key="IBUINormalTitle">=</string>
 						<reference key="IBUIHighlightedTitleColor" ref="651748318"/>
-						<object class="NSColor" key="IBUINormalTitleColor">
+						<object class="NSColor" key="IBUINormalTitleColor" id="205688620">
 							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+							<bytes key="NSRGB">MCAwIDAAA</bytes>
 						</object>
 						<reference key="IBUINormalTitleShadowColor" ref="263816825"/>
 						<reference key="IBUIFontDescription" ref="229374681"/>
@@ -203,7 +204,7 @@
 						<reference key="IBUIHighlightedTitleColor" ref="651748318"/>
 						<object class="NSColor" key="IBUINormalTitleColor">
 							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+							<bytes key="NSRGB">MC42OTgwMzkyMzM3IDAuMTMzMzMzMzQwMyAwLjEzMzMzMzM0MDMAA</bytes>
 						</object>
 						<reference key="IBUINormalTitleShadowColor" ref="263816825"/>
 						<reference key="IBUIFontDescription" ref="229374681"/>
@@ -225,7 +226,7 @@
 						<reference key="IBUIHighlightedTitleColor" ref="651748318"/>
 						<object class="NSColor" key="IBUINormalTitleColor">
 							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+							<bytes key="NSRGB">MC43OTI1NTAyMjMyIDAuMzk3OTk4NzU3OSAwLjAwMTYzOTE5NTU5OAA</bytes>
 						</object>
 						<reference key="IBUINormalTitleShadowColor" ref="263816825"/>
 						<reference key="IBUIFontDescription" ref="229374681"/>
@@ -234,7 +235,7 @@
 					<object class="IBUIButton" id="940080785">
 						<reference key="NSNextResponder" ref="191373211"/>
 						<int key="NSvFlags">292</int>
-						<string key="NSFrame">{{221, 152}, {30, 54}}</string>
+						<string key="NSFrame">{{221, 155}, {30, 54}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
 						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="63206292"/>
@@ -246,8 +247,8 @@
 						<string key="IBUINormalTitle">)</string>
 						<reference key="IBUIHighlightedTitleColor" ref="651748318"/>
 						<object class="NSColor" key="IBUINormalTitleColor">
-							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+							<int key="NSColorSpace">2</int>
+							<bytes key="NSRGB">MC4wNTA5ODAzOTY1NyAwIDAuNTI5NDExNzkyOAA</bytes>
 						</object>
 						<reference key="IBUINormalTitleShadowColor" ref="263816825"/>
 						<object class="IBUIFontDescription" key="IBUIFontDescription" id="501812055">
@@ -265,7 +266,7 @@
 					<object class="IBUIButton" id="570485113">
 						<reference key="NSNextResponder" ref="191373211"/>
 						<int key="NSvFlags">292</int>
-						<string key="NSFrame">{{188, 153}, {30, 53}}</string>
+						<string key="NSFrame">{{187, 155}, {30, 53}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
 						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="940080785"/>
@@ -277,8 +278,8 @@
 						<string key="IBUINormalTitle">(</string>
 						<reference key="IBUIHighlightedTitleColor" ref="651748318"/>
 						<object class="NSColor" key="IBUINormalTitleColor">
-							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+							<int key="NSColorSpace">2</int>
+							<bytes key="NSRGB">MC4wNTA5ODAzOTY1NyAwIDAuNTI5NDExNzkyOAA</bytes>
 						</object>
 						<reference key="IBUINormalTitleShadowColor" ref="263816825"/>
 						<reference key="IBUIFontDescription" ref="501812055"/>
@@ -303,7 +304,7 @@
 						<reference key="IBUIHighlightedTitleColor" ref="651748318"/>
 						<object class="NSColor" key="IBUINormalTitleColor">
 							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+							<bytes key="NSRGB">MC43OTI1NTAyMjMyIDAuMzk3OTk4NzU3OSAwLjAwMTYzOTE5NTU5OAA</bytes>
 						</object>
 						<reference key="IBUINormalTitleShadowColor" ref="263816825"/>
 						<reference key="IBUIFontDescription" ref="229374681"/>
@@ -312,7 +313,7 @@
 					<object class="IBUIButton" id="231129514">
 						<reference key="NSNextResponder" ref="191373211"/>
 						<int key="NSvFlags">292</int>
-						<string key="NSFrame">{{73, 154}, {52, 51}}</string>
+						<string key="NSFrame">{{131, 156}, {52, 51}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
 						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="1048761291"/>
@@ -328,7 +329,7 @@
 						<reference key="IBUIHighlightedTitleColor" ref="651748318"/>
 						<object class="NSColor" key="IBUINormalTitleColor">
 							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+							<bytes key="NSRGB">MC43ODk4NTk2OTM5IDAgMC4wMDg1NzA3NzI1NDQAA</bytes>
 						</object>
 						<reference key="IBUINormalTitleShadowColor" ref="263816825"/>
 						<reference key="IBUIFontDescription" ref="229374681"/>
@@ -353,7 +354,7 @@
 						<reference key="IBUIHighlightedTitleColor" ref="651748318"/>
 						<object class="NSColor" key="IBUINormalTitleColor">
 							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+							<bytes key="NSRGB">MC43OTI1NTAyMjMyIDAuMzk3OTk4NzU3OSAwLjAwMTYzOTE5NTU5OAA</bytes>
 						</object>
 						<reference key="IBUINormalTitleShadowColor" ref="263816825"/>
 						<reference key="IBUIFontDescription" ref="229374681"/>
@@ -378,7 +379,7 @@
 						<reference key="IBUIHighlightedTitleColor" ref="651748318"/>
 						<object class="NSColor" key="IBUINormalTitleColor">
 							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+							<bytes key="NSRGB">MC41MjE1Njg2NTYgMC4yNDYxOTA3NDc4IDAuMjE3ODQ2NzEwNQA</bytes>
 						</object>
 						<reference key="IBUINormalTitleShadowColor" ref="263816825"/>
 						<reference key="IBUIFontDescription" ref="501812055"/>
@@ -387,9 +388,10 @@
 					<object class="IBUIButton" id="849964597">
 						<reference key="NSNextResponder" ref="191373211"/>
 						<int key="NSvFlags">292</int>
-						<string key="NSFrame">{{259, 98}, {48, 47}}</string>
+						<string key="NSFrame">{{7, 391}, {53, 51}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
 						<reference key="NSWindow"/>
+						<reference key="NSNextKeyView" ref="1051140417"/>
 						<bool key="IBUIOpaque">NO</bool>
 						<object class="IBUIAccessibilityConfiguration" key="IBUIAccessibilityConfiguration">
 							<string key="IBUIAccessibilityLabel">sqrt</string>
@@ -402,7 +404,7 @@
 						<reference key="IBUIHighlightedTitleColor" ref="651748318"/>
 						<object class="NSColor" key="IBUINormalTitleColor">
 							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+							<bytes key="NSRGB">MC41NDUwOTgwNjYzIDAuMzUyOTQxMTg1MiAwLjE2ODYyNzQ1NTgAA</bytes>
 						</object>
 						<reference key="IBUINormalTitleShadowColor" ref="263816825"/>
 						<reference key="IBUIFontDescription" ref="501812055"/>
@@ -427,7 +429,7 @@
 						<reference key="IBUIHighlightedTitleColor" ref="651748318"/>
 						<object class="NSColor" key="IBUINormalTitleColor">
 							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+							<bytes key="NSRGB">MC4wMDEwNjE2NjIyMjggMC41MTMzMTMxMzc4IDAuMDAxNjQ3MTg5NzU2AA</bytes>
 						</object>
 						<reference key="IBUINormalTitleShadowColor" ref="263816825"/>
 						<object class="IBUIFontDescription" key="IBUIFontDescription">
@@ -445,7 +447,7 @@
 					<object class="IBUIButton" id="1048761291">
 						<reference key="NSNextResponder" ref="191373211"/>
 						<int key="NSvFlags">292</int>
-						<string key="NSFrame">{{133, 153}, {47, 54}}</string>
+						<string key="NSFrame">{{73, 154}, {50, 54}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
 						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="570485113"/>
@@ -461,7 +463,7 @@
 						<reference key="IBUIHighlightedTitleColor" ref="651748318"/>
 						<object class="NSColor" key="IBUINormalTitleColor">
 							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+							<bytes key="NSRGB">MC4wMDEwNjE2NjIyMjggMC41MTMzMTMxMzc4IDAuMDAxNjQ3MTg5NzU2AA</bytes>
 						</object>
 						<reference key="IBUINormalTitleShadowColor" ref="263816825"/>
 						<object class="IBUIFontDescription" key="IBUIFontDescription">
@@ -492,7 +494,7 @@
 						<reference key="IBUIHighlightedTitleColor" ref="651748318"/>
 						<object class="NSColor" key="IBUINormalTitleColor">
 							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+							<bytes key="NSRGB">MC41MjE1Njg2NTYgMC4yNDYxOTA3NDc4IDAuMjE3ODQ2NzEwNQA</bytes>
 						</object>
 						<reference key="IBUINormalTitleShadowColor" ref="263816825"/>
 						<object class="IBUIFontDescription" key="IBUIFontDescription">
@@ -745,7 +747,7 @@
 						<reference key="IBUIHighlightedTitleColor" ref="651748318"/>
 						<object class="NSColor" key="IBUINormalTitleColor">
 							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+							<bytes key="NSRGB">MC4wNjE0ODUyMjU4IDAuMDk3ODgyMzY0ODEgMC4xNjYxOTQ5OTM2AA</bytes>
 						</object>
 						<reference key="IBUINormalTitleShadowColor" ref="263816825"/>
 						<object class="IBUIFontDescription" key="IBUIFontDescription">
@@ -766,7 +768,7 @@
 						<string key="NSFrame">{{187, 98}, {64, 47}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
 						<reference key="NSWindow"/>
-						<reference key="NSNextKeyView" ref="515769858"/>
+						<reference key="NSNextKeyView" ref="319104956"/>
 						<string key="NSReuseIdentifierKey">_NS:222</string>
 						<bool key="IBUIOpaque">NO</bool>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
@@ -778,7 +780,7 @@
 						<reference key="IBUIHighlightedTitleColor" ref="651748318"/>
 						<object class="NSColor" key="IBUINormalTitleColor">
 							<int key="NSColorSpace">1</int>
-							<bytes key="NSRGB">MC4xOTYwNzg0MzQ2IDAuMzA5ODAzOTMyOSAwLjUyMTU2ODY1NgA</bytes>
+							<bytes key="NSRGB">MC41MjE1Njg2NTYgMC4yNDYxOTA3NDc4IDAuMjE3ODQ2NzEwNQA</bytes>
 						</object>
 						<reference key="IBUINormalTitleShadowColor" ref="263816825"/>
 						<object class="IBUIFontDescription" key="IBUIFontDescription">
@@ -811,10 +813,7 @@
 								<bool key="IBUIUserInteractionEnabled">NO</bool>
 								<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 								<string key="IBUIText">0</string>
-								<object class="NSColor" key="IBUITextColor" id="205688620">
-									<int key="NSColorSpace">1</int>
-									<bytes key="NSRGB">MCAwIDAAA</bytes>
-								</object>
+								<reference key="IBUITextColor" ref="205688620"/>
 								<nil key="IBUIHighlightedColor"/>
 								<int key="IBUIBaselineAdjustment">1</int>
 								<float key="IBUIMinimumFontSize">10</float>
@@ -887,9 +886,10 @@
 					<object class="IBUIButton" id="319104956">
 						<reference key="NSNextResponder" ref="191373211"/>
 						<int key="NSvFlags">292</int>
-						<string key="NSFrame">{{7, 391}, {53, 51}}</string>
+						<string key="NSFrame">{{257, 98}, {50, 47}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
 						<reference key="NSWindow"/>
+						<reference key="NSNextKeyView" ref="515769858"/>
 						<string key="NSReuseIdentifierKey">_NS:225</string>
 						<bool key="IBUIOpaque">NO</bool>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
@@ -1218,9 +1218,9 @@
 						<string key="label">digitPressed:</string>
 						<reference key="source" ref="319104956"/>
 						<reference key="destination" ref="372490531"/>
-						<int key="IBEventType">2</int>
+						<int key="IBEventType">8</int>
 					</object>
-					<int key="connectionID">83</int>
+					<int key="connectionID">89</int>
 				</object>
 				<object class="IBConnectionRecord">
 					<object class="IBCocoaTouchEventConnection" key="connection">
@@ -1255,13 +1255,10 @@
 							<reference ref="515769858"/>
 							<reference ref="63206292"/>
 							<reference ref="784846465"/>
-							<reference ref="940080785"/>
-							<reference ref="570485113"/>
 							<reference ref="817533689"/>
 							<reference ref="498810087"/>
 							<reference ref="1062855220"/>
 							<reference ref="392719229"/>
-							<reference ref="319104956"/>
 							<reference ref="274710771"/>
 							<reference ref="844517183"/>
 							<reference ref="715424020"/>
@@ -1270,17 +1267,20 @@
 							<reference ref="574209899"/>
 							<reference ref="1048275687"/>
 							<reference ref="51991976"/>
-							<reference ref="1048761291"/>
 							<reference ref="728289250"/>
 							<reference ref="819508514"/>
 							<reference ref="184044057"/>
 							<reference ref="181398694"/>
-							<reference ref="231129514"/>
 							<reference ref="962930033"/>
 							<reference ref="69423445"/>
 							<reference ref="153055505"/>
 							<reference ref="1051140417"/>
+							<reference ref="319104956"/>
 							<reference ref="849964597"/>
+							<reference ref="570485113"/>
+							<reference ref="231129514"/>
+							<reference ref="940080785"/>
+							<reference ref="1048761291"/>
 						</object>
 						<reference key="parent" ref="0"/>
 					</object>
@@ -1522,7 +1522,7 @@
 					<string>84.IBPluginDependency</string>
 					<string>9.IBPluginDependency</string>
 				</object>
-				<object class="NSMutableArray" key="dict.values">
+				<object class="NSArray" key="dict.values">
 					<bool key="EncodedWithXMLCoder">YES</bool>
 					<string>ScientificCalcController</string>
 					<string>com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
@@ -1578,7 +1578,7 @@
 				<reference key="dict.values" ref="0"/>
 			</object>
 			<nil key="sourceID"/>
-			<int key="maxID">86</int>
+			<int key="maxID">89</int>
 		</object>
 		<object class="IBClassDescriber" key="IBDocument.Classes">
 			<object class="NSMutableArray" key="referencedPartialClassDescriptions">
@@ -1594,7 +1594,7 @@
 							<string>modePressed:</string>
 							<string>operationPressed:</string>
 						</object>
-						<object class="NSMutableArray" key="dict.values">
+						<object class="NSArray" key="dict.values">
 							<bool key="EncodedWithXMLCoder">YES</bool>
 							<string>UIButton</string>
 							<string>UIButton</string>
@@ -1609,7 +1609,7 @@
 							<string>modePressed:</string>
 							<string>operationPressed:</string>
 						</object>
-						<object class="NSMutableArray" key="dict.values">
+						<object class="NSArray" key="dict.values">
 							<bool key="EncodedWithXMLCoder">YES</bool>
 							<object class="IBActionInfo">
 								<string key="name">digitPressed:</string>
@@ -1633,7 +1633,7 @@
 							<string>display2</string>
 							<string>spinner</string>
 						</object>
-						<object class="NSMutableArray" key="dict.values">
+						<object class="NSArray" key="dict.values">
 							<bool key="EncodedWithXMLCoder">YES</bool>
 							<string>UILabel</string>
 							<string>UILabel</string>
@@ -1648,7 +1648,7 @@
 							<string>display2</string>
 							<string>spinner</string>
 						</object>
-						<object class="NSMutableArray" key="dict.values">
+						<object class="NSArray" key="dict.values">
 							<bool key="EncodedWithXMLCoder">YES</bool>
 							<object class="IBToOneOutletInfo">
 								<string key="name">display1</string>
@@ -1679,6 +1679,6 @@
 		</object>
 		<bool key="IBDocument.PluginDeclaredDependenciesTrackSystemTargetVersion">YES</bool>
 		<int key="IBDocument.defaultPropertyAccessControl">3</int>
-		<string key="IBCocoaTouchPluginVersion">933</string>
+		<string key="IBCocoaTouchPluginVersion">1173</string>
 	</data>
 </archive>

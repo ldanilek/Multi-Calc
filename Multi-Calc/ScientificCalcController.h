@@ -15,7 +15,6 @@
 
 @interface ScientificCalcController : UIViewController 
 {
-    ScientificBrain *brain;
     NSSet *operationsWhichNeedArgumentBefore;
 }
 @property BOOL shouldBlinkCursor;
@@ -24,7 +23,6 @@
 
 @property BOOL isEdittingEquation;
 
-@property (retain, readonly) ScientificBrain *brain;
 @property (retain) id <MenuProtocol, MathematicAnalyzationDelegate> delegate;
 @property (retain) IBOutlet UILabel *display1;
 @property (retain) IBOutlet UILabel *display2;

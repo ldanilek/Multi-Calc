@@ -11,13 +11,14 @@
 #define CURSOR_BLINK_TIME .56
 
 @interface ScientificCalcController() <UITableViewDelegate, UITableViewDataSource>
+@property (retain, readonly) ScientificBrain *brain;
 @end
 
 @implementation ScientificCalcController
 
 @synthesize shouldBlinkCursor;
 
-
+@synthesize brain=_brain;
 
 - (void)blinkCursor
 {
@@ -190,10 +191,11 @@
 }
 
 - (ScientificBrain *)brain{
-    if (!brain) {brain = [[ScientificBrain alloc] init];
-        brain.computeDelegate=self.delegate;
+    if (!_brain) {
+        _brain = [[ScientificBrain alloc] init];
+        _brain.computeDelegate=self.delegate;
     }
-    return brain;
+    return _brain;
 }
 
 - (IBAction)digitPressed:(UIButton *)sender

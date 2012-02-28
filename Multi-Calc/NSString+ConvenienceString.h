@@ -28,7 +28,7 @@
 - (BOOL)endsInOneOfSuffixes:(NSArray *)suffixes;
 + (NSString *)letter:(int)letterindex;
 + (NSString *)randomString;
-- (NSString *)insertString:(NSString *)string atIndex:(int)index;
+//- (NSString *)insertString:(NSString *)string atIndex:(int)index; Doesn't work for some reason.
 - (NSString *)deleteSubstring:(NSString *)substring;
 - (NSString *)deleteRange:(NSRange)range;
 - (NSString *)deleteFirst:(NSString *)substring;

@@ -18,13 +18,6 @@
 #define DOMAINERROR @"Domain Error"
 #define INVALIDINPUT @"Invalid Input"
 
-#define ANALYZEINPUTPROGRESS @"AnalyzeInputProgress"
-#define TOTAL @"TotalProgressCount"
-#define STARTINGNEXT @"Starting Next"
-#define PROGRESSION @"Progression"
-#define PROGRESSPROPERTY @"Progress Property"
-#define ENDINGNEXT @"Ending Next"
-
 #define THETA @"θ"
 
 #define NIL_VALUE 12374218.75

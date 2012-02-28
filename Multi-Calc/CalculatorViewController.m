@@ -16,7 +16,6 @@
 
 @interface CalculatorViewController() {
     double totalProgress;//these are variables to speed graphing
-    double currentProgress;
 }
 + (NSString *)insertString:(NSString *)inserted intoString:(NSString *)superstring atIndex:(unsigned int)index;
 - (void)moveDisplayUp;
@@ -341,119 +340,6 @@
         self.explanationLabel.hidden=YES;
     }
 }
-/*
-- (void)sendMessage:(NSArray *)message
-{
-    void(^handleMessage)(void) = ^ {
-        if ([message containsObject:@"AllProcessesComplete"]) {
-            NSLog(@"All Done");
-            currentProgress=0;
-            totalProgress=0;
-            [self setProgress:1];
-            [self.operationProgressBar setProgress:1 animated:NO];
-            self.operationProgressBar.hidden = YES;
-            self.operationProgressBar.progress = 0;
-            return;
-        }
-        if ([message containsObject:@"GraphAnalyzeDone"]) {
-            if (self.type==GraphingCalculatorTypeGraph)[self.graphView setNeedsDisplay];
-            return;
-        }
-        NSString *type = [message objectAtIndex:0];
-        NSString *topic = [message objectAtIndex:1];
-        NSString *valueIdentifier = [message objectAtIndex:2];
-        NSString *value = [message objectAtIndex:3];
-        if ([type isEqual:@"AnalyzeInput"]) {//type starting step 2 of 3
-            
-            if ([topic isEqualToString:@"Progress"]) {
-                
-                if ([valueIdentifier isEqual:@"TotalProcessCount"]) {
-                    if (self.type==GraphingCalculatorTypeDefault) {
-                        if (!totalProgress) {
-                            totalProgress=[value doubleValue];
-                        }
-                    }
-                } else if ([valueIdentifier isEqualToString:@"Starting"]) {
-                    if (self.type==GraphingCalculatorTypeDefault) {
-                        self.operationProgressBar.hidden=NO;
-                        
-                        if ([value isEqual:@"Next"]) {
-                            currentProgress++;
-                        }
-                        double toAddOrSubtract = 1/(totalProgress*3);
-                        double fraction = currentProgress/totalProgress;
-                        fraction -= toAddOrSubtract;
-                        
-                        if (fraction>1) fraction=1;
-                        if (fraction<0) fraction=0;
-                        NSLog(@"Set Progress to %g%@", fraction*100, @"%");
-                        [self setProgress:fraction];
-                    }
-                } else if ([valueIdentifier isEqualToString:@"Ending"]) {
-                    if (self.type==GraphingCalculatorTypeDefault) {
-                        self.operationProgressBar.hidden=NO;
-                        
-                        double toAddOrSubtract = 1/(totalProgress*3);
-                        double fraction = currentProgress/totalProgress;
-                        fraction += 2*toAddOrSubtract;
-                        
-                        if (fraction>1) fraction=1;
-                        if (fraction<0) fraction=0;
-                        NSLog(@"Set Progress to %g%@", fraction*100, @"%");
-                        [self setProgress:fraction];
-                    }
-                }
-                
-            }
-            
-        } else if ([type isEqual:@"ComputeFunction"]) {
-            if ([topic isEqual:@"GraphValues"]) {
-                if ([valueIdentifier isEqual:@"TotalProcessCount"]) {
-                    if ((self.type==GraphingCalculatorTypeGraph)||(self.type==GraphingCalculatorTypeTable)) {
-                        if (!totalProgress) {
-                            totalProgress=[value doubleValue];
-                        }
-                    }
-                } else if ([valueIdentifier isEqualToString:@"Starting"]) {
-                    if ((self.type==GraphingCalculatorTypeGraph)||(self.type==GraphingCalculatorTypeTable)) {
-                        self.operationProgressBar.hidden=NO;
-                        
-                        if ([value isEqual:@"Next"]) {
-                            currentProgress++;
-                        }
-                        double toAddOrSubtract = 1/(totalProgress*3);
-                        double fraction = currentProgress/totalProgress;
-                        fraction -= toAddOrSubtract;
-                        
-                        if (fraction>1) fraction=1;
-                        if (fraction<0) fraction=0;
-                        NSLog(@"Set Progress to %g%@", fraction*100, @"%");
-                        [self setProgress:fraction];
-                    }
-                } else if ([valueIdentifier isEqualToString:@"Ending"]) {
-                    if ((self.type==GraphingCalculatorTypeGraph)||(self.type==GraphingCalculatorTypeTable)) {
-                        self.operationProgressBar.hidden=NO;
-                        
-                        double toAddOrSubtract = 1/(totalProgress*3);
-                        double fraction = currentProgress/totalProgress;
-                        fraction += 2*toAddOrSubtract;
-                        
-                        if (fraction>1) fraction=1;
-                        if (fraction<0) fraction=0;
-                        NSLog(@"Set Progress to %g%@", fraction*100, @"%");
-                        [self setProgress:fraction];
-                    }
-                }
-            }
-        }
-    };
-    if ([self.delegate supportsBlocks]) {
-        dispatch_async(dispatch_get_main_queue(), handleMessage);
-    } else {
-        handleMessage();
-    }
-}
-*/
 
 @synthesize displayView=_displayView;
 
@@ -518,20 +404,16 @@
     [self.graphView addGestureRecognizer:pangesture];
     [self.graphView addGestureRecognizer:pinchgesture];
 }
-
-- (void)generalProgress:(NSNotification *)notification {
-    NSString *general = [notification.userInfo objectForKey:GENERALINFO];
-    if ([general isEqualToString:ALLDONE]) {
-        NSLog(@"All Done");
-        currentProgress=0;
-        totalProgress=0;
-        [self setProgress:1];
-        [self.operationProgressBar setProgress:1 animated:NO];
-        self.operationProgressBar.hidden = YES;
-        self.operationProgressBar.progress = 0;
-    }
+- (void)processesAllDone {
+    NSLog(@"All Done!");
+    totalProgress=0;
+    currentProgress=0;
+    [self setProgress:1];
+    [self.operationProgressBar setProgress:0 animated:NO];
+    self.operationProgressBar.hidden = YES;
+    self.operationProgressBar.progress = 0;
 }
-
+/*
 - (void)calculationProgress:(NSNotification *)notification {
     if (self.type==GraphingCalculatorTypeDefault) {
         NSString *progressPropertyOfNotification = [notification.userInfo objectForKey:PROGRESSPROPERTY];
@@ -594,14 +476,56 @@
         self.operationProgressBar.progress = 0;
     }
 }
+ */
+
+- (void)totalFunctionProcesses:(NSNotification *)notification {
+    if (!totalProgress) {
+        totalProgress=[[notification.userInfo objectForKey:FUNCTIONTOTALKEY] doubleValue];
+    }
+}
+
+- (void)startingFunctionProcess:(NSNotification *)notification {
+    double newProgress=[[notification.userInfo objectForKey:NEXTFUNCTIONPROCESSKEY] doubleValue];
+    double fraction=newProgress/totalProgress;
+    [self setProgress:fraction];
+}
+
+- (void)calculationProgress:(NSNotification *)notification {
+    //double newProgress=[[notification.userInfo objectForKey:CURRENTPROCESSKEY] doubleValue];
+    currentProgress++;
+    double fraction = currentProgress/totalProgress;
+    [self setProgress:fraction];
+}
+
+- (void)totalCalculationProcesses:(NSNotification *)notification {
+    if (!totalProgress) {
+        totalProgress=[[notification.userInfo objectForKey:TOTALPROCESSCOUNTKEY] doubleValue];
+    }
+}
+
+@synthesize arrayOfButtonsAboveGraph;
 
 - (void)viewWillAppear:(BOOL)animated
 {
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(functionProgress:) name:COMPUTEFUNCTIONPROGRESS object:self.delegate];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(calculationProgress:) name:ANALYZEINPUTPROGRESS object:self.delegate];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(totalFunctionProcesses:) name:COMPUTEFUNCTIONTOTALPROGRESS object:self.brain];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(startingFunctionProcess:) name:COMPUTEFUNCTIONSTARTPROCESS object:self.brain];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(calculationProgress:) name:ANALYZEINPUTSTARTING object:self.delegate];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(totalCalculationProcesses:) name:ANALYZEINPUTTOTAL object:self.delegate];
     [self hideTablesView];
     [self setUpGraph];
     [self loadButtons];
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        NSMutableArray *array = [[NSMutableArray alloc] initWithCapacity:4];
+        for (UIView *view in self.view.subviews) {
+            if ([view isKindOfClass:[UIButton class]]) {
+                UIButton *button = (UIButton *)view;
+                if ([button.titleLabel.text equals:@"Menu"]||[button.titleLabel.text equals:@"Y="]||[button.titleLabel.text equals:@"Table"]||[button.titleLabel.text equals:@"Graph"]) {
+                    [array addObject:button];
+                }
+            }
+        }
+        self.arrayOfButtonsAboveGraph=[array copy];
+    }
     [super viewWillAppear:animated];
 }
 @synthesize buttonScrollView;
@@ -777,7 +701,7 @@
         [self updateFunctionValuesAndThen:^{
             if (self.type==GraphingCalculatorTypeGraph)[self.graphView setNeedsDisplay];
             //[self sendMessage:[NSArray arrayWithObject:@"AllProcessesComplete"]];
-            [[NSNotificationCenter defaultCenter] postNotificationName:GENERALPROCESSINFORMATION object:self userInfo:[NSDictionary dictionaryWithObjectsAndKeys:ALLDONE, GENERALINFO, nil]];
+            [self processesAllDone];
         }];
     } else if (newType==GraphingCalculatorTypeTable) {
         self.brain.selectorToCallOnEnter=nil;
@@ -826,8 +750,9 @@
             if (preloadfunction) {
                 for (int n=1; n<=[self.brain usefulFunctions]; n++) {
                     [self.brain computeFunction:n starting:self.graphView.loadXMin ending:self.graphView.loadXMax step:self.graphView.loadXStep];
-                    //[ProgramBrain sendMessage:@"GraphAnalyzeDone"];
-                    [[NSNotificationCenter defaultCenter] postNotificationName:COMPUTEFUNCTIONPROGRESS object:self userInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, GRAPHANALYZEDONE, PROGRESSPROPERTY, nil]];
+                    dispatch_async(dispatch_get_main_queue(), ^{
+                        [self.graphView setNeedsDisplay];
+                    });
                 }
             }
         } else if (parametric) {
@@ -837,7 +762,9 @@
             for (int n=1; n<=[self.brain usefulFunctions]; n++) {
                 [self.brain compute:n starting:tMin ending:tMax step:tIncrement];
                 //[ProgramBrain sendMessage:@"GraphAnalyzeDone"];
-                [[NSNotificationCenter defaultCenter] postNotificationName:COMPUTEFUNCTIONPROGRESS object:self userInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, GRAPHANALYZEDONE, PROGRESSPROPERTY, nil]];
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    [self.graphView setNeedsDisplay];
+                });
             }
         } else if (polar) {
             double min= [self.delegate valueForSettingTitle:@"Min θ"];
@@ -845,7 +772,9 @@
             double increment = [self.delegate valueForSettingTitle:@"θ Increment"];
             for (int n=1; n<=[self.brain usefulFunctions]; n++) {
                 [self.brain compute:n starting:min ending:max step:increment];
-                [[NSNotificationCenter defaultCenter] postNotificationName:COMPUTEFUNCTIONPROGRESS object:self userInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, GRAPHANALYZEDONE, PROGRESSPROPERTY, nil]];
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    [self.graphView setNeedsDisplay];
+                });
                 //[ProgramBrain sendMessage:@"GraphAnalyzeDone"];
             }
         }
@@ -1060,7 +989,7 @@
 
 - (NSString *)deleteLastCharacter//returns character deleted
 {
-    if (!self.cursorIndex) return @"";
+    if (!self.cursorIndex) [self blink];return @"";
     [self noBlinkingOrCursor];
     UILabel *cursorLabel = [self displayLine:self.cursorLine];
     NSString *current= [self textOfLine:self.cursorLine];
@@ -1191,7 +1120,7 @@
                     //[self blink];
                     //[ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%@→Ans", [ProgramBrain replacementForValue:answer delegate:self.delegate]] delegate:self.delegate];
                 }
-                [[NSNotificationCenter defaultCenter] postNotificationName:GENERALPROCESSINFORMATION object:self userInfo:[NSDictionary dictionaryWithObjectsAndKeys:ALLDONE, GENERALINFO, nil]];
+                [self processesAllDone];
             }
         });
     });
@@ -1265,6 +1194,7 @@
     // Release any retained subviews of the main view.
     // e.g. self.myOutlet = nil;
 }
+
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
 {
     // Return YES for supported orientations
@@ -1283,16 +1213,21 @@
     if (self.type==GraphingCalculatorTypeGraph){
         [self.graphView setNeedsDisplay];
     }
+    
     if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPhone) return YES;
     if ((self.type==GraphingCalculatorTypeDefault)||(self.type==GraphingCalculatorTypeYEquals)) {
         return portrait;
     } else if ((self.type==GraphingCalculatorTypeGraph)||(self.type==GraphingCalculatorTypeTable)) {
-        for (UIButton *button in self.buttonsAboveGraph) {
+        for (UIButton *button in self.arrayOfButtonsAboveGraph) {
             if (![button.currentTitle isEqualToString:@"Menu"]) {
-                button.hidden=!portrait;
+                [UIView animateWithDuration:1 animations:^{
+                    button.hidden=!portrait;
+                } completion:nil];
             } else {
-                if (!portrait) button.frame = CGRectMake(10, 640, button.bounds.size.width, button.bounds.size.height);
-                else button.frame=CGRectMake(10, 413, 155, 108);
+                [UIView animateWithDuration:1 animations:^{
+                    if (!portrait) button.frame = CGRectMake(10, 640, button.bounds.size.width, button.bounds.size.height);
+                    else button.frame=CGRectMake(10, 413, 155, 108);
+                } completion:nil];
             }
         }
         return YES;

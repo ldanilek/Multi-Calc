@@ -15,7 +15,7 @@
 #define PLUS @";;;;;"
 #define MINUS @":::::"
 
-- (NumberValue)maybeAnalyzeExpressionDelegate:(id<MathematicAnalyzationDelegate>)delegate {
+- (NumberValue)maybeAnalyzeExpressionDelegate:(id<MathematicAnalyzationDelegate>)delegate {//often called from other thread
     NSString *expression = [self deleteSubstring:@" "];
     NumberValue analyzedInput = value([expression doubleValue]);
     NSLog(@"Analyzing %@", expression);
@@ -115,9 +115,13 @@
         }
     }
     int totalHowMany = [expression occurancesOfString:@"("]+1;
-    [[NSNotificationCenter defaultCenter] postNotificationName:ANALYZEINPUTPROGRESS object:delegate userInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:totalHowMany], TOTAL, TOTAL, PROGRESSPROPERTY, nil]];
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [[NSNotificationCenter defaultCenter] postNotificationName:ANALYZEINPUTTOTAL object:delegate userInfo:[NSDictionary dictionaryWithObject:[NSNumber numberWithInt:totalHowMany] forKey:TOTALPROCESSCOUNTKEY]];
+    });
     for (int n=1; n<=howManyTimes; n++) {//10 times
-        [[NSNotificationCenter defaultCenter] postNotificationName:ANALYZEINPUTPROGRESS object:delegate userInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, STARTINGNEXT, PROGRESSPROPERTY, nil]];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [[NSNotificationCenter defaultCenter] postNotificationName:ANALYZEINPUTSTARTING object:delegate userInfo:[NSDictionary dictionaryWithObject:[NSNumber numberWithInt:n] forKey:CURRENTPROCESSKEY]];
+        });
         if ([expression containsString:@")"]) {
             NSRange rangeOfEnd = [expression rangeOfString:@")"];
             if (expression.length>rangeOfEnd.location+1) {
@@ -136,7 +140,10 @@
                 NSString *beforeParenthesis = [expression substringToIndex:[expression rangeOfString:@"("].location];
                 if ([expression letterBeforeIsntOperation:@"("] && ![beforeParenthesis hasSuffix:@"sqrt"] && ![beforeParenthesis hasSuffix:@"sin"] && ![beforeParenthesis hasSuffix:@"csc"] && ![beforeParenthesis hasSuffix:@"cos"] && ![beforeParenthesis hasSuffix:@"sec"] && ![beforeParenthesis hasSuffix:@"tan"] && ![beforeParenthesis hasSuffix:@"cot"] && ![beforeParenthesis hasSuffix:@"abs"] && ![beforeParenthesis hasSuffix:@"log"] && ![beforeParenthesis hasSuffix:@"int"] && ![beforeParenthesis hasSuffix:@"sin"] && ![beforeParenthesis hasSuffix:@"ln"] && ![beforeParenthesis hasSuffix:NEGATIVE]) {
                     NSRange rangeOfFirstParenthesisToDoPhantom = [expression rangeOfString:@"("];
-                    expression = [expression insertString:@"*" atIndex:rangeOfFirstParenthesisToDoPhantom.location];
+                    NSString *before = [expression substringToIndex:rangeOfFirstParenthesisToDoPhantom.location];
+                    NSString *after = [expression substringFromIndex:rangeOfFirstParenthesisToDoPhantom.location];
+                    expression= [NSString stringWithFormat:@"%@%@%@", before, @"*", after];
+                    //expression = [expression insertString:@"*" atIndex:rangeOfFirstParenthesisToDoPhantom.location];
                 }
                 
                 NSUInteger endLocation = [expression rangeOfString:@")"].location;
@@ -261,11 +268,12 @@
                     if (specialBeginning) {
                         expression = [expression deleteRange:range4before];
                         rangeOfParenthesis.location-=4;
-                        rangeOfParenthesis = NSMakeRange((rangeOfParenthesis.location-4), rangeOfParenthesis.length);
-                        if ([expression letterBeforeIsntOperation:beforeParenthesis4]){
-                            expression = [expression insertString:@"*" atIndex:range4before.location];
+                        if ([beforeParenthesis letterBeforeIsntOperation:beforeParenthesis4]){
+                            NSString *before=[expression substringToIndex:range4before.location];
+                            NSString *after = [expression substringFromIndex:range4before.location];
+                            expression=[NSString stringWithFormat:@"%@*%@", before, after];
                             range4before=NSMakeRange(range4before.location+1, range4before.length);
-                            rangeOfParenthesis=NSMakeRange(rangeOfParenthesis.location+1, rangeOfParenthesis.length);
+                            rangeOfParenthesis.location++;
                         }
                     }
                 }
@@ -341,8 +349,10 @@
                     if (specialBeginning) {
                         expression = [expression deleteRange:range3before];
                         rangeOfParenthesis.location-=3;
-                        if ([expression letterBeforeIsntOperation:beforeParenthesis3]){
-                            expression = [expression insertString:@"*" atIndex:range3before.location];
+                        if ([beforeParenthesis letterBeforeIsntOperation:beforeParenthesis3]){
+                            NSString *before = [expression substringToIndex:range3before.location];
+                            NSString *after = [expression substringFromIndex:range3before.location];
+                            expression = [NSString stringWithFormat:@"%@*%@", before, after];
                             rangeOfParenthesis.location++;
                         }
                     }
@@ -362,8 +372,10 @@
                     if (specialBeginning) {
                         expression = [expression deleteRange:range2before];
                         rangeOfParenthesis.location-=2;
-                        if ([expression letterBeforeIsntOperation:beforeParenthesis2]){
-                            expression = [expression insertString:@"*" atIndex:range2before.location];
+                        if ([beforeParenthesis letterBeforeIsntOperation:beforeParenthesis2]){
+                            NSString *before = [expression substringToIndex:range2before.location];
+                            NSString *after = [expression substringFromIndex:range2before.location];
+                            expression = [NSString stringWithFormat:@"%@*%@", before, after];
                             rangeOfParenthesis.location++;
                         }
                     }
@@ -510,7 +522,6 @@
         } else {
             return error(BlankInput);
         }
-        [[NSNotificationCenter defaultCenter] postNotificationName:ANALYZEINPUTPROGRESS object:delegate userInfo:[NSDictionary dictionaryWithObjectsAndKeys:[NSNumber numberWithInt:1], PROGRESSION, ENDINGNEXT, PROGRESSPROPERTY, nil]];
     }
     NSLog(@"Evaluated %g", analyzedInput);
     return analyzedInput;
@@ -597,10 +608,10 @@
     
     for (int iterations=1; iterations<=howManyTimes; iterations++) {//many times
         ///PEMDAS!
-        if ([self containsString:@"("]) {
+        if ([functionString containsString:@"("]) {
             NSRange rangeOfEnd = [self rangeOfString:@")"];
             int rangeOfEndLocation = rangeOfEnd.location+1;
-            if (self.length>rangeOfEndLocation) {
+            if (functionString.length>rangeOfEndLocation) {
                 NSRange rangeOfAfter = NSMakeRange(rangeOfEndLocation, 1);
                 NSString *after = [self substringWithRange:rangeOfAfter];
                 if (![after isOperation]&&![after isEqualToString:@")"]&&![after isEqualToString:@"%"]&&![after isEqualToString:@"!"]) {
@@ -610,7 +621,9 @@
             int locationOfFirstParenthesis = [functionString rangeOfString:@"("].location;
             NSString *beforeParenthesis = [functionString substringToIndex:locationOfFirstParenthesis];
             if ([functionString letterBeforeIsntOperation:@"("]&& ![beforeParenthesis hasSuffix:@"sqrt"] && ![beforeParenthesis hasSuffix:@"sin"] && ![beforeParenthesis hasSuffix:@"csc"] && ![beforeParenthesis hasSuffix:@"cos"] && ![beforeParenthesis hasSuffix:@"sec"] && ![beforeParenthesis hasSuffix:@"tan"] && ![beforeParenthesis hasSuffix:@"cot"] && ![beforeParenthesis hasSuffix:@"abs"] && ![beforeParenthesis hasSuffix:@"log"] && ![beforeParenthesis hasSuffix:@"int"] && ![beforeParenthesis hasSuffix:@"ln"] && ![beforeParenthesis hasSuffix:NEGATIVE]) {//no asin because it has prefix sin already
-                functionString = [functionString insertString:@"*" atIndex:locationOfFirstParenthesis];
+                NSString *before=[functionString substringToIndex:locationOfFirstParenthesis];
+                NSString *after = [functionString substringFromIndex:locationOfFirstParenthesis];
+                functionString = [NSString stringWithFormat:@"%@*%@", before, after];
                 locationOfFirstParenthesis++;
             }
             
@@ -683,8 +696,10 @@
                 if (specialBeginning) {
                     functionString = [functionString deleteRange:range4before];
                     rangeOfParenthesis = NSMakeRange((rangeOfParenthesis.location-4), rangeOfParenthesis.length);
-                    if ([functionString letterBeforeIsntOperation:beforeParenthesis4]){
-                        functionString = [functionString insertString:@"*" atIndex:range4before.location];
+                    if ([beforeParenthesis letterBeforeIsntOperation:beforeParenthesis4]){
+                        NSString *before=[functionString substringToIndex:range4before.location];
+                        NSString *after =[functionString substringFromIndex:range4before.location];
+                        functionString = [NSString stringWithFormat:@"%@*%@", before, after];
                         rangeOfParenthesis.location++;
                     }
                 }
@@ -737,8 +752,10 @@
                 if (specialBeginning) {
                     functionString = [functionString deleteRange:range3before];
                     rangeOfParenthesis = NSMakeRange((rangeOfParenthesis.location-3), rangeOfParenthesis.length);
-                    if ([functionString letterBeforeIsntOperation:beforeParenthesis3]){
-                        functionString=[functionString insertString:@"*" atIndex:range3before.location];
+                    if ([beforeParenthesis letterBeforeIsntOperation:beforeParenthesis3]){
+                        NSString *before=[functionString substringToIndex:range3before.location];
+                        NSString *after =[functionString substringFromIndex:range3before.location];
+                        functionString=[NSString stringWithFormat:@"%@*%@", before, after];
                         rangeOfParenthesis.location++;
                     }
                 }
@@ -755,8 +772,10 @@
                 if (specialBeginning) {
                     functionString = [functionString deleteRange:range2before];
                     rangeOfParenthesis = NSMakeRange((rangeOfParenthesis.location-2), rangeOfParenthesis.length);
-                    if ([functionString letterBeforeIsntOperation:beforeParenthesis2]){
-                        functionString = [functionString insertString:@"*" atIndex:range2before.location];
+                    if ([beforeParenthesis letterBeforeIsntOperation:beforeParenthesis2]){
+                        NSString *before=[functionString substringToIndex:range2before.location];
+                        NSString *after=[functionString substringFromIndex:range2before.location];
+                        functionString = [NSString stringWithFormat:@"%@*%@", before, after];
                         rangeOfParenthesis.location++;
                     }
                 }
@@ -769,13 +788,13 @@
             }
             
             functionString = [functionString stringByReplacingCharactersInRange:rangeOfParenthesis withString:toReplace];
-            
+            /*
             if ([functionString letterBeforeIsntOperation:@"("]){
                 NSRange rangeOfFirstParenthesis=[functionString rangeOfString:@"("];
                 functionString = [functionString insertString:@"*" atIndex:rangeOfFirstParenthesis.location];//all of them?
-            }
+            }*/
             functionString = [functionString deleteFirst:@"("];
-            functionString = [functionString deleteFirst:@"("];
+            functionString = [functionString deleteFirst:@")"];
             
             
         } else if ([functionString containsString:@"+"]) {
