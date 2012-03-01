@@ -530,10 +530,9 @@
 - (NumberValue)analyzeExpressionDelegate:(id<MathematicAnalyzationDelegate>)delegate {
     if (!self.length) return error(BlankInput);
     NumberValue analyzed = value(0);
-    double beginningOrEntireDouble = [self doubleValue];//2 for @"2" input or @"2-1" input
-    NSString *beginningString=[NSString stringWithFormat:@"%g", beginningOrEntireDouble];
-    if ([beginningString isEqualToString:self]) {
-        return value(beginningOrEntireDouble);
+    BOOL justNumber = [[[[[[[[[[[[self deleteSubstring:@"0"] deleteSubstring:@"1"] deleteSubstring:@"2"] deleteSubstring:@"3"] deleteSubstring:@"4"] deleteSubstring:@"5"] deleteSubstring:@"6"] deleteSubstring:@"7"] deleteSubstring:@"8"] deleteSubstring:@"9"] deleteSubstring:@"."] equals:@""];
+    if (justNumber) {
+        return value([self doubleValue]);
     }
     BOOL noOperations=(![self containsString:@"+"] && ([self occurancesOfString:@"-"]==[self occurancesOfString:@"e-"]) && ![self containsString:@"*"] && ![self containsString:@"/"] && ![self containsString:@"^"] && ![self containsString:@"²"] && ![self containsString:@")"] && ![self containsString:@"("]);
     if (self.length>2) {

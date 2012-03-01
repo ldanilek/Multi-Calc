@@ -27,10 +27,10 @@
 @end
 
 @implementation CalculatorViewController
-@synthesize expressionToCompute=_expressionToCompute;
-@synthesize delegate=_delegate;
-@synthesize explanationLabel=_explanationLabel;
-@synthesize buttonsAboveGraph=_buttonsAboveGraph;
+
+#pragma mark - Typing
+
+#pragma mark - Cursor
 
 - (int)indexOfLastLineUsed {
     if (![self.display5.text isEqualToString:@""]) return 5;
@@ -54,18 +54,6 @@
 }
 
 @synthesize cursorIndex=_cursorIndex;
-- (void)expressionAnswer:(NumberValue)answer {
-    [self noBlinkingOrCursor];
-    self.expressionToCompute=@"";
-    self.expressionCursorIndex=0;
-    NSString *answerString=[NSString displayOfValue:answer delegate:self.delegate];
-    [self lastUsedLine].text=[[self lastUsedLine].text stringByAppendingString:[@"=" stringByAppendingString:answerString]];
-    self.cursorLine=[self firstBlankLineIndex];
-    self.cursorIndex=0;
-    
-    [[NSString stringWithFormat:@"%@→Ans", [NSString replacementForValue:answer delegate:self.delegate]] analyzeVariableSetterDelegate:self.delegate];
-    [self blink];
-}
 
 - (unsigned int)safeCursorIndex {
     NSString *lineText = [self textOfLine:self.cursorLine];
@@ -207,31 +195,40 @@
     [self insertCursor];
 }
 
-+ (NSString *)string:(NSString *)string remove:(NSString *)substring {
-    return [string stringByReplacingOccurrencesOfString:substring withString:@""];
-}
-
 - (void)noBlinkingOrCursor {
-    [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(insertCursor) object:nil];
     [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(removeCursor) object:nil];
-    self.display1.text=[self.class string:self.display1.text remove:CURSOR];
-    self.display2.text=[self.class string:self.display2.text remove:CURSOR];
-    self.display3.text=[self.class string:self.display3.text remove:CURSOR];
-    self.display4.text=[self.class string:self.display4.text remove:CURSOR];
-    self.display5.text=[self.class string:self.display5.text remove:CURSOR];
+    [self removeCursor];
+    [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(insertCursor) object:nil];
 }
 
 - (void)removeCursor {
-    self.display1.text=[self.class string:self.display1.text remove:CURSOR];
-    self.display2.text=[self.class string:self.display2.text remove:CURSOR];
-    self.display3.text=[self.class string:self.display3.text remove:CURSOR];
-    self.display4.text=[self.class string:self.display4.text remove:CURSOR];
-    self.display5.text=[self.class string:self.display5.text remove:CURSOR];
+    self.display1.text=[self.display1.text deleteSubstring:CURSOR];
+    self.display2.text=[self.display2.text deleteSubstring:CURSOR];
+    self.display3.text=[self.display3.text deleteSubstring:CURSOR];
+    self.display4.text=[self.display4.text deleteSubstring:CURSOR];
+    self.display5.text=[self.display5.text deleteSubstring:CURSOR];
     [self performSelector:@selector(insertCursor) withObject:nil afterDelay:CURSOR_BLINK_TIME];
 }
 
+#pragma mark - Progress & Display
+
+@synthesize explanationLabel=_explanationLabel;
+
 + (NSSet *)operationsWhichNeedArgumentBefore {
     return [[NSSet alloc] initWithObjects:@"+", @"*", @"/", @"^", @"²", @"→", nil];
+}
+
+- (void)expressionAnswer:(NumberValue)answer {
+    [self noBlinkingOrCursor];
+    self.expressionToCompute=@"";
+    self.expressionCursorIndex=0;
+    NSString *answerString=[NSString displayOfValue:answer delegate:self.delegate];
+    [self lastUsedLine].text=[[self lastUsedLine].text stringByAppendingString:[@"=" stringByAppendingString:answerString]];
+    self.cursorLine=[self firstBlankLineIndex];
+    self.cursorIndex=0;
+    
+    [[NSString stringWithFormat:@"%@→Ans", [NSString replacementForValue:answer delegate:self.delegate]] analyzeVariableSetterDelegate:self.delegate];
+    [self blink];
 }
 
 #define ANIMATED YES
@@ -331,7 +328,6 @@
     if (self.operationProgressBar.isHidden) self.operationProgressBar.hidden=NO;
     [self.operationProgressBar setProgress:newProgress animated:NO];
     self.explanationLabel.text=[self explanationWord];
-    if (self.explanationLabel.isHidden) self.explanationLabel.hidden=NO;
     if (newProgress==0) {
         self.operationProgressBar.hidden=YES;
         self.explanationLabel.hidden=YES;
@@ -341,21 +337,36 @@
     }
 }
 
+@synthesize operationProgressBar=_operationProgressBar;
+
+- (void)processesAllDone {
+    NSLog(@"All Done!");
+    totalProgress=0;
+    currentProgress=0;
+    [self setProgress:1];
+    [self.operationProgressBar setProgress:0 animated:NO];
+    self.operationProgressBar.hidden = YES;
+    self.operationProgressBar.progress = 0;
+}
+
+#pragma mark - Computing
+
+@synthesize expressionToCompute=_expressionToCompute;
+@synthesize delegate=_delegate;
+
+#pragma mark - Display
+
+@synthesize buttonsAboveGraph=_buttonsAboveGraph;
 @synthesize displayView=_displayView;
 
-@synthesize answerKey=_answerKey;
+
+#pragma mark - Buttons
+
 @synthesize firstButtonView=_firstButtonView;
 @synthesize secondButtonView=_secondButtonView;
 @synthesize thirdButtonView=_thirdButtonView;
 @synthesize fourthButtonView=_fourthButtonView;
-
-@synthesize tablesView=_tablesView;
-@synthesize operationProgressBar=_operationProgressBar;
-
-- (void)hideTablesView
-{
-    self.tablesView.hidden=YES;
-}
+@synthesize answerKey=_answerKey;
 
 - (void)loadButtons
 {
@@ -398,21 +409,34 @@
     [self.fourthButtonView setUpButtonPage:3];
 }
 
+#pragma mark - Table
+
+@synthesize tablesView=_tablesView;
+
+#pragma mark - Graph
+
 - (void)setUpGraph {
     UIPanGestureRecognizer *pangesture = [[UIPanGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(scroll:)];
     UIPinchGestureRecognizer *pinchgesture = [[UIPinchGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(zoom:)];
     [self.graphView addGestureRecognizer:pangesture];
     [self.graphView addGestureRecognizer:pinchgesture];
 }
-- (void)processesAllDone {
-    NSLog(@"All Done!");
-    totalProgress=0;
-    currentProgress=0;
-    [self setProgress:1];
-    [self.operationProgressBar setProgress:0 animated:NO];
-    self.operationProgressBar.hidden = YES;
-    self.operationProgressBar.progress = 0;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /*
 - (void)calculationProgress:(NSNotification *)notification {
     if (self.type==GraphingCalculatorTypeDefault) {
@@ -511,7 +535,7 @@
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(startingFunctionProcess:) name:COMPUTEFUNCTIONSTARTPROCESS object:self.brain];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(calculationProgress:) name:ANALYZEINPUTSTARTING object:self.delegate];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(totalCalculationProcesses:) name:ANALYZEINPUTTOTAL object:self.delegate];
-    [self hideTablesView];
+    self.tablesView.hidden=YES;
     [self setUpGraph];
     [self loadButtons];
     if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
@@ -711,7 +735,7 @@
         self.tablesView.superview.hidden=NO;
     }
     if ((self.type==GraphingCalculatorTypeTable) && (self.type!=newType)) {
-        [self hideTablesView];
+        self.tablesView.hidden=YES;
     }
     if (newType==GraphingCalculatorTypeYEquals) {
         if ([self.delegate valueForSettingTitle:@"Function"]) [self.answerKey setTitle:@"x" forState:UIControlStateNormal];
