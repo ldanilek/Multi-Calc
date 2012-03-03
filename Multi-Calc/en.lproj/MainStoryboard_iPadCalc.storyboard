@@ -801,10 +801,6 @@
                         <outlet property="display5" destination="Mb6-5J-5db" id="707-YO-1sb"/>
                         <outlet property="graphView" destination="Fye-LI-dM0" id="TUV-zL-X58"/>
                         <outlet property="tablesView" destination="2TX-fp-eeV" id="ypZ-KV-Ub2"/>
-                        <outletCollection property="buttonsAboveGraph" destination="j8K-Wg-byS" id="Vjy-4f-w9Z"/>
-                        <outletCollection property="buttonsAboveGraph" destination="mfh-OJ-M8E" id="rnL-MB-ENU"/>
-                        <outletCollection property="buttonsAboveGraph" destination="XeA-Qx-QWB" id="QAS-e6-P6p"/>
-                        <outletCollection property="buttonsAboveGraph" destination="roX-dh-zH0" id="sIU-Q3-JBe"/>
                     </connections>
                 </viewController>
             </objects>

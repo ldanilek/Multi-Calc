@@ -147,7 +147,7 @@
     cnumber = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate];
     angleAnumber = [[self.inputs objectAtIndex:3] analyzeAngleOutputDefault:NO delegate:self.delegate];//default input degrees
     angleBnumber = [[self.inputs objectAtIndex:4] analyzeAngleOutputDefault:NO delegate:self.delegate];//output radians
-    angleCnumber = [[self.inputs objectAtIndex:4] analyzeAngleOutputDefault:NO delegate:self.delegate];
+    angleCnumber = [[self.inputs objectAtIndex:5] analyzeAngleOutputDefault:NO delegate:self.delegate];
     
     if ((!GoodValue(anumber))||(!GoodValue(bnumber))||(!GoodValue(cnumber))||(!GoodValue(angleAnumber))||(!GoodValue(angleBnumber))||(!GoodValue(angleCnumber))) {
         [self setOutputsToNil];

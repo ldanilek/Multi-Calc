@@ -461,7 +461,7 @@
                               delay:0 
                             options:UIViewAnimationOptionBeginFromCurrentState 
                          animations:^{
-                             button.transform=CGAffineTransformRotate(transform, angle);
+                             //button.transform=CGAffineTransformRotate(transform, angle);
                                  //rotate button 90 degrees 
                              }
                          completion:nil];
@@ -553,7 +553,7 @@
     _GrapherButton.frame = [self iPadButtonFrameForColumn:0 Row:0];
     [self addPicture:@"GrapherIcon.png" highlighted:@"SecondGrapherIcon.png" toButton:_GrapherButton];
     [self labelWithTitle:@"Graphing Calculator" button:_GrapherButton];
-    
+    transform=_GrapherButton.transform;
     _scientificButton.frame = [self iPadButtonFrameForColumn:0 Row:1];
     [self addPicture:@"ScientificIcon.png" highlighted:@"SecondScientificIcon.png" toButton:_scientificButton];
     [self labelWithTitle:@"Scientific Calculator" button:_scientificButton];

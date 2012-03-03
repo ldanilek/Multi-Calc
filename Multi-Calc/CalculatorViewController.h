@@ -16,7 +16,7 @@
 
 #define CURSOR @"|"
 
-@interface CalculatorViewController : UIViewController <UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate, UIAlertViewDelegate>
+@interface CalculatorViewController : UIViewController <UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate>
 {
     CalculatorBrain *brain;
     //NSTimer *updateTimer;
@@ -31,8 +31,6 @@
 + (NSSet *)operationsWhichNeedArgumentBefore;
 
 @property (weak, nonatomic) IBOutlet UILabel *explanationLabel;
-
-@property (weak, nonatomic) IBOutletCollection(UIButton) NSArray *buttonsAboveGraph;
 
 @property (strong, nonatomic) NSArray *arrayOfButtonsAboveGraph;
 

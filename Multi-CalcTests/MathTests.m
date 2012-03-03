@@ -43,9 +43,12 @@
     cosineBrain.delegate=[self mockDelegate];
     cosineBrain.inputs = [[NSMutableArray alloc] initWithObjects:@"7", @"9", @"8", @"", @"", @"", nil];
     [cosineBrain compute];
-    NSMutableArray *shouldBeOutput = [[NSMutableArray alloc] initWithObjects:@"7", @"9", @"8", @"48.1897°", @"75.3985°", @"58.4119°", @"26.8328", nil];
-    BOOL equal = [cosineBrain.outputs isEqualToArray:shouldBeOutput];
-    STAssertEqualObjects(cosineBrain.outputs, shouldBeOutput,@"SSS");
+    NSMutableArray *sss = [[NSMutableArray alloc] initWithObjects:@"7", @"9", @"8", @"48.1897°", @"73.3985°", @"58.4119°", @"26.8328", nil];
+    STAssertEqualObjects(sss, cosineBrain.outputs,@"SSS");
+    cosineBrain.inputs = [[NSMutableArray alloc] initWithObjects:@"5", @"6", @"", @"", @"", @"25.4", nil];
+    [cosineBrain compute];
+    NSMutableArray *sas = [[NSMutableArray alloc] initWithObjects:@"5", @"6", @"2.60766", @"55.3311°", @"99.2689°", @"25.4°", @"6.43403", nil];
+    STAssertEqualObjects(sas, cosineBrain.outputs,@"ASA");
 }
 
 @end

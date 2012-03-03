@@ -8,11 +8,7 @@
 
 #import <AudioToolbox/AudioToolbox.h>
 #import "CalculatorViewController.h"
-#define VARIABLE_PREFIX @"%"//replaces all instances of VARIABLE_PREFIX with @"%"
-#define CURSOR_BLINK_TIME .56
 #import "NSString+ConvenienceString.h"
-
-#define GRAPHANALYZEDONE @"Graph Analyze Done"
 
 @interface CalculatorViewController() {
     double totalProgress;//these are variables to speed graphing
@@ -30,7 +26,55 @@
 
 #pragma mark - Typing
 
++ (NSString *)insertString:(NSString *)inserted intoString:(NSString *)superstring atIndex:(unsigned int)index {
+    NSString *before= [superstring substringToIndex:index];
+    NSString *after = [superstring substringFromIndex:index];
+    return [NSString stringWithFormat:@"%@%@%@", before, inserted, after];
+}
+
+- (BOOL)stringFits:(NSString *)string
+{
+    double length = [string sizeWithFont:self.display1.font].width;
+    return (length<self.display1.bounds.size.width);
+}
+
+- (void)addTextToDisplay:(NSString *)text {
+    UILabel *label = [self displayLine:self.cursorLine];
+    label.text=[CalculatorViewController insertString:text intoString:[self textOfLine:self.cursorLine] atIndex:self.cursorIndex];
+    self.expressionToCompute = [CalculatorViewController insertString:text intoString:self.expressionToCompute atIndex:self.expressionCursorIndex];
+    self.cursorIndex+=text.length;
+    self.expressionCursorIndex+=text.length;
+}
+
+- (void)addToDisplayCharacter:(NSString *)character
+{
+#define LENGTH_OF_LINE 14
+    if ([character isEqualToString:@""]) {
+        NSLog(@"No Character"); return;
+    }
+    [self noBlinkingOrCursor];
+    if (self.type==GraphingCalculatorTypeDefault) {
+        if ([[self.class operationsWhichNeedArgumentBefore] containsObject:character]) {//auto-insert Ans
+            if ([self newExpression]) {
+                character = [@"Ans" stringByAppendingString:character];
+            }
+        }
+        [self addTextToDisplay:character];
+    } else if (self.type==GraphingCalculatorTypeYEquals) {
+        [self addTextToDisplay:character];
+    }
+    [self blink];
+}
+
+- (IBAction)operationPressed:(UIButton *)sender
+{
+    NSString *operation = sender.currentTitle;
+    [self operationName:operation];
+}
+
 #pragma mark - Cursor
+
+#define CURSOR_BLINK_TIME .56
 
 - (int)indexOfLastLineUsed {
     if (![self.display5.text isEqualToString:@""]) return 5;
@@ -210,25 +254,35 @@
     [self performSelector:@selector(insertCursor) withObject:nil afterDelay:CURSOR_BLINK_TIME];
 }
 
-#pragma mark - Progress & Display
+@synthesize expressionCursorIndex=_expressionCursorIndex;
+
+#pragma mark - Progress
 
 @synthesize explanationLabel=_explanationLabel;
 
-+ (NSSet *)operationsWhichNeedArgumentBefore {
-    return [[NSSet alloc] initWithObjects:@"+", @"*", @"/", @"^", @"²", @"→", nil];
+- (void)totalFunctionProcesses:(NSNotification *)notification {
+    if (!totalProgress) {
+        totalProgress=[[notification.userInfo objectForKey:FUNCTIONTOTALKEY] doubleValue];
+    }
 }
 
-- (void)expressionAnswer:(NumberValue)answer {
-    [self noBlinkingOrCursor];
-    self.expressionToCompute=@"";
-    self.expressionCursorIndex=0;
-    NSString *answerString=[NSString displayOfValue:answer delegate:self.delegate];
-    [self lastUsedLine].text=[[self lastUsedLine].text stringByAppendingString:[@"=" stringByAppendingString:answerString]];
-    self.cursorLine=[self firstBlankLineIndex];
-    self.cursorIndex=0;
-    
-    [[NSString stringWithFormat:@"%@→Ans", [NSString replacementForValue:answer delegate:self.delegate]] analyzeVariableSetterDelegate:self.delegate];
-    [self blink];
+- (void)startingFunctionProcess:(NSNotification *)notification {
+    double newProgress=[[notification.userInfo objectForKey:NEXTFUNCTIONPROCESSKEY] doubleValue];
+    double fraction=newProgress/totalProgress;
+    [self setProgress:fraction];
+}
+
+- (void)calculationProgress:(NSNotification *)notification {
+    //double newProgress=[[notification.userInfo objectForKey:CURRENTPROCESSKEY] doubleValue];
+    currentProgress++;
+    double fraction = currentProgress/totalProgress;
+    [self setProgress:fraction];
+}
+
+- (void)totalCalculationProcesses:(NSNotification *)notification {
+    if (!totalProgress) {
+        totalProgress=[[notification.userInfo objectForKey:TOTALPROCESSCOUNTKEY] doubleValue];
+    }
 }
 
 #define ANIMATED YES
@@ -328,12 +382,11 @@
     if (self.operationProgressBar.isHidden) self.operationProgressBar.hidden=NO;
     [self.operationProgressBar setProgress:newProgress animated:NO];
     self.explanationLabel.text=[self explanationWord];
-    if (newProgress==0) {
+    if (newProgress==0||newProgress==1) {
         self.operationProgressBar.hidden=YES;
         self.explanationLabel.hidden=YES;
-    }
-    if (newProgress==1) {
-        self.explanationLabel.hidden=YES;
+    } else {
+        NSLog(@"Progress %g", newProgress);
     }
 }
 
@@ -343,8 +396,6 @@
     NSLog(@"All Done!");
     totalProgress=0;
     currentProgress=0;
-    [self setProgress:1];
-    [self.operationProgressBar setProgress:0 animated:NO];
     self.operationProgressBar.hidden = YES;
     self.operationProgressBar.progress = 0;
 }
@@ -354,14 +405,217 @@
 @synthesize expressionToCompute=_expressionToCompute;
 @synthesize delegate=_delegate;
 
+- (CalculatorBrain *)brain{
+    if (!brain)
+    {
+        brain = [[CalculatorBrain alloc] init];
+        brain.delegate=(id <MathematicAnalyzationDelegate>) self.delegate;
+    }
+    return brain;
+}
+
+- (void)equals {
+    if (self.type==GraphingCalculatorTypeYEquals) {
+        return;
+    }
+    if ([self newExpression]) {
+        [self addToDisplayCharacter:@"Ans"];
+    }
+    
+    [self noBlinkingOrCursor];
+    NSString *toCalculate = self.expressionToCompute;
+    dispatch_queue_t calculateQueue = dispatch_queue_create("Calculate on Graphing Calculator", NULL);//create queue
+    
+    int decimals = [self.delegate valueForSettingTitle:@"Decimal Place Value"];
+    dispatch_async(calculateQueue, ^{
+        NumberValue answer = [self.brain computeExpression:toCalculate];//may take a while, send to other queue (allow other interface to work)
+        answer.value = Round(answer.value,decimals);
+        if (GoodValue(answer)) {
+            if (answer.value==42) {
+                [self.delegate playGoodSound];
+            }
+        } else {
+            //sound
+            [self.delegate playSound];
+        }
+        
+        dispatch_async(dispatch_get_main_queue(), ^{//update UI in main thread
+            if (self.type==GraphingCalculatorTypeDefault) {
+                BOOL hasNotChanged = NO;
+                NSString *mayBeChanged = self.expressionToCompute;
+                hasNotChanged = [mayBeChanged isEqualToString:toCalculate];
+                if (hasNotChanged) {//if user hasn't changed equation
+                    [self expressionAnswer:answer];//adds "=<#answer#>"
+                }
+                [self processesAllDone];
+            }
+        });
+    });
+    dispatch_release(calculateQueue);
+}
+
+- (void)operationName:(NSString *)operation
+{
+    [self noBlinkingOrCursor];
+    if ([operation isEqual:@"C"]) {
+        [self clear];
+    } else if ([operation isEqualToString:@"="]) {//=
+        [self equals];
+    } else if ([operation isEqual:@"⬅"]) {
+        [self.brain deleteCharacter:[self deleteLastCharacter]];
+    } else if ([[CalculatorButtonsView operationsWithParenthesisValue] containsObject:operation]) {
+        [self addToDisplayCharacter:[operation stringByAppendingString:@"("]];
+        self.brain.nestedParenthesis++;
+    } else if ([operation isEqualToString:@")"]) {
+        [self addToDisplayCharacter:@")"];
+        self.brain.nestedParenthesis--;
+    } else if ([operation isEqualToString:@"("]) {
+        [self addToDisplayCharacter:@"("];
+        self.brain.nestedParenthesis++;
+    } else {
+        [self addToDisplayCharacter:operation];
+    }
+}
+
 #pragma mark - Display
 
-@synthesize buttonsAboveGraph=_buttonsAboveGraph;
 @synthesize displayView=_displayView;
 
++ (NSSet *)operationsWhichNeedArgumentBefore {
+    return [[NSSet alloc] initWithObjects:@"+", @"*", @"/", @"^", @"²", @"→", nil];
+}
+
+- (void)expressionAnswer:(NumberValue)answer {
+    [self noBlinkingOrCursor];
+    self.expressionToCompute=@"";
+    self.expressionCursorIndex=0;
+    NSString *answerString=[NSString displayOfValue:answer delegate:self.delegate];
+    [self lastUsedLine].text=[[self lastUsedLine].text stringByAppendingString:[@"=" stringByAppendingString:answerString]];
+    self.cursorLine=[self firstBlankLineIndex];
+    self.cursorIndex=0;
+    
+    [[NSString stringWithFormat:@"%@→Ans", [NSString replacementForValue:answer delegate:self.delegate]] analyzeVariableSetterDelegate:self.delegate];
+    [self processesAllDone];
+    [self blink];
+}
+
+- (UIColor *)yequalsbackgroundColor
+{
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
+        return [UIColor colorWithRed:.8 green:.8 blue:1 alpha:1];
+    } else {
+        return [UIColor clearColor];
+    }
+}
+
+- (BOOL)newExpression
+{
+    return [self.expressionToCompute isEqualToString:@""];
+}
+
+@synthesize display1=_display1, display2=_display2, display3=_display3, display4=_display4, display5=_display5;
+
+
+- (IBAction)digitPressed:(UIButton *)sender
+{
+    NSString *digit = sender.titleLabel.text;
+    [self addToDisplayCharacter:digit];
+}
+
+- (NSString *)deleteLastCharacter//returns character deleted
+{
+    if (!self.cursorIndex) {
+        [self blink];return @"";
+    }
+    [self noBlinkingOrCursor];
+    NSString *current= [self textOfLine:self.cursorLine];
+    NSRange range = NSMakeRange(self.cursorIndex-1, 1);
+    NSString *deleted = [current substringWithRange:range];
+    NSString *beginning = [current substringToIndex:self.cursorIndex-1];
+    NSString *after = [current substringFromIndex:self.cursorIndex];
+    [self displayLine:self.cursorLine].text=[beginning stringByAppendingString:after];
+    if (self.type==GraphingCalculatorTypeDefault) {
+        NSString *expressionBeginning = [self.expressionToCompute substringToIndex:self.expressionCursorIndex-1];
+        NSString *expressionAfter = [self.expressionToCompute substringFromIndex:self.expressionCursorIndex];
+        self.expressionToCompute=[expressionBeginning stringByAppendingString:expressionAfter];
+        self.expressionCursorIndex--;
+    }
+    self.cursorIndex--;
+    [self blink];
+    return deleted;
+}
+
+- (void)clear {
+    [self processesAllDone];
+    if (self.type==GraphingCalculatorTypeDefault) {
+        //if (self.firstOperationLayoutShowing) {//C
+        if ([self newExpression]||self.cursorLine==1) {//clear all
+            [self.display1 setText:@""];
+            [self.display2 setText:@""];
+            [self.display3 setText:@""];
+            self.display4.text = @"";
+            self.cursorLine=1;
+        } else {//clear lines working
+            if (self.cursorLine==2) {
+                self.display2.text = @"";
+                self.display3.text = @"";
+                self.display4.text = @"";
+            } else if (self.cursorLine==3) {
+                self.display3.text = @"";
+                self.display4.text = @"";
+            } else if (self.cursorLine==4) {
+                self.display4.text = @"";
+            }
+        }
+        self.brain.nestedParenthesis=0;
+        self.expressionToCompute=@"";
+        self.display5.text=@"";//need somewhere to type
+        self.cursorIndex=[self minimumCursorIndex];
+        [self blink];
+    } else if (self.type==GraphingCalculatorTypeYEquals) {
+        BOOL parametric = [self.delegate valueForSettingTitle:@"Parametric"];
+        BOOL polar = [self.delegate valueForSettingTitle:@"Polar"];
+        switch (self.cursorLine) {
+            case 1:
+                if (parametric)self.display1.text=@"X=";
+                else if (polar)self.display1.text=@"r=";
+                else self.display1.text=@"Y=";
+                break;
+                
+            case 2:
+                if (polar)self.display2.text = @"r=";
+                else self.display2.text=@"Y=";//function or parametric
+                break;
+                
+            case 3:
+                if (parametric)self.display3.text=@"X=";
+                else if (polar)self.display3.text=@"r=";
+                else self.display3.text=@"Y=";
+                break;
+                
+            case 4:
+                if (polar)self.display4.text=@"r=";
+                else self.display4.text=@"Y=";
+                break;
+                
+            case 5:
+                if (parametric)self.display5.text=@"";
+                else if (polar)self.display5.text=@"r=";
+                else self.display5.text=@"Y=";
+                break;
+                
+            default:
+                NSLog(@"Check firstLineOfDisplayWithNewEquation");
+                abort();
+        }
+    }
+    self.cursorIndex=[self minimumCursorIndex];
+    self.expressionCursorIndex=0;
+}
 
 #pragma mark - Buttons
 
+@synthesize buttonScrollView=_buttonScrollView;
 @synthesize firstButtonView=_firstButtonView;
 @synthesize secondButtonView=_secondButtonView;
 @synthesize thirdButtonView=_thirdButtonView;
@@ -409,9 +663,145 @@
     [self.fourthButtonView setUpButtonPage:3];
 }
 
+@synthesize arrayOfButtonsAboveGraph=_arrayOfButtonsAboveGraph;
+
+- (void)scrollToButtonView:(unsigned int)index {
+    CGRect rect = CGRectMake(self.buttonScrollView.bounds.size.width*(index-1), 0, self.buttonScrollView.bounds.size.width, self.buttonScrollView.bounds.size.height);
+    [self.buttonScrollView scrollRectToVisible:rect animated:YES];
+}
+
+- (void)scrollBack {
+    [self scrollToButtonView:1];
+}
+
+- (void)performScroll {
+    [self scrollToButtonView:2];
+    [self performSelector:@selector(scrollBack) withObject:nil afterDelay:.5];
+}
+
+@synthesize firstOperationLayoutShowing=_firstOperationLayoutShowing;
+
 #pragma mark - Table
 
 @synthesize tablesView=_tablesView;
+
+- (NSArray *)tableViewXValues {
+    NSMutableArray *toAddTo = [[NSMutableArray alloc] init];
+    double start = [self.delegate valueForSettingTitle:@"Table Minimum"];
+    double end = [self.delegate valueForSettingTitle:@"Table Maximum"];
+    double increase = [self.delegate valueForSettingTitle:@"Table Increment"];
+    for (double n=start; n<=end; n+=increase) {
+        //start = [self.delegate valueForSettingTitle:@"X Minimum"];
+        [toAddTo addObject:[NSNumber numberWithDouble:n]];
+    }
+    return [toAddTo copy];
+}
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
+{
+    int amount = [[self tableViewXValues] count];
+    return amount;
+}
+
+#define IPHONE_OFFSET_TABLE_LABELS 50
+#define LABELS_HEIGHT 30
+#define LABELS_WIDTH 50
+#define LABELS_TOP_DISTANCE 5
+
+- (NSString *)analyzeNumber:(double)number//for table
+{
+    double value = number;
+    if (value!=NIL_VALUE) {
+        return [NSString stringWithFormat:@"%g", Round(value, [self.delegate valueForSettingTitle:@"Round Decimal Place"])];
+    } else {
+        return @"";
+    }
+}
+
+- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
+{
+    NSString *spaces = @"      ";
+    NSString *startingSpace = @"";
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
+        spaces = @"               ";
+        startingSpace = @"                                     ";
+    }
+    if ([self.delegate valueForSettingTitle:@"Function"]) {
+        return [NSString stringWithFormat:@"%@x%@y1%@y2%@y3%@y4%@y5",startingSpace, spaces, spaces, spaces, spaces,spaces];
+    } else if ([self.delegate valueForSettingTitle:@"Parametric"]) {
+        return [NSString stringWithFormat:@"%@t%@x1%@y1%@x2%@y2",startingSpace, spaces, spaces, spaces, spaces];
+    } else if ([self.delegate valueForSettingTitle:@"Polar"]) {
+        return [NSString stringWithFormat:@"%@θ%@r1%@r2%@r3%@r4%@r5",startingSpace, spaces, spaces, spaces, spaces,spaces];
+    } else {
+        return @"";
+    }
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    static NSString *cellIdentifier = @"TableCell";
+    
+    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+    if (cell == nil) {
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];
+    }
+    UIFont *font = [UIFont fontWithName:@"Courier New" size:16];
+    double OFFSET_TABLE_LABELS = IPHONE_OFFSET_TABLE_LABELS;
+    double originX = 5;
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        OFFSET_TABLE_LABELS=90;
+        originX = 190;
+    }
+    
+    CGRect labelFrame = CGRectMake(originX, LABELS_TOP_DISTANCE, LABELS_WIDTH, LABELS_HEIGHT);
+    UILabel *xLabel = [[UILabel alloc] initWithFrame:labelFrame];
+    xLabel.text=[self analyzeNumber:[[[self tableViewXValues] objectAtIndex:indexPath.row] doubleValue]];
+    double x=[xLabel.text doubleValue];
+    xLabel.font=font;
+    
+    labelFrame.origin.x+=OFFSET_TABLE_LABELS;
+    UILabel *y1Label = [[UILabel alloc] initWithFrame:labelFrame];
+    y1Label.text=[self analyzeNumber:[self.brain function:1 forX:x]];
+    y1Label.font=font;
+    
+    labelFrame.origin.x+=OFFSET_TABLE_LABELS;
+    UILabel *y2Label = [[UILabel alloc] initWithFrame:labelFrame];
+    y2Label.text=[self analyzeNumber:[self.brain function:2 forX:x]];
+    y2Label.font=font;
+    
+    labelFrame.origin.x+=OFFSET_TABLE_LABELS;
+    UILabel *y3Label = [[UILabel alloc] initWithFrame:labelFrame];
+    y3Label.text=[self analyzeNumber:[self.brain function:3 forX:x]];
+    y3Label.font=font;
+    
+    labelFrame.origin.x+=OFFSET_TABLE_LABELS;
+    UILabel *y4Label = [[UILabel alloc] initWithFrame:labelFrame];
+    y4Label.text=[self analyzeNumber:[self.brain function:4 forX:x]];
+    y4Label.font=font;
+    
+    labelFrame.origin.x+=OFFSET_TABLE_LABELS;
+    UILabel *y5Label = [[UILabel alloc] initWithFrame:labelFrame];
+    y5Label.text=[self analyzeNumber:[self.brain function:5 forX:x]];
+    y5Label.font=font;
+    
+    if (x==42) {
+        UILabel *hintLabel = [[UILabel alloc] initWithFrame:CGRectMake(5, 0, 250, 40)];
+        hintLabel.text = @"Use Passcode in Constants List";
+        [cell.contentView addSubview:hintLabel];
+    } else {
+        [cell.contentView addSubview:xLabel];
+        [cell.contentView addSubview:y1Label];
+        [cell.contentView addSubview:y2Label];
+        [cell.contentView addSubview:y3Label];
+        [cell.contentView addSubview:y4Label];
+        [cell.contentView addSubview:y5Label];
+    }
+    
+    cell.detailTextLabel.text = @"";
+    cell.textLabel.text = @"";
+    cell.selectionStyle = UITableViewCellSelectionStyleNone;
+    return cell;
+}
 
 #pragma mark - Graph
 
@@ -422,138 +812,6 @@
     [self.graphView addGestureRecognizer:pinchgesture];
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*
-- (void)calculationProgress:(NSNotification *)notification {
-    if (self.type==GraphingCalculatorTypeDefault) {
-        NSString *progressPropertyOfNotification = [notification.userInfo objectForKey:PROGRESSPROPERTY];
-        if ([progressPropertyOfNotification isEqualToString:ENDINGNEXT]) {
-            double toSubtract = 1/(totalProgress*3);
-            double fraction = currentProgress/totalProgress;
-            fraction += toSubtract;
-            if (fraction>1) fraction=1;
-            if (fraction<0) fraction=0;
-            [self setProgress:fraction];
-        } else if ([progressPropertyOfNotification isEqualToString:STARTINGNEXT]) {
-            NSNumber *progressNumber = [notification.userInfo objectForKey:PROGRESSION];
-            currentProgress+=[progressNumber intValue];
-            double toSubtract = 1/(totalProgress*3);
-            double fraction = currentProgress/totalProgress;
-            fraction -= toSubtract;
-            if (fraction>1) fraction=1;
-            if (fraction<0) fraction=0;
-            [self setProgress:fraction];
-        } else if ([progressPropertyOfNotification isEqualToString:TOTAL]) {
-            NSNumber *totalNumber = [notification.userInfo objectForKey:TOTAL];
-            if (!totalProgress) {
-                totalProgress=[totalNumber intValue];
-            }
-        }
-    }
-}
-
-- (void)functionProgress:(NSNotification *)notification {
-    NSString *progressPropertyOfNotification = [notification.userInfo objectForKey:PROGRESSPROPERTY];
-    if ([progressPropertyOfNotification isEqualToString:GRAPHANALYZEDONE]) {
-        if (self.type==GraphingCalculatorTypeGraph) {
-            [self.graphView setNeedsDisplay];
-        }
-    } else if ([progressPropertyOfNotification isEqualToString:STARTINGNEXT]) {
-        NSNumber *progression = [notification.userInfo objectForKey:PROGRESSION];
-        self.operationProgressBar.hidden=NO;
-        currentProgress+=[progression intValue];
-        double toSubtract = 1/(totalProgress*3);
-        double fraction = currentProgress/totalProgress;
-        fraction-=toSubtract;
-        if (fraction>1) fraction=1;
-        if (fraction<0) fraction=0;
-        //NSLog(@"Set Progress to %g%@", fraction*100, @"%");
-        [self setProgress:fraction];
-    } else if ([progressPropertyOfNotification isEqualToString:TOTAL]) {
-        NSNumber *totalNumber = [notification.userInfo objectForKey:TOTAL];
-        if (!totalProgress) {
-            totalProgress=[totalNumber doubleValue];
-        }
-    }
-    NSString *general = [notification.userInfo objectForKey:GENERALINFO];
-    if ([general isEqualToString:ALLDONE]) {
-        NSLog(@"All Done");
-        currentProgress=0;
-        totalProgress=0;
-        [self setProgress:1];
-        [self.operationProgressBar setProgress:1 animated:NO];
-        self.operationProgressBar.hidden = YES;
-        self.operationProgressBar.progress = 0;
-    }
-}
- */
-
-- (void)totalFunctionProcesses:(NSNotification *)notification {
-    if (!totalProgress) {
-        totalProgress=[[notification.userInfo objectForKey:FUNCTIONTOTALKEY] doubleValue];
-    }
-}
-
-- (void)startingFunctionProcess:(NSNotification *)notification {
-    double newProgress=[[notification.userInfo objectForKey:NEXTFUNCTIONPROCESSKEY] doubleValue];
-    double fraction=newProgress/totalProgress;
-    [self setProgress:fraction];
-}
-
-- (void)calculationProgress:(NSNotification *)notification {
-    //double newProgress=[[notification.userInfo objectForKey:CURRENTPROCESSKEY] doubleValue];
-    currentProgress++;
-    double fraction = currentProgress/totalProgress;
-    [self setProgress:fraction];
-}
-
-- (void)totalCalculationProcesses:(NSNotification *)notification {
-    if (!totalProgress) {
-        totalProgress=[[notification.userInfo objectForKey:TOTALPROCESSCOUNTKEY] doubleValue];
-    }
-}
-
-@synthesize arrayOfButtonsAboveGraph;
-
-- (void)viewWillAppear:(BOOL)animated
-{
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(totalFunctionProcesses:) name:COMPUTEFUNCTIONTOTALPROGRESS object:self.brain];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(startingFunctionProcess:) name:COMPUTEFUNCTIONSTARTPROCESS object:self.brain];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(calculationProgress:) name:ANALYZEINPUTSTARTING object:self.delegate];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(totalCalculationProcesses:) name:ANALYZEINPUTTOTAL object:self.delegate];
-    self.tablesView.hidden=YES;
-    [self setUpGraph];
-    [self loadButtons];
-    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
-        NSMutableArray *array = [[NSMutableArray alloc] initWithCapacity:4];
-        for (UIView *view in self.view.subviews) {
-            if ([view isKindOfClass:[UIButton class]]) {
-                UIButton *button = (UIButton *)view;
-                if ([button.titleLabel.text equals:@"Menu"]||[button.titleLabel.text equals:@"Y="]||[button.titleLabel.text equals:@"Table"]||[button.titleLabel.text equals:@"Graph"]) {
-                    [array addObject:button];
-                }
-            }
-        }
-        self.arrayOfButtonsAboveGraph=[array copy];
-    }
-    [super viewWillAppear:animated];
-}
-@synthesize buttonScrollView;
-@synthesize type=_type;
 
 - (NSString *)analyzeFunctionInput:(NSString *)function {
     NSString *final = [[[function deleteSubstring:@"Y="] deleteSubstring:@"X="] deleteSubstring:@"r="];
@@ -627,17 +885,66 @@
         return @"t";
     }
     return @"x";
-    
 }
 
-- (UIColor *)yequalsbackgroundColor
+- (void)updateFunctionValuesAndThen:(void(^)(void))block
 {
-    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
-        return [UIColor colorWithRed:.8 green:.8 blue:1 alpha:1];
+    if (self.type==GraphingCalculatorTypeGraph)[self.graphView setNeedsDisplay];
+    self.brain.selectorToCallOnEnter=nil;
+    [self.brain deleteAllFunctionValues];
+    BOOL function = [self.delegate valueForSettingTitle:@"Function"];
+    BOOL preloadfunction = [self.delegate valueForSettingTitle:@"Pre-Load Function"];
+    BOOL parametric = [self.delegate valueForSettingTitle:@"Parametric"];
+    BOOL polar = [self.delegate valueForSettingTitle:@"Polar"];
+    void(^update)(void) = ^(void) {
+        if (function) {
+            if (preloadfunction) {
+                for (int n=1; n<=[self.brain usefulFunctions]; n++) {
+                    [self.brain computeFunction:n starting:self.graphView.loadXMin ending:self.graphView.loadXMax step:self.graphView.loadXStep];
+                    dispatch_async(dispatch_get_main_queue(), ^{
+                        [self.graphView setNeedsDisplay];
+                    });
+                }
+            }
+        } else if (parametric) {
+            double tMin = [self.delegate valueForSettingTitle:@"T Min"];
+            double tMax = [self.delegate valueForSettingTitle:@"T Max"];
+            double tIncrement = [self.delegate valueForSettingTitle:@"T Increment"];
+            for (int n=1; n<=[self.brain usefulFunctions]; n++) {
+                [self.brain compute:n starting:tMin ending:tMax step:tIncrement];
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    [self.graphView setNeedsDisplay];
+                });
+            }
+        } else if (polar) {
+            double min= [self.delegate valueForSettingTitle:@"Min θ"];
+            double max = [self.delegate valueForSettingTitle:@"Max θ"];
+            double increment = [self.delegate valueForSettingTitle:@"θ Increment"];
+            for (int n=1; n<=[self.brain usefulFunctions]; n++) {
+                [self.brain compute:n starting:min ending:max step:increment];
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    [self.graphView setNeedsDisplay];
+                });
+            }
+        }
+    };
+    if ([self.delegate supportsBlocks]) {
+        dispatch_queue_t functionValueCompute = dispatch_queue_create("Compute Function Values", NULL);
+        dispatch_async(functionValueCompute, ^{
+            update();
+            dispatch_async(dispatch_get_main_queue(), block);
+        });
     } else {
-        return [UIColor clearColor];
+        update();
+        block();
     }
 }
+
+@synthesize graphView=_graphView;
+
+#pragma mark - Mode
+
+@synthesize type=_type;
 
 - (void)setType:(GraphingCalculatorType)newType
 {
@@ -760,132 +1067,6 @@
     self.cursorLine=1;
     self.cursorIndex=100;
 }
-- (void)updateFunctionValuesAndThen:(void(^)(void))block
-{
-    if (self.type==GraphingCalculatorTypeGraph)[self.graphView setNeedsDisplay];
-    self.brain.selectorToCallOnEnter=nil;
-    [self.brain deleteAllFunctionValues];
-    BOOL function = [self.delegate valueForSettingTitle:@"Function"];
-     BOOL preloadfunction = [self.delegate valueForSettingTitle:@"Pre-Load Function"];
-    BOOL parametric = [self.delegate valueForSettingTitle:@"Parametric"];
-    BOOL polar = [self.delegate valueForSettingTitle:@"Polar"];
-    void(^update)(void) = ^(void) {
-        if (function) {
-            if (preloadfunction) {
-                for (int n=1; n<=[self.brain usefulFunctions]; n++) {
-                    [self.brain computeFunction:n starting:self.graphView.loadXMin ending:self.graphView.loadXMax step:self.graphView.loadXStep];
-                    dispatch_async(dispatch_get_main_queue(), ^{
-                        [self.graphView setNeedsDisplay];
-                    });
-                }
-            }
-        } else if (parametric) {
-            double tMin = [self.delegate valueForSettingTitle:@"T Min"];
-            double tMax = [self.delegate valueForSettingTitle:@"T Max"];
-            double tIncrement = [self.delegate valueForSettingTitle:@"T Increment"];
-            for (int n=1; n<=[self.brain usefulFunctions]; n++) {
-                [self.brain compute:n starting:tMin ending:tMax step:tIncrement];
-                //[ProgramBrain sendMessage:@"GraphAnalyzeDone"];
-                dispatch_async(dispatch_get_main_queue(), ^{
-                    [self.graphView setNeedsDisplay];
-                });
-            }
-        } else if (polar) {
-            double min= [self.delegate valueForSettingTitle:@"Min θ"];
-            double max = [self.delegate valueForSettingTitle:@"Max θ"];
-            double increment = [self.delegate valueForSettingTitle:@"θ Increment"];
-            for (int n=1; n<=[self.brain usefulFunctions]; n++) {
-                [self.brain compute:n starting:min ending:max step:increment];
-                dispatch_async(dispatch_get_main_queue(), ^{
-                    [self.graphView setNeedsDisplay];
-                });
-                //[ProgramBrain sendMessage:@"GraphAnalyzeDone"];
-            }
-        }
-    };
-    if ([self.delegate supportsBlocks]) {
-        dispatch_queue_t functionValueCompute = dispatch_queue_create("Compute Function Values", NULL);
-        dispatch_async(functionValueCompute, ^{
-            update();
-            dispatch_async(dispatch_get_main_queue(), block);
-        });
-    } else {
-        update();
-        block();
-    }
-}
-- (void)viewDidAppear:(BOOL)animated
-{
-    
-    [self blink];
-    self.brain.parametric = [self.delegate valueForSettingTitle:@"Parametric"];
-    self.brain.polar = [self.delegate valueForSettingTitle:@"Polar"];
-    self.graphView.tStep= [self.delegate valueForSettingTitle:@"T Increment"];
-    self.graphView.tMin = [self.delegate valueForSettingTitle:@"T Min"];
-    self.graphView.tMax = [self.delegate valueForSettingTitle:@"T Max"];
-    self.graphView.thetaStep= [self.delegate valueForSettingTitle:@"θ Increment"];
-    self.graphView.thetaMin = [self.delegate valueForSettingTitle:@"Min θ"];
-    self.graphView.thetaMax = [self.delegate valueForSettingTitle:@"Max θ"];
-    self.graphView.parametric = [self.delegate valueForSettingTitle:@"Parametric"];
-    self.graphView.polar = [self.delegate valueForSettingTitle:@"Polar"];
-    self.graphView.preloadFunction = [self.delegate valueForSettingTitle:@"Pre-Load Function"];
-    self.graphView.loadXMax=[self.delegate valueForSettingTitle:@"Max X"];
-    self.graphView.loadXMin = [self.delegate valueForSettingTitle:@"Min X"];
-    self.graphView.loadXStep = [self.delegate valueForSettingTitle:@"X Step"];
-    self.graphView.scale=[self.delegate valueForSettingTitle:@"Scale"];
-    self.brain.radians = [self.delegate valueForSettingTitle:@"Radians"];
-    [self.brain setVariable];
-    [super viewDidAppear:animated];
-    
-    
-    if (![[NSUserDefaults standardUserDefaults] boolForKey:@"Has Started Grapher Up Before"]) {
-        [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"Has Started Grapher Up Before"];
-        [[NSUserDefaults standardUserDefaults] synchronize];
-        [self performScroll];
-        /*
-        UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Tips" message:@"Scroll the keypad to see more possibilities. Scroll and zoom graph (may be slow) and shake for settings." delegate:self cancelButtonTitle:@"Later" otherButtonTitles:@"Ok", nil];
-        [alertView show];*/
-    }
-    [self.buttonScrollView flashScrollIndicators];
-}
-
-- (void)scrollToButtonView:(unsigned int)index {
-    CGRect rect = CGRectMake(self.buttonScrollView.bounds.size.width*(index-1), 0, self.buttonScrollView.bounds.size.width, self.buttonScrollView.bounds.size.height);
-    [self.buttonScrollView scrollRectToVisible:rect animated:YES];
-}
-
-- (void)scrollBack {
-    [self scrollToButtonView:1];
-}
-
-- (void)performScroll {
-    [self scrollToButtonView:2];
-    [self performSelector:@selector(scrollBack) withObject:nil afterDelay:.5];
-}
-
-- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
-{
-    NSString *title = [alertView buttonTitleAtIndex:buttonIndex];
-    if ([title isEqualToString:@"Ok"]) {
-        
-    }
-}
-
-- (void)viewDidDisappear:(BOOL)animated
-{
-    [self noBlinkingOrCursor];
-    [[NSNotificationCenter defaultCenter] removeObserver:self];
-    [super viewDidDisappear:animated];
-}
-
-
-- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
-{
-    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
-    self.modalTransitionStyle=UIModalTransitionStyleFlipHorizontal;
-    return self;
-}
-@synthesize firstOperationLayoutShowing=_firstOperationLayoutShowing;
 
 - (IBAction)modePressed:(UIButton *)sender
 {
@@ -900,17 +1081,10 @@
         }
         self.firstOperationLayoutShowing = !self.firstOperationLayoutShowing;
         [sender setTitle:@"1st" forState:UIControlStateNormal];
-        /*for (CalculatorButtonsView  *buttonView in self.buttonScrollView.subviews) {
-            buttonView.second=!self.firstOperationLayoutShowing;
-        }*/
         [self loadButtons];
     } else if ([mode isEqualToString:@"1st"]) {
-        //sender.highlighted=YES;
         self.firstOperationLayoutShowing = !self.firstOperationLayoutShowing;
         [sender setTitle:@"2nd" forState:UIControlStateNormal];
-        /*for (CalculatorButtonsView  *buttonView in self.buttonScrollView.subviews) {
-         buttonView.second=!self.firstOperationLayoutShowing;
-         }*/
         [self loadButtons];
     } else if ([mode isEqual:@"Y="]) {
         if (self.type!=GraphingCalculatorTypeYEquals) {
@@ -943,248 +1117,46 @@
     }
 }
 
-- (BOOL)newExpression
-{
-    return [self.expressionToCompute isEqualToString:@""];
-}
-
-+ (NSString *)insertString:(NSString *)inserted intoString:(NSString *)superstring atIndex:(unsigned int)index {
-    if (index>superstring.length) {
-        return [superstring stringByAppendingString:inserted];
-    }
-    NSString *beforeIndex = [superstring substringToIndex:index];
-    NSString *afterIndex = [superstring substringFromIndex:index];
-    return [NSString stringWithFormat:@"%@%@%@", beforeIndex, inserted, afterIndex];
-}
-
-
-- (BOOL)stringFits:(NSString *)string
-{
-    double length = [string sizeWithFont:self.display1.font].width;
-    return (length<self.display1.bounds.size.width);
-}
-
-@synthesize expressionCursorIndex;
-
-- (void)addTextToDisplay:(NSString *)text {
-    UILabel *label = [self displayLine:self.cursorLine];
-    label.text=[CalculatorViewController insertString:text intoString:[self textOfLine:self.cursorLine] atIndex:self.cursorIndex];
-    self.expressionToCompute = [CalculatorViewController insertString:text intoString:self.expressionToCompute atIndex:self.expressionCursorIndex];
-    self.cursorIndex+=text.length;
-    self.expressionCursorIndex+=text.length;
-}
-
-- (void)addToDisplayCharacter:(NSString *)character
-{
-#define LENGTH_OF_LINE 14
-    if ([character isEqualToString:@""]) {
-        NSLog(@"No Character"); return;
-    }
-    [self noBlinkingOrCursor];
-    if (self.type==GraphingCalculatorTypeDefault) {
-        if ([[self.class operationsWhichNeedArgumentBefore] containsObject:character]) {//auto-insert Ans
-            if ([self newExpression]) {
-                character = [@"Ans" stringByAppendingString:character];
-            }
-        }
-        [self addTextToDisplay:character];
-    } else if (self.type==GraphingCalculatorTypeYEquals) {
-        [self addTextToDisplay:character];
-    }
-    [self blink];
-}
-
-@synthesize display1=_display1, display2=_display2, display3=_display3, display4=_display4, display5=_display5;
-
-- (CalculatorBrain *)brain{
-    if (!brain)
-    {
-        brain = [[CalculatorBrain alloc] init];
-        brain.delegate=(id <MathematicAnalyzationDelegate>) self.delegate;
-    }
-    return brain;
-}
-
-- (IBAction)digitPressed:(UIButton *)sender
-{
-    NSString *digit = sender.titleLabel.text;
-    [self addToDisplayCharacter:digit];
-}
-
-- (NSString *)deleteLastCharacter//returns character deleted
-{
-    if (!self.cursorIndex) [self blink];return @"";
-    [self noBlinkingOrCursor];
-    UILabel *cursorLabel = [self displayLine:self.cursorLine];
-    NSString *current= [self textOfLine:self.cursorLine];
-    NSRange range = NSMakeRange(self.cursorIndex-1, 1);
-    NSString *deleted = [current substringWithRange:range];
-    NSString *beginning = [current substringToIndex:self.cursorIndex-1];
-    NSString *after = [current substringFromIndex:self.cursorIndex];
-    cursorLabel.text=[beginning stringByAppendingString:after];
-    if (self.type==GraphingCalculatorTypeDefault) {
-        NSString *expressionBeginning = [self.expressionToCompute substringToIndex:self.expressionCursorIndex-1];
-        NSString *expressionAfter = [self.expressionToCompute substringFromIndex:self.expressionCursorIndex];
-        self.expressionToCompute=[expressionBeginning stringByAppendingString:expressionAfter];
-        self.expressionCursorIndex--;
-    }
-    self.cursorIndex--;
-    return deleted;
-}
-
-@synthesize graphView=_graphView;
-
-- (IBAction)operationPressed:(UIButton *)sender
-{
-    NSString *operation = sender.currentTitle;
-    [self operationName:operation];
-}
-
-- (void)clear {
-    if (self.type==GraphingCalculatorTypeDefault) {
-        //if (self.firstOperationLayoutShowing) {//C
-        if ([self newExpression]||self.cursorLine==1) {//clear all
-            [self.display1 setText:@""];
-            [self.display2 setText:@""];
-            [self.display3 setText:@""];
-            self.display4.text = @"";
-            self.cursorLine=1;
-        } else {//clear lines working
-            if (self.cursorLine==2) {
-                self.display2.text = @"";
-                self.display3.text = @"";
-                self.display4.text = @"";
-            } else if (self.cursorLine==3) {
-                self.display3.text = @"";
-                self.display4.text = @"";
-            } else if (self.cursorLine==4) {
-                self.display4.text = @"";
-            }
-        }
-        self.brain.nestedParenthesis=0;
-        self.expressionToCompute=@"";
-        self.display5.text=@"";//need somewhere to type
-        [self blink];
-    } else if (self.type==GraphingCalculatorTypeYEquals) {
-        BOOL parametric = [self.delegate valueForSettingTitle:@"Parametric"];
-        BOOL polar = [self.delegate valueForSettingTitle:@"Polar"];
-        switch (self.cursorLine) {
-            case 1:
-                if (parametric)self.display1.text=@"X=";
-                else if (polar)self.display1.text=@"r=";
-                else self.display1.text=@"Y=";
-                break;
-                
-            case 2:
-                if (polar)self.display2.text = @"r=";
-                else self.display2.text=@"Y=";//function or parametric
-                break;
-                
-            case 3:
-                if (parametric)self.display3.text=@"X=";
-                else if (polar)self.display3.text=@"r=";
-                else self.display3.text=@"Y=";
-                break;
-                
-            case 4:
-                if (polar)self.display4.text=@"r=";
-                else self.display4.text=@"Y=";
-                break;
-                
-            case 5:
-                if (parametric)self.display5.text=@"";
-                else if (polar)self.display5.text=@"r=";
-                else self.display5.text=@"Y=";
-                break;
-                
-            default:
-                NSLog(@"Check firstLineOfDisplayWithNewEquation");
-                abort();
-        }
-    }
-    self.cursorIndex=[self minimumCursorIndex];
-    self.expressionCursorIndex=0;
-}
-
-- (void)equals {
-    if (self.type==GraphingCalculatorTypeYEquals) {
-        return;
-    }
-    if ([self newExpression]) {
-        [self addToDisplayCharacter:@"Ans"];
-    }
-    
-    //int oldCursorLine=self.cursorLine;
-    [self noBlinkingOrCursor];
-    NSString *toCalculate = self.expressionToCompute;
-    dispatch_queue_t calculateQueue = dispatch_queue_create("Calculate on Graphing Calculator", NULL);//create queue
-    
-    int decimals = [self.delegate valueForSettingTitle:@"Decimal Place Value"];
-    dispatch_async(calculateQueue, ^{
-        NumberValue answer = [self.brain computeExpression:toCalculate];//may take a while, send to other queue (allow other interface to work)
-        answer.value = Round(answer.value,decimals);
-        if (GoodValue(answer)) {
-            if (answer.value==42) {
-                [self.delegate playGoodSound];
-            }
-        } else {
-            //sound
-            [self.delegate playSound];
-        }
-        
-        dispatch_async(dispatch_get_main_queue(), ^{//update UI in main thread
-            if (self.type==GraphingCalculatorTypeDefault) {
-                BOOL hasNotChanged = NO;
-                NSString *mayBeChanged = self.expressionToCompute;
-                hasNotChanged = [mayBeChanged isEqualToString:toCalculate];
-                if (hasNotChanged) {//if user hasn't changed equation
-                    [self expressionAnswer:answer];//adds "=<#answer#>"
-                    //if (oldCursorLine==self.cursorLine) self.cursorLine++;
-                    //self.expressionToCompute=@"";
-                    //[self blink];
-                    //[ProgramBrain analyzeVariableSetter:[NSString stringWithFormat:@"%@→Ans", [ProgramBrain replacementForValue:answer delegate:self.delegate]] delegate:self.delegate];
-                }
-                [self processesAllDone];
-            }
-        });
-    });
-    dispatch_release(calculateQueue);
-}
-
-- (void)operationName:(NSString *)operation
-{
-    [self noBlinkingOrCursor];
-    if ([operation isEqual:@"C"]) {
-        [self clear];
-    } else if ([operation isEqualToString:@"="]) {//=
-        [self equals];
-    } else if ([operation isEqual:@"⬅"]) {
-        [self.brain deleteCharacter:[self deleteLastCharacter]];
-    } else if ([[CalculatorButtonsView operationsWithParenthesisValue] containsObject:operation]) {
-        [self addToDisplayCharacter:[operation stringByAppendingString:@"("]];
-        self.brain.nestedParenthesis++;
-    } else if ([operation isEqualToString:@")"]) {
-        [self addToDisplayCharacter:@")"];
-        self.brain.nestedParenthesis--;
-    } else if ([operation isEqualToString:@"("]) {
-        [self addToDisplayCharacter:@"("];
-        self.brain.nestedParenthesis++;
-    } else {
-        [self addToDisplayCharacter:operation];
-    }
-}
-
-- (void)didReceiveMemoryWarning
-{
-    // Releases the view if it doesn't have a superview.
-    [super didReceiveMemoryWarning];
-    
-    // Release any cached data, images, etc that aren't in use.
-}
-
 #pragma mark - View lifecycle
 
- // Implement viewDidLoad to do additional setup after loading the view, typically from a nib.
+- (void)viewDidDisappear:(BOOL)animated
+{
+    [self noBlinkingOrCursor];
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+    [super viewDidDisappear:animated];
+}
+
+- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
+{
+    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
+    self.modalTransitionStyle=UIModalTransitionStyleFlipHorizontal;
+    return self;
+}
+
+- (void)viewWillAppear:(BOOL)animated
+{
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(totalFunctionProcesses:) name:COMPUTEFUNCTIONTOTALPROGRESS object:self.brain];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(startingFunctionProcess:) name:COMPUTEFUNCTIONSTARTPROCESS object:self.brain];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(calculationProgress:) name:ANALYZEINPUTSTARTING object:self.delegate];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(totalCalculationProcesses:) name:ANALYZEINPUTTOTAL object:self.delegate];
+    self.tablesView.hidden=YES;
+    [self setUpGraph];
+    [self loadButtons];
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        NSMutableArray *array = [[NSMutableArray alloc] initWithCapacity:4];
+        for (UIView *view in self.view.subviews) {
+            if ([view isKindOfClass:[UIButton class]]) {
+                UIButton *button = (UIButton *)view;
+                if ([button.titleLabel.text equals:@"Menu"]||[button.titleLabel.text equals:@"Y="]||[button.titleLabel.text equals:@"Table"]||[button.titleLabel.text equals:@"Graph"]) {
+                    [array addObject:button];
+                }
+            }
+        }
+        self.arrayOfButtonsAboveGraph=[array copy];
+    }
+    [super viewWillAppear:animated];
+}
+
  - (void)viewDidLoad
  {
      self.firstOperationLayoutShowing=YES;
@@ -1213,7 +1185,6 @@
 {
     [self setOperationProgressBar:nil];
     [self setExplanationLabel:nil];
-    [self setButtonsAboveGraph:nil];
     [super viewDidUnload];
     // Release any retained subviews of the main view.
     // e.g. self.myOutlet = nil;
@@ -1259,123 +1230,35 @@
     return NO;
 }
 
-- (NSArray *)tableViewXValues {
-    NSMutableArray *toAddTo = [[NSMutableArray alloc] init];
-    double start = [self.delegate valueForSettingTitle:@"Table Minimum"];
-    double end = [self.delegate valueForSettingTitle:@"Table Maximum"];
-    double increase = [self.delegate valueForSettingTitle:@"Table Increment"];
-    for (double n=start; n<=end; n+=increase) {
-        //start = [self.delegate valueForSettingTitle:@"X Minimum"];
-        [toAddTo addObject:[NSNumber numberWithDouble:n]];
-    }
-    return [toAddTo copy];
-}
-
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
+- (void)viewDidAppear:(BOOL)animated
 {
-    int amount = [[self tableViewXValues] count];
-    return amount;
-}
-
-- (NSString *)analyzeNumber:(double)number//for table
-{
-    double value = number;
-    if (value!=NIL_VALUE) {
-        return [NSString stringWithFormat:@"%g", Round(value, [self.delegate valueForSettingTitle:@"Round Decimal Place"])];
-    } else {
-        return @"";
+    [self blink];
+    self.brain.parametric = [self.delegate valueForSettingTitle:@"Parametric"];
+    self.brain.polar = [self.delegate valueForSettingTitle:@"Polar"];
+    self.graphView.tStep= [self.delegate valueForSettingTitle:@"T Increment"];
+    self.graphView.tMin = [self.delegate valueForSettingTitle:@"T Min"];
+    self.graphView.tMax = [self.delegate valueForSettingTitle:@"T Max"];
+    self.graphView.thetaStep= [self.delegate valueForSettingTitle:@"θ Increment"];
+    self.graphView.thetaMin = [self.delegate valueForSettingTitle:@"Min θ"];
+    self.graphView.thetaMax = [self.delegate valueForSettingTitle:@"Max θ"];
+    self.graphView.parametric = [self.delegate valueForSettingTitle:@"Parametric"];
+    self.graphView.polar = [self.delegate valueForSettingTitle:@"Polar"];
+    self.graphView.preloadFunction = [self.delegate valueForSettingTitle:@"Pre-Load Function"];
+    self.graphView.loadXMax=[self.delegate valueForSettingTitle:@"Max X"];
+    self.graphView.loadXMin = [self.delegate valueForSettingTitle:@"Min X"];
+    self.graphView.loadXStep = [self.delegate valueForSettingTitle:@"X Step"];
+    self.graphView.scale=[self.delegate valueForSettingTitle:@"Scale"];
+    self.brain.radians = [self.delegate valueForSettingTitle:@"Radians"];
+    [self.brain setVariable];
+    [super viewDidAppear:animated];
+    
+    
+    if (![[NSUserDefaults standardUserDefaults] boolForKey:@"Has Started Grapher Up Before"]) {
+        [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"Has Started Grapher Up Before"];
+        [[NSUserDefaults standardUserDefaults] synchronize];
+        [self performScroll];
     }
-}
-
-- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
-{
-    NSString *spaces = @"      ";
-    NSString *startingSpace = @"";
-    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
-        spaces = @"               ";
-        startingSpace = @"                                     ";
-    }
-    if ([self.delegate valueForSettingTitle:@"Function"]) {
-        return [NSString stringWithFormat:@"%@x%@y1%@y2%@y3%@y4%@y5",startingSpace, spaces, spaces, spaces, spaces,spaces];
-    } else if ([self.delegate valueForSettingTitle:@"Parametric"]) {
-        return [NSString stringWithFormat:@"%@t%@x1%@y1%@x2%@y2",startingSpace, spaces, spaces, spaces, spaces];
-    } else if ([self.delegate valueForSettingTitle:@"Polar"]) {
-        return [NSString stringWithFormat:@"%@θ%@r1%@r2%@r3%@r4%@r5",startingSpace, spaces, spaces, spaces, spaces,spaces];
-    } else {
-        return @"";
-    }
-    
-}
-
-#define IPHONE_OFFSET_TABLE_LABELS 50
-#define LABELS_HEIGHT 30
-#define LABELS_WIDTH 50
-#define LABELS_TOP_DISTANCE 5
-
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
-{
-    static NSString *cellIdentifier = @"TableCell";
-    
-    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
-    if (cell == nil) {
-        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];
-    }
-    UIFont *font = [UIFont fontWithName:@"Courier New" size:16];
-    double OFFSET_TABLE_LABELS = IPHONE_OFFSET_TABLE_LABELS;
-    double originX = 5;
-    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
-        OFFSET_TABLE_LABELS=90;
-        originX = 190;
-    }
-    
-    CGRect labelFrame = CGRectMake(originX, LABELS_TOP_DISTANCE, LABELS_WIDTH, LABELS_HEIGHT);
-    UILabel *xLabel = [[UILabel alloc] initWithFrame:labelFrame];
-    xLabel.text=[self analyzeNumber:[[[self tableViewXValues] objectAtIndex:indexPath.row] doubleValue]];
-    double x=[xLabel.text doubleValue];
-    xLabel.font=font;
-    
-   labelFrame.origin.x+=OFFSET_TABLE_LABELS;
-    UILabel *y1Label = [[UILabel alloc] initWithFrame:labelFrame];
-    y1Label.text=[self analyzeNumber:[self.brain function:1 forX:x]];
-    y1Label.font=font;
-    
-    labelFrame.origin.x+=OFFSET_TABLE_LABELS;
-    UILabel *y2Label = [[UILabel alloc] initWithFrame:labelFrame];
-    y2Label.text=[self analyzeNumber:[self.brain function:2 forX:x]];
-    y2Label.font=font;
-    
-    labelFrame.origin.x+=OFFSET_TABLE_LABELS;
-    UILabel *y3Label = [[UILabel alloc] initWithFrame:labelFrame];
-    y3Label.text=[self analyzeNumber:[self.brain function:3 forX:x]];
-    y3Label.font=font;
-    
-    labelFrame.origin.x+=OFFSET_TABLE_LABELS;
-    UILabel *y4Label = [[UILabel alloc] initWithFrame:labelFrame];
-    y4Label.text=[self analyzeNumber:[self.brain function:4 forX:x]];
-    y4Label.font=font;
-    
-    labelFrame.origin.x+=OFFSET_TABLE_LABELS;
-    UILabel *y5Label = [[UILabel alloc] initWithFrame:labelFrame];
-    y5Label.text=[self analyzeNumber:[self.brain function:5 forX:x]];
-    y5Label.font=font;
-    
-    if (x==42) {
-        UILabel *hintLabel = [[UILabel alloc] initWithFrame:CGRectMake(5, 0, 250, 40)];
-        hintLabel.text = @"Use Passcode in Constants List";
-        [cell.contentView addSubview:hintLabel];
-    } else {
-    [cell.contentView addSubview:xLabel];
-    [cell.contentView addSubview:y1Label];
-    [cell.contentView addSubview:y2Label];
-    [cell.contentView addSubview:y3Label];
-    [cell.contentView addSubview:y4Label];
-    [cell.contentView addSubview:y5Label];
-    }
-    
-    cell.detailTextLabel.text = @"";
-    cell.textLabel.text = @"";
-    cell.selectionStyle = UITableViewCellSelectionStyleNone;
-    return cell;
+    [self.buttonScrollView flashScrollIndicators];
 }
 
 @end

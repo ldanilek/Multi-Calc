@@ -126,42 +126,6 @@
     }
     NSLog(@"Something went wrong");
     abort();
-    //NSLog(@"Calculating coordinate %d %d", x, y);
-    /*BOOL topLeft = [self isAliveX:x-1 Y:y-1];
-     BOOL topMiddle = [self isAliveX:x Y:y-1];
-     BOOL topRight = [self isAliveX:x+1 Y:y-1];
-     BOOL middleLeft = [self isAliveX:x-1 Y:y];
-     BOOL middleRight = [self isAliveX:x+1 Y:y];
-     BOOL bottomLeft = [self isAliveX:x-1 Y:y+1];
-     BOOL bottomMiddle = [self isAliveX:x Y:y+1];
-     BOOL bottomRight = [self isAliveX:x+1 Y:y+1];*/
-    /*
-    if ([self isAliveX:x-1 Y:y-1])surrounding++;
-    if ([self isAliveX:x Y:y-1])surrounding++;
-    if ([self isAliveX:x+1 Y:y-1])surrounding++;
-    if ([self isAliveX:x-1 Y:y])surrounding++;
-    if ([self isAliveX:x+1 Y:y])surrounding++;
-    if ([self isAliveX:x-1 Y:y+1])surrounding++;
-    if ([self isAliveX:x Y:y+1])surrounding++;
-    if ([self isAliveX:x+1 Y:y+1])surrounding++;
-    
-    
-    
-    if (currentUnitAlive) {
-        if (surrounding<2) {//underpopulation
-            return NO;
-        } else if (surrounding>3) {//overpopulation
-            return NO;
-        } else {
-            return YES;
-        }
-    } else {
-        if (surrounding==3) {//reproduction
-            return YES;
-        } else {
-            return NO;
-        }
-    }*/
 }
 /*
 - (void)pad
