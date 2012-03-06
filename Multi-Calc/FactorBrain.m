@@ -28,13 +28,17 @@
     return formula;
 }
 
+@synthesize outputTitles=_outputTitles;
+@synthesize inputTitles=_inputTitles;
+
 @synthesize multiple, other;
 
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
+- (void)updateOutputTitles {
+    NSMutableArray *mutableOutputTitles=[[NSMutableArray alloc] init];
+    for (NSString *output in self.outputs) {
+        [mutableOutputTitles addObject:@"factor"];
     }
+    _outputTitles=[mutableOutputTitles copy];
 }
 
 - (void)compute
@@ -42,7 +46,8 @@
     self.multiple = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
     self.other = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate].value;
     if ((multiple==NIL_VALUE)||(other==NIL_VALUE)) {
-        [self setOutputsToNil];
+        self.outputs=[NSArray arrayWithObjects:@"0", nil];
+        [self updateOutputTitles];
         return;
     }
     NSMutableArray *factors = nil;
@@ -59,48 +64,27 @@
     }
     NSString *string1 = @"1";
     [factors removeObject:string1];
-    while (factors.count<20) {
-        [factors addObject:string1];
-    }
+    [factors addObject:string1];
     self.outputs = factors;
+    [self updateOutputTitles];
 }
 
 @synthesize inputs, outputs;
 
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"M", @"M", nil];
+    if (!_inputTitles){
+        _inputTitles = [NSArray arrayWithObjects:@"M", @"M", nil];
     }
-    return inputs;
+    return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
-    if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"factor", @"factor", @"factor", @"factor", @"factor", @"factor", @"factor", @"factor", @"factor", @"factor", @"factor", @"factor", @"factor", @"factor", @"factor", @"factor", @"factor", @"factor", @"factor", @"factor", nil];
+    if (!_outputTitles){
+        outputs = [[NSMutableArray alloc] initWithObjects:@"factor", nil];
     }
-    return outputs;
+    return _outputTitles;
 }
-
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
-
-- (void)dealloc
-{/*
-    [name release];
-    [formula release];
-    [inputs release];
-    [outputs release];
-    [super dealloc];*/
-}
-
 
 @end

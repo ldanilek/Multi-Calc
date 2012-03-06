@@ -12,13 +12,6 @@
 
 @synthesize formula, name;
 
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
-}
-
 @synthesize onlyOneInput;
 
 - (BOOL)onlyOneInput {
@@ -55,7 +48,7 @@
     self.mile = [[self.inputs objectAtIndex:7] analyzeExpressionDelegate:self.delegate].value;
     
     if ((centimeter==NIL_VALUE)||(inch==NIL_VALUE)||(foot==NIL_VALUE)||(yard==NIL_VALUE)||(meter==NIL_VALUE)||(kilometer==NIL_VALUE)||(nauticalMile==NIL_VALUE)||(mile==NIL_VALUE)) {
-        [self setOutputsToNil];
+        self.outputs=[NSArray arrayWithObject:@"Invalid"];
         return;
     }
     //add programming stuff
@@ -96,14 +89,7 @@
         }
     }
     
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", self.centimeter]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[NSString stringWithFormat:@"%g", self.inch]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[NSString stringWithFormat:@"%g", self.foot]];
-    [self.outputs replaceObjectAtIndex:3 withObject:[NSString stringWithFormat:@"%g", self.yard]];
-    [self.outputs replaceObjectAtIndex:4 withObject:[NSString stringWithFormat:@"%g", self.meter]];
-    [self.outputs replaceObjectAtIndex:5 withObject:[NSString stringWithFormat:@"%g", self.kilometer]];
-    [self.outputs replaceObjectAtIndex:6 withObject:[NSString stringWithFormat:@"%g", self.nauticalMile]];
-    [self.outputs replaceObjectAtIndex:7 withObject:[NSString stringWithFormat:@"%g", self.mile]];
+    self.outputs=[NSArray arrayWithObjects:[NSString stringWithFormat:@"%g", self.centimeter], [NSString stringWithFormat:@"%g", self.inch], [NSString stringWithFormat:@"%g", self.foot], [NSString stringWithFormat:@"%g", self.yard], [NSString stringWithFormat:@"%g", self.meter], [NSString stringWithFormat:@"%g", self.kilometer], [NSString stringWithFormat:@"%g", self.nauticalMile], [NSString stringWithFormat:@"%g", self.mile], nil];
 }
 
 @synthesize inputs, outputs;

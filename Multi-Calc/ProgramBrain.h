@@ -7,6 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <AudioToolbox/AudioToolbox.h>
 #import "MultiCalcProtocol.h"
 #import "NSString+ConvenienceString.h"
 #import "NSString+MathematicAnalyzation.h"
@@ -43,16 +44,16 @@ static int factorial(unsigned int n)
 
 typedef enum{
     input,
-    inputTitle,
     output,
     outputTitle,
 }ProgramViewType;
 
-@interface ProgramBrain : NSObject
+@interface ProgramBrain : NSObject <ProgramBrainProtocol>
 
 @property (weak) id <MathematicAnalyzationDelegate> delegate;
 - (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait convert:(BOOL)convert;
-
+- (void)vibrate;
+- (void)playSound;
 - (void)totalProcessCount:(int)processes;
 - (void)startingProcess:(int)processNumber;
 + (NumberValue)angleBetweenVector1:(Vector)vector1 andVector:(Vector)vector2;

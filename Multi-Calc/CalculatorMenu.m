@@ -461,7 +461,7 @@
                               delay:0 
                             options:UIViewAnimationOptionBeginFromCurrentState 
                          animations:^{
-                             //button.transform=CGAffineTransformRotate(transform, angle);
+                             button.transform=CGAffineTransformRotate(transform, angle);
                                  //rotate button 90 degrees 
                              }
                          completion:nil];
@@ -690,8 +690,20 @@
 
 - (void)backgroundViewAdd {
     timesSwiped=0;
-    self.lifeView = [[LifeView alloc] initWithFrame:self.view.bounds delegate:(UIViewController <Alerts> *)self];
-    self.lifeView.autoresizingMask=UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight;
+    if ([self valueForSettingTitle:LIFEBACKGROUNDACTIVATED]) {
+        if ([self valueForSettingTitle:ORIGINAL_LIFE_BACKGROUND]) {
+            self.lifeView = [[LifeView alloc] initWithFrame:self.view.bounds delegate:(UIViewController <Alerts> *)self];
+            self.lifeView.autoresizingMask=UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight;
+        } else {
+            ConwayDrawView *myLifeView=[[ConwayDrawView alloc] initWithFrame:self.view.bounds width:[self valueForSettingTitle:LIFEWIDTH] height:[self valueForSettingTitle:LIFEHEIGHT] framesPerSecond:[self valueForSettingTitle:FRAMESPERSECOND]];//3:4 good ratio
+            myLifeView.deadColor=self.view.backgroundColor;
+            myLifeView.liveColor=[UIColor colorWithRed:0 green:0 blue:.9 alpha:1];
+            myLifeView.wraps=[self valueForSettingTitle:CONWAYWRAPS];
+            [myLifeView go];
+            [self.view addSubview:myLifeView];
+        }
+    }
+    
     self.lifeView.delegate = (UIViewController <Alerts> *)self;
     _lifeView.backgroundColor=self.view.backgroundColor;
     UIPanGestureRecognizer *panGesture=[[UIPanGestureRecognizer alloc] initWithTarget:self action:@selector(lifePan:)];
@@ -1308,6 +1320,24 @@
     } else if ([title isEqualToString:@"Max X"]) {
         setting.value=10;
         setting.type=Number;
+    } else if ([title isEqualToString:ORIGINAL_LIFE_BACKGROUND]) {
+        setting.value=0;
+        setting.type=YesNO;
+    } else if ([title isEqualToString:FRAMESPERSECOND]) {
+        setting.value=10;
+        setting.type=Number;
+    } else if ([title isEqualToString:LIFEBACKGROUNDACTIVATED]) {
+        setting.value=1;
+        setting.type=YesNO;
+    } else if ([title isEqualToString:LIFEWIDTH]) {
+        setting.value=60;
+        setting.type=Number;
+    } else if ([title isEqualToString:LIFEHEIGHT]) {
+        setting.value=80;
+        setting.type=Number;
+    } else if ([title isEqualToString:CONWAYWRAPS]) {
+        setting.value=1;
+        setting.type=YesNO;
     }
     [[NSUserDefaults standardUserDefaults] setObject:[self arrayFromSetting:setting] forKey:title];
     return setting;

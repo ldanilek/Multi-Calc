@@ -20,7 +20,7 @@
     metricTon = [[self.inputs objectAtIndex:5] analyzeExpressionDelegate:self.delegate].value;
     
 	if ((gram==NIL_VALUE)||(ounce==NIL_VALUE)||(pound==NIL_VALUE)||(kilogram==NIL_VALUE)||(ton==NIL_VALUE)||(metricTon==NIL_VALUE)) {
-        [self setOutputsToNil];
+        self.outputs=[NSArray arrayWithObjects:@"Bad", @"Input", @"", @"", @"", @"", nil];
         return;
     }
     //add programming stuff
@@ -51,13 +51,7 @@
         }
     }
     
-    
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", gram]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[NSString stringWithFormat:@"%g", ounce]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[NSString stringWithFormat:@"%g", pound]];
-    [self.outputs replaceObjectAtIndex:3 withObject:[NSString stringWithFormat:@"%g", kilogram]];
-    [self.outputs replaceObjectAtIndex:4 withObject:[NSString stringWithFormat:@"%g", ton]];
-    [self.outputs replaceObjectAtIndex:5 withObject:[NSString stringWithFormat:@"%g", metricTon]];
+    self.outputs = [NSArray arrayWithObjects:[NSString aDouble:gram], [NSString aDouble:ounce], [NSString aDouble:pound], [NSString aDouble:kilogram], [NSString aDouble:ton], [NSString aDouble:metricTon], nil];
 }
 
 @synthesize inputs, outputs;
@@ -85,13 +79,6 @@
 }
 
 @synthesize formula, name;
-
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
-}
 
 - (NSString *)name
 {

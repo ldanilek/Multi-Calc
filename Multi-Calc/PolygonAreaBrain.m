@@ -10,19 +10,6 @@
 
 @implementation PolygonAreaBrain
 
-
-@synthesize inputs=_inputs;
-@synthesize outputs=_outputs;
-/*
-- (NSString *)pointForString:(NSString *)point {
-    NumberValue x=[ProgramBrain analyzeCoordinateX:point delegate:self.delegate];
-    NumberValue y=[ProgramBrain analyzeCoordinateY:point delegate:self.delegate];
-    if ([point isEqualToString:@""]) {
-        return nil;
-    }
-    return [NSString stringWithFormat:@"%g,%g",x.value,y.value];
-}
-*/
 - (void)compute
 {
     points=[[NSMutableArray alloc] initWithCapacity:20];
@@ -69,25 +56,26 @@
         area=Multiply(value(-1), area);
     }
     
-    [_outputs replaceObjectAtIndex:0 withObject:[NSString displayOfValue:area delegate:self.delegate]];
-    [_outputs replaceObjectAtIndex:1 withObject:[NSString displayOfValue:perimeter delegate:self.delegate]];
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:area delegate:self.delegate], [NSString displayOfValue:perimeter delegate:self.delegate], nil];
 }
 
+@synthesize inputTitles=_inputTitles;
+@synthesize outputTitles=_outputTitles;
 
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
-    if (!_inputs){
-        _inputs = [[NSMutableArray alloc] initWithObjects:@"P", @"P", @"P", @"P", @"P", @"P",@"P", @"P",@"P", @"P",@"P", @"P",@"P", @"P",@"P", @"P",@"P", @"P",@"P", @"P", nil];
+    if (!_inputTitles){
+        _inputTitles = [[NSMutableArray alloc] initWithObjects:@"P", @"P", @"P", @"P", @"P", @"P",@"P", @"P",@"P", @"P",@"P", @"P",@"P", @"P",@"P", @"P",@"P", @"P",@"P", @"P", nil];
     }
-    return _inputs;
+    return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
-    if (!_outputs){
-        _outputs = [[NSMutableArray alloc] initWithObjects:@"A", @"P", nil];
+    if (!_outputTitles){
+        _outputTitles = [[NSMutableArray alloc] initWithObjects:@"A", @"P", nil];
     }
-    return _outputs;
+    return _outputTitles;
 }
 
 @synthesize onlyOneInput;
@@ -98,13 +86,6 @@
 
 @synthesize formula=_formula;
 @synthesize name=_name;
-
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [_outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
-}
 
 - (NSString *)name
 {

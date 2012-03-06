@@ -10,11 +10,14 @@
 #import "Setting.h"
 #import "MultiCalcProtocol.h"
 
+#define ORIGINAL_LIFE_BACKGROUND @"First Life Version"
+#define FRAMESPERSECOND @"Frames Per Second"
+#define LIFEBACKGROUNDACTIVATED @"Background Present"
+#define LIFEWIDTH @"Life Horizontal Density"
+#define LIFEHEIGHT @"Life Vertical Density"
+#define CONWAYWRAPS @"Wraps Over Edges"
+
 @class SettingsTableViewController;
-
-
-
-
 
 @interface SettingsTableViewController : UITableViewController //<UISplitViewControllerDelegate>
 

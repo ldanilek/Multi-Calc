@@ -11,6 +11,8 @@
 
 @implementation CodeBrain
 
+@synthesize formula=_formula;
+
 - (void)compute
 {
     clearText = [self.inputs objectAtIndex:0];
@@ -20,7 +22,7 @@
     if (!variance) variance=2;
     BOOL inputClearText = ![clearText isEqualToString:@""];
 	if ((type==NIL_VALUE)||(variance==NIL_VALUE)) {
-        [self setOutputsToNil];
+        self.outputs=[NSArray arrayWithObject:@"Invalid"];
         return;
     }
     NSString *final = @"";
@@ -38,27 +40,26 @@
         clearText=final;
     }
     
-    self.formula = final;
-    //[self copy:final];
-    [self.outputs replaceObjectAtIndex:0 withObject:final];
+    _formula = final;
+    self.outputs=[NSArray arrayWithObject:final];
 }
 
-@synthesize inputs, outputs;
+@synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
 
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"Clear", @"Code", @"Type", @"V", nil];
+    if (!_inputTitles){
+        _inputTitles = [NSArray arrayWithObjects:@"Clear", @"Code", @"Type", @"V", nil];
     }
-    return inputs;
+    return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
-    if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"Final", nil];
+    if (!_outputTitles){
+        _outputTitles = [NSArray arrayWithObjects:@"Final", nil];
     }
-    return outputs;
+    return _outputTitles;
 }
 
 @synthesize onlyOneInput;
@@ -67,14 +68,7 @@
     return NO;
 }
 
-@synthesize formula, name;
-
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
-}
+@synthesize name;
 
 - (NSString *)name
 {
@@ -86,29 +80,10 @@
 
 - (NSString *)formula
 {
-    if (!formula){
-        formula = @"This program is for encoding messages using special cyphers specific to this app. They are most easily decoded using this program (on someone else's device). Input Clear message or Coded message. Then input Type (currently 1-2). Finally input variation (completely changes final but uses the same cypher), which practically allows integers 2-10.";
+    if (!_formula){
+        _formula = @"This program is for encoding messages using special cyphers specific to this app. They are most easily decoded using this program (on someone else's device). Input Clear message or Coded message. Then input Type (currently 1-2). Finally input variation (completely changes final but uses the same cypher), which practically allows integers 2-10.";
     }
-    return formula;
-}
-
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
-
-- (void)dealloc
-{/*
-    [name release];
-    [formula release];
-    [inputs release];
-    [outputs release];
-    [super dealloc];*/
+    return _formula;
 }
 
 @end

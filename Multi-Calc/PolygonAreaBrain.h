@@ -14,13 +14,7 @@
     NumberValue perimeter;
 }
 
-@property (strong, nonatomic) NSMutableArray *inputs;
-@property (strong, nonatomic) NSMutableArray *outputs;
-@property (strong, nonatomic, readonly) NSString *formula;
-@property (strong, nonatomic, readonly) NSString *name;
-- (void)compute;
 @property (readonly, nonatomic) BOOL onlyOneInput;
-- (void)setOutputsToNil;
 
 
 @end

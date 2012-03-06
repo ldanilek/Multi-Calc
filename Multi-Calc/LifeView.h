@@ -8,20 +8,6 @@
 
 #import <UIKit/UIKit.h>
 
-typedef struct {
-    int x;
-    int y;
-    BOOL alive;
-} LifeCoord;
-
-static inline LifeCoord lifeCoordMake(int x, int y, BOOL alive) {//unused
-    LifeCoord coord;
-    coord.x=x;
-    coord.y=y;
-    coord.alive=alive;
-    return coord;
-}
-
 #define WIDTH_INITIAL 45
 #define HEIGHT_INITIAL 75
 #define SPACE_WIDTH 2

@@ -12,13 +12,6 @@
 
 @synthesize formula, name;
 
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
-}
-
 @synthesize onlyOneInput;
 
 - (BOOL)onlyOneInput {
@@ -56,7 +49,7 @@
     light = [[self.inputs objectAtIndex:8] analyzeExpressionDelegate:self.delegate].value;
     
     if ((miperhour==NIL_VALUE)||(kmperhour==NIL_VALUE)||(ftpersecond==NIL_VALUE)||(mpersecond==NIL_VALUE)||(knots==NIL_VALUE)||(mileperminute==NIL_VALUE)||(mach==NIL_VALUE)||(milepersecond==NIL_VALUE)||(light==NIL_VALUE)) {
-        [self setOutputsToNil];
+        self.outputs=[NSArray arrayWithObject:@"Invalid"];
         return;
     }
     //add programming stuff
@@ -98,15 +91,7 @@
         
     }
     
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", self.miperhour]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[NSString stringWithFormat:@"%g", self.kmperhour]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[NSString stringWithFormat:@"%g", self.ftpersecond]];
-    [self.outputs replaceObjectAtIndex:3 withObject:[NSString stringWithFormat:@"%g", self.mpersecond]];
-    [self.outputs replaceObjectAtIndex:4 withObject:[NSString stringWithFormat:@"%g", self.knots]];
-    [self.outputs replaceObjectAtIndex:5 withObject:[NSString stringWithFormat:@"%g", mileperminute]];
-    [self.outputs replaceObjectAtIndex:6 withObject:[NSString stringWithFormat:@"%g", mach]];
-    [self.outputs replaceObjectAtIndex:7 withObject:[NSString stringWithFormat:@"%g", milepersecond]];
-    [self.outputs replaceObjectAtIndex:8 withObject:[NSString stringWithFormat:@"%g", light]];
+    self.outputs = [NSArray arrayWithObjects:[NSString stringWithFormat:@"%g", self.miperhour], [NSString stringWithFormat:@"%g", self.kmperhour], [NSString stringWithFormat:@"%g", self.ftpersecond], [NSString stringWithFormat:@"%g", self.mpersecond], [NSString stringWithFormat:@"%g", self.knots], [NSString stringWithFormat:@"%g", mileperminute], [NSString stringWithFormat:@"%g", mach], [NSString stringWithFormat:@"%g", milepersecond], [NSString stringWithFormat:@"%g", light], nil];
 }
 
 @synthesize inputs, outputs;

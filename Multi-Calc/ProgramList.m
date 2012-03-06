@@ -245,7 +245,6 @@
     NSString *programName = [_programList objectAtIndex:indexPath.row];
     ProgramViewController *pvc = [[ProgramViewController alloc] initWithProgramName:programName delegate:(id <MathematicAnalyzationDelegate, DurationConvertDelegateProtocol>)self.delegate];
     [self.delegate.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)pvc];
-    pvc.supportsBlocks=[self.delegate supportsBlocks];
     BOOL basicstuff = self.basic;
     pvc.basic = basicstuff;
     BOOL convertStuff = self.conversions;

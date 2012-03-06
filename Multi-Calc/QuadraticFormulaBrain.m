@@ -21,13 +21,6 @@
     return name;
 }
 
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
-}
-
 - (NSString *)formula
 {
     if (!formula){
@@ -44,7 +37,7 @@
     self.b = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
     self.c = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate];
     if ((!GoodValue(a))||(!GoodValue(b))||(!GoodValue(c))) {
-        [self setOutputsToNil];
+        self.outputs=[NSArray arrayWithObjects:@"Invalid", @"Inputs", @"Check", @"Again", @"Retry", nil];
         return;
     }
     NumberValue(^square)(NumberValue) = ^(NumberValue toSquare) {
@@ -69,50 +62,25 @@
         self.h=value(0);
     }
     
-    
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString displayOfValue:self.x1 delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[NSString displayOfValue:self.x2 delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[NSString displayOfValue:self.h delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:3 withObject:[NSString displayOfValue:self.k delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:4 withObject:[NSString displayOfValue:underSQRT delegate:self.delegate]];
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.x1 delegate:self.delegate], [NSString displayOfValue:self.x2 delegate:self.delegate], [NSString displayOfValue:self.h delegate:self.delegate], [NSString displayOfValue:self.k delegate:self.delegate], [NSString displayOfValue:underSQRT delegate:self.delegate], nil];
 }
 
-@synthesize inputs, outputs;
+@synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
 
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"a", @"b", @"c", nil];
+    if (!_inputTitles){
+        _inputTitles = [NSArray arrayWithObjects:@"a", @"b", @"c", nil];
     }
-    return inputs;
+    return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
-    if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"x", @"x", @"h", @"k", @"D", nil];
+    if (!_outputTitles){
+        _outputTitles = [NSArray arrayWithObjects:@"x", @"x", @"h", @"k", @"D", nil];
     }
-    return outputs;
+    return _outputTitles;
 }
-
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
-
-- (void)dealloc
-{/*
-    [name release];
-    [formula release];
-    [inputs release];
-    [outputs release];
-    [super dealloc];*/
-}
-
 
 @end

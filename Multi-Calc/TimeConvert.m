@@ -51,13 +51,6 @@
     return formula;
 }
 
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
-}
-
 @synthesize second, minute, hour, day, week, month, year;
 
 - (void)compute
@@ -71,7 +64,7 @@
     self.year = [[self.inputs objectAtIndex:6] analyzeExpressionDelegate:self.delegate].value;
     
     if ((second==NIL_VALUE)||(minute==NIL_VALUE)||(hour==NIL_VALUE)||(day==NIL_VALUE)||(week==NIL_VALUE)||(month==NIL_VALUE)||(year==NIL_VALUE)) {
-        [self setOutputsToNil];
+        self.outputs=[NSArray arrayWithObject:@"Invalid"];
         return;
     }
     month+=year*12;
@@ -116,13 +109,7 @@
         }
     }
     
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", self.second]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[NSString stringWithFormat:@"%g", self.minute]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[NSString stringWithFormat:@"%g", self.hour]];
-    [self.outputs replaceObjectAtIndex:3 withObject:[NSString stringWithFormat:@"%g", self.day]];
-    [self.outputs replaceObjectAtIndex:4 withObject:[NSString stringWithFormat:@"%g", self.week]];
-    [self.outputs replaceObjectAtIndex:5 withObject:[NSString stringWithFormat:@"%g", self.month]];
-    [self.outputs replaceObjectAtIndex:6 withObject:[NSString stringWithFormat:@"%g", self.year]];
+    self.outputs = [NSArray arrayWithObjects:[NSString aDouble:self.second], [NSString aDouble:self.minute], [NSString aDouble:self.hour], [NSString aDouble:self.day], [NSString aDouble:self.week], [NSString aDouble:month], [NSString aDouble:self.year], nil];
 }
 
 @synthesize inputs, outputs;

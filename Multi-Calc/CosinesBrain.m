@@ -25,21 +25,12 @@
     return nil;
 }
 
-
-
 - (NSString *)formula//a²=b²+c²-2bc*cos(A), sin(A)/a=sin(B)/b=sin(C)/c
 {
     if (!formula){
         formula= @"Scroll for Area. To change output and input between degrees and radians, change radian setting in units menu. Law of Sines:sin(A)/a=sin(B)/b=sin(C)/c, Law of Cosines:a²=b²+c²-2bc*cos(A), Heron's formula: Area=√(s(s-a)(s-b)(s-c)). s is semiperimeter.";
     }
     return formula;
-}
-
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
 }
 
 @synthesize a, b, c, angleA, angleB, angleC, area;
@@ -150,7 +141,7 @@
     angleCnumber = [[self.inputs objectAtIndex:5] analyzeAngleOutputDefault:NO delegate:self.delegate];
     
     if ((!GoodValue(anumber))||(!GoodValue(bnumber))||(!GoodValue(cnumber))||(!GoodValue(angleAnumber))||(!GoodValue(angleBnumber))||(!GoodValue(angleCnumber))) {
-        [self setOutputsToNil];
+        self.outputs=[NSArray arrayWithObjects:@"Bad", @"Input", @"", @"", @"", @"", @"", nil];
         return;
     }
     self.a=anumber.value;
@@ -372,61 +363,33 @@
     }
     
     if (inequality && angleLimits) {
-        [self.outputs replaceObjectAtIndex:0 withObject:output1];
-        [self.outputs replaceObjectAtIndex:1 withObject:output2];
-        [self.outputs replaceObjectAtIndex:2 withObject:output3];
-        [self.outputs replaceObjectAtIndex:3 withObject:output4];
-        [self.outputs replaceObjectAtIndex:4 withObject:output5];
-        [self.outputs replaceObjectAtIndex:5 withObject:output6];
-        [self.outputs replaceObjectAtIndex:6 withObject:[NSString stringWithFormat:@"%g", self.area]];
+        self.outputs=[NSArray arrayWithObjects:output1, output2, output3, output4, output5, output6, [NSString stringWithFormat:@"%g", self.area], nil];
     } else {
-        self.outputs=[NSMutableArray arrayWithObjects:@"Not", @"Viable", @"Triangle", @"Check Side", @"Inequality", @"And Angle", @"Sum", nil];
-        
-        //formula = [@" Not Possible. Input different values and try again.  " stringByAppendingString:self.formula];
+        self.outputs=[NSArray arrayWithObjects:@"Not", @"Viable", @"Triangle", @"Check Side", @"Inequality", @"And Angle", @"Sum", nil];
     }
-    
 }
 
 - (NSString *)description {
     return [NSString stringWithFormat:@"Program %@ with Inputs:%@ Ouputs:%@ UserInfo:%@", self.name, self.inputs, self.outputs, self.formula];
 }
 
-@synthesize inputs, outputs;
+@synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
 
-- (NSArray *)inputs
-{
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"a", @"b", @"c", @"A", @"B", @"C", nil];
+- (NSArray *)inputTitles {
+    if (!_inputTitles) {
+        _inputTitles=[NSArray arrayWithObjects:@"a", @"b", @"c", @"A", @"B", @"C", nil];
     }
-    return inputs;
+    return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
-    if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"a", @"b", @"c", @"A", @"B", @"C", @"Area", nil];
+    if (!_outputTitles){
+        _outputTitles = [NSArray arrayWithObjects:@"a", @"b", @"c", @"A", @"B", @"C", @"Area", nil];
     }
-    return outputs;
+    return _outputTitles;
 }
 
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
-
-- (void)dealloc
-{/*
-    [name release];
-    [formula release];
-    [inputs release];
-    [outputs release];
-    [super dealloc];*/
-}
 /*
 @synthesize customView;
 

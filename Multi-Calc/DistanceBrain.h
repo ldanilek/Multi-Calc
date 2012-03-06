@@ -11,12 +11,6 @@
 
 @interface DistanceBrain : ProgramBrain
 
-@property (retain, nonatomic, readonly) NSString *formula;
-@property (retain, nonatomic, readonly) NSString *name;
-
-@property (retain, nonatomic) NSMutableArray *inputs;
-@property (retain, nonatomic) NSMutableArray *outputs;
-- (void)compute;
 @property ThreeD point1;
 @property ThreeD point2;
 @property NumberValue d;

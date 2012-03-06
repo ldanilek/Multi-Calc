@@ -12,13 +12,6 @@
 
 @synthesize formula, name;
 
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
-}
-
 - (NSString *)name
 {
     if (!name){
@@ -42,50 +35,31 @@
     self.b = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate];
     self.y = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
     if ((!GoodValue(b))||(!GoodValue(y))) {
-        [self setOutputsToNil];
+        self.outputs=[NSArray arrayWithObjects:@"Bad Input", nil];
         return;
     }
     
     self.x = value(log(y.value)/log(b.value));
     
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString displayOfValue:self.x delegate:self.delegate]];
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.x delegate:self.delegate], nil];
 }
+@synthesize inputTitles=_inputTitles;
+@synthesize outputTitles=_outputTitles;
 
-@synthesize inputs, outputs;
-
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"b", @"y", nil];
+    if (!_inputTitles){
+        _inputTitles = [NSArray arrayWithObjects:@"b", @"y", nil];
     }
-    return inputs;
+    return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
-    if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"x", nil];
+    if (!_outputTitles){
+        _outputTitles = [[NSMutableArray alloc] initWithObjects:@"x", nil];
     }
-    return outputs;
-}
-
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
-
-- (void)dealloc
-{/*
-    [name release];
-    [formula release];
-    [inputs release];
-    [outputs release];
-    [super dealloc];*/
+    return _outputTitles;
 }
 
 @end

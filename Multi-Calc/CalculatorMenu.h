@@ -16,6 +16,7 @@
 #import "WebViewController.h"
 #import "NSString+ConvenienceString.h"
 #import "NSString+MathematicAnalyzation.h"
+#import "ConwayDrawView.h"
 
 static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* current, double threshold) {
     double

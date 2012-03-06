@@ -15,6 +15,8 @@
 #define ANALYZEINPUTSTARTING @"notification name analyze input starting process"
 #define CURRENTPROCESSKEY @"key for current process"
 
+#define STORE @"→"
+
 @interface NSString (MathematicAnalyzation)
 
 - (Vector)analyzeVectorDelegate:(id <MathematicAnalyzationDelegate>)delegate;

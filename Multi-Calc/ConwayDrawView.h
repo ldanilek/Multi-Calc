@@ -10,10 +10,15 @@
 
 @interface ConwayDrawView : UIView
 
+@property (nonatomic) BOOL wraps;
 @property (nonatomic) unsigned int width;
 @property (nonatomic) unsigned int height;
 @property (nonatomic) double framesPerSecond;
 - (void)stop;
 - (void)go;
+- (id)initWithFrame:(CGRect)frame width:(unsigned int)width height:(unsigned int)height framesPerSecond:(double)framesPerSecond;
+
+@property (nonatomic, strong) UIColor *deadColor;
+@property (nonatomic, strong) UIColor *liveColor;
 
 @end

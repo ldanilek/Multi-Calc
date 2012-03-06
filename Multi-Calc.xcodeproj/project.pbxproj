@@ -163,7 +163,7 @@
 		9B06702A14FD9E9B00D4D44E /* MathTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MathTests.m; sourceTree = "<group>"; };
 		9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
 		9B44A9CE14D09FE100FFBE6A /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
-		9B48171F14DC812B0083770F /* ProgramBrainProtocol.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProgramBrainProtocol.h; sourceTree = "<group>"; };
+		9B48171F14DC812B0083770F /* ProgramBrains.h */ = {isa = PBXFileReference; fileEncoding = 4; path = ProgramBrains.h; sourceTree = "<group>"; };
 		9B58415814F1E253004A487A /* RotatableTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RotatableTableViewController.h; sourceTree = "<group>"; };
 		9B58415914F1E254004A487A /* RotatableTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RotatableTableViewController.m; sourceTree = "<group>"; };
 		9B6BCAAF14E5F7DB001C8820 /* PolarCircle-Landscape@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "PolarCircle-Landscape@2x.png"; sourceTree = "<group>"; };
@@ -471,7 +471,7 @@
 			children = (
 				9B7035FF14CFE0E3000D5F41 /* ProgramBrain.h */,
 				9B70360014CFE0E3000D5F41 /* ProgramBrain.m */,
-				9B48171F14DC812B0083770F /* ProgramBrainProtocol.h */,
+				9B48171F14DC812B0083770F /* ProgramBrains.h */,
 				9B70360114CFE0E3000D5F41 /* ProgramList.h */,
 				9B70360214CFE0E3000D5F41 /* ProgramList.m */,
 				9B70360314CFE0E3000D5F41 /* ProgramQuikCalc.h */,

@@ -22,7 +22,7 @@
     pascals = [[self.inputs objectAtIndex:7] analyzeExpressionDelegate:self.delegate];
     
 	if ((!GoodValue(poundpersquarefoot))||(!GoodValue(poundpersquareinch))||(!GoodValue(atmosphere))||(!GoodValue(bars))||(!GoodValue(inchesOfMercury))||(!GoodValue(centimetersOfMercury))||(!GoodValue(kilogramspersquaremeter))||(!GoodValue(pascals))) {
-        [self setOutputsToNil];
+        self.outputs=[NSArray arrayWithObject:@"Invalid"];
         return;
     }
     //add programming stuff
@@ -60,33 +60,26 @@
         }
     }
     
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString displayOfValue:poundpersquarefoot delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[NSString displayOfValue:poundpersquareinch delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[NSString displayOfValue:atmosphere delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:3 withObject:[NSString displayOfValue:bars delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:4 withObject:[NSString displayOfValue:inchesOfMercury delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:5 withObject:[NSString displayOfValue:centimetersOfMercury delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:6 withObject:[NSString displayOfValue:kilogramspersquaremeter delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:7 withObject:[NSString displayOfValue:pascals delegate:self.delegate]];
+    self.outputs = [NSArray arrayWithObjects:[NSString displayOfValue:poundpersquarefoot delegate:self.delegate], [NSString displayOfValue:poundpersquareinch delegate:self.delegate], [NSString displayOfValue:atmosphere delegate:self.delegate], [NSString displayOfValue:bars delegate:self.delegate], [NSString displayOfValue:inchesOfMercury delegate:self.delegate], [NSString displayOfValue:centimetersOfMercury delegate:self.delegate], [NSString displayOfValue:kilogramspersquaremeter delegate:self.delegate], [NSString displayOfValue:pascals delegate:self.delegate], nil];
 }
 
-@synthesize inputs, outputs;
+@synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
 
 //²
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"lb/ft²", @"lb/in²", @"atmospheres", @"bar", @"inches of Hg", @"centimeters of Hg", @"kg/m²", @"pascals", nil];
+    if (!_inputTitles){
+        _inputTitles = [NSArray arrayWithObjects:@"lb/ft²", @"lb/in²", @"atmospheres", @"bar", @"inches of Hg", @"centimeters of Hg", @"kg/m²", @"pascals", nil];
     }
-    return inputs;
+    return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
-    if (!outputs){
-        outputs = self.inputs;
+    if (!_outputTitles){
+        _outputTitles = self.inputs;
     }
-    return outputs;
+    return _outputTitles;
 }
 
 @synthesize onlyOneInput;
@@ -96,13 +89,6 @@
 }
 
 @synthesize formula, name;
-
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
-}
 
 - (NSString *)name
 {
@@ -119,25 +105,5 @@
     }
     return formula;
 }
-
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
-
-- (void)dealloc
-{/*
-    [name release];
-    [formula release];
-    [inputs release];
-    [outputs release];
-    [super dealloc];*/
-}
-
 
 @end

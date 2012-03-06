@@ -13,8 +13,8 @@
 - (BOOL)unitShouldBeAliveAtX:(int)x Y:(int)y;
 - (BOOL)isAliveX:(int)x Y:(int)y;
 
-@property (strong, nonatomic) NSArray *lifeValues;//array x with objects arrays y with objects bool numbers
-@property (strong, nonatomic) NSArray *updatingLifeValues;
+@property (strong, nonatomic) NSMutableArray *lifeValues;//array x y (Booleans reading left to right top to bototm like a book
+@property (strong, nonatomic) NSMutableArray *updatingLifeValues;
 
 @end
 
@@ -27,57 +27,63 @@
     if (self=[super init]) {
         self.width=width;
         self.height=height;
-        NSMutableArray *mutableX=[[NSMutableArray alloc] initWithCapacity:width];
-        for (int x=0; x<width; x++) {
-            NSMutableArray *mutableY = [[NSMutableArray alloc] initWithCapacity:height];
-            for (int y=0; y<height; y++) {
-                [mutableY addObject:[NSNumber numberWithBool:rand()%2]];
-            }
-            [mutableX addObject:mutableY];
+        NSMutableArray *mutable=[[NSMutableArray alloc] initWithCapacity:width*height];
+        for (int coord=0; coord<width*height; coord++) {
+            [mutable addObject:[NSNumber numberWithBool:rand()%2]];
         }
-        self.lifeValues=[mutableX copy];
-        self.updatingLifeValues=[mutableX copy];
+        self.lifeValues=[mutable mutableCopy];
+        self.updatingLifeValues=[mutable mutableCopy];
     }
     return self;
 }
+@synthesize wrap=_wrap;
 
 @synthesize lifeValues=_lifeValues;
 @synthesize updatingLifeValues=_updatingLifeValues;
 
+- (NSNumber *)lifeValuesX:(int)x Y:(int)y {
+    int index=y*_width+x;
+    return [_lifeValues objectAtIndex:index];
+}
+
 - (BOOL)isAliveX:(int)x Y:(int)y {
-    if (x<0) {
-        x=self.width;
-    } else if (x>self.width) {
-        x=0;
-    }
-    if (y<0) {
-        y=self.height;
-    } else if (y>self.height) {
-        y=0;
+    if (_wrap) {
+        if (x<0) {
+            x=self.width-1;
+        } else if (x>=self.width) {
+            x=0;
+        }
+        if (y<0) {
+            y=self.height-1;
+        } else if (y>=self.height) {
+            y=0;
+        }
+    } else {
+        if (x<0) {
+            return NO;
+        } else if (x>=self.width) {
+            return NO;
+        }
+        if (y<0) {
+            return NO;
+        } else if (y>=self.height) {
+            return NO;
+        }
     }
     
-    return [[[_lifeValues objectAtIndex:x] objectAtIndex:y] boolValue];
+    return [[self lifeValuesX:x Y:y] boolValue];
 }
 
 - (BOOL)displayAliveX:(int)x Y:(int)y {
-    return [[[_updatingLifeValues objectAtIndex:x] objectAtIndex:y] boolValue];
+    return [[self lifeValuesX:x Y:y] boolValue];
 }
-
-- (BOOL)usedToBeAliveX:(int)x Y:(int)y {
-    return [[[_lifeValues objectAtIndex:x] objectAtIndex:y] boolValue];
-}
-
 - (void)update {
-    self.lifeValues=[_updatingLifeValues copy];
-    NSMutableArray *xArray = [_updatingLifeValues mutableCopy];
-    for (int x=0; x<_width; x++) {
-        NSMutableArray *yArray = [[xArray objectAtIndex:x] mutableCopy];
-        for (int y=0; y<_height; y++) {
-            [yArray replaceObjectAtIndex:y withObject:[NSNumber numberWithBool:[self unitShouldBeAliveAtX:x Y:y]]];
-        }
-        [xArray replaceObjectAtIndex:x withObject:[yArray copy]];
+    for (int coord=0; coord<_width*_height; coord++) {
+        int y=floor(coord/_width);
+        int x=coord-y*_width;
+        [_updatingLifeValues replaceObjectAtIndex:coord withObject:[NSNumber numberWithBool:[self unitShouldBeAliveAtX:x Y:y]]];
     }
-    self.updatingLifeValues=[xArray copy];
+    self.lifeValues=[self.updatingLifeValues mutableCopy];
 }
 
 - (BOOL)unitShouldBeAliveAtX:(int)x Y:(int)y {

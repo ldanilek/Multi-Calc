@@ -10,13 +10,6 @@
 
 @implementation PythagoreanBrain
 
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
-}
-
 - (BOOL)onlyOneInput {
     return NO;
 }
@@ -47,7 +40,7 @@
     self.b = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
     self.c = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate];
     if ((!GoodValue(a))||(!GoodValue(b))||(!GoodValue(c))) {
-        [self setOutputsToNil];
+        self.outputs=[NSArray arrayWithObjects:@"Bad", @"Input", @"Retry", nil];
         return;
     }
     if (!self.c.value){
@@ -59,46 +52,26 @@
     if (!self.a.value){
         self.a = value(sqrt(Subtract(Multiply(c,c),Multiply(b,b)).value));
     }
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString displayOfValue:self.a delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[NSString displayOfValue:self.b delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[NSString displayOfValue:self.c delegate:self.delegate]];
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.a delegate:self.delegate], [NSString displayOfValue:self.b delegate:self.delegate], [NSString displayOfValue:self.c delegate:self.delegate], nil];
 }
 
-@synthesize inputs, outputs;
+@synthesize inputTitles=_inputTitles;
+@synthesize outputTitles=_outputTitles;
 
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"a", @"b", @"c", nil];
+    if (!_inputTitles){
+        _inputTitles = [NSArray arrayWithObjects:@"a", @"b", @"c", nil];
     }
-    return inputs;
+    return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
-    if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"a", @"b", @"c", nil];
+    if (!_outputTitles){
+        _outputTitles = [NSArray arrayWithObjects:@"a", @"b", @"c", nil];
     }
-    return outputs;
-}
-
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
-
-- (void)dealloc
-{/*
-    [name release];
-    [formula release];
-    [inputs release];
-    [outputs release];
-    [super dealloc];*/
+    return _outputTitles;
 }
 
 @end

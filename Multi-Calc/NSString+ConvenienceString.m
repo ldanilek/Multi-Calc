@@ -318,6 +318,10 @@
     return @"";
 }
 
++ (NSString *)aDouble:(double)number {
+    return [NSString stringWithFormat:@"%g", number];
+}
+
 + (NSArray *)bad
 {
     return [NSArray arrayWithObjects:@"BillGates", @"Gates", @"billgates", @"gates", @"microsoft", @"Microsoft", @"Windows", @"windows", @"cancer", @"Cancer", @"Pancreatic Cancer", @"pancreaticcancer", @"Android", @"android", @"Kindle", @"kindle", nil];

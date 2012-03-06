@@ -26,13 +26,6 @@ static BOOL nonBlankGoodVector(Vector vect) {
     NumberValue dot;
     NumberValue angleBetween;
 }
-
-@property (strong, nonatomic) NSMutableArray *inputs;
-@property (strong, nonatomic) NSMutableArray *outputs;
-@property (strong, nonatomic, readonly) NSString *formula;
-@property (strong, nonatomic, readonly) NSString *name;
-- (void)compute;
 @property (readonly, nonatomic) BOOL onlyOneInput;
-- (void)setOutputsToNil;
 
 @end

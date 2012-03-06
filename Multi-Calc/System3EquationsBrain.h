@@ -11,11 +11,6 @@
 
 @interface System3EquationsBrain : ProgramBrain
 
-@property (retain, nonatomic) NSMutableArray *inputs;
-@property (retain, nonatomic) NSMutableArray *outputs;
-@property (retain, nonatomic, readonly) NSString *formula;
-@property (retain, nonatomic, readonly) NSString *name;
-- (void)compute;
 @property double a;
 @property double b;
 @property double c;

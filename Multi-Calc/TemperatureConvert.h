@@ -13,11 +13,6 @@
     NumberValue rankine;
 }
 
-@property (retain, nonatomic) NSMutableArray *inputs;
-@property (retain, nonatomic) NSMutableArray *outputs;
-@property (retain, nonatomic, readonly) NSString *formula;
-@property (retain, nonatomic, readonly) NSString *name;
-- (void)compute;
 @property NumberValue fahrenheit;
 @property NumberValue celsius;
 @property NumberValue kelvin;

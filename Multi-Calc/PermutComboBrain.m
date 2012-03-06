@@ -21,7 +21,7 @@
     r = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
     NumberValue k = Subtract(n,r);
 	if ((!GoodValue(n))||(!GoodValue(r))) {
-        [self setOutputsToNil];
+        self.outputs=[NSArray arrayWithObject:@"0"];
         return;
     }
     //add programming stuff
@@ -52,25 +52,26 @@
         }
     }
     
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString displayOfValue:answer delegate:self.delegate]];
+    self.outputs=[NSArray arrayWithObject:[NSString displayOfValue:answer delegate:self.delegate]];
 }
 
-@synthesize inputs, outputs;
+@synthesize inputTitles=_inputTitles;
+@synthesize outputTitles=_outputTitles;
 
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"n", @"r", @"p/c", nil];
+    if (!_inputTitles){
+        _inputTitles = [[NSMutableArray alloc] initWithObjects:@"n", @"r", @"p/c", nil];
     }
-    return inputs;
+    return _inputTitles;
 }
 
 - (NSArray *)outputs
 {
-    if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"total", nil];
+    if (!_outputTitles){
+        _outputTitles = [[NSMutableArray alloc] initWithObjects:@"total", nil];
     }
-    return outputs;
+    return _outputTitles;
 }
 
 @synthesize onlyOneInput;
@@ -80,13 +81,6 @@
 }
 
 @synthesize formula, name;
-
-- (void)setOutputsToNil
-{
-    for (int s=0; s<self.outputs.count; s++) {
-        [self.outputs replaceObjectAtIndex:s withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
-}
 
 - (NSString *)name
 {

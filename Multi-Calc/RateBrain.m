@@ -10,13 +10,6 @@
 
 @implementation RateBrain
 
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
-}
-
 @synthesize time, distance, rate;
 
 - (void)compute
@@ -25,7 +18,7 @@
     self.time = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
     self.rate = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate];
     if ((!GoodValue(distance))||(!GoodValue(time))||(!GoodValue(rate))) {
-        [self setOutputsToNil];
+        self.outputs=[NSArray arrayWithObjects:@"Bad", @"Input", @"Retry", nil];
         return;
     }
     //add programming stuff
@@ -39,31 +32,29 @@
         time=Divide(distance,rate);
     }
     
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString displayOfValue:self.distance delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[NSString displayOfValue:self.time delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[NSString displayOfValue:self.rate delegate:self.delegate]];
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.distance delegate:self.delegate], [NSString displayOfValue:self.time delegate:self.delegate], [NSString displayOfValue:self.rate delegate:self.delegate], nil];
 }
 
 - (BOOL)onlyOneInput {
     return NO;
 }
 
-@synthesize inputs, outputs;
+@synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
 
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"w/d", @"t", @"r", nil];
+    if (!_inputTitles){
+        _inputTitles = [NSArray arrayWithObjects:@"w/d", @"t", @"r", nil];
     }
-    return inputs;
+    return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
-    if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"w/d", @"t", @"r", nil];
+    if (!_outputTitles){
+        _outputTitles = [NSArray arrayWithObjects:@"w/d", @"t", @"r", nil];
     }
-    return outputs;
+    return _outputTitles;
 }
 
 @synthesize formula, name;
@@ -83,25 +74,5 @@
     }
     return formula;
 }
-
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
-
-- (void)dealloc
-{/*
-    [name release];
-    [formula release];
-    [inputs release];
-    [outputs release];
-    [super dealloc];*/
-}
-
 
 @end

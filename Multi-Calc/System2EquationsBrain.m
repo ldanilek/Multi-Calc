@@ -30,13 +30,6 @@
 
 @synthesize a, b, c, d, e, f, x, y;
 
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
-}
-
 - (void)compute
 {
     self.a = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
@@ -46,7 +39,7 @@
     self.e = [[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate].value;
     self.f = [[self.inputs objectAtIndex:5] analyzeExpressionDelegate:self.delegate].value;
     if ((a==NIL_VALUE)||(b==NIL_VALUE)||(c==NIL_VALUE)||(d==NIL_VALUE)||(e==NIL_VALUE)||(f==NIL_VALUE)) {
-        [self setOutputsToNil];
+        self.outputs=[NSArray arrayWithObjects:@"(?)", @"(?)", nil];
         return;
     }
     //uses augmented matrix method
@@ -60,45 +53,25 @@
     x=c;
     y=f;
     
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", self.x]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[NSString stringWithFormat:@"%g", self.y]];
+    self.outputs=[NSArray arrayWithObjects:[NSString stringWithFormat:@"(%g)", self.x], [NSString stringWithFormat:@"(%g)", self.y], nil];
 }
 
 @synthesize inputs, outputs;
+@synthesize inputTitles=_inputTitles;
 
-- (NSArray *)inputs
-{
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"a", @"b", @"c", @"d", @"e", @"f", nil];
+- (NSArray *)inputTitles {
+    if (!_inputTitles) {
+        _inputTitles=[NSArray arrayWithObjects:@"", @"", @"", @"", @"", @"", nil];
     }
-    return inputs;
+return _inputTitles;
 }
 
 - (NSArray *)outputs
 {
     if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"x", @"y", nil];
+        outputs = [NSArray arrayWithObjects:@"(x)", @"(y)", nil];
     }
     return outputs;
-}
-
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
-
-- (void)dealloc
-{/*
-    [name release];
-    [formula release];
-    [inputs release];
-    [outputs release];
-    [super dealloc];*/
 }
 
 @end

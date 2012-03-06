@@ -11,11 +11,6 @@
 
 @interface RootsToFunctionBrain : ProgramBrain
 
-@property (retain, nonatomic) NSMutableArray *inputs;
-@property (retain, nonatomic) NSMutableArray *outputs;
-@property (retain, nonatomic, readonly) NSString *formula;
-@property (retain, nonatomic, readonly) NSString *name;
-- (void)compute;
 @property double x1;
 @property double x2;
 @property double x3;

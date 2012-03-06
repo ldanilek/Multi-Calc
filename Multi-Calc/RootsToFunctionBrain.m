@@ -12,13 +12,6 @@
 
 @implementation RootsToFunctionBrain
 
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
-}
-
 @synthesize formula, name;
 
 - (NSString *)name
@@ -49,7 +42,7 @@
     self.h = point.x.value;
     self.k = point.y.value;
     if ((x1==NIL_VALUE)||(x2==NIL_VALUE)||(x3==NIL_VALUE)||(x4==NIL_VALUE)||(h==NIL_VALUE)||(k==NIL_VALUE)) {
-        [self setOutputsToNil];
+        self.outputs = [NSArray arrayWithObjects:@"Invalid", @"", @"", @"", @"", nil];
         return;
     }
     //add programming stuff
@@ -275,51 +268,25 @@
         }
     }
     
-    
-    
-    
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", self.a]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[NSString stringWithFormat:@"%g", self.b]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[NSString stringWithFormat:@"%g", self.c]];
-    [self.outputs replaceObjectAtIndex:3 withObject:[NSString stringWithFormat:@"%g", self.d]];
-    [self.outputs replaceObjectAtIndex:4 withObject:[NSString stringWithFormat:@"%g", self.e]];
+    self.outputs=[NSArray arrayWithObjects:[NSString stringWithFormat:@"%g", self.a], [NSString stringWithFormat:@"%g", self.b], [NSString stringWithFormat:@"%g", self.c], [NSString stringWithFormat:@"%g", self.d], [NSString stringWithFormat:@"%g", self.e], nil];
 }
 
-@synthesize inputs, outputs;
+@synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
 
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"x", @"x", @"x", @"x", @"(h,k)", nil];
+    if (!_inputTitles){
+        _inputTitles = [[NSMutableArray alloc] initWithObjects:@"x", @"x", @"x", @"x", @"(h,k)", nil];
     }
-    return inputs;
+    return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
-    if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"a", @"b", @"c", @"d", @"e", nil];
+    if (!_outputTitles){
+        _outputTitles = [[NSMutableArray alloc] initWithObjects:@"a", @"b", @"c", @"d", @"e", nil];
     }
-    return outputs;
-}
-
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
-
-- (void)dealloc
-{/*
-    [name release];
-    [formula release];
-    [inputs release];
-    [outputs release];
-    [super dealloc];*/
+    return _outputTitles;
 }
 
 @end

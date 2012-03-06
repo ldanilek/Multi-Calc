@@ -14,7 +14,7 @@
 @property (nonatomic) unsigned int width;
 @property (nonatomic) unsigned int height;
 - (BOOL)displayAliveX:(int)x Y:(int)y;
-- (BOOL)usedToBeAliveX:(int)x Y:(int)y;
 - (void)update;
+@property (nonatomic)BOOL wrap;
 
 @end

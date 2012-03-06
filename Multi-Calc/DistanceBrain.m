@@ -20,13 +20,6 @@
     return name;
 }
 
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
-}
-
 - (NSString *)formula
 {
     if (!formula){
@@ -42,7 +35,7 @@
     self.point1 = [[self.inputs objectAtIndex:0] analyzePointDelegate:self.delegate];
     self.point2 = [[self.inputs objectAtIndex:1] analyzePointDelegate:self.delegate];
     if ((!GoodCoordinate(self.point1))||(!GoodCoordinate(self.point2))) {
-        [self setOutputsToNil];
+        self.outputs=[NSArray arrayWithObject:@"Bad Input"];
         return;
     }
     
@@ -63,26 +56,25 @@
     NumberValue averageY=average(point1.y,point2.y);
     NumberValue averageZ=average(point1.z,point2.z);
     NSString *midpointOfSegment=[NSString stringWithFormat:@"(%@, %@, %@)", [NSString displayOfValue:averageX delegate:self.delegate], [NSString displayOfValue:averageY delegate:self.delegate], [NSString displayOfValue:averageZ delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString displayOfValue:self.d delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:1 withObject:midpointOfSegment];
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.d delegate:self.delegate], midpointOfSegment, nil];
 }
 
-@synthesize inputs, outputs;
+@synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
 
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"A", @"B", nil];
+    if (!_inputTitles){
+        _inputTitles = [NSArray arrayWithObjects:@"A", @"B", nil];
     }
-    return inputs;
+    return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
-    if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"d",@"M", nil];
+    if (!_outputTitles){
+        _outputTitles = [NSArray arrayWithObjects:@"d",@"M", nil];
     }
-    return outputs;
+    return _outputTitles;
 }
 
 

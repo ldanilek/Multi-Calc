@@ -16,17 +16,15 @@
 {
     mean=0;
     geometricmean=1;
-    range=0;
     standardDeviation=0;
     sample=0;
     mode=0;
-    median=0;
     NSMutableArray *mutableset = [NSMutableArray array];
     for (NSString *value in self.inputs) {
         if (value.length) {
             double valueDouble = [value analyzeExpressionDelegate:self.delegate].value;
             if (valueDouble==NIL_VALUE) {
-                [self setOutputsToNil];
+                self.outputs=[NSArray arrayWithObjects:@"Invalid", @"Input", @"Try", @"Again", @"", @"", @"", nil];
                 return;
             }
             [mutableset addObject:[NSNumber numberWithDouble:valueDouble]];
@@ -87,32 +85,25 @@
     otherSum/=(amount-1);
     sample=sqrt(otherSum);
     
-    
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", mean]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[NSString stringWithFormat:@"%g", range]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[NSString stringWithFormat:@"%g", mode]];
-    [self.outputs replaceObjectAtIndex:3 withObject:[NSString stringWithFormat:@"%g", median]];
-    [self.outputs replaceObjectAtIndex:4 withObject:[NSString stringWithFormat:@"%g", geometricmean]];
-    [self.outputs replaceObjectAtIndex:5 withObject:[NSString stringWithFormat:@"%g", standardDeviation]];
-    [self.outputs replaceObjectAtIndex:6 withObject:[NSString stringWithFormat:@"%g", sample]];
+    self.outputs=[NSArray arrayWithObjects:[NSString stringWithFormat:@"%g", mean], [NSString stringWithFormat:@"%g", range], [NSString stringWithFormat:@"%g", mode], [NSString stringWithFormat:@"%g", median], [NSString stringWithFormat:@"%g", geometricmean], [NSString stringWithFormat:@"%g", standardDeviation], [NSString stringWithFormat:@"%g", sample], nil];
 }
 
-@synthesize inputs, outputs;
+@synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
 
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", nil];
+    if (!_inputTitles){
+        _inputTitles = [[NSMutableArray alloc] initWithObjects:@"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", nil];
     }
-    return inputs;
+    return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
-    if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"Mean", @"Range", @"Mode", @"Med", @"GeoMean", @"PSD", @"SSD", nil];
+    if (!_outputTitles){
+        _outputTitles = [[NSMutableArray alloc] initWithObjects:@"Mean", @"Range", @"Mode", @"Med", @"GeoMean", @"PSD", @"SSD", nil];
     }
-    return outputs;
+    return _outputTitles;
 }
 
 @synthesize onlyOneInput;
@@ -122,13 +113,6 @@
 }
 
 @synthesize formula, name;
-
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
-}
 
 - (NSString *)name
 {
@@ -144,25 +128,6 @@
         formula = @"Input values in set, output set statistics: mean, range, mode, median, geometric mean, population standard of deviation, and sample standard of deviation. Mode calculates to be the lowest value of the highest frequency.\nCalculations:\nMean = sum/amount\nRange = Highest-Lowest\nMode is most common\nMedian is the middle or average of middles\nGeometric Mean is multiplied and taken the (amount) root\nPop standard of deviation is range of normalcy in entire population\nSample sandard of deviation is range of normalcy in sample of a population.";
     }
     return formula;
-}
-
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
-
-- (void)dealloc
-{/*
-    [name release];
-    [formula release];
-    [inputs release];
-    [outputs release];
-    [super dealloc];*/
 }
 
 @end

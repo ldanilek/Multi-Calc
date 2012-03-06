@@ -10,13 +10,6 @@
 
 @implementation TemperatureConvert
 
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSString stringWithFormat:@"%g",0]];
-    }
-}
-
 @synthesize formula, name;
 
 - (NSString *)name
@@ -74,15 +67,9 @@
     }
     _celsius.error=NoError;
     if (_kelvin.value<0) {
-        [self.outputs replaceObjectAtIndex:0 withObject:@"Negative"];
-        [self.outputs replaceObjectAtIndex:1 withObject:@"Density"];
-        [self.outputs replaceObjectAtIndex:2 withObject:@"Retry"];
-        [self.outputs replaceObjectAtIndex:3 withObject:@"Please"];
+        self.outputs=[NSArray arrayWithObjects:@"Negative", @"Density", @"Retry", @"Please", nil];
     }
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString displayOfValue:self.fahrenheit delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[NSString displayOfValue:self.celsius delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[NSString displayOfValue:self.kelvin delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:3 withObject:[NSString displayOfValue:rankine delegate:self.delegate]];
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.fahrenheit delegate:self.delegate], [NSString displayOfValue:self.celsius delegate:self.delegate], [NSString displayOfValue:self.kelvin delegate:self.delegate], [NSString displayOfValue:rankine delegate:self.delegate], nil];
 }
 
 @synthesize onlyOneInput;

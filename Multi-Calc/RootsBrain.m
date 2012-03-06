@@ -29,13 +29,6 @@
     return formula;
 }
 
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
-}
-
 - (NSMutableArray *)syntheticDivisionPossibleRoot:(double)possible toList:(NSMutableArray *)factors
 {
     double (^square)(double) = ^(double toSquare) {//my first block!
@@ -235,7 +228,7 @@
     self.d0 = [[self.inputs objectAtIndex:7] analyzeExpressionDelegate:self.delegate].value;
     self.e0 = [[self.inputs objectAtIndex:6] analyzeExpressionDelegate:self.delegate].value;
     if ((a==NIL_VALUE)||(b==NIL_VALUE)||(c==NIL_VALUE)||(d==NIL_VALUE)||(e==NIL_VALUE)||(f==NIL_VALUE)) {
-        [self setOutputsToNil];
+        self.outputs=[NSArray arrayWithObjects:@"Invalid", @"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
         return;
     }
     self.x1 = error(BlankInput);
@@ -282,59 +275,25 @@
             }
         }
     }
-    //[factors release];
-    
-    
-    
-    //[factors release];
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString displayOfValue:self.x1 delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[NSString displayOfValue:self.x2 delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[NSString displayOfValue:self.x3 delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:3 withObject:[NSString displayOfValue:self.x4 delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:4 withObject:[NSString displayOfValue:self.x5 delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:5 withObject:[NSString displayOfValue:self.x6 delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:6 withObject:[NSString displayOfValue:self.x7 delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:7 withObject:[NSString displayOfValue:self.x8 delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:8 withObject:[NSString displayOfValue:self.x9 delegate:self.delegate]];
-    [self.outputs replaceObjectAtIndex:9 withObject:[NSString displayOfValue:self.x10 delegate:self.delegate]];
+    self.outputs=[NSArray arrayWithObjects: [NSString displayOfValue:self.x1 delegate:self.delegate], [NSString displayOfValue:self.x2 delegate:self.delegate], [NSString displayOfValue:self.x3 delegate:self.delegate], [NSString displayOfValue:self.x4 delegate:self.delegate], [NSString displayOfValue:self.x5 delegate:self.delegate], [NSString displayOfValue:self.x6 delegate:self.delegate], [NSString displayOfValue:self.x7 delegate:self.delegate], [NSString displayOfValue:self.x8 delegate:self.delegate], [NSString displayOfValue:self.x9 delegate:self.delegate], [NSString displayOfValue:self.x10 delegate:self.delegate], nil];
 }
 
-@synthesize inputs, outputs;
+@synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
 
 - (NSArray *)inputs
 {
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"k", @"j", @"i", @"h", @"g", @"f", @"e", @"d", @"c", @"b", @"a", nil];
+    if (!_inputTitles){
+        _inputTitles = [[NSMutableArray alloc] initWithObjects:@"k", @"j", @"i", @"h", @"g", @"f", @"e", @"d", @"c", @"b", @"a", nil];
     }
-    return inputs;
+    return _inputTitles;
 }
 
 - (NSArray *)outputs
 {
-    if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"x", @"x", @"x", @"x", @"x", @"x", @"x", @"x", @"x", @"x", nil];
+    if (!_outputTitles){
+        _outputTitles = [[NSMutableArray alloc] initWithObjects:@"x", @"x", @"x", @"x", @"x", @"x", @"x", @"x", @"x", @"x", nil];
     }
-    return outputs;
+    return _outputTitles;
 }
-
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
-
-- (void)dealloc
-{/*
-    [name release];
-    [formula release];
-    [inputs release];
-    [outputs release];
-    [super dealloc];*/
-}
-
 
 @end

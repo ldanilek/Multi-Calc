@@ -8,20 +8,10 @@
 
 #import <UIKit/UIKit.h>
 
-
 #import "ProgramQuikCalc.h"
-#import "ProgramBrainProtocol.h"
+#import "ProgramBrains.h"
 
-
-
-@protocol customViewProtocol <NSObject>
-
-@required
-@property (retain, nonatomic) NSArray *inputArray;//array of 
-
-@end
-
-@interface ProgramViewController : UIViewController <UIScrollViewDelegate, UITextFieldDelegate, UIAlertViewDelegate> {
+@interface ProgramViewController : UIViewController <UIScrollViewDelegate> {
     BOOL shouldAutoUpdate;
     BOOL onlyInputs;
     BOOL shouldCalculate;
@@ -29,127 +19,31 @@
 
 @property (weak) id <MathematicAnalyzationDelegate, DurationConvertDelegateProtocol>calculationDelegate;
 
-@property (retain) IBOutlet UIButton *storeButton;
-//@property (weak) id <ProgramBrainDelegateProtocol> calculateDelegate;
-
 - (void)setUpInputsAndOutputs;
 
 @property BOOL basic;
 @property BOOL convert;
 @property BOOL keyboardOnScreen;
 
-- (NSArray *)inputTitles;
-- (NSArray *)inputs;
-- (NSArray *)outputTitles;
-- (NSArray *)outputLabels;
+@property (nonatomic, strong) NSArray *inputs;
+@property (nonatomic, strong) NSArray *outputs;
+@property (nonatomic, strong) NSArray *outputTitles;
 
 - (void)setScrollViewSize;
 
-- (IBAction)buttonClicked:(UIButton *)sender;
-
 @property (retain) UITextField *firstResponding;
 
-- (void)move:(UIView *)view down:(double)distance;
+@property (retain) IBOutlet UIWebView *formulaDisplay;
 
-@property (retain) IBOutlet UIActivityIndicatorView *spinner;
+- (IBAction)compute;
+- (IBAction)computeFromButton;
 
-@property BOOL supportsBlocks;
-
-@property (retain) IBOutlet UITextView *formulaDisplay;
-
-- (void)compute;
+- (IBAction)clearInputs:(id)sender;
 
 @property (retain) IBOutlet UIScrollView *scrollView;
 @property (retain) IBOutlet UIView *viewToScroll;
 
-@property (retain) IBOutlet UITextField *input1;
-@property (retain) IBOutlet UITextField *input2;
-@property (retain) IBOutlet UITextField *input3;
-@property (retain) IBOutlet UITextField *input4;
-@property (retain) IBOutlet UITextField *input5;
-@property (retain) IBOutlet UITextField *input6;
-@property (retain) IBOutlet UITextField *input7;
-@property (retain) IBOutlet UITextField *input8;
-@property (retain) IBOutlet UITextField *input9;
-@property (retain) IBOutlet UITextField *input10;
-@property (retain) IBOutlet UITextField *input11;
-@property (retain) IBOutlet UITextField *input12;
-@property (retain) IBOutlet UITextField *input13;
-@property (retain) IBOutlet UITextField *input14;
-@property (retain) IBOutlet UITextField *input15;
-@property (retain) IBOutlet UITextField *input16;
-@property (retain) IBOutlet UITextField *input17;
-@property (retain) IBOutlet UITextField *input18;
-@property (retain) IBOutlet UITextField *input19;
-@property (retain) IBOutlet UITextField *input20;
-
-@property (retain) IBOutlet UILabel *inputTitle1;
-@property (retain) IBOutlet UILabel *inputTitle2;
-@property (retain) IBOutlet UILabel *inputTitle3;
-@property (retain) IBOutlet UILabel *inputTitle4;
-@property (retain) IBOutlet UILabel *inputTitle5;
-@property (retain) IBOutlet UILabel *inputTitle6;
-@property (retain) IBOutlet UILabel *inputTitle7;
-@property (retain) IBOutlet UILabel *inputTitle8;
-@property (retain) IBOutlet UILabel *inputTitle9;
-@property (retain) IBOutlet UILabel *inputTitle10;
-@property (retain) IBOutlet UILabel *inputTitle11;
-@property (retain) IBOutlet UILabel *inputTitle12;
-@property (retain) IBOutlet UILabel *inputTitle13;
-@property (retain) IBOutlet UILabel *inputTitle14;
-@property (retain) IBOutlet UILabel *inputTitle15;
-@property (retain) IBOutlet UILabel *inputTitle16;
-@property (retain) IBOutlet UILabel *inputTitle17;
-@property (retain) IBOutlet UILabel *inputTitle18;
-@property (retain) IBOutlet UILabel *inputTitle19;
-@property (retain) IBOutlet UILabel *inputTitle20;
-
-
-@property (retain) IBOutlet UILabel *output1;
-@property (retain) IBOutlet UILabel *output2;
-@property (retain) IBOutlet UILabel *output3;
-@property (retain) IBOutlet UILabel *output4;
-@property (retain) IBOutlet UILabel *output5;
-@property (retain) IBOutlet UILabel *output6;
-@property (retain) IBOutlet UILabel *output7;
-@property (retain) IBOutlet UILabel *output8;
-@property (retain) IBOutlet UILabel *output9;
-@property (retain) IBOutlet UILabel *output10;
-@property (retain) IBOutlet UILabel *output11;
-@property (retain) IBOutlet UILabel *output12;
-@property (retain) IBOutlet UILabel *output13;
-@property (retain) IBOutlet UILabel *output14;
-@property (retain) IBOutlet UILabel *output15;
-@property (retain) IBOutlet UILabel *output16;
-@property (retain) IBOutlet UILabel *output17;
-@property (retain) IBOutlet UILabel *output18;
-@property (retain) IBOutlet UILabel *output19;
-@property (retain) IBOutlet UILabel *output20;
-
-@property (retain) IBOutlet UILabel *outputTitle1;
-@property (retain) IBOutlet UILabel *outputTitle2;
-@property (retain) IBOutlet UILabel *outputTitle3;
-@property (retain) IBOutlet UILabel *outputTitle4;
-@property (retain) IBOutlet UILabel *outputTitle5;
-@property (retain) IBOutlet UILabel *outputTitle6;
-@property (retain) IBOutlet UILabel *outputTitle7;
-@property (retain) IBOutlet UILabel *outputTitle8;
-@property (retain) IBOutlet UILabel *outputTitle9;
-@property (retain) IBOutlet UILabel *outputTitle10;
-@property (retain) IBOutlet UILabel *outputTitle11;
-@property (retain) IBOutlet UILabel *outputTitle12;
-@property (retain) IBOutlet UILabel *outputTitle13;
-@property (retain) IBOutlet UILabel *outputTitle14;
-@property (retain) IBOutlet UILabel *outputTitle15;
-@property (retain) IBOutlet UILabel *outputTitle16;
-@property (retain) IBOutlet UILabel *outputTitle17;
-@property (retain) IBOutlet UILabel *outputTitle18;
-@property (retain) IBOutlet UILabel *outputTitle19;
-@property (retain) IBOutlet UILabel *outputTitle20;
-
-
-
-@property (strong) ProgramBrain  <ProgramBrainProtocol> *programBrain;
+@property (strong) ProgramBrain  *programBrain;
 - (id)initWithProgramName:(NSString *)programName delegate:(id <DurationConvertDelegateProtocol, MathematicAnalyzationDelegate>)delegate;
 
 @end

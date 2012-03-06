@@ -59,6 +59,8 @@
     } else if ([group isEqualToString:@"Advanced"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Advanced Auto-Calculate", nil], @"Auto-Calculate", nil];
         
+    } else if ([group isEqualToString:@"Life"]) {
+        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:LIFEBACKGROUNDACTIVATED, ORIGINAL_LIFE_BACKGROUND, nil], @"General", [NSArray arrayWithObjects:FRAMESPERSECOND, nil], @"Speed", [NSArray arrayWithObjects:LIFEWIDTH, LIFEHEIGHT, CONWAYWRAPS, nil], @"Dimensions", nil];
     } else {
         return nil;
     }
@@ -69,7 +71,7 @@
 
 - (NSArray *)sectionArray
 {
-    NSArray *system = [NSArray arrayWithObjects: @"System", @"Units", @"Variables", nil];
+    NSArray *system = [NSArray arrayWithObjects: @"System", @"Life", @"Units", @"Variables", nil];
     NSArray *graph = [NSArray arrayWithObjects:@"Display", GRAPH_VIEW_NAME, @"Y =", nil];
     NSArray *tableArray = [NSArray arrayWithObjects:@"View", @"Data", nil];
     NSArray *programs = [NSArray arrayWithObjects:@"Basic", @"Advanced", nil];

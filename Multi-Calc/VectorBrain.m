@@ -9,8 +9,8 @@
 #import "VectorBrain.h"
 
 @implementation VectorBrain
-@synthesize inputs=_inputs;
-@synthesize outputs=_outputs;
+@synthesize inputTitles=_inputTitles;
+@synthesize outputTitles=_outputTitles;
 @synthesize formula=_formula;
 @synthesize name=_name;
 
@@ -35,7 +35,6 @@
     [self onlyOneVector];
 }
 
-
 - (void)compute
 {
     vector1 = [[self.inputs objectAtIndex:0] analyzeVectorDelegate:self.delegate];
@@ -52,7 +51,7 @@
     BOOL fromMagAndDir = nonBlankGoodValue(magnitude)&&nonBlankGoodValue(direction);
     BOOL fromVectors= nonBlankGoodVector(vector1)&&nonBlankGoodVector(vector2);
 	if (!(from2Points||fromMagAndDir||fromVectors)) {
-        [self setOutputsToNil];
+        self.outputs=[NSArray arrayWithObjects:@"Bad", @"Points", @"Vectors", @"Or", @"Dimensions", @"Retry", nil];
         return;
     }
     //add programming stuff
@@ -77,42 +76,30 @@
     }
     NSString *vectorString=[NSString displayOfVector:answerVector delegate:self.delegate];
     NSString *crossString=[NSString displayOfVector:cross delegate:self.delegate];
-    [_outputs replaceObjectAtIndex:0 withObject:vectorString];
-    [_outputs replaceObjectAtIndex:1 withObject:[NSString  displayOfValue:directionAnswer delegate:self.delegate]];
-    [_outputs replaceObjectAtIndex:2 withObject:[NSString  displayOfValue:magnitude delegate:self.delegate]];
-    [_outputs replaceObjectAtIndex:3 withObject:[NSString  displayOfValue:angleBetween delegate:self.delegate]];
-    [_outputs replaceObjectAtIndex:4 withObject:crossString];
-    [_outputs replaceObjectAtIndex:5 withObject:[NSString  displayOfValue:dot delegate:self.delegate]];
+    self.outputs=[NSArray arrayWithObjects:vectorString, [NSString displayOfValue:directionAnswer delegate:self.delegate], [NSString displayOfValue:magnitude delegate:self.delegate], [NSString  displayOfValue:angleBetween delegate:self.delegate], crossString, [NSString displayOfValue:dot delegate:self.delegate], nil];
     _formula=[NSString stringWithFormat:@"Vector:%@\nCross Product:%@", vectorString, crossString];
 }
 
 - (NSArray *)inputs
 {
-    if (!_inputs){
-        _inputs = [[NSMutableArray alloc] initWithObjects:@"V", @"V", @"P0", @"P1", @"|m|", @"∠d", nil];
+    if (!_inputTitles){
+        _inputTitles = [[NSMutableArray alloc] initWithObjects:@"V", @"V", @"P0", @"P1", @"|m|", @"∠d", nil];
     }
-    return _inputs;
+    return _inputTitles;
 }
 
 - (NSArray *)outputs
 {
-    if (!_outputs){
-        _outputs = [[NSMutableArray alloc] initWithObjects:@"V", @"∠d", @"|m|", @"θ", @"cross", @"dot", nil];
+    if (!_outputTitles){
+        _outputTitles = [[NSMutableArray alloc] initWithObjects:@"V", @"∠d", @"|m|", @"θ", @"cross", @"dot", nil];
     }
-    return _outputs;
+    return _outputTitles;
 }
 
 @synthesize onlyOneInput;
 
 - (BOOL)onlyOneInput {
     return NO;
-}
-
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [_outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
 }
 
 - (NSString *)name

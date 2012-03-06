@@ -17,11 +17,4 @@
 	NumberValue c;
     NumberValue d;
 }
-
-@property (strong, nonatomic) NSMutableArray *inputs;
-@property (strong, nonatomic) NSMutableArray *outputs;
-@property (strong, nonatomic, readonly) NSString *formula;
-@property (strong, nonatomic, readonly) NSString *name;
-- (void)compute;
-
 @end

@@ -12,8 +12,8 @@
 
 
 
-@synthesize inputs=_inputs;
-@synthesize outputs=_outputs;
+@synthesize inputTitles=_inputTitles;
+@synthesize outputTitles=_outputTitles;
 @synthesize formula=_formula;
 @synthesize name=_name;
 
@@ -36,38 +36,25 @@
     NSString *cstring=[NSString displayOfValue:c delegate:self.delegate];
     NSString *dstring=[NSString displayOfValue:d delegate:self.delegate];
     NSString *plane=[NSString stringWithFormat:@"%@x+%@y+%@z=%@", astring, bstring, cstring, dstring];
-    [_outputs replaceObjectAtIndex:0 withObject:astring];
-    [_outputs replaceObjectAtIndex:1 withObject:bstring];
-    [_outputs replaceObjectAtIndex:2 withObject:cstring];
-    [_outputs replaceObjectAtIndex:3 withObject:dstring];
+    self.outputs=[NSArray arrayWithObjects:astring, bstring, cstring, dstring, nil];
     _formula=plane;
 }
 
 
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
-    if (!_inputs){
-        _inputs = [[NSMutableArray alloc] initWithObjects:@"P", @"P", @"P", nil];
+    if (!_inputTitles){
+        _inputTitles = [NSArray arrayWithObjects:@"P", @"P", @"P", nil];
     }
-    return _inputs;
+    return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
-    if (!_outputs){
-        _outputs = [[NSMutableArray alloc] initWithObjects:@"a", @"b", @"c", @"d", nil];
+    if (!_outputTitles){
+        _outputTitles = [NSArray arrayWithObjects:@"a", @"b", @"c", @"d", nil];
     }
-    return _outputs;
-}
-
-
-
-
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [_outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
+    return _outputTitles;
 }
 
 - (NSString *)name

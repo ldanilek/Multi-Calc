@@ -11,6 +11,7 @@
 
 @interface NSString (ConvenienceString)
 
++ (NSString *)aDouble:(double)number;
 + (NSArray *)numbersAndAlphabetValues;
 - (NSString *)lastCharacter;
 - (NSString *)firstCharacter;

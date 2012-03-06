@@ -29,7 +29,7 @@
 {
     self = [super initWithFrame:frame];
     if (self) {
-        self.backgroundColor=[UIColor colorWithRed:0 green:0 blue:0 alpha:.3];
+        self.backgroundColor=[UIColor colorWithRed:0 green:0 blue:.3 alpha:1];
         // Initialization code
     }
     return self;

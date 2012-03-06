@@ -22,21 +22,24 @@
 
 @implementation ConwayDrawView
 
+@synthesize wraps=_wraps;
+
 @synthesize shouldContinue=_shouldContinue;
 
 @synthesize brain=_brain;
 
 - (ConwayBrain *)brain {
     if (!_brain) {
-        _brain=[[ConwayBrain alloc] init];
+        _brain=[[ConwayBrain alloc] initWithWidth:self.width height:self.height];
     }
     return _brain;
 }
 
-- (id)initWithFrame:(CGRect)frame width:(unsigned int)width heigh:(unsigned int)height
+- (id)initWithFrame:(CGRect)frame width:(unsigned int)width height:(unsigned int)height framesPerSecond:(double)framesPerSecond
 {
     self = [super initWithFrame:frame];
     if (self) {
+        self.framesPerSecond=framesPerSecond;
         self.width=width;
         self.height=height;
         self.unitWidth=frame.size.width/(double)width;
@@ -46,36 +49,42 @@
     return self;
 }
 
+- (void)setWraps:(BOOL)wraps {
+    self.brain.wrap=wraps;
+    _wraps=wraps;
+}
+
 @synthesize unitWidth=_unitWidth;
 @synthesize unitHeight=_unitHeight;
 
 @synthesize width=_width;
 @synthesize height=_height;
 
-- (void)elipseX:(double)x y:(double)y alive:(BOOL)currentlyAlive usedToBeAlive:(BOOL)usedToBeAlive atContext:(CGContextRef)context {
+@synthesize deadColor=_deadColor;
+@synthesize liveColor=_liveColor;
+
+- (void)elipseX:(double)x y:(double)y alive:(BOOL)currentlyAlive atContext:(CGContextRef)context {
+    UIGraphicsPushContext(context);
+    CGContextBeginPath(context);
     
     if (currentlyAlive) {
-        UIGraphicsPushContext(context);
-        CGContextBeginPath(context);
-        
-        if (usedToBeAlive) {
-            [[UIColor redColor] set];
-        } else {
-            [[UIColor blueColor] set];
-        }
-        
-        CGRect frameRect = CGRectMake(x*_unitWidth, y*_unitHeight, _unitWidth, _unitHeight);
-        CGContextAddEllipseInRect(context, frameRect);
-        
-        CGContextStrokePath(context);
-        UIGraphicsPopContext();
+        [_liveColor set];
+    } else {
+        [_deadColor set];
     }
+    
+    CGRect frameRect = CGRectMake(x*_unitWidth, y*_unitHeight, _unitWidth, _unitHeight);
+    CGContextAddRect(context, frameRect);
+    
+    CGContextDrawPath(context, kCGPathFillStroke);
+    CGContextFillPath(context);
+    UIGraphicsPopContext();
 }
 
 - (void)life {
     if (_shouldContinue) {
         [self setNeedsDisplay];
-        [self performSelector:@selector(life) withObject:nil afterDelay:_framesPerSecond];
+        [self performSelector:@selector(life) withObject:nil afterDelay:1/_framesPerSecond];
     }
 }
 
@@ -95,17 +104,11 @@
 - (void)drawRect:(CGRect)rect
 {
     CGContextRef context = UIGraphicsGetCurrentContext();
-    CGContextBeginPath(context);
-    
-    for (unsigned int x=0; x<=_width; x++) {
-        for (unsigned int y=0; y<=_height; y++) {
-            [self elipseX:x y:y alive:[self.brain displayAliveX:x Y:y] usedToBeAlive:[self.brain usedToBeAliveX:x Y:y] atContext:context];
+    for (unsigned int x=0; x<_width; x++) {
+        for (unsigned int y=0; y<_height; y++) {
+            [self elipseX:x y:y alive:[self.brain displayAliveX:x Y:y] atContext:context];
         }
     }
-    
-    CGContextStrokePath(context);
-    UIGraphicsPopContext();
-    
     [self.brain update];
     // Drawing code
 }

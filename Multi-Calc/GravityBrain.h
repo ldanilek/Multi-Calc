@@ -14,11 +14,6 @@
     double angle;
 }
 
-@property (retain, nonatomic) NSMutableArray *inputs;
-@property (retain, nonatomic) NSMutableArray *outputs;
-@property (retain, nonatomic, readonly) NSString *formula;
-@property (retain, nonatomic, readonly) NSString *name;
-- (void)compute;
 @property double velocity;
 @property double gravity;
 @property double initialX;
@@ -27,8 +22,8 @@
 @property double desiredDistance;
 @property double time1;
 @property double time2;
-@property double distance1;
-@property double distance2;
+@property Cartesian distance1;
+@property Cartesian distance2;
 
 @end
 

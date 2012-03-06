@@ -10,13 +10,6 @@
 
 @implementation BaseConvert
 
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
-}
-
 @synthesize onlyOneInput;
 
 - (BOOL)onlyOneInput {
@@ -31,6 +24,9 @@
     return quote;
 }
 
+@synthesize formula=_formula;
+@synthesize name=_name;
+
 - (void)compute
 {
     self.decimal = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
@@ -41,17 +37,14 @@
     self.desiredBase = [[self.inputs objectAtIndex:5] analyzeExpressionDelegate:self.delegate].value;
     double valueDouble = [self.value analyzeExpressionDelegate:self.delegate].value;
     if ((valueDouble==54)&&(self.base==13)) {
-        self.formula = [self hitchhikerQuote];
-        self.name = @"Answer";
-        [self.outputs replaceObjectAtIndex:0 withObject:@"42"];
-        [self.outputs replaceObjectAtIndex:1 withObject:@"42"];
-        [self.outputs replaceObjectAtIndex:2 withObject:@"42"];
-        [self.outputs replaceObjectAtIndex:3 withObject:@"42"];
+        _formula = [self hitchhikerQuote];
+        _name = @"Answer";
+        self.outputs = [NSArray arrayWithObjects:@"42", nil];
         return;
     }
     
     if ((decimal==NIL_VALUE)||(base==NIL_VALUE)||(base==NIL_VALUE)||(desiredBase==NIL_VALUE)) {
-        [self setOutputsToNil];
+        self.outputs=[NSArray arrayWithObjects:@"Invalid", @"Input", nil];
         return;
     }
     //add programming stuff
@@ -86,66 +79,41 @@
         hexadecimal=@"0";
     }
     
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", decimal]];
-    [self.outputs replaceObjectAtIndex:1 withObject:self.binary];
-    [self.outputs replaceObjectAtIndex:2 withObject:self.hexadecimal];
-    [self.outputs replaceObjectAtIndex:3 withObject:self.finalValue];
-    
+    self.outputs = [NSArray arrayWithObjects:[NSString stringWithFormat:@"%g", decimal], self.binary, self.hexadecimal, self.finalValue, nil];
 }
 
-@synthesize inputs, outputs;
+@synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
 
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"dec", @"bi", @"hex", @"value", @"base", @"New", nil];
+    if (!_inputTitles) {
+        _inputTitles = [[NSMutableArray alloc] initWithObjects:@"dec", @"bi", @"hex", @"value", @"base", @"New", nil];
     }
-    return inputs;
+    return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
-    if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"dec", @"bi", @"hex", @"final", nil];
+    if (!_outputTitles){
+        _outputTitles = [[NSMutableArray alloc] initWithObjects:@"dec", @"bi", @"hex", @"final", nil];
     }
-    return outputs;
+    return _outputTitles;
 }
-
-@synthesize formula, name;
 
 - (NSString *)name
 {
-    if (!name){
-        name = @"Base";
+    if (!_name){
+        _name = @"Base";
     }
-    return name;
+    return _name;
 }
 
 - (NSString *)formula
 {
-    if (!formula){
-        formula = @"Input numbers in decimal, binary, or hexadecimal and get the conversion into the other two and a base of your choice. Input a value and a base to convert to decimal, binary, hexadecimal, and a new base. Unfortunately, due to the nature of bases which use letters, syntax is not as lenient as usual. Letters mustn't be captialized and no operations are supported, except in decimal, base, and new base.";
+    if (!_formula){
+        _formula = @"Input numbers in decimal, binary, or hexadecimal and get the conversion into the other two and a base of your choice. Input a value and a base to convert to decimal, binary, hexadecimal, and a new base. Unfortunately, due to the nature of bases which use letters, syntax is not as lenient as usual. Letters mustn't be captialized and no operations are supported, except in decimal, base, and new base.";
     }
-    return formula;
-}
-
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
-
-- (void)dealloc
-{/*
-    [name release];
-    [formula release];
-    [inputs release];
-    [outputs release];
-    [super dealloc];*/
+    return _formula;
 }
 
 @end

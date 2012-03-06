@@ -10,11 +10,6 @@
 
 @interface RateBrain : ProgramBrain
 
-@property (retain, nonatomic) NSMutableArray *inputs;
-@property (retain, nonatomic) NSMutableArray *outputs;
-@property (retain, nonatomic, readonly) NSString *formula;
-@property (retain, nonatomic, readonly) NSString *name;
-- (void)compute;
 @property NumberValue distance;
 @property NumberValue rate;
 @property NumberValue time;

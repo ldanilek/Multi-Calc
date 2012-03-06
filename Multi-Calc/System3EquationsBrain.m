@@ -32,13 +32,6 @@
 @synthesize a, b, c, d, e, f, g, h, i, j, k, l;
 @synthesize x, y, z;
 
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
-}
-
 - (void)compute
 {
     self.a = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
@@ -54,7 +47,7 @@
     self.k = [[self.inputs objectAtIndex:10] analyzeExpressionDelegate:self.delegate].value;
     self.l = [[self.inputs objectAtIndex:11] analyzeExpressionDelegate:self.delegate].value;
     if ((a==NIL_VALUE)||(b==NIL_VALUE)||(c==NIL_VALUE)||(d==NIL_VALUE)||(e==NIL_VALUE)||(f==NIL_VALUE)||(g==NIL_VALUE)||(h==NIL_VALUE)||(i==NIL_VALUE)||(j==NIL_VALUE)||(k==NIL_VALUE)||(l==NIL_VALUE)) {
-        [self setOutputsToNil];
+        self.outputs=[NSArray arrayWithObjects:@"(?)", @"(?)", @"(?)", nil];
         return;
     }
     
@@ -83,9 +76,7 @@
     y=h;
     z=l;
     
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString stringWithFormat:@"%g", self.x]];
-    [self.outputs replaceObjectAtIndex:1 withObject:[NSString stringWithFormat:@"%g", self.y]];
-    [self.outputs replaceObjectAtIndex:2 withObject:[NSString stringWithFormat:@"%g", self.z]];
+    self.outputs=[NSArray arrayWithObjects:[NSString stringWithFormat:@"(%g)", self.x], [NSString stringWithFormat:@"(%g)", self.y], [NSString stringWithFormat:@"(%g)", self.z], nil];
 }
 
 @synthesize inputs, outputs;
@@ -93,7 +84,7 @@
 - (NSArray *)inputs
 {
     if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"a", @"b", @"c", @"d", @"e", @"f", @"g", @"h", @"i", @"j", @"k", @"l", nil];
+        inputs = [NSArray arrayWithObjects:@"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
     }
     return inputs;
 }
@@ -101,28 +92,9 @@
 - (NSArray *)outputs
 {
     if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"X", @"Y", @"Z", nil];
+        outputs = [NSArray arrayWithObjects:@"(x)", @"(y)", @"(z)", nil];
     }
     return outputs;
-}
-
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
-
-- (void)dealloc
-{/*
-    [name release];
-    [formula release];
-    [inputs release];
-    [outputs release];
-    [super dealloc];*/
 }
 
 @end

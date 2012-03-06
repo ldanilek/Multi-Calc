@@ -11,12 +11,6 @@
 
 @interface PythagoreanBrain : ProgramBrain
 
-@property (retain, nonatomic, readonly) NSString *formula;
-@property (retain, nonatomic, readonly) NSString *name;
-
-@property (retain, nonatomic) NSMutableArray *inputs;
-@property (retain, nonatomic) NSMutableArray *outputs;
-- (void)compute;
 @property NumberValue a;
 @property NumberValue b;
 @property NumberValue c;

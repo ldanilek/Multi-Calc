@@ -10,13 +10,6 @@
 
 @implementation RandomBrain
 
-- (void)setOutputsToNil
-{
-    for (int n=0; n<self.outputs.count; n++) {
-        [self.outputs replaceObjectAtIndex:n withObject:[NSNumber numberWithDouble:NIL_VALUE]];
-    }
-}
-
 @synthesize formula, name;
 
 - (NSString *)name
@@ -42,49 +35,30 @@
     self.min = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate];
     self.max = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
     if ((!GoodValue(min))||(!GoodValue(max))) {
-        [self setOutputsToNil];
+        self.outputs=[NSArray arrayWithObject:@"Invalid"];
         return;
     }
     self.x = value([ProgramBrain randomBetweenMin:self.min.value andMax:self.max.value]);
     
-    [self.outputs replaceObjectAtIndex:0 withObject:[NSString displayOfValue:self.x delegate:self.delegate]];
+    self.outputs=[NSArray arrayWithObject:[NSString displayOfValue:self.x delegate:self.delegate]];
 }
 
-@synthesize inputs, outputs;
+@synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
 
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"min", @"max", nil];
+    if (!_inputTitles){
+        _inputTitles = [[NSMutableArray alloc] initWithObjects:@"min", @"max", nil];
     }
-    return inputs;
+    return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
-    if (!outputs){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"x", nil];
+    if (!_outputTitles){
+        _outputTitles = [[NSMutableArray alloc] initWithObjects:@"x", nil];
     }
-    return outputs;
-}
-
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
-
-- (void)dealloc
-{/*
-    [name release];
-    [formula release];
-    [inputs release];
-    [outputs release];
-    [super dealloc];*/
+    return _outputTitles;
 }
 
 @end

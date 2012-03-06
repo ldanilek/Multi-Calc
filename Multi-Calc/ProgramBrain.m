@@ -89,39 +89,6 @@
     if (!portrait) screenWidth = [self fullScreenRect].size.height;
     
     switch (type) {
-        case inputTitle:
-            final.origin.x = INPUT_TITLE_X;
-            if (convert) {
-                if (iPad) {
-                    if (portrait) {
-                        final.size.width = IPAD_CONVERT_PORTRAIT_INPUTTITLE_WIDTH;
-                    } else {
-                        final.size.width = IPAD_CONVERT_LANDSCAPE_INPUTTITLE_WIDTH;
-                    }
-                } else {
-                    if (portrait) {
-                        final.size.width = IPHONE_CONVERT_PORTRAIT_INPUTTITLE_WIDTH;
-                    } else {
-                        final.size.width = IPHONE_CONVERT_LANDSCAPE_INPUTTITLE_WIDTH;
-                    }
-                }
-            } else {
-                if (iPad) {
-                    if (portrait) {
-                        final.size.width = IPAD_PORTRAIT_INPUTTITLE_WIDTH;
-                    } else {
-                        final.size.width = IPAD_LANDSCAPE_INPUTTITLE_WIDTH;
-                    }
-                } else {
-                    if (portrait) {
-                        final.size.width = IPHONE_PORTRAIT_INPUTTITLE_WIDTH;
-                    } else {
-                        final.size.width = IPHONE_LANDSCAPE_INPUTTITLE_WIDTH;
-                    }
-                }
-            }
-            break;
-            
         case input:
             if (convert) {
                 if (iPad) {
@@ -218,7 +185,54 @@
     return final;
 }
 
+- (void)vibrate
+{
+    AudioServicesPlaySystemSound (kSystemSoundID_Vibrate);
+}
+
+- (void)playSound
+{
+    SystemSoundID alertSound;
+    NSString *soundFilePath = [[NSBundle mainBundle] pathForResource:@"Basso" ofType:@"aiff"];
+    NSURL *soundFileURL = [NSURL URLWithString:soundFilePath];  
+    AudioServicesCreateSystemSoundID ((__bridge CFURLRef)soundFileURL, &alertSound);
+    AudioServicesPlayAlertSound(alertSound);
+    AudioServicesDisposeSystemSoundID(alertSound);
+}
+
 @synthesize delegate=_delegate;
+@synthesize formula=_formula;
+@synthesize name=_name;
+@synthesize inputs=_inputs;
+@synthesize outputs=_outputs;
+@synthesize outputTitles=_outputTitles;
+@synthesize inputTitles=_inputTitles;
+
+- (NSArray *)inputs {//override to provide default inputs
+    if (!_inputs) {
+        NSMutableArray *inputsMutable = [[NSMutableArray alloc] initWithCapacity:self.inputTitles.count];
+        for (int n=0; n<self.inputTitles.count; n++) {
+            [inputsMutable addObject:@""];
+        }
+        _inputs=[inputsMutable copy];
+    }
+    return _inputs;
+}
+
+- (NSArray *)outputs {
+    if (!_outputs) {
+        NSMutableArray *mutableOutputs = [[NSMutableArray alloc] initWithCapacity:self.outputTitles.count];
+        for (int n=0; n<self.outputTitles.count; n++) {
+            [mutableOutputs addObject:@"0"];
+        }
+        _outputs=[mutableOutputs copy];
+    }
+    return _outputs;
+}
+
+- (void)compute {
+    //Must Override!
+}
 
 #pragma mark - Computation methods
 

@@ -11,11 +11,6 @@
 
 @interface BaseConvert : ProgramBrain
 
-@property (retain, nonatomic) NSMutableArray *inputs;
-@property (retain, nonatomic) NSMutableArray *outputs;
-@property (retain, nonatomic) NSString *formula;
-@property (retain, nonatomic) NSString *name;
-- (void)compute;
 @property double decimal;
 @property (retain) NSString * binary;
 @property (retain) NSString * hexadecimal;

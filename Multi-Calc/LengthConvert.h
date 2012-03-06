@@ -11,11 +11,6 @@
 
 @interface LengthConvert : ProgramBrain 
 
-@property (retain, nonatomic) NSMutableArray *inputs;
-@property (retain, nonatomic) NSMutableArray *outputs;
-@property (retain, nonatomic, readonly) NSString *formula;
-@property (retain, nonatomic, readonly) NSString *name;
-- (void)compute;
 @property double inch;
 @property double foot;
 @property double mile;

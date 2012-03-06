@@ -314,9 +314,32 @@ static BOOL nonBlankGoodCoordinate(ThreeD coord) {
 
 @end
  */
-#pragma mark Protocols
+#pragma mark - Protocols -
 @protocol CalculatorAppDelegate;
 @protocol MenuProtocol;
+
+@protocol ProgramBrainProtocol <NSObject>
+
+@required
+@property (retain, nonatomic) NSArray *inputs;//strings
+@property (retain, nonatomic) NSArray *outputs;//strings
+@property (nonatomic, strong, readonly) NSArray *inputTitles;
+@property (nonatomic, strong, readonly) NSArray *outputTitles;
+@property (retain, nonatomic, readonly) NSString *formula;
+@property (retain, nonatomic, readonly) NSString *name;//Must be short (navigation controller)
+
+- (void)compute;
+
+
+@optional
+@property (readonly, nonatomic) BOOL onlyOneInput;//only in convert
+@property (retain, nonatomic) UIView *customView;
+- (NSArray *)inputBoxes;
+- (NSArray *)outputBoxes;
+- (NSArray *)inputTitleBoxes;
+- (NSArray *)outputTitleBoxes;
+
+@end
 
 @protocol HelpDelegateProtocol <NSObject>
 
