@@ -14,7 +14,7 @@
 {
     gram = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
     ounce = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate].value;
-    pound = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
+    pound = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate].value;
     kilogram = [[self.inputs objectAtIndex:3] analyzeExpressionDelegate:self.delegate].value;
     ton = [[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate].value;
     metricTon = [[self.inputs objectAtIndex:5] analyzeExpressionDelegate:self.delegate].value;
@@ -51,28 +51,26 @@
         }
     }
     
-    self.outputs = [NSArray arrayWithObjects:[NSString aDouble:gram], [NSString aDouble:ounce], [NSString aDouble:pound], [NSString aDouble:kilogram], [NSString aDouble:ton], [NSString aDouble:metricTon], nil];
+    self.inputs = [NSArray arrayWithObjects:[NSString aDouble:gram], [NSString aDouble:ounce], [NSString aDouble:pound], [NSString aDouble:kilogram], [NSString aDouble:ton], [NSString aDouble:metricTon], nil];
 }
 
-@synthesize inputs, outputs;
+@synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
 
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"gram", @"ounce", @"pound", @"kilogram", @"ton", @"metric ton", nil];
+    if (!_inputTitles){
+        _inputTitles = [[NSMutableArray alloc] initWithObjects:@"gram", @"ounce", @"pound", @"kilogram", @"ton", @"metric ton", nil];
     }
-    return inputs;
+    return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
-    if (!outputs){
-        outputs = self.inputs;
+    if (!_outputTitles){
+        _outputTitles = self.inputTitles;
     }
-    return outputs;
+    return _outputTitles;
 }
-
-@synthesize onlyOneInput;
 
 - (BOOL)onlyOneInput {
     return YES;
@@ -95,25 +93,5 @@
     }
     return formula;
 }
-
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
-
-- (void)dealloc
-{/*
-    [name release];
-    [formula release];
-    [inputs release];
-    [outputs release];
-    [super dealloc];*/
-}
-
 
 @end

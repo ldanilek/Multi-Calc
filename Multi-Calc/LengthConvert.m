@@ -89,44 +89,25 @@
         }
     }
     
-    self.outputs=[NSArray arrayWithObjects:[NSString stringWithFormat:@"%g", self.centimeter], [NSString stringWithFormat:@"%g", self.inch], [NSString stringWithFormat:@"%g", self.foot], [NSString stringWithFormat:@"%g", self.yard], [NSString stringWithFormat:@"%g", self.meter], [NSString stringWithFormat:@"%g", self.kilometer], [NSString stringWithFormat:@"%g", self.nauticalMile], [NSString stringWithFormat:@"%g", self.mile], nil];
+    self.inputs=[NSArray arrayWithObjects:[NSString stringWithFormat:@"%g", self.centimeter], [NSString stringWithFormat:@"%g", self.inch], [NSString stringWithFormat:@"%g", self.foot], [NSString stringWithFormat:@"%g", self.yard], [NSString stringWithFormat:@"%g", self.meter], [NSString stringWithFormat:@"%g", self.kilometer], [NSString stringWithFormat:@"%g", self.nauticalMile], [NSString stringWithFormat:@"%g", self.mile], nil];
 }
 
-@synthesize inputs, outputs;
+@synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
 
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"centimeter", @"inch", @"foot", @"yard", @"meter", @"kilometer", @"nautical mile", @"mile", nil];
+    if (!_inputTitles){
+        _inputTitles = [[NSMutableArray alloc] initWithObjects:@"centimeter", @"inch", @"foot", @"yard", @"meter", @"kilometer", @"nautical mile", @"mile", nil];
     }
-    return inputs;
+    return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
-    if (!outputs){
-        outputs = self.inputs;
+    if (!_outputTitles){
+        _outputTitles = self.inputTitles;
     }
-    return outputs;
-}
-
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
-
-- (void)dealloc
-{/*
-    name;
-    formula;
-    inputs;
-    outputs;*/
-    //[super dealloc];
+    return _outputTitles;
 }
 
 @end

@@ -24,7 +24,7 @@
 - (NSString *)formula
 {
     if (!formula){
-        formula= @"ax²+bx+c=y (x,0) (h,k) (x,0)\nD=b²-4ac\nx=(-b±√(D))/(2a)";
+        formula= @"<p>ax²+bx+c=y (x,0), Vertex, (x,0)</p><p>D=b²-4ac</p><p>x=(-b±√(D))/(2a)</p>";
     }
     return formula;
 }
@@ -62,7 +62,7 @@
         self.h=value(0);
     }
     
-    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.x1 delegate:self.delegate], [NSString displayOfValue:self.x2 delegate:self.delegate], [NSString displayOfValue:self.h delegate:self.delegate], [NSString displayOfValue:self.k delegate:self.delegate], [NSString displayOfValue:underSQRT delegate:self.delegate], nil];
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.x1 delegate:self.delegate], [NSString displayOfValue:self.x2 delegate:self.delegate], [NSString stringWithFormat:@"(%@, %@)", [NSString displayOfValue:self.h delegate:self.delegate], [NSString displayOfValue:self.k delegate:self.delegate]], [NSString displayOfValue:underSQRT delegate:self.delegate], nil];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
@@ -78,7 +78,7 @@
 - (NSArray *)outputTitles
 {
     if (!_outputTitles){
-        _outputTitles = [NSArray arrayWithObjects:@"x", @"x", @"h", @"k", @"D", nil];
+        _outputTitles = [NSArray arrayWithObjects:@"x", @"x", @"V", @"D", nil];
     }
     return _outputTitles;
 }

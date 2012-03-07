@@ -66,7 +66,7 @@
     return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
     if (!_outputTitles){
         _outputTitles = [[NSMutableArray alloc] initWithObjects:@"total", nil];

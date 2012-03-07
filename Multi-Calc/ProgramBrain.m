@@ -20,21 +20,14 @@
 #define IPAD_HEIGHT 45
 #define IPHONE_HEIGHT 31
 
-#define INPUT_TITLE_X 10
-#define INPUT_OFFSET 5
+#define INPUT_X 10
 
-#define IPHONE_CONVERT_PORTRAIT_INPUTTITLE_WIDTH 117
-#define IPHONE_CONVERT_LANDSCAPE_INPUTTITLE_WIDTH 180
-#define IPHONE_CONVERT_PORTRAIT_INPUT_WIDTH 130
-#define IPHONE_CONVERT_LANDSCAPE_INPUT_WIDTH 200
+#define IPHONE_CONVERT_PORTRAIT_INPUT_WIDTH 200
+#define IPHONE_CONVERT_LANDSCAPE_INPUT_WIDTH 300
 
-#define IPAD_CONVERT_PORTRAIT_INPUTTITLE_WIDTH 350
-#define IPAD_CONVERT_LANDSCAPE_INPUTTITLE_WIDTH 400
 #define IPAD_CONVERT_PORTRAIT_INPUT_WIDTH 300
 #define IPAD_CONVERT_LANDSCAPE_INPUT_WIDTH 450
 
-#define IPHONE_PORTRAIT_INPUTTITLE_WIDTH 42
-#define IPHONE_LANDSCAPE_INPUTTITLE_WIDTH 50
 #define IPHONE_PORTRAIT_INPUT_WIDTH 100
 #define IPHONE_LANDSCAPE_INPUT_WIDTH 150
 
@@ -50,8 +43,6 @@
 #define IPHONE_PORTRAIT_OUTPUTTITLE_WIDTH 40
 #define IPHONE_LANDSCAPE_OUTPUTTITLE_WIDTH 40
 
-#define IPAD_PORTRAIT_INPUTTITLE_WIDTH 100
-#define IPAD_LANDSCAPE_INPUTTITLE_WIDTH 180
 #define IPAD_PORTRAIT_INPUT_WIDTH 300
 #define IPAD_LANDSCAPE_INPUT_WIDTH 300
 
@@ -61,12 +52,11 @@
 #define IPAD_PORTRAIT_OUTPUT_WIDTH 250
 #define IPAD_LANDSCAPE_OUTPUT_WIDTH 300
 
+#define CONVERT_TITLE_OFFSET 10
+#define CONVERT_TITLE_FROM_SIDE 10
 
 //evenly spaced vertically
 //fixed height
-- (CGRect)outsideOfBoundsRect {
-    return CGRectMake(40000, 40000, 10, 10);
-}
 - (CGRect)fullScreenRect {
     return [[UIScreen mainScreen] bounds];
 }
@@ -75,7 +65,7 @@
                   iPad:(BOOL)iPad //bigger
    orientationPortrait:(BOOL)portrait //not stretched
                convert:(BOOL)convert{//centered
-    CGRect final=[self outsideOfBoundsRect];
+    CGRect final=CGRectZero;
     
     if (iPad) {
         final.origin.y=IPAD_Y_INITIAL + IPAD_Y_INCREMENT*index;
@@ -90,39 +80,32 @@
     
     switch (type) {
         case input:
+            final.origin.x=INPUT_X;
             if (convert) {
                 if (iPad) {
                     if (portrait) {
-                        final.origin.x = IPAD_CONVERT_PORTRAIT_INPUTTITLE_WIDTH + INPUT_TITLE_X + INPUT_OFFSET;
                         final.size.width = IPAD_CONVERT_PORTRAIT_INPUT_WIDTH;
                     } else {
-                        final.origin.x = IPAD_CONVERT_LANDSCAPE_INPUTTITLE_WIDTH + INPUT_TITLE_X + INPUT_OFFSET;
                         final.size.width = IPAD_CONVERT_LANDSCAPE_INPUT_WIDTH;
                     }
                 } else {
                     if (portrait) {
-                        final.origin.x = IPHONE_CONVERT_PORTRAIT_INPUTTITLE_WIDTH + INPUT_TITLE_X + INPUT_OFFSET;
                         final.size.width = IPHONE_CONVERT_PORTRAIT_INPUT_WIDTH;
                     } else {
-                        final.origin.x = IPHONE_CONVERT_LANDSCAPE_INPUTTITLE_WIDTH + INPUT_TITLE_X + INPUT_OFFSET;
                         final.size.width = IPHONE_CONVERT_LANDSCAPE_INPUT_WIDTH;
                     }
                 }
             } else {
                 if (iPad) {
                     if (portrait) {
-                        final.origin.x = IPAD_PORTRAIT_INPUTTITLE_WIDTH + INPUT_TITLE_X + INPUT_OFFSET;
                         final.size.width = IPAD_PORTRAIT_INPUT_WIDTH;
                     } else {
-                        final.origin.x = IPAD_LANDSCAPE_INPUTTITLE_WIDTH + INPUT_TITLE_X + INPUT_OFFSET;
                         final.size.width = IPAD_LANDSCAPE_INPUT_WIDTH;
                     }
                 } else {
                     if (portrait) {
-                        final.origin.x = IPHONE_PORTRAIT_INPUTTITLE_WIDTH + INPUT_TITLE_X + INPUT_OFFSET;
                         final.size.width = IPHONE_PORTRAIT_INPUT_WIDTH;
                     } else {
-                        final.origin.x = IPHONE_LANDSCAPE_INPUTTITLE_WIDTH + INPUT_TITLE_X + INPUT_OFFSET;
                         final.size.width = IPHONE_LANDSCAPE_INPUT_WIDTH;
                     }
                 }
@@ -131,7 +114,21 @@
             
         case outputTitle:
             if (convert) {//won't appear
-                return [self outsideOfBoundsRect];
+                if (iPad) {
+                    if (portrait) {
+                        final.origin.x=INPUT_X+IPAD_CONVERT_PORTRAIT_INPUT_WIDTH+CONVERT_TITLE_OFFSET;
+                        
+                    } else {
+                        final.origin.x=INPUT_X+IPAD_CONVERT_LANDSCAPE_INPUT_WIDTH + CONVERT_TITLE_OFFSET;
+                    }
+                } else {
+                    if (portrait) {
+                        final.origin.x=INPUT_X+IPHONE_CONVERT_PORTRAIT_INPUT_WIDTH+CONVERT_TITLE_OFFSET;
+                    } else {
+                        final.origin.x=INPUT_X+IPHONE_CONVERT_LANDSCAPE_INPUT_WIDTH+CONVERT_TITLE_OFFSET;
+                    }
+                }
+                final.size.width=screenWidth-final.origin.x;
             } else {
                 if (iPad) {
                     if (portrait) {
@@ -155,7 +152,7 @@
             
         case output:
             if (convert) {
-                return [self outsideOfBoundsRect];
+                return CGRectZero;
             } else {
                 if (iPad) {
                     if (portrait) {
@@ -178,7 +175,7 @@
             break;
             
         default:
-            return [self outsideOfBoundsRect];
+            return CGRectZero;
             break;
     }
     NSLog(@"Item at %@", NSStringFromCGRect(final));
@@ -220,10 +217,18 @@
 }
 
 - (NSArray *)outputs {
-    if (!_outputs) {
+    BOOL converting=NO;
+    if ([self respondsToSelector:@selector(onlyOneInput)]) {
+        converting=self.onlyOneInput;
+    }
+    if (!_outputs||converting) {
+        NSString *outputLabel=@"0";
+        if (converting) {
+            outputLabel=@"";
+        }
         NSMutableArray *mutableOutputs = [[NSMutableArray alloc] initWithCapacity:self.outputTitles.count];
         for (int n=0; n<self.outputTitles.count; n++) {
-            [mutableOutputs addObject:@"0"];
+            [mutableOutputs addObject:outputLabel];
         }
         _outputs=[mutableOutputs copy];
     }

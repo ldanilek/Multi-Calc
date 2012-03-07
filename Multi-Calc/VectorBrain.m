@@ -80,15 +80,15 @@
     _formula=[NSString stringWithFormat:@"Vector:%@\nCross Product:%@", vectorString, crossString];
 }
 
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
     if (!_inputTitles){
-        _inputTitles = [[NSMutableArray alloc] initWithObjects:@"V", @"V", @"P0", @"P1", @"|m|", @"∠d", nil];
+        _inputTitles = [[NSMutableArray alloc] initWithObjects:@"Vector", @"Vector", @"Point", @"Point", @"|m|", @"∠d", nil];
     }
     return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
     if (!_outputTitles){
         _outputTitles = [[NSMutableArray alloc] initWithObjects:@"V", @"∠d", @"|m|", @"θ", @"cross", @"dot", nil];

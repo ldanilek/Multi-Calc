@@ -112,32 +112,23 @@
     self.outputs = [NSArray arrayWithObjects:[NSString aDouble:self.second], [NSString aDouble:self.minute], [NSString aDouble:self.hour], [NSString aDouble:self.day], [NSString aDouble:self.week], [NSString aDouble:month], [NSString aDouble:self.year], nil];
 }
 
-@synthesize inputs, outputs;
+@synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
 
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"sec", @"min", @"hr", @"day", @"week", @"month", @"year", nil];
+    if (!_inputTitles){
+        _inputTitles = [NSArray arrayWithObjects:@"sec", @"min", @"hr", @"day", @"week", @"month", @"year", nil];
     }
-    return inputs;
+    return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
-    if (!outputs){
-        outputs = inputs;
+    if (!_outputTitles){
+        _outputTitles = self.inputTitles;
     }
-    return outputs;
+    return _outputTitles;
 }
 
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
 @end
 

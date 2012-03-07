@@ -69,8 +69,6 @@
     [self updateOutputTitles];
 }
 
-@synthesize inputs, outputs;
-
 - (NSArray *)inputTitles
 {
     if (!_inputTitles){
@@ -82,7 +80,7 @@
 - (NSArray *)outputTitles
 {
     if (!_outputTitles){
-        outputs = [[NSMutableArray alloc] initWithObjects:@"factor", nil];
+        _outputTitles = [NSArray arrayWithObjects:@"factor", nil];
     }
     return _outputTitles;
 }

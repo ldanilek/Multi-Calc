@@ -58,12 +58,20 @@
 
 @synthesize inputs, outputs;
 @synthesize inputTitles=_inputTitles;
+@synthesize outputTitles=_outputTitles;
 
 - (NSArray *)inputTitles {
     if (!_inputTitles) {
         _inputTitles=[NSArray arrayWithObjects:@"", @"", @"", @"", @"", @"", nil];
     }
 return _inputTitles;
+}
+
+- (NSArray *)outputTitles {
+    if (!_outputTitles) {
+        _outputTitles=[NSArray arrayWithObject:@""];
+    }
+    return _outputTitles;
 }
 
 - (NSArray *)outputs

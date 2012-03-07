@@ -280,7 +280,7 @@
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
 
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
     if (!_inputTitles){
         _inputTitles = [[NSMutableArray alloc] initWithObjects:@"k", @"j", @"i", @"h", @"g", @"f", @"e", @"d", @"c", @"b", @"a", nil];
@@ -288,7 +288,7 @@
     return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
     if (!_outputTitles){
         _outputTitles = [[NSMutableArray alloc] initWithObjects:@"x", @"x", @"x", @"x", @"x", @"x", @"x", @"x", @"x", @"x", nil];

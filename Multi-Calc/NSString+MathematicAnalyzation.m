@@ -98,6 +98,7 @@
     expression = [expression stringByReplacingOccurrencesOfString:@"/-" withString:@"/@%!"];
     expression = [expression stringByReplacingOccurrencesOfString:@"^-" withString:@"^@%!"];
     expression = [expression stringByReplacingOccurrencesOfString:@"(-" withString:@"(@%!"];
+    
     expression = [expression stringByReplacingOccurrencesOfString:@"QW" withString:@"sec"];
     
     int howManyTimes = 1;
@@ -528,9 +529,15 @@
 }
 
 - (NumberValue)analyzeExpressionDelegate:(id<MathematicAnalyzationDelegate>)delegate {
-    if (!self.length) return error(BlankInput);
+    if (!self.length) {
+        return error(BlankInput);
+    }
     NumberValue analyzed = value(0);
-    BOOL justNumber = [[[[[[[[[[[[self deleteSubstring:@"0"] deleteSubstring:@"1"] deleteSubstring:@"2"] deleteSubstring:@"3"] deleteSubstring:@"4"] deleteSubstring:@"5"] deleteSubstring:@"6"] deleteSubstring:@"7"] deleteSubstring:@"8"] deleteSubstring:@"9"] deleteSubstring:@"."] equals:@""];
+    NSString *toCutDown = [NSString stringWithString:self];
+    if ([self hasPrefix:@"-"]) {
+        toCutDown=[self deleteFirst:@"-"];
+    }
+    BOOL justNumber = [[[[[[[[[[[[toCutDown deleteSubstring:@"0"] deleteSubstring:@"1"] deleteSubstring:@"2"] deleteSubstring:@"3"] deleteSubstring:@"4"] deleteSubstring:@"5"] deleteSubstring:@"6"] deleteSubstring:@"7"] deleteSubstring:@"8"] deleteSubstring:@"9"] deleteSubstring:@"."] equals:@""];
     if (justNumber) {
         return value([self doubleValue]);
     }
@@ -927,6 +934,9 @@
 #pragma mark Analyze Other Inputs
 
 - (ThreeD)analyzePointDelegate:(id<MathematicAnalyzationDelegate>)delegate {
+    if (!self.length) {
+        return ThreeDCoordinate(error(BlankInput), error(BlankInput), error(BlankInput));
+    }
     NSString *toAnalyze=[NSString stringWithString:self];
     ThreeD point;
     if ([[toAnalyze firstCharacter] equals:@"("]) {

@@ -44,7 +44,7 @@
 - (NSArray *)inputTitles
 {
     if (!_inputTitles){
-        _inputTitles = [NSArray arrayWithObjects:@"P", @"P", @"P", nil];
+        _inputTitles = [NSArray arrayWithObjects:@"Point", @"Point", @"Point", nil];
     }
     return _inputTitles;
 }

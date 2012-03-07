@@ -91,44 +91,25 @@
         
     }
     
-    self.outputs = [NSArray arrayWithObjects:[NSString stringWithFormat:@"%g", self.miperhour], [NSString stringWithFormat:@"%g", self.kmperhour], [NSString stringWithFormat:@"%g", self.ftpersecond], [NSString stringWithFormat:@"%g", self.mpersecond], [NSString stringWithFormat:@"%g", self.knots], [NSString stringWithFormat:@"%g", mileperminute], [NSString stringWithFormat:@"%g", mach], [NSString stringWithFormat:@"%g", milepersecond], [NSString stringWithFormat:@"%g", light], nil];
+    self.inputs = [NSArray arrayWithObjects:[NSString stringWithFormat:@"%g", self.miperhour], [NSString stringWithFormat:@"%g", self.kmperhour], [NSString stringWithFormat:@"%g", self.ftpersecond], [NSString stringWithFormat:@"%g", self.mpersecond], [NSString stringWithFormat:@"%g", self.knots], [NSString stringWithFormat:@"%g", mileperminute], [NSString stringWithFormat:@"%g", mach], [NSString stringWithFormat:@"%g", milepersecond], [NSString stringWithFormat:@"%g", light], nil];
 }
 
-@synthesize inputs, outputs;
+@synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
 
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"mile/h", @"kilometer/h", @"feet/s", @"meter/s", @"knots", @"mile/minute", @"mach", @"mile/s", @"light", nil];
+    if (!_inputTitles){
+        _inputTitles = [[NSMutableArray alloc] initWithObjects:@"mile/h", @"kilometer/h", @"feet/s", @"meter/s", @"knots", @"mile/minute", @"mach", @"mile/s", @"light", nil];
     }
-    return inputs;
+    return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
-    if (!outputs){
-        outputs = self.inputs;
+    if (!_outputTitles){
+        _outputTitles = self.inputTitles;
     }
-    return outputs;
-}
-
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
-
-- (void)dealloc
-{/*
-    [name release];
-    [formula release];
-    [inputs release];
-    [outputs release];
-    [super dealloc];*/
+    return _outputTitles;
 }
 
 @end

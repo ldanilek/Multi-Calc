@@ -60,25 +60,20 @@
 @synthesize width=_width;
 @synthesize height=_height;
 
-@synthesize deadColor=_deadColor;
 @synthesize liveColor=_liveColor;
 
 - (void)elipseX:(double)x y:(double)y alive:(BOOL)currentlyAlive atContext:(CGContextRef)context {
-    UIGraphicsPushContext(context);
-    CGContextBeginPath(context);
-    
     if (currentlyAlive) {
-        [_liveColor set];
-    } else {
-        [_deadColor set];
+        UIGraphicsPushContext(context);
+        CGContextBeginPath(context);
+        [_liveColor setStroke];
+        
+        CGRect frameRect = CGRectMake(x*_unitWidth, y*_unitHeight, _unitWidth, _unitHeight);
+        CGContextAddRect(context, frameRect);
+        
+        CGContextStrokePath(context);
+        UIGraphicsPopContext();
     }
-    
-    CGRect frameRect = CGRectMake(x*_unitWidth, y*_unitHeight, _unitWidth, _unitHeight);
-    CGContextAddRect(context, frameRect);
-    
-    CGContextDrawPath(context, kCGPathFillStroke);
-    CGContextFillPath(context);
-    UIGraphicsPopContext();
 }
 
 - (void)life {
@@ -104,6 +99,7 @@
 - (void)drawRect:(CGRect)rect
 {
     CGContextRef context = UIGraphicsGetCurrentContext();
+    CGContextSetLineWidth(context, 2);
     for (unsigned int x=0; x<_width; x++) {
         for (unsigned int y=0; y<_height; y++) {
             [self elipseX:x y:y alive:[self.brain displayAliveX:x Y:y] atContext:context];

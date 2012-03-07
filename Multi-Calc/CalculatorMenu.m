@@ -459,7 +459,7 @@
         UIView *button=buttonOrLabel;
         [UIView animateWithDuration:duration 
                               delay:0 
-                            options:UIViewAnimationOptionBeginFromCurrentState 
+                            options:UIViewAnimationOptionBeginFromCurrentState|UIViewAnimationOptionAllowUserInteraction 
                          animations:^{
                              button.transform=CGAffineTransformRotate(transform, angle);
                                  //rotate button 90 degrees 
@@ -474,7 +474,7 @@
         UIView *button=buttonOrLabel;
         [UIView animateWithDuration:duration 
                               delay:0 
-                            options:UIViewAnimationOptionBeginFromCurrentState 
+                            options:UIViewAnimationOptionBeginFromCurrentState|UIViewAnimationOptionAllowUserInteraction 
                          animations:^{
                              button.transform=CGAffineTransformRotate(transform, angle);
                              //rotate button 90 degrees 
@@ -696,8 +696,8 @@
             self.lifeView.autoresizingMask=UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight;
         } else {
             ConwayDrawView *myLifeView=[[ConwayDrawView alloc] initWithFrame:self.view.bounds width:[self valueForSettingTitle:LIFEWIDTH] height:[self valueForSettingTitle:LIFEHEIGHT] framesPerSecond:[self valueForSettingTitle:FRAMESPERSECOND]];//3:4 good ratio
-            myLifeView.deadColor=self.view.backgroundColor;
-            myLifeView.liveColor=[UIColor colorWithRed:0 green:0 blue:.9 alpha:1];
+            myLifeView.liveColor=[UIColor blackColor];
+            myLifeView.backgroundColor=self.view.backgroundColor;
             myLifeView.wraps=[self valueForSettingTitle:CONWAYWRAPS];
             [myLifeView go];
             [self.view addSubview:myLifeView];

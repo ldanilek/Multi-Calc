@@ -12,12 +12,12 @@
 
 - (void)resetFrames;
 - (CGRect)scrollViewFrameIPad:(BOOL)iPad keyboardUp:(BOOL)keyboard portrait:(BOOL)portrait navigationBarWhite:(BOOL)white;
+@property (weak, nonatomic) IBOutlet UIProgressView *progressBar;
 
 @end
 
-#define FIRST_TIME_KEY @"ProgramOpenedBefore"
-
 @implementation ProgramViewController
+@synthesize progressBar;
 
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
@@ -143,7 +143,7 @@
     }
     for (UITextField *inputLabel in self.inputs) {
         if (inputLabel.placeholder!=@"") {
-            [array addObject:inputLabel.placeholder];
+            [array addObject:inputLabel.text];
         }
         
     }
@@ -189,14 +189,16 @@
         }
     }
     
-    NSString *setter = [outputLabelTappedOn.text stringByAppendingString:@"→Ans?"];
-    UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Set Answer" message:setter delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
-    [alert show];
+    if (outputLabelTappedOn) {
+        NSString *setter = [outputLabelTappedOn.text stringByAppendingString:@"→Ans?"];
+        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Set Answer" message:setter delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
+        [alert show];
+    }
 }
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
     if (buttonIndex!=[alertView cancelButtonIndex]) {
-        [alertView.message analyzeExpressionDelegate:self.calculationDelegate];
+        [alertView.message analyzeVariableSetterDelegate:self.calculationDelegate];
     }
 }
 
@@ -215,52 +217,151 @@
     return ([[UIApplication sharedApplication] statusBarOrientation]==UIInterfaceOrientationLandscapeLeft)||([[UIApplication sharedApplication] statusBarOrientation]==UIInterfaceOrientationLandscapeRight);
 }
 
-- (void)extraButtonTapped:(UIBarButtonItem *)barButtonItem {
-    self.firstResponding.text=[self.firstResponding.text stringByAppendingString:barButtonItem.title];
+- (void)extraButtonTapped:(UIButton *)extraButton {
+    self.firstResponding.text=[self.firstResponding.text stringByAppendingString:extraButton.titleLabel.text];
+}
+
+- (CGRect)accessoryViewFrame {
+    return CGRectMake(10, 0, 310, 30);
 }
 
 - (BOOL)textFieldShouldBeginEditing:(UITextField *)textField
 {
     self.firstResponding=textField;
-    if (!onlyInputs) {
-        UIToolbar *accessoryView = [[UIToolbar alloc] init];
-        UIBarButtonItem *storeButton = [[UIBarButtonItem alloc] initWithTitle:STORE style:UIBarButtonItemStyleBordered target:self action:@selector(extraButtonTapped:)];
-        UIBarButtonItem *flexible = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil];
-        accessoryView.items=[NSArray arrayWithObjects:flexible, storeButton, nil];
+    /*if (!onlyInputs) {//for store button (gets in the way)
+        UIView *accessoryView = [[UIView alloc] initWithFrame:[self accessoryViewFrame]];
+        accessoryView.backgroundColor=[UIColor lightGrayColor];
+        accessoryView.alpha=.2;
+        UIButton *storeButton = [UIButton buttonWithType:UIButtonTypeRoundedRect];
+        storeButton.frame=CGRectMake(0, 0, 80, 30);
+        //storeButton.backgroundColor=[UIColor yellowColor];
+        [storeButton setTitle:STORE forState:UIControlStateNormal];
+        [storeButton addTarget:self action:@selector(extraButtonTapped:) forControlEvents:UIControlEventTouchUpInside];
+        [accessoryView addSubview:storeButton];
         textField.inputAccessoryView=accessoryView;
-    }
-    textField.autocapitalizationType=UITextAutocapitalizationTypeNone;
-    textField.autocorrectionType=UITextAutocorrectionTypeNo;
-    textField.returnKeyType=UIReturnKeyDone;
-    textField.secureTextEntry=NO;
-    textField.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
-    textField.keyboardAppearance=UIKeyboardAppearanceDefault;
-    
-    if (!(self.navigationController.navigationBar.barStyle==UIBarStyleDefault)) {
+    }*/
+    if (self.navigationController.navigationBar.barStyle==UIBarStyleDefault) {
+        textField.keyboardAppearance=UIKeyboardAppearanceDefault;
+    } else {
         textField.keyboardAppearance=UIKeyboardAppearanceAlert;
     }
+    
     self.keyboardOnScreen=YES;
     [self resetFrames];
-    //[self changeScrollView];
     
     return YES;
 }
 
 - (void)resetFrames {
-    BOOL iPad = UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad;
-    BOOL portrait = self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown;
-    BOOL white = self.navigationController.navigationBar.barStyle==UIBarStyleDefault;
+    [self setinputFrames];
+    [self loadOutputs];
+    [self loadOutputTitles];
+    [self loadFormula];
+    [self setScrollerFrame];
+}
+
+- (void)setinputFrames {
     for (UITextField *inputTextField in self.inputs) {
-        inputTextField.frame=[self.programBrain frameForType:input index:[self.inputs indexOfObject:inputTextField] iPad:iPad orientationPortrait:portrait convert:onlyInputs];
+        inputTextField.frame=[self.programBrain frameForType:input index:[self.inputs indexOfObject:inputTextField] iPad:UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() orientationPortrait:[self portrait] convert:onlyInputs];
     }
-    for (UILabel *outputTitleLabel in self.outputTitles) {
-        outputTitleLabel.frame=[self.programBrain frameForType:outputTitle index:[self.outputTitles indexOfObject:outputTitleLabel] iPad:iPad orientationPortrait:portrait convert:onlyInputs];
+}
+
+- (BOOL)sameRect:(CGRect)first as:(CGRect)second {
+    return (first.size.width==second.size.width)&&(first.size.height==second.size.height)&&(first.origin.x==second.origin.x)&&(first.origin.y==second.origin.y);
+}
+
+- (void)loadInputs {
+    if (self.inputs.count!=self.programBrain.inputs.count) {
+        [self.inputs makeObjectsPerformSelector:@selector(removeFromSuperview)];
+        self.inputs=nil;
     }
-    for (UILabel *outputLabel in self.outputs) {
-        outputLabel.frame=[self.programBrain frameForType:output index:[self.outputs indexOfObject:outputLabel] iPad:iPad orientationPortrait:portrait convert:onlyInputs];
+    UIFont *font = [[self.outputTitles lastObject] font];
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
+        font = [UIFont fontWithName:@"Name?" size:36];
     }
-    self.formulaDisplay.frame=[self formulaFrameIPad:iPad keyboardUp:self.keyboardOnScreen portrait:portrait];
-    self.scrollView.frame=[self scrollViewFrameIPad:iPad keyboardUp:self.keyboardOnScreen portrait:portrait navigationBarWhite:white];
+    for (int n=0; n<self.inputs.count; n++) {
+        UITextField *inputField = [self.inputs objectAtIndex:n];
+        CGRect newFrame=[self.programBrain frameForType:input index:n iPad:UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() orientationPortrait:[self portrait] convert:onlyInputs];
+        if (![self sameRect:inputField.frame as:newFrame]) {
+            [UIView animateWithDuration:.5 delay:0 options:UIViewAnimationOptionAllowUserInteraction|UIViewAnimationOptionBeginFromCurrentState animations:^{
+                inputField.frame=newFrame;
+            }completion:nil];
+        }
+        inputField.text=[self.programBrain.inputs objectAtIndex:n];
+        inputField.placeholder=[self.programBrain.inputTitles objectAtIndex:n];
+        inputField.font=font;
+        inputField.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
+        inputField.textColor=[UIColor blackColor];
+        inputField.backgroundColor=[UIColor whiteColor];
+        inputField.delegate=self;
+        inputField.borderStyle=UITextBorderStyleRoundedRect;
+        
+        inputField.clearButtonMode=UITextFieldViewModeWhileEditing;
+        inputField.clearsOnBeginEditing = NO;
+        inputField.autocapitalizationType=UITextAutocapitalizationTypeNone;
+        inputField.autocorrectionType=UITextAutocorrectionTypeNo;
+        inputField.returnKeyType=UIReturnKeyDone;
+        inputField.secureTextEntry=NO;
+        
+    }
+}
+
+- (void)loadOutputs {
+    [self.outputs makeObjectsPerformSelector:@selector(removeFromSuperview)];
+    self.outputs=nil;
+    NSMutableArray *newOutputs = [[NSMutableArray alloc] initWithCapacity:self.programBrain.outputs.count];
+    for (int n=0; n<self.programBrain.outputs.count; n++) {
+        UILabel *outputLabel=[[UILabel alloc] initWithFrame:[self.programBrain frameForType:output index:n iPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad orientationPortrait:[self portrait] convert:onlyInputs]];
+        outputLabel.text=[self.programBrain.outputs objectAtIndex:n];
+        outputLabel.backgroundColor=[UIColor clearColor];
+        outputLabel.textColor=[UIColor whiteColor];
+        [newOutputs addObject:outputLabel];
+    }
+    self.outputs=[newOutputs copy];
+    for (UILabel *output in self.outputs) {
+        [self.viewToScroll addSubview:output];
+    }
+}
+
+- (void)loadSubviewsFromBrain {//all subviews
+    [self loadInputs];
+    [self loadFromBrain];
+}
+
+- (void)loadFromBrain {
+    [self setScrollerFrame];
+    [self loadOutputs];
+    [self loadOutputTitles];
+    [self setScrollViewSize];//sets content size
+    [self loadFormula];
+}
+
+- (BOOL)portrait {
+    return self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown;
+}
+
+- (void)loadOutputTitles {
+    if (self.programBrain.outputTitles.count!=self.outputTitles.count) {
+        [self.outputTitles makeObjectsPerformSelector:@selector(removeFromSuperview)];
+        self.outputTitles=nil;
+    }
+    for (int n=0; n<self.outputTitles.count; n++) {
+        UILabel *outputTitleLabel = [self.outputTitles objectAtIndex:n];
+        outputTitleLabel.frame=[self.programBrain frameForType:outputTitle index:n iPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad orientationPortrait:[self portrait] convert:onlyInputs];
+        outputTitleLabel.text=[self.programBrain.outputTitles objectAtIndex:n];
+        outputTitleLabel.backgroundColor=[UIColor clearColor];
+        outputTitleLabel.textColor=[UIColor whiteColor];
+    }
+}
+
+- (void)loadFormula {
+    self.formulaDisplay.frame=[self formulaFrameIPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad keyboardUp:self.keyboardOnScreen portrait:self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown];
+    [self setFormulaText:self.programBrain.formula];
+}
+
+- (void)setScrollerFrame {//also sets progress bar
+    self.scrollView.frame=[self scrollViewFrameIPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad keyboardUp:self.keyboardOnScreen portrait:self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown navigationBarWhite:self.navigationController.navigationBar.barStyle==UIBarStyleDefault];
+    self.progressBar.frame=self.scrollView.frame;
 }
 
 - (BOOL)textFieldShouldEndEditing:(UITextField *)textField
@@ -315,9 +416,10 @@
 }
 
 - (void)setFormulaText:(NSString *)html {
+    NSString *fullString = [[@"<html><head><link rel=\"stylesheet\" type=\"text/css\" href=\"ProgramFormula.css\" /></head><body>" stringByAppendingString:html] stringByAppendingString:@"</body></html>"];
     NSString *basePath=[[NSBundle mainBundle] bundlePath];
     NSURL *baseURL = [NSURL fileURLWithPath:basePath];
-    [self.formulaDisplay loadHTMLString:html baseURL:baseURL];
+    [self.formulaDisplay loadHTMLString:fullString baseURL:baseURL];
 }
 
 - (void)computeFromButton
@@ -327,56 +429,113 @@
 }
 
 - (void)allComputingDone {
-    //progressbar
+    self.progressBar.hidden=YES;
+    self.progressBar.progress=0;
+}
+
+- (void)steveJobs {
+    self.title=@"Steve Jobs";
+    self.programBrain.outputs = [NSArray arrayWithObjects:@"iGenius", @"Apple 1", @"Apple 2", @"Lisa", @"Macintosh", @"iMac", @"Macbook", @"Macbook Pro", @"iPod Classic", @"iPod Mini", @"Macbook Air", @"iPod Nano", @"iPod Shuffle", @"iPhone", @"iPod Touch", @"iPad", nil];
+    [self setFormulaText:@"<p>Original:</p><p>Here’s to the crazy ones. The misfits. The rebels. The troublemakers. The round pegs in the square holes. The ones who see things differently. They’re not fond of rules. And they have no respect for the status quo. You can quote them, disagree with them, glorify or vilify them. About the only thing you can’t do is ignore them. Because they change things. They invent. They imagine. They heal. They explore. They create. They inspire. They push the human race forward. Maybe they have to be crazy. How else can you stare at an empty canvas and see a work of art? Or sit in silence and hear a song that’s never been written? Or gaze at a red planet and see a laboratory on wheels? We make tools for these kinds of people. While some see them as the crazy ones, we see genius. Because the people who are crazy enough to think they can change the world, are the ones who do.</p><p> Full version: Here’s to the crazy ones. The misfits. The rebels. The troublemakers. The round pegs in the square holes. The ones who see things differently. They’re not fond of rules. And they have no respect for the status quo. You can quote them, disagree with them, glorify or vilify them. About the only thing you can’t do is ignore them. Because they change things. They push the human race forward. While some may see them as the crazy ones, we see genius. Because the people who are crazy enough to think they can change the world, are the ones who do. - Apple Inc.</p><p> Short version: Here’s to the crazy ones. The rebels. The troublemakers. The ones who see things differently. While some may see them as the crazy ones, we see genius. Because the people who are crazy enough to think they can change the world, are the ones who do. -</p>"];
+    
+    [self setUpInputsAndOutputs];
+    [self setScrollViewSize];
+    [self getRidOfKeyboard];
+    shouldCalculate=NO;
+}
+
+- (void)setUpInput:(int)index {
+    UITextField *inputField=[[UITextField alloc] init];
+    CGRect newFrame=[self.programBrain frameForType:input index:index iPad:UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() orientationPortrait:[self portrait] convert:onlyInputs];
+    if (![self sameRect:inputField.frame as:newFrame]) {
+        [UIView animateWithDuration:.5 delay:0 options:UIViewAnimationOptionAllowUserInteraction|UIViewAnimationOptionBeginFromCurrentState animations:^{
+            inputField.frame=newFrame;
+        }completion:nil];
+    }
+    UIFont *font = [[self.outputTitles lastObject] font];
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
+        font = [UIFont fontWithName:@"Name?" size:36];
+    }
+    inputField.text=[self.programBrain.inputs objectAtIndex:index];
+    inputField.placeholder=[self.programBrain.inputTitles objectAtIndex:index];
+    inputField.font=font;
+    inputField.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
+    inputField.textColor=[UIColor blackColor];
+    inputField.backgroundColor=[UIColor whiteColor];
+    inputField.delegate=self;
+    inputField.borderStyle=UITextBorderStyleRoundedRect;
+    
+    inputField.clearButtonMode=UITextFieldViewModeWhileEditing;
+    inputField.clearsOnBeginEditing = NO;
+    inputField.autocapitalizationType=UITextAutocapitalizationTypeNone;
+    inputField.autocorrectionType=UITextAutocorrectionTypeNo;
+    inputField.returnKeyType=UIReturnKeyDone;
+    inputField.secureTextEntry=NO;
+    
+    self.inputs=[self.inputs arrayByAddingObject:inputField];
+    [self.view addSubview:inputField];
+}
+
+- (void)convertComputeDisplay {
+    BOOL inputsSameAsOutputs = YES;
+    for (int n=0; n<self.inputs.count; n++) {
+        if (self.outputs.count>n) {
+            BOOL sameN = [[[self.inputs objectAtIndex:n] text] equals:[self.programBrain.inputs objectAtIndex:n]];
+            inputsSameAsOutputs=(inputsSameAsOutputs&&sameN);
+        } else {
+            inputsSameAsOutputs=NO;
+        }
+    }
+    if (inputsSameAsOutputs) {
+        [self allComputingDone];
+        return;
+    }
+    NSMutableArray *programInputs= [NSMutableArray arrayWithCapacity:self.inputs.count];
+    for (UITextField *input in self.inputs) {
+        if ([input isEqual:self.firstResponding]) {
+            [programInputs addObject:input.text];
+        } else {
+            [programInputs addObject:@""];
+        }
+    }
+    self.programBrain.inputs=[programInputs copy];
+    [self.programBrain compute];
+    if (self.firstResponding.text.length) {
+        while (self.programBrain.inputs.count>self.inputs.count) {
+            [self setUpInput:self.inputs.count+1];
+        }
+        while (self.programBrain.inputs.count<self.inputs.count) {
+            [[self.inputs lastObject] removeFromSuperview];
+            self.inputs=[self.inputs subarrayWithRange:NSMakeRange(0, self.inputs.count-1)];
+        }
+        for (int n=0; n<self.programBrain.inputs.count; n++) {
+            UITextField *input = [self.inputs objectAtIndex:n];
+            if (![self.firstResponding isEqual:input]) {
+                input.text=[self.programBrain.inputs objectAtIndex:n];
+            }
+        }
+        [self loadFromBrain];
+    }
 }
 
 - (void)compute
 {
-    UITextField *editting = self.firstResponding;
     if (self.convert) {
         if (self.programBrain.onlyOneInput) {
-            BOOL inputsSameAsOutputs = YES;
-            for (int n=0; n<self.inputs.count; n++) {
-                BOOL sameN = [[[self.inputs objectAtIndex:n] text] equals:[[self.outputs objectAtIndex:n] text]];
-                inputsSameAsOutputs=(inputsSameAsOutputs&&sameN);
-            }
-            if (inputsSameAsOutputs) {
-                [self allComputingDone];
-                return;
-            }
-            if (self.firstResponding.text.length) {
-                for (UILabel *input in self.inputs) {
-                    if (![self.firstResponding isEqual:input]) {
-                        input.text=@"";
-                    }
-                }
-            } else {
-                return;
-            }
+            [self convertComputeDisplay];
+            return;
         }
     }
     if (!shouldAutoUpdate) [self getRidOfKeyboard];
-    BOOL completeOthers = NO;
-    if (self.convert) {
-        if (self.programBrain.onlyOneInput) {
-            completeOthers=YES;
-        }
-    }
     
     if ([[[self.inputs objectAtIndex:0] text] equals:@"Steve"]||[[[self.inputs objectAtIndex:0] text] equals:@"Jobs"]||[[[self.inputs objectAtIndex:0] text] equals:@"Steve Jobs"]) {
-        self.title=@"Steve Jobs";
-        self.programBrain.outputs = [NSArray arrayWithObjects:@"iGenius", @"Apple 1", @"Apple 2", @"Lisa", @"Macintosh", @"iMac", @"Macbook", @"Macbook Pro", @"iPod Classic", @"iPod Mini", @"Macbook Air", @"iPod Nano", @"iPod Shuffle", @"iPhone", @"iPod Touch", @"iPad", nil];
-        [self setFormulaText:@"<p>Original:</p><p>Here’s to the crazy ones. The misfits. The rebels. The troublemakers. The round pegs in the square holes. The ones who see things differently. They’re not fond of rules. And they have no respect for the status quo. You can quote them, disagree with them, glorify or vilify them. About the only thing you can’t do is ignore them. Because they change things. They invent. They imagine. They heal. They explore. They create. They inspire. They push the human race forward. Maybe they have to be crazy. How else can you stare at an empty canvas and see a work of art? Or sit in silence and hear a song that’s never been written? Or gaze at a red planet and see a laboratory on wheels? We make tools for these kinds of people. While some see them as the crazy ones, we see genius. Because the people who are crazy enough to think they can change the world, are the ones who do.</p><p> Full version: Here’s to the crazy ones. The misfits. The rebels. The troublemakers. The round pegs in the square holes. The ones who see things differently. They’re not fond of rules. And they have no respect for the status quo. You can quote them, disagree with them, glorify or vilify them. About the only thing you can’t do is ignore them. Because they change things. They push the human race forward. While some may see them as the crazy ones, we see genius. Because the people who are crazy enough to think they can change the world, are the ones who do. - Apple Inc.</p><p> Short version: Here’s to the crazy ones. The rebels. The troublemakers. The ones who see things differently. While some may see them as the crazy ones, we see genius. Because the people who are crazy enough to think they can change the world, are the ones who do.</p>"];
-
-        [self setUpInputsAndOutputs];
-        [self setScrollViewSize];
-        [self getRidOfKeyboard];
-        shouldCalculate=NO;
+        [self steveJobs];
     } else {
         NSMutableArray *newInputs = [NSMutableArray arrayWithCapacity:self.programBrain.inputs.count];
         for (UILabel *input in self.inputs) {
             [newInputs addObject:input.text];
         }
+        self.programBrain.inputs=[newInputs copy];
         [self setFormulaText:self.programBrain.formula];
         self.title = self.programBrain.name;
     }
@@ -387,22 +546,7 @@
         if (shouldCalculate) [self.programBrain compute];
         
         dispatch_async(dispatch_get_main_queue(), ^{//UI in main thread
-            [self.outputs makeObjectsPerformSelector:@selector(removeFromSuperview)];
-            [self.outputTitles makeObjectsPerformSelector:@selector(removeFromSuperview)];
-            self.outputs=nil;
-            self.outputTitles=nil;
-            [self resetFrames];
-            for (int n=0; n<self.programBrain.outputs.count; n++) {
-                UILabel *output = [self.outputs objectAtIndex:n];
-                output.text=[self.programBrain.outputs objectAtIndex:n];
-                if (completeOthers&&![editting isEqual:[self.inputs objectAtIndex:n]]) {
-                    [[self.inputs objectAtIndex:n] setText:output.text];
-                }
-            }
-            if (shouldCalculate) {
-                [self setFormulaText:self.programBrain.formula];
-                self.title=self.programBrain.name;
-            }
+            [self loadSubviewsFromBrain];
             [self allComputingDone];
         });
     });
@@ -502,24 +646,6 @@
     }
     return self;
 }
-
-- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
-{
-    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
-    if (self) {
-        // Custom initialization
-    }
-    return self;
-}
-
-- (void)didReceiveMemoryWarning
-{
-    // Releases the view if it doesn't have a superview.
-    [super didReceiveMemoryWarning];
-    
-    // Release any cached data, images, etc that aren't in use.
-}
-
 #pragma mark - View lifecycle
 
 - (void)viewDidLayoutSubviews {
@@ -529,38 +655,11 @@
 - (void)setUpInputsAndOutputs
 {
     shouldCalculate= YES;
-    
-    BOOL iPad = UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad;
-    BOOL portrait = self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown;
     onlyInputs=[self.programBrain.inputs isEqual:self.programBrain.outputs]&&[programBrain onlyOneInput];
     //inputs
-    UIFont *font = [[self.outputTitles lastObject] font];
-    if (iPad) {
-        font = [UIFont fontWithName:@"Name?" size:36];
-    }
-    
-    for (UITextField *inputTextField in self.inputs) {
-        int index = [self.inputs indexOfObject:inputTextField];
-        inputTextField.frame = [self.programBrain frameForType:input index:index iPad:iPad orientationPortrait:portrait convert:onlyInputs];
-        inputTextField.text=[self.programBrain.inputs objectAtIndex:index];
-        inputTextField.placeholder=[self.programBrain.inputTitles objectAtIndex:index];
-        inputTextField.clearButtonMode=UITextFieldViewModeWhileEditing;
-        inputTextField.clearsOnBeginEditing = NO;
-        inputTextField.font=font;
-    }
-    
-    for (UILabel *outputTitleLabel in self.outputTitles) {
-        int index = [self.outputTitles indexOfObject:outputTitleLabel];
-        outputTitleLabel.text = [[self.programBrain.outputTitles objectAtIndex:index] stringByAppendingString:@" ="];
-        outputTitleLabel.frame = [self.programBrain frameForType:outputTitle index:index iPad:iPad orientationPortrait:portrait convert:onlyInputs];
-        outputTitleLabel.font=font;
-    }
-    
-    for (UILabel *outputLabel in self.outputs) {
-        int index = [self.outputs indexOfObject:outputLabel];
-        outputLabel.frame = [self.programBrain frameForType:output index:index iPad:iPad orientationPortrait:portrait convert:onlyInputs];
-        outputLabel.font=font;
-    }
+    [self loadInputs];
+    [self loadOutputTitles];
+    [self loadOutputs];
 }
 
 - (void)setScrollViewSize
@@ -666,6 +765,7 @@
 - (void)viewWillAppear:(BOOL)animated
 {
     id list = [[self.navigationController viewControllers] objectAtIndex:0];
+    [self allComputingDone];
     self.programBrain.delegate=(id <MathematicAnalyzationDelegate>)[list delegate];
     //self.programBrain.delegate=(id <ProgramBrainDelegateProtocol>)[list delegate];
     self.keyboardOnScreen=NO;
@@ -700,10 +800,9 @@
 }
 
 - (IBAction)clearInputs:(id)sender {
-    [self.outputs makeObjectsPerformSelector:@selector(removeFromSuperview)];
-    [self.outputTitles makeObjectsPerformSelector:@selector(removeFromSuperview)];
-    [self.inputs makeObjectsPerformSelector:@selector(removeFromSuperview)];
-    [self resetFrames];
+    for (UITextField *field in self.inputs) {
+        field.text=@"";
+    }
 }
 
 - (void)releaseStuff
@@ -718,6 +817,7 @@
 - (void)viewDidUnload
 {
     [self releaseStuff];
+    [self setProgressBar:nil];
     [super viewDidUnload];
 }
 

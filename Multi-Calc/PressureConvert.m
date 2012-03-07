@@ -60,7 +60,7 @@
         }
     }
     
-    self.outputs = [NSArray arrayWithObjects:[NSString displayOfValue:poundpersquarefoot delegate:self.delegate], [NSString displayOfValue:poundpersquareinch delegate:self.delegate], [NSString displayOfValue:atmosphere delegate:self.delegate], [NSString displayOfValue:bars delegate:self.delegate], [NSString displayOfValue:inchesOfMercury delegate:self.delegate], [NSString displayOfValue:centimetersOfMercury delegate:self.delegate], [NSString displayOfValue:kilogramspersquaremeter delegate:self.delegate], [NSString displayOfValue:pascals delegate:self.delegate], nil];
+    self.inputs = [NSArray arrayWithObjects:[NSString displayOfValue:poundpersquarefoot delegate:self.delegate], [NSString displayOfValue:poundpersquareinch delegate:self.delegate], [NSString displayOfValue:atmosphere delegate:self.delegate], [NSString displayOfValue:bars delegate:self.delegate], [NSString displayOfValue:inchesOfMercury delegate:self.delegate], [NSString displayOfValue:centimetersOfMercury delegate:self.delegate], [NSString displayOfValue:kilogramspersquaremeter delegate:self.delegate], [NSString displayOfValue:pascals delegate:self.delegate], nil];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
@@ -77,12 +77,10 @@
 - (NSArray *)outputTitles
 {
     if (!_outputTitles){
-        _outputTitles = self.inputs;
+        _outputTitles = self.inputTitles;
     }
     return _outputTitles;
 }
-
-@synthesize onlyOneInput;
 
 - (BOOL)onlyOneInput {
     return YES;

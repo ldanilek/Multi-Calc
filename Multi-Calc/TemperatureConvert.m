@@ -66,10 +66,12 @@
         rankine=value(0);
     }
     _celsius.error=NoError;
+    _kelvin.error=NoError;
+    rankine.error=NoError;
     if (_kelvin.value<0) {
         self.outputs=[NSArray arrayWithObjects:@"Negative", @"Density", @"Retry", @"Please", nil];
     }
-    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.fahrenheit delegate:self.delegate], [NSString displayOfValue:self.celsius delegate:self.delegate], [NSString displayOfValue:self.kelvin delegate:self.delegate], [NSString displayOfValue:rankine delegate:self.delegate], nil];
+    self.inputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.fahrenheit delegate:self.delegate], [NSString displayOfValue:self.celsius delegate:self.delegate], [NSString displayOfValue:self.kelvin delegate:self.delegate], [NSString displayOfValue:rankine delegate:self.delegate], nil];
 }
 
 @synthesize onlyOneInput;
@@ -78,41 +80,22 @@
     return YES;
 }
 
-@synthesize inputs, outputs;
+@synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
 
-- (NSArray *)inputs
+- (NSArray *)inputTitles
 {
-    if (!inputs){
-        inputs = [[NSMutableArray alloc] initWithObjects:@"Fahrenheit", @"Celsius", @"Kelvin", @"Rankine", nil];
+    if (!_inputTitles){
+        _inputTitles = [NSArray arrayWithObjects:@"Fahrenheit", @"Celsius", @"Kelvin", @"Rankine", nil];
     }
-    return inputs;
+    return _inputTitles;
 }
 
-- (NSArray *)outputs
+- (NSArray *)outputTitles
 {
-    if (!outputs){
-        outputs = inputs;
+    if (!_outputTitles){
+        _outputTitles = self.inputTitles;
     }
-    return outputs;
-}
-
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
-}
-
-- (void)dealloc
-{/*
-    [name release];
-    [formula release];
-    [inputs release];
-    [outputs release];
-    [super dealloc];*/
+    return _outputTitles;
 }
 
 @end
