@@ -22,6 +22,12 @@
 
 @implementation ConwayDrawView
 
+- (void)reLoadLife:(UITapGestureRecognizer *)tapgr {
+    [self stop];
+    self.brain=nil;
+    [self go];
+}
+
 @synthesize wraps=_wraps;
 
 @synthesize shouldContinue=_shouldContinue;

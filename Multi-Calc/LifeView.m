@@ -19,7 +19,6 @@
     return [NSString stringWithFormat:@"%d,%d", x, y];
 }
 
-
 - (void)initializationInRect:(CGRect)frame {
     minimumX=0;
     maximumX=WIDTH_INITIAL;
@@ -46,7 +45,6 @@
             [self addSubview:unitView];
         }
     }
-    //oldValues = [[NSMutableDictionary alloc] initWithDictionary:currentValues copyItems:YES];
     updatingValues = [[NSMutableDictionary alloc] initWithDictionary:currentValues copyItems:YES];
     
 }
@@ -57,6 +55,8 @@
     self = [super initWithFrame:frame];
     if (self) {
         self.delegate=delegate;
+        WIDTH_INITIAL=[self.delegate valueForSettingTitle:@"Life Horizontal Density"];
+        HEIGHT_INITIAL=[self.delegate valueForSettingTitle:@"Life Vertical Density"];
         [self initializationInRect:frame];
         calculatingNow = NO;
         
@@ -127,61 +127,6 @@
     NSLog(@"Something went wrong");
     abort();
 }
-/*
-- (void)pad
-{
-    BOOL shouldPadTop = NO;
-    BOOL shouldPadBottom = NO;
-    BOOL shouldPadLeft = NO;
-    BOOL shouldPadRight = NO;
-    
-    for (int x=minimumX; x<=maximumX; x++) {
-        if ([[currentValues objectForKey:[self coordinateX:x Y:minimumY]] boolValue]) {//top
-            shouldPadTop=YES;
-        }
-        if ([[currentValues objectForKey:[self coordinateX:x Y:maximumY]] boolValue]) {//bottom
-            shouldPadBottom=YES;
-        }
-    }
-    for (int y=minimumY; y<=maximumY; y++) {
-        if ([[currentValues objectForKey:[self coordinateX:minimumX Y:y]] boolValue]) {//left
-            shouldPadLeft=YES;
-        }
-        if ([[currentValues objectForKey:[self coordinateX:maximumX Y:y]] boolValue]) {//right
-            shouldPadRight=YES;
-        }
-    }
-    
-    if (shouldPadBottom) {
-        maximumY++;
-        for (int x=minimumX; x<=maximumX; x++) {
-            int xCoor = width*x + SPACE_WIDTH*x + 1;
-            int yCoor = height*maximumY + SPACE_WIDTH*maximumY + 1;
-            LifeUnitView *unitView = [[LifeUnitView alloc] initWithFrame:CGRectMake(xCoor, yCoor, width, height)];
-            unitView.alive=NO;
-            NSString *coordinate = [self coordinateX:x Y:maximumY];
-            [unitViewDictionary setObject:unitView forKey:coordinate];
-            [currentValues setObject:[NSNumber numberWithBool:NO] forKey:coordinate];
-            [self addSubview:unitView];
-        }
-        self.frame=CGRectMake(self.frame.origin.x, self.frame.origin.y, self.frame.size.width, self.frame.size.height+height+SPACE_WIDTH);
-    }
-    
-    if (shouldPadTop) {
-        for (int x=minimumX; x<=maximumX; x++) {
-            int xCoor = width*x + SPACE_WIDTH*x + 1;
-            int yCoor = height*minimumY + SPACE_WIDTH*minimumY + 1;
-            LifeUnitView *unitView = [[LifeUnitView alloc] initWithFrame:CGRectMake(xCoor, yCoor, width, height)];
-            unitView.alive=NO;
-            NSString *coordinate = [self coordinateX:x Y:maximumY];
-            [unitViewDictionary setObject:unitView forKey:coordinate];
-            [currentValues setObject:[NSNumber numberWithBool:NO] forKey:coordinate];
-            [self addSubview:unitView];
-        }
-        self.frame=CGRectMake(self.frame.origin.x, self.frame.origin.y, self.frame.size.width, self.frame.size.height+height+SPACE_WIDTH);
-    }
-}*/
-
 - (int)xCoor:(NSString *)coor
 {
     return [[[coor componentsSeparatedByString:@","] objectAtIndex:0] intValue];

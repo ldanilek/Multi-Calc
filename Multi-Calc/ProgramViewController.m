@@ -143,7 +143,7 @@
     }
     for (UITextField *inputLabel in self.inputs) {
         if (inputLabel.placeholder!=@"") {
-            [array addObject:inputLabel.text];
+            [array addObject:inputLabel.placeholder];
         }
         
     }
@@ -157,7 +157,7 @@
             [array addObject:outputLabel.text];
         }
     }
-    for (UILabel *inputLabel in self.inputs) {
+    for (UITextField *inputLabel in self.inputs) {
         [array addObject:inputLabel.text];
     }
     return [array copy];
@@ -198,7 +198,7 @@
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
     if (buttonIndex!=[alertView cancelButtonIndex]) {
-        [alertView.message analyzeVariableSetterDelegate:self.calculationDelegate];
+        [[alertView.message deleteSubstring:@"?"] analyzeVariableSetterDelegate:self.calculationDelegate];
     }
 }
 
@@ -315,6 +315,7 @@
         outputLabel.text=[self.programBrain.outputs objectAtIndex:n];
         outputLabel.backgroundColor=[UIColor clearColor];
         outputLabel.textColor=[UIColor whiteColor];
+        outputLabel.textAlignment=UITextAlignmentLeft;
         [newOutputs addObject:outputLabel];
     }
     self.outputs=[newOutputs copy];
@@ -351,6 +352,11 @@
         outputTitleLabel.text=[self.programBrain.outputTitles objectAtIndex:n];
         outputTitleLabel.backgroundColor=[UIColor clearColor];
         outputTitleLabel.textColor=[UIColor whiteColor];
+        if (onlyInputs) {
+            outputTitleLabel.textAlignment=UITextAlignmentLeft;
+        } else {
+            outputTitleLabel.textAlignment=UITextAlignmentRight;
+        }
     }
 }
 
@@ -444,38 +450,6 @@
     shouldCalculate=NO;
 }
 
-- (void)setUpInput:(int)index {
-    UITextField *inputField=[[UITextField alloc] init];
-    CGRect newFrame=[self.programBrain frameForType:input index:index iPad:UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() orientationPortrait:[self portrait] convert:onlyInputs];
-    if (![self sameRect:inputField.frame as:newFrame]) {
-        [UIView animateWithDuration:.5 delay:0 options:UIViewAnimationOptionAllowUserInteraction|UIViewAnimationOptionBeginFromCurrentState animations:^{
-            inputField.frame=newFrame;
-        }completion:nil];
-    }
-    UIFont *font = [[self.outputTitles lastObject] font];
-    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
-        font = [UIFont fontWithName:@"Name?" size:36];
-    }
-    inputField.text=[self.programBrain.inputs objectAtIndex:index];
-    inputField.placeholder=[self.programBrain.inputTitles objectAtIndex:index];
-    inputField.font=font;
-    inputField.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
-    inputField.textColor=[UIColor blackColor];
-    inputField.backgroundColor=[UIColor whiteColor];
-    inputField.delegate=self;
-    inputField.borderStyle=UITextBorderStyleRoundedRect;
-    
-    inputField.clearButtonMode=UITextFieldViewModeWhileEditing;
-    inputField.clearsOnBeginEditing = NO;
-    inputField.autocapitalizationType=UITextAutocapitalizationTypeNone;
-    inputField.autocorrectionType=UITextAutocorrectionTypeNo;
-    inputField.returnKeyType=UIReturnKeyDone;
-    inputField.secureTextEntry=NO;
-    
-    self.inputs=[self.inputs arrayByAddingObject:inputField];
-    [self.view addSubview:inputField];
-}
-
 - (void)convertComputeDisplay {
     BOOL inputsSameAsOutputs = YES;
     for (int n=0; n<self.inputs.count; n++) {
@@ -501,13 +475,6 @@
     self.programBrain.inputs=[programInputs copy];
     [self.programBrain compute];
     if (self.firstResponding.text.length) {
-        while (self.programBrain.inputs.count>self.inputs.count) {
-            [self setUpInput:self.inputs.count+1];
-        }
-        while (self.programBrain.inputs.count<self.inputs.count) {
-            [[self.inputs lastObject] removeFromSuperview];
-            self.inputs=[self.inputs subarrayWithRange:NSMakeRange(0, self.inputs.count-1)];
-        }
         for (int n=0; n<self.programBrain.inputs.count; n++) {
             UITextField *input = [self.inputs objectAtIndex:n];
             if (![self.firstResponding isEqual:input]) {

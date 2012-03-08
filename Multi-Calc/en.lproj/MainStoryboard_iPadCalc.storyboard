@@ -194,10 +194,10 @@
                                         <rect key="frame" x="0.0" y="99" width="768" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
-                                            <rect key="frame" x="45" y="1" width="658" height="43"/>
+                                            <rect key="frame" x="45" y="0.0" width="658" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" text="Units" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" id="87g-eW-ixH">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" text="Life" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" id="87g-eW-ixH">
                                                     <rect key="frame" x="10" y="0.0" width="638" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
@@ -210,13 +210,32 @@
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="2Yl-JY-MaR" style="IBUITableViewCellStyleDefault" id="okp-iI-ERy">
-                                        <rect key="frame" x="0.0" y="143" width="768" height="45"/>
+                                        <rect key="frame" x="0.0" y="143" width="768" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
-                                            <rect key="frame" x="45" y="1" width="658" height="43"/>
+                                            <rect key="frame" x="45" y="0.0" width="658" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" text="Variables" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" id="2Yl-JY-MaR">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" text="Units" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" id="2Yl-JY-MaR">
+                                                    <rect key="frame" x="10" y="0.0" width="638" height="43"/>
+                                                    <autoresizingMask key="autoresizingMask"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                    <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                </label>
+                                            </subviews>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                        </view>
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                    </tableViewCell>
+                                    <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="fjI-k8-063" style="IBUITableViewCellStyleDefault" id="aeN-NH-8e7">
+                                        <rect key="frame" x="0.0" y="187" width="768" height="45"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                                            <rect key="frame" x="45" y="0.0" width="658" height="43"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" text="Variables" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" id="fjI-k8-063">
                                                     <rect key="frame" x="10" y="0.0" width="638" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
@@ -233,7 +252,7 @@
                             <tableViewSection headerTitle="Graph" id="mml-Lb-2Lu">
                                 <cells>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="FQ0-K0-EJf" style="IBUITableViewCellStyleDefault" id="0Wn-O4-pt0">
-                                        <rect key="frame" x="0.0" y="232" width="768" height="45"/>
+                                        <rect key="frame" x="0.0" y="276" width="768" height="45"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
                                             <rect key="frame" x="45" y="1" width="658" height="43"/>
@@ -252,10 +271,10 @@
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="A8Q-AS-o9V" style="IBUITableViewCellStyleDefault" id="U2B-rR-cLX">
-                                        <rect key="frame" x="0.0" y="277" width="768" height="44"/>
+                                        <rect key="frame" x="0.0" y="321" width="768" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
-                                            <rect key="frame" x="45" y="1" width="658" height="43"/>
+                                            <rect key="frame" x="45" y="0.0" width="658" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" text="Data" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" id="A8Q-AS-o9V">
@@ -271,10 +290,10 @@
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="sHu-T2-Rv7" style="IBUITableViewCellStyleDefault" id="wG8-Dd-PQI">
-                                        <rect key="frame" x="0.0" y="321" width="768" height="45"/>
+                                        <rect key="frame" x="0.0" y="365" width="768" height="45"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
-                                            <rect key="frame" x="45" y="1" width="658" height="43"/>
+                                            <rect key="frame" x="45" y="0.0" width="658" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" text="Y =" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" id="sHu-T2-Rv7">
@@ -294,7 +313,7 @@
                             <tableViewSection headerTitle="Table" id="ZbX-O0-cMd">
                                 <cells>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="z5u-P4-NFj" style="IBUITableViewCellStyleDefault" id="ZZf-ab-ymr">
-                                        <rect key="frame" x="0.0" y="410" width="768" height="45"/>
+                                        <rect key="frame" x="0.0" y="454" width="768" height="45"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
                                             <rect key="frame" x="45" y="1" width="658" height="43"/>
@@ -313,10 +332,10 @@
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="nsi-BJ-imZ" style="IBUITableViewCellStyleDefault" id="2UB-bh-3ZV">
-                                        <rect key="frame" x="0.0" y="455" width="768" height="45"/>
+                                        <rect key="frame" x="0.0" y="499" width="768" height="45"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
-                                            <rect key="frame" x="45" y="1" width="658" height="43"/>
+                                            <rect key="frame" x="45" y="0.0" width="658" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" text="Data" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" id="nsi-BJ-imZ">
@@ -336,7 +355,7 @@
                             <tableViewSection headerTitle="Programs" id="jhX-kU-Dd8">
                                 <cells>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="7De-Lj-zWK" style="IBUITableViewCellStyleDefault" id="GDb-cA-cGx">
-                                        <rect key="frame" x="0.0" y="544" width="768" height="45"/>
+                                        <rect key="frame" x="0.0" y="588" width="768" height="45"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
                                             <rect key="frame" x="45" y="1" width="658" height="43"/>
@@ -355,10 +374,10 @@
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="YcR-DY-rzr" style="IBUITableViewCellStyleDefault" id="VEJ-ZC-KLY">
-                                        <rect key="frame" x="0.0" y="589" width="768" height="45"/>
+                                        <rect key="frame" x="0.0" y="633" width="768" height="45"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
-                                            <rect key="frame" x="45" y="1" width="658" height="43"/>
+                                            <rect key="frame" x="45" y="0.0" width="658" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" text="Advanced" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" id="YcR-DY-rzr">
@@ -788,6 +807,10 @@
                                     <action selector="modePressed:" destination="Afw-O2-fjf" eventType="touchUpInside" id="UhU-zI-UCk"/>
                                 </connections>
                             </button>
+                            <progressView opaque="NO" contentMode="scaleToFill" progress="0.5" id="n82-KN-PZf">
+                                <rect key="frame" x="0.0" y="995" width="768" height="9"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
+                            </progressView>
                         </subviews>
                         <color key="backgroundColor" cocoaTouchSystemColor="darkTextColor"/>
                     </view>
@@ -800,6 +823,7 @@
                         <outlet property="display4" destination="PC4-u8-RKl" id="kgU-in-0K9"/>
                         <outlet property="display5" destination="Mb6-5J-5db" id="707-YO-1sb"/>
                         <outlet property="graphView" destination="Fye-LI-dM0" id="TUV-zL-X58"/>
+                        <outlet property="operationProgressBar" destination="n82-KN-PZf" id="m95-UJ-ZaV"/>
                         <outlet property="tablesView" destination="2TX-fp-eeV" id="ypZ-KV-Ub2"/>
                     </connections>
                 </viewController>
@@ -1783,6 +1807,101 @@
             <point key="canvasLocation" x="4455" y="269"/>
         </scene>
     </scenes>
+    <classes>
+        <class className="BasicViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/BasicViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="back"/>
+                <relationship kind="action" name="digitPressed:" candidateClass="UIButton"/>
+                <relationship kind="action" name="operationPressed:" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="display" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="spinner" candidateClass="UIActivityIndicatorView"/>
+            </relationships>
+        </class>
+        <class className="CalculatorMenu" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/CalculatorMenu.h"/>
+            <relationships>
+                <relationship kind="action" name="basic"/>
+                <relationship kind="action" name="basicProgram"/>
+                <relationship kind="action" name="convertProgram"/>
+                <relationship kind="action" name="graphing"/>
+                <relationship kind="action" name="program"/>
+                <relationship kind="outlet" name="GrapherButton" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="advancedButton" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="basicCalcButton" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="basicProgramButton" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="convertButton" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="lifeView" candidateClass="LifeView"/>
+                <relationship kind="outlet" name="scientificButton" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="settingsHelpButton" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="variablesButton" candidateClass="UIButton"/>
+            </relationships>
+        </class>
+        <class className="CalculatorViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/CalculatorViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="digitPressed:" candidateClass="UIButton"/>
+                <relationship kind="action" name="modePressed:" candidateClass="UIButton"/>
+                <relationship kind="action" name="operationPressed:" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="answerKey" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="buttonScrollView" candidateClass="UIScrollView"/>
+                <relationship kind="outlet" name="display1" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="display2" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="display3" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="display4" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="display5" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="displayView" candidateClass="UIView"/>
+                <relationship kind="outlet" name="explanationLabel" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="graphView" candidateClass="GraphView"/>
+                <relationship kind="outlet" name="operationProgressBar" candidateClass="UIProgressView"/>
+                <relationship kind="outlet" name="tablesView" candidateClass="UITableView"/>
+            </relationships>
+        </class>
+        <class className="GraphView" superclassName="UIView">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/GraphView.h"/>
+        </class>
+        <class className="HelpViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/HelpViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="changePage:"/>
+                <relationship kind="outlet" name="pageControl" candidateClass="UIPageControl"/>
+                <relationship kind="outlet" name="scrollView" candidateClass="UIScrollView"/>
+                <relationship kind="outlet" name="spinner" candidateClass="UIActivityIndicatorView"/>
+            </relationships>
+        </class>
+        <class className="LifeView" superclassName="UIView">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/LifeView.h"/>
+        </class>
+        <class className="MathTableViewController" superclassName="UITableViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/MathTableViewController.h"/>
+        </class>
+        <class className="ProgramList" superclassName="UITableViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/ProgramList.h"/>
+        </class>
+        <class className="ScientificCalcController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/ScientificCalcController.h"/>
+            <relationships>
+                <relationship kind="action" name="digitPressed:" candidateClass="UIButton"/>
+                <relationship kind="action" name="modePressed:" candidateClass="UIButton"/>
+                <relationship kind="action" name="operationPressed:" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="display1" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="display2" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="spinner" candidateClass="UIActivityIndicatorView"/>
+            </relationships>
+        </class>
+        <class className="SettingsTableViewController" superclassName="UITableViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/SettingsTableViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="help"/>
+            </relationships>
+        </class>
+        <class className="VariablesTableViewController" superclassName="UITableViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/VariablesTableViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="constantViewControllerAdd"/>
+            </relationships>
+        </class>
+    </classes>
     <simulatedMetricsContainer key="defaultSimulatedMetrics">
         <simulatedStatusBarMetrics key="statusBar" statusBarStyle="blackTranslucent"/>
         <simulatedOrientationMetrics key="orientation"/>

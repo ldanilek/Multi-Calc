@@ -64,7 +64,7 @@
 
 - (void)viewDidLoad
 {
-    UIBarButtonItem *button = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self.delegate action:@selector(dismissModalViewControllerAnimated:)];
+    UIBarButtonItem *button = [[UIBarButtonItem alloc] initWithTitle:@"Menu" style:UIBarButtonItemStyleDone target:self.delegate action:@selector(dismissModalViewControllerAnimated:)];
     self.navigationItem.leftBarButtonItem = button;
     //[button release];
     [super viewDidLoad];

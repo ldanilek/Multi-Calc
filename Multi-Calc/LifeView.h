@@ -8,14 +8,13 @@
 
 #import <UIKit/UIKit.h>
 
-#define WIDTH_INITIAL 45
-#define HEIGHT_INITIAL 75
 #define SPACE_WIDTH 2
 
 @protocol Alerts <NSObject>
 
 - (void)lifeDidStop;
 - (BOOL)coveredByButtonRect:(CGRect)lifeUnitViewFrame;
+- (double)valueForSettingTitle:(NSString *)title;
 
 @end
 
@@ -31,6 +30,9 @@
     double width;
     double height;
     BOOL calculatingNow;
+    
+    int WIDTH_INITIAL;
+    int HEIGHT_INITIAL;
 }
 
 - (id)initWithFrame:(CGRect)frame delegate:(UIViewController <Alerts> *)delegate;

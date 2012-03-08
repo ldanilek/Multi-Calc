@@ -110,7 +110,9 @@
 @synthesize cursorLine=_cursorLine;
 - (void)setCursorLine:(unsigned int)cursorLine {
     if (cursorLine>5) {//check bounds
-        [self moveDisplayUp];
+        if (!self.type==GraphingCalculatorTypeYEquals) {
+            [self moveDisplayUp];
+        }
         cursorLine=5;
     }
     if (cursorLine<1) {
@@ -212,7 +214,7 @@
             }
             NSString *proposedText = [currentTextAtLine stringByAppendingString:CURSOR];
             BOOL fitsOnLine = [self stringFits:proposedText];
-            if (fitsOnLine) {
+            if (fitsOnLine||self.type==GraphingCalculatorTypeYEquals) {
                 _cursorIndex=cursorIndex;
             } else {
                 _cursorIndex=[self minimumCursorIndex];
@@ -1142,6 +1144,7 @@
     self.tablesView.hidden=YES;
     [self setUpGraph];
     [self loadButtons];
+    self.operationProgressBar.hidden=YES;
     if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
         NSMutableArray *array = [[NSMutableArray alloc] initWithCapacity:4];
         for (UIView *view in self.view.subviews) {
@@ -1155,6 +1158,40 @@
         self.arrayOfButtonsAboveGraph=[array copy];
     }
     [super viewWillAppear:animated];
+}
+
+- (void)viewDidLayoutSubviews {
+    BOOL portrait = (self.interfaceOrientation == UIInterfaceOrientationPortrait)||(self.interfaceOrientation == UIInterfaceOrientationPortraitUpsideDown);
+    if (portrait) {
+        self.displayView.frame=CGRectMake(6, 5, 307, 194);
+    } else {
+        CGRect screen = [[UIScreen mainScreen] bounds];
+        CGRect newRect = CGRectMake(0, 0, screen.size.height, screen.size.width-20);
+        self.displayView.frame=newRect;
+    }
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPhone) {
+        self.graphView.bounds=self.displayView.bounds;
+    }
+    
+    if (self.type==GraphingCalculatorTypeGraph){
+        [self.graphView setNeedsDisplay];
+    }
+    
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPhone) return;
+    if ((self.type==GraphingCalculatorTypeGraph)||(self.type==GraphingCalculatorTypeTable)) {
+        for (UIButton *button in self.arrayOfButtonsAboveGraph) {
+            if (![button.currentTitle isEqualToString:@"Menu"]) {
+                [UIView animateWithDuration:1 animations:^{
+                    button.hidden=!portrait;
+                } completion:nil];
+            } else {
+                [UIView animateWithDuration:1 animations:^{
+                    if (!portrait) button.frame = CGRectMake(10, 640, button.bounds.size.width, button.bounds.size.height);
+                    else button.frame=CGRectMake(10, 413, 155, 108);
+                } completion:nil];
+            }
+        }
+    }
 }
 
  - (void)viewDidLoad
@@ -1194,37 +1231,11 @@
 {
     // Return YES for supported orientations
     BOOL portrait = (interfaceOrientation == UIInterfaceOrientationPortrait)||(interfaceOrientation == UIInterfaceOrientationPortraitUpsideDown);
-    if (portrait) {
-        self.displayView.frame=CGRectMake(6, 5, 307, 194);
-    } else {
-        CGRect screen = [[UIScreen mainScreen] bounds];
-        CGRect newRect = CGRectMake(0, 0, screen.size.height, screen.size.width);
-        self.displayView.frame=newRect;
-    }
-    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPhone) {
-        self.graphView.bounds=self.displayView.bounds;
-    }
-    
-    if (self.type==GraphingCalculatorTypeGraph){
-        [self.graphView setNeedsDisplay];
-    }
     
     if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPhone) return YES;
     if ((self.type==GraphingCalculatorTypeDefault)||(self.type==GraphingCalculatorTypeYEquals)) {
         return portrait;
     } else if ((self.type==GraphingCalculatorTypeGraph)||(self.type==GraphingCalculatorTypeTable)) {
-        for (UIButton *button in self.arrayOfButtonsAboveGraph) {
-            if (![button.currentTitle isEqualToString:@"Menu"]) {
-                [UIView animateWithDuration:1 animations:^{
-                    button.hidden=!portrait;
-                } completion:nil];
-            } else {
-                [UIView animateWithDuration:1 animations:^{
-                    if (!portrait) button.frame = CGRectMake(10, 640, button.bounds.size.width, button.bounds.size.height);
-                    else button.frame=CGRectMake(10, 413, 155, 108);
-                } completion:nil];
-            }
-        }
         return YES;
     }
     return NO;

@@ -600,8 +600,8 @@
 
 - (BOOL)coveredByButtonRect:(CGRect)lifeUnitViewFrame
 {
-    double unitWidth = self.view.bounds.size.width/(WIDTH_INITIAL)-SPACE_WIDTH;
-    double unitHeight = self.view.bounds.size.height/(HEIGHT_INITIAL)-SPACE_WIDTH;
+    double unitWidth = self.view.bounds.size.width/([self valueForSettingTitle:LIFEWIDTH])-SPACE_WIDTH;
+    double unitHeight = self.view.bounds.size.height/([self valueForSettingTitle:LIFEHEIGHT])-SPACE_WIDTH;
     for (int row=0; row<=3; row++) {
         for (int column = 0; column<=1; column++) {
             CGRect buttonFrame = [self buttonFrameForColumn:column Row:row];
@@ -693,12 +693,15 @@
     if ([self valueForSettingTitle:LIFEBACKGROUNDACTIVATED]) {
         if ([self valueForSettingTitle:ORIGINAL_LIFE_BACKGROUND]) {
             self.lifeView = [[LifeView alloc] initWithFrame:self.view.bounds delegate:(UIViewController <Alerts> *)self];
-            self.lifeView.autoresizingMask=UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight;
         } else {
             ConwayDrawView *myLifeView=[[ConwayDrawView alloc] initWithFrame:self.view.bounds width:[self valueForSettingTitle:LIFEWIDTH] height:[self valueForSettingTitle:LIFEHEIGHT] framesPerSecond:[self valueForSettingTitle:FRAMESPERSECOND]];//3:4 good ratio
             myLifeView.liveColor=[UIColor blackColor];
-            myLifeView.backgroundColor=self.view.backgroundColor;
+            myLifeView.backgroundColor=[UIColor colorWithRed:0 green:0 blue:.5 alpha:1];
             myLifeView.wraps=[self valueForSettingTitle:CONWAYWRAPS];
+            UITapGestureRecognizer *reLoadGesture = [[UITapGestureRecognizer alloc] initWithTarget:myLifeView action:@selector(reLoadLife:)];
+            reLoadGesture.numberOfTapsRequired=2;
+            reLoadGesture.numberOfTouchesRequired=2;//double tap twice
+            [myLifeView addGestureRecognizer:reLoadGesture];
             [myLifeView go];
             [self.view addSubview:myLifeView];
         }
@@ -1296,8 +1299,8 @@
     } else if ([title isEqualToString:@"Line Thickness"]) {
         setting.value=2;
         setting.type=Number;
-    } else if ([title isEqualToString:@"analyzeExpressionDelegate"]) {
-        setting.value=NO;
+    } else if ([title isEqualToString:@"Enable For Graph"]) {
+        setting.value=YES;
         setting.type=YesNO;
     } else if ([title isEqualToString:@"Scale"]) {
         setting.value=.5;

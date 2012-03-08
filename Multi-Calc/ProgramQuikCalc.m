@@ -131,10 +131,12 @@ numberOfRowsInComponent:(NSInteger)component {
 }
 
 - (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
-    if (toInterfaceOrientation==UIInterfaceOrientationPortrait||toInterfaceOrientation==UIInterfaceOrientationPortraitUpsideDown) {
-        self.answerLabel.textColor=[UIColor whiteColor];
-    } else {
-        self.answerLabel.textColor=[UIColor blackColor];
+    if (UIUserInterfaceIdiomPhone==UI_USER_INTERFACE_IDIOM()) {
+        if (toInterfaceOrientation==UIInterfaceOrientationPortrait||toInterfaceOrientation==UIInterfaceOrientationPortraitUpsideDown) {
+            self.answerLabel.textColor=[UIColor whiteColor];
+        } else {
+            self.answerLabel.textColor=[UIColor blackColor];
+        }
     }
 }
 
