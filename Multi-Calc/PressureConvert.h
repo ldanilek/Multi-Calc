@@ -18,6 +18,8 @@
     NumberValue centimetersOfMercury;
     NumberValue kilogramspersquaremeter;
     NumberValue pascals;
+    NumberValue milimetersOfMercury;
+    NumberValue kiloPascals;
 }
 @property (readonly, nonatomic) BOOL onlyOneInput;
 
