@@ -10,17 +10,15 @@
 #import "NSString+MathematicAnalyzation.h"
 
 @interface ProgramQuikCalc : UIViewController <UIPickerViewDelegate, UIPickerViewDataSource, UITextFieldDelegate, UIAlertViewDelegate>
-@property (retain, nonatomic) IBOutlet UIButton *backButton;
-@property (retain, nonatomic) IBOutlet UITextField *calculateExpression;
-@property (retain, nonatomic) IBOutlet UILabel *answerLabel;
-@property (retain, nonatomic) IBOutlet UIView *tapSensitiveView;
-
-@property (assign) UIViewController *delegate;
+@property (strong, nonatomic) IBOutlet UIButton *backButton;
+@property (strong, nonatomic) IBOutlet UITextField *calculateExpression;
+@property (strong, nonatomic) IBOutlet UILabel *answerLabel;
+@property (strong, nonatomic) IBOutlet UIView *tapSensitiveView;
 @property (weak) id <MathematicAnalyzationDelegate> calculateDelegate;
 
-@property (retain) NSArray *outputsAndInputsToUse;
+@property (strong, nonatomic) NSString *nameOfProgram;
 
-@property (retain) NSArray *orderedListOutputInputTitles;
+@property (retain) NSArray *outputsAndInputsToUse;
 
 @property (retain, nonatomic) IBOutlet UIPickerView *picker;
 

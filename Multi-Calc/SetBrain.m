@@ -24,7 +24,7 @@
         if (value.length) {
             double valueDouble = [value analyzeExpressionDelegate:self.delegate].value;
             if (valueDouble==NIL_VALUE) {
-                self.outputs=[NSArray arrayWithObjects:@"Invalid", @"Input", @"Try", @"Again", @"", @"", @"", nil];
+                self.outputs=[NSArray arrayWithObjects:@"Invalid", @"Input", @"Try", @"Again", nil];
                 return;
             }
             [mutableset addObject:[NSNumber numberWithDouble:valueDouble]];
@@ -125,7 +125,7 @@
 - (NSString *)formula
 {
     if (!formula){
-        formula = @"Input values in set, output set statistics: mean, range, mode, median, geometric mean, population standard of deviation, and sample standard of deviation. Mode calculates to be the lowest value of the highest frequency.\nCalculations:\nMean = sum/amount\nRange = Highest-Lowest\nMode is most common\nMedian is the middle or average of middles\nGeometric Mean is multiplied and taken the (amount) root\nPop standard of deviation is range of normalcy in entire population\nSample sandard of deviation is range of normalcy in sample of a population.";
+        formula = @"<p>Input values in set, output set statistics: mean, range, mode, median, geometric mean, population standard of deviation, and sample standard of deviation.</p><p>Mode calculates to be the lowest value of the highest frequency.</p><p>Calculations:<p><ul><li>Mean = sum/amount</li><li>Range = Highest-Lowest</li><li>Mode is the lowest value which has the highest frequency</li><li>Median is the middle or average of middles</li><li>Geometric Mean is multiplied and taken the (amount) root</li><li>Population standard of deviation is range of normalcy in entire population</li><li>Sample sandard of deviation is range of normalcy in sample of a population</li>";
     }
     return formula;
 }

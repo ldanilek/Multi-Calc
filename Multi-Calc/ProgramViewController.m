@@ -131,44 +131,11 @@
 
 @synthesize calculationDelegate = _calculationDelegate;
 
-- (NSArray *)outputsAndInputs {
-    NSMutableArray *array = [[NSMutableArray alloc] init];
-    if (!onlyInputs) {
-        for (UILabel *outputLabel in self.outputTitles) {
-            if (outputLabel.text) {
-                [array addObject:outputLabel.text];
-            }
-            
-        }
-    }
-    for (UITextField *inputLabel in self.inputs) {
-        if (inputLabel.placeholder!=@"") {
-            [array addObject:inputLabel.placeholder];
-        }
-        
-    }
-    return [array copy];
-}
-
-- (NSArray *)outputsAndInputValues {
-    NSMutableArray *array = [[NSMutableArray alloc] init];
-    if (!onlyInputs) {
-        for (UILabel *outputLabel in self.outputs) {
-            [array addObject:outputLabel.text];
-        }
-    }
-    for (UITextField *inputLabel in self.inputs) {
-        [array addObject:inputLabel.text];
-    }
-    return [array copy];
-}
-
 - (void)modifyQuikCalc:(ProgramQuikCalc *)calc
 {
     calc.view.backgroundColor=[UIColor colorWithRed:0 green:0 blue:0 alpha:.6];
-    calc.outputsAndInputsToUse=[self outputsAndInputValues];
-    calc.orderedListOutputInputTitles=[self outputsAndInputs];
-    calc.delegate=self;
+    calc.outputsAndInputsToUse=[self.programBrain quikComputingValues];
+    calc.nameOfProgram=self.programBrain.name;
     calc.calculateDelegate = self.programBrain.delegate;
 }
 
@@ -425,6 +392,7 @@
     NSString *fullString = [[@"<html><head><link rel=\"stylesheet\" type=\"text/css\" href=\"ProgramFormula.css\" /></head><body>" stringByAppendingString:html] stringByAppendingString:@"</body></html>"];
     NSString *basePath=[[NSBundle mainBundle] bundlePath];
     NSURL *baseURL = [NSURL fileURLWithPath:basePath];
+    self.formulaDisplay.backgroundColor=self.view.backgroundColor;
     [self.formulaDisplay loadHTMLString:fullString baseURL:baseURL];
 }
 
@@ -664,6 +632,7 @@
         }
     }
     self.scrollView.contentSize = CGSizeMake(rightMostPoint, lowestPoint);
+    self.viewToScroll.frame=CGRectMake(0, 0, rightMostPoint, lowestPoint);
 }
 
 - (NSArray *)outputTitles {
@@ -671,6 +640,7 @@
         NSMutableArray *array = [NSMutableArray arrayWithCapacity:self.programBrain.outputTitles.count];
         for (int n=0; n<self.programBrain.outputTitles.count; n++) {
             UILabel *outputTitle = [[UILabel alloc] init];
+            outputTitle.text=[self.programBrain.outputTitles objectAtIndex:n];
             [array addObject:outputTitle];
         }
         _outputTitles=[NSArray arrayWithArray:array];

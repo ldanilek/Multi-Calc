@@ -24,7 +24,7 @@
 - (NSString *)formula
 {
     if (!formula){
-        formula = @"ax+by+cz=d, ex+fy+gz=h, ix+jy+kz=l. A NaN means all solutions. -inf answer means no solution.";
+        formula = @"<p>ax+by+cz=d, ex+fy+gz=h, ix+jy+kz=l.</p><p>A NaN, -inf, or inf means all or no solutions.</p>";
     }
     return formula;
 }
@@ -79,20 +79,82 @@
     self.outputs=[NSArray arrayWithObjects:[NSString stringWithFormat:@"(%g)", self.x], [NSString stringWithFormat:@"(%g)", self.y], [NSString stringWithFormat:@"(%g)", self.z], nil];
 }
 
-@synthesize inputs, outputs;
-
-- (NSArray *)inputs
-{
-    if (!inputs){
-        inputs = [NSArray arrayWithObjects:@"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
+- (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait convert:(BOOL)convert {//ignore convert
+    
+    CGRect frame = CGRectZero;
+    unsigned int equation = floor(index/4);//equation (row)
+    unsigned int column = index%4;
+    unsigned int outputEquation = floor(index/3);
+    unsigned int outputColumn = index%3;
+    switch (type) {
+        case input:
+            if (iPad) {
+                frame.origin.y=5+equation*90;
+                frame.size.height=50;
+                frame.size.width=100;
+                frame.origin.x=5+column*210;
+            } else {
+                frame.origin.y=5+equation*40;
+                frame.origin.x=5+column*150;
+                frame.size.height=30;
+                frame.size.width=80;
+            }
+            return frame;
+            
+        case output:
+            if (iPad) {
+                frame.size.height=50;
+                frame.size.width=70;
+                frame.origin.y=5+outputEquation*90;
+                frame.origin.x=105+outputColumn*210;
+            } else {
+                frame.size.height=30;
+                frame.size.width=60;
+                frame.origin.y=5+outputEquation*40;
+                frame.origin.x=85+outputColumn*150;
+            }
+            return frame;
+            
+        case outputTitle:
+            
+            frame=[self frameForType:output index:index iPad:iPad orientationPortrait:portrait convert:convert];
+            //frame.origin.x+=frame.size.width;
+            return frame;
+            break;
+        
+        default:
+            return [super frameForType:type index:index iPad:iPad orientationPortrait:portrait convert:convert];
+            break;
     }
-    return inputs;
+}
+
+@synthesize outputs;
+@synthesize inputTitles;
+@synthesize outputTitles=_outputTitles;
+
+- (NSArray *)outputTitles {
+    if (!_outputTitles) {
+        _outputTitles=[NSArray arrayWithObjects:@"+", @"+", @"=", @"+", @"+", @"=", @"+", @"+", @"=", nil];
+    }
+    return _outputTitles;
+}
+
+- (NSArray *)inputTitles
+{
+    if (!inputTitles){
+        inputTitles= [NSArray arrayWithObjects:@"a", @"b", @"c", @"d", @"e", @"f", @"g", @"h", @"i", @"j", @"k", @"l", nil];
+    }
+    return inputTitles;
+}
+
+- (void)setOutputs:(NSArray *)newoutputs {
+    outputs=[[newoutputs arrayByAddingObjectsFromArray:newoutputs] arrayByAddingObjectsFromArray:newoutputs];
 }
 
 - (NSArray *)outputs
 {
     if (!outputs){
-        outputs = [NSArray arrayWithObjects:@"(x)", @"(y)", @"(z)", nil];
+        outputs = [NSArray arrayWithObjects:@"(x)", @"(y)", @"(z)", @"(x)", @"(y)", @"(z)", @"(x)", @"(y)", @"(z)", nil];
     }
     return outputs;
 }

@@ -78,13 +78,18 @@
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    if (section) {
+    BOOL storing= [self.display1.text hasSuffix:STORE];
+    if (section&&!storing) {
         return [_delegate constants].count;
     }
     return [_delegate variables].count;
 }
 
 - (int)numberOfSectionsInTableView:(UITableView *)tableView {
+    BOOL storing= [self.display1.text hasSuffix:STORE];
+    if (storing) {
+        return 1;
+    }
     return 2;
 }
 
@@ -104,7 +109,6 @@
     if (cell == nil) {
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:cellIdentifier];
     }
-
     NSDictionary *dict = [_delegate variables];
     if (indexPath.section) dict = [_delegate constants];
     NSArray *organized = [[dict allKeys] sortedArrayUsingSelector:@selector(localizedCaseInsensitiveCompare:)];
@@ -198,12 +202,13 @@
     return _brain;
 }
 
+- (IBAction)easterEgg:(id)sender {
+    [self addToDisplayCharacter:@"42"];
+}
+
 - (IBAction)digitPressed:(UIButton *)sender
 {
     NSString *digit = sender.titleLabel.text;
-    if ([digit isEqualToString:@""]||!digit) {
-        digit=@"42";
-    }
     [self addToDisplayCharacter:digit];
 }
 

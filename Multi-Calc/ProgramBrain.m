@@ -196,7 +196,6 @@
     AudioServicesPlayAlertSound(alertSound);
     AudioServicesDisposeSystemSoundID(alertSound);
 }
-
 @synthesize delegate=_delegate;
 @synthesize formula=_formula;
 @synthesize name=_name;
@@ -204,6 +203,31 @@
 @synthesize outputs=_outputs;
 @synthesize outputTitles=_outputTitles;
 @synthesize inputTitles=_inputTitles;
+
+- (BOOL)onlyOneInput {
+    return NO;
+}
+
+- (NSArray *)quikComputingValues {
+    NSMutableArray *mutableComputingValues = [[NSMutableArray alloc] initWithCapacity:self.inputs.count+self.outputs.count];
+    for (int outputIndex=0; outputIndex<self.outputs.count; outputIndex++) {
+        NSString *outputStringToAdd = [self.outputs objectAtIndex:outputIndex];
+        if (outputIndex<self.outputTitles.count) {
+            outputStringToAdd=[NSString stringWithFormat:@"%@: %@",[self.outputTitles objectAtIndex:outputIndex], outputStringToAdd];
+        }
+        [mutableComputingValues addObject:outputStringToAdd];
+    }
+    if (self.onlyOneInput) {
+        for (int inputIndex=0; inputIndex<self.inputs.count; inputIndex++) {
+            NSString *inputStringToAdd=[self.inputs objectAtIndex:inputIndex];
+            if (inputIndex<self.inputTitles.count) {
+                inputStringToAdd=[NSString stringWithFormat:@"%@: %@",[self.inputTitles objectAtIndex:inputIndex], inputStringToAdd];
+            }
+            [mutableComputingValues addObject:inputStringToAdd];
+        }
+    }
+    return [mutableComputingValues copy];
+}
 
 - (NSArray *)inputs {//override to provide default inputs
     if (!_inputs) {
@@ -237,6 +261,10 @@
 
 - (void)compute {
     //Must Override!
+}
+
+- (NSString *)description {
+    return [NSString stringWithFormat:@"Program Brain %@ (%@) with inputs %@ and outputs %@", self.name, self.formula, self.inputs, self.outputs];
 }
 
 #pragma mark - Computation methods

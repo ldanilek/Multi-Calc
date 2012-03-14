@@ -16,25 +16,28 @@
 
 @synthesize picker=_picker;
 
+- (NSArray *)values {
+    NSMutableArray *array = [[NSMutableArray alloc] init];
+    for (NSString *string in self.outputsAndInputsToUse) {
+        int index = [string rangeOfString:@": "].location;
+        
+        [array addObject:[string substringFromIndex:index+2]];
+    }
+    return [array copy];
+}
+
 - (IBAction)addToComputation:(id)sender {
-    NSString *toAdd = [self.outputsAndInputsToUse objectAtIndex:[_picker selectedRowInComponent:0]];
+    NSString *toAdd = [[self values] objectAtIndex:[_picker selectedRowInComponent:0]];
     _calculateExpression.text=[_calculateExpression.text stringByAppendingString:toAdd];
     [_calculateExpression becomeFirstResponder];
 }
 
 @synthesize outputsAndInputsToUse=_outputsAndInputsToUse;
 
-@synthesize orderedListOutputInputTitles=_orderedListOutputInputTitles;
-
 - (NSInteger)numberOfComponentsInPickerView:(UIPickerView *)pickerView
 {
     return 1;
 }
-/*
-- (NSArray *)orderedListOutputInputTitles {
-    return [[_outputsAndInputsToUse allKeys] sortedArrayUsingSelector:@selector(localizedCaseInsensitiveCompare:)];
-}*/
-
 
 - (NSInteger)pickerView:(UIPickerView *)pickerView
 numberOfRowsInComponent:(NSInteger)component {
@@ -49,9 +52,8 @@ numberOfRowsInComponent:(NSInteger)component {
              titleForRow:(NSInteger)row 
             forComponent:(NSInteger)component
 {
-    if ([pickerView isEqual:_picker]&&component==0) {
-        NSString *name = [[self orderedListOutputInputTitles] objectAtIndex:row];
-        return [name stringByAppendingFormat:@" %@", [self.outputsAndInputsToUse objectAtIndex:row]];
+    if ([pickerView isEqual:self.picker]&&component==0) {
+        return [self.outputsAndInputsToUse objectAtIndex:row];
     } else {
         return @"";
     }
@@ -63,36 +65,26 @@ numberOfRowsInComponent:(NSInteger)component {
 
 @synthesize backButton = _backButton;
 
-@synthesize delegate;
-
-- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
-{
-    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
-    if (self) {
-        // Custom initialization
-    }
-    return self;
-}
-
-- (void)didReceiveMemoryWarning
-{
-    // Releases the view if it doesn't have a superview.
-    [super didReceiveMemoryWarning];
-    
-    // Release any cached data, images, etc that aren't in use.
-}
-
 #pragma mark - View lifecycle
 
 - (void)viewWillDisappear:(BOOL)animated {
     self.view.backgroundColor=[UIColor colorWithRed:0 green:0 blue:0 alpha:.7];
 }
 
+@synthesize nameOfProgram=_nameOfProgram;
+
+- (NSString *)nameOfProgram {
+    if (!_nameOfProgram) {
+        return @"Program";
+    }
+    return _nameOfProgram;
+}
+
 - (void)viewWillAppear:(BOOL)animated
 {
     self.picker.delegate=self;
     self.picker.dataSource=self;
-    [self.backButton setTitle:[NSString stringWithFormat:@"Back to %@", self.delegate.title] forState:UIControlStateNormal];
+    [self.backButton setTitle:[NSString stringWithFormat:@"Back to %@", self.nameOfProgram] forState:UIControlStateNormal];
     self.view.backgroundColor=[UIColor colorWithRed:0 green:0 blue:0 alpha:.7];
 }
 
@@ -127,12 +119,11 @@ numberOfRowsInComponent:(NSInteger)component {
     _calculateExpression.returnKeyType=UIReturnKeyGo;
     _calculateExpression.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
     _calculateExpression.clearButtonMode=UITextFieldViewModeWhileEditing;
-    //[_calculateExpression becomeFirstResponder];
 }
 
-- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
+- (void)viewDidLayoutSubviews {
     if (UIUserInterfaceIdiomPhone==UI_USER_INTERFACE_IDIOM()) {
-        if (toInterfaceOrientation==UIInterfaceOrientationPortrait||toInterfaceOrientation==UIInterfaceOrientationPortraitUpsideDown) {
+        if (self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown) {
             self.answerLabel.textColor=[UIColor whiteColor];
         } else {
             self.answerLabel.textColor=[UIColor blackColor];
@@ -147,13 +138,6 @@ numberOfRowsInComponent:(NSInteger)component {
     _answerLabel.text=answerString;
     return YES;
 }
-
-- (void)viewDidLoad
-{
-    [super viewDidLoad];
-    // Do any additional setup after loading the view from its nib.
-}
-
 - (void)viewDidUnload
 {
     [self setPicker:nil];
@@ -170,19 +154,10 @@ numberOfRowsInComponent:(NSInteger)component {
 {
     // Return YES for supported orientations
     return YES;
-    return (interfaceOrientation == UIInterfaceOrientationPortrait)||(interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown);
-}
-
-- (void)dealloc {/*
-    [_picker release];
-    [_backButton release];
-    [_calculateExpression release];
-    [_answerLabel release];
-    [_tapSensitiveView release];
-    [super dealloc];*/
 }
 
 - (IBAction)backToProgram:(UIButton *)sender {
-    [self.delegate dismissModalViewControllerAnimated:YES];
+    [[self presentingViewController] dismissModalViewControllerAnimated:YES];
 }
+
 @end

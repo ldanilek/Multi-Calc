@@ -52,6 +52,7 @@ typedef enum{
 
 @property (weak) id <MathematicAnalyzationDelegate> delegate;
 - (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait convert:(BOOL)convert;
+
 - (void)vibrate;
 - (void)playSound;
 - (void)totalProcessCount:(int)processes;

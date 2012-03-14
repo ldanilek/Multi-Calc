@@ -56,20 +56,24 @@
     self.outputs=[NSArray arrayWithObjects:[NSString stringWithFormat:@"(%g)", self.x], [NSString stringWithFormat:@"(%g)", self.y], nil];
 }
 
-@synthesize inputs, outputs;
+@synthesize outputs;
 @synthesize inputTitles=_inputTitles;
 @synthesize outputTitles=_outputTitles;
 
+- (void)setOutputs:(NSArray *)newoutputs {
+    outputs=[newoutputs arrayByAddingObjectsFromArray:newoutputs];
+}
+
 - (NSArray *)inputTitles {
     if (!_inputTitles) {
-        _inputTitles=[NSArray arrayWithObjects:@"", @"", @"", @"", @"", @"", nil];
+        _inputTitles=[NSArray arrayWithObjects:@"a", @"b", @"c", @"d", @"e", @"f", nil];
     }
-return _inputTitles;
+    return _inputTitles;
 }
 
 - (NSArray *)outputTitles {
     if (!_outputTitles) {
-        _outputTitles=[NSArray arrayWithObject:@""];
+        _outputTitles=[NSArray arrayWithObjects:@"+", @"=", @"+", @"=", nil];
     }
     return _outputTitles;
 }

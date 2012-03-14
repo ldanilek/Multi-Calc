@@ -9,6 +9,7 @@
 #import "MathTests.h"
 #import "CalculatorMenu.h"
 #import "NSString+MathematicAnalyzation.h"
+#import "MonomialRootsBrain.h"
 
 #import "CosinesBrain.h"
 
@@ -31,6 +32,14 @@
     return [[CalculatorMenu alloc] init];
 }
 
+- (void)testMonomialRoots {
+    MonomialRootsBrain *rootsBrain = [[MonomialRootsBrain alloc] init];
+    rootsBrain.delegate=[self mockDelegate];
+    rootsBrain.inputs=[NSArray arrayWithObjects:@"-1", @"5", nil];
+    [rootsBrain compute];
+    
+}
+
 - (void)testExpressionAnalyzer {
     NumberValue answer=[@"5log(100)^sqrt(5^2-4^2)" analyzeExpressionDelegate:[self mockDelegate]];
     NSString *stringForAnswer=[NSString displayOfValue:answer delegate:nil];
@@ -50,5 +59,7 @@
     NSMutableArray *sas = [[NSMutableArray alloc] initWithObjects:@"5", @"6", @"2.60766", @"55.3311°", @"99.2689°", @"25.4°", @"6.43403", nil];
     STAssertEqualObjects(sas, cosineBrain.outputs,@"ASA");
 }
+
+
 
 @end

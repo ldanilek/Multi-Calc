@@ -20,7 +20,7 @@
 
 - (void)loadInputs {
     self.constant = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate];
-    self.exponent = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
+    self.exponent = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate].value;
 }
 
 + (NumberValue)r:(double)r cis:(double)theta {
@@ -36,19 +36,19 @@
 {
 	[self loadInputs];
     self.roots=nil;
-	if (!GoodValue(self.exponent)||!GoodValue(self.constant)) {
+	if ((!self.exponent)||!GoodValue(self.constant)) {
         self.outputs=[NSArray arrayWithObjects:@"Bad Input", nil];
         return;
     }
     //add programming stuff
-    double angleToProgress=(2*M_PI)/self.exponent.value;
+    double angleToProgress=(2*M_PI)/self.exponent;
     Vector vectorToConstantInArgandDiagram=VectorWithComponents(value(self.constant.value), value(self.constant.imaginaryPart), value(0));
     double constantAngle=[ProgramBrain directionOfVector:vectorToConstantInArgandDiagram].value;
     double constantRadius=[ProgramBrain magnitudeOfVector:vectorToConstantInArgandDiagram].value;
-    double radius=pow(constantRadius, 1/self.exponent.value);
-    double seedAngle=constantAngle/self.exponent.value;
+    double radius=pow(constantRadius, 1/self.exponent);
+    double seedAngle=constantAngle/self.exponent;
     double angle=seedAngle;
-    for (int n=0; n<self.exponent.value; n++) {
+    for (int n=0; n<self.exponent; n++) {
         self.roots=[self.roots arrayByAddingObject:[NSString displayOfValue:[self.class r:radius cis:angle] delegate:self.delegate]];
         angle+=angleToProgress;
     }

@@ -327,17 +327,10 @@ static BOOL nonBlankGoodCoordinate(ThreeD coord) {
 @property (nonatomic, strong, readonly) NSArray *outputTitles;
 @property (retain, nonatomic, readonly) NSString *formula;
 @property (retain, nonatomic, readonly) NSString *name;//Must be short (navigation controller)
+@property (retain, nonatomic, readonly) NSArray *quikComputingValues;
+@property (nonatomic, readonly) BOOL onlyOneInput;
 
 - (void)compute;
-
-
-@optional
-@property (readonly, nonatomic) BOOL onlyOneInput;//only in convert
-@property (retain, nonatomic) UIView *customView;
-- (NSArray *)inputBoxes;
-- (NSArray *)outputBoxes;
-- (NSArray *)inputTitleBoxes;
-- (NSArray *)outputTitleBoxes;
 
 @end
 

@@ -37,6 +37,7 @@
 - (ConwayBrain *)brain {
     if (!_brain) {
         _brain=[[ConwayBrain alloc] initWithWidth:self.width height:self.height];
+        _brain.wrap=self.wraps;
     }
     return _brain;
 }

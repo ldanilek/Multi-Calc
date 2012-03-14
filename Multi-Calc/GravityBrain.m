@@ -84,7 +84,7 @@
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
-
+@synthesize inputs=_inputs;
 - (NSArray *)inputTitles
 {
     if (!_inputTitles){
@@ -92,7 +92,12 @@
     }
     return _inputTitles;
 }
-
+- (NSArray *)inputs {
+    if (!_inputs) {
+        _inputs=[NSArray arrayWithObjects:@"", @"90°", @"0", @"", @"", @"(0,0)", @"32", nil];
+    }
+    return _inputs;
+}
 - (NSArray *)outputTitles
 {
     if (!_outputTitles){
