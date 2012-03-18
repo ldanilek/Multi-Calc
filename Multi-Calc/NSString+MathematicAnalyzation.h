@@ -19,6 +19,7 @@
 
 @interface NSString (MathematicAnalyzation)
 
+- (NSString *)pad;
 - (Vector)analyzeVectorDelegate:(id <MathematicAnalyzationDelegate>)delegate;
 - (double)analyzeFunctionRadians:(BOOL)radians;
 - (double)maybeAnalyzeFunctionRadians:(BOOL)radians;

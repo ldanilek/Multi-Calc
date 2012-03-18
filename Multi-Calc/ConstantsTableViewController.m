@@ -10,7 +10,6 @@
 
 @implementation ConstantsTableViewController
 
-
 - (id)initWithStyle:(UITableViewStyle)style
 {
     self = [super initWithStyle:style];
@@ -33,56 +32,7 @@
 
 #pragma mark - View lifecycle
 
-- (void)viewDidLoad
-{
-    if ([self.delegate isKindOfClass:[ConstantsTableViewController class]]) {
-        self.title=@"Secrets";
-    } else {
-        self.title = @"Constants";
-    }
-    UIBarButtonItem *button = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self.delegate action:@selector(dismissModalViewControllerAnimated:)];
-    self.navigationItem.leftBarButtonItem = button;
-    //[button release];
-    
-    self.navigationController.navigationBar.barStyle=UIBarStyleBlack;
-    
-    [super viewDidLoad];
-
-    // Uncomment the following line to preserve selection between presentations.
-    // self.clearsSelectionOnViewWillAppear = NO;
- 
-    // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
-    // self.navigationItem.rightBarButtonItem = self.editButtonItem;
-}
-
-- (void)viewDidUnload
-{
-    [super viewDidUnload];
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
-}
-
-- (void)viewWillAppear:(BOOL)animated
-{
-    [super viewWillAppear:animated];
-}
-
-- (void)viewDidAppear:(BOOL)animated
-{
-    [super viewDidAppear:animated];
-}
-
-- (void)viewWillDisappear:(BOOL)animated
-{
-    [super viewWillDisappear:animated];
-}
-
 @synthesize constants;
-
-- (void)viewDidDisappear:(BOOL)animated
-{
-    [super viewDidDisappear:animated];
-}
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
 {
@@ -188,6 +138,14 @@
 }
 */
 
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
+    if ([segue.identifier equals:@"Secrets"]) {
+        ConstantsTableViewController *hiddenConstants = segue.destinationViewController;
+        hiddenConstants.constants = [self.delegate.delegate hiddenConstants];
+        hiddenConstants.delegate=self.delegate;
+    }
+}
+
 #pragma mark - Table view delegate
 
 @synthesize password;
@@ -201,12 +159,7 @@
         BOOL alreadyStarted = startedPasswordCorrectly;
         if (alreadyStarted) {
             if (second==tappedOn) {
-                ConstantsTableViewController *hiddenConstantsvc = [[ConstantsTableViewController alloc] init];
-                hiddenConstantsvc.constants = [self.delegate.delegate hiddenConstants];
-                hiddenConstantsvc.modalTransitionStyle=UIModalTransitionStyleCrossDissolve;
-                hiddenConstantsvc.delegate=self.delegate;
-                UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:hiddenConstantsvc];
-                [self presentModalViewController:nav animated:YES];
+                [self performSegueWithIdentifier:@"Secrets" sender:[tableView cellForRowAtIndexPath:indexPath]];
                 startedPasswordCorrectly=NO;
             } else {
                 startedPasswordCorrectly=NO;
@@ -217,41 +170,10 @@
             }
         }
     } else if (self.password.count==1) {
-        //int second = [[self.password objectAtIndex:1] intValue];
-        //BOOL alreadyStarted = startedPasswordCorrectly;
-        /*if (alreadyStarted) {
-            if (second==tappedOn) {
-                ConstantsTableViewController *hiddenConstantsvc = [[ConstantsTableViewController alloc] init];
-                hiddenConstantsvc.constants = [[(CalculatorAppDelegate *)[[UIApplication sharedApplication]delegate] mainMenu] hiddenConstants];
-                hiddenConstantsvc.modalTransitionStyle=UIModalTransitionStyleCrossDissolve;
-                hiddenConstantsvc.delegate=self;
-                UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:hiddenConstantsvc];
-                [self presentModalViewController:[nav autorelease] animated:YES];
-                startedPasswordCorrectly=NO;
-            } else {
-                startedPasswordCorrectly=NO;
-            }
-        } else {*/
-            if (first==tappedOn) {
-                ConstantsTableViewController *hiddenConstantsvc = [[ConstantsTableViewController alloc] init];
-                hiddenConstantsvc.constants = [self.delegate.delegate hiddenConstants];
-                hiddenConstantsvc.modalTransitionStyle=UIModalTransitionStyleCrossDissolve;
-                hiddenConstantsvc.delegate=self.delegate;
-                UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:hiddenConstantsvc];
-                [self presentModalViewController:nav animated:YES];
-                //startedPasswordCorrectly=NO;
-            }
-        //}
+        if (first==tappedOn) {
+            [self performSegueWithIdentifier:@"Secrets" sender:[tableView cellForRowAtIndexPath:indexPath]];
+        }
     }
-    
-    // Navigation logic may go here. Create and push another view controller.
-    /*
-     <#DetailViewController#> *detailViewController = [[<#DetailViewController#> alloc] initWithNibName:@"<#Nib name#>" bundle:nil];
-     // ...
-     // Pass the selected object to the new view controller.
-     [self.navigationController pushViewController:detailViewController animated:YES];
-     [detailViewController release];
-     */
 }
 
 @end

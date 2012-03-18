@@ -74,12 +74,6 @@
 
 - (void)viewDidLoad
 {
-    
-    
-    
-    UIBarButtonItem *backButton = [[UIBarButtonItem alloc] initWithTitle:@"Back" style:UIBarButtonItemStyleBordered target:self.delegate action:@selector(dismissModalViewControllerAnimated:)];
-    self.navigationItem.leftBarButtonItem = backButton;
-    //[backButton release];
     if (!self.viewControllers) {
         NSMutableArray *controllers = [[NSMutableArray alloc] init];
         for (unsigned i = 0; i < NUMBER_PAGES; i++)

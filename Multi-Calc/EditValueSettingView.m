@@ -11,75 +11,30 @@
 
 @implementation EditValueSettingView
 
-- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
-{
-    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
-    if (self) {
-        
-        // Custom initialization
-    }
-    return self;
-}
-
-- (BOOL)textFieldShouldBeginEditing:(UITextField *)textField
-{
-    textField.keyboardType = UIKeyboardTypeNumbersAndPunctuation;//UIKeyboardTypeDecimalPad;
-    return YES;
-}
-
 @synthesize changing;
 @synthesize edittingIndexPath;
-@synthesize delegate;
-
-- (void)didReceiveMemoryWarning
-{
-    // Releases the view if it doesn't have a superview.
-    [super didReceiveMemoryWarning];
-    
-    // Release any cached data, images, etc that aren't in use.
-}
+@synthesize delegate=_delegate;
+@synthesize settingTitle=_settingTitle;
 
 #pragma mark - View lifecycle
 
-@synthesize field;
+@synthesize field=_field;
+@synthesize label=_label;
 
 @synthesize calculateDelegate;
 
-// Implement viewDidLoad to do additional setup after loading the view, typically from a nib.
 - (void)viewDidLoad
 {
-    self.view.backgroundColor = [UIColor blueColor];
-    UIBarButtonItem *doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(done)];
-    self.navigationItem.rightBarButtonItem = doneButton;
-    //[doneButton release];
-    double multiplier = 1;
-    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
-        multiplier=2.5;
-    }
-    field=[[UITextField alloc] initWithFrame:CGRectMake(25, 40, 275*multiplier, 30)];
-    field.autoresizingMask=UIViewAutoresizingFlexibleWidth;
-    field.delegate=self;
-    field.backgroundColor=[UIColor whiteColor];
-    field.clearButtonMode=UITextFieldViewModeWhileEditing;
-    //UITextField
-    //field.rightViewMode=UITextFieldViewModeWhileEditing;
-    field.borderStyle=UITextBorderStyleBezel;
     self.field.text = [NSString stringWithFormat:@"%g", self.changing];
-    [self.view addSubview:field];
+    self.label.text=self.settingTitle;
     [super viewDidLoad];
 }
 
-- (void)done {
-    double value = [field.text analyzeExpressionDelegate:self.calculateDelegate].value;
+- (BOOL)textFieldShouldReturn:(UITextField *)textField {
+    double value = [self.field.text analyzeExpressionDelegate:self.calculateDelegate].value;
+    [textField resignFirstResponder];
     [self.delegate returnedWithValue:value forIndexPath:self.edittingIndexPath];
-}
-
-- (void)viewDidUnload
-{
-    //[field release];
-    [super viewDidUnload];
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
+    return YES;
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation

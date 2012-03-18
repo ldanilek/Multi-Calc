@@ -23,7 +23,7 @@
 - (NSString *)formula
 {
     if (!formula){
-        formula = @"C=(F-32)/1.8=273.15+K\nK=R/1.8";
+        formula = @"<p>C=(F-32)/1.8=273.15+K</p><p>K=R/1.8</p><ul><li>Fahrenheit is the unit of measure used in the Imperical system where water's freezing and boiling points are at 32˚ and 212˚, respectively</li><li>Celsius is the common temperature unit for the rest of the world, because it conveniently has water's freezing and boiling points at 0˚ and 100˚, respectively</li><li>Kelvin is the scientific unit of temperature. One degree change in Kelvin is the same as one degree change in Celsius, but the scale starts with 0K at absolute zero, a very important scientific value.</li><li>Rankine is an obscure unit of measure for English and American scientists, because it starts with 0 degrees Rankine as absolute zero but has one degree of change equal to one degree of change in the Fahrenheit scale.</li></ul>";
     }
     return formula;
 }

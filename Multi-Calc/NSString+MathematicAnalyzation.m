@@ -10,6 +10,17 @@
 
 @implementation NSString (MathematicAnalyzation)
 
+- (NSString *)pad {
+    NSString *padded = [NSString stringWithString:self];
+    while ([padded occurancesOfString:@"("]>[padded occurancesOfString:@")"]) {
+        padded=[padded stringByAppendingString:@")"];
+    }
+    while ([padded occurancesOfString:@")"]>[padded occurancesOfString:@"("]) {
+        padded=[@"(" stringByAppendingString:padded];
+    }
+    return padded;
+}
+
 #pragma mark Analyze Expression
 
 #define PLUS @";;;;;"

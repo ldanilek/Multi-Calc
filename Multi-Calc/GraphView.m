@@ -8,7 +8,6 @@
 
 #import "GraphView.h"
 #import "ProgramBrain.h"
-//!experimenting not in scrollview, loading all pixel values
 
 @interface GraphView()
 
@@ -18,16 +17,23 @@
 
 @implementation GraphView
 
-@synthesize loadXStep=_loadXStep;
-@synthesize loadXMax=_loadXMax;
-@synthesize loadXMin =_loadXMin;
+@synthesize equations=_equations;
+
+- (void)setEquations:(NSArray *)equations {
+    NSMutableArray *equationsWhichAreEquations = [NSMutableArray arrayWithCapacity:equations.count];
+    for (id mayBeEquation in equations) {
+        if ([mayBeEquation isKindOfClass:[Equation class]]) {
+            [equationsWhichAreEquations addObject:mayBeEquation];
+        }
+    }
+    _equations = [equationsWhichAreEquations copy];
+}
 
 @synthesize xMin=_xMin;//in graph units
 @synthesize xMax=_xMax;
 @synthesize yMax=_yMax;
 @synthesize yMin=_yMin;
 @synthesize xStep=_xStep;
-@synthesize preloadFunction=_preloadFunction;
 
 @synthesize graphOrigin=_graphOrigin;
 @synthesize scale=_scale;
@@ -111,28 +117,12 @@
     return self;
 }
 
-
-
-
 @synthesize tMax=_tMax, tMin=_tMin, tStep=_tStep;
 
 @synthesize thetaMax=_thetaMax, thetaMin=_thetaMin, thetaStep=_thetaStep;
 
 
-@synthesize delegate=_delegate;
-@synthesize polar=_polar;
-
-- (id)initWithFrame:(CGRect)frame///Not Called!
-{
-    self = [super initWithFrame:frame];
-    if (self) {
-        // Initialization code
-        
-    }
-    return self;
-}
-
-
+@synthesize brain=_brain;
 
 - (void)recalcDrawingValues{
     _conversionFactorGraphUnitsXPerBoundUnit= (10/_scale) / self.bounds.size.width;
@@ -192,10 +182,10 @@
     CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:_xMax], [self yInBoundsFromGraphY:0]);
     CGContextMoveToPoint(context, [self xInBoundsFromGraphX:0], [self yInBoundsFromGraphY:_yMin]);
     CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:0], [self yInBoundsFromGraphY:_yMax]);
-    if ([_delegate.delegate valueForSettingTitle:@"Tick Marks"]) {
-        double yincrement = [_delegate.delegate valueForSettingTitle:@"Y Tick Mark Increments"];
-        double xincrement = [_delegate.delegate valueForSettingTitle:@"X Tick Mark Increments"];
-        double tickPixels = [_delegate.delegate valueForSettingTitle:@"Line Thickness"]*1.5;
+    if ([_brain.delegate valueForSettingTitle:@"Tick Marks"]) {
+        double yincrement = [_brain.delegate valueForSettingTitle:@"Y Tick Mark Increments"];
+        double xincrement = [_brain.delegate valueForSettingTitle:@"X Tick Mark Increments"];
+        double tickPixels = [_brain.delegate valueForSettingTitle:@"Line Thickness"]*1.5;
         NSMutableArray *yTicks = [NSMutableArray arrayWithObjects:[NSNumber numberWithDouble:0], nil];
         for (double n=yincrement; n<=self.yMax; n+=yincrement) {
             [yTicks addObject:[NSNumber numberWithDouble:n]];
@@ -225,13 +215,11 @@
     UIGraphicsPopContext();
 }
 
-@synthesize parametric=_parametric;
-
 - (void)drawPolar:(int)polar inContext:(CGContextRef)context {
     UIGraphicsPushContext(context);
     CGContextBeginPath(context);
     
-    NSArray *rvalues=[self.delegate functionValues:polar];
+    NSArray *rvalues=[self.brain functionValues:polar];
     NSMutableArray *thetaValues = [NSMutableArray array];
     double n=self.thetaMin;
     for (int anumber=0; anumber<rvalues.count; anumber++) {
@@ -287,126 +275,84 @@
     UIGraphicsPopContext();
 }
 
-- (void)drawParametric:(int)parametric inContext:(CGContextRef)context {
+- (void)drawPolar:(Function)polar inContext:(CGContextRef)context {
     UIGraphicsPushContext(context);
     CGContextBeginPath(context);
     
-    NSArray *xvalues=[self.delegate functionValues:parametric];
-    NSArray *yvalues=[self.delegate functionValues:parametric+1];
-    if (xvalues.count&&yvalues.count) {
-        double xValue = [[xvalues objectAtIndex:0] doubleValue];
-        double yValue = [[yvalues objectAtIndex:0] doubleValue];
-        CGContextMoveToPoint(context, [self xInBoundsFromGraphX:xValue], [self yInBoundsFromGraphY:yValue]);
-        int index = 0;
-        //maxIndex = (xMax-xMin)/xStep;
-        for (NSNumber *numberXValue in xvalues) {
-            double previousYValue=yValue;
-            double previousXValue=xValue;
-            yValue=[[yvalues objectAtIndex:index] doubleValue];
-            xValue=[numberXValue doubleValue];
-            float toMoveToX = [self xInBoundsFromGraphX:xValue];
-            float toMoveToY = [self yInBoundsFromGraphY:yValue];
-            if ((previousYValue != NIL_VALUE) && (yValue != NIL_VALUE) && (previousXValue!=NIL_VALUE)&&(xValue!=NIL_VALUE)){
-                BOOL shouldY = ((_yMin<yValue)&&(yValue<_yMax))||((_yMin<previousYValue)&&(previousYValue<_yMax));
-                BOOL shouldX = ((_xMin<xValue)&&(xValue<_xMax))||((_xMin<previousXValue)&&(previousXValue<_xMax));
-                if (shouldX&&shouldY) {
-                    CGContextAddLineToPoint(context, toMoveToX, toMoveToY);
-                    //NSLog(@"Plot (%g, %g)", xValue, yValue);
-                }
-                else {
-                    CGContextMoveToPoint(context, toMoveToX, toMoveToY);
-                }
-            } else {
-                CGContextMoveToPoint(context, toMoveToX, toMoveToY);
-            }
-            index++;
-        }
-    }
+    
     
     CGContextStrokePath(context);
     UIGraphicsPopContext();
 }
 
-- (void)drawPreloadedFunction:(int)function inContext:(CGContextRef)context {
+- (void)drawFunction:(Function)function inContext:(CGContextRef)context {
     UIGraphicsPushContext(context);
     CGContextBeginPath(context);
     
-    BOOL(^shouldDraw)(double, double) = ^(double y, double previousY) {
-        BOOL notNil = (previousY !=NIL_VALUE)&&(y != NIL_VALUE);//draw is yes if not nil
-        BOOL yInBounds=(_yMin<y)&&(y<_yMax);
-        BOOL previousInBounds=(_yMin<previousY)&&(previousY<_yMax);
-        BOOL partInBounds = yInBounds||previousInBounds;
-        BOOL draw = notNil&&partInBounds;
-        return draw;
-    };
-    
-    NSDictionary *values = [self.delegate functionValues:function];
-    if (values.count) {
-        double y = 0;
-        CGContextMoveToPoint(context, [self xInBoundsFromGraphX:_loadXMin], [self yInBoundsFromGraphY:[[values objectForKey:[NSNumber numberWithDouble:_loadXMin]] doubleValue]]);
-        for (double x=_loadXMin; x<=_loadXMax; x+=_loadXStep) {
-            double previousY = y;
-            NSNumber *xNumber = [NSNumber numberWithDouble:x];
-            y = [[values objectForKey:xNumber] doubleValue];
-            double boundsX = [self xInBoundsFromGraphX:x];
-            double boundsY = [self yInBoundsFromGraphY:y];
-            if (shouldDraw(y, previousY)) {
-                CGContextAddLineToPoint(context, boundsX, boundsY);
-            } else {
-                CGContextMoveToPoint(context, boundsX, boundsY);
-            }
-        }
-    }
-    
-    CGContextStrokePath(context);
-    UIGraphicsPopContext();
-}
-
-- (void)drawFunction:(int)function inContext:(CGContextRef)context//only called for polar and function
-{
-    if (_polar) {
-        [self drawPolar:function inContext:context];
-        return;
-    }
-    if (_preloadFunction) {
-        [self drawPreloadedFunction:function inContext:context];
-        return;
-    }
-    
-    UIGraphicsPushContext(context);
-    CGContextBeginPath(context);
-    
-    double yValue = 0;
-    CGContextMoveToPoint(context, [self xInBoundsFromGraphX:_xMin], [self yInBoundsFromGraphY:yValue]);
-    for (double x=_xMin; x<=(_xMax+_xStep); x+=_xStep) {
-        double previousYValue=yValue;
-        yValue=[_delegate function:function forX:x];//[yValueNumber doubleValue];
-        if ((previousYValue != NIL_VALUE) && (yValue != NIL_VALUE)){
-            CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:x],[self yInBoundsFromGraphY:yValue]);
+    double previousY = function(_xMin);
+    CGContextMoveToPoint(context, [self xInBoundsFromGraphX:_xMin], [self yInBoundsFromGraphY:previousY]);
+    for (double x=_xMin; x<=_xMax; x+=_xStep) {
+        double y=function(x);
+        if (previousY==NIL_VALUE||y==NIL_VALUE) {
+            CGContextMoveToPoint(context, [self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y]);
         } else {
-            CGContextMoveToPoint(context, [self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:yValue]);
+            CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y]);
         }
+        previousY=y;
     }
     
     CGContextStrokePath(context);
     UIGraphicsPopContext();
 }
 
+- (void)drawParametricX:(Function)xFunction Y:(Function)yFunction inContext:(CGContextRef)context {
+    UIGraphicsPushContext(context);
+    CGContextBeginPath(context);
+    
+    double previousX = xFunction(_tMin);
+    double previousY = yFunction(_tMin);
+    CGContextMoveToPoint(context, [self xInBoundsFromGraphX:previousX], [self yInBoundsFromGraphY:previousY]);
+    for (int t=_tMin; t<=_tMax; t+=_tStep) {
+        double x=xFunction(t);
+        double y=yFunction(t);
+        BOOL badPoint=(x==NIL_VALUE)||(previousX==NIL_VALUE)||(y==NIL_VALUE)||(previousY==NIL_VALUE);
+        if (badPoint) {
+            CGContextMoveToPoint(context, [self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y]);
+        } else {
+            CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y]);
+        }
+        previousX=x;
+        previousY=y;
+    }
+    
+    CGContextStrokePath(context);
+    UIGraphicsPopContext();
+}
 
+- (void)drawEquation:(Equation *)equation inContext:(CGContextRef)context//only called for polar and function
+{
+    if (equation.type==EquationTypeFunction) {
+        [self drawFunction:(Function)[self.brain functionForEquation:equation] inContext:context];
+    } else if (equation.type==EquationTypeParametric) {
+        [self drawParametricX:[[self.brain functionsForParametric:equation] objectAtIndex:0] Y:[[self.brain functionsForParametric:equation] lastObject] inContext:context];
+    } else if (equation.type==EquationTypePolar) {
+        [self drawPolar:[self.brain functionForEquation:equation] inContext:context];
+    }
+}
 
 // Only override drawRect: if you perform custom drawing.
 // An empty implementation adversely affects performance during animation.
 - (void)drawRect:(CGRect)rect
 {
     if (_scale==.543212345||!_scale) {
-        _scale=[self.delegate.delegate valueForSettingTitle:@"Scale"];
+        _scale=[self.brain.delegate valueForSettingTitle:@"Scale"];
         [self recalcDrawingValues];
     }
     CGContextRef context = UIGraphicsGetCurrentContext();
-    double width = [_delegate.delegate valueForSettingTitle:@"Line Thickness"];
+    double width = [_brain.delegate valueForSettingTitle:@"Line Thickness"];
     CGContextSetLineWidth(context, width);
     [[UIColor blackColor] setStroke];
-    if ([_delegate.delegate valueForSettingTitle:@"Axes"]==YES) [self drawAxesInContext:context];
+    if ([_brain.delegate valueForSettingTitle:@"Axes"]==YES) [self drawAxesInContext:context];
     
     if (!self.parametric) {
         [[UIColor blueColor] setStroke];

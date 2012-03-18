@@ -342,14 +342,6 @@ static BOOL nonBlankGoodCoordinate(ThreeD coord) {
 
 @end
 
-typedef enum {
-    GraphingCalculatorTypeDefault,
-    GraphingCalculatorTypeYEquals,
-    GraphingCalculatorTypeGraph,
-    GraphingCalculatorTypeList,
-    GraphingCalculatorTypeTable
-} GraphingCalculatorType;
-
 @protocol MenuProtocol <NSObject>
 
 - (NumberValue)variable:(NSString *)variable;
@@ -363,15 +355,10 @@ typedef enum {
 - (void)playSound;
 - (void)dismissModalViewControllerAnimated:(BOOL)animated;
 
-
 @end
 
-@protocol GrapherProtocol <NSObject>
-
-@property (nonatomic) GraphingCalculatorType type;
-
-@end
 @protocol MathematicAnalyzationDelegate;
+
 @protocol GraphEquationsDelegate <NSObject>
 
 - (double)function:(int)function forX:(double)x;
@@ -385,7 +372,7 @@ typedef enum {
 
 @end
 
-@protocol CalculatorViewControllerDelegateProtocol <NSObject>
+@protocol CalculatorViewControllerDelegateProtocol <MathematicAnalyzationDelegate>
 
 - (double)valueForSettingTitle:(NSString *)settingTitle;
 - (void)setVariable:(NSString *)variable toValue:(NumberValue)value;
@@ -395,6 +382,7 @@ typedef enum {
 - (NSDictionary *)hiddenConstants;
 - (void)playSound;
 - (void)playGoodSound;
+- (NSArray *)equationsForTitle:(NSString *)title;
 
 @end
 
@@ -455,16 +443,7 @@ typedef enum {
 
 @end
 
-
 @protocol MultiCalcProtocol <NSObject>
-
-
-
-@end
-
-@protocol CalculatorViewControllerDelegate <NSObject>
-
-- (void)sendMessage:(NSArray *)message;
 
 @end
 
@@ -472,8 +451,14 @@ typedef enum {
 
 - (void)sendMessage:(NSString *)message;
 
-@property (weak) UIViewController  <CalculatorViewControllerDelegate> *currentViewController;
+@property (weak) UIViewController *currentViewController;
 
 - (void)helpViewController:(UIViewController *)controller;
+
+@end
+
+@protocol GrapherProtocol <NSObject>
+
+@property (nonatomic, weak) UIViewController <CalculatorViewControllerDelegateProtocol> * delegate;
 
 @end

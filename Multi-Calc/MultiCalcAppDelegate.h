@@ -9,14 +9,10 @@
 #import <UIKit/UIKit.h>
 #import "CalculatorMenu.h"
 
-
-
-
-
 @interface MultiCalcAppDelegate : UIResponder <UIApplicationDelegate> {
     
 }
-@property (weak) UIViewController  <CalculatorViewControllerDelegate> *currentViewController;
+@property (weak) UIViewController *currentViewController;
 
 //@property (retain) CalculatorMenu *mainMenu;
 //@property (nonatomic, retain) IBOutlet UIWindow *window;

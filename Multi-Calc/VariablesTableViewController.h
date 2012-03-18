@@ -23,6 +23,7 @@
 
 @interface VariablesTableViewController : UITableViewController <EditVariableDelegateProtocol>
 
+- (IBAction)backToMenu:(id)sender;
 - (IBAction)constantViewControllerAdd;
 @property (assign) id <WorksWithVariables> delegate;
 @property (retain) NSDictionary *variableDictionary;

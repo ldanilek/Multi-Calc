@@ -12,7 +12,6 @@
 
 @implementation VariablesTableViewController
 
-
 - (void)editVariableController:(EditVariablesController *)evc changedVariable:(NSString *)variable toVariable:(NSString *)newVariable andValue:(NumberValue)value toValue:(NumberValue)newValue
 {
     [self.delegate deleteVariable:variable];
@@ -22,7 +21,7 @@
     [mutable setObject:[NSString displayOfValue:newValue delegate:self.delegate] forKey:newVariable];
     self.variableDictionary=[[NSDictionary alloc] initWithDictionary:mutable];
     [self.tableView reloadData];
-    [self.navigationController popToRootViewControllerAnimated:YES];
+    [self dismissModalViewControllerAnimated:YES];
 }
 
 - (id)initWithVariables:(NSDictionary *)variables
@@ -62,37 +61,13 @@
     [self presentModalViewController:navcon animated:YES];
 }
 
+- (IBAction)backToMenu:(id)sender {
+    [self.delegate dismissModalViewControllerAnimated:YES];
+}
+
 - (void)viewDidLoad
 {
-    UIBarButtonItem *button = [[UIBarButtonItem alloc] initWithTitle:@"Menu" style:UIBarButtonItemStyleDone target:self.delegate action:@selector(dismissModalViewControllerAnimated:)];
-    self.navigationItem.leftBarButtonItem = button;
-    //[button release];
     [super viewDidLoad];
-    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPhone) {
-        /*
-        UIButton *constants = [UIButton buttonWithType:UIButtonTypeRoundedRect];
-        constants.frame = CGRectMake(200, 430, 100, 40);
-        [constants setTitle:@"Constants" forState:UIControlStateNormal];
-        constants.titleLabel.font = [UIFont fontWithName:@"Marker Felt" size:24];
-        [constants addTarget:self action:@selector(constantViewControllerAdd) forControlEvents:UIControlEventTouchUpInside];
-        [self.navigationController.view addSubview:constants];
-         */
-        UIBarButtonItem *constants = [[UIBarButtonItem alloc] initWithTitle:@"Constants" style:UIBarButtonItemStyleBordered target:self action:@selector(constantViewControllerAdd)];
-        UIBarButtonItem *space = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil];
-        self.navigationController.toolbarHidden=NO;
-        self.toolbarItems=[NSArray arrayWithObjects:space, constants, nil];
-        self.navigationController.toolbar.barStyle=UIBarStyleBlackOpaque;
-    }
-    
-    
-    self.navigationController.navigationBar.barStyle=UIBarStyleBlack;
-
-    // Uncomment the following line to preserve selection between presentations.
-    // self.clearsSelectionOnViewWillAppear = NO;
- 
-    // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
-    self.title=@"Variables";
-    self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAdd target:self action:@selector(newVariable)];
 }
 
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
@@ -103,10 +78,21 @@
         constants.password=[self.delegate password];
         constants.constants = [self.delegate constants];
         [constants.tableView reloadData];
+    } else if ([segue.identifier equals:@"New Variable"]) {
+        EditVariablesController *editVC = segue.destinationViewController;
+        editVC.delegate = self;
+        editVC.oldVariable=@"";
+        editVC.oldValue=value(0);
+    } else if ([segue.identifier equals:@"Edit Variable"]) {
+        EditVariablesController *editVC = segue.destinationViewController;
+        editVC.delegate = self;
+        NSIndexPath *indexPath = [self.tableView indexPathForCell:sender];
+        editVC.oldVariable=[[self variablesOrdered] objectAtIndex:indexPath.row];
+        editVC.oldValue=[[self.variableDictionary objectForKey:editVC.oldVariable] analyzeExpressionDelegate:self.delegate];
     }
 }
 
-- (void)newVariable
+- (IBAction)newVariable
 {
     EditVariablesController *editVC = [[EditVariablesController alloc] init];
     editVC.delegate = self;
@@ -225,8 +211,6 @@
         [mutableVariables removeObjectForKey:toDelete];
         NSDictionary *newVariables = [[NSDictionary alloc] initWithDictionary:mutableVariables];
         self.variableDictionary = [[NSDictionary alloc] initWithDictionary:newVariables];
-        //[mutableVariables release];
-        //[newVariables release];
         // Delete the row from the data source
         [tableView deleteRowsAtIndexPaths:[NSArray arrayWithObject:indexPath] withRowAnimation:UITableViewRowAnimationFade];
     }   
@@ -251,25 +235,8 @@
     return YES;
 }
 */
-
-#pragma mark - Table view delegate
-
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
-{
-    
-    // Navigation logic may go here. Create and push another view controller.
-    /*
-     <#DetailViewController#> *detailViewController = [[<#DetailViewController#> alloc] initWithNibName:@"<#Nib name#>" bundle:nil];
-     // ...
-     // Pass the selected object to the new view controller.
-     [self.navigationController pushViewController:detailViewController animated:YES];
-     [detailViewController release];
-     */
-    EditVariablesController *editVC = [[EditVariablesController alloc] init];
-    editVC.delegate = self;
-    editVC.oldVariable=[[self variablesOrdered] objectAtIndex:indexPath.row];
-    editVC.oldValue=[[self.variableDictionary objectForKey:editVC.oldVariable] analyzeExpressionDelegate:self.delegate];
-    [self.navigationController pushViewController:editVC animated:YES];
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    [self performSegueWithIdentifier:@"Edit Variable" sender:[tableView cellForRowAtIndexPath:indexPath]];
 }
 
 @end

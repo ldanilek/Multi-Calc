@@ -17,5 +17,6 @@
 //@property (strong, nonatomic) UIBarButtonItem *splitViewBarButtonItem;
 @property (retain) NSDictionary *settingNames;//dictionary with keys section names and objects arrays of row names
 @property (assign) id <MathematicAnalyzationDelegate> delegate;
+- (IBAction)done;
 
 @end

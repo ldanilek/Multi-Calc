@@ -11,7 +11,6 @@
 #import "BasicViewController.h"
 #import "ScientificCalcController.h"
 #import "VariablesTableViewController.h"
-#import "LifeView.h"
 #import "MultiCalcProtocol.h"
 #import "WebViewController.h"
 #import "NSString+ConvenienceString.h"
@@ -30,11 +29,11 @@ static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* curren
     (deltaY > threshold && deltaZ > threshold);
 }
 
-@interface CalculatorMenu : UIViewController <UIAccelerometerDelegate, MathematicAnalyzationDelegate>{
-    BOOL supportsBlocks;
-    BOOL histeresisExcited;
-    unsigned int timesSwiped;
-}
+@interface CalculatorMenu : UIViewController <UIAccelerometerDelegate, MathematicAnalyzationDelegate>
+
+@property (nonatomic)BOOL histeresisExcited;
+
+@property (nonatomic) unsigned int timesSwiped;
 
 @property(strong) UIAcceleration* lastAcceleration;
 
@@ -49,7 +48,6 @@ static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* curren
 
 @property (weak, nonatomic) id <CalculatorAppDelegate> delegate;
 
-- (void)stopLife;
 - (void)setStarterVariables;
 - (void)resetAllSettings;
 - (void)messUpStuff;
@@ -62,18 +60,7 @@ static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* curren
 - (NSDictionary *)hiddenConstants;
 - (NSArray *)password;
 
-@property (nonatomic, retain) IBOutlet LifeView *lifeView;
 - (void)backgroundViewAdd;
-
-- (IBAction)basic;
-- (IBAction)graphing;
-- (IBAction)program;
-- (IBAction)basicProgram;
-- (IBAction)convertProgram;
-
-- (BOOL)isLowMemoryDevice;
-- (BOOL)supportsBlocks;
-- (BOOL)calculateSupportsBlocks;
 
 - (void)resetRandom;
 

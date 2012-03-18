@@ -128,6 +128,17 @@
     }
 }
 
+- (NSArray *)quikComputingValues {
+    NSMutableArray *mutableComputingValues = [[NSMutableArray alloc] initWithCapacity:self.inputs.count+self.outputs.count/3];
+    [mutableComputingValues addObject:[NSString stringWithFormat:@"x: %@", [[[self.outputs objectAtIndex:0] deleteFirst:@"("] deleteFirst:@")"]]];
+    [mutableComputingValues addObject:[NSString stringWithFormat:@"y: %@", [[[self.outputs objectAtIndex:1] deleteFirst:@"("] deleteFirst:@")"]]];
+    [mutableComputingValues addObject:[NSString stringWithFormat:@"z: %@", [[[self.outputs objectAtIndex:2] deleteFirst:@"("] deleteFirst:@")"]]];
+    for (int inputIndex=0; inputIndex<self.inputs.count; inputIndex++) {
+        [mutableComputingValues addObject:[NSString stringWithFormat:@"%@: %@", [self.inputTitles objectAtIndex:inputIndex], [self.inputs objectAtIndex:inputIndex]]];
+    }
+    return [mutableComputingValues copy];
+}
+
 @synthesize outputs;
 @synthesize inputTitles;
 @synthesize outputTitles=_outputTitles;

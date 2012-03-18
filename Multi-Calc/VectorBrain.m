@@ -32,6 +32,8 @@
 - (void)computeFromAnswerVector {
     directionAnswer=[self.class directionOfVector:answerVector];
     magnitude=[self.class magnitudeOfVector:answerVector];
+    directionAnswer.error=NoError;
+    magnitude.error=NoError;
     [self onlyOneVector];
 }
 
@@ -50,7 +52,8 @@
     BOOL from2Points=nonBlankGoodCoordinate(point1)&&nonBlankGoodCoordinate(point2);
     BOOL fromMagAndDir = nonBlankGoodValue(magnitude)&&nonBlankGoodValue(direction);
     BOOL fromVectors= nonBlankGoodVector(vector1)&&nonBlankGoodVector(vector2);
-	if (!(from2Points||fromMagAndDir||fromVectors)) {
+    BOOL fromVector = nonBlankGoodVector(vector1)&&!fromVectors;
+	if (!(fromVector||from2Points||fromMagAndDir||fromVectors)) {
         self.outputs=[NSArray arrayWithObjects:@"Bad", @"Points", @"Vectors", @"Or", @"Dimensions", @"Retry", nil];
         return;
     }
@@ -73,6 +76,9 @@
         cross=CrossProduct(vector1, vector2);
         dot = DotProduct(vector1, vector2);
         angleBetween = [self.class angleBetweenVector1:vector1 andVector:vector2];
+    } else if (fromVector) {
+        answerVector=vector1;
+        [self computeFromAnswerVector];
     }
     NSString *vectorString=[NSString displayOfVector:answerVector delegate:self.delegate];
     NSString *crossString=[NSString displayOfVector:cross delegate:self.delegate];

@@ -13,14 +13,15 @@
 
 @interface EditVariablesController : UIViewController <UITextFieldDelegate>
 
-@property (strong, nonatomic) UITextField *variableValue;
-@property (strong, nonatomic) UITextField *variableName;
+@property (strong, nonatomic) IBOutlet UITextField *variableValue;
+@property (strong, nonatomic) IBOutlet UITextField *variableName;
 @property (weak, nonatomic) id <EditVariableDelegateProtocol> delegate;
 @property (weak, nonatomic) id <MathematicAnalyzationDelegate> calculateDelegate;
 
 @property (strong, nonatomic) NSString *oldVariable;
 @property (nonatomic) NumberValue oldValue;
 
-- (void)finished;
+- (IBAction)finished;
+- (IBAction)cancel:(id)sender;
 
 @end

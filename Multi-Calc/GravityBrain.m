@@ -50,12 +50,17 @@
     if (desiredDistance) {
         //t=(X-initialX)/velocityX
         time1=(desiredDistance-initialX)/velocityX;
+        time2=time1;
         distance1.y=-gravity/2*square(time1) + velocityY*time1 + initialY;
         distance1.y=[ProgramBrain round:distance1.y toDecimals:6];
         distance1.x=desiredDistance;
+        distance2=distance1;
     } else if (desiredTime) {
         distance1.x=velocityX*desiredTime+initialX;
         distance1.y=-gravity/2*(desiredTime*desiredTime) + velocityY*desiredTime + initialY;
+        distance2=distance1;
+        time1=desiredTime;
+        time2=desiredTime;
     } else {
         //t=(velocityY - sqrt(velocityY²+2*gravity*(initialY-Y)))/gravity
         //t=(velocityY + sqrt(velocityY²+2*gravity*(initialY-Y)))/gravity
@@ -80,7 +85,7 @@
     
     //Y(x)=-gravity/2*(x-initialX)/velocityX + velocityY*(x-initialX)/velocityX + initialY
     
-    self.outputs=[NSArray arrayWithObjects:[NSString stringWithFormat:@"%g", self.time1], [NSString stringWithFormat:@"%g", self.distance1], [NSString stringWithFormat:@"%g", self.time2], [NSString stringWithFormat:@"%g", self.distance2], [NSString stringWithFormat:@"%g", h], [NSString stringWithFormat:@"%g", k], [NSString stringWithFormat:@"%g", t], nil];
+    self.outputs=[NSArray arrayWithObjects:[NSString stringWithFormat:@"%g", self.time1], [NSString stringWithFormat:@"(%g, %g)", self.distance1.x, self.distance1.y], [NSString stringWithFormat:@"%g", self.time2], [NSString stringWithFormat:@"(%g, %g)", self.distance2.x, self.distance2.y], [NSString stringWithFormat:@"(%g, %g)", h,k], [NSString stringWithFormat:@"%g", t], nil];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
@@ -94,14 +99,18 @@
 }
 - (NSArray *)inputs {
     if (!_inputs) {
-        _inputs=[NSArray arrayWithObjects:@"", @"90°", @"0", @"", @"", @"(0,0)", @"32", nil];
+        NSString *gravityDefault = @"32";
+        if ([self.delegate valueForSettingTitle:@"Metric"]) {
+            gravityDefault=@"9.8";
+        }
+        _inputs=[NSArray arrayWithObjects:@"", @"90°", @"0", @"", @"", @"(0,0)", gravityDefault, nil];
     }
     return _inputs;
 }
 - (NSArray *)outputTitles
 {
     if (!_outputTitles){
-        _outputTitles = [NSArray arrayWithObjects:@"Time", @"Location", @"Time", @"Location", @"H", @"K", @"Time", nil];
+        _outputTitles = [NSArray arrayWithObjects:@"Time", @"Location", @"Time", @"Location", @"Vertex", @"Time", nil];
     }
     return _outputTitles;
 }
@@ -119,7 +128,7 @@
 - (NSString *)formula
 {
     if (!formula){// OR Desired Time
-        formula = @"Input:\n  Initial speed, Angle from ground, Desired Height OR Desired Distance, Initial Position, Gravity.\n  Outputs: Time and location (x or y or t, depending which other is desired), Vertex (time, place (h,k)) of fall.\n\nDefaults: Velocity - 0; Angle - vertical; Desired Height - 0; Gravity - 32 or 9.8 depending on Metric setting (Earth); Initial Position - (0, 0). This program is to find the location of an object in freefall in a two-dimenstional plane. Enter a point like usual (x, y).";
+        formula = @"Input:<ul><li>Initial speed</li><li>Angle from ground</li><li>Desired Height OR Desired Distance OR Desired time</li><li>Initial Position (x,y)</li><li> Gravity.</li></ul>Outputs:<ul><li>Time and location of 2 possible points</li><li>Vertex (time and place (h,k)) of fall</li></ul><p>Gravity will be 32 or 9.8 (for Earth) depending on Metric setting</p><p>This program is to find the location of an object in freefall in a two-dimenstional plane.</p>";
     }
     return formula;
 }

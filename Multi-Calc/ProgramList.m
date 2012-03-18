@@ -104,7 +104,7 @@
     if (self.navigationController.navigationBar.barStyle == UIBarStyleDefault) {
         [UIApplication sharedApplication].statusBarStyle=UIStatusBarStyleDefault;
     }
-    [self.delegate.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)self];
+    [self.delegate.delegate setCurrentViewController:self];
     [super viewWillAppear:animated];
 }
 
@@ -242,24 +242,13 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    NSString *programName = [_programList objectAtIndex:indexPath.row];
+    NSString *programName = [self.programList objectAtIndex:indexPath.row];
     ProgramViewController *pvc = [[ProgramViewController alloc] initWithProgramName:programName delegate:(id <MathematicAnalyzationDelegate, DurationConvertDelegateProtocol>)self.delegate];
-    [self.delegate.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)pvc];
-    BOOL basicstuff = self.basic;
-    pvc.basic = basicstuff;
-    BOOL convertStuff = self.conversions;
-    pvc.convert=convertStuff;
+    [self.delegate.delegate setCurrentViewController:pvc];
+    pvc.basic = self.basic;
+    pvc.convert=self.conversions;
     pvc.calculationDelegate=(id <MathematicAnalyzationDelegate, DurationConvertDelegateProtocol>)self.delegate;
     [self.navigationController pushViewController:pvc animated:YES];
-    //[pvc release];
-    // Navigation logic may go here. Create and push another view controller.
-    /*
-     <#DetailViewController#> *detailViewController = [[<#DetailViewController#> alloc] initWithNibName:@"<#Nib name#>" bundle:nil];
-     // ...
-     // Pass the selected object to the new view controller.
-     [self.navigationController pushViewController:detailViewController animated:YES];
-     [detailViewController release];
-     */
 }
 
 @end

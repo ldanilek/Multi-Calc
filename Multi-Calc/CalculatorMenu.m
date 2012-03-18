@@ -24,15 +24,24 @@
     CGAffineTransform transform;
 }
 
+@property (weak, nonatomic) IBOutlet ConwayDrawView *conwayLifeView;
+
 - (CGRect)buttonFrameForColumn:(unsigned int)column Row:(unsigned int)row;//column 0-1, row 0-3
 @property (strong, nonatomic) NSArray *buttons;
 
 @end
 
+#import "Equation.h"
 
 @implementation CalculatorMenu
 
+- (NSArray *)equationsForTitle:(NSString *)title {
+    return [NSArray arrayWithObjects:[[Equation alloc] init], nil];
+}
+
 #pragma mark - Shake
+
+@synthesize histeresisExcited=_histeresisExcited;
 
 - (double)sensitivity {
     double user=[self valueForSettingTitle:@"Shake Sensitivity"];//0-10
@@ -50,8 +59,8 @@
 - (void) accelerometer:(UIAccelerometer *)accelerometer didAccelerate:(UIAcceleration *)acceleration {
     
     if (self.lastAcceleration) {
-        if (!histeresisExcited && L0AccelerationIsShaking(self.lastAcceleration, acceleration, [self sensitivity])) {
-            histeresisExcited = YES;
+        if (!_histeresisExcited && L0AccelerationIsShaking(self.lastAcceleration, acceleration, [self sensitivity])) {
+            _histeresisExcited = YES;
             
             /* SHAKE DETECTED. DO HERE WHAT I WANT. */
             SettingsTableViewController *settings = [[SettingsTableViewController alloc] init];
@@ -59,10 +68,9 @@
             settings.returnTo=self.delegate.currentViewController;
             UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:settings];
             [self.delegate.currentViewController presentModalViewController:navcon animated:YES];
-            //[settings release];
             
-        } else if (histeresisExcited && !L0AccelerationIsShaking(self.lastAcceleration, acceleration, 0.2)) {
-            histeresisExcited = NO;
+        } else if (_histeresisExcited && !L0AccelerationIsShaking(self.lastAcceleration, acceleration, 0.2)) {
+            _histeresisExcited = NO;
         }
     }
     
@@ -82,19 +90,19 @@
 
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
     if ([segue.identifier isEqualToString:@"Basic Calculator from Menu"]) {
-        [self stopLife];
         BasicViewController *basicViewController = segue.destinationViewController;
         basicViewController.delegate = (id <BasicCalculatorDelegateProtocol>)self;
-        [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)basicViewController];
+        [self.delegate setCurrentViewController:(UIViewController *)basicViewController];
     } else if ([segue.identifier isEqualToString:@"Graphing Calculator"]) {
-        CalculatorViewController *grapher = segue.destinationViewController;
-        grapher.delegate=(id <CalculatorViewControllerDelegateProtocol, MathematicAnalyzationDelegate>)self;
-        grapher.type=GraphingCalculatorTypeDefault;
-        [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)grapher];
+        UITabBarController *grapherTabBar = segue.destinationViewController;
+        for (UIViewController <GrapherProtocol> *viewController in grapherTabBar.viewControllers) {
+            viewController.delegate = (UIViewController <CalculatorViewControllerDelegateProtocol, MathematicAnalyzationDelegate> *)self;
+        }
+        [self.delegate setCurrentViewController:(UIViewController *)grapherTabBar];
     } else if ([segue.identifier isEqualToString:@"Scientific Calculator"]) {
         ScientificCalcController *scientific = segue.destinationViewController;
         scientific.delegate = (id<MenuProtocol, MathematicAnalyzationDelegate>)self;
-        [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)scientific];
+        [self.delegate setCurrentViewController:(UIViewController *)scientific];
     } else if ([segue.identifier isEqualToString:@"Variables"]) {
         UINavigationController *nav = segue.destinationViewController;
         VariablesTableViewController *variables = [[nav viewControllers]objectAtIndex:0];
@@ -103,12 +111,12 @@
         }
         variables.variableDictionary=[self variables];
         variables.delegate=(id <WorksWithVariables>)self;
-        [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)variables];
+        [self.delegate setCurrentViewController:(UIViewController *)variables];
     } else if ([segue.identifier isEqualToString:@"Convert"]) {
         UINavigationController *nav = segue.destinationViewController;
         nav.navigationBar.barStyle = UIBarStyleBlackTranslucent;
         ProgramList *list = [[nav viewControllers] lastObject];
-        [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)list];
+        [self.delegate setCurrentViewController:list];
         list.delegate = (id <MenuProtocol>)self;
         list.basic=YES;
         list.conversions=YES;
@@ -116,7 +124,7 @@
         UINavigationController *navcon = segue.destinationViewController;
         ProgramList *list = [[navcon viewControllers] lastObject];
         navcon.navigationBar.barStyle = UIBarStyleBlackTranslucent;
-        [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)list];
+        [self.delegate setCurrentViewController:list];
         list.delegate = (id <MenuProtocol>)self;
         list.basic=NO;
         list.conversions=NO;
@@ -124,17 +132,11 @@
         UINavigationController *navcon = segue.destinationViewController;
         ProgramList *list = [[navcon viewControllers] lastObject];
         navcon.navigationBar.barStyle=UIBarStyleDefault;
-        [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)list];
+        [self.delegate setCurrentViewController:list];
         list.delegate = (id <MenuProtocol>)self;
         list.basic = YES;
         list.conversions=NO;
-    }/* else if ([segue.identifier isEqualToString:@"Settings"]) {
-        UISplitViewController *splitView = segue.destinationViewController;
-        UINavigationController *masterNavigationController = [splitView.viewControllers objectAtIndex:0];
-        SettingsTableViewController *settingsTableViewController = [[masterNavigationController viewControllers] lastObject];
-        settingsTableViewController.delegate=(CalculatorMenu <ProgramBrainDelegateProtocol> *) self;
-      *///discovered that splitViewControllers can't be presented modally.
-    else if ([segue.identifier isEqualToString:@"Settings"]) {
+    } else if ([segue.identifier isEqualToString:@"Settings"]) {
         UINavigationController *navigation = segue.destinationViewController;
         SettingsTableViewController *settings = [[navigation viewControllers] lastObject];
         settings.delegate = (CalculatorMenu <MathematicAnalyzationDelegate> *)self;
@@ -143,101 +145,15 @@
     }
 }
 
-
-- (IBAction)basicProgram
-{
-    [self stopLife];
-    ProgramList *cvc = [[ProgramList alloc] init];
-    UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:cvc];
-    navcon.navigationBar.barStyle = UIBarStyleDefault;
-    [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
-    cvc.delegate = (id <MenuProtocol>)self;
-    cvc.basic = YES;
-    cvc.conversions=NO;
-    [self presentModalViewController:navcon animated:YES];
-    //[navcon release];
-    //[cvc release];
-}
-
 - (void)help//:(UISwipeGestureRecognizer *)swipe
 {
     [self.delegate performSelector:@selector(helpViewController:) withObject:self];
 }
 
-- (IBAction)convertProgram
-{
-    [self stopLife];
-    ProgramList *cvc = [[ProgramList alloc] init];
-    UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:cvc];
-    navcon.navigationBar.barStyle = UIBarStyleBlackTranslucent;
-    [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
-    cvc.delegate = (id <MenuProtocol>)self;
-    cvc.basic=YES;
-    cvc.conversions=YES;
-    [self presentModalViewController:navcon animated:YES];
-    //[navcon release];
-    //[cvc release];
-}
-
-- (IBAction)program
-{
-    [self stopLife];
-    ProgramList *cvc = [[ProgramList alloc] init];
-    UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:cvc];
-    navcon.navigationBar.barStyle = UIBarStyleBlackTranslucent;
-    [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
-    cvc.delegate = (id <MenuProtocol>)self;
-    cvc.basic=NO;
-    cvc.conversions=NO;
-    [self presentModalViewController:navcon animated:YES];
-}
-
-- (void)presentModalViewController:(UIViewController *)modalViewController animated:(BOOL)animated {
-    [self stopLife];
-    [super presentModalViewController:modalViewController animated:animated];
-}
-
 - (void)dismissModalViewControllerAnimated:(BOOL)animated
 {
-    [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)self];
+    [self.delegate setCurrentViewController:self];
     [super dismissModalViewControllerAnimated:animated];
-}
-
-
-- (IBAction)graphing
-{
-    [self stopLife];
-    CalculatorViewController *cvc = [[CalculatorViewController alloc] init];
-    [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
-    cvc.delegate = (id <CalculatorViewControllerDelegateProtocol, MathematicAnalyzationDelegate>)self;
-    cvc.type = GraphingCalculatorTypeDefault;
-    [self presentModalViewController:cvc animated:YES];
-}
-
-- (IBAction)scientific
-{
-    [self stopLife];
-    ScientificCalcController *cvc = [[ScientificCalcController alloc] init];
-    [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)cvc];
-    cvc.delegate = (id <MenuProtocol,MathematicAnalyzationDelegate>)self;
-    [self presentModalViewController:cvc animated:YES];
-}
-
-- (IBAction)basic
-{
-    [self stopLife];
-    BasicViewController *bvc = [[BasicViewController alloc] init];
-    [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)bvc];
-    bvc.delegate = (CalculatorMenu <BasicCalculatorDelegateProtocol> *) self;
-    [self presentModalViewController:bvc animated:YES];
-}
-
-- (void)settings
-{
-    SettingsTableViewController *svc = [[SettingsTableViewController alloc] init];
-    svc.delegate=(CalculatorMenu <MathematicAnalyzationDelegate> *) self;
-    UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:svc];
-    [self presentModalViewController:nav animated:YES];
 }
 
 #define BUTTONSIDE 80.0
@@ -485,64 +401,42 @@
 
 - (void)setUpButtons
 {
-    UIButton *graphingButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    graphingButton.frame = [self buttonFrameForColumn:0 Row:0];
-    [graphingButton addTarget:self action:@selector(graphing) forControlEvents:UIControlEventTouchUpInside];
-    [self addPicture:@"GrapherIcon.png" highlighted:@"SecondGrapherIcon.png" toButton:graphingButton];
-    [self labelWithTitle:@"Graphing Calculator" button:graphingButton];
+    [self.buttons makeObjectsPerformSelector:@selector(removeFromSuperview)];
+    self.buttons=nil;
     
-    transform=graphingButton.transform;
-    /*
-    UIDeviceOrientation current=[[UIDevice currentDevice] orientation];
-    if (current==UIDeviceOrientationPortrait) {
-        transform=graphingButton.transform;
-    } else if (current==UIDeviceOrientationPortraitUpsideDown) {
-        transform=CGAffineTransformRotate(graphingButton.transform, M_PI);
-    } else if (current==UIDeviceOrientationLandscapeLeft) {
-        transform=CGAffineTransformRotate(graphingButton.transform, M_PI/-2);
-    }*/
+   _GrapherButton.frame = [self buttonFrameForColumn:0 Row:0];
+    [self addPicture:@"GrapherIcon.png" highlighted:@"SecondGrapherIcon.png" toButton:_GrapherButton];
+    [self labelWithTitle:@"Graphing Calculator" button:_GrapherButton];
     
-    UIButton *scientificButtonPhone = [UIButton buttonWithType:UIButtonTypeCustom];
-    scientificButtonPhone.frame = [self buttonFrameForColumn:0 Row:1];
-    [scientificButtonPhone addTarget:self action:@selector(scientific) forControlEvents:UIControlEventTouchUpInside];
-    [self addPicture:@"ScientificIcon.png" highlighted:@"SecondScientificIcon.png" toButton:scientificButtonPhone];
-    [self labelWithTitle:@"Scientific Calculator" button:scientificButtonPhone];
+    transform=_GrapherButton.transform;
     
-    UIButton *basicCalculatorButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    basicCalculatorButton.frame = [self buttonFrameForColumn:0 Row:2];
-    [basicCalculatorButton addTarget:self action:@selector(basic) forControlEvents:UIControlEventTouchUpInside];
-    [self addPicture:@"BasicCalcIcon.png" highlighted:@"SecondBasicCalcIcon.png" toButton:basicCalculatorButton];
-    [self labelWithTitle:@"4-Function Calculator" button:basicCalculatorButton];
+    _scientificButton.frame = [self buttonFrameForColumn:0 Row:1];
+    [self addPicture:@"ScientificIcon.png" highlighted:@"SecondScientificIcon.png" toButton:_scientificButton];
+    [self labelWithTitle:@"Scientific Calculator" button:_scientificButton];
     
-    UIButton *advancedProgramButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    advancedProgramButton.frame = [self buttonFrameForColumn:1 Row:0];
-    [advancedProgramButton addTarget:self action:@selector(program) forControlEvents:UIControlEventTouchUpInside];
-    [self addPicture:@"AdvancedIcon.png" highlighted:@"SecondAdvancedIcon.png" toButton:advancedProgramButton];
-    [self labelWithTitle:@"Advanced Programs" button:advancedProgramButton];
+    _basicCalcButton.frame = [self buttonFrameForColumn:0 Row:2];
+    [self addPicture:@"BasicCalcIcon.png" highlighted:@"SecondBasicCalcIcon.png" toButton:_basicCalcButton];
+    [self labelWithTitle:@"4-Function Calculator" button:_basicCalcButton];
     
-    UIButton *conversionButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    conversionButton.frame = [self buttonFrameForColumn:1 Row:1];
-    [conversionButton addTarget:self action:@selector(convertProgram) forControlEvents:UIControlEventTouchUpInside];
-    [self addPicture:@"ConvertIcon.png" highlighted:@"SecondConvertIcon.png" toButton:conversionButton];
-    [self labelWithTitle:@"Conversions" button:conversionButton];
+    _advancedButton.frame = [self buttonFrameForColumn:1 Row:0];
+    [self addPicture:@"AdvancedIcon.png" highlighted:@"SecondAdvancedIcon.png" toButton:_advancedButton];
+    [self labelWithTitle:@"Advanced Programs" button:_advancedButton];
     
-    UIButton *basicProgramsButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    basicProgramsButton.frame = [self buttonFrameForColumn:1 Row:2];
-    [basicProgramsButton addTarget:self action:@selector(basicProgram) forControlEvents:UIControlEventTouchUpInside];
-    [self addPicture:@"BasicProgramIcon.png" highlighted:@"SecondBasicProgramIcon.png" toButton:basicProgramsButton];
-    [self labelWithTitle:@"Basic Programs" button:basicProgramsButton];
+    _convertButton.frame = [self buttonFrameForColumn:1 Row:1];
+    [self addPicture:@"ConvertIcon.png" highlighted:@"SecondConvertIcon.png" toButton:_convertButton];
+    [self labelWithTitle:@"Conversions" button:_convertButton];
     
-    UIButton *variableButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    variableButton.frame = [self buttonFrameForColumn:0 Row:3];
-    [variableButton addTarget:self action:@selector(showVariableEditor) forControlEvents:UIControlEventTouchUpInside];
-    [self addPicture:@"VariableIcon.png" highlighted:@"SecondVariableIcon.png" toButton:variableButton];
-    [self labelWithTitle:@"Variables" button:variableButton];
+    _basicProgramButton.frame = [self buttonFrameForColumn:1 Row:2];
+    [self addPicture:@"BasicProgramIcon.png" highlighted:@"SecondBasicProgramIcon.png" toButton:_basicProgramButton];
+    [self labelWithTitle:@"Basic Programs" button:_basicProgramButton];
     
-    UIButton *helpButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    helpButton.frame = [self buttonFrameForColumn:1 Row:3];
-    [helpButton addTarget:self action:@selector(settings) forControlEvents:UIControlEventTouchUpInside];
-    [self addPicture:@"HelpIcon.png" highlighted:@"SecondHelpIcon.png"toButton:helpButton];
-    [self labelWithTitle:@"Settings/Help" button:helpButton];
+    _variablesButton.frame = [self buttonFrameForColumn:0 Row:3];
+    [self addPicture:@"VariableIcon.png" highlighted:@"SecondVariableIcon.png" toButton:_variablesButton];
+    [self labelWithTitle:@"Variables" button:_variablesButton];
+    
+    _settingsHelpButton.frame = [self buttonFrameForColumn:1 Row:3];
+    [self addPicture:@"HelpIcon.png" highlighted:@"SecondHelpIcon.png"toButton:_settingsHelpButton];
+    [self labelWithTitle:@"Settings/Help" button:_settingsHelpButton];
 }
 
 - (void)iPadSetUpButtons
@@ -554,6 +448,7 @@
     [self addPicture:@"GrapherIcon.png" highlighted:@"SecondGrapherIcon.png" toButton:_GrapherButton];
     [self labelWithTitle:@"Graphing Calculator" button:_GrapherButton];
     transform=_GrapherButton.transform;
+    
     _scientificButton.frame = [self iPadButtonFrameForColumn:0 Row:1];
     [self addPicture:@"ScientificIcon.png" highlighted:@"SecondScientificIcon.png" toButton:_scientificButton];
     [self labelWithTitle:@"Scientific Calculator" button:_scientificButton];
@@ -592,12 +487,12 @@
     vtvc.delegate=(CalculatorMenu <WorksWithVariables> *) self;
     UINavigationController *variableNavCon = [[UINavigationController alloc] initWithRootViewController:vtvc];
     [self presentModalViewController:variableNavCon animated:YES];
-    //[variableNavCon release];
-    //[vtvc release];
 }
 
 #pragma mark - Life
 
+@synthesize conwayLifeView = _conwayLifeView;
+/*
 - (BOOL)coveredByButtonRect:(CGRect)lifeUnitViewFrame
 {
     double unitWidth = self.view.bounds.size.width/([self valueForSettingTitle:LIFEWIDTH])-SPACE_WIDTH;
@@ -616,26 +511,7 @@
         }
     }
     return NO;
-}
-
-@synthesize lifeView=_lifeView;
-
-- (void)stopLife {
-    _lifeView.shouldRepeat = NO;
-}
-
-
-- (void)refreshLife {//prevents crashing caused by too-long method
-    [self stopLife];
-}
-
-- (void)lifeDidStop {
-    if (![self modalViewController]) {
-        _lifeView.shouldRepeat=YES;
-        [_lifeView nextGeneration];
-    }
-}
-
+}*/
 - (void)randomInfo {
     int randomint = rand()%4;
     WebViewController *controller = [[WebViewController alloc] init];
@@ -658,6 +534,7 @@
             break;
             
         default:
+            fileName=@"Todo.html";
             break;
     }
     controller.fileName=fileName;
@@ -670,49 +547,43 @@
 
 - (void)lifePan:(UIPanGestureRecognizer *)gesture {
     if (gesture.state==UIGestureRecognizerStateEnded) {
-        CGPoint translation = [gesture translationInView:_lifeView];
+        CGPoint translation = [gesture translationInView:self.conwayLifeView];
         if (translation.x<30) {
             if (translation.x>-30) {
                 if (translation.y<-400) {
-                    timesSwiped++;
-                    NSLog(@"Times Swiped=%d", timesSwiped);
-                    if (timesSwiped>4) {
+                    self.timesSwiped++;
+                    NSLog(@"Times Swiped=%d", self.timesSwiped);
+                    if (self.timesSwiped>4) {
                         NSLog(@"Showing random info");
-                        timesSwiped=0;
+                        self.timesSwiped=0;
                         [self randomInfo];
                     }
                 }
             }
         }
-        [gesture setTranslation:CGPointZero inView:_lifeView];
+        [gesture setTranslation:CGPointZero inView:self.conwayLifeView];
     }
 }
 
 - (void)backgroundViewAdd {
-    timesSwiped=0;
-    if ([self valueForSettingTitle:LIFEBACKGROUNDACTIVATED]) {
-        if ([self valueForSettingTitle:ORIGINAL_LIFE_BACKGROUND]) {
-            self.lifeView = [[LifeView alloc] initWithFrame:self.view.bounds delegate:(UIViewController <Alerts> *)self];
-        } else {
-            ConwayDrawView *myLifeView=[[ConwayDrawView alloc] initWithFrame:self.view.bounds width:[self valueForSettingTitle:LIFEWIDTH] height:[self valueForSettingTitle:LIFEHEIGHT] framesPerSecond:[self valueForSettingTitle:FRAMESPERSECOND]];//3:4 good ratio
-            myLifeView.liveColor=[UIColor blackColor];
-            myLifeView.backgroundColor=[UIColor colorWithRed:0 green:0 blue:.5 alpha:1];
-            myLifeView.wraps=[self valueForSettingTitle:CONWAYWRAPS];
-            UITapGestureRecognizer *reLoadGesture = [[UITapGestureRecognizer alloc] initWithTarget:myLifeView action:@selector(reLoadLife:)];
-            reLoadGesture.numberOfTapsRequired=2;
-            reLoadGesture.numberOfTouchesRequired=2;//double tap twice
-            [myLifeView addGestureRecognizer:reLoadGesture];
-            [myLifeView go];
-            [self.view addSubview:myLifeView];
-        }
-    }
-    
-    self.lifeView.delegate = (UIViewController <Alerts> *)self;
-    _lifeView.backgroundColor=self.view.backgroundColor;
+    self.timesSwiped=0;
     UIPanGestureRecognizer *panGesture=[[UIPanGestureRecognizer alloc] initWithTarget:self action:@selector(lifePan:)];
-    [_lifeView addGestureRecognizer:panGesture];
-    [self.view addSubview:_lifeView];
+    if ([self valueForSettingTitle:LIFEBACKGROUNDACTIVATED]) {
+        ConwayDrawView *myLifeView=[[ConwayDrawView alloc] initWithFrame:self.view.bounds width:[self valueForSettingTitle:LIFEWIDTH] height:[self valueForSettingTitle:LIFEHEIGHT] framesPerSecond:[self valueForSettingTitle:FRAMESPERSECOND]];//3:4 good ratio
+        [myLifeView addGestureRecognizer:panGesture];
+        myLifeView.liveColor=[UIColor blackColor];
+        myLifeView.backgroundColor=[UIColor colorWithRed:0 green:0 blue:.5 alpha:1];
+        myLifeView.wraps=[self valueForSettingTitle:CONWAYWRAPS];
+        UITapGestureRecognizer *reLoadGesture = [[UITapGestureRecognizer alloc] initWithTarget:myLifeView action:@selector(reLoadLife:)];
+        reLoadGesture.numberOfTapsRequired=2;
+        reLoadGesture.numberOfTouchesRequired=2;//double tap twice
+        [myLifeView addGestureRecognizer:reLoadGesture];
+        [myLifeView go];
+        [self.view addSubview:myLifeView];
+    }
 }
+
+@synthesize timesSwiped=_timesSwiped;
 
 - (void)resetRandom {
     NSTimeInterval veryRandomInterval = [[NSDate date] timeIntervalSince1970];
@@ -752,82 +623,6 @@
     AudioServicesPlayAlertSound(alertSound);
     AudioServicesDisposeSystemSoundID(alertSound);
 }
-
-
-- (NSString *)deviceTypeCode {
-    size_t size;
-    
-    // Set 'oldp' parameter to NULL to get the size of the data
-    // returned so we can allocate appropriate amount of space
-    sysctlbyname("hw.machine", NULL, &size, NULL, 0);
-    
-    // Allocate the space to store name
-    char *name = malloc(size);
-    
-    // Get the platform name
-    sysctlbyname("hw.machine", name, &size, NULL, 0);
-    
-    // Place name into a string
-    NSString *deviceTypeCode = [NSString stringWithCString:name encoding: NSUTF8StringEncoding];
-    
-    
-    // Done with this
-    free(name);
-    
-    return deviceTypeCode;
-}
-
-- (NSString *)deviceType {
-    NSString *code = [self deviceTypeCode];
-    if ([code isEqualToString: @"i386"]) {
-        return @"iPhone Simulator";
-    }
-    else if ([code isEqualToString: @"iPhone1,1"]) {
-        return @"iPhone";
-    }
-    else if ([code isEqualToString: @"iPhone1,2"]) {
-        return @"iPhone 3G";
-    }
-    else if ([code isEqualToString: @"iPhone2,1"]) {
-        return @"iPhone 3GS";
-    }
-    else if ([code isEqualToString: @"iPod1,1"]) {
-        return @"1st Gen iPod";
-    }
-    else if ([code isEqualToString: @"iPod2,1"]) {
-        return @"2nd Gen iPod";
-    } else if ([code isEqualToString:@"iPhone3,1"]) {
-        return @"iPhone 4";
-    } else if ([code isEqualToString:@"iPhone4,1"]) {
-        return @"iPhone 4S";
-    }
-    else {
-        return @"Unknown iDevice";
-    }
-}
-
-#define DEFAULT_NEW_DEVICE_IF_UNKNOWN YES
-
-- (BOOL)isLowMemoryDevice {
-    return [self calculateSupportsBlocks];
-}
-
-- (BOOL)supportsBlocks {
-    return supportsBlocks;
-}
-
-- (BOOL)calculateSupportsBlocks {
-    NSString *name = [self deviceType];
-    if([name isEqualToString: @"iPhone"]       ||
-       [name isEqualToString: @"iPhone 3G"]    ||
-       [name isEqualToString: @"1st Gen iPod"])
-        return NO;
-    else if ([name isEqualToString:@"iPhone 3GS"]||[name isEqualToString:@"iPhone 4"]||[name isEqualToString:@"iPhone 4S"]||[name isEqualToString:@"2nd Gen iPod"])
-        return YES;
-    else
-        return DEFAULT_NEW_DEVICE_IF_UNKNOWN;
-}
-
 
 #pragma mark - Variables, Constants, Secrets
 
@@ -916,7 +711,6 @@
     return [[NSUserDefaults standardUserDefaults] objectForKey:@"Password"];
 }
 
-
 - (NumberValue)variable:(NSString *)variable
 {
     if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
@@ -950,7 +744,6 @@
     [[NSUserDefaults standardUserDefaults] setObject:variablesDictionary forKey:@"Variables"];
     [[NSUserDefaults standardUserDefaults] synchronize];
 }
-
 
 #define PROBABILITY_RESET 20
 #define MIN_RANDOM_VARIABLE -100
@@ -1008,8 +801,6 @@
     [self resetRandom];
     self.view.backgroundColor = [UIColor colorWithRed:0 green:0 blue:.9 alpha:1];
     [self backgroundViewAdd];
-    //[ProgramBrain codeClearText:@"hello" withCodeType:BaseSwitch variation:2];
-    supportsBlocks=[self calculateSupportsBlocks];
     if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
         [self iPadSetUpButtons];
     } else {
@@ -1036,7 +827,6 @@
     }
     [self setUp];
     [super viewDidLoad];
-    // Do any additional setup after loading the view from its nib.
 }
 
 - (void)viewDidUnload
@@ -1049,11 +839,8 @@
     [self setBasicProgramButton:nil];
     [self setVariablesButton:nil];
     [self setSettingsHelpButton:nil];
+    [self setConwayLifeView:nil];
     [super viewDidUnload];
-    //[self setUpButtons];
-    
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
 }
 
 - (void)dealloc {
@@ -1080,32 +867,6 @@
     } else if (new==UIDeviceOrientationPortraitUpsideDown) {
         angle=M_PI;
     }
-    /*
-    if ((new==UIDeviceOrientationPortrait)&&(oldOrientation==UIDeviceOrientationPortraitUpsideDown)) {
-        angle=M_PI;
-    } else if ((new==UIDeviceOrientationPortraitUpsideDown)&&(oldOrientation==UIDeviceOrientationPortrait)) {
-        angle=M_PI;
-    } else if ((new==UIDeviceOrientationLandscapeLeft)&&(oldOrientation==UIDeviceOrientationLandscapeRight)) {
-        angle=M_PI;
-    } else if ((new==UIDeviceOrientationLandscapeRight)&&(oldOrientation==UIDeviceOrientationLandscapeLeft)) {
-        angle=M_PI;
-    } else if ((new==UIDeviceOrientationLandscapeLeft)&&(oldOrientation==UIDeviceOrientationPortrait)) {
-        angle=M_PI/2;
-    } else if ((new==UIDeviceOrientationLandscapeLeft)&&(oldOrientation==UIDeviceOrientationPortraitUpsideDown)) {
-        angle=M_PI/-2;
-    } else if ((new==UIDeviceOrientationLandscapeRight)&&(oldOrientation==UIDeviceOrientationPortrait)) {
-        angle=M_PI/-2;
-    } else if ((new==UIDeviceOrientationLandscapeRight)&&(oldOrientation==UIDeviceOrientationPortraitUpsideDown)) {
-        angle=M_PI/2;
-    } else if ((new==UIDeviceOrientationPortrait)&&(oldOrientation==UIDeviceOrientationLandscapeLeft)) {
-        angle=M_PI/-2;
-    } else if ((new==UIDeviceOrientationPortrait)&&(oldOrientation==UIDeviceOrientationLandscapeRight)) {
-        angle=M_PI/2;
-    } else if ((new==UIDeviceOrientationPortraitUpsideDown)&&(oldOrientation==UIDeviceOrientationLandscapeLeft)) {
-        angle=M_PI/2;
-    } else if ((new==UIDeviceOrientationPortraitUpsideDown)&&(oldOrientation==UIDeviceOrientationLandscapeRight)) {
-        angle=M_PI/-2;
-    }*/
     if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
         [self iPadChangeButtonsForRotationDuration:1 rotate:angle];
     } else {
@@ -1117,8 +878,8 @@
 - (void)didReceiveMemoryWarning
 {
     // Releases the view if it doesn't have a superview.
-    [_lifeView removeFromSuperview];
-    self.lifeView=nil;
+    [self.conwayLifeView removeFromSuperview];
+    self.conwayLifeView=nil;
     [super didReceiveMemoryWarning];
     
     // Release any cached data, images, etc that aren't in use.
@@ -1130,21 +891,13 @@
     if ([self valueForSettingTitle:@"Shake for Settings"]){
         [UIAccelerometer sharedAccelerometer].delegate = self;
     }
-    if (supportsBlocks) {
-        _lifeView.shouldRepeat=YES;
-        [_lifeView nextGeneration];
-        [self performSelector:@selector(stopLife) withObject:nil afterDelay:8];
-    }
-    
-    
-    [self.delegate setCurrentViewController:(UIViewController <CalculatorViewControllerDelegate> *)self];
+    [self.delegate setCurrentViewController:self];
     [super viewWillAppear:animated];
 }
 
 - (void)viewWillDisappear:(BOOL)animated
 {
     [[UIDevice currentDevice] endGeneratingDeviceOrientationNotifications];
-    [self stopLife];
     [super viewWillDisappear:animated];
 }
 
@@ -1202,19 +955,6 @@
     } else if ([title isEqualToString:@"Y Maximum"]) {
         setting.value = 10;
         setting.type = Number;
-    } else if ([title isEqualToString:@"X Step"]) {
-        if ([self supportsBlocks]) setting.value = .05;
-        else setting.value = .2;
-        setting.type = Number;
-    } else if ([title isEqualToString:@"Function"]) {
-        setting.value=YES;
-        setting.type=YesNO;
-    } else if ([title isEqualToString:@"Parametric"]) {
-        setting.value=NO;
-        setting.type=YesNO;
-    } else if ([title isEqualToString:@"Polar"]) {
-        setting.value=NO;
-        setting.type=YesNO;
     } else if ([title isEqualToString:@"Radians"]) {
         setting.value=YES;
         setting.type=YesNO;
@@ -1314,18 +1054,6 @@
     } else if ([title isEqualToString:@"Shake Sensitivity"]) {
         setting.value=5;
         setting.type=Number;
-    } else if ([title isEqualToString:@"Pre-Load Function"]) {
-        setting.value=YES;
-        setting.type=YesNO;
-    } else if ([title isEqualToString:@"Min X"]) {
-        setting.value=-10;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"Max X"]) {
-        setting.value=10;
-        setting.type=Number;
-    } else if ([title isEqualToString:ORIGINAL_LIFE_BACKGROUND]) {
-        setting.value=0;
-        setting.type=YesNO;
     } else if ([title isEqualToString:FRAMESPERSECOND]) {
         setting.value=10;
         setting.type=Number;
@@ -1341,6 +1069,8 @@
     } else if ([title isEqualToString:CONWAYWRAPS]) {
         setting.value=1;
         setting.type=YesNO;
+    } else {
+        abort();
     }
     [[NSUserDefaults standardUserDefaults] setObject:[self arrayFromSetting:setting] forKey:title];
     return setting;

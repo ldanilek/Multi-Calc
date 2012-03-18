@@ -10,7 +10,6 @@
 #import "Setting.h"
 #import "MultiCalcProtocol.h"
 
-#define ORIGINAL_LIFE_BACKGROUND @"First Life Version"
 #define FRAMESPERSECOND @"Frames Per Second"
 #define LIFEBACKGROUNDACTIVATED @"Background Present"
 #define LIFEWIDTH @"Life Horizontal Density"
@@ -23,6 +22,6 @@
 
 @property (weak) id <MathematicAnalyzationDelegate> delegate;
 @property (weak) UIViewController *returnTo;
-- (IBAction)help;
+- (IBAction)backToMenu:(id)sender;
 
 @end
