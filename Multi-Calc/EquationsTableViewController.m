@@ -320,10 +320,22 @@
     cell.accessoryType=UITableViewCellAccessoryDetailDisclosureButton;
     NSArray *equations = [self.brain equationsForType:[Equation equationTypeForTitle:[self tableView:tableView titleForHeaderInSection:indexPath.section]]];
     Equation *equation = [equations objectAtIndex:indexPath.row];
-    NSString *title = equation.functionString;
+    NSString *title = [equation functionDescription];
     cell.textLabel.text=title;
     
     return cell;
+}
+
+- (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    NSArray *equations = [self.brain equationsForType:[Equation equationTypeForTitle:[self tableView:tableView titleForHeaderInSection:indexPath.section]]];
+    Equation *equation = [equations objectAtIndex:indexPath.row];
+    if (editingStyle == UITableViewCellEditingStyleDelete) {
+        Equation *toDelete = equation;
+        [self.brain removeEquation:toDelete];
+        // Delete the row from the data source
+        [tableView deleteRowsAtIndexPaths:[NSArray arrayWithObject:indexPath] withRowAnimation:UITableViewRowAnimationFade];
+    } 
 }
 #pragma mark - Table view delegate
 

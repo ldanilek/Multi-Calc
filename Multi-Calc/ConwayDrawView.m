@@ -16,7 +16,7 @@
 
 @property (nonatomic, strong) ConwayBrain *brain;
 
-@property (nonatomic) BOOL shouldContinue;
+@property (nonatomic, weak) NSTimer *lifeTimer;
 
 @end
 
@@ -28,9 +28,9 @@
     [self go];
 }
 
-@synthesize wraps=_wraps;
+@synthesize lifeTimer=_lifeTimer;
 
-@synthesize shouldContinue=_shouldContinue;
+@synthesize wraps=_wraps;
 
 @synthesize brain=_brain;
 
@@ -83,22 +83,18 @@
     }
 }
 
-- (void)life {
-    if (_shouldContinue) {
-        [self setNeedsDisplay];
-        [self performSelector:@selector(life) withObject:nil afterDelay:1/_framesPerSecond];
-    }
-}
-
 @synthesize framesPerSecond=_framesPerSecond;
 
 - (void)stop {
-    _shouldContinue=NO;
+    [self.lifeTimer invalidate];
+}
+
+- (void)life:(NSTimer *)timer {
+    [self setNeedsDisplay];
 }
 
 - (void)go {
-    _shouldContinue=YES;
-    [self life];
+    self.lifeTimer = [NSTimer scheduledTimerWithTimeInterval:1/_framesPerSecond target:self selector:@selector(life:) userInfo:nil repeats:YES];
 }
 
 // Only override drawRect: if you perform custom drawing.

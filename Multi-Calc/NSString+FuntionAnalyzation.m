@@ -138,7 +138,7 @@
             function = ^ (double value) {
                 double oldFunctionValue = oldFunction(value);
                 double subFunctionValue = subFunctionToMultiply(value);
-                NSLog(@"%g * %g", oldFunctionValue, subFunctionValue);
+                //NSLog(@"%g * %g", oldFunctionValue, subFunctionValue);
                 return oldFunctionValue * subFunctionValue;
             };
         }

@@ -39,7 +39,7 @@
 @synthesize graphOrigin=_graphOrigin;
 @synthesize scale=_scale;
 
-- (void)scroll:(UIPanGestureRecognizer *)pan
+- (IBAction)scroll:(UIPanGestureRecognizer *)pan
 {
     if ((pan.state==UIGestureRecognizerStateChanged)||(pan.state==UIGestureRecognizerStateEnded)) {
         CGPoint translation = [pan translationInView:self];
@@ -48,7 +48,7 @@
     }
 }
 
-- (void)zoom:(UIPinchGestureRecognizer *)pinch
+- (IBAction)zoom:(UIPinchGestureRecognizer *)pinch
 {
     if ((pinch.state==UIGestureRecognizerStateChanged)||(pinch.state==UIGestureRecognizerStateEnded)) {
          pointToScaleAround=[pinch locationInView:self];
@@ -56,6 +56,17 @@
          self.scale*=scale;
          pinch.scale=1;
      }
+}
+
+- (IBAction)doubleTap:(UITapGestureRecognizer *)tap {
+    if (tap.state==UIGestureRecognizerStateEnded) {
+        pointToScaleAround=[tap locationInView:self];
+        if (tap.numberOfTouches==1) {
+            self.scale*=2;
+        } else {
+            self.scale*=(.5);
+        }
+    }
 }
 
 - (void)scaleXAroundPointToScale:(double)scale {
@@ -276,11 +287,11 @@
 - (void)drawEquation:(Equation *)equation inContext:(CGContextRef)context//only called for polar and function
 {
     if (equation.type==EquationTypeFunction) {
-        [self drawFunction:(Function)[self.brain functionForEquation:equation] inContext:context];
+        [self drawFunction:(Function)equation.function inContext:context];
     } else if (equation.type==EquationTypeParametric) {
-        [self drawParametricX:[[self.brain functionsForParametric:equation] objectAtIndex:0] Y:[[self.brain functionsForParametric:equation] lastObject] inContext:context];
+        [self drawParametricX:equation.function Y:equation.functionY inContext:context];
     } else if (equation.type==EquationTypePolar) {
-        [self drawPolar:[self.brain functionForEquation:equation] inContext:context];
+        [self drawPolar:equation.function inContext:context];
     }
 }
 

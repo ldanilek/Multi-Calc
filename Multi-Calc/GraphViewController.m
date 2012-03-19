@@ -136,23 +136,31 @@
 - (void)setUpGestures {
     UIPanGestureRecognizer *pangesture = [[UIPanGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(scroll:)];
     UIPinchGestureRecognizer *pinchgesture = [[UIPinchGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(zoom:)];
+    UITapGestureRecognizer *tapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(doubleTap:)];
+    tapGesture.numberOfTapsRequired=2;
+    UITapGestureRecognizer *zoomOutTapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(doubleTap:)];
+    zoomOutTapGesture.numberOfTapsRequired=2;
+    zoomOutTapGesture.numberOfTouchesRequired=2;
+    [self.graphView addGestureRecognizer:zoomOutTapGesture];
+    [self.graphView addGestureRecognizer:tapGesture];
     [self.graphView addGestureRecognizer:pangesture];
     [self.graphView addGestureRecognizer:pinchgesture];
 }
 
 @synthesize delegate=_delegate;
 
-- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
-{
-    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
-    if (self) {
-        // Custom initialization
-    }
-    return self;
-}
-
 - (IBAction)backToMenu:(id)sender {
     [[self presentingViewController] dismissModalViewControllerAnimated:YES];
+}
+
+- (void)setGraphSettings {
+    self.graphView.tStep= [self.delegate valueForSettingTitle:@"T Increment"];
+    self.graphView.tMin = [self.delegate valueForSettingTitle:@"T Min"];
+    self.graphView.tMax = [self.delegate valueForSettingTitle:@"T Max"];
+    self.graphView.thetaStep= [self.delegate valueForSettingTitle:@"θ Increment"];
+    self.graphView.thetaMin = [self.delegate valueForSettingTitle:@"Min θ"];
+    self.graphView.thetaMax = [self.delegate valueForSettingTitle:@"Max θ"];
+    self.graphView.scale=[self.delegate valueForSettingTitle:@"Scale"];
 }
 
 - (void)viewDidLoad
@@ -163,13 +171,7 @@
     CalculatorBrain *brain = [[CalculatorBrain alloc] init];
     brain.delegate=self.delegate;
     self.graphView.brain=brain;
-    self.graphView.tStep= [self.delegate valueForSettingTitle:@"T Increment"];
-    self.graphView.tMin = [self.delegate valueForSettingTitle:@"T Min"];
-    self.graphView.tMax = [self.delegate valueForSettingTitle:@"T Max"];
-    self.graphView.thetaStep= [self.delegate valueForSettingTitle:@"θ Increment"];
-    self.graphView.thetaMin = [self.delegate valueForSettingTitle:@"Min θ"];
-    self.graphView.thetaMax = [self.delegate valueForSettingTitle:@"Max θ"];
-    self.graphView.scale=[self.delegate valueForSettingTitle:@"Scale"];
+    [self setGraphSettings];
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
 }
@@ -182,6 +184,8 @@
 }
 
 - (IBAction)refresh:(id)sender {
+    [self.graphView reloadEquations];
+    [self setGraphSettings];
     [self.graphView setNeedsDisplay];
 }
 

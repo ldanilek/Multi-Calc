@@ -10,15 +10,29 @@
 #import "CalculatorButtonsView.h"
 
 @interface EquationEditViewController ()
+@property (weak, nonatomic) IBOutlet UISegmentedControl *parametricInputControl;
 
 @end
 
 @implementation EquationEditViewController
 
+- (IBAction)parametricInputValueChanged:(UISegmentedControl *)sender {
+    if (self.parametricInputControl.selectedSegmentIndex) {
+        self.changedEquation.functionString=self.equationTextView.text;
+        self.equationTextView.text=self.changedEquation.functionYString;
+    } else {
+        self.changedEquation.functionYString=self.equationTextView.text;
+        self.equationTextView.text=self.changedEquation.functionString;
+    }
+}
+
+@synthesize parametricInputControl = _parametricInputControl;
+
 @synthesize buttonViews=_buttonViews;
 @synthesize buttonScrollView = _buttonScrollView;
 @synthesize equationTextView = _equationTextView;
 @synthesize typeControl = _typeControl;
+@synthesize variableButton = _variableButton;
 
 @synthesize equationToEdit=_equationToEdit;
 
@@ -82,14 +96,31 @@
     if (!_changedEquation) {
         _changedEquation=[[Equation alloc] initWithFunction:self.equationToEdit.functionString variable:self.equationToEdit.variable];
         _changedEquation.type=self.equationToEdit.type;
+        _changedEquation.graph=self.equationToEdit.graph;
+        _changedEquation.table=self.equationToEdit.table;
+        if (_changedEquation.type==EquationTypeParametric) {
+            _changedEquation.functionYString=self.equationToEdit.functionYString;
+        }
     }
     return _changedEquation;
 }
 
+- (unsigned int)indexOfType:(EquationType)type {
+    for (int index=0; index<self.typeControl.numberOfSegments; index++) {
+        EquationType typeForIndex = [self typeForTitle:[self.typeControl titleForSegmentAtIndex:index]];
+        if (typeForIndex==type) {
+            return index;
+        }
+    }
+    NSLog(@"Unrecognized Type");
+    return EquationTypeFunction;
+}
+
 - (void)viewWillAppear:(BOOL)animated {
+    [self.variableButton setTitle:self.changedEquation.variable forState:UIControlStateNormal];
     self.equationTextView.text=self.changedEquation.functionString;
-    self.typeControl.selectedSegmentIndex=0;
-    //self.yEqualsLabel.text = [[Equation dependentVariableForType:self.changedEquation.type] stringByAppendingString:@" ="];
+    self.typeControl.selectedSegmentIndex=[self indexOfType:self.changedEquation.type];
+    self.parametricInputControl.hidden=self.changedEquation.type!=EquationTypeParametric;
     [super viewWillAppear:animated];
 }
 
@@ -106,8 +137,43 @@
     [self setButtonScrollView:nil];
     [self setEquationTextView:nil];
     [self setTypeControl:nil];
+    [self setVariableButton:nil];
+    [self setParametricInputControl:nil];
     [super viewDidUnload];
     // Release any retained subviews of the main view.
+}
+
+- (EquationType)typeForTitle:(NSString *)title {
+    if ([title equals:@"Y ="]) {
+        return EquationTypeFunction;
+    } else if ([title equals:[self.typeControl titleForSegmentAtIndex:1]]) {
+        return EquationTypeParametric;
+    } else if ([title equals:@"r ="]) {
+        return EquationTypePolar;
+    } else {
+        NSLog(@"Unrecognized Type");
+        return EquationTypeFunction;
+    }
+}
+
+- (IBAction)typeChanged:(UISegmentedControl *)sender
+{
+    NSString *title = [sender titleForSegmentAtIndex:sender.selectedSegmentIndex];
+    self.changedEquation.type=[self typeForTitle:title];
+    self.changedEquation.variable=[Equation variableForType:self.changedEquation.type];
+    self.equationTextView.text = [self.equationTextView.text stringByReplacingOccurrencesOfString:self.variableButton.titleLabel.text withString:self.changedEquation.variable];
+    [self.variableButton setTitle:self.changedEquation.variable forState:UIControlStateNormal];
+    self.parametricInputControl.hidden=self.changedEquation.type!=EquationTypeParametric;
+    if (!self.parametricInputControl.hidden) {
+        if (!self.changedEquation.functionYString) {
+            self.changedEquation.functionYString=@"";
+        }
+        if (self.parametricInputControl.selectedSegmentIndex) {
+            self.equationTextView.text=self.changedEquation.functionYString;
+        } else {
+            self.equationTextView.text=self.changedEquation.functionString;
+        }
+    }
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
@@ -116,7 +182,11 @@
 }
 
 - (IBAction)save:(id)sender {
-    self.changedEquation.functionString=self.equationTextView.text;
+    if (self.changedEquation.type==EquationTypeParametric&&self.parametricInputControl.selectedSegmentIndex) {
+        self.changedEquation.functionYString=self.equationTextView.text;
+    } else {
+         self.changedEquation.functionString=self.equationTextView.text;
+    }
     [self.delegate editEquationViewController:self changedEquation:self.equationToEdit toEquation:self.changedEquation];
 }
 @end

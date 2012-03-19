@@ -139,7 +139,6 @@
 		9BB057831501B5460036207D /* ConwayBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BB057821501B5460036207D /* ConwayBrain.m */; };
 		9BCA0FCE14F81DC300AFC34A /* default Icon-72.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BCA0FCD14F81DC300AFC34A /* default Icon-72.png */; };
 		9BD062A51509934300BFB8DB /* MonomialRootsBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD062A41509934300BFB8DB /* MonomialRootsBrain.m */; };
-		9BD3C57815157B7500FB603C /* SavedEquations.plist in Resources */ = {isa = PBXBuildFile; fileRef = 9BD3C57715157B7500FB603C /* SavedEquations.plist */; };
 		9BD3C5821516938F00FB603C /* NSArray+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD3C5811516938F00FB603C /* NSArray+Convenience.m */; };
 		9BD3C58515169FAF00FB603C /* EquationEditViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD3C58415169FAF00FB603C /* EquationEditViewController.m */; };
 		9BD3C5881516A2EA00FB603C /* EditEquationSettingViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD3C5871516A2EA00FB603C /* EditEquationSettingViewController.m */; };
@@ -358,7 +357,6 @@
 		9BCA0FCD14F81DC300AFC34A /* default Icon-72.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "default Icon-72.png"; sourceTree = "<group>"; };
 		9BD062A31509934300BFB8DB /* MonomialRootsBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MonomialRootsBrain.h; sourceTree = "<group>"; };
 		9BD062A41509934300BFB8DB /* MonomialRootsBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MonomialRootsBrain.m; sourceTree = "<group>"; };
-		9BD3C57715157B7500FB603C /* SavedEquations.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = SavedEquations.plist; sourceTree = "<group>"; };
 		9BD3C5801516938E00FB603C /* NSArray+Convenience.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSArray+Convenience.h"; sourceTree = "<group>"; };
 		9BD3C5811516938F00FB603C /* NSArray+Convenience.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSArray+Convenience.m"; sourceTree = "<group>"; };
 		9BD3C58315169FAF00FB603C /* EquationEditViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EquationEditViewController.h; sourceTree = "<group>"; };
@@ -574,7 +572,6 @@
 				9BD3C58415169FAF00FB603C /* EquationEditViewController.m */,
 				9BD3C5861516A2E900FB603C /* EditEquationSettingViewController.h */,
 				9BD3C5871516A2EA00FB603C /* EditEquationSettingViewController.m */,
-				9BD3C57715157B7500FB603C /* SavedEquations.plist */,
 				9B06B18F151506DD00C59726 /* Equation.h */,
 				9B06B190151506DD00C59726 /* Equation.m */,
 				9B7035AE14CFE05B000D5F41 /* CalculatorViewController.h */,
@@ -895,7 +892,6 @@
 				9B01C68714F82604003497E7 /* default Icon.png in Resources */,
 				9B01C68914F82607003497E7 /* RetinaIcon.png in Resources */,
 				9B0D94D51506D92300E423C5 /* ProgramFormula.css in Resources */,
-				9BD3C57815157B7500FB603C /* SavedEquations.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

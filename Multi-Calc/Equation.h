@@ -17,6 +17,8 @@ typedef enum {
 
 @interface Equation : NSObject
 
+- (NSString *)functionDescription;
++ (NSString *)variableForType:(EquationType)type;
 + (NSString *)dependentVariableForType:(EquationType)type;
 + (EquationType)equationTypeForTitle:(NSString *)title;
 - (NSDictionary *)archiveCopy;
@@ -28,5 +30,7 @@ typedef enum {
 @property (nonatomic, strong) NSString *functionYString;///parametric only
 @property (nonatomic) BOOL graph;
 @property (nonatomic) BOOL table;
+@property (nonatomic, strong) Function function;
+@property (nonatomic, strong) Function functionY;
 
 @end

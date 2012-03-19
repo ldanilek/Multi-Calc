@@ -24,10 +24,10 @@
 }
 
 - (void)reloadEquations;
-@property (strong, nonatomic, readonly) NSArray *equations;//no synthesize!
-- (void)zoom:(UIPinchGestureRecognizer *)pinch;
-
-- (void)scroll:(UIPanGestureRecognizer *)pan;
+@property (strong, nonatomic, readonly) NSArray *equations;
+- (IBAction)zoom:(UIPinchGestureRecognizer *)pinch;
+- (IBAction)scroll:(UIPanGestureRecognizer *)pan;
+- (IBAction)doubleTap:(UITapGestureRecognizer *)tap;
 
 @property (nonatomic) CGPoint graphOrigin;//in bounds point coordinates
 //@property (nonatomic) double xScale;

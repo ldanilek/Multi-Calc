@@ -49,10 +49,27 @@
     }
 }
 
+- (EquationType)typeFromVariable {
+    if ([self.variable equals:@"x"]) {
+        return EquationTypeFunction;
+    } else if ([self.variable equals:THETA]) {
+        return EquationTypePolar;
+    } else if ([self.variable equals:@"t"]) {
+        return EquationTypeParametric;
+    } else {
+        NSLog(@"Unrecognized Variable");
+        return EquationTypeFunction;
+    }
+}
+
 + (Equation *)equationForDictionary:(NSDictionary *)dict {
     Equation *answer = [[Equation alloc] initWithFunction:[dict objectForKey:@"Function"] variable:[dict objectForKey:@"Variable"]];
     answer.graph=[[dict objectForKey:@"Graph"] boolValue];
     answer.table = [[dict objectForKey:@"Table"] boolValue];
+    answer.type=[answer typeFromVariable];
+    if (answer.type==EquationTypeParametric) {
+        answer.functionYString=[dict objectForKey:@"FunctionY"];
+    }
     return answer;
 }
 
@@ -62,6 +79,9 @@
     [archive setObject:self.variable forKey:@"Variable"];
     [archive setObject:[NSNumber numberWithBool:self.graph] forKey:@"Graph"];
     [archive setObject:[NSNumber numberWithBool:self.table] forKey:@"Table"];
+    if (self.type==EquationTypeParametric) {
+        [archive setObject:self.functionYString forKey:@"FunctionY"];
+    }
     return [archive copy];
 }
 
@@ -77,6 +97,27 @@
     }
 }
 
++ (NSString *)variableForType:(EquationType)type {
+    switch (type) {
+        case EquationTypeFunction:
+            return @"x";
+            break;
+            
+        case EquationTypeParametric:
+            return @"t";
+            break;
+            
+        case EquationTypePolar:
+            return THETA;
+            break;
+            
+        default:
+            NSLog(@"Unrecognized Type");
+            abort();
+            break;
+    }
+}
+
 - (id)initWithFunction:(NSString *)function variable:(NSString *)variable {
     if (self=[super init]) {
         self.type=[Equation equationTypeForVariable:variable];
@@ -84,8 +125,28 @@
         self.variable=variable;
         self.graph=YES;
         self.table=YES;
+        if (self.type==EquationTypeParametric) {
+            self.functionYString = @"";
+        }
     }
     return self;
+}
+
+@synthesize function=_function;
+@synthesize functionY=_functionY;
+
+- (Function)function {
+    if (!_function) {
+        _function=[self.functionString analyzeFunctionForVariable:self.variable];
+    }
+    return _function;
+}
+
+- (Function)functionY {
+    if (!_functionY) {
+        _functionY=[self.functionYString analyzeFunctionForVariable:self.variable];
+    }
+    return _functionY;
 }
 
 @synthesize variable=_variable;
@@ -93,8 +154,21 @@
 @synthesize graph=_graph;
 @synthesize table=_table;
 
+- (NSString *)functionDescription {
+    if (self.type==EquationTypeParametric) {
+        return [NSString stringWithFormat:@"X=%@, Y=%@", self.functionString, self.functionYString];
+    } else if (self.type==EquationTypeFunction) {
+        return [NSString stringWithFormat:@"Y=%@", self.functionString];
+    } else if (self.type==EquationTypePolar) {
+        return [NSString stringWithFormat:@"r=%@", self.functionString];
+    } else {
+        NSLog(@"Unrecognized Type");
+        abort();
+    }
+}
+
 - (NSString *)description {
-    return [NSString stringWithFormat:@"Equation:%@ with variable:%@. Graph:%d. Table:%d.", self.functionString, self.variable, self.graph, self.table];
+    return [NSString stringWithFormat:@"Equation:%@ with variable:%@. Graph:%d. Table:%d.", [self functionDescription], self.variable, self.graph, self.table];
 }
 
 @end

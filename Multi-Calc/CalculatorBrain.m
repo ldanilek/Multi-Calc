@@ -31,32 +31,8 @@
     return cartesian;
 }
 
-- (NSMutableDictionary *)allStoredFunctions {
-    NSString *documentsDirectoryPath = [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) objectAtIndex:0];
-    NSString *finalPath = [documentsDirectoryPath stringByAppendingPathComponent:@"SavedEquations.plist"];
-    NSMutableDictionary *pListData = [NSMutableDictionary dictionaryWithContentsOfFile:finalPath];
-    return pListData;
-}
-
-- (Function)fetchFunctionFromPList:(NSString *)equation {
-    NSMutableDictionary *pListData = [self allStoredFunctions];
-    return [pListData valueForKey:equation];
-}
-
-- (void)storeFunction:(Function)function inPListForEquation:(NSString *)equation {
-    NSString *documentsDirectoryPath = [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) objectAtIndex:0];
-    NSString *finalPath = [documentsDirectoryPath stringByAppendingPathComponent:@"SavedEquations.plist"];
-    NSMutableDictionary *pListData = [NSMutableDictionary dictionaryWithContentsOfFile:finalPath];
-    [pListData setValue:function forKey:equation];
-    [pListData writeToFile:finalPath atomically:NO];
-}
-
 - (Function)functionForEquation:(NSString *)equation variable:(NSString *)variable {
-    Function function = [self fetchFunctionFromPList:equation];
-    if (!function) {
-        function=[equation analyzeFunctionForVariable:variable];
-        [self storeFunction:(Function)function inPListForEquation:(NSString *)equation];
-    }
+    Function function = [equation analyzeFunctionForVariable:variable];
     return function;
 }
 
@@ -115,7 +91,7 @@
         Function second = [self functionForEquation:equation.functionYString variable:equation.variable];
         return [NSArray arrayWithObjects:first, second, nil];
     } else {
-        return [self functionForEquation:equation];
+        return [NSArray arrayWithObject:[self functionForEquation:equation]];
     }
 }
 

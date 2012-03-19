@@ -363,8 +363,6 @@
     return _buttons;
 }
 
-
-
 - (void)iPadChangeButtonsForRotationDuration:(NSTimeInterval)duration rotate:(double)angle{
     for (id buttonOrLabel in self.buttons) {
         UIView *button=buttonOrLabel;
@@ -575,6 +573,7 @@
         [myLifeView addGestureRecognizer:reLoadGesture];
         [myLifeView go];
         [self.view addSubview:myLifeView];
+        self.conwayLifeView=myLifeView;
     }
 }
 
@@ -590,8 +589,6 @@
         myInt/=uselessRandom;
     }
 }
-
-
 #pragma mark - System Direct
 
 - (void)vibrate
@@ -808,8 +805,8 @@
 }
 
 - (void)viewDidAppear:(BOOL)animated {
+    [self.conwayLifeView go];
     [[UIDevice currentDevice] beginGeneratingDeviceOrientationNotifications];
-    
 }
 
 - (void)viewDidLoad
@@ -892,6 +889,7 @@
 
 - (void)viewWillDisappear:(BOOL)animated
 {
+    [self.conwayLifeView stop];
     [[UIDevice currentDevice] endGeneratingDeviceOrientationNotifications];
     [super viewWillDisappear:animated];
 }

@@ -12,6 +12,7 @@
 
 @interface EquationEditViewController : UIViewController
 
+- (IBAction)typeChanged:(UISegmentedControl *)sender;
 - (IBAction)operationPressed:(UIButton *)sender;
 - (IBAction)digitPressed:(UIButton *)sender;
 - (IBAction)save:(id)sender;
@@ -22,6 +23,7 @@
 @property (weak, nonatomic) IBOutlet UIScrollView *buttonScrollView;
 @property (weak, nonatomic) IBOutlet UITextView *equationTextView;
 @property (weak, nonatomic) IBOutlet UISegmentedControl *typeControl;
+@property (weak, nonatomic) IBOutlet UIButton *variableButton;
 
 @property (nonatomic) BOOL firstOperationLayoutShowing;
 
