@@ -154,7 +154,6 @@
                 firstThingToDivide=NO;
                 function = ^ (double value) {
                     double firstThingInDivision = subFunctionToDivide(value);
-                    NSLog(@"First thing in division is %g", firstThingInDivision);
                     return firstThingInDivision;
                 };
             } else {
@@ -162,8 +161,29 @@
                 function=^(double value) {
                     double oldFunctionValue = oldFunction(value);
                     double subFunctionDivideValue = subFunctionToDivide(value);
-                    NSLog(@"%g / %g", oldFunctionValue, subFunctionDivideValue);
                     return oldFunctionValue/subFunctionDivideValue;
+                };
+            }
+        }
+        return function;
+    }
+    
+    if ([functionString containsString:@"^"]) {
+        NSArray *stringsToExponent = [functionString componentsSeparatedByString:@"^"];
+        BOOL firstThingToExponent=YES;
+        for (NSString *toExponent in stringsToExponent) {
+            Function subFunctionToExponent = [toExponent analyzeFunctionForVariable:independentVariable];
+            if (firstThingToExponent) {
+                function = ^ (double value) {
+                    return subFunctionToExponent(value);
+                };
+                firstThingToExponent=NO;
+            } else {
+                Function oldFunction = function;
+                function=^(double value) {
+                    double base = oldFunction(value);
+                    double exponent= subFunctionToExponent(value);
+                    return pow(base,exponent);
                 };
             }
         }

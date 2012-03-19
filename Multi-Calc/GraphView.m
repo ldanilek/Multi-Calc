@@ -19,14 +19,8 @@
 
 @synthesize equations=_equations;
 
-- (void)setEquations:(NSArray *)equations {
-    NSMutableArray *equationsWhichAreEquations = [NSMutableArray arrayWithCapacity:equations.count];
-    for (id mayBeEquation in equations) {
-        if ([mayBeEquation isKindOfClass:[Equation class]]) {
-            [equationsWhichAreEquations addObject:mayBeEquation];
-        }
-    }
-    _equations = [equationsWhichAreEquations copy];
+- (void)reloadEquations {
+    _equations=[self.brain graphEquations];
 }
 
 - (NSArray *)equations {

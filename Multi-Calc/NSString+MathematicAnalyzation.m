@@ -126,14 +126,7 @@
             nested--;
         }
     }
-    int totalHowMany = [expression occurancesOfString:@"("]+1;
-    dispatch_async(dispatch_get_main_queue(), ^{
-        [[NSNotificationCenter defaultCenter] postNotificationName:ANALYZEINPUTTOTAL object:delegate userInfo:[NSDictionary dictionaryWithObject:[NSNumber numberWithInt:totalHowMany] forKey:TOTALPROCESSCOUNTKEY]];
-    });
     for (int n=1; n<=howManyTimes; n++) {//10 times
-        dispatch_async(dispatch_get_main_queue(), ^{
-            [[NSNotificationCenter defaultCenter] postNotificationName:ANALYZEINPUTSTARTING object:delegate userInfo:[NSDictionary dictionaryWithObject:[NSNumber numberWithInt:n] forKey:CURRENTPROCESSKEY]];
-        });
         if ([expression containsString:@")"]) {
             NSRange rangeOfEnd = [expression rangeOfString:@")"];
             if (expression.length>rangeOfEnd.location+1) {

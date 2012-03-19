@@ -17,11 +17,11 @@
 @synthesize delegate=_delegate;
 
 - (IBAction)done:(id)sender {
-    [self.delegate editEquationSettingViewController:self changedEquation:self.equationToEdit toEquation:self.changedEquation];
+    [self.delegate editEquationViewController:self changedEquation:self.equationToEdit toEquation:self.changedEquation];
 }
 
 - (IBAction)cancel:(id)sender {
-    [self.delegate editEquationSettingViewController:self changedEquation:self.equationToEdit toEquation:self.equationToEdit];
+    [self.delegate editEquationViewController:self changedEquation:self.equationToEdit toEquation:self.equationToEdit];
 }
 
 @synthesize equationToEdit=_equationToEdit;

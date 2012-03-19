@@ -8,18 +8,11 @@
 
 #import <UIKit/UIKit.h>
 #import "Equation.h"
-
-@class EditEquationSettingViewController;
-
-@protocol EditEquationSettingsDelegate <NSObject>
-
-- (void)editEquationSettingViewController:(EditEquationSettingViewController *)editequationsettingviewcontroller changedEquation:(Equation *)oldEquation toEquation:(Equation *)newEquation;
-
-@end
+#import "MultiCalcProtocol.h"
 
 @interface EditEquationSettingViewController : UIViewController <UITableViewDelegate, UITableViewDataSource>
 
-@property (nonatomic, weak) id <EditEquationSettingsDelegate> delegate;
+@property (nonatomic, weak) id <EditEquationDelegate> delegate;
 @property (nonatomic, strong) Equation *equationToEdit;
 @property (nonatomic, strong) Equation *changedEquation;
 - (IBAction)done:(id)sender;

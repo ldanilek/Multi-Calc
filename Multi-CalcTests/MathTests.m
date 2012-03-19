@@ -104,6 +104,12 @@
     STAssertEquals(test3, 5.0,@"divide");
     STAssertEquals(testNegative2, 5.0,@"divide");
     
+    Function functionExponent = [@"2^3^2" analyzeFunctionForVariable:@"x"];
+    test3=functionExponent(3);
+    testNegative2=functionExponent(-2);
+    STAssertEquals(test3, 64.0,@"Constants power");
+    STAssertEquals(testNegative2, 64.0, @"Constants power");
+    
     Function functionOperations = [@"3+2*4-24/6" analyzeFunctionForVariable:@"x"];
     test3 = functionOperations(3);
     testNegative2 = functionOperations(-2);

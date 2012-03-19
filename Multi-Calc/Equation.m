@@ -93,4 +93,8 @@
 @synthesize graph=_graph;
 @synthesize table=_table;
 
+- (NSString *)description {
+    return [NSString stringWithFormat:@"Equation:%@ with variable:%@. Graph:%d. Table:%d.", self.functionString, self.variable, self.graph, self.table];
+}
+
 @end

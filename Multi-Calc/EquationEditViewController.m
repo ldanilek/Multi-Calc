@@ -18,7 +18,7 @@
 @synthesize buttonViews=_buttonViews;
 @synthesize buttonScrollView = _buttonScrollView;
 @synthesize equationTextView = _equationTextView;
-@synthesize yEqualsLabel = _yEqualsLabel;
+@synthesize typeControl = _typeControl;
 
 @synthesize equationToEdit=_equationToEdit;
 
@@ -47,12 +47,33 @@
     }
 }
 
-- (void)operationPressed:(id)sender {
-    
+@synthesize delegate=_delegate;
+
+- (void)addToDisplay:(NSString *)text {
+    self.equationTextView.text=[self.equationTextView.text stringByAppendingString:text];
 }
 
-- (void)digitPressed:(id)sender {
-    
+- (void)deleteCharacter {
+    NSString *text = [NSString stringWithString:self.equationTextView.text];
+    if (text.length) {
+        text=[text substringToIndex:text.length-1];
+    }
+    self.equationTextView.text=text;
+}
+
+- (IBAction)operationPressed:(UIButton *)sender {
+    NSString *text = sender.titleLabel.text;
+    if ([[CalculatorButtonsView operationsWithParenthesisValue] containsObject:text]) {
+        [self addToDisplay:[text stringByAppendingString:@"("]];
+    } else if ([text equals:@"Delete"]) {
+        [self deleteCharacter];
+    } else {
+        [self addToDisplay:text];
+    }
+}
+
+- (IBAction)digitPressed:(UIButton *)sender {
+    [self addToDisplay:(NSString *)sender.titleLabel.text];
 }
 
 @synthesize changedEquation=_changedEquation;
@@ -67,7 +88,8 @@
 
 - (void)viewWillAppear:(BOOL)animated {
     self.equationTextView.text=self.changedEquation.functionString;
-    self.yEqualsLabel.text = [[Equation dependentVariableForType:self.changedEquation.type] stringByAppendingString:@" ="];
+    self.typeControl.selectedSegmentIndex=0;
+    //self.yEqualsLabel.text = [[Equation dependentVariableForType:self.changedEquation.type] stringByAppendingString:@" ="];
     [super viewWillAppear:animated];
 }
 
@@ -83,7 +105,7 @@
 {
     [self setButtonScrollView:nil];
     [self setEquationTextView:nil];
-    [self setYEqualsLabel:nil];
+    [self setTypeControl:nil];
     [super viewDidUnload];
     // Release any retained subviews of the main view.
 }
@@ -93,4 +115,8 @@
     return YES;
 }
 
+- (IBAction)save:(id)sender {
+    self.changedEquation.functionString=self.equationTextView.text;
+    [self.delegate editEquationViewController:self changedEquation:self.equationToEdit toEquation:self.changedEquation];
+}
 @end

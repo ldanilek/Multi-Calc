@@ -22,7 +22,9 @@
     //float distanceX;
     //float distanceY;
 }
-@property (strong, nonatomic) NSArray *equations;
+
+- (void)reloadEquations;
+@property (strong, nonatomic, readonly) NSArray *equations;//no synthesize!
 - (void)zoom:(UIPinchGestureRecognizer *)pinch;
 
 - (void)scroll:(UIPanGestureRecognizer *)pan;

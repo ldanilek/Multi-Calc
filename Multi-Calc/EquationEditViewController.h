@@ -8,15 +8,21 @@
 
 #import <UIKit/UIKit.h>
 #import "Equation.h"
+#import "MultiCalcProtocol.h"
 
 @interface EquationEditViewController : UIViewController
 
+- (IBAction)operationPressed:(UIButton *)sender;
+- (IBAction)digitPressed:(UIButton *)sender;
+- (IBAction)save:(id)sender;
+@property (nonatomic, weak) id <EditEquationDelegate> delegate;
 @property (nonatomic, strong) Equation *equationToEdit;
 @property (nonatomic, strong) Equation *changedEquation;
 @property (nonatomic, strong) NSArray *buttonViews;
 @property (weak, nonatomic) IBOutlet UIScrollView *buttonScrollView;
 @property (weak, nonatomic) IBOutlet UITextView *equationTextView;
-@property (weak, nonatomic) IBOutlet UILabel *yEqualsLabel;
+@property (weak, nonatomic) IBOutlet UISegmentedControl *typeControl;
+
 @property (nonatomic) BOOL firstOperationLayoutShowing;
 
 @end

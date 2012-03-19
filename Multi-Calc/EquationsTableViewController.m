@@ -272,10 +272,16 @@
     return _brain;
 }
 
-- (void)editEquationSettingViewController:(EditEquationSettingViewController *)editequationsettingviewcontroller changedEquation:(Equation *)oldEquation toEquation:(Equation *)newEquation {
+- (void)editEquationViewController:(id)editViewController changedEquation:(Equation *)oldEquation toEquation:(Equation *)newEquation {
     [self.brain removeEquation:oldEquation];
     [self.brain storeEquation:newEquation];
-    [self dismissModalViewControllerAnimated:YES];
+    if ([self presentedViewController]) {
+        [self dismissModalViewControllerAnimated:YES];
+    }
+    if (![[self.navigationController.viewControllers lastObject] isEqual:self]) {
+        [self.navigationController popViewControllerAnimated:YES];
+    }
+    [self.tableView reloadData];
 }
 
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
@@ -295,6 +301,7 @@
             Equation *equation = [equations objectAtIndex:indexPath.row];
             editvc.equationToEdit=equation;
         }
+        editvc.delegate=self;
     }
 }
 

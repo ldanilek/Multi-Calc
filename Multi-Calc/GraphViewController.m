@@ -133,8 +133,7 @@
     self.operationProgressBar.progress = 0;
 }
 
-
-- (void)setUpGraph {
+- (void)setUpGestures {
     UIPanGestureRecognizer *pangesture = [[UIPanGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(scroll:)];
     UIPinchGestureRecognizer *pinchgesture = [[UIPinchGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(zoom:)];
     [self.graphView addGestureRecognizer:pangesture];
@@ -160,7 +159,10 @@
 {
     //[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(totalFunctionProcesses:) name:COMPUTEFUNCTIONTOTALPROGRESS object:self.brain];
     //[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(startingFunctionProcess:) name:COMPUTEFUNCTIONSTARTPROCESS object:self.brain];
-    self.graphView.brain=[[CalculatorBrain alloc] init];
+    [self setUpGestures];
+    CalculatorBrain *brain = [[CalculatorBrain alloc] init];
+    brain.delegate=self.delegate;
+    self.graphView.brain=brain;
     self.graphView.tStep= [self.delegate valueForSettingTitle:@"T Increment"];
     self.graphView.tMin = [self.delegate valueForSettingTitle:@"T Min"];
     self.graphView.tMax = [self.delegate valueForSettingTitle:@"T Max"];
@@ -188,7 +190,12 @@
     return YES;
 }
 
+- (void)viewWillLayoutSubviews {
+    [self.graphView setNeedsDisplay];
+}
+
 - (void)viewWillAppear:(BOOL)animated {
+    [self.graphView reloadEquations];
     [self.graphView setNeedsDisplay];
     [super viewWillAppear:YES];
 }

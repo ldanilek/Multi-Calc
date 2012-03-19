@@ -462,3 +462,11 @@ static BOOL nonBlankGoodCoordinate(ThreeD coord) {
 @property (nonatomic, weak) UIViewController <CalculatorViewControllerDelegateProtocol> * delegate;
 
 @end
+
+@class Equation;
+
+@protocol EditEquationDelegate <NSObject>
+
+- (void)editEquationViewController:(id)editViewController changedEquation:(Equation *)oldEquation toEquation:(Equation *)newEquation;
+
+@end

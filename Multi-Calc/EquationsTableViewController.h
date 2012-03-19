@@ -11,7 +11,8 @@
 #import "EquationEditViewController.h"
 #import "EditEquationSettingViewController.h"
 
-@interface EquationsTableViewController : UITableViewController <GrapherProtocol, EditEquationSettingsDelegate>
+@interface EquationsTableViewController : UITableViewController <GrapherProtocol, EditEquationDelegate>
+
 - (IBAction)backToMenu:(id)sender;
 
 @end
