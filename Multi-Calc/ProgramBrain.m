@@ -371,9 +371,6 @@
     return clearText;
 }
 
-#warning INCOMPLETE_CODES
-
-
 + (NSString *)codeClearText:(NSString *)clearText withCodeType:(CodeType)type variation:(int)variation
 {
     if (type==BaseSwitch) {

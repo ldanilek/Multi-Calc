@@ -17,6 +17,8 @@ typedef enum {
 
 @interface Equation : NSObject
 
++ (NSString *)dependentVariableForType:(EquationType)type;
++ (EquationType)equationTypeForTitle:(NSString *)title;
 - (NSDictionary *)archiveCopy;
 + (Equation *)equationForDictionary:(NSDictionary *)dict;
 - (id)initWithFunction:(NSString *)function variable:(NSString *)variable;

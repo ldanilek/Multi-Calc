@@ -8,14 +8,28 @@
 
 #import "CalculatorBrain.h"
 #import "Equation.h"
+#import "NSArray+Convenience.h"
 
 @implementation CalculatorBrain
+
+@synthesize radians=_radians;
 @synthesize delegate=_delegate;
 
 @synthesize operand;
 @synthesize nestedParenthesis;
 
 @synthesize functions;
+
+- (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polarCoordinate {
+    BOOL degrees = ![self.delegate valueForSettingTitle:@"Radians"];
+    if (degrees) {
+        polarCoordinate.theta*=(M_PI/180);
+    }
+    Cartesian cartesian;
+    cartesian.x=cos(polarCoordinate.theta)*polarCoordinate.r;
+    cartesian.y=sin(polarCoordinate.theta)*polarCoordinate.r;
+    return cartesian;
+}
 
 - (NSMutableDictionary *)allStoredFunctions {
     NSString *documentsDirectoryPath = [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES) objectAtIndex:0];
@@ -52,8 +66,19 @@
 
 #define EQUATIONS_ARRAY_KEY @"Array of All Equations"
 
+- (NSArray *)equations {
+    return [[self allEquations] convertToEquations];
+}
+
+- (NSArray *)equationsForType:(EquationType)equationType {
+    return [[[self allEquations] filter:^BOOL(NSDictionary *equationDict) {
+        Equation *equation = [Equation equationForDictionary:equationDict];
+        return equation.type==equationType;
+    }] convertToEquations];
+}
+
 + (NSArray *)defaultEquations {
-    return [NSArray arrayWithObjects:[[Equation alloc] initWithFunction:@"x" variable:@"x"], [[Equation alloc] initWithFunction:@"x^3" variable:@"x"], nil];
+    return [NSArray arrayWithObjects:[[[Equation alloc] initWithFunction:@"x" variable:@"x"] archiveCopy], [[[Equation alloc] initWithFunction:@"x^3" variable:@"x"] archiveCopy], nil];
 }
 
 - (NSArray *)allEquations {
@@ -79,13 +104,9 @@
 }
 
 - (NSArray *)graphEquations {
-    NSMutableArray *graphEquations = [[NSMutableArray alloc] init];
-    for (NSDictionary *equation in [self allEquations]) {
-        if ([[equation objectForKey:@"Graph"] boolValue]) {
-            [graphEquations addObject:[Equation equationForDictionary:equation]];
-        }
-    }
-    return [graphEquations copy];
+    return [[[self allEquations] filter:^BOOL(NSDictionary *dict) {
+        return [[dict objectForKey:@"Graph"] boolValue];
+    }] convertToEquations];
 }
 
 - (NSArray *)functionsForParametric:(Equation *)equation {
@@ -99,13 +120,9 @@
 }
 
 - (NSArray *)tableEquations {
-    NSMutableArray *tableEquations = [[NSMutableArray alloc] init];
-    for (NSDictionary *equation in [self allEquations]) {
-        if ([[equation objectForKey:@"Table"] boolValue]) {
-            [tableEquations addObject:[Equation equationForDictionary:equation]];
-        }
-    }
-    return [tableEquations copy];
+    return [[self allEquations] filter:^BOOL(NSDictionary *dict) {
+        return [[dict objectForKey:@"Table"] boolValue];
+    }];
 }
 
 - (NSMutableArray *)functions
@@ -117,7 +134,6 @@
 }
 
 #define PROCESS_SPEED 15
-@synthesize radians=_radians;
 
 - (void)deleteCharacter:(NSString *)character
 {

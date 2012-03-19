@@ -7,12 +7,47 @@
 //
 
 #import "Equation.h"
+#import "MultiCalcProtocol.h"
 
 @implementation Equation
+
++ (NSString *)dependentVariableForType:(EquationType)type {
+    switch (type) {
+        case EquationTypeFunction:
+            return @"Y";
+            break;
+            
+        case EquationTypeParametric:
+            return @"X, Y";
+            break;
+            
+        case EquationTypePolar:
+            return @"r";
+            break;
+            
+        default:
+            return @"Y";
+            NSLog(@"Unrecognized equation type");
+            break;
+    }
+}
 
 @synthesize type=_type;
 
 @synthesize functionYString=_functionYString;
+
++ (EquationType)equationTypeForTitle:(NSString *)title {
+    if ([title equals:@"Function"]) {
+        return EquationTypeFunction;
+    } else if ([title equals:@"Parametric"]) {
+        return EquationTypeParametric;
+    } else if ([title equals:@"Polar"]) {
+        return EquationTypePolar;
+    } else {
+        NSLog(@"Unrecognized Equation Type");
+        return EquationTypeFunction;
+    }
+}
 
 + (Equation *)equationForDictionary:(NSDictionary *)dict {
     Equation *answer = [[Equation alloc] initWithFunction:[dict objectForKey:@"Function"] variable:[dict objectForKey:@"Variable"]];
@@ -30,8 +65,21 @@
     return [archive copy];
 }
 
++ (EquationType)equationTypeForVariable:(NSString *)variable{
+    if ([variable equals:@"x"]) {
+        return EquationTypeFunction;
+    } else if ([variable equals:@"t"]) {
+        return EquationTypeParametric;
+    } else if ([variable equals:THETA]) {
+        return EquationTypePolar;
+    } else {
+        return EquationTypeFunction;
+    }
+}
+
 - (id)initWithFunction:(NSString *)function variable:(NSString *)variable {
     if (self=[super init]) {
+        self.type=[Equation equationTypeForVariable:variable];
         self.functionString=function;
         self.variable=variable;
         self.graph=YES;

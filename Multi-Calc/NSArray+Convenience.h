@@ -1,0 +1,16 @@
+//
+//  NSArray+Convenience.h
+//  Multi-Calc
+//
+//  Created by Lee Danilek on 3/18/12.
+//  Copyright (c) 2012 Ship Shape. All rights reserved.
+//
+
+#import <Foundation/Foundation.h>
+
+@interface NSArray (Convenience)
+
+- (NSArray *)filter:(BOOL(^)(id))predicate;
+- (NSArray *)convertToEquations;
+
+@end

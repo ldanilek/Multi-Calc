@@ -8,6 +8,7 @@
 
 #import "EquationsTableViewController.h"
 #import "CalculatorBrain.h"
+#import "NSString+ConvenienceString.h"
 #import "Equation.h"
 
 @interface EquationsTableViewController ()
@@ -256,7 +257,7 @@
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
     NSString *titleOfSection = [[self.class arrayOfKindsOfEquations] objectAtIndex:section];
-    NSArray *equationsForType = [self.delegate equationsForTitle:titleOfSection];
+    NSArray *equationsForType = [self.brain equationsForType:[Equation equationTypeForTitle:titleOfSection]];
     return [equationsForType count];
 }
 
@@ -264,12 +265,56 @@
     [[self presentingViewController] dismissModalViewControllerAnimated:YES];
 }
 
+- (CalculatorBrain *)brain {
+    if (!_brain) {
+        _brain=[[CalculatorBrain alloc] init];
+    }
+    return _brain;
+}
+
+- (void)editEquationSettingViewController:(EditEquationSettingViewController *)editequationsettingviewcontroller changedEquation:(Equation *)oldEquation toEquation:(Equation *)newEquation {
+    [self.brain removeEquation:oldEquation];
+    [self.brain storeEquation:newEquation];
+    [self dismissModalViewControllerAnimated:YES];
+}
+
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
+    NSIndexPath *indexPath = sender;
+    if ([segue.identifier equals:@"Edit Equation Settings"]) {
+        EditEquationSettingViewController *editvc = segue.destinationViewController;
+        NSArray *equations = [self.brain equationsForType:[Equation equationTypeForTitle:[self tableView:self.tableView titleForHeaderInSection:indexPath.section]]];
+        Equation *equation = [equations objectAtIndex:indexPath.row];
+        editvc.equationToEdit=equation;
+        editvc.delegate=self;
+    } else if ([segue.identifier equals:@"Edit Equation"]) {
+        EquationEditViewController *editvc = segue.destinationViewController;
+        if ([indexPath isKindOfClass:[UIBarButtonItem class]]) {
+            editvc.equationToEdit=[[Equation alloc] initWithFunction:@"" variable:@"x"];
+        } else {
+            NSArray *equations = [self.brain equationsForType:[Equation equationTypeForTitle:[self tableView:self.tableView titleForHeaderInSection:indexPath.section]]];
+            Equation *equation = [equations objectAtIndex:indexPath.row];
+            editvc.equationToEdit=equation;
+        }
+    }
+}
+
+- (void)tableView:(UITableView *)tableView accessoryButtonTappedForRowWithIndexPath:(NSIndexPath *)indexPath {
+    //NSString *function = [tableView cellForRowAtIndexPath:indexPath].textLabel.text;
+    [self performSegueWithIdentifier:@"Edit Equation Settings" sender:indexPath];
+}
+
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
     static NSString *CellIdentifier = @"EquationCell";
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
-    
-    // Configure the cell...
+    if (!cell) {
+        cell=[[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:CellIdentifier];
+    }
+    cell.accessoryType=UITableViewCellAccessoryDetailDisclosureButton;
+    NSArray *equations = [self.brain equationsForType:[Equation equationTypeForTitle:[self tableView:tableView titleForHeaderInSection:indexPath.section]]];
+    Equation *equation = [equations objectAtIndex:indexPath.row];
+    NSString *title = equation.functionString;
+    cell.textLabel.text=title;
     
     return cell;
 }
@@ -277,13 +322,7 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    // Navigation logic may go here. Create and push another view controller.
-    /*
-     <#DetailViewController#> *detailViewController = [[<#DetailViewController#> alloc] initWithNibName:@"<#Nib name#>" bundle:nil];
-     // ...
-     // Pass the selected object to the new view controller.
-     [self.navigationController pushViewController:detailViewController animated:YES];
-     */
+    [self performSegueWithIdentifier:@"Edit Equation" sender:indexPath];
 }
 
 @end

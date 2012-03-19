@@ -167,12 +167,6 @@
     self.graphView.thetaStep= [self.delegate valueForSettingTitle:@"θ Increment"];
     self.graphView.thetaMin = [self.delegate valueForSettingTitle:@"Min θ"];
     self.graphView.thetaMax = [self.delegate valueForSettingTitle:@"Max θ"];
-    self.graphView.parametric = [self.delegate valueForSettingTitle:@"Parametric"];
-    self.graphView.polar = [self.delegate valueForSettingTitle:@"Polar"];
-    self.graphView.preloadFunction = [self.delegate valueForSettingTitle:@"Pre-Load Function"];
-    self.graphView.loadXMax=[self.delegate valueForSettingTitle:@"Max X"];
-    self.graphView.loadXMin = [self.delegate valueForSettingTitle:@"Min X"];
-    self.graphView.loadXStep = [self.delegate valueForSettingTitle:@"X Step"];
     self.graphView.scale=[self.delegate valueForSettingTitle:@"Scale"];
     [super viewDidLoad];
 	// Do any additional setup after loading the view.

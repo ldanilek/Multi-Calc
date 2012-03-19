@@ -34,11 +34,6 @@
 #import "Equation.h"
 
 @implementation CalculatorMenu
-
-- (NSArray *)equationsForTitle:(NSString *)title {
-    return [NSArray arrayWithObjects:[[Equation alloc] init], nil];
-}
-
 #pragma mark - Shake
 
 @synthesize histeresisExcited=_histeresisExcited;

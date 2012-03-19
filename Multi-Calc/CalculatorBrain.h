@@ -19,6 +19,14 @@
 
 @interface CalculatorBrain : NSObject 
 
+- (void)storeEquation:(Equation *)equation;
+- (void)removeEquation:(Equation *)equation;
+- (NSArray *)equations;//equations
+- (NSArray *)equationsForType:(EquationType)equationType;//equations
+- (NSArray *)allEquations;//equations of dictionaries
+- (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polarCoordinate;
+- (NSArray *)graphEquations;//equations
+
 - (NSArray *)functionsForParametric:(Equation *)equation;
 - (Function)functionForEquation:(NSString *)equation variable:(NSString *)variable;
 - (Function)functionForEquation:(Equation *)equation;

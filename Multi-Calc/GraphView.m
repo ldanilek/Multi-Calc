@@ -29,6 +29,13 @@
     _equations = [equationsWhichAreEquations copy];
 }
 
+- (NSArray *)equations {
+    if (!_equations) {
+        _equations=[self.brain graphEquations];
+    }
+    return _equations;
+}
+
 @synthesize xMin=_xMin;//in graph units
 @synthesize xMax=_xMax;
 @synthesize yMax=_yMax;
@@ -38,23 +45,11 @@
 @synthesize graphOrigin=_graphOrigin;
 @synthesize scale=_scale;
 
-- (double)easyCalculationXMoveFromRawXMove:(double)translationX
-{
-    double xStepInBoundCoords = 1/self.contentScaleFactor;
-    double multipleOfXStep = translationX/xStepInBoundCoords;
-    double rounded = floor(multipleOfXStep);
-    return rounded*xStepInBoundCoords;
-}
-
-- (double)easyCalculationScaleFromRawZoom:(double)scale {
-    return scale;
-}
-
 - (void)scroll:(UIPanGestureRecognizer *)pan
 {
     if ((pan.state==UIGestureRecognizerStateChanged)||(pan.state==UIGestureRecognizerStateEnded)) {
         CGPoint translation = [pan translationInView:self];
-        self.graphOrigin=CGPointMake([self easyCalculationXMoveFromRawXMove:self.graphOrigin.x+translation.x], self.graphOrigin.y+translation.y);
+        self.graphOrigin=CGPointMake(self.graphOrigin.x+translation.x, self.graphOrigin.y+translation.y);
         [pan setTranslation:CGPointZero inView:self];
     }
 }
@@ -63,13 +58,11 @@
 {
     if ((pinch.state==UIGestureRecognizerStateChanged)||(pinch.state==UIGestureRecognizerStateEnded)) {
          pointToScaleAround=[pinch locationInView:self];
-         float scale = [self easyCalculationScaleFromRawZoom:pinch.scale];
+         float scale = pinch.scale;
          self.scale*=scale;
          pinch.scale=1;
      }
 }
-
-
 
 - (void)scaleXAroundPointToScale:(double)scale {
     float difference = _graphOrigin.x - pointToScaleAround.x;
@@ -120,7 +113,6 @@
 @synthesize tMax=_tMax, tMin=_tMin, tStep=_tStep;
 
 @synthesize thetaMax=_thetaMax, thetaMin=_thetaMin, thetaStep=_thetaStep;
-
 
 @synthesize brain=_brain;
 
@@ -177,7 +169,6 @@
     UIGraphicsPushContext(context);
     CGContextBeginPath(context);
     
-    
     CGContextMoveToPoint(context, [self xInBoundsFromGraphX:_xMin], [self yInBoundsFromGraphY:0]);
     CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:_xMax], [self yInBoundsFromGraphY:0]);
     CGContextMoveToPoint(context, [self xInBoundsFromGraphX:0], [self yInBoundsFromGraphY:_yMin]);
@@ -215,71 +206,30 @@
     UIGraphicsPopContext();
 }
 
-- (void)drawPolar:(int)polar inContext:(CGContextRef)context {
-    UIGraphicsPushContext(context);
-    CGContextBeginPath(context);
-    
-    NSArray *rvalues=[self.brain functionValues:polar];
-    NSMutableArray *thetaValues = [NSMutableArray array];
-    double n=self.thetaMin;
-    for (int anumber=0; anumber<rvalues.count; anumber++) {
-        NSNumber *nNumber = [NSNumber numberWithDouble:n];
-        [thetaValues addObject:nNumber];
-        //double testN = [[thetaValues objectAtIndex:anumber] doubleValue];
-        n+=_thetaStep;
-    }
-    NSMutableArray *xValues = [NSMutableArray array];
-    NSMutableArray *yValues = [NSMutableArray array];
-    for (int index=0; index<rvalues.count; index++) {
-        NSNumber *rnumber = [rvalues objectAtIndex:index];
-        NSNumber *thetanumber = [thetaValues objectAtIndex:index];
-        Polar polarCoordinate;
-        polarCoordinate.theta=[thetanumber doubleValue];
-        polarCoordinate.r=[rnumber doubleValue];
-        NSLog(@"Polar Coordinate (%g, %g)", polarCoordinate.theta, polarCoordinate.r);
-        Cartesian cartesianCoordinate = [ProgramBrain cartesianCoordinateFromPolarCoordinate:polarCoordinate];
-        [xValues addObject:[NSNumber numberWithDouble:cartesianCoordinate.x]];
-        [yValues addObject:[NSNumber numberWithDouble:cartesianCoordinate.y]];
-    }
-    if (xValues.count&&yValues.count) {
-        double xValue = [[xValues objectAtIndex:0] doubleValue];
-        double yValue = [[yValues objectAtIndex:0] doubleValue];
-        CGContextMoveToPoint(context, [self xInBoundsFromGraphX:xValue], [self yInBoundsFromGraphY:yValue]);
-        int index = 0;
-        //maxIndex = (xMax-xMin)/xStep;
-        for (NSNumber *numberXValue in xValues) {
-            double previousYValue=yValue;
-            double previousXValue=xValue;
-            yValue=[[yValues objectAtIndex:index] doubleValue];
-            xValue=[numberXValue doubleValue];
-            float toMoveToX = [self xInBoundsFromGraphX:xValue];
-            float toMoveToY = [self yInBoundsFromGraphY:yValue];
-            if ((previousYValue != NIL_VALUE) && (yValue != NIL_VALUE) && (previousXValue!=NIL_VALUE)&&(xValue!=NIL_VALUE)){
-                BOOL shouldY = ((_yMin<yValue)&&(yValue<_yMax))||((_yMin<previousYValue)&&(previousYValue<_yMax));
-                BOOL shouldX = ((_xMin<xValue)&&(xValue<_xMax))||((_xMin<previousXValue)&&(previousXValue<_xMax));
-                if (shouldX&&shouldY) {
-                    CGContextAddLineToPoint(context, toMoveToX, toMoveToY);
-                    //NSLog(@"Plot (%g, %g)", xValue, yValue);
-                }
-                else {
-                    CGContextMoveToPoint(context, toMoveToX, toMoveToY);
-                }
-            } else {
-                CGContextMoveToPoint(context, toMoveToX, toMoveToY);
-            }
-            index++;
-        }
-    }
-    
-    CGContextStrokePath(context);
-    UIGraphicsPopContext();
-}
-
 - (void)drawPolar:(Function)polar inContext:(CGContextRef)context {
     UIGraphicsPushContext(context);
     CGContextBeginPath(context);
     
-    
+    double previousR = polar(_thetaMin);
+    Polar initialPolarCoordinate;
+    initialPolarCoordinate.r=previousR;
+    initialPolarCoordinate.theta=_thetaMin;
+    Cartesian initialCartesian = [_brain cartesianCoordinateFromPolarCoordinate:initialPolarCoordinate];
+    CGContextMoveToPoint(context, [self xInBoundsFromGraphX:initialCartesian.x], [self yInBoundsFromGraphY:initialCartesian.y]);
+    for (double theta=_thetaMin; theta<=_thetaMax; theta+=_thetaStep) {
+        double r=polar(theta);
+        Polar polarCoordinate;
+        polarCoordinate.r=r;
+        polarCoordinate.theta=theta;
+        Cartesian cartesian = [_brain cartesianCoordinateFromPolarCoordinate:polarCoordinate];
+        BOOL badRadius = (r==NIL_VALUE)||(previousR==NIL_VALUE);
+        if (badRadius) {
+            CGContextMoveToPoint(context, [self xInBoundsFromGraphX:cartesian.x], [self yInBoundsFromGraphY:cartesian.y]);
+        } else {
+            CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:cartesian.x], [self yInBoundsFromGraphY:cartesian.y]);
+        }
+        previousR=r;
+    }
     
     CGContextStrokePath(context);
     UIGraphicsPopContext();
@@ -312,7 +262,7 @@
     double previousX = xFunction(_tMin);
     double previousY = yFunction(_tMin);
     CGContextMoveToPoint(context, [self xInBoundsFromGraphX:previousX], [self yInBoundsFromGraphY:previousY]);
-    for (int t=_tMin; t<=_tMax; t+=_tStep) {
+    for (double t=_tMin; t<=_tMax; t+=_tStep) {
         double x=xFunction(t);
         double y=yFunction(t);
         BOOL badPoint=(x==NIL_VALUE)||(previousX==NIL_VALUE)||(y==NIL_VALUE)||(previousY==NIL_VALUE);
@@ -349,30 +299,14 @@
         [self recalcDrawingValues];
     }
     CGContextRef context = UIGraphicsGetCurrentContext();
-    double width = [_brain.delegate valueForSettingTitle:@"Line Thickness"];
+    double width = [self.brain.delegate valueForSettingTitle:@"Line Thickness"];
     CGContextSetLineWidth(context, width);
     [[UIColor blackColor] setStroke];
     if ([_brain.delegate valueForSettingTitle:@"Axes"]==YES) [self drawAxesInContext:context];
     
-    if (!self.parametric) {
-        [[UIColor blueColor] setStroke];
-        if (self.xStep) [self drawFunction:1 inContext:context];
-        [[UIColor redColor] setStroke];
-        if (_xStep) [self drawFunction:2 inContext:context];
-        [[UIColor brownColor] setStroke];
-        if (_xStep) [self drawFunction:3 inContext:context];
-        [[UIColor orangeColor] setStroke];
-        if (_xStep) [self drawFunction:4 inContext:context];
-        [[UIColor purpleColor] setStroke];
-        if (_xStep) [self drawFunction:5 inContext:context];
-    } else {
-        [[UIColor blueColor] setStroke];
-        if (self.tStep) [self drawParametric:1 inContext:context];
-        [[UIColor redColor] setStroke];
-        if (self.tStep) [self drawParametric:3 inContext:context];
+    for (Equation *equation in self.equations) {
+        [self drawEquation:equation inContext:context];
     }
-        
-    // Drawing code
 }
 
 
@@ -491,3 +425,66 @@
  [self setNeedsDisplay];
  }
  }*/
+
+/*
+ 
+ - (void)drawPolar:(int)polar inContext:(CGContextRef)context {
+ UIGraphicsPushContext(context);
+ CGContextBeginPath(context);
+ 
+ NSArray *rvalues=[self.brain functionValues:polar];
+ NSMutableArray *thetaValues = [NSMutableArray array];
+ double n=self.thetaMin;
+ for (int anumber=0; anumber<rvalues.count; anumber++) {
+ NSNumber *nNumber = [NSNumber numberWithDouble:n];
+ [thetaValues addObject:nNumber];
+ //double testN = [[thetaValues objectAtIndex:anumber] doubleValue];
+ n+=_thetaStep;
+ }
+ NSMutableArray *xValues = [NSMutableArray array];
+ NSMutableArray *yValues = [NSMutableArray array];
+ for (int index=0; index<rvalues.count; index++) {
+ NSNumber *rnumber = [rvalues objectAtIndex:index];
+ NSNumber *thetanumber = [thetaValues objectAtIndex:index];
+ Polar polarCoordinate;
+ polarCoordinate.theta=[thetanumber doubleValue];
+ polarCoordinate.r=[rnumber doubleValue];
+ NSLog(@"Polar Coordinate (%g, %g)", polarCoordinate.theta, polarCoordinate.r);
+ Cartesian cartesianCoordinate = [CalculatorBrain cartesianCoordinateFromPolarCoordinate:polarCoordinate];
+ [xValues addObject:[NSNumber numberWithDouble:cartesianCoordinate.x]];
+ [yValues addObject:[NSNumber numberWithDouble:cartesianCoordinate.y]];
+ }
+ if (xValues.count&&yValues.count) {
+ double xValue = [[xValues objectAtIndex:0] doubleValue];
+ double yValue = [[yValues objectAtIndex:0] doubleValue];
+ CGContextMoveToPoint(context, [self xInBoundsFromGraphX:xValue], [self yInBoundsFromGraphY:yValue]);
+ int index = 0;
+ //maxIndex = (xMax-xMin)/xStep;
+ for (NSNumber *numberXValue in xValues) {
+ double previousYValue=yValue;
+ double previousXValue=xValue;
+ yValue=[[yValues objectAtIndex:index] doubleValue];
+ xValue=[numberXValue doubleValue];
+ float toMoveToX = [self xInBoundsFromGraphX:xValue];
+ float toMoveToY = [self yInBoundsFromGraphY:yValue];
+ if ((previousYValue != NIL_VALUE) && (yValue != NIL_VALUE) && (previousXValue!=NIL_VALUE)&&(xValue!=NIL_VALUE)){
+ BOOL shouldY = ((_yMin<yValue)&&(yValue<_yMax))||((_yMin<previousYValue)&&(previousYValue<_yMax));
+ BOOL shouldX = ((_xMin<xValue)&&(xValue<_xMax))||((_xMin<previousXValue)&&(previousXValue<_xMax));
+ if (shouldX&&shouldY) {
+ CGContextAddLineToPoint(context, toMoveToX, toMoveToY);
+ //NSLog(@"Plot (%g, %g)", xValue, yValue);
+ }
+ else {
+ CGContextMoveToPoint(context, toMoveToX, toMoveToY);
+ }
+ } else {
+ CGContextMoveToPoint(context, toMoveToX, toMoveToY);
+ }
+ index++;
+ }
+ }
+ 
+ CGContextStrokePath(context);
+ UIGraphicsPopContext();
+ }
+*/

@@ -8,8 +8,10 @@
 
 #import <UIKit/UIKit.h>
 #import "MultiCalcProtocol.h"
+#import "EquationEditViewController.h"
+#import "EditEquationSettingViewController.h"
 
-@interface EquationsTableViewController : UITableViewController <GrapherProtocol>
+@interface EquationsTableViewController : UITableViewController <GrapherProtocol, EditEquationSettingsDelegate>
 - (IBAction)backToMenu:(id)sender;
 
 @end
