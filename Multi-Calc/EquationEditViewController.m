@@ -98,6 +98,7 @@
         _changedEquation.type=self.equationToEdit.type;
         _changedEquation.graph=self.equationToEdit.graph;
         _changedEquation.table=self.equationToEdit.table;
+        _changedEquation.color=self.equationToEdit.color;
         if (_changedEquation.type==EquationTypeParametric) {
             _changedEquation.functionYString=self.equationToEdit.functionYString;
         }
@@ -121,6 +122,7 @@
     self.equationTextView.text=self.changedEquation.functionString;
     self.typeControl.selectedSegmentIndex=[self indexOfType:self.changedEquation.type];
     self.parametricInputControl.hidden=self.changedEquation.type!=EquationTypeParametric;
+    self.equationTextView.textColor=self.changedEquation.color;
     [super viewWillAppear:animated];
 }
 
@@ -129,7 +131,6 @@
     self.firstOperationLayoutShowing=YES;
     [self loadButtons];
     [super viewDidLoad];
-	// Do any additional setup after loading the view.
 }
 
 - (void)viewDidUnload

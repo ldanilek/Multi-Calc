@@ -321,6 +321,8 @@
     NSArray *equations = [self.brain equationsForType:[Equation equationTypeForTitle:[self tableView:tableView titleForHeaderInSection:indexPath.section]]];
     Equation *equation = [equations objectAtIndex:indexPath.row];
     NSString *title = [equation functionDescription];
+    UIColor *color = equation.color;
+    cell.textLabel.textColor=color;
     cell.textLabel.text=title;
     
     return cell;

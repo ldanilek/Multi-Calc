@@ -97,7 +97,6 @@
     }
 }
 
-
 - (void)setGraphOrigin:(CGPoint)graphOrigin
 {
     if ((graphOrigin.x!=_graphOrigin.x)||(graphOrigin.y!=_graphOrigin.y)) {
@@ -286,6 +285,7 @@
 
 - (void)drawEquation:(Equation *)equation inContext:(CGContextRef)context//only called for polar and function
 {
+    [equation.color setStroke];
     if (equation.type==EquationTypeFunction) {
         [self drawFunction:(Function)equation.function inContext:context];
     } else if (equation.type==EquationTypeParametric) {

@@ -7,6 +7,9 @@
 //
 
 #import "NSString+FuntionAnalyzation.h"
+#import "MultiCalcProtocol.h"
+#import "NSArray+Convenience.h"
+//fornil value
 
 @implementation NSString (FuntionAnalyzation)
 
@@ -40,11 +43,14 @@
 #define MINUS_IN_PARENTHESIS @"_"
 #define TIMES_IN_PARENTHESIS @"#"
 #define DIVIDE_IN_PARENTHESIS @"%"
+#define POWER_IN_PARENTHESIS @"$"
+
+#define NEGATIVE_FUNCTION @"–"
 
 #define MINUS @"-"
 
 - (NSString *)replaceOperationsInParenthesisBack {
-    return [[[[self stringByReplacingOccurrencesOfString:PLUS_IN_PARENTHESIS withString:@"+"] stringByReplacingOccurrencesOfString:MINUS_IN_PARENTHESIS withString:MINUS] stringByReplacingOccurrencesOfString:TIMES_IN_PARENTHESIS withString:@"*"] stringByReplacingOccurrencesOfString:DIVIDE_IN_PARENTHESIS withString:@"/"];
+    return [[[[[self stringByReplacingOccurrencesOfString:PLUS_IN_PARENTHESIS withString:@"+"] stringByReplacingOccurrencesOfString:MINUS_IN_PARENTHESIS withString:MINUS] stringByReplacingOccurrencesOfString:TIMES_IN_PARENTHESIS withString:@"*"] stringByReplacingOccurrencesOfString:DIVIDE_IN_PARENTHESIS withString:@"/"] stringByReplacingOccurrencesOfString:POWER_IN_PARENTHESIS withString:@"^"];
 }
 
 - (NSString *)insideParenthesis {
@@ -80,19 +86,297 @@
                 toReturn = [toReturn stringByReplacingCharactersInRange:rangeOfLetter withString:TIMES_IN_PARENTHESIS];
             } else if ([letter equals:@"/"]) {
                 toReturn = [toReturn stringByReplacingCharactersInRange:rangeOfLetter withString:DIVIDE_IN_PARENTHESIS];
+            } else if ([letter equals:@"^"]) {
+                toReturn = [toReturn stringByReplacingCharactersInRange:rangeOfLetter withString:POWER_IN_PARENTHESIS];
             }
         }
     }
     return toReturn;
 }
 
-- (Function)analyzeFunctionForVariable:(NSString *)independentVariable {
+- (Function)performPreParenthesisOperation:(NSString *)operation withVariable:(NSString *)independentVariable {
+    Function functionForInParenthesis = [self analyzeFunctionForVariable:independentVariable];
+    if ([operation equals:@"sqrt"]) {
+        return ^ (double value) {
+            double inParenthesis=functionForInParenthesis(value);
+            if (inParenthesis==NIL_VALUE) {
+                return NIL_VALUE;
+            }
+            if (inParenthesis<0) {
+                return NIL_VALUE;
+            }
+            return sqrt(functionForInParenthesis(value));
+        };
+    } else if ([operation equals:@"acos"]) {//domain -1 to 1
+        return ^ (double value) {
+            double inParenthesis=functionForInParenthesis(value);
+            if (inParenthesis==NIL_VALUE) {
+                return NIL_VALUE;
+            }
+            if (inParenthesis<-1) {
+                return NIL_VALUE;
+            }
+            if (inParenthesis>1) {
+                return NIL_VALUE;
+            }
+            return acos(inParenthesis);
+        };
+    } else if ([operation equals:@"atan"]) {
+        return ^ (double value) {
+            double inParenthesis = functionForInParenthesis(value);
+            if (inParenthesis==NIL_VALUE) {
+                return NIL_VALUE;
+            }
+            return atan(inParenthesis);
+        };
+    } else if ([operation equals:@"asin"]) {
+        return ^ (double value) {
+            double inParenthesis = functionForInParenthesis(value);
+            if (inParenthesis==NIL_VALUE) {
+                return NIL_VALUE;
+            }
+            if (inParenthesis<-1) {
+                return NIL_VALUE;
+            }
+            if (inParenthesis>1) {
+                return NIL_VALUE;
+            }
+            return asin(inParenthesis);
+        };
+    } else if ([operation equals:@"csc"]) {
+        return ^ (double value) {
+            double inParenthesis = functionForInParenthesis(value);
+            if (inParenthesis==NIL_VALUE) {
+                return NIL_VALUE;
+            }
+            if (!(inParenthesis/M_PI)) {
+                return NIL_VALUE;
+            }
+            return 1/sin(inParenthesis);
+        };
+    } else if ([operation equals:@"sec"]) {
+        return ^ (double value) {
+            double inParenthesis = functionForInParenthesis(value);
+            if (inParenthesis==NIL_VALUE) {
+                return NIL_VALUE;
+            }
+            if (!((inParenthesis-(M_PI/2))/M_PI)) {
+                return NIL_VALUE;
+            }
+            return 1/cos(inParenthesis);
+        };
+    } else if ([operation equals:@"cot"]) {
+        return ^ (double value) {
+            double inParenthesis = functionForInParenthesis(value);
+            if (inParenthesis==NIL_VALUE) {
+                return NIL_VALUE;
+            }
+            if (!inParenthesis) {
+                return NIL_VALUE;
+            }
+            if (inParenthesis==M_PI) {
+                return NIL_VALUE;
+            }
+            return 1/tan(inParenthesis);
+        };
+    } else if ([operation equals:@"acsc"]) {
+        return ^ (double value) {
+            double csc = functionForInParenthesis(value);
+            if (csc==NIL_VALUE) {
+                return NIL_VALUE;
+            }
+            if (csc>-1&&csc<1) {
+                return NIL_VALUE;
+            }
+            double sin=1/csc;
+            return asin(sin);
+        };
+    } else if ([operation equals:@"asec"]) {
+        return ^ (double value) {
+            double sec = functionForInParenthesis(value);
+            if (sec==NIL_VALUE) {
+                return NIL_VALUE;
+            }
+            if (sec>-1&&sec<1) {
+                return NIL_VALUE;
+            }
+            double cos=1/sec;
+            return acos(cos);
+        };
+    } else if ([operation equals:@"acot"]) {
+        return ^ (double value) {
+            double cot = functionForInParenthesis(value);
+            if (cot==NIL_VALUE) {
+                return NIL_VALUE;
+            }
+            double tan = 1/cot;
+            return atan(tan);
+        };
+    } else if ([operation equals:@"tan"]) {
+        return ^ (double value) {
+            double inParenthesis = functionForInParenthesis(value);
+            if (inParenthesis==NIL_VALUE) {
+                return NIL_VALUE;
+            }
+            BOOL cosineIsZero = (!((inParenthesis-(M_PI/2))/M_PI));
+            if (cosineIsZero) {
+                return NIL_VALUE;
+            }
+            return tan(inParenthesis);
+        };
+    } else if ([operation equals:@"sin"]) {
+        return ^ (double value) {
+            double inParenthesis = functionForInParenthesis(value);
+            if (inParenthesis==NIL_VALUE) {
+                return NIL_VALUE;
+            }
+            return sin(inParenthesis);
+        };
+    } else if ([operation equals:@"cos"]) {
+        return ^ (double value) {
+            double inParenthesis = functionForInParenthesis(value);
+            if (inParenthesis==NIL_VALUE) {
+                return NIL_VALUE;
+            }
+            return cos(inParenthesis);
+        };
+    } else if ([operation equals:@"log"]) {
+        return ^ (double value) {
+            double inParenthesis = functionForInParenthesis(value);
+            if (inParenthesis==NIL_VALUE) {
+                return NIL_VALUE;
+            }
+            if (inParenthesis<=0) {
+                return NIL_VALUE;
+            }
+            return log10(inParenthesis);
+        };
+    } else if ([operation equals:@"ln"]) {
+        return ^(double value) {
+            double inParenthesis = functionForInParenthesis(value);
+            if (inParenthesis==NIL_VALUE) {
+                return NIL_VALUE;
+            }
+            if (inParenthesis<=0) {
+                return NIL_VALUE;
+            }
+            return log(inParenthesis);
+        };
+    } else if ([operation equals:@"abs"]) {//don't have to check for nilvalue because nilvalue is postive, will return anyway
+        return ^ (double value) {
+            double inParenthesis = functionForInParenthesis(value);
+            if (inParenthesis<0) {
+                return inParenthesis*-1;
+            }
+            return inParenthesis;
+        };
+    } else if ([operation equals:@"int"]) {
+        return ^(double value) {
+            double inParenthesis = functionForInParenthesis(value);
+            if (inParenthesis==NIL_VALUE) {
+                return NIL_VALUE;
+            }
+            return floor(inParenthesis);
+        };
+    } else if ([operation equals:NEGATIVE_FUNCTION]) {
+        return ^(double value) {
+            double inParenthesis = functionForInParenthesis(value);
+            if (inParenthesis==NIL_VALUE) {
+                return NIL_VALUE;
+            }
+            return inParenthesis*-1;
+        };
+    } else {
+        NSLog(@"Unrecognized operation");
+        abort();
+    }
+}
+
++ (NSArray *)parenthesisPrefixes {
+    return [NSArray arrayWithObjects:@"–", @"(", @"sqrt", @"sin", @"cos", @"tan", @"sec", @"csc", @"cot", @"asin", @"acos", @"atan", @"asec", @"acsc", @"acot", @"ln", @"log", @"abs", @"int", nil];
+}
+
++ (NSArray *)replacements {
+    return [NSArray arrayWithObjects:PLUS_IN_PARENTHESIS, MINUS_IN_PARENTHESIS, TIMES_IN_PARENTHESIS, DIVIDE_IN_PARENTHESIS, POWER_IN_PARENTHESIS, nil];
+}
+
++ (NSArray *)operationsBeforeParenthesis {
+    return [[[self parenthesisPrefixes] arrayByAddingObjectsFromArray:[NSString replacements]] arrayByAddingObjectsFromArray:[NSArray arrayWithObjects:@"*", @"/", @"+", @"-", @"^", nil]];
+}
+
++ (NSArray *)operationsAfterParenthesis {
+    return [[NSString replacements] arrayByAddingObjectsFromArray:[NSArray arrayWithObjects:@")", @"*", @"-", @"/", @"+", @"^", nil]];
+}
+
+- (NSString *)phantomMultiplication {
+    NSString *phantomString = [NSString stringWithString:self];
+    
+    for (int index=1; index<phantomString.length; index++) {
+        NSString *ending = [phantomString substringFromIndex:index];
+        if ([ending hasPrefix:@")"]) {
+            NSString *after = [phantomString substringFromIndex:index+1];
+            if (after.length) {
+                BOOL hasOperationAfter = [[NSString operationsAfterParenthesis] containsObjectWhichPasses:^(NSString *string) {
+                    return [after hasPrefix:string];
+                }];
+                if (!hasOperationAfter) {
+                    NSString *before= [phantomString substringToIndex:index+1];
+                    phantomString=[NSString stringWithFormat:@"%@*%@", before, after];
+                }
+            }
+        } else if ([[NSString parenthesisPrefixes] containsObjectWhichPasses:^(NSString *string) {return [ending hasPrefix:string];}]) {//looks funny!
+            NSString *before = [phantomString substringToIndex:index];
+            BOOL hasOperationBefore = [[NSString operationsBeforeParenthesis] containsObjectWhichPasses:^(NSString *string){
+                return [before hasSuffix:string];
+            }];
+            if (!hasOperationBefore) {
+                NSString *after = [phantomString substringFromIndex:index];
+                phantomString=[NSString stringWithFormat:@"%@*%@", before, after];
+            }
+        }
+    }
+    
+    return phantomString;
+}
+
+- (NSString *)replaceNegative {
+    NSString *negativeString = [NSString stringWithString:self];
+    negativeString=[negativeString stringByReplacingOccurrencesOfString:@"*-" withString:@"*–"];
+    negativeString=[negativeString stringByReplacingOccurrencesOfString:@"+-" withString:@"+–"];
+    negativeString=[negativeString stringByReplacingOccurrencesOfString:@"--" withString:@"-–"];
+    negativeString=[negativeString stringByReplacingOccurrencesOfString:@"^-" withString:@"^–"];
+    negativeString=[negativeString stringByReplacingOccurrencesOfString:@"/-" withString:@"/–"];
+    negativeString=[negativeString stringByReplacingOccurrencesOfString:@"(-" withString:@"(–"];
+    return negativeString;
+}
+
+- (Function)analyzeFunctionForVariable:(NSString *)independentVariable {//all inputs radians! All Outputs Radians!
     NSString *functionString = [self stringByReplacingOccurrencesOfString:independentVariable withString:[NSString stringWithFormat:@"(%@)", independentVariable]];
-    functionString = [functionString insideParenthesis];
+    functionString = [functionString insideParenthesis];//strips of parenthesis on both ends which are redundant
     Function function = ^(double value) {
         return (double)0;
     };
     
+    functionString=[functionString stringByReplacingOccurrencesOfString:@"²" withString:@"^2"];
+    
+    if ([functionString containsString:@"("]) {
+        int farthestToGo=4;
+        if (functionString.length-3<farthestToGo) {
+            farthestToGo=functionString.length-3;
+        }
+        for (int index=1; index<=farthestToGo; index++) {
+            NSString *prefix = [functionString substringToIndex:index];
+            if ([[NSString parenthesisPrefixes] containsObject:prefix]) {
+                NSString *notPrefix = [functionString substringFromIndex:index];
+                NSString *maybeInParenthesis = [notPrefix insideParenthesis];
+                if (![notPrefix equals:maybeInParenthesis]) {//rest of equation besides prefix was enclosed in parenthesis
+                    return [maybeInParenthesis performPreParenthesisOperation:prefix withVariable:independentVariable];
+                }
+            }
+        }
+    }
+    functionString = [functionString phantomMultiplication];
+    functionString = [functionString replaceNegative];
     functionString = [functionString replaceOperationsInParenthesis];
     
     if ([functionString containsString:@"+"]) {
@@ -101,7 +385,12 @@
             Function subFunctionToAdd = [toAdd analyzeFunctionForVariable:independentVariable];
             Function oldFunction = function;
             function = ^ (double value) {
-                return oldFunction(value) + subFunctionToAdd(value);
+                double firstValue = oldFunction(value);
+                double secondValue = subFunctionToAdd(value);
+                if (firstValue==NIL_VALUE||secondValue==NIL_VALUE) {
+                    return NIL_VALUE;
+                }
+                return firstValue + secondValue;
             };
         }
         return function;
@@ -120,7 +409,12 @@
             } else {
                 Function oldFunction = function;
                 function = ^ (double value) {
-                    return oldFunction(value) - subFunctionToSubtract(value);
+                    double firstValue = oldFunction(value);
+                    double secondValue = subFunctionToSubtract(value);
+                    if (firstValue==NIL_VALUE||secondValue==NIL_VALUE) {
+                        return NIL_VALUE;
+                    }
+                    return firstValue - secondValue;
                 };
             }
         }
@@ -129,18 +423,25 @@
     
     if ([functionString containsString:@"*"]) {
         NSArray *stringsToMultiply = [functionString componentsSeparatedByString:@"*"];
-        function = ^ (double value) {
-            return (double)1;
-        };
+        BOOL firstToMultiply = YES;
         for (NSString *toMultiply in stringsToMultiply) {
             Function subFunctionToMultiply = [toMultiply analyzeFunctionForVariable:independentVariable];
-            Function oldFunction = function;
-            function = ^ (double value) {
-                double oldFunctionValue = oldFunction(value);
-                double subFunctionValue = subFunctionToMultiply(value);
-                //NSLog(@"%g * %g", oldFunctionValue, subFunctionValue);
-                return oldFunctionValue * subFunctionValue;
-            };
+            if (firstToMultiply) {
+                function=^ (double value) {
+                    return subFunctionToMultiply(value);
+                };
+                firstToMultiply=NO;
+            } else {
+                Function oldFunction = function;
+                function = ^ (double value) {
+                    double oldFunctionValue = oldFunction(value);
+                    double subFunctionValue = subFunctionToMultiply(value);
+                    if (oldFunctionValue==NIL_VALUE||subFunctionValue==NIL_VALUE) {
+                        return NIL_VALUE;
+                    }
+                    return oldFunctionValue * subFunctionValue;
+                };
+            }
         }
         return function;
     }
@@ -161,6 +462,9 @@
                 function=^(double value) {
                     double oldFunctionValue = oldFunction(value);
                     double subFunctionDivideValue = subFunctionToDivide(value);
+                    if (oldFunctionValue==NIL_VALUE||subFunctionDivideValue==NIL_VALUE) {
+                        return NIL_VALUE;
+                    }
                     return oldFunctionValue/subFunctionDivideValue;
                 };
             }
@@ -183,6 +487,9 @@
                 function=^(double value) {
                     double base = oldFunction(value);
                     double exponent= subFunctionToExponent(value);
+                    if (base==NIL_VALUE||exponent==NIL_VALUE) {
+                        return NIL_VALUE;
+                    }
                     return pow(base,exponent);
                 };
             }
@@ -195,6 +502,7 @@
             return value;
         };
     }
+    functionString=[functionString stringByReplacingOccurrencesOfString:NEGATIVE_FUNCTION withString:@"-"];
     double doubleValue = [functionString doubleValue];
     return ^ (double value) {
         return doubleValue;

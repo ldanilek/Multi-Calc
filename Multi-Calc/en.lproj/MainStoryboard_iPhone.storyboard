@@ -2172,12 +2172,28 @@
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="grouped" separatorStyle="singleLineEtched" rowHeight="44" sectionHeaderHeight="10" sectionFooterHeight="10" id="keh-5V-42P">
-                                <rect key="frame" x="0.0" y="307" width="320" height="109"/>
+                                <rect key="frame" x="0.0" y="283" width="320" height="133"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                 <color key="backgroundColor" cocoaTouchSystemColor="scrollViewTexturedBackgroundColor"/>
+                                <segmentedControl key="tableHeaderView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="bar" selectedSegmentIndex="0" id="TJj-Qv-jFt">
+                                    <rect key="frame" x="0.0" y="0.0" width="320" height="30"/>
+                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                    <segments>
+                                        <segment title="Red"/>
+                                        <segment title="Orange"/>
+                                        <segment title="Yellow"/>
+                                        <segment title="Green"/>
+                                        <segment title="Blue"/>
+                                        <segment title="Purple"/>
+                                        <segment title="Black"/>
+                                    </segments>
+                                    <connections>
+                                        <action selector="colorChanged:" destination="o80-fK-W1H" eventType="valueChanged" id="OUU-Uq-bTV"/>
+                                    </connections>
+                                </segmentedControl>
                                 <prototypes>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="checkmark" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="EditEquation" textLabel="QJR-Ua-f8i" style="IBUITableViewCellStyleDefault" id="SWW-1Z-iTo">
-                                        <rect key="frame" x="0.0" y="46" width="320" height="45"/>
+                                        <rect key="frame" x="0.0" y="66" width="320" height="45"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
                                             <rect key="frame" x="10" y="1" width="280" height="43"/>
@@ -2195,7 +2211,7 @@
                                         </view>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="checkmark" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="EditEquation" textLabel="m2a-wF-xlT" style="IBUITableViewCellStyleDefault" id="mwl-K1-fXg">
-                                        <rect key="frame" x="0.0" y="91" width="320" height="45"/>
+                                        <rect key="frame" x="0.0" y="111" width="320" height="45"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
                                             <rect key="frame" x="10" y="0.0" width="280" height="43"/>
@@ -2239,6 +2255,9 @@
                         </subviews>
                         <color key="backgroundColor" cocoaTouchSystemColor="scrollViewTexturedBackgroundColor"/>
                     </view>
+                    <connections>
+                        <outlet property="colorPicker" destination="TJj-Qv-jFt" id="lix-ZE-ngw"/>
+                    </connections>
                 </viewController>
             </objects>
             <point key="canvasLocation" x="1180" y="-1933"/>
@@ -2518,158 +2537,6 @@
             <point key="canvasLocation" x="643" y="-999"/>
         </scene>
     </scenes>
-    <classes>
-        <class className="BasicViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/BasicViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="back"/>
-                <relationship kind="action" name="digitPressed:" candidateClass="UIButton"/>
-                <relationship kind="action" name="operationPressed:" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="display" candidateClass="UILabel"/>
-                <relationship kind="outlet" name="spinner" candidateClass="UIActivityIndicatorView"/>
-            </relationships>
-        </class>
-        <class className="CalculatorMenu" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/CalculatorMenu.h"/>
-            <relationships>
-                <relationship kind="outlet" name="GrapherButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="advancedButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="basicCalcButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="basicProgramButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="convertButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="conwayLifeView" candidateClass="ConwayDrawView"/>
-                <relationship kind="outlet" name="scientificButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="settingsHelpButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="variablesButton" candidateClass="UIButton"/>
-            </relationships>
-        </class>
-        <class className="CalculatorViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/CalculatorViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="backToMenu:"/>
-                <relationship kind="action" name="digitPressed:" candidateClass="UIButton"/>
-                <relationship kind="action" name="modePressed:" candidateClass="UIButton"/>
-                <relationship kind="action" name="operationPressed:" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="answerKey" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="buttonScrollView" candidateClass="UIScrollView"/>
-                <relationship kind="outlet" name="expressionTextView" candidateClass="UITextView"/>
-                <relationship kind="outlet" name="expressions" candidateClass="UITableView"/>
-                <relationship kind="outlet" name="pageControl" candidateClass="UIPageControl"/>
-            </relationships>
-        </class>
-        <class className="ConstantsTableViewController" superclassName="UITableViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/ConstantsTableViewController.h"/>
-        </class>
-        <class className="ConwayDrawView" superclassName="UIView">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/ConwayDrawView.h"/>
-        </class>
-        <class className="EditEquationSettingViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/EditEquationSettingViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="cancel:"/>
-                <relationship kind="action" name="done:"/>
-            </relationships>
-        </class>
-        <class className="EditValueSettingView" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/EditValueSettingView.h"/>
-            <relationships>
-                <relationship kind="outlet" name="field" candidateClass="UITextField"/>
-                <relationship kind="outlet" name="label" candidateClass="UILabel"/>
-            </relationships>
-        </class>
-        <class className="EditVariablesController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/EditVariablesController.h"/>
-            <relationships>
-                <relationship kind="action" name="cancel:"/>
-                <relationship kind="action" name="finished"/>
-                <relationship kind="outlet" name="variableName" candidateClass="UITextField"/>
-                <relationship kind="outlet" name="variableValue" candidateClass="UITextField"/>
-            </relationships>
-        </class>
-        <class className="EquationEditViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/EquationEditViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="digitPressed:" candidateClass="UIButton"/>
-                <relationship kind="action" name="operationPressed:" candidateClass="UIButton"/>
-                <relationship kind="action" name="save:"/>
-                <relationship kind="action" name="typeChanged:" candidateClass="UISegmentedControl"/>
-                <relationship kind="outlet" name="buttonScrollView" candidateClass="UIScrollView"/>
-                <relationship kind="outlet" name="equationTextView" candidateClass="UITextView"/>
-                <relationship kind="outlet" name="parametricInputControl" candidateClass="UISegmentedControl"/>
-                <relationship kind="outlet" name="typeControl" candidateClass="UISegmentedControl"/>
-                <relationship kind="outlet" name="variableButton" candidateClass="UIButton"/>
-            </relationships>
-        </class>
-        <class className="EquationsTableViewController" superclassName="UITableViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/EquationsTableViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="backToMenu:"/>
-            </relationships>
-        </class>
-        <class className="GraphView" superclassName="UIView">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/GraphView.h"/>
-            <relationships>
-                <relationship kind="action" name="doubleTap:" candidateClass="UITapGestureRecognizer"/>
-                <relationship kind="action" name="scroll:" candidateClass="UIPanGestureRecognizer"/>
-                <relationship kind="action" name="zoom:" candidateClass="UIPinchGestureRecognizer"/>
-            </relationships>
-        </class>
-        <class className="GraphViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/GraphViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="backToMenu:"/>
-                <relationship kind="action" name="refresh:"/>
-                <relationship kind="outlet" name="explanationLabel" candidateClass="UILabel"/>
-                <relationship kind="outlet" name="graphView" candidateClass="GraphView"/>
-                <relationship kind="outlet" name="operationProgressBar" candidateClass="UIProgressView"/>
-            </relationships>
-        </class>
-        <class className="HelpViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/HelpViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="changePage:"/>
-                <relationship kind="outlet" name="pageControl" candidateClass="UIPageControl"/>
-                <relationship kind="outlet" name="scrollView" candidateClass="UIScrollView"/>
-                <relationship kind="outlet" name="spinner" candidateClass="UIActivityIndicatorView"/>
-            </relationships>
-        </class>
-        <class className="MathTableViewController" superclassName="UITableViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/MathTableViewController.h"/>
-        </class>
-        <class className="ProgramList" superclassName="UITableViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/ProgramList.h"/>
-        </class>
-        <class className="ScientificCalcController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/ScientificCalcController.h"/>
-            <relationships>
-                <relationship kind="action" name="digitPressed:" candidateClass="UIButton"/>
-                <relationship kind="action" name="modePressed:" candidateClass="UIButton"/>
-                <relationship kind="action" name="operationPressed:" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="display1" candidateClass="UILabel"/>
-                <relationship kind="outlet" name="display2" candidateClass="UILabel"/>
-                <relationship kind="outlet" name="spinner" candidateClass="UIActivityIndicatorView"/>
-            </relationships>
-        </class>
-        <class className="SettingsEditTable" superclassName="UITableViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/SettingsEditTable.h"/>
-            <relationships>
-                <relationship kind="action" name="done"/>
-            </relationships>
-        </class>
-        <class className="SettingsTableViewController" superclassName="UITableViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/SettingsTableViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="backToMenu:"/>
-            </relationships>
-        </class>
-        <class className="VariablesTableViewController" superclassName="UITableViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/VariablesTableViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="backToMenu:"/>
-                <relationship kind="action" name="constantViewControllerAdd"/>
-            </relationships>
-        </class>
-    </classes>
     <simulatedMetricsContainer key="defaultSimulatedMetrics">
         <simulatedStatusBarMetrics key="statusBar"/>
         <simulatedOrientationMetrics key="orientation"/>

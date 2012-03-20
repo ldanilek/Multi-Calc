@@ -13,6 +13,7 @@ typedef double(^Function)(double);
 
 @interface NSString (FuntionAnalyzation)
 
-- (Function)analyzeFunctionForVariable:(NSString *)independentVariable;
+- (NSString *)phantomMultiplication;
+- (Function)analyzeFunctionForVariable:(NSString *)independentVariable;//all inputs and outputs in radians
 
 @end

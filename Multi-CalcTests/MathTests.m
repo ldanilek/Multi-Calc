@@ -41,6 +41,36 @@
     
 }
 
+- (void)testPhantomMultiplication {
+    NSString *noPhantom = @"4+log((2-3)*2)/5";
+    NSString *testPhantom = [noPhantom phantomMultiplication];//nothing should happen
+    STAssertEqualObjects(noPhantom, testPhantom,@"Control Phantom Test");
+    
+    NSString *parenthesisPhantom = @"4(x)";
+    testPhantom=[parenthesisPhantom phantomMultiplication];
+    STAssertEqualObjects(testPhantom, @"4*(x)",@"Simple phantom");
+    
+    NSString *backwardsParenthesisPhantom=@"(x)4";
+    testPhantom=[backwardsParenthesisPhantom phantomMultiplication];
+    STAssertEqualObjects(testPhantom, @"(x)*4",@"Phantom Backwards");
+    
+    NSString *complexPhantom = @"3((2+(5)x)pi)-3";
+    testPhantom=[complexPhantom phantomMultiplication];
+    STAssertEqualObjects(testPhantom, @"3*((2+(5)*x)*pi)-3", @"complicated phantom");
+    
+    NSString *simplePrefixPhantom = @"5log(10)";
+    testPhantom=[simplePrefixPhantom phantomMultiplication];
+    STAssertEqualObjects(testPhantom, @"5*log(10)",@"Phantom Multiplication with parenthesis prefix");
+    
+    NSString *control = @"(4&10%5)/((x))";
+    testPhantom=[control phantomMultiplication];
+    STAssertEqualObjects(testPhantom, @"(4&10%5)/((x))",@"Another phantom control");
+    
+    NSString *lotsOfPhantom = @"log(x)x^2-5/4cos(x)x";
+    testPhantom=[lotsOfPhantom phantomMultiplication];
+    STAssertEqualObjects(testPhantom, @"log(x)*x^2-5/4*cos(x)*x",@"many phantom things");
+}
+
 - (void)testFunctionParenthesis {
     Function functionBasicParenthesis = [@"5+2*(3+2*4)" analyzeFunctionForVariable:@"x"];
     double test3 = functionBasicParenthesis(3);
@@ -65,6 +95,31 @@
     testNegative2 = functionNestedParenthesis(-2);
     STAssertEquals(test3, 11.0,@"nested parenthesis");
     STAssertEquals(testNegative2, -19.0, @"nested negative");
+    
+    Function functionSquareRoot = [@"sqrt(x)" analyzeFunctionForVariable:@"x"];
+    test3=functionSquareRoot(3);
+    testNegative2=functionSquareRoot(-2);
+    STAssertEquals(test3, sqrt(3), @"Parenthesis Prefix");
+    STAssertEquals(testNegative2, NIL_VALUE, @"Negative Square Root undefined");
+    
+    Function functionSin = [@"sin(x)" analyzeFunctionForVariable:@"x"];
+    test3=functionSin(3);
+    testNegative2=functionSin(-2);
+    STAssertEqualsWithAccuracy(test3, 0.1411200806, .0001,@"test sin");
+    STAssertEqualsWithAccuracy(testNegative2, -0.909297426826, .0001, @"test negative sin");
+    
+    Function functionLog = [@"log(x)" analyzeFunctionForVariable:@"x"];
+    test3=functionLog(3);
+    testNegative2=functionLog(-2);
+    STAssertEqualsWithAccuracy(test3, .477121254, .0001,@"test log");
+    STAssertEquals(testNegative2, NIL_VALUE, @"test negative log");
+    
+    Function convolutedFunction = [@"log(x)x^2-5/4cos(x)x" analyzeFunctionForVariable:@"x"];
+    test3=convolutedFunction(3);
+    testNegative2=convolutedFunction(-2);
+    double x=3;
+    STAssertEquals(test3, log10(x)*9.0-15.0/4.0*cos(x), @"Test convoluted");
+    STAssertEquals(testNegative2, NIL_VALUE, @"Test negative convoluted");
 }
 
 - (void)testBasicFunctionAnalyzer {
@@ -151,6 +206,18 @@
     testNegative2 = functionXWithMixedArithmetic(-2);
     STAssertEquals(test3, 5.0, @"test mixed arithmetic with t");
     STAssertEquals(testNegative2, 5.0,@"test mixed arithmetic with negative t");
+    
+    Function functionNegativeMixed = [@"7+-6*-2/-4" analyzeFunctionForVariable:@"x"];
+    test3=functionNegativeMixed(3);
+    testNegative2=functionNegativeMixed(-2);
+    STAssertEquals(test3, 4.0,@"Negative constants");
+    STAssertEquals(testNegative2, 4.0,@"Negative contants");
+    
+    Function functionNegativeX = [@"60/-(x+3)" analyzeFunctionForVariable:@"x"];
+    test3=functionNegativeX(3);
+    testNegative2=functionNegativeX(-2);
+    STAssertEquals(test3, -10.0,@"Negative parenthesis");
+    STAssertEquals(testNegative2, -60.0,@"Negative parenthesis");
 }
 
 - (void)testExpressionAnalyzer {

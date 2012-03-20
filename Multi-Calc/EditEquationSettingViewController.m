@@ -15,6 +15,7 @@
 @implementation EditEquationSettingViewController
 
 @synthesize delegate=_delegate;
+@synthesize colorPicker = _colorPicker;
 
 - (IBAction)done:(id)sender {
     [self.delegate editEquationViewController:self changedEquation:self.equationToEdit toEquation:self.changedEquation];
@@ -22,6 +23,11 @@
 
 - (IBAction)cancel:(id)sender {
     [self.delegate editEquationViewController:self changedEquation:self.equationToEdit toEquation:self.equationToEdit];
+}
+
+- (IBAction)colorChanged:(UISegmentedControl *)sender {
+    UIColor *newColor = [Equation colorForName:[sender titleForSegmentAtIndex:sender.selectedSegmentIndex]];
+    self.changedEquation.color=newColor;
 }
 
 @synthesize equationToEdit=_equationToEdit;
@@ -34,6 +40,7 @@
 
 - (void)viewDidUnload
 {
+    [self setColorPicker:nil];
     [super viewDidUnload];
     // Release any retained subviews of the main view.
 }
@@ -49,6 +56,16 @@
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
     return 1;
+}
+
+- (void)viewWillAppear:(BOOL)animated {
+    NSString *colorName = [Equation nameForColor:self.changedEquation.color];
+    for (int index=0; index<self.colorPicker.numberOfSegments; index++) {
+        NSString *segmentName = [self.colorPicker titleForSegmentAtIndex:index];
+        if ([segmentName equals:colorName]) {
+            self.colorPicker.selectedSegmentIndex=index;
+        }
+    }
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -73,6 +90,9 @@
         _changedEquation=[[Equation alloc] initWithFunction:self.equationToEdit.functionString variable:self.equationToEdit.variable];
         _changedEquation.table=self.equationToEdit.table;
         _changedEquation.graph=self.equationToEdit.graph;
+        _changedEquation.color=self.equationToEdit.color;
+        _changedEquation.type=self.equationToEdit.type;
+        _changedEquation.functionYString=self.equationToEdit.functionYString;
     }
     return _changedEquation;
 }

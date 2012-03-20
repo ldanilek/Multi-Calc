@@ -13,9 +13,11 @@
 @interface EditEquationSettingViewController : UIViewController <UITableViewDelegate, UITableViewDataSource>
 
 @property (nonatomic, weak) id <EditEquationDelegate> delegate;
+@property (weak, nonatomic) IBOutlet UISegmentedControl *colorPicker;
 @property (nonatomic, strong) Equation *equationToEdit;
 @property (nonatomic, strong) Equation *changedEquation;
 - (IBAction)done:(id)sender;
 - (IBAction)cancel:(id)sender;
+- (IBAction)colorChanged:(UISegmentedControl *)sender;
 
 @end

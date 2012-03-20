@@ -62,11 +62,33 @@
     }
 }
 
++ (NSDictionary *)colorNames {
+    return [NSDictionary dictionaryWithObjectsAndKeys:[UIColor blueColor], @"Blue", [UIColor redColor], @"Red", [UIColor purpleColor], @"Purple", [UIColor greenColor], @"Green", [UIColor orangeColor], @"Orange", [UIColor yellowColor], @"Yellow", [UIColor blackColor], @"Black", [UIColor grayColor], @"Gray", nil];
+}
+
++ (UIColor *)colorForName:(NSString *)colorName {
+    if ([[[Equation colorNames] allKeys] containsObject:colorName]) {
+        return [[Equation colorNames] objectForKey:colorName];
+    } else {
+        NSLog(@"Unrecognized Color");
+        return [UIColor blackColor];
+    }
+}
+
++ (NSString *)nameForColor:(UIColor *)color {
+    if ([[Equation colorNames] allKeysForObject:color].count) {
+        return [[[Equation colorNames] allKeysForObject:color] lastObject];
+    } else {
+        return @"Black";
+    }
+}
+
 + (Equation *)equationForDictionary:(NSDictionary *)dict {
     Equation *answer = [[Equation alloc] initWithFunction:[dict objectForKey:@"Function"] variable:[dict objectForKey:@"Variable"]];
     answer.graph=[[dict objectForKey:@"Graph"] boolValue];
     answer.table = [[dict objectForKey:@"Table"] boolValue];
     answer.type=[answer typeFromVariable];
+    answer.color=[Equation colorForName:[dict objectForKey:@"Color"]];
     if (answer.type==EquationTypeParametric) {
         answer.functionYString=[dict objectForKey:@"FunctionY"];
     }
@@ -79,6 +101,7 @@
     [archive setObject:self.variable forKey:@"Variable"];
     [archive setObject:[NSNumber numberWithBool:self.graph] forKey:@"Graph"];
     [archive setObject:[NSNumber numberWithBool:self.table] forKey:@"Table"];
+    [archive setObject:[Equation nameForColor:self.color] forKey:@"Color"];
     if (self.type==EquationTypeParametric) {
         [archive setObject:self.functionYString forKey:@"FunctionY"];
     }
@@ -125,6 +148,7 @@
         self.variable=variable;
         self.graph=YES;
         self.table=YES;
+        self.color=[UIColor blackColor];
         if (self.type==EquationTypeParametric) {
             self.functionYString = @"";
         }
@@ -149,6 +173,14 @@
     return _functionY;
 }
 
+- (UIColor *)color {
+    if (!_color) {
+        _color=[UIColor blackColor];
+    }
+    return _color;
+}
+
+@synthesize color=_color;
 @synthesize variable=_variable;
 @synthesize functionString=_functionString;
 @synthesize graph=_graph;
@@ -168,7 +200,7 @@
 }
 
 - (NSString *)description {
-    return [NSString stringWithFormat:@"Equation:%@ with variable:%@. Graph:%d. Table:%d.", [self functionDescription], self.variable, self.graph, self.table];
+    return [NSString stringWithFormat:@"Equation:%@ with variable:%@. Graph:%d. Table:%d. Color:%@", [self functionDescription], self.variable, self.graph, self.table, [Equation nameForColor:self.color]];
 }
 
 @end

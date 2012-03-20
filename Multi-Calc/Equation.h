@@ -17,6 +17,8 @@ typedef enum {
 
 @interface Equation : NSObject
 
++ (UIColor *)colorForName:(NSString *)colorName;
++ (NSString *)nameForColor:(UIColor *)color;
 - (NSString *)functionDescription;
 + (NSString *)variableForType:(EquationType)type;
 + (NSString *)dependentVariableForType:(EquationType)type;
@@ -32,5 +34,6 @@ typedef enum {
 @property (nonatomic) BOOL table;
 @property (nonatomic, strong) Function function;
 @property (nonatomic, strong) Function functionY;
+@property (nonatomic, strong) UIColor *color;
 
 @end

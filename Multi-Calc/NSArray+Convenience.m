@@ -11,6 +11,11 @@
 
 @implementation NSArray (Convenience)
 
+- (BOOL)containsObjectWhichPasses:(BOOL (^)(id))block {
+    NSArray *filtered = [self filter:block];
+    return filtered.count;
+}
+
 - (NSArray *)convertToEquations {
     NSMutableArray *array = [NSMutableArray arrayWithCapacity:self.count];
     for (NSDictionary *dict in self) {
