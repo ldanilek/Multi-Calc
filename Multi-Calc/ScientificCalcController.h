@@ -11,7 +11,7 @@
 #import "BasicViewController.h"
 #import "CalculatorMenu.h"
 #import "CalculatorViewController.h"
-#import "RotatableTableViewController.h"
+#import "VariablePickerTableViewController.h"
 
 @interface ScientificCalcController : UIViewController 
 {

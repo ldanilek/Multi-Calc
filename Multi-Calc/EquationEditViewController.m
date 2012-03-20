@@ -67,6 +67,10 @@
     self.equationTextView.text=[self.equationTextView.text stringByAppendingString:text];
 }
 
+- (void)clear {
+    self.equationTextView.text=@"";
+}
+
 - (void)deleteCharacter {
     NSString *text = [NSString stringWithString:self.equationTextView.text];
     if (text.length) {
@@ -75,12 +79,25 @@
     self.equationTextView.text=text;
 }
 
+- (void)setFirstOperationLayoutShowing:(BOOL)firstOperationLayoutShowing {
+    _firstOperationLayoutShowing=firstOperationLayoutShowing;
+    [self loadButtons];
+}
+
 - (IBAction)operationPressed:(UIButton *)sender {
     NSString *text = sender.titleLabel.text;
     if ([[CalculatorButtonsView operationsWithParenthesisValue] containsObject:text]) {
         [self addToDisplay:[text stringByAppendingString:@"("]];
     } else if ([text equals:@"Delete"]) {
         [self deleteCharacter];
+    } else if ([text equals:@"Clear"]) {
+        [self clear];
+    } else if ([text equals:@"2nd"]) {
+        [sender setTitle:@"1st" forState:UIControlStateNormal];
+        self.firstOperationLayoutShowing=NO;
+    } else if ([text equals:@"1st"]) {
+        [sender setTitle:@"2nd" forState:UIControlStateNormal];
+        self.firstOperationLayoutShowing=YES;
     } else {
         [self addToDisplay:text];
     }

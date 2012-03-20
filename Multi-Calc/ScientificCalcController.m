@@ -10,11 +10,16 @@
 #import "CalculatorViewController.h"
 #define CURSOR_BLINK_TIME .56
 
-@interface ScientificCalcController() <UITableViewDelegate, UITableViewDataSource>
+@interface ScientificCalcController() <VariablePickerPresenterProtocol>
 @property (retain, readonly) ScientificBrain *brain;
 @end
 
 @implementation ScientificCalcController
+
+- (void)variablePicker:(VariablePickerTableViewController *)variablePicker pickedVariableOrConstant:(NSString *)variableOrConstant withValue:(NSString *)variableValue {
+    [self addToDisplayCharacter:variableOrConstant];
+    [self dismissModalViewControllerAnimated:YES];
+}
 
 @synthesize shouldBlinkCursor;
 
@@ -59,6 +64,10 @@
 
 @synthesize display;
 
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
+    [[[segue.destinationViewController viewControllers] lastObject] setDelegate:self.delegate];
+}
+
 - (IBAction)modePressed:(UIButton *)sender
 {
     NSString *mode = sender.titleLabel.text;
@@ -66,63 +75,7 @@
         [self.delegate dismissModalViewControllerAnimated:YES];
     } else if ([mode isEqual:@"Ans"]) {
         [self addToDisplayCharacter:@"Ans"];
-    } else if ([mode isEqualToString:@"Vars"]) {
-        RotatableTableViewController *tablecontroller = [[RotatableTableViewController alloc] initWithStyle:UITableViewStylePlain delegate:self];
-        UIBarButtonItem *button = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel target:self action:@selector(dismissModalViewControllerAnimated:)];
-        tablecontroller.navigationItem.leftBarButtonItem=button;
-        tablecontroller.title=@"Vars";
-        UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:tablecontroller];
-        navcon.navigationBar.barStyle=UIBarStyleBlackTranslucent;
-        [self presentModalViewController:navcon animated:YES];
     }
-}
-
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    BOOL storing= [self.display1.text hasSuffix:STORE];
-    if (section&&!storing) {
-        return [_delegate constants].count;
-    }
-    return [_delegate variables].count;
-}
-
-- (int)numberOfSectionsInTableView:(UITableView *)tableView {
-    BOOL storing= [self.display1.text hasSuffix:STORE];
-    if (storing) {
-        return 1;
-    }
-    return 2;
-}
-
-- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
-    if (section) {
-        return @"Constants";
-        
-    }
-    
-    return @"Variables";
-}
-
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    static NSString *cellIdentifier = @"ConstVarCell";
-
-    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
-    if (cell == nil) {
-        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:cellIdentifier];
-    }
-    NSDictionary *dict = [_delegate variables];
-    if (indexPath.section) dict = [_delegate constants];
-    NSArray *organized = [[dict allKeys] sortedArrayUsingSelector:@selector(localizedCaseInsensitiveCompare:)];
-    NSString *varorconst = [organized objectAtIndex:indexPath.row];
-    NSString *value = [dict objectForKey:varorconst];
-    cell.textLabel.text = varorconst;
-    cell.detailTextLabel.text=[NSString stringWithFormat:@"%@", value];
-    return cell;
-}
-
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    NSString *varorconst = [[tableView cellForRowAtIndexPath:indexPath] textLabel].text;
-    [self addToDisplayCharacter:varorconst];
-    [self dismissModalViewControllerAnimated:YES];
 }
 
 - (BOOL)newExpression
@@ -248,39 +201,28 @@
     } else if ([operation isEqualToString:@"del"]) {//del
         [self.brain deleteCharacter:[self deleteLastCharacter]];
     } else if ([operation isEqualToString:@"="]) {
-        if ([self.delegate supportsBlocks]) {
-            self.shouldBlinkCursor=NO;
-            [self deleteCursor];
-            self.isEdittingEquation=NO;
-            NSString *toCalculate = self.display;
-            [spinner startAnimating];
-            dispatch_queue_t calculateQueue = dispatch_queue_create("Calculate on Scientific Calculator", NULL);//create queue
-            dispatch_async(calculateQueue, ^{
-                NumberValue answer = [self.brain computeExpression:toCalculate];//may take a while, send to other queue (allow other interface to work)
+        self.shouldBlinkCursor=NO;
+        [self deleteCursor];
+        self.isEdittingEquation=NO;
+        NSString *toCalculate = self.display;
+        [spinner startAnimating];
+        dispatch_queue_t calculateQueue = dispatch_queue_create("Calculate on Scientific Calculator", NULL);//create queue
+        dispatch_async(calculateQueue, ^{
+            NumberValue answer = [self.brain computeExpression:toCalculate];//may take a while, send to other queue (allow other interface to work)
+            
+            dispatch_async(dispatch_get_main_queue(), ^{//update UI in main thread
                 
-                dispatch_async(dispatch_get_main_queue(), ^{//update UI in main thread
-                    
-                    BOOL hasNotChanged = NO;
-                    NSString *mayBeChanged = self.display;
-                    hasNotChanged = [mayBeChanged isEqualToString:toCalculate];
-                    if (hasNotChanged) {//if user hasn't changed equation
-                        [self displayAnswer:answer];
-                        [[NSString stringWithFormat:@"%@→Ans", [NSString replacementForValue:answer delegate:self.delegate]] analyzeVariableSetterDelegate:self.delegate];
-                    }
-                    [spinner stopAnimating];//stop spinning
-                });
+                BOOL hasNotChanged = NO;
+                NSString *mayBeChanged = self.display;
+                hasNotChanged = [mayBeChanged isEqualToString:toCalculate];
+                if (hasNotChanged) {//if user hasn't changed equation
+                    [self displayAnswer:answer];
+                    [[NSString stringWithFormat:@"%@→Ans", [NSString replacementForValue:answer delegate:self.delegate]] analyzeVariableSetterDelegate:self.delegate];
+                }
+                [spinner stopAnimating];//stop spinning
             });
-            dispatch_release(calculateQueue);
-        } else {
-            self.shouldBlinkCursor=NO;
-            [self deleteCursor];
-            self.isEdittingEquation=NO;
-            NSString *toCalculate = self.display;
-            NumberValue answer = [self.brain computeExpression:toCalculate];
-            [self displayAnswer:answer];
-            [[NSString stringWithFormat:@"%@→Ans", [NSString replacementForValue:answer delegate:self.delegate]] analyzeVariableSetterDelegate:self.delegate];
-        }
-        
+        });
+        dispatch_release(calculateQueue);
     } else if ([operation isEqual:@"⬅"]) {
         [self deleteLetter];
     } else if ([operation isEqual:@"Del"]) {

@@ -195,22 +195,15 @@
 - (BOOL)textFieldShouldBeginEditing:(UITextField *)textField
 {
     self.firstResponding=textField;
-    /*if (!onlyInputs) {//for store button (gets in the way)
-        UIView *accessoryView = [[UIView alloc] initWithFrame:[self accessoryViewFrame]];
-        accessoryView.backgroundColor=[UIColor lightGrayColor];
-        accessoryView.alpha=.2;
-        UIButton *storeButton = [UIButton buttonWithType:UIButtonTypeRoundedRect];
-        storeButton.frame=CGRectMake(0, 0, 80, 30);
-        //storeButton.backgroundColor=[UIColor yellowColor];
-        [storeButton setTitle:STORE forState:UIControlStateNormal];
-        [storeButton addTarget:self action:@selector(extraButtonTapped:) forControlEvents:UIControlEventTouchUpInside];
-        [accessoryView addSubview:storeButton];
-        textField.inputAccessoryView=accessoryView;
-    }*/
     if (self.navigationController.navigationBar.barStyle==UIBarStyleDefault) {
         textField.keyboardAppearance=UIKeyboardAppearanceDefault;
     } else {
         textField.keyboardAppearance=UIKeyboardAppearanceAlert;
+    }
+    if ([[self.inputs lastObject] isEqual:textField]||onlyInputs) {
+        textField.returnKeyType=UIReturnKeyDone;
+    } else {
+        textField.returnKeyType=UIReturnKeyNext;
     }
     
     self.keyboardOnScreen=YES;
@@ -364,14 +357,19 @@
     self.firstResponding.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
     self.firstResponding=nil;
     [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(autoCalculate) object:nil];
-    [textField resignFirstResponder];//Ha Ha! it works! (getting rid of keyboard)
 }
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField
 {
-    self.keyboardOnScreen=NO;
     [textField resignFirstResponder];
-    [self compute];
+    if (textField.returnKeyType==UIReturnKeyNext) {
+        UITextField *next = [self.inputs objectAtIndex:[self.inputs indexOfObject:textField]+1];
+        [next becomeFirstResponder];
+        return NO;
+    } else {
+        self.keyboardOnScreen=NO;
+        [self compute];
+    }
     return YES;
 }
 @synthesize basic;
@@ -713,17 +711,17 @@
     } else {
         [UIApplication sharedApplication].statusBarStyle=UIStatusBarStyleBlackOpaque;
     }
-    NSString *settingName = nil;
+    NSString *settingName = @"Return Yes";
     if (self.basic) {
-        if (self.convert) {
-            settingName=@"Convert Auto-Calculate";
-        } else {
-            settingName=@"Basic Auto-Calculate";
-        }
+        settingName=@"Basic Auto-Calculate";
     } else {
         settingName=@"Advanced Auto-Calculate";
     }
-    shouldAutoUpdate = [self.programBrain.delegate valueForSettingTitle:settingName];
+    if (self.convert) {
+        shouldAutoUpdate=YES;
+    } else {
+        shouldAutoUpdate = [self.programBrain.delegate valueForSettingTitle:settingName];
+    }
     
     if (!onlyInputs){
         UITapGestureRecognizer *tapSaveToAns = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(saveToAns:)];

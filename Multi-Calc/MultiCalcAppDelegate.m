@@ -12,12 +12,6 @@
 
 @implementation MultiCalcAppDelegate
 
-@synthesize currentViewController;
-//@synthesize mainMenu;
-//@synthesize deviceSupportsBlocks;
-
-
-
 
 @synthesize window = _window;
 

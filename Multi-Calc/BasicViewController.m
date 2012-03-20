@@ -79,27 +79,19 @@
 {
     NSString *operation = sender.titleLabel.text;
     userIsInTheMiddleOfTypingANumber = NO;
-    if ([self.delegate supportsBlocks]) {
-        dispatch_queue_t calculateQueue = dispatch_queue_create("Basic Compute", NULL);
-        [spinner startAnimating];
-        NSString *displayText = display.text;
-        dispatch_async(calculateQueue, ^{
-            self.brain.operand = [displayText doubleValue];
-            [self.brain performOperation:operation];
-            dispatch_async(dispatch_get_main_queue(), ^{
-                display.text = [NSString stringWithFormat:@"%g", self.brain.operand];
-                [self.delegate setVariable:@"Ans" toValue:value(self.brain.operand)];
-                [spinner stopAnimating];
-            });
-        });
-        dispatch_release(calculateQueue);
-    } else {
-        NSString *displayText = display.text;
+    dispatch_queue_t calculateQueue = dispatch_queue_create("Basic Compute", NULL);
+    [spinner startAnimating];
+    NSString *displayText = display.text;
+    dispatch_async(calculateQueue, ^{
         self.brain.operand = [displayText doubleValue];
         [self.brain performOperation:operation];
-        display.text = [NSString stringWithFormat:@"%g", self.brain.operand];
-    }
-    
+        dispatch_async(dispatch_get_main_queue(), ^{
+            display.text = [NSString stringWithFormat:@"%g", self.brain.operand];
+            [self.delegate setVariable:@"Ans" toValue:value(self.brain.operand)];
+            [spinner stopAnimating];
+        });
+    });
+    dispatch_release(calculateQueue);
 }
 
 

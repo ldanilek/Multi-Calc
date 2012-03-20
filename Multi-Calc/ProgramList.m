@@ -104,7 +104,7 @@
     if (self.navigationController.navigationBar.barStyle == UIBarStyleDefault) {
         [UIApplication sharedApplication].statusBarStyle=UIStatusBarStyleDefault;
     }
-    [self.delegate.delegate setCurrentViewController:self];
+    self.delegate.currentViewController=self;
     [super viewWillAppear:animated];
 }
 
@@ -244,7 +244,7 @@
 {
     NSString *programName = [self.programList objectAtIndex:indexPath.row];
     ProgramViewController *pvc = [[ProgramViewController alloc] initWithProgramName:programName delegate:(id <MathematicAnalyzationDelegate, DurationConvertDelegateProtocol>)self.delegate];
-    [self.delegate.delegate setCurrentViewController:pvc];
+    self.delegate.currentViewController=pvc;
     pvc.basic = self.basic;
     pvc.convert=self.conversions;
     pvc.calculationDelegate=(id <MathematicAnalyzationDelegate, DurationConvertDelegateProtocol>)self.delegate;

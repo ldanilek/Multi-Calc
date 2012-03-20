@@ -12,13 +12,7 @@
 @interface MultiCalcAppDelegate : UIResponder <UIApplicationDelegate> {
     
 }
-@property (weak) UIViewController *currentViewController;
 
-//@property (retain) CalculatorMenu *mainMenu;
-//@property (nonatomic, retain) IBOutlet UIWindow *window;
-
-//@property (nonatomic, retain) IBOutlet CalculatorViewController *viewController;
-//@property BOOL deviceSupportsBlocks;
 - (void)helpViewController:(UIViewController *)controller;
 
 

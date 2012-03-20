@@ -344,8 +344,8 @@ static BOOL nonBlankGoodCoordinate(ThreeD coord) {
 
 @protocol MenuProtocol <NSObject>
 
+@property (weak, nonatomic) UIViewController *currentViewController;
 - (NumberValue)variable:(NSString *)variable;
-- (BOOL)supportsBlocks;
 @property (weak, nonatomic) id <CalculatorAppDelegate> delegate;
 - (void)setStarterVariables;
 - (void)resetAllSettings;
@@ -378,7 +378,6 @@ static BOOL nonBlankGoodCoordinate(ThreeD coord) {
 - (void)setVariable:(NSString *)variable toValue:(NumberValue)value;
 - (NumberValue)variable:(NSString *)variable;
 - (void)dismissModalViewControllerAnimated:(BOOL)animated;
-- (BOOL)supportsBlocks;
 - (NSDictionary *)hiddenConstants;
 - (void)playSound;
 - (void)playGoodSound;
@@ -439,21 +438,10 @@ static BOOL nonBlankGoodCoordinate(ThreeD coord) {
 - (void)setVariable:(NSString *)variable toValue:(NumberValue)value;
 - (NumberValue)variable:(NSString *)variable;
 - (void)dismissModalViewControllerAnimated:(BOOL)animated;
-- (BOOL)supportsBlocks;
 
 @end
 
 @protocol MultiCalcProtocol <NSObject>
-
-@end
-
-@protocol CalculatorAppDelegate <NSObject>
-
-- (void)sendMessage:(NSString *)message;
-
-@property (weak) UIViewController *currentViewController;
-
-- (void)helpViewController:(UIViewController *)controller;
 
 @end
 

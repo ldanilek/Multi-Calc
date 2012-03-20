@@ -583,7 +583,7 @@
     [delegate setVariable:[array objectAtIndex:1] toValue:variableValue];
     return variableValue;
 }
-
+/*
 #pragma mark Analyze Function
 
 - (double)analyzeFunctionRadians:(BOOL)radians {
@@ -798,11 +798,11 @@
             }
             
             functionString = [functionString stringByReplacingCharactersInRange:rangeOfParenthesis withString:toReplace];
-            /*
+            
             if ([functionString letterBeforeIsntOperation:@"("]){
                 NSRange rangeOfFirstParenthesis=[functionString rangeOfString:@"("];
                 functionString = [functionString insertString:@"*" atIndex:rangeOfFirstParenthesis.location];//all of them?
-            }*/
+            }
             functionString = [functionString deleteFirst:@"("];
             functionString = [functionString deleteFirst:@")"];
             
@@ -933,7 +933,7 @@
         return -1;
     }
     return [self analyzeFunctionRadians:radians];
-}
+}*/
 
 #pragma mark Analyze Other Inputs
 

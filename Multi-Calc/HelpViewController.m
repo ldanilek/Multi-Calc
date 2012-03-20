@@ -43,30 +43,26 @@
 
 -(UIWebView *)loadDocument:(NSString*)documentName inWebView:(UIWebView *)webView
 {
-    if ([_delegate.delegate supportsBlocks]) {
-        dispatch_queue_t helpLoader = dispatch_queue_create("Load Help Documents", NULL);
-        [self.spinner startAnimating];
-        dispatch_async(helpLoader, ^{
-            NSString *path = [[NSBundle mainBundle] pathForResource:documentName ofType:nil];
-            NSURL *url = [NSURL fileURLWithPath:path];
-            NSString *basePath = [[NSBundle mainBundle] bundlePath];
-            NSURL *baseURL = [NSURL fileURLWithPath:basePath];
-            NSString *htmlString = [NSString stringWithContentsOfURL:url encoding:NSUTF8StringEncoding error:NULL];
-            dispatch_async(dispatch_get_main_queue(), ^{
-                [webView loadHTMLString:htmlString baseURL:baseURL];
-                [self.spinner stopAnimating];
-            });
-        });
-        dispatch_release(helpLoader);
-    } else {
+    dispatch_queue_t helpLoader = dispatch_queue_create("Load Help Documents", NULL);
+    [self.spinner startAnimating];
+    dispatch_async(helpLoader, ^{
         NSString *path = [[NSBundle mainBundle] pathForResource:documentName ofType:nil];
         NSURL *url = [NSURL fileURLWithPath:path];
         NSString *basePath = [[NSBundle mainBundle] bundlePath];
         NSURL *baseURL = [NSURL fileURLWithPath:basePath];
         NSString *htmlString = [NSString stringWithContentsOfURL:url encoding:NSUTF8StringEncoding error:NULL];
-        [webView loadHTMLString:htmlString baseURL:baseURL];
-    }
-    
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [webView loadHTMLString:htmlString baseURL:baseURL];
+            [self.spinner stopAnimating];
+        });
+    });
+    dispatch_release(helpLoader);
+    NSString *path = [[NSBundle mainBundle] pathForResource:documentName ofType:nil];
+    NSURL *url = [NSURL fileURLWithPath:path];
+    NSString *basePath = [[NSBundle mainBundle] bundlePath];
+    NSURL *baseURL = [NSURL fileURLWithPath:basePath];
+    NSString *htmlString = [NSString stringWithContentsOfURL:url encoding:NSUTF8StringEncoding error:NULL];
+    [webView loadHTMLString:htmlString baseURL:baseURL];
     
     return webView;
 }

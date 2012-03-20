@@ -31,6 +31,8 @@ static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* curren
 
 @interface CalculatorMenu : UIViewController <UIAccelerometerDelegate, MathematicAnalyzationDelegate>
 
+@property (weak, nonatomic) UIViewController *currentViewController;
+
 @property (nonatomic)BOOL histeresisExcited;
 
 @property (nonatomic) unsigned int timesSwiped;
@@ -45,8 +47,6 @@ static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* curren
 @property (weak, nonatomic) IBOutlet UIButton *basicProgramButton;
 @property (weak, nonatomic) IBOutlet UIButton *variablesButton;
 @property (weak, nonatomic) IBOutlet UIButton *settingsHelpButton;
-
-@property (weak, nonatomic) id <CalculatorAppDelegate> delegate;
 
 - (void)setStarterVariables;
 - (void)resetAllSettings;

@@ -160,7 +160,6 @@
     self.graphView.thetaStep= [self.delegate valueForSettingTitle:@"θ Increment"];
     self.graphView.thetaMin = [self.delegate valueForSettingTitle:@"Min θ"];
     self.graphView.thetaMax = [self.delegate valueForSettingTitle:@"Max θ"];
-    self.graphView.scale=[self.delegate valueForSettingTitle:@"Scale"];
 }
 
 - (void)viewDidLoad
@@ -172,6 +171,7 @@
     brain.delegate=self.delegate;
     self.graphView.brain=brain;
     [self setGraphSettings];
+    self.graphView.scale=[self.delegate valueForSettingTitle:@"Scale"];
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
 }

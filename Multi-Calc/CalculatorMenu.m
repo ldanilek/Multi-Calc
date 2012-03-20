@@ -34,6 +34,8 @@
 #import "Equation.h"
 
 @implementation CalculatorMenu
+
+@synthesize currentViewController;
 #pragma mark - Shake
 
 @synthesize histeresisExcited=_histeresisExcited;
@@ -60,9 +62,9 @@
             /* SHAKE DETECTED. DO HERE WHAT I WANT. */
             SettingsTableViewController *settings = [[SettingsTableViewController alloc] init];
             settings.delegate = (CalculatorMenu <MathematicAnalyzationDelegate> *) self;
-            settings.returnTo=self.delegate.currentViewController;
+            settings.returnTo=self.currentViewController;
             UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:settings];
-            [self.delegate.currentViewController presentModalViewController:navcon animated:YES];
+            [self.currentViewController presentModalViewController:navcon animated:YES];
             
         } else if (_histeresisExcited && !L0AccelerationIsShaking(self.lastAcceleration, acceleration, 0.2)) {
             _histeresisExcited = NO;
@@ -87,17 +89,17 @@
     if ([segue.identifier isEqualToString:@"Basic Calculator from Menu"]) {
         BasicViewController *basicViewController = segue.destinationViewController;
         basicViewController.delegate = (id <BasicCalculatorDelegateProtocol>)self;
-        [self.delegate setCurrentViewController:(UIViewController *)basicViewController];
+        self.currentViewController=basicViewController;
     } else if ([segue.identifier isEqualToString:@"Graphing Calculator"]) {
         UITabBarController *grapherTabBar = segue.destinationViewController;
         for (UIViewController <GrapherProtocol> *viewController in grapherTabBar.viewControllers) {
             viewController.delegate = (UIViewController <CalculatorViewControllerDelegateProtocol, MathematicAnalyzationDelegate> *)self;
         }
-        [self.delegate setCurrentViewController:(UIViewController *)grapherTabBar];
+        self.currentViewController=grapherTabBar;
     } else if ([segue.identifier isEqualToString:@"Scientific Calculator"]) {
         ScientificCalcController *scientific = segue.destinationViewController;
         scientific.delegate = (id<MenuProtocol, MathematicAnalyzationDelegate>)self;
-        [self.delegate setCurrentViewController:(UIViewController *)scientific];
+        self.currentViewController=scientific;
     } else if ([segue.identifier isEqualToString:@"Variables"]) {
         UINavigationController *nav = segue.destinationViewController;
         VariablesTableViewController *variables = [[nav viewControllers]objectAtIndex:0];
@@ -106,12 +108,12 @@
         }
         variables.variableDictionary=[self variables];
         variables.delegate=(id <WorksWithVariables>)self;
-        [self.delegate setCurrentViewController:(UIViewController *)variables];
+        self.currentViewController=variables;
     } else if ([segue.identifier isEqualToString:@"Convert"]) {
         UINavigationController *nav = segue.destinationViewController;
         nav.navigationBar.barStyle = UIBarStyleBlackTranslucent;
         ProgramList *list = [[nav viewControllers] lastObject];
-        [self.delegate setCurrentViewController:list];
+        self.currentViewController=list;
         list.delegate = (id <MenuProtocol>)self;
         list.basic=YES;
         list.conversions=YES;
@@ -119,7 +121,7 @@
         UINavigationController *navcon = segue.destinationViewController;
         ProgramList *list = [[navcon viewControllers] lastObject];
         navcon.navigationBar.barStyle = UIBarStyleBlackTranslucent;
-        [self.delegate setCurrentViewController:list];
+        self.currentViewController=list;
         list.delegate = (id <MenuProtocol>)self;
         list.basic=NO;
         list.conversions=NO;
@@ -127,7 +129,7 @@
         UINavigationController *navcon = segue.destinationViewController;
         ProgramList *list = [[navcon viewControllers] lastObject];
         navcon.navigationBar.barStyle=UIBarStyleDefault;
-        [self.delegate setCurrentViewController:list];
+        self.currentViewController=list;
         list.delegate = (id <MenuProtocol>)self;
         list.basic = YES;
         list.conversions=NO;
@@ -140,14 +142,9 @@
     }
 }
 
-- (void)help//:(UISwipeGestureRecognizer *)swipe
-{
-    [self.delegate performSelector:@selector(helpViewController:) withObject:self];
-}
-
 - (void)dismissModalViewControllerAnimated:(BOOL)animated
 {
-    [self.delegate setCurrentViewController:self];
+    self.currentViewController=self;
     [super dismissModalViewControllerAnimated:animated];
 }
 
@@ -778,15 +775,6 @@
 
 @synthesize delegate=_delegate;
 
-- (id <CalculatorAppDelegate>)delegate {
-    if (!_delegate) {
-        _delegate = (id <CalculatorAppDelegate>)[UIApplication sharedApplication].delegate;
-    }
-    return _delegate;
-}
-
-
-
 #pragma mark - View lifecycle
 
 - (void)setUp {
@@ -798,10 +786,6 @@
     } else {
         [self setUpButtons];
     }
-}
-
-- (void)awakeFromNib {
-    //if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM())[self setUp];
 }
 
 - (void)viewDidAppear:(BOOL)animated {
@@ -883,7 +867,7 @@
     if ([self valueForSettingTitle:@"Shake for Settings"]){
         [UIAccelerometer sharedAccelerometer].delegate = self;
     }
-    [self.delegate setCurrentViewController:self];
+    self.currentViewController=self;
     [super viewWillAppear:animated];
 }
 
@@ -1086,8 +1070,6 @@
 - (double)valueForSettingTitle:(NSString *)settingTitle {
     return [self settingForTitle:settingTitle].value;
 }
-            
-
 
 - (void)setSetting:(Setting *)setting {
     NSString *name =setting.name;
