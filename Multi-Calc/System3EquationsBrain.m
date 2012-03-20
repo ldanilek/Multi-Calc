@@ -76,10 +76,18 @@
     y=h;
     z=l;
     
-    self.outputs=[NSArray arrayWithObjects:[NSString stringWithFormat:@"(%g)", self.x], [NSString stringWithFormat:@"(%g)", self.y], [NSString stringWithFormat:@"(%g)", self.z], nil];
+    self.outputs=[NSArray arrayWithObjects:[NSString stringWithFormat:@"(%g)", self.x], [NSString stringWithFormat:@"(%g)", self.y], [NSString stringWithFormat:@"(%g)", self.z], [NSString stringWithFormat:@"(%g, %g, %g)", x, y, z], nil];
 }
 
 - (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait convert:(BOOL)convert {//ignore convert
+    
+    if (index==9&&type==output) {
+        if (iPad) {
+            return CGRectMake(0, 400, 400, 50);
+        } else {
+            return CGRectMake(0, 120, 800, 40);
+        }
+    }
     
     CGRect frame = CGRectZero;
     unsigned int equation = floor(index/4);//equation (row)
@@ -159,13 +167,13 @@
 }
 
 - (void)setOutputs:(NSArray *)newoutputs {
-    outputs=[[newoutputs arrayByAddingObjectsFromArray:newoutputs] arrayByAddingObjectsFromArray:newoutputs];
+    outputs=[NSArray arrayWithObjects:[newoutputs objectAtIndex:0], [newoutputs objectAtIndex:1], [newoutputs objectAtIndex:2], [newoutputs objectAtIndex:0], [newoutputs objectAtIndex:1], [newoutputs objectAtIndex:2], [newoutputs objectAtIndex:0], [newoutputs objectAtIndex:1], [newoutputs objectAtIndex:2], [newoutputs objectAtIndex:3], nil];
 }
 
 - (NSArray *)outputs
 {
     if (!outputs){
-        outputs = [NSArray arrayWithObjects:@"(x)", @"(y)", @"(z)", @"(x)", @"(y)", @"(z)", @"(x)", @"(y)", @"(z)", nil];
+        outputs = [NSArray arrayWithObjects:@"(x)", @"(y)", @"(z)", @"(x)", @"(y)", @"(z)", @"(x)", @"(y)", @"(z)", @"(x, y, z)", nil];
     }
     return outputs;
 }

@@ -51,7 +51,7 @@
             newFrame.origin.x+=self.buttonScrollView.bounds.size.width;
         }
         self.buttonScrollView.pagingEnabled=YES;
-        self.buttonScrollView.contentSize = CGSizeMake(self.buttonScrollView.bounds.size.width*4, self.buttonScrollView.bounds.size.height);
+        self.buttonScrollView.contentSize = CGSizeMake(self.buttonScrollView.bounds.size.width*4, self.buttonScrollView.bounds.size.height/2);
     }
     BOOL secondKeyboards = !self.firstOperationLayoutShowing;
     for (CalculatorButtonsView *buttonView in self.buttonViews) {
@@ -196,7 +196,7 @@
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
 {
-    return YES;
+    return (interfaceOrientation==UIInterfaceOrientationPortrait)||(interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown);
 }
 
 - (IBAction)save:(id)sender {

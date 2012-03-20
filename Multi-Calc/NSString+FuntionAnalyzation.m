@@ -96,6 +96,13 @@
 
 - (Function)performPreParenthesisOperation:(NSString *)operation withVariable:(NSString *)independentVariable {
     Function functionForInParenthesis = [self analyzeFunctionForVariable:independentVariable];
+    BOOL(^veryLow)(double) = ^(double difference) {
+        if (difference<0) {
+            difference*=-1;
+        }
+        BOOL isClose = difference<.005;
+        return isClose;
+    };
     if ([operation equals:@"sqrt"]) {
         return ^ (double value) {
             double inParenthesis=functionForInParenthesis(value);
@@ -149,7 +156,7 @@
             if (inParenthesis==NIL_VALUE) {
                 return NIL_VALUE;
             }
-            if (!(inParenthesis/M_PI)) {
+            if (veryLow(inParenthesis/M_PI)) {
                 return NIL_VALUE;
             }
             return 1/sin(inParenthesis);
@@ -160,7 +167,7 @@
             if (inParenthesis==NIL_VALUE) {
                 return NIL_VALUE;
             }
-            if (!((inParenthesis-(M_PI/2))/M_PI)) {
+            if (veryLow((inParenthesis-(M_PI/2))/M_PI)) {
                 return NIL_VALUE;
             }
             return 1/cos(inParenthesis);
@@ -171,10 +178,7 @@
             if (inParenthesis==NIL_VALUE) {
                 return NIL_VALUE;
             }
-            if (!inParenthesis) {
-                return NIL_VALUE;
-            }
-            if (inParenthesis==M_PI) {
+            if (veryLow(inParenthesis)) {
                 return NIL_VALUE;
             }
             return 1/tan(inParenthesis);
@@ -218,7 +222,7 @@
             if (inParenthesis==NIL_VALUE) {
                 return NIL_VALUE;
             }
-            BOOL cosineIsZero = (!((inParenthesis-(M_PI/2))/M_PI));
+            BOOL cosineIsZero = veryLow((inParenthesis-(M_PI/2))/M_PI);
             if (cosineIsZero) {
                 return NIL_VALUE;
             }
@@ -359,6 +363,14 @@
     
     functionString=[functionString stringByReplacingOccurrencesOfString:@"²" withString:@"^2"];
     
+    BOOL(^veryLow)(double) = ^(double number) {
+        if (number<0) {
+            number*=-1;
+        }
+        BOOL isClose = number<.005;
+        return isClose;
+    };
+    
     if ([functionString containsString:@"("]) {
         int farthestToGo=4;
         if (functionString.length-3<farthestToGo) {
@@ -463,6 +475,9 @@
                     double oldFunctionValue = oldFunction(value);
                     double subFunctionDivideValue = subFunctionToDivide(value);
                     if (oldFunctionValue==NIL_VALUE||subFunctionDivideValue==NIL_VALUE) {
+                        return NIL_VALUE;
+                    }
+                    if (veryLow(subFunctionDivideValue)) {
                         return NIL_VALUE;
                     }
                     return oldFunctionValue/subFunctionDivideValue;

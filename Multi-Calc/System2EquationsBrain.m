@@ -53,7 +53,7 @@
     x=c;
     y=f;
     
-    self.outputs=[NSArray arrayWithObjects:[NSString stringWithFormat:@"(%g)", self.x], [NSString stringWithFormat:@"(%g)", self.y], nil];
+    self.outputs=[NSArray arrayWithObjects:[NSString stringWithFormat:@"(%g)", self.x], [NSString stringWithFormat:@"(%g)", self.y], [NSString stringWithFormat:@"(%g, %g)", self.x, self.y], nil];
 }
 
 @synthesize outputs;
@@ -61,7 +61,7 @@
 @synthesize outputTitles=_outputTitles;
 
 - (void)setOutputs:(NSArray *)newoutputs {
-    outputs=[newoutputs arrayByAddingObjectsFromArray:newoutputs];
+    outputs=[NSArray arrayWithObjects:[newoutputs objectAtIndex:0], [newoutputs objectAtIndex:1], [newoutputs objectAtIndex:0], [newoutputs objectAtIndex:1], [newoutputs objectAtIndex:2], nil];
 }
 
 - (NSArray *)inputTitles {
@@ -81,9 +81,65 @@
 - (NSArray *)outputs
 {
     if (!outputs){
-        outputs = [NSArray arrayWithObjects:@"(x)", @"(y)", nil];
+        outputs = [NSArray arrayWithObjects:@"(x)", @"(y)", @"(x)", @"(y)", @"(x, y)", nil];
     }
     return outputs;
+}
+
+-  (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait convert:(BOOL)convert {
+    if (index==4&&type==output) {
+        if (iPad) {
+            return CGRectMake(0, 400, 400, 50);
+        } else {
+            return CGRectMake(0, 100, 200, 40);
+        }
+    }
+    
+    CGRect frame = CGRectZero;
+    unsigned int equation = floor(index/3);//equation (row)
+    unsigned int column = index%3;
+    unsigned int outputEquation = floor(index/2);
+    unsigned int outputColumn = index%2;
+    switch (type) {
+        case input:
+            if (iPad) {
+                frame.origin.y=5+equation*90;
+                frame.size.height=50;
+                frame.size.width=100;
+                frame.origin.x=5+column*210;
+            } else {
+                frame.origin.y=5+equation*40;
+                frame.origin.x=5+column*150;
+                frame.size.height=30;
+                frame.size.width=80;
+            }
+            return frame;
+            
+        case output:
+            if (iPad) {
+                frame.size.height=50;
+                frame.size.width=70;
+                frame.origin.y=5+outputEquation*90;
+                frame.origin.x=105+outputColumn*210;
+            } else {
+                frame.size.height=30;
+                frame.size.width=60;
+                frame.origin.y=5+outputEquation*40;
+                frame.origin.x=85+outputColumn*150;
+            }
+            return frame;
+            
+        case outputTitle:
+            
+            frame=[self frameForType:output index:index iPad:iPad orientationPortrait:portrait convert:convert];
+            //frame.origin.x+=frame.size.width;
+            return frame;
+            break;
+            
+        default:
+            return [super frameForType:type index:index iPad:iPad orientationPortrait:portrait convert:convert];
+            break;
+    }
 }
 
 @end

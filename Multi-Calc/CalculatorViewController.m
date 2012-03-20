@@ -9,6 +9,7 @@
 #import <AudioToolbox/AudioToolbox.h>
 #import "CalculatorViewController.h"
 #import "NSString+ConvenienceString.h"
+#import "NSArray+Convenience.h"
 
 @interface CalculatorViewController()
 @property (weak, nonatomic) IBOutlet UIPageControl *pageControl;
@@ -371,7 +372,13 @@
         self.expressions.frame=CGRectMake(6, 50, 307, 115);
     } else {
         CGRect screen = [[UIScreen mainScreen] bounds];
-        CGRect newRect = CGRectMake(0, 0, screen.size.height, screen.size.width-20);
+        UINavigationBar *navigationBar = [[[self.view subviews] filter:^(UIView *view){
+            return [view isKindOfClass:[UINavigationBar class]];
+        }] lastObject];
+        double topBarHeight = navigationBar.bounds.size.height;
+        double bottomBarHeight = self.tabBarController.tabBar.bounds.size.height;
+        double statusBar = 20;
+        CGRect newRect = CGRectMake(0, topBarHeight, screen.size.height, screen.size.width-statusBar-topBarHeight-bottomBarHeight);
         self.expressions.frame=newRect;
     }
 }

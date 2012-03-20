@@ -920,19 +920,7 @@
 {
     Setting *setting = [[Setting alloc] init];
     setting.name=title;
-    if ([title isEqualToString:@"X Minimum"]) {
-        setting.value=-10;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"X Maximum"]) {
-        setting.value=10;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"Y Minimum"]) {
-        setting.value = -10;
-        setting.type = Number;
-    } else if ([title isEqualToString:@"Y Maximum"]) {
-        setting.value = 10;
-        setting.type = Number;
-    } else if ([title isEqualToString:@"Radians"]) {
+    if ([title isEqualToString:@"Radians"]) {
         setting.value=YES;
         setting.type=YesNO;
     } else if ([title isEqualToString:@"Metric"]) {
@@ -962,21 +950,6 @@
     } else if ([title isEqualToString:@"Advanced Auto-Calculate"]) {
         setting.value=NO;
         setting.type=YesNO;
-    } else if ([title isEqualToString:@"Min X Data"]) {
-        setting.value=-11;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"Max X Data"]) {
-        setting.value=11;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"Min Y Data"]) {
-        setting.value=-11;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"Max Y Data"]) {
-        setting.value=11;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"Scrolling Enabled"]) {
-        setting.value=YES;
-        setting.type=YesNO;
     } else if ([title isEqualToString:@"Round Decimal Place"]) {
         setting.value=2;
         setting.type=Number;
@@ -984,13 +957,13 @@
         setting.value=5;
         setting.type=Number;
     } else if ([title isEqualToString:@"T Min"]) {
-        setting.value=-10;
+        setting.value=-20;
         setting.type=Number;
     } else if ([title isEqualToString:@"T Max"]) {
-        setting.value=10;
+        setting.value=20;
         setting.type=Number;
     } else if ([title isEqualToString:@"T Increment"]) {
-        setting.value=.1;
+        setting.value=.01;
         setting.type=Number;
     } else if ([title isEqualToString:@"Axes"]) {
         setting.value=YES;
@@ -1005,13 +978,13 @@
         setting.value=1;
         setting.type=Number;
     } else if ([title isEqualToString:@"Min θ"]) {
-        setting.value=-.5;
+        setting.value=0;
         setting.type=Number;
     } else if ([title isEqualToString:@"Max θ"]) {
-        setting.value=M_PI*2;
+        setting.value=M_PI*4;
         setting.type=Number;
     } else if ([title isEqualToString:@"θ Increment"]) {
-        setting.value=.1;
+        setting.value=.01;
         setting.type=Number;
     } else if ([title isEqualToString:@"Line Thickness"]) {
         setting.value=2;
@@ -1055,7 +1028,7 @@
 
 + (NSArray *)settingTitles
 {
-    return [NSArray arrayWithObjects:@"Function", @"Parametric", @"Polar", @"Radians", @"Metric", @"Constants Enabled", @"Variables Enabled", @"Secrets Enabled", @"Table Increment", @"Table Maximum", @"Table Minimum", @"Basic Auto-Calculate", @"Advanced Auto-Calculate", @"Round Decimal Place", @"Decimal Place Value", @"T Min", @"T Max", @"T Increment", @"Axes", @"Tick Marks", @"Y Tick Mark Increments", @"X Tick Mark Increments", @"Min θ", @"Max θ", @"θ Increment", @"Line Thickness", @"analyzeExpressionDelegate", @"Scale", @"Shake for Settings", nil];
+    return [NSArray arrayWithObjects:@"Radians", @"Metric", @"Constants Enabled", @"Variables Enabled", @"Secrets Enabled", @"Table Increment", @"Table Maximum", @"Table Minimum", @"Basic Auto-Calculate", @"Advanced Auto-Calculate", @"Round Decimal Place", @"Decimal Place Value", @"T Min", @"T Max", @"T Increment", @"Axes", @"Tick Marks", @"Y Tick Mark Increments", @"X Tick Mark Increments", @"Min θ", @"Max θ", @"θ Increment", @"Line Thickness", @"Scale", @"Shake for Settings", nil];
 }
 
 - (Setting *)settingForTitle:(NSString *)title
