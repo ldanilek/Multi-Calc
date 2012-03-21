@@ -89,7 +89,7 @@
 -  (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait convert:(BOOL)convert {
     if (index==4&&type==output) {
         if (iPad) {
-            return CGRectMake(0, 400, 400, 50);
+            return CGRectMake(0, 200, 400, 50);
         } else {
             return CGRectMake(0, 100, 200, 40);
         }

@@ -161,6 +161,7 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
     UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
     if ([cell.accessoryView isKindOfClass:[UISwitch class]]) {
         [(UISwitch *)cell.accessoryView setOn:![(UISwitch *)cell.accessoryView isOn] animated:YES];
         [self save];

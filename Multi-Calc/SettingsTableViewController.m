@@ -83,22 +83,6 @@
 
 #pragma mark - Table view data source
 
-- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section 
-{
-    NSArray *sectionNames = [NSArray arrayWithObjects:@"System", @"Graph", @"Table", @"Programs", nil];
-    return [sectionNames objectAtIndex:section];
-}
-
-- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
-{
-    // Return the number of sections.
-    return [[self sectionArray] count];
-}
-
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
-{
-    return [[[self sectionArray] objectAtIndex:section] count];
-}
 - (void)editorHasFinished:(SettingsEditTable *)sender
 {
     [self.navigationController popToViewController:self animated:YES];

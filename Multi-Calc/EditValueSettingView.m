@@ -26,6 +26,7 @@
 - (void)viewDidLoad
 {
     self.field.text = [NSString stringWithFormat:@"%g", self.changing];
+    self.field.returnKeyType=UIReturnKeyDone;
     self.label.text=self.settingTitle;
     [super viewDidLoad];
 }
