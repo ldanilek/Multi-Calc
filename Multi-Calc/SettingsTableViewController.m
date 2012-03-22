@@ -20,7 +20,7 @@
 - (NSDictionary *)settingNamesForGroup:(NSString *)group//array of settings
 {
     if ([group isEqualToString:@"Display"]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects: @"T Increment", @"θ Increment", nil], @"Precision", [NSArray arrayWithObjects:@"Axes", @"Tick Marks", @"X Tick Mark Increments", @"Y Tick Mark Increments", nil], @"Axes", [NSArray arrayWithObjects:@"Line Thickness", nil], @"Lines", [NSArray arrayWithObjects:@"Scale", nil], @"Size", nil];
+        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects: @"T Increment", @"θ Increment", nil], @"Precision",  [NSArray arrayWithObjects:@"Scale", nil], @"Size", nil];
         
     } else if ([group isEqualToString:GRAPH_VIEW_NAME]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"T Min", @"T Max", nil], @"Parametric", [NSArray arrayWithObjects:@"Min θ", @"Max θ", nil], @"Polar", nil];

@@ -54,7 +54,21 @@
 }
 
 + (NSArray *)defaultEquations {
-    return [NSArray arrayWithObjects:[[[Equation alloc] initWithFunction:@"x" variable:@"x"] archiveCopy], [[[Equation alloc] initWithFunction:@"x^3" variable:@"x"] archiveCopy], nil];
+    Equation *x = [[Equation alloc] initWithFunction:@"x" variable:@"x"];
+    Equation *xcubed = [[Equation alloc] initWithFunction:@"x^3" variable:@"x"];
+    xcubed.color=[UIColor blueColor];
+    Equation *tangent = [[Equation alloc] initWithFunction:@"tan(x)" variable:@"x"];
+    tangent.color=[UIColor yellowColor];
+    Equation *sidewaysParabola = [[Equation alloc] initWithFunction:@"t²" variable:@"t"];
+    sidewaysParabola.functionYString=@"t/3";
+    sidewaysParabola.color=[UIColor redColor];
+    Equation *circle = [[Equation alloc] initWithFunction:@"sin(t)" variable:@"t"];
+    circle.functionYString=@"cos(t)";
+    circle.color=[UIColor orangeColor];
+    Equation *spiral = [[Equation alloc] initWithFunction:THETA variable:THETA];
+    spiral.color=[UIColor greenColor];
+    
+    return [NSArray arrayWithObjects:[x archiveCopy], [xcubed archiveCopy], [tangent archiveCopy], [sidewaysParabola archiveCopy], [circle archiveCopy], [spiral archiveCopy], nil];
 }
 
 - (NSArray *)allEquations {

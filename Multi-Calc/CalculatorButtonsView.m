@@ -256,12 +256,6 @@
         default:
             break;
     }
-    if ([title isEqualToString:@"²"]) {
-        buttonRect.size.width=45;
-        if (iPad) {
-            buttonRect.size.width=45*xMultiplier;
-        }
-    }
     
     button.frame = buttonRect;
     if (iPad) {
@@ -270,24 +264,15 @@
     [button setTitle:title forState:UIControlStateNormal];
     button.titleLabel.font=buttonFont;
     [button addTarget:self.calculatorViewController action:toSend forControlEvents:UIControlEventTouchUpInside];
-    //[buttonFont release];
     return button;
 }
 
 - (void)setUpButtonPage:(unsigned int)buttonPage 
 {
+    [self.subviews makeObjectsPerformSelector:@selector(removeFromSuperview)];
     for (int n=0; n<16; n++) {
         [self addSubview:[self buttonForPage:buttonPage index:n]];
     }
 }
-
-/*
-// Only override drawRect: if you perform custom drawing.
-// An empty implementation adversely affects performance during animation.
-- (void)drawRect:(CGRect)rect
-{
-    // Drawing code
-}
-*/
 
 @end

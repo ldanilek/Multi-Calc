@@ -13,5 +13,6 @@
 - (NSArray *)filter:(BOOL(^)(id))predicate;
 - (NSArray *)convertToEquations;
 - (BOOL)containsObjectWhichPasses:(BOOL(^)(id))block;
+- (BOOL)allObjectsPass:(BOOL(^)(id))block;
 
 @end

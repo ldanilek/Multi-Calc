@@ -26,7 +26,7 @@
 - (NSArray *)allEquations;//equations of dictionaries
 - (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polarCoordinate;
 - (NSArray *)graphEquations;//equations
-
+- (NSArray *)tableEquations;
 - (NSArray *)functionsForParametric:(Equation *)equation;
 - (Function)functionForEquation:(NSString *)equation variable:(NSString *)variable;
 - (Function)functionForEquation:(Equation *)equation;

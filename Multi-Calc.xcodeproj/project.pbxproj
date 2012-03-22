@@ -119,6 +119,7 @@
 		9BA6B2BB14E0FA8C005C7B2F /* matrixDeterminant3x3.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA6B2BA14E0FA8C005C7B2F /* matrixDeterminant3x3.png */; };
 		9BA6B2BD14E1E202005C7B2F /* matrixDeterminant2x2.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA6B2BC14E1E202005C7B2F /* matrixDeterminant2x2.png */; };
 		9BA6B2BF14E20E50005C7B2F /* Todo.html in Resources */ = {isa = PBXBuildFile; fileRef = 9BA6B2BE14E20E50005C7B2F /* Todo.html */; };
+		9BAA1B9F151AB9F700AAB58E /* TableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BAA1B9E151AB9F600AAB58E /* TableViewController.m */; };
 		9BAA408A14F59F1C007F4308 /* SecondScientificIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA408914F59F1C007F4308 /* SecondScientificIcon.png */; };
 		9BAA408C14F59F2E007F4308 /* ScientificIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA408B14F59F2E007F4308 /* ScientificIcon.png */; };
 		9BAA408E14F59F42007F4308 /* BasicProgramIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA408D14F59F42007F4308 /* BasicProgramIcon.png */; };
@@ -332,6 +333,8 @@
 		9BA6B2BA14E0FA8C005C7B2F /* matrixDeterminant3x3.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = matrixDeterminant3x3.png; sourceTree = "<group>"; };
 		9BA6B2BC14E1E202005C7B2F /* matrixDeterminant2x2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = matrixDeterminant2x2.png; sourceTree = "<group>"; };
 		9BA6B2BE14E20E50005C7B2F /* Todo.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = Todo.html; sourceTree = "<group>"; };
+		9BAA1B9D151AB9F600AAB58E /* TableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TableViewController.h; sourceTree = "<group>"; };
+		9BAA1B9E151AB9F600AAB58E /* TableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TableViewController.m; sourceTree = "<group>"; };
 		9BAA408914F59F1C007F4308 /* SecondScientificIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondScientificIcon.png; sourceTree = "<group>"; };
 		9BAA408B14F59F2E007F4308 /* ScientificIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ScientificIcon.png; sourceTree = "<group>"; };
 		9BAA408D14F59F42007F4308 /* BasicProgramIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BasicProgramIcon.png; sourceTree = "<group>"; };
@@ -576,6 +579,8 @@
 				9BD3C5871516A2EA00FB603C /* EditEquationSettingViewController.m */,
 				9B06B18F151506DD00C59726 /* Equation.h */,
 				9B06B190151506DD00C59726 /* Equation.m */,
+				9BAA1B9D151AB9F600AAB58E /* TableViewController.h */,
+				9BAA1B9E151AB9F600AAB58E /* TableViewController.m */,
 				9B7035AE14CFE05B000D5F41 /* CalculatorViewController.h */,
 				9B7035AF14CFE05B000D5F41 /* CalculatorViewController.m */,
 			);
@@ -992,6 +997,7 @@
 				9BD3C5821516938F00FB603C /* NSArray+Convenience.m in Sources */,
 				9BD3C58515169FAF00FB603C /* EquationEditViewController.m in Sources */,
 				9BD3C5881516A2EA00FB603C /* EditEquationSettingViewController.m in Sources */,
+				9BAA1B9F151AB9F700AAB58E /* TableViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -965,18 +965,6 @@
     } else if ([title isEqualToString:@"T Increment"]) {
         setting.value=.01;
         setting.type=Number;
-    } else if ([title isEqualToString:@"Axes"]) {
-        setting.value=YES;
-        setting.type=YesNO;
-    } else if ([title isEqualToString:@"Tick Marks"]) {
-        setting.value=YES;
-        setting.type=YesNO;
-    } else if ([title isEqualToString:@"Y Tick Mark Increments"]) {
-        setting.value=1;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"X Tick Mark Increments"]) {
-        setting.value=1;
-        setting.type=Number;
     } else if ([title isEqualToString:@"Min θ"]) {
         setting.value=0;
         setting.type=Number;
@@ -986,12 +974,6 @@
     } else if ([title isEqualToString:@"θ Increment"]) {
         setting.value=.01;
         setting.type=Number;
-    } else if ([title isEqualToString:@"Line Thickness"]) {
-        setting.value=2;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"Enable For Graph"]) {
-        setting.value=YES;
-        setting.type=YesNO;
     } else if ([title isEqualToString:@"Scale"]) {
         setting.value=.5;
         setting.type=Number;

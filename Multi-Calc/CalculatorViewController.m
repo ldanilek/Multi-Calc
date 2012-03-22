@@ -369,7 +369,11 @@
 - (void)viewDidLayoutSubviews {
     BOOL portrait = (self.interfaceOrientation == UIInterfaceOrientationPortrait)||(self.interfaceOrientation == UIInterfaceOrientationPortraitUpsideDown);
     if (portrait) {
-        self.expressions.frame=CGRectMake(6, 50, 307, 115);
+        if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+            self.expressions.frame=CGRectMake(6, 50, 755, 318);
+        } else {
+            self.expressions.frame=CGRectMake(6, 50, 307, 115);
+        }
     } else {
         CGRect screen = [[UIScreen mainScreen] bounds];
         UINavigationBar *navigationBar = [[[self.view subviews] filter:^(UIView *view){

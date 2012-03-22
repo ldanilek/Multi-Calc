@@ -11,6 +11,11 @@
 
 @implementation NSArray (Convenience)
 
+- (BOOL)allObjectsPass:(BOOL (^)(id))block {
+    NSArray *filtered = [self filter:block];
+    return [self isEqualToArray:filtered];
+}
+
 - (BOOL)containsObjectWhichPasses:(BOOL (^)(id))block {
     NSArray *filtered = [self filter:block];
     return filtered.count;
