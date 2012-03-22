@@ -1010,7 +1010,7 @@
 
 + (NSArray *)settingTitles
 {
-    return [NSArray arrayWithObjects:@"Radians", @"Metric", @"Constants Enabled", @"Variables Enabled", @"Secrets Enabled", @"Table Increment", @"Table Maximum", @"Table Minimum", @"Basic Auto-Calculate", @"Advanced Auto-Calculate", @"Round Decimal Place", @"Decimal Place Value", @"T Min", @"T Max", @"T Increment", @"Axes", @"Tick Marks", @"Y Tick Mark Increments", @"X Tick Mark Increments", @"Min θ", @"Max θ", @"θ Increment", @"Line Thickness", @"Scale", @"Shake for Settings", nil];
+    return [NSArray arrayWithObjects:@"Radians", @"Metric", @"Constants Enabled", @"Variables Enabled", @"Secrets Enabled", @"Table Increment", @"Table Maximum", @"Table Minimum", @"Basic Auto-Calculate", @"Advanced Auto-Calculate", @"Round Decimal Place", @"Decimal Place Value", @"T Min", @"T Max", @"T Increment", @"Axes", @"Min θ", @"Max θ", @"θ Increment",  @"Scale", @"Shake for Settings", nil];
 }
 
 - (Setting *)settingForTitle:(NSString *)title

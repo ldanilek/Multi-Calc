@@ -18,6 +18,9 @@
 @property (strong, nonatomic) NSArray *tableViews;
 @property (strong, nonatomic) NSArray *equations;
 @property (strong, nonatomic) CalculatorBrain *brain;
-@property (nonatomic) int length;
+@property (nonatomic, readonly) int length;
+@property (nonatomic) double min;
+@property (nonatomic) double max;
+@property (nonatomic) double increment;
 
 @end

@@ -21,20 +21,49 @@
 @synthesize equations=_equations;
 @synthesize brain=_brain;
 @synthesize length=_length;
+@synthesize max=_max;
+@synthesize min=_min;
+@synthesize increment=_increment;
+
+- (int)length {
+    int length = floor((self.max-self.min)/self.increment);
+    return length+1;//add one to accomidate index change to counting numbers
+}
+
+- (double)xForIndex:(unsigned int)index {
+    return self.min+index*self.increment;
+}
+
+- (CalculatorBrain *)brain {
+    if (!_brain) {
+        _brain=[[CalculatorBrain alloc] init];
+        _brain.delegate=self.delegate;
+    }
+    return _brain;
+}
 
 - (void)setEquations:(NSArray *)equations {
     if ([equations allObjectsPass:^(id object) {return [object isKindOfClass:[Equation class]];}]) {
         _equations=equations;
+    } else {
+        if (!equations) {
+            _equations=nil;
+        }
     }
 }
 
 - (void)reloadEquations {
-    _equations=[self.brain tableEquations];
+    self.equations=nil;
+    _equations=nil;
+    self.equations=[[self.brain tableEquations] convertToEquations];
+    self.tableViews=nil;
+    [self tableViews];
+    [self.tableViews makeObjectsPerformSelector:@selector(reloadData)];
 }
 
 - (NSArray *)equations {
     if (!_equations) {
-        [self reloadEquations]; 
+        [self reloadEquations];
     }
     return _equations;
 }
@@ -46,7 +75,8 @@
 }
 
 - (NSArray *)tableViews {
-    if (!_tableViews) {
+    BOOL notLoadedYet = !_tableViews;
+    if (notLoadedYet) {
         NSMutableArray *tableViews = [[NSMutableArray alloc] initWithCapacity:self.equations.count];
         double width = 150;
         UITableView *xTableView = [[UITableView alloc] initWithFrame:CGRectMake(0, 0, width, self.tablesScrollView.bounds.size.height) style:UITableViewStylePlain];
@@ -62,29 +92,59 @@
             tableView.dataSource=self;
             [self.tablesScrollView addSubview:tableView];
         }
+        self.tablesScrollView.contentSize=CGSizeMake(width*_tableViews.count, self.tablesScrollView.bounds.size.height/2);
     }
     return _tableViews;
 }
 
+- (void)setDelegate:(UIViewController<CalculatorViewControllerDelegateProtocol> *)delegate {
+    self.min=[delegate valueForSettingTitle:@"Table Minimum"];
+    self.max=[delegate valueForSettingTitle:@"Table Maximum"];
+    self.increment=[delegate valueForSettingTitle:@"Table Increment"];
+    _delegate=delegate;
+}
+
 - (void)viewDidLoad
 {
-    self.length=5;
-    [self tableViews];
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
 }
 
 - (void)viewDidUnload
 {
+    [self.tableViews makeObjectsPerformSelector:@selector(removeFromSuperview)];
+    [self setTableViews:nil];
     [self setTablesScrollView:nil];
     [super viewDidUnload];
     // Release any retained subviews of the main view.
+}
+
+- (void)viewWillAppear:(BOOL)animated {
+    [self reloadEquations];
+    self.tableViews=nil;
+    [self tableViews];
 }
 
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView {
     CGPoint contentOffset = scrollView.contentOffset;
     for (UITableView *tableview in self.tableViews) {
         tableview.contentOffset=contentOffset;
+    }
+}
+
+- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
+    int tableViewIndex = [self.tableViews indexOfObject:tableView]-1;
+    if (tableViewIndex>=0) {
+        Equation *equation = [self.equations objectAtIndex:tableViewIndex];
+        if (equation.type==EquationTypeParametric) {
+            return [NSString stringWithFormat:@"X=%@, Y=%@", equation.functionString, equation.functionYString];
+        } else if (equation.type==EquationTypePolar) {
+            return [THETA stringByAppendingFormat:@"=%@",equation.functionString];
+        } else {
+            return [NSString stringWithFormat:@"Y=%@", equation.functionString];
+        }
+    } else {
+        return [NSString stringWithFormat:@"x, t, %@", THETA];
     }
 }
 
@@ -107,9 +167,29 @@
         cell=[[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:equation.functionString];
     }
     NSNumberFormatter *numberformatter = [[NSNumberFormatter alloc] init];
-    numberformatter.maximumSignificantDigits=[_delegate valueForSettingTitle:@"Round Decimal Place"];
-    cell.textLabel.text=[numberformatter stringFromNumber:[NSNumber numberWithDouble:equation.function(indexPath.row)]];
+    int decimalPlaces = [_delegate valueForSettingTitle:@"Round Decimal Place"];
+    numberformatter.maximumFractionDigits=decimalPlaces;
+    double value = equation.function([self xForIndex:indexPath.row]);
+    if (equation.type==EquationTypeParametric) {
+        double yValue = equation.functionY([self xForIndex:indexPath.row]);
+        if (value==NIL_VALUE||yValue==NIL_VALUE) {
+            cell.textLabel.text=@"Invalid";
+        } else {
+            cell.textLabel.text=[NSString stringWithFormat:@"%@, %@", [numberformatter stringFromNumber:[NSNumber numberWithDouble:value]], [numberformatter stringFromNumber:[NSNumber numberWithDouble:yValue]]];
+        }
+    } else {
+        if (value==NIL_VALUE) {
+            cell.textLabel.text=@"Invalid";
+        } else {
+            cell.textLabel.text=[numberformatter stringFromNumber:[NSNumber numberWithDouble:value]];
+        }
+    }
+    cell.textLabel.textColor=equation.color;
     return cell;
+}
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
@@ -123,5 +203,6 @@
 
 - (IBAction)refresh:(id)sender {
     [self reloadEquations];
+    [self.tableViews makeObjectsPerformSelector:@selector(reloadData)];
 }
 @end

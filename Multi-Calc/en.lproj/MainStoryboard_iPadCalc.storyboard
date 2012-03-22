@@ -1908,7 +1908,7 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="1Kq-a0-iP0" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tabBarController definesPresentationContext="YES" id="ags-0o-t6i" sceneMemberID="viewController">
                     <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
-                    <simulatedTabBarMetrics key="simulatedBottomBarMetrics"/>
+                    <nil key="simulatedBottomBarMetrics"/>
                     <tabBar key="tabBar" contentMode="scaleToFill" id="zV7-WP-5hr">
                         <rect key="frame" x="129" y="330" width="163" height="49"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
@@ -1916,8 +1916,8 @@
                     </tabBar>
                     <connections>
                         <segue destination="bdo-e1-cDj" kind="relationship" relationship="viewControllers" id="LAX-t3-hy4"/>
-                        <segue destination="zoD-aq-bLN" kind="relationship" relationship="viewControllers" id="Uce-Uc-g0n"/>
                         <segue destination="Wf1-0U-S1I" kind="relationship" relationship="viewControllers" id="uzN-eC-gJZ"/>
+                        <segue destination="zoD-aq-bLN" kind="relationship" relationship="viewControllers" id="Uce-Uc-g0n"/>
                         <segue destination="jfv-ym-fK4" kind="relationship" relationship="viewControllers" id="yum-WA-8KO"/>
                     </connections>
                 </tabBarController>
@@ -2286,7 +2286,6 @@
                     <tabBarItem key="tabBarItem" title="Table" id="hnl-5V-bGi"/>
                     <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
                     <connections>
-                        <outlet property="menu" destination="c6E-gS-zaG" id="BPc-p3-yB6"/>
                         <outlet property="tablesScrollView" destination="cDW-t9-Xuk" id="eFd-sB-loe"/>
                     </connections>
                 </viewController>
