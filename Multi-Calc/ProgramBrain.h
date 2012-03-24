@@ -18,7 +18,10 @@
 #define NEWPROCESSKEY @"Key for current (new)process"
 
 static NumberValue DotProduct(Vector u, Vector v) {
-    return Add(Add(Multiply(u.deltaX,v.deltaX),Multiply(u.deltaY,v.deltaY)),Multiply(u.deltaZ,v.deltaZ));
+    NumberValue answer =Add(Add(Multiply(u.deltaX,v.deltaX),Multiply(u.deltaY,v.deltaY)),Multiply(u.deltaZ,v.deltaZ));
+    answer.error=NoError;
+    answer.unit=Number;
+    return answer;
 }
 
 static Vector CrossProduct(Vector u, Vector v) {

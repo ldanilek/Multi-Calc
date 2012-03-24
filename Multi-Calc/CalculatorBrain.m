@@ -10,6 +10,10 @@
 #import "Equation.h"
 #import "NSArray+Convenience.h"
 
+@interface CalculatorBrain ()
+
+@end
+
 @implementation CalculatorBrain
 
 @synthesize radians=_radians;
@@ -18,10 +22,8 @@
 @synthesize operand;
 @synthesize nestedParenthesis;
 
-@synthesize functions;
-
 - (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polarCoordinate {
-    BOOL degrees = ![self.delegate valueForSettingTitle:@"Radians"];
+    BOOL degrees = !_radians;
     if (degrees) {
         polarCoordinate.theta*=(M_PI/180);
     }
@@ -115,14 +117,6 @@
     }];
 }
 
-- (NSMutableArray *)functions
-{
-    if (!functions) {
-        functions=[[NSMutableArray alloc] initWithObjects:@"", @"", @"", @"", @"", nil];
-    }
-    return functions;
-}
-
 #define PROCESS_SPEED 15
 
 - (void)deleteCharacter:(NSString *)character
@@ -147,6 +141,12 @@
     self.operand = [expression analyzeExpressionDelegate:self.delegate];
     return operand;
 }
+
+- (void)setDelegate:(id<MathematicAnalyzationDelegate>)delegate {
+    self.radians=[delegate valueForSettingTitle:@"Radians"];
+    _delegate=delegate;
+}
+
 - (id)init
 {
     if (self=[super init]) {

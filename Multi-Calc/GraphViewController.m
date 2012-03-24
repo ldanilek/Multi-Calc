@@ -162,6 +162,10 @@
     self.graphView.thetaMax = [self.delegate valueForSettingTitle:@"Max θ"];
 }
 
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
+    [[[segue.destinationViewController viewControllers] lastObject] setDelegate:self.delegate];
+}
+
 - (void)viewDidLoad
 {
     //[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(totalFunctionProcesses:) name:COMPUTEFUNCTIONTOTALPROGRESS object:self.brain];

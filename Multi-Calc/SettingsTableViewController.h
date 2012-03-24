@@ -21,7 +21,6 @@
 @interface SettingsTableViewController : UITableViewController //<UISplitViewControllerDelegate>
 
 @property (weak) id <MathematicAnalyzationDelegate> delegate;
-@property (weak) UIViewController *returnTo;
 - (IBAction)backToMenu:(id)sender;
 
 @end

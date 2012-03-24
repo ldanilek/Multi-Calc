@@ -143,6 +143,8 @@
         ConstantsTableViewController *hiddenConstants = segue.destinationViewController;
         hiddenConstants.constants = [self.delegate.delegate hiddenConstants];
         hiddenConstants.delegate=self.delegate;
+    } else if ([segue.identifier equals:@"Settings"]) {
+        [[[segue.destinationViewController viewControllers] lastObject] setDelegate:self.delegate];
     }
 }
 

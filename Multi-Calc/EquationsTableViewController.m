@@ -302,6 +302,8 @@
             editvc.equationToEdit=equation;
         }
         editvc.delegate=self;
+    } else if ([segue.identifier equals:@"Settings"]) {
+        [[[[segue destinationViewController] viewControllers] lastObject] setDelegate:self.delegate];
     }
 }
 

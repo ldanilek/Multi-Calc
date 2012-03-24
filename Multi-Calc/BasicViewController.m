@@ -75,6 +75,10 @@
     }
 }
 
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
+    [[[segue.destinationViewController viewControllers] lastObject] setDelegate:self.delegate];
+}
+
 - (IBAction)operationPressed:(UIButton *)sender
 {
     NSString *operation = sender.titleLabel.text;

@@ -25,6 +25,4 @@
 @property (weak, nonatomic) IBOutlet UISegmentedControl *typeControl;
 @property (weak, nonatomic) IBOutlet UIButton *variableButton;
 
-@property (nonatomic) BOOL firstOperationLayoutShowing;
-
 @end

@@ -89,6 +89,8 @@
         NSIndexPath *indexPath = [self.tableView indexPathForCell:sender];
         editVC.oldVariable=[[self variablesOrdered] objectAtIndex:indexPath.row];
         editVC.oldValue=[[self.variableDictionary objectForKey:editVC.oldVariable] analyzeExpressionDelegate:self.delegate];
+    } else if ([segue.identifier equals:@"Settings"]) {
+        [[[segue.destinationViewController viewControllers] lastObject] setDelegate:self.delegate];
     }
 }
 

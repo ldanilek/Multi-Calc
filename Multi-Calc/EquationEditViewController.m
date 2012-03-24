@@ -36,28 +36,21 @@
 
 @synthesize equationToEdit=_equationToEdit;
 
-@synthesize firstOperationLayoutShowing=_firstOperationLayoutShowing;
-
 - (void)loadButtons
 {
     if (!self.buttonViews) {
         CGRect newFrame = self.buttonScrollView.bounds;
         self.buttonViews=[NSArray array];
-        for (int n=0; n<4; n++) {
+        for (int n=0; n<6; n++) {
             CalculatorButtonsView *buttonView = [[CalculatorButtonsView alloc] initWithFrame:newFrame];
             buttonView.calculatorViewController=self;
             [self.buttonScrollView addSubview:buttonView];
             self.buttonViews=[self.buttonViews arrayByAddingObject:buttonView];
             newFrame.origin.x+=self.buttonScrollView.bounds.size.width;
+            [buttonView setUpButtonPage:n];
         }
         self.buttonScrollView.pagingEnabled=YES;
-        self.buttonScrollView.contentSize = CGSizeMake(self.buttonScrollView.bounds.size.width*4, self.buttonScrollView.bounds.size.height/2);
-    }
-    BOOL secondKeyboards = !self.firstOperationLayoutShowing;
-    for (CalculatorButtonsView *buttonView in self.buttonViews) {
-        buttonView.second=secondKeyboards;
-        int index = [self.buttonViews indexOfObject:buttonView];
-        [buttonView setUpButtonPage:index];
+        self.buttonScrollView.contentSize = CGSizeMake(self.buttonScrollView.bounds.size.width*6, self.buttonScrollView.bounds.size.height/2);
     }
 }
 
@@ -79,11 +72,6 @@
     self.equationTextView.text=text;
 }
 
-- (void)setFirstOperationLayoutShowing:(BOOL)firstOperationLayoutShowing {
-    _firstOperationLayoutShowing=firstOperationLayoutShowing;
-    [self loadButtons];
-}
-
 - (IBAction)operationPressed:(UIButton *)sender {
     NSString *text = sender.titleLabel.text;
     if ([[CalculatorButtonsView operationsWithParenthesisValue] containsObject:text]) {
@@ -92,12 +80,6 @@
         [self deleteCharacter];
     } else if ([text equals:@"Clear"]) {
         [self clear];
-    } else if ([text equals:@"2nd"]) {
-        [sender setTitle:@"1st" forState:UIControlStateNormal];
-        self.firstOperationLayoutShowing=NO;
-    } else if ([text equals:@"1st"]) {
-        [sender setTitle:@"2nd" forState:UIControlStateNormal];
-        self.firstOperationLayoutShowing=YES;
     } else {
         [self addToDisplay:text];
     }
@@ -145,7 +127,6 @@
 
 - (void)viewDidLoad
 {
-    self.firstOperationLayoutShowing=YES;
     [self loadButtons];
     [super viewDidLoad];
 }

@@ -35,7 +35,7 @@
 
 @implementation CalculatorMenu
 
-@synthesize currentViewController;
+@synthesize currentViewController=_currentViewController;
 #pragma mark - Shake
 
 @synthesize histeresisExcited=_histeresisExcited;
@@ -60,12 +60,7 @@
             _histeresisExcited = YES;
             
             /* SHAKE DETECTED. DO HERE WHAT I WANT. */
-            SettingsTableViewController *settings = [[SettingsTableViewController alloc] init];
-            settings.delegate = (CalculatorMenu <MathematicAnalyzationDelegate> *) self;
-            settings.returnTo=self.currentViewController;
-            UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:settings];
-            [self.currentViewController presentModalViewController:navcon animated:YES];
-            
+            [self.currentViewController performSegueWithIdentifier:@"Settings" sender:nil];
         } else if (_histeresisExcited && !L0AccelerationIsShaking(self.lastAcceleration, acceleration, 0.2)) {
             _histeresisExcited = NO;
         }
@@ -94,8 +89,8 @@
         UITabBarController *grapherTabBar = segue.destinationViewController;
         for (UIViewController <GrapherProtocol> *viewController in grapherTabBar.viewControllers) {
             viewController.delegate = (UIViewController <CalculatorViewControllerDelegateProtocol, MathematicAnalyzationDelegate> *)self;
+            self.currentViewController=viewController;
         }
-        self.currentViewController=grapherTabBar;
     } else if ([segue.identifier isEqualToString:@"Scientific Calculator"]) {
         ScientificCalcController *scientific = segue.destinationViewController;
         scientific.delegate = (id<MenuProtocol, MathematicAnalyzationDelegate>)self;
@@ -138,14 +133,8 @@
         SettingsTableViewController *settings = [[navigation viewControllers] lastObject];
         settings.delegate = (CalculatorMenu <MathematicAnalyzationDelegate> *)self;
     } else {
-        NSLog(@"Segue Identifier Unrecognized");
+        NSLog(@"Segue Identifier Unrecognized %@", segue.identifier);
     }
-}
-
-- (void)dismissModalViewControllerAnimated:(BOOL)animated
-{
-    self.currentViewController=self;
-    [super dismissModalViewControllerAnimated:animated];
 }
 
 #define BUTTONSIDE 80.0
@@ -772,8 +761,6 @@
 }
 
 #pragma mark Communication
-
-@synthesize delegate=_delegate;
 
 #pragma mark - View lifecycle
 

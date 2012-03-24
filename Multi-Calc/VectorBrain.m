@@ -46,7 +46,7 @@
     magnitude = [[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate];
     direction = [[self.inputs objectAtIndex:5] analyzeAngleOutputDefault:NO delegate:self.delegate];
     direction.unit=Degree;
-    if ([self.delegate valueForSettingTitle:@"Radian"]) {
+    if ([self.delegate valueForSettingTitle:@"Radians"]) {
         direction.unit=Radian;
     }
     BOOL from2Points=nonBlankGoodCoordinate(point1)&&nonBlankGoodCoordinate(point2);
@@ -83,7 +83,7 @@
     NSString *vectorString=[NSString displayOfVector:answerVector delegate:self.delegate];
     NSString *crossString=[NSString displayOfVector:cross delegate:self.delegate];
     self.outputs=[NSArray arrayWithObjects:vectorString, [NSString displayOfValue:directionAnswer delegate:self.delegate], [NSString displayOfValue:magnitude delegate:self.delegate], [NSString  displayOfValue:angleBetween delegate:self.delegate], crossString, [NSString displayOfValue:dot delegate:self.delegate], nil];
-    _formula=[NSString stringWithFormat:@"Vector:%@\nCross Product:%@", vectorString, crossString];
+    _formula=[NSString stringWithFormat:@"<p>Vector:%@</p><p>Cross Product:%@</p>", vectorString, crossString];
 }
 
 - (NSArray *)inputTitles

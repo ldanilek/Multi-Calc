@@ -21,6 +21,14 @@
     return padded;
 }
 
+static long long factorial(long long toFactorial) {
+    if (toFactorial<=1) {
+        return 1;
+    } else {
+        return factorial(toFactorial-1)*toFactorial;
+    }
+}
+
 #pragma mark Analyze Expression
 
 #define PLUS @";;;;;"
@@ -79,7 +87,7 @@
             } else if ([value isEqualToString:INVALIDINPUT]) {
                 return error(InvalidInput);
             }
-            NSString *toReplace = [NSString replacementForValue:[value analyzeExpressionDelegate:delegate] delegate:delegate];
+            NSString *toReplace = [NSString stringForDouble:[value doubleValue]];
             NSString *replacement = [NSString stringWithFormat:@"(%@)", toReplace];
             expression = [expression stringByReplacingOccurrencesOfString:variable withString:replacement];
         }
@@ -495,10 +503,6 @@
                     analyzedInput=Divide(analyzedInput, value(100));
                     return analyzedInput;
                 } else if ([expression hasSuffix:@"!"]) {
-                    double(^factorial)(int) = ^(int tofactorial) {
-                        if (tofactorial<=1) return (double)1;
-                        return tofactorial*factorial(tofactorial-1);
-                    };
                     NSString *allbutExclamation=[expression substringToIndex:expression.length-1];
                     int factorialNumber =floor([allbutExclamation analyzeExpressionDelegate:delegate].value);
                     if (abs(factorialNumber)>20) {

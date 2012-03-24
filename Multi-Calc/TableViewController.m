@@ -97,11 +97,26 @@
     return _tableViews;
 }
 
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
+    [[[[segue destinationViewController] viewControllers] lastObject] setDelegate:self.delegate];
+}
+
+- (BOOL)scrollViewShouldScrollToTop:(UIScrollView *)scrollView {
+    for (UITableView *table in self.tableViews) {
+        table.contentOffset=CGPointZero;
+    }
+    return NO;
+}
+
 - (void)setDelegate:(UIViewController<CalculatorViewControllerDelegateProtocol> *)delegate {
     self.min=[delegate valueForSettingTitle:@"Table Minimum"];
     self.max=[delegate valueForSettingTitle:@"Table Maximum"];
     self.increment=[delegate valueForSettingTitle:@"Table Increment"];
     _delegate=delegate;
+}
+
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
 }
 
 - (void)viewDidLoad
@@ -139,7 +154,7 @@
         if (equation.type==EquationTypeParametric) {
             return [NSString stringWithFormat:@"X=%@, Y=%@", equation.functionString, equation.functionYString];
         } else if (equation.type==EquationTypePolar) {
-            return [THETA stringByAppendingFormat:@"=%@",equation.functionString];
+            return [NSString stringWithFormat:@"r=%@",equation.functionString];
         } else {
             return [NSString stringWithFormat:@"Y=%@", equation.functionString];
         }

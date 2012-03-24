@@ -315,7 +315,6 @@ static BOOL nonBlankGoodCoordinate(ThreeD coord) {
 @end
  */
 #pragma mark - Protocols -
-@protocol CalculatorAppDelegate;
 @protocol MenuProtocol;
 
 @protocol ProgramBrainProtocol <NSObject>
@@ -344,9 +343,7 @@ static BOOL nonBlankGoodCoordinate(ThreeD coord) {
 
 @protocol MenuProtocol <NSObject>
 
-@property (weak, nonatomic) UIViewController *currentViewController;
 - (NumberValue)variable:(NSString *)variable;
-@property (weak, nonatomic) id <CalculatorAppDelegate> delegate;
 - (void)setStarterVariables;
 - (void)resetAllSettings;
 - (void)messUpStuff;
@@ -395,7 +392,6 @@ static BOOL nonBlankGoodCoordinate(ThreeD coord) {
 
 @protocol MathematicAnalyzationDelegate <NSObject>
 
-@property (weak, nonatomic) id <CalculatorAppDelegate> delegate;
 - (void)setVariable:(NSString *)variable toValue:(NumberValue)value;
 - (double)valueForSettingTitle:(NSString *)settingTitle;
 - (NumberValue)variable:(NSString *)variable;

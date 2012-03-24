@@ -31,8 +31,7 @@
 - (Function)functionForEquation:(NSString *)equation variable:(NSString *)variable;
 - (Function)functionForEquation:(Equation *)equation;
 @property BOOL radians;
-@property (weak) id <MathematicAnalyzationDelegate> delegate;
-@property (retain, nonatomic) NSMutableArray *functions;
+@property (weak, nonatomic) id <MathematicAnalyzationDelegate> delegate;
 @property NumberValue operand;
 - (NumberValue)computeExpression:(NSString *)expression;
 @property int nestedParenthesis;

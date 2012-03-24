@@ -251,21 +251,16 @@
     if (!self.buttonViews) {
         CGRect newFrame = self.buttonScrollView.bounds;
         self.buttonViews=[NSArray array];
-        for (int n=0; n<4; n++) {
+        for (int n=0; n<6; n++) {
             CalculatorButtonsView *buttonView = [[CalculatorButtonsView alloc] initWithFrame:newFrame];
             buttonView.calculatorViewController=self;
             [self.buttonScrollView addSubview:buttonView];
             self.buttonViews=[self.buttonViews arrayByAddingObject:buttonView];
             newFrame.origin.x+=self.buttonScrollView.bounds.size.width;
+            [buttonView setUpButtonPage:n];
         }
         self.buttonScrollView.pagingEnabled=YES;
-        self.buttonScrollView.contentSize = CGSizeMake(self.buttonScrollView.bounds.size.width*4, self.buttonScrollView.bounds.size.height);
-    }
-    BOOL secondKeyboards = !self.firstOperationLayoutShowing;
-    for (CalculatorButtonsView *buttonView in self.buttonViews) {
-        buttonView.second=secondKeyboards;
-        int index = [self.buttonViews indexOfObject:buttonView];
-        [buttonView setUpButtonPage:index];
+        self.buttonScrollView.contentSize = CGSizeMake(self.buttonScrollView.bounds.size.width*6, self.buttonScrollView.bounds.size.height);
     }
 }
 
@@ -280,11 +275,8 @@
 
 - (void)performScroll {
     [self scrollToButtonView:2];
-    [self performSelector:@selector(scrollBack) withObject:nil afterDelay:.5];
+    [self performSelector:@selector(scrollBack) withObject:nil afterDelay:2];
 }
-
-@synthesize firstOperationLayoutShowing=_firstOperationLayoutShowing;
-
 #pragma mark - Table
 
 - (NSArray *)expressionsAndAnswers {
@@ -303,15 +295,24 @@
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     return [self.expressionsAndAnswers count];
 }
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    NSString *expression = [tableView cellForRowAtIndexPath:indexPath].textLabel.text;
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    self.expressionTextView.text=expression;
+    self.cursorIndex=expression.length;
+}
+
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     static NSString *CellIdentifier = @"ExpressionCell";
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
     if (!cell) {
-        cell=[[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:CellIdentifier];
+        cell=[[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue2 reuseIdentifier:CellIdentifier];
     }
     NSString *title = [[self.expressionsAndAnswers objectAtIndex:indexPath.row] objectAtIndex:0];
+    NSString *answer = [[self.expressionsAndAnswers objectAtIndex:indexPath.row] lastObject];
     cell.textLabel.text=title;
-    cell.detailTextLabel.text=[[self.expressionsAndAnswers objectAtIndex:indexPath.row] lastObject];
+    cell.detailTextLabel.text=answer;
     return cell;
 }
 
@@ -322,19 +323,6 @@
     NSString *mode = sender.titleLabel.text;
     if ([mode isEqualToString:@"Menu"]) {
         [[self presentingViewController] dismissModalViewControllerAnimated:YES];
-    } else if ([mode isEqualToString:@"2nd"]) {
-        //sender.highlighted=YES;
-        int x = [self buttonScrollView].contentOffset.x;
-        if (x<100) {
-            [self scrollToButtonView:2];
-        }
-        self.firstOperationLayoutShowing = !self.firstOperationLayoutShowing;
-        [sender setTitle:@"1st" forState:UIControlStateNormal];
-        [self loadButtons];
-    } else if ([mode isEqualToString:@"1st"]) {
-        self.firstOperationLayoutShowing = !self.firstOperationLayoutShowing;
-        [sender setTitle:@"2nd" forState:UIControlStateNormal];
-        [self loadButtons];
     } else if ([mode isEqualToString:@"<"]) {
         self.cursorIndex--;
     } else if ([mode isEqualToString:@">"]) {
@@ -360,13 +348,16 @@
 
 - (void)viewWillAppear:(BOOL)animated
 {
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(totalFunctionProcesses:) name:COMPUTEFUNCTIONTOTALPROGRESS object:self.brain];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(startingFunctionProcess:) name:COMPUTEFUNCTIONSTARTPROCESS object:self.brain];
     [self loadButtons];
     [super viewWillAppear:animated];
 }
 
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
+    [[[[segue destinationViewController] viewControllers] lastObject] setDelegate:self.delegate];
+}
+
 - (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
     BOOL portrait = (self.interfaceOrientation == UIInterfaceOrientationPortrait)||(self.interfaceOrientation == UIInterfaceOrientationPortraitUpsideDown);
     if (portrait) {
         if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
@@ -389,10 +380,8 @@
 
  - (void)viewDidLoad
  {
-     self.firstOperationLayoutShowing=YES;
      self.cursorIndex=0;
      [self.expressionTextView setText:@""];
-     self.firstOperationLayoutShowing=YES;
      [super viewDidLoad];
  }
 

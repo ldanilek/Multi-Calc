@@ -12,7 +12,6 @@
 
 + (NSArray *)operationsWithParenthesisValue;
 - (void)setUpButtonPage:(unsigned int)buttonPage;
-@property BOOL second;
-@property (assign) id calculatorViewController;
+@property (weak, nonatomic) id calculatorViewController;
 
 @end

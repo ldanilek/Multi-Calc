@@ -7,8 +7,21 @@
 //
 
 #import "NSString+ConvenienceString.h"
+#import <UIKit/UIKit.h>
 
 @implementation NSString (ConvenienceString)
+
+- (NSString *)cutOffToWidth:(float)width withFont:(UIFont *)font {
+    CGSize initialSize = [self sizeWithFont:font];
+    if (initialSize.width<width) {
+        return self;
+    }
+    NSString *cutOff = [NSString stringWithString:self];
+    while ([[cutOff stringByAppendingString:@"…"] sizeWithFont:font].width>width) {
+        cutOff=[cutOff substringToIndex:cutOff.length-1];
+    }
+    return [cutOff stringByAppendingString:@"…"];
+}
 
 - (NSString *)insertString:(NSString *)string atIndex:(int)index {
     NSLog(@"Starting To Insert");

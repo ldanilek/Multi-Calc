@@ -24,7 +24,6 @@
 - (void)insertCursor;
 + (NSSet *)operationsWhichNeedArgumentBefore;
 
-
 @property (nonatomic, strong) NSArray *buttonViews;
 
 - (void)operationName:(NSString *)operation;
@@ -46,7 +45,6 @@
 - (void)removeCursor;
 
 @property (weak) IBOutlet UIButton *answerKey;
-@property BOOL firstOperationLayoutShowing;
 
 @end
 

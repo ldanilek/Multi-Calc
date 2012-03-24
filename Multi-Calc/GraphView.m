@@ -139,6 +139,7 @@
     _yMin=-1*originYDistanceFromMaxBounds*_conversionFactorGraphUnitsYPerBoundUnit;
     
     _xStep=(1/self.contentScaleFactor)*_conversionFactorGraphUnitsXPerBoundUnit;
+    //NSLog(@"XStep:%g", _xStep);
 }
 
 
@@ -212,7 +213,7 @@
             if (dividedByTwo>widthInWhich1TickMarkShouldBe) {
                 xincrement=dividedByTwo;
             }
-            if (dividedByTwo>widthInWhich1TickMarkShouldBe) {
+            if (dividedByFive>widthInWhich1TickMarkShouldBe) {
                 xincrement=dividedByFive;
             }
         }
@@ -286,39 +287,52 @@
     CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:0], [self yInBoundsFromGraphY:_yMax]);
     //want xincrement and yincrement to be like .00001, .0005, 5, 1000, or 50000
     
-    NSMutableArray *yTicks = [NSMutableArray arrayWithObjects:[NSNumber numberWithDouble:0], nil];
-    for (double n=yincrement; n<=self.yMax; n+=yincrement) {
-        [yTicks addObject:[NSNumber numberWithDouble:n]];
+    NSMutableArray *yTicks = [NSMutableArray array];
+    for (double n=yincrement; n<=_yMax; n+=yincrement) {
+        if (n>=_yMin) {
+            [yTicks addObject:[NSNumber numberWithDouble:n]];
+        }
     }
     for (double n=-1*yincrement; n>=_yMin; n-=yincrement) {
-        [yTicks addObject:[NSNumber numberWithDouble:n]];
+        if (n<=_yMax) {
+            [yTicks addObject:[NSNumber numberWithDouble:n]];
+        }
     }
+    
+    double xinbounds = [self xInBoundsFromGraphX:0];
     for (NSNumber *number in yTicks) {
         double y=[number doubleValue];
         double yinbounds = [self yInBoundsFromGraphY:y];
-        double xinbounds = [self xInBoundsFromGraphX:0];
         CGContextMoveToPoint(context, xinbounds-tickPixels, yinbounds);
         CGContextAddLineToPoint(context, xinbounds+tickPixels, yinbounds);
-        CGPoint pointForTickTitle = CGPointMake(xinbounds-tickPixels-8*yPrecision, yinbounds-7);
+        NSString *tickTitle = [yrounder stringFromNumber:number];
+        CGSize sizeOfText = [tickTitle sizeWithFont:font];
+        CGPoint pointForTickTitle = CGPointMake(xinbounds-tickPixels-sizeOfText.width, yinbounds-sizeOfText.height/2);
         [[yrounder stringFromNumber:number] drawAtPoint:pointForTickTitle withFont:font];
     }
     
     
-    NSMutableArray *xTicks = [NSMutableArray arrayWithObjects:[NSNumber numberWithDouble:0], nil];
-    for (double n=xincrement; n<=self.xMax; n+=xincrement) {
-        [xTicks addObject:[NSNumber numberWithDouble:n]];
+    NSMutableArray *xTicks = [NSMutableArray array];
+    for (double n=xincrement; n<=_xMax; n+=xincrement) {
+        if (n>=_xMin) {
+            [xTicks addObject:[NSNumber numberWithDouble:n]];
+        }
     }
-    for (double n=-1*xincrement; n>=self.xMin; n-=xincrement) {
-        [xTicks addObject:[NSNumber numberWithDouble:n]];
+    for (double n=-1*xincrement; n>=_xMin; n-=xincrement) {
+        if (n<=_xMax) {
+            [xTicks addObject:[NSNumber numberWithDouble:n]];
+        }
     }
+    double yinbounds = [self yInBoundsFromGraphY:0];
     for (NSNumber *number in xTicks) {
         double x = [number doubleValue];
         double xinbounds = [self xInBoundsFromGraphX:x];
-        double yinbounds = [self yInBoundsFromGraphY:0];
         CGContextMoveToPoint(context, xinbounds, yinbounds-tickPixels);
         CGContextAddLineToPoint(context, xinbounds, yinbounds+tickPixels);
-        CGPoint pointForTickTitle = CGPointMake(xinbounds-2*xPrecision, yinbounds+tickPixels);
-        [[xrounder stringFromNumber:number] drawAtPoint:pointForTickTitle withFont:font];
+        NSString *tickTitle = [xrounder stringFromNumber:number];
+        CGSize sizeOfText = [tickTitle sizeWithFont:font];
+        CGPoint pointForTickTitle = CGPointMake(xinbounds-sizeOfText.width/2, yinbounds+tickPixels);
+        [tickTitle drawAtPoint:pointForTickTitle withFont:font];
     }
     
     CGContextStrokePath(context);
@@ -335,18 +349,23 @@
     initialPolarCoordinate.theta=_thetaMin;
     Cartesian initialCartesian = [_brain cartesianCoordinateFromPolarCoordinate:initialPolarCoordinate];
     CGContextMoveToPoint(context, [self xInBoundsFromGraphX:initialCartesian.x], [self yInBoundsFromGraphY:initialCartesian.y]);
-    for (double theta=_thetaMin; theta<=_thetaMax; theta+=_thetaStep) {
+    CGPoint previousPoint = CGPointMake([self xInBoundsFromGraphX:initialCartesian.x], [self yInBoundsFromGraphY:initialCartesian.y]);
+    CGRect myBounds = self.bounds;
+    for (double theta=_thetaMin; theta<=_thetaMax+_thetaStep; theta+=_thetaStep) {
         double r=polar(theta);
         Polar polarCoordinate;
         polarCoordinate.r=r;
         polarCoordinate.theta=theta;
         Cartesian cartesian = [_brain cartesianCoordinateFromPolarCoordinate:polarCoordinate];
+        CGPoint point = CGPointMake([self xInBoundsFromGraphX:cartesian.x], [self yInBoundsFromGraphY:cartesian.y]);
         BOOL badRadius = (r==NIL_VALUE)||(previousR==NIL_VALUE);
-        if (badRadius) {
-            CGContextMoveToPoint(context, [self xInBoundsFromGraphX:cartesian.x], [self yInBoundsFromGraphY:cartesian.y]);
+        BOOL notInBounds = !CGRectContainsPoint(myBounds, point)&&!CGRectContainsPoint(myBounds, previousPoint);
+        if (badRadius||notInBounds) {
+            CGContextMoveToPoint(context, point.x, point.y);
         } else {
-            CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:cartesian.x], [self yInBoundsFromGraphY:cartesian.y]);
+            CGContextAddLineToPoint(context, point.x, point.y);
         }
+        previousPoint=point;
         previousR=r;
     }
     
@@ -368,17 +387,22 @@
         return toReturn;
     };
     double previousY = function(_xMin);
+    CGRect myBounds = self.bounds;
+    CGPoint previousPoint = CGPointZero;
     CGContextMoveToPoint(context, [self xInBoundsFromGraphX:_xMin], [self yInBoundsFromGraphY:previousY]);
-    for (double x=_xMin; x<=_xMax; x+=_xStep) {
+    for (double x=_xMin; x<=_xMax+_xStep; x+=_xStep) {
         double y=function(x);
         BOOL badValue = previousY==NIL_VALUE||y==NIL_VALUE;
         BOOL tooFarToDraw = tooFarAway(y, previousY);
-        if (badValue||tooFarToDraw) {
-            CGContextMoveToPoint(context, [self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y]);
+        CGPoint point = CGPointMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y]);
+        BOOL notInBounds = !CGRectContainsPoint(myBounds, point)&&!CGRectContainsPoint(myBounds, previousPoint);
+        if (badValue||tooFarToDraw||notInBounds) {
+            CGContextMoveToPoint(context, point.x, point.y);
         } else {
-            CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y]);
+            CGContextAddLineToPoint(context, point.x, point.y);
         }
         previousY=y;
+        previousPoint=point;
     }
     
     CGContextStrokePath(context);
@@ -391,18 +415,23 @@
     
     double previousX = xFunction(_tMin);
     double previousY = yFunction(_tMin);
+    CGRect myBounds = self.bounds;
     CGContextMoveToPoint(context, [self xInBoundsFromGraphX:previousX], [self yInBoundsFromGraphY:previousY]);
-    for (double t=_tMin; t<=_tMax; t+=_tStep) {
+    CGPoint previousPoint = CGPointZero;
+    for (double t=_tMin; t<=_tMax+_tStep; t+=_tStep) {
         double x=xFunction(t);
         double y=yFunction(t);
         BOOL badPoint=(x==NIL_VALUE)||(previousX==NIL_VALUE)||(y==NIL_VALUE)||(previousY==NIL_VALUE);
-        if (badPoint) {
-            CGContextMoveToPoint(context, [self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y]);
+        CGPoint point = CGPointMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y]);
+        BOOL notInBounds = !CGRectContainsPoint(myBounds, point)&&!CGRectContainsPoint(myBounds, previousPoint);
+        if (badPoint||notInBounds) {
+            CGContextMoveToPoint(context, point.x, point.y);
         } else {
-            CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y]);
+            CGContextAddLineToPoint(context, point.x, point.y);
         }
         previousX=x;
         previousY=y;
+        previousPoint=point;
     }
     
     CGContextStrokePath(context);
