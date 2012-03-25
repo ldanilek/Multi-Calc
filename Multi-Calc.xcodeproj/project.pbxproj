@@ -137,6 +137,7 @@
 		9BAF761414D8FF5B00AFD82D /* VectorBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BAF761314D8FF5A00AFD82D /* VectorBrain.m */; };
 		9BB057801501B4EA0036207D /* ConwayDrawView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BB0577F1501B4EA0036207D /* ConwayDrawView.m */; };
 		9BB057831501B5460036207D /* ConwayBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BB057821501B5460036207D /* ConwayBrain.m */; };
+		9BC0DAD0151ECF5200C17139 /* Graph.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BC0DACF151ECF4C00C17139 /* Graph.png */; };
 		9BCA0FCE14F81DC300AFC34A /* default Icon-72.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BCA0FCD14F81DC300AFC34A /* default Icon-72.png */; };
 		9BD062A51509934300BFB8DB /* MonomialRootsBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD062A41509934300BFB8DB /* MonomialRootsBrain.m */; };
 		9BD3C5821516938F00FB603C /* NSArray+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD3C5811516938F00FB603C /* NSArray+Convenience.m */; };
@@ -354,6 +355,7 @@
 		9BB057811501B5460036207D /* ConwayBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ConwayBrain.h; sourceTree = "<group>"; };
 		9BB057821501B5460036207D /* ConwayBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ConwayBrain.m; sourceTree = "<group>"; };
 		9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MultiCalcProtocol.h; sourceTree = "<group>"; };
+		9BC0DACF151ECF4C00C17139 /* Graph.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = Graph.png; path = ../../../../../Desktop/Graph.png; sourceTree = "<group>"; };
 		9BCA0FCD14F81DC300AFC34A /* default Icon-72.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "default Icon-72.png"; sourceTree = "<group>"; };
 		9BD062A31509934300BFB8DB /* MonomialRootsBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MonomialRootsBrain.h; sourceTree = "<group>"; };
 		9BD062A41509934300BFB8DB /* MonomialRootsBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MonomialRootsBrain.m; sourceTree = "<group>"; };
@@ -468,6 +470,7 @@
 				9B7035BB14CFE05C000D5F41 /* EditValueSettingView.m */,
 				9B70362D14CFE0FD000D5F41 /* Setting.h */,
 				9B70362E14CFE0FD000D5F41 /* Setting.m */,
+				9BC0DACF151ECF4C00C17139 /* Graph.png */,
 				9B70362F14CFE0FD000D5F41 /* SettingsEditTable.h */,
 				9B70363014CFE0FD000D5F41 /* SettingsEditTable.m */,
 				9B70363114CFE0FD000D5F41 /* SettingsTableViewController.h */,
@@ -892,6 +895,7 @@
 				9B01C68714F82604003497E7 /* default Icon.png in Resources */,
 				9B01C68914F82607003497E7 /* RetinaIcon.png in Resources */,
 				9B0D94D51506D92300E423C5 /* ProgramFormula.css in Resources */,
+				9BC0DAD0151ECF5200C17139 /* Graph.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

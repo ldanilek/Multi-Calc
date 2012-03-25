@@ -303,6 +303,14 @@
     self.cursorIndex=expression.length;
 }
 
+- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        return 70;
+    } else {
+        return 35;
+    }
+}
+
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     static NSString *CellIdentifier = @"ExpressionCell";
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
@@ -313,6 +321,10 @@
     NSString *answer = [[self.expressionsAndAnswers objectAtIndex:indexPath.row] lastObject];
     cell.textLabel.text=title;
     cell.detailTextLabel.text=answer;
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        cell.detailTextLabel.font=[UIFont systemFontOfSize:60];
+        //cell.textLabel.font=[UIFont systemFontOfSize:30];
+    }
     return cell;
 }
 

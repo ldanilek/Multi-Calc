@@ -306,42 +306,42 @@ static long long factorial(long long toFactorial) {
                         if (numberInParenthesis.imaginaryPart) {
                             return error(ComplexError);
                         }
-                        NSString *string = [NSString displayOfValue:numberInParenthesis delegate:delegate];
+                        NSString *string = inParenthesis;
                         numberInParenthesis.value = sin([string analyzeAngleOutputDefault:NO delegate:delegate].value);
                     } else if ([beforeParenthesis3 isEqualToString:@"csc"]) {
                         specialBeginning=YES;
                         if (numberInParenthesis.imaginaryPart) {
                             return error(ComplexError);
                         }
-                        NSString *string = [NSString displayOfValue:numberInParenthesis delegate:delegate];
+                        NSString *string = inParenthesis;
                         numberInParenthesis.value = 1/sin([string analyzeAngleOutputDefault:NO delegate:delegate].value);
                     } else if ([beforeParenthesis3 isEqualToString:@"cos"]) {
                         specialBeginning=YES;
                         if (numberInParenthesis.imaginaryPart) {
                             return error(ComplexError);
                         }
-                        NSString *string = [NSString displayOfValue:numberInParenthesis delegate:delegate];
+                        NSString *string = inParenthesis;
                         numberInParenthesis.value = cos([string analyzeAngleOutputDefault:NO delegate:delegate].value);
                     } else if ([beforeParenthesis3 isEqualToString:@"sec"]) {
                         specialBeginning=YES;
                         if (numberInParenthesis.imaginaryPart) {
                             return error(ComplexError);
                         }
-                        NSString *string = [NSString displayOfValue:numberInParenthesis delegate:delegate];
+                        NSString *string = inParenthesis;
                         numberInParenthesis.value = 1/cos([string analyzeAngleOutputDefault:NO delegate:delegate].value);
                     } else if ([beforeParenthesis3 isEqualToString:@"tan"]) {
                         specialBeginning=YES;
                         if (numberInParenthesis.imaginaryPart) {
                             return error(ComplexError);
                         }
-                        NSString *string = [NSString displayOfValue:numberInParenthesis delegate:delegate];
+                        NSString *string = inParenthesis;
                         numberInParenthesis.value = tan([string analyzeAngleOutputDefault:NO delegate:delegate].value);
                     } else if ([beforeParenthesis3 isEqualToString:@"cot"]) {
                         specialBeginning=YES;
                         if (numberInParenthesis.imaginaryPart) {
                             return error(ComplexError);
                         }
-                        NSString *string = [NSString displayOfValue:numberInParenthesis delegate:delegate];
+                        NSString *string = inParenthesis;
                         numberInParenthesis.value = 1/tan([string analyzeAngleOutputDefault:NO delegate:delegate].value);
                     } else if ([beforeParenthesis3 isEqualToString:@"abs"]) {
                         specialBeginning=YES;
