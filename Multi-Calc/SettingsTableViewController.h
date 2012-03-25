@@ -18,9 +18,13 @@
 
 @class SettingsTableViewController;
 
-@interface SettingsTableViewController : UITableViewController //<UISplitViewControllerDelegate>
+@interface SettingsTableViewController : UITableViewController <UIPageViewControllerDelegate, UIPageViewControllerDataSource>
 
+@property (nonatomic) int helpView;
 @property (weak) id <MathematicAnalyzationDelegate> delegate;
 - (IBAction)backToMenu:(id)sender;
++ (NSArray *)helpViewControllers;
+@property (nonatomic, strong, readonly) NSArray *viewControllers;
+@property (nonatomic, weak) IBOutlet UIPageControl *pageControl;
 
 @end

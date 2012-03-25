@@ -9,13 +9,7 @@
 #import <UIKit/UIKit.h>
 #import "CalculatorMenu.h"
 
-@interface MultiCalcAppDelegate : UIResponder <UIApplicationDelegate> {
-    
-}
-
-- (void)helpViewController:(UIViewController *)controller;
-
-
+@interface MultiCalcAppDelegate : UIResponder <UIApplicationDelegate>
 @property (strong, nonatomic) UIWindow *window;
 
 @end

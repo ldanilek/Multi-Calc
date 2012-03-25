@@ -65,7 +65,6 @@
 		9B7035F214CFE05E000D5F41 /* Help6.html in Resources */ = {isa = PBXBuildFile; fileRef = 9B7035CA14CFE05D000D5F41 /* Help6.html */; };
 		9B7035F314CFE05E000D5F41 /* Help7.html in Resources */ = {isa = PBXBuildFile; fileRef = 9B7035CB14CFE05D000D5F41 /* Help7.html */; };
 		9B7035F414CFE05E000D5F41 /* Help8.html in Resources */ = {isa = PBXBuildFile; fileRef = 9B7035CC14CFE05D000D5F41 /* Help8.html */; };
-		9B7035F514CFE05E000D5F41 /* HelpViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035CE14CFE05D000D5F41 /* HelpViewController.m */; };
 		9B7035F714CFE05E000D5F41 /* LengthConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035D114CFE05E000D5F41 /* LengthConvert.m */; };
 		9B7035FA14CFE05E000D5F41 /* LogBaseChangeBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035D714CFE05E000D5F41 /* LogBaseChangeBrain.m */; };
 		9B70361A14CFE0E6000D5F41 /* PermutComboBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035FC14CFE0E3000D5F41 /* PermutComboBrain.m */; };
@@ -247,8 +246,6 @@
 		9B7035CA14CFE05D000D5F41 /* Help6.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = Help6.html; sourceTree = "<group>"; };
 		9B7035CB14CFE05D000D5F41 /* Help7.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = Help7.html; sourceTree = "<group>"; };
 		9B7035CC14CFE05D000D5F41 /* Help8.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = Help8.html; sourceTree = "<group>"; };
-		9B7035CD14CFE05D000D5F41 /* HelpViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HelpViewController.h; sourceTree = "<group>"; };
-		9B7035CE14CFE05D000D5F41 /* HelpViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HelpViewController.m; sourceTree = "<group>"; };
 		9B7035D014CFE05E000D5F41 /* LengthConvert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LengthConvert.h; sourceTree = "<group>"; };
 		9B7035D114CFE05E000D5F41 /* LengthConvert.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LengthConvert.m; sourceTree = "<group>"; };
 		9B7035D614CFE05E000D5F41 /* LogBaseChangeBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LogBaseChangeBrain.h; sourceTree = "<group>"; };
@@ -447,8 +444,6 @@
 				9B7035CA14CFE05D000D5F41 /* Help6.html */,
 				9B7035CB14CFE05D000D5F41 /* Help7.html */,
 				9B7035CC14CFE05D000D5F41 /* Help8.html */,
-				9B7035CD14CFE05D000D5F41 /* HelpViewController.h */,
-				9B7035CE14CFE05D000D5F41 /* HelpViewController.m */,
 			);
 			name = Help;
 			sourceTree = "<group>";
@@ -950,7 +945,6 @@
 				9B7035E914CFE05E000D5F41 /* FactorBrain.m in Sources */,
 				9B7035EA14CFE05E000D5F41 /* GraphView.m in Sources */,
 				9B7035EB14CFE05E000D5F41 /* GravityBrain.m in Sources */,
-				9B7035F514CFE05E000D5F41 /* HelpViewController.m in Sources */,
 				9B7035F714CFE05E000D5F41 /* LengthConvert.m in Sources */,
 				9B7035FA14CFE05E000D5F41 /* LogBaseChangeBrain.m in Sources */,
 				9B70361A14CFE0E6000D5F41 /* PermutComboBrain.m in Sources */,

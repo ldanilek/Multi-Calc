@@ -101,11 +101,14 @@
     [[[[segue destinationViewController] viewControllers] lastObject] setDelegate:self.delegate];
 }
 
-- (BOOL)scrollViewShouldScrollToTop:(UIScrollView *)scrollView {
-    for (UITableView *table in self.tableViews) {
-        table.contentOffset=CGPointZero;
+- (void)scrollViewDidScrollToTop:(UIScrollView *)scrollView {
+    for (UIScrollView *scrollView in self.tableViews) {
+        scrollView.contentOffset=CGPointZero;
     }
-    return NO;
+}
+
+- (BOOL)scrollViewShouldScrollToTop:(UIScrollView *)scrollView {
+    return YES;
 }
 
 - (void)setDelegate:(UIViewController<CalculatorViewControllerDelegateProtocol> *)delegate {
@@ -141,9 +144,11 @@
 }
 
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView {
-    CGPoint contentOffset = scrollView.contentOffset;
-    for (UITableView *tableview in self.tableViews) {
-        tableview.contentOffset=contentOffset;
+    if ([scrollView isKindOfClass:[UITableView class]]) {
+        CGPoint contentOffset = scrollView.contentOffset;
+        for (UITableView *tableview in self.tableViews) {
+            tableview.contentOffset=contentOffset;
+        }
     }
 }
 
@@ -204,6 +209,8 @@
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
+    [self.delegate setVariable:@"Ans" toValue:[cell.textLabel.text analyzeExpressionDelegate:self.delegate]];
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
 }
 

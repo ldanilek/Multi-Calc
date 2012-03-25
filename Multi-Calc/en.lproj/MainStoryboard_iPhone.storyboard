@@ -1347,7 +1347,7 @@
                         <barButtonItem style="plain" systemItem="flexibleSpace" id="2r2-hg-D4A"/>
                         <barButtonItem title="Multi-Calc Help" id="Pld-DO-kft">
                             <connections>
-                                <segue destination="g57-oJ-Kun" kind="push" id="FUT-pv-RZE"/>
+                                <segue destination="vPA-st-jgz" kind="push" identifier="Help" id="NBy-hP-9rx"/>
                             </connections>
                         </barButtonItem>
                     </toolbarItems>
@@ -1368,49 +1368,21 @@
             </objects>
             <point key="canvasLocation" x="3758" y="-367"/>
         </scene>
-        <!--Help View Controller - App Help-->
-        <scene sceneID="W8g-Y6-hXn">
+        <!--Page View Controller-->
+        <scene sceneID="c7Y-Oy-whq">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="xVB-0H-Eg0" userLabel="First Responder" sceneMemberID="firstResponder"/>
-                <viewController hidesBottomBarWhenPushed="YES" id="g57-oJ-Kun" customClass="HelpViewController" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="m2u-lt-WNd">
-                        <rect key="frame" x="0.0" y="20" width="320" height="460"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" hidesWhenStopped="YES" style="white" id="krr-zc-uH5">
-                                <rect key="frame" x="20" y="437" width="20" height="20"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
-                            </activityIndicatorView>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" directionalLockEnabled="YES" alwaysBounceVertical="YES" alwaysBounceHorizontal="YES" pagingEnabled="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" id="gQS-Qi-faw">
-                                <rect key="frame" x="0.0" y="43" width="320" height="392"/>
-                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                <color key="backgroundColor" cocoaTouchSystemColor="darkTextColor"/>
-                            </scrollView>
-                            <pageControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" hidesForSinglePage="YES" numberOfPages="14" id="LKI-pv-2MW">
-                                <rect key="frame" x="81" y="429" width="159" height="36"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
-                            </pageControl>
-                        </subviews>
-                        <color key="backgroundColor" cocoaTouchSystemColor="darkTextColor"/>
-                        <simulatedStatusBarMetrics key="simulatedStatusBarMetrics"/>
-                        <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" prompted="NO"/>
-                    </view>
-                    <navigationItem key="navigationItem" title="App Help" id="Wn9-XL-bUe"/>
-                    <connections>
-                        <outlet property="pageControl" destination="LKI-pv-2MW" id="APR-18-hrI"/>
-                        <outlet property="scrollView" destination="gQS-Qi-faw" id="85D-P2-ZEd"/>
-                        <outlet property="spinner" destination="krr-zc-uH5" id="fxP-H0-xik"/>
-                    </connections>
-                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="7CU-1T-3xH" userLabel="First Responder" sceneMemberID="firstResponder"/>
+                <pageViewController autoresizesArchivedViewToFullSize="NO" hidesBottomBarWhenPushed="YES" transitionStyle="pageCurl" navigationOrientation="horizontal" spineLocation="min" id="vPA-st-jgz" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="Ifj-Cl-dgf"/>
+                </pageViewController>
             </objects>
-            <point key="canvasLocation" x="4296" y="-81"/>
+            <point key="canvasLocation" x="4296" y="-71"/>
         </scene>
         <!--Settings Edit Table - Setting Group-->
         <scene sceneID="81p-sw-cAw">
             <objects>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="KKf-H6-ai9" userLabel="First Responder" sceneMemberID="firstResponder"/>
-                <tableViewController id="Izm-z9-p1t" customClass="SettingsEditTable" sceneMemberID="viewController">
+                <tableViewController hidesBottomBarWhenPushed="YES" id="Izm-z9-p1t" customClass="SettingsEditTable" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="grouped" separatorStyle="singleLineEtched" rowHeight="44" sectionHeaderHeight="10" sectionFooterHeight="10" id="HdA-Ub-een">
                         <rect key="frame" x="0.0" y="20" width="320" height="460"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -2471,7 +2443,7 @@
                         <rect key="frame" x="0.0" y="20" width="320" height="411"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="iKD-JI-hLT">
+                            <scrollView clipsSubviews="YES" contentMode="scaleToFill" bounces="NO" alwaysBounceHorizontal="YES" showsVerticalScrollIndicator="NO" bouncesZoom="NO" id="iKD-JI-hLT">
                                 <rect key="frame" x="0.0" y="44" width="320" height="367"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <connections>
@@ -2601,7 +2573,7 @@
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
         <segue reference="cUR-B8-9rD"/>
-        <segue reference="7A3-0d-qE5"/>
         <segue reference="LGp-AV-KoP"/>
+        <segue reference="hPK-ww-erj"/>
     </inferredMetricsTieBreakers>
 </document>

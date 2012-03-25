@@ -8,11 +8,6 @@
 #import <AudioToolbox/AudioToolbox.h>
 #import "CalculatorMenu.h"
 #import "ProgramList.h"
-
-#include <sys/types.h>
-#include <sys/sysctl.h>
-
-#import "HelpViewController.h"
 #import "SettingsTableViewController.h"
 
 #import "Setting.h"

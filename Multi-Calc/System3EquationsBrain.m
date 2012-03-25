@@ -85,7 +85,7 @@
         if (iPad) {
             return CGRectMake(0, 270, 400, 50);
         } else {
-            return CGRectMake(0, 120, 800, 40);
+            return CGRectMake(0, 120, 100, 40);
         }
     }
     
