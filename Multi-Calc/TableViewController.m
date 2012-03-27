@@ -45,17 +45,14 @@
 - (void)setEquations:(NSArray *)equations {
     if ([equations allObjectsPass:^(id object) {return [object isKindOfClass:[Equation class]];}]) {
         _equations=equations;
-    } else {
-        if (!equations) {
-            _equations=nil;
-        }
+    } else if (!equations) {
+        _equations=nil;
     }
 }
 
 - (void)reloadEquations {
-    self.equations=nil;
-    _equations=nil;
     self.equations=[[self.brain tableEquations] convertToEquations];
+    if (_tableViews) [self.tableViews makeObjectsPerformSelector:@selector(removeFromSuperview)];
     self.tableViews=nil;
     [self tableViews];
     [self.tableViews makeObjectsPerformSelector:@selector(reloadData)];
@@ -71,6 +68,8 @@
 - (void)setTableViews:(NSArray *)tableViews {
     if ([tableViews allObjectsPass:^(id object) {return [object isKindOfClass:[UITableView class]];}]) {
         _tableViews=tableViews;
+    } else if (!tableViews) {
+        _tableViews=nil;
     }
 }
 
@@ -92,7 +91,7 @@
             tableView.dataSource=self;
             [self.tablesScrollView addSubview:tableView];
         }
-        self.tablesScrollView.contentSize=CGSizeMake(width*_tableViews.count, self.tablesScrollView.bounds.size.height/2);
+        self.tablesScrollView.contentSize=CGSizeMake(width*tableViews.count, self.tablesScrollView.bounds.size.height/2);
     }
     return _tableViews;
 }
@@ -108,6 +107,9 @@
 }
 
 - (BOOL)scrollViewShouldScrollToTop:(UIScrollView *)scrollView {
+    for (UIScrollView *scrollView in self.tableViews) {
+        scrollView.contentOffset=CGPointZero;
+    }
     return YES;
 }
 
@@ -139,8 +141,6 @@
 
 - (void)viewWillAppear:(BOOL)animated {
     [self reloadEquations];
-    self.tableViews=nil;
-    [self tableViews];
 }
 
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView {

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="1.1" toolsVersion="2182" systemVersion="11D50" targetRuntime="iOS.CocoaTouch.iPad" propertyAccessControl="none" initialViewController="2">
     <dependencies>
+        <deployment defaultVersion="1296" identifier="iOS"/>
         <development defaultVersion="4200" identifier="xcode"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="1179"/>
     </dependencies>
@@ -531,6 +532,7 @@
             <objects>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="mnf-na-c99" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <pageViewController autoresizesArchivedViewToFullSize="NO" hidesBottomBarWhenPushed="YES" transitionStyle="pageCurl" navigationOrientation="horizontal" spineLocation="min" id="7hV-Dn-3R5" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="1fT-Y4-4f6"/>
                     <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
                 </pageViewController>
             </objects>
@@ -1145,7 +1147,6 @@
                                 </state>
                                 <connections>
                                     <action selector="digitPressed:" destination="Xsr-wn-U7F" eventType="touchUpInside" id="x0h-vF-Gti"/>
-                                    <segue destination="9jf-l2-mMf" kind="modal" identifier="Settings" id="IDl-3K-K3e"/>
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="4eh-c1-Agb">
@@ -1279,6 +1280,7 @@
                         <outlet property="display1" destination="H2B-9u-RCT" id="659-bz-cGK"/>
                         <outlet property="display2" destination="7gt-XR-R3H" id="K1w-fN-KId"/>
                         <outlet property="spinner" destination="XHr-vq-eU3" id="L21-2H-9Tw"/>
+                        <segue destination="9jf-l2-mMf" kind="modal" identifier="Settings" id="jBC-2X-TPX"/>
                     </connections>
                 </viewController>
             </objects>
@@ -2759,7 +2761,7 @@
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
         <segue reference="L7Z-QR-iig"/>
-        <segue reference="LUZ-cB-YNS"/>
+        <segue reference="PRb-ce-Cv4"/>
         <segue reference="Xmv-Of-BRt"/>
     </inferredMetricsTieBreakers>
 </document>

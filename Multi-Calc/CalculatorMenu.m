@@ -15,7 +15,6 @@
 #define NEW_APP @"Multi-Calc is a new App"
 
 @interface CalculatorMenu() {
-    //UIDeviceOrientation oldOrientation;
     CGAffineTransform transform;
 }
 

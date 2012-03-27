@@ -61,10 +61,10 @@
 - (IBAction)doubleTap:(UITapGestureRecognizer *)tap {
     if (tap.state==UIGestureRecognizerStateEnded) {
         pointToScaleAround=[tap locationInView:self];
-        if (tap.numberOfTouches==1) {
+        if (tap.numberOfTouches<=1) {
             self.scale*=2;
         } else {
-            self.scale*=.5;
+            self.scale/=(float)tap.numberOfTouches;
         }
     }
 }

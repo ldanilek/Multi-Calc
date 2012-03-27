@@ -18,12 +18,13 @@
 
 - (IBAction)parametricInputValueChanged:(UISegmentedControl *)sender {
     if (self.parametricInputControl.selectedSegmentIndex) {
-        self.changedEquation.functionString=self.equationTextView.text;
+        self.changedEquation.functionString=[self.equationTextView.text deleteSubstring:@"|"];
         self.equationTextView.text=self.changedEquation.functionYString;
     } else {
-        self.changedEquation.functionYString=self.equationTextView.text;
+        self.changedEquation.functionYString=[self.equationTextView.text deleteSubstring:@"|"];
         self.equationTextView.text=self.changedEquation.functionString;
     }
+    self.cursorIndex=self.equationTextView.text.length;
 }
 
 #define CURSOR @"|"
@@ -114,11 +115,16 @@
 
 - (void)addToDisplay:(NSString *)text {
     self.equationTextView.text=[EquationEditViewController insertString:text intoString:self.equationTextView.text atIndex:self.cursorIndex];
-    self.cursorIndex++;
+    self.cursorIndex+=text.length;
 }
 
 - (void)clear {
+    [self noBlinkingOrCursor];
+    self.changedEquation.functionString=@"";
+    self.changedEquation.functionYString=@"";
     self.equationTextView.text=@"";
+    self.cursorIndex=0;
+    [self blink];
 }
 
 - (void)deleteCharacter {

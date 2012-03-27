@@ -424,7 +424,12 @@
 }
 
 - (NSString *)deleteFirst:(NSString *)substring {
-    return [self deleteRange:[self rangeOfString:substring]];
+    NSRange range = [self rangeOfString:substring];
+    if (range.length) {
+        return [self deleteRange:range];
+    } else {
+        return self;
+    }
 }
 
 - (NSString *)deleteRange:(NSRange)range {

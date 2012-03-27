@@ -65,7 +65,7 @@
     [self operationName:operation];
 }
 
-- (void)scrollViewDidScroll:(UIScrollView *)scrollView {
+- (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView {
     unsigned int buttonScroll = floor(scrollView.contentOffset.x/self.buttonScrollView.bounds.size.width);
     self.pageControl.currentPage=buttonScroll;
 }
@@ -160,7 +160,7 @@
            NSString *mayBeChanged = self.expressionTextView.text;
            hasNotChanged = [mayBeChanged isEqualToString:toCalculate];
            if (hasNotChanged) {//if user hasn't changed equation
-               [self expressionAnswer:answer];//adds "=<#answer#>"
+               [self expressionAnswer:answer];//adds "=<#answer#>"l
            }
         });
     });
@@ -207,8 +207,7 @@
     self.expressionTextView.text=@"";
     self.cursorIndex=0;
     
-    [[NSString stringWithFormat:@"%@→Ans", [NSString replacementForValue:answer delegate:self.delegate]] analyzeVariableSetterDelegate:self.delegate];
-    
+    [[NSString stringWithFormat:@"%@→Ans", expressionString] analyzeVariableSetterDelegate:self.delegate];
     [self blink];
 }
 

@@ -540,6 +540,24 @@ static long long factorial(long long toFactorial) {
     if (!self.length) {
         return error(BlankInput);
     }
+    if ([self equals:DIVIDEBYZEROERROR]) {
+        return error(DivideByZero);
+    }
+    if ([self equals:COMPLEXERROR]) {
+        return error(ComplexError);
+    }
+    if ([self equals:OVERFLOWERROR]) {
+        return error(Overflow);
+    }
+    if ([self equals:BLANKINPUTERROR]) {
+        return error(BlankInput);
+    }
+    if ([self equals:DOMAINERROR]) {
+        return error(DomainError);
+    }
+    if ([self equals:INVALIDINPUT]) {
+        return error(InvalidInput);
+    }
     NumberValue analyzed = value(0);
     NSString *toCutDown = [NSString stringWithString:self];
     if ([self hasPrefix:@"-"]) {
@@ -584,7 +602,7 @@ static long long factorial(long long toFactorial) {
 - (NumberValue)analyzeVariableSetterDelegate:(id<MathematicAnalyzationDelegate>)delegate {
     NSArray *array = [self componentsSeparatedByString:@"→"];
     NumberValue variableValue = [[array objectAtIndex:0] analyzeExpressionDelegate:delegate];
-    [delegate setVariable:[array objectAtIndex:1] toValue:variableValue];
+    [delegate setVariable:[array lastObject] toValue:variableValue];
     return variableValue;
 }
 /*
