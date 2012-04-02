@@ -166,6 +166,8 @@
         _changedEquation.color=self.equationToEdit.color;
         if (_changedEquation.type==EquationTypeParametric) {
             _changedEquation.functionYString=self.equationToEdit.functionYString;
+        } else {
+            _changedEquation.functionYString=@"";
         }
     }
     return _changedEquation;
@@ -225,22 +227,23 @@
 
 - (IBAction)typeChanged:(UISegmentedControl *)sender
 {
+    [self noBlinkingOrCursor];
     NSString *title = [sender titleForSegmentAtIndex:sender.selectedSegmentIndex];
     self.changedEquation.type=[self typeForTitle:title];
     self.changedEquation.variable=[Equation variableForType:self.changedEquation.type];
     self.equationTextView.text = [self.equationTextView.text stringByReplacingOccurrencesOfString:self.variableButton.titleLabel.text withString:self.changedEquation.variable];
     [self.variableButton setTitle:self.changedEquation.variable forState:UIControlStateNormal];
-    self.parametricInputControl.hidden=self.changedEquation.type!=EquationTypeParametric;
-    if (!self.parametricInputControl.hidden) {
-        if (!self.changedEquation.functionYString) {
-            self.changedEquation.functionYString=@"";
-        }
-        if (self.parametricInputControl.selectedSegmentIndex) {
-            self.equationTextView.text=self.changedEquation.functionYString;
-        } else {
-            self.equationTextView.text=self.changedEquation.functionString;
-        }
+    if (self.parametricInputControl.hidden||!self.parametricInputControl.selectedSegmentIndex) {
+        self.changedEquation.functionString=self.equationTextView.text;
+    } else {
+        self.changedEquation.functionYString=self.equationTextView.text;
     }
+    self.parametricInputControl.hidden=self.changedEquation.type!=EquationTypeParametric;
+    self.parametricInputControl.selectedSegmentIndex=0;
+    self.equationTextView.text=self.changedEquation.functionString;
+    
+    self.cursorIndex=self.equationTextView.text.length;
+    [self blink];
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
