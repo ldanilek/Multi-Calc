@@ -133,12 +133,12 @@
 
 - (void)compute
 {
-    anumber = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate];
-    bnumber = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
-    cnumber = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate];
-    angleAnumber = [[self.inputs objectAtIndex:3] analyzeAngleOutputDefault:NO delegate:self.delegate];//default input degrees
-    angleBnumber = [[self.inputs objectAtIndex:4] analyzeAngleOutputDefault:NO delegate:self.delegate];//output radians
-    angleCnumber = [[self.inputs objectAtIndex:5] analyzeAngleOutputDefault:NO delegate:self.delegate];
+    anumber = [[self.inputs objectAtIndex:0] analyzeExpression];
+    bnumber = [[self.inputs objectAtIndex:1] analyzeExpression];
+    cnumber = [[self.inputs objectAtIndex:2] analyzeExpression];
+    angleAnumber = [[self.inputs objectAtIndex:3] analyzeAngle];//default input degrees
+    angleBnumber = [[self.inputs objectAtIndex:4] analyzeAngle];//output radians
+    angleCnumber = [[self.inputs objectAtIndex:5] analyzeAngle];
     
     if ((!GoodValue(anumber))||(!GoodValue(bnumber))||(!GoodValue(cnumber))||(!GoodValue(angleAnumber))||(!GoodValue(angleBnumber))||(!GoodValue(angleCnumber))) {
         self.outputs=[NSArray arrayWithObjects:@"Bad", @"Input", @"", @"", @"", @"", @"", nil];
@@ -304,7 +304,7 @@
     if (!self.area) area=(b*sin(angleC)*a/2);
     
     //convert to degrees
-    if (![self.delegate valueForSettingTitle:@"Radians"]) {//convert to degrees
+    if (![Setting valueForSettingTitle:@"Radians"]) {//convert to degrees
         angleA *= 180;
         angleA /= M_PI;
         angleB *= 180;
@@ -340,7 +340,7 @@
     }
     
     NSString *degreeString = @"°";
-    if ([self.delegate valueForSettingTitle:@"Radians"]) {
+    if ([Setting valueForSettingTitle:@"Radians"]) {
         degreeString=@"";
     }
     
@@ -390,13 +390,4 @@
     return _outputTitles;
 }
 
-/*
-@synthesize customView;
-
-@synthesize input1, input2, input3, input4, input5, input6;
-@synthesize inputTitle1, inputTitle2, inputTitle3, inputTitle4, inputTitle5, inputTitle6;
-
-@synthesize output1, output2, output3, output4, output5, output6, output7;
-@synthesize outputTitle1, outputTitle2, outputTitle3, outputTitle4, outputTitle5, outputTitle6, outputTitle7;
-*/
 @end

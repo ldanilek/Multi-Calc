@@ -29,13 +29,13 @@
 
 - (void)compute
 {
-    self.decimal = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
+    self.decimal = [[self.inputs objectAtIndex:0] analyzeExpression].value;
     self.binary = [self.inputs objectAtIndex:1];
     self.hexadecimal = [self.inputs objectAtIndex:2];
     self.value = [self.inputs objectAtIndex:3];
-    self.base = [[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate].value;
-    self.desiredBase = [[self.inputs objectAtIndex:5] analyzeExpressionDelegate:self.delegate].value;
-    double valueDouble = [self.value analyzeExpressionDelegate:self.delegate].value;
+    self.base = [[self.inputs objectAtIndex:4] analyzeExpression].value;
+    self.desiredBase = [[self.inputs objectAtIndex:5] analyzeExpression].value;
+    double valueDouble = [self.value analyzeExpression].value;
     if ((valueDouble==54)&&(self.base==13)) {
         _formula = [self hitchhikerQuote];
         _name = @"Answer";

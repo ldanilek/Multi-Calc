@@ -32,12 +32,12 @@
 
 - (void)compute
 {
-    self.a = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
-    self.b = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate].value;
-    self.c = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate].value;
-    self.d = [[self.inputs objectAtIndex:3] analyzeExpressionDelegate:self.delegate].value;
-    self.e = [[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate].value;
-    self.f = [[self.inputs objectAtIndex:5] analyzeExpressionDelegate:self.delegate].value;
+    self.a = [[self.inputs objectAtIndex:0] analyzeExpression].value;
+    self.b = [[self.inputs objectAtIndex:1] analyzeExpression].value;
+    self.c = [[self.inputs objectAtIndex:2] analyzeExpression].value;
+    self.d = [[self.inputs objectAtIndex:3] analyzeExpression].value;
+    self.e = [[self.inputs objectAtIndex:4] analyzeExpression].value;
+    self.f = [[self.inputs objectAtIndex:5] analyzeExpression].value;
     if ((a==NIL_VALUE)||(b==NIL_VALUE)||(c==NIL_VALUE)||(d==NIL_VALUE)||(e==NIL_VALUE)||(f==NIL_VALUE)) {
         self.outputs=[NSArray arrayWithObjects:@"(?)", @"(?)", nil];
         return;

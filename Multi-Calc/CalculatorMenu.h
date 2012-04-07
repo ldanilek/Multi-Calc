@@ -29,7 +29,7 @@ static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* curren
     (deltaY > threshold && deltaZ > threshold);
 }
 
-@interface CalculatorMenu : UIViewController <UIAccelerometerDelegate, MathematicAnalyzationDelegate>
+@interface CalculatorMenu : UIViewController <UIAccelerometerDelegate>
 
 @property (weak, nonatomic) UIViewController *currentViewController;
 
@@ -47,18 +47,6 @@ static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* curren
 @property (weak, nonatomic) IBOutlet UIButton *basicProgramButton;
 @property (weak, nonatomic) IBOutlet UIButton *variablesButton;
 @property (weak, nonatomic) IBOutlet UIButton *settingsHelpButton;
-
-- (void)setStarterVariables;
-- (void)resetAllSettings;
-- (void)messUpStuff;
-- (void)setVariable:(NSString *)variable toValue:(NumberValue)value;
-- (double)valueForSettingTitle:(NSString *)settingTitle;
-- (NumberValue)variable:(NSString *)variable;
-- (void)deleteVariable:(NSString *)variable;
-@property (retain, nonatomic) NSDictionary *variables;
-- (NSDictionary *)constants;
-- (NSDictionary *)hiddenConstants;
-- (NSArray *)password;
 
 - (void)backgroundViewAdd;
 

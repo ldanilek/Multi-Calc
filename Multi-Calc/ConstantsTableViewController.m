@@ -7,28 +7,9 @@
 //
 
 #import "ConstantsTableViewController.h"
+#import "Variables.h"
 
 @implementation ConstantsTableViewController
-
-- (id)initWithStyle:(UITableViewStyle)style
-{
-    self = [super initWithStyle:style];
-    if (self) {
-        [self setModalTransitionStyle:UIModalTransitionStyleFlipHorizontal];
-        // Custom initialization
-    }
-    return self;
-}
-
-- (void)didReceiveMemoryWarning
-{
-    // Releases the view if it doesn't have a superview.
-    [super didReceiveMemoryWarning];
-    
-    // Release any cached data, images, etc that aren't in use.
-}
-
-@synthesize delegate;
 
 #pragma mark - View lifecycle
 
@@ -48,12 +29,6 @@
 }
 
 #pragma mark - Table view data source
-
-- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
-{
-    // Return the number of sections.
-    return 1;
-}
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
@@ -77,17 +52,7 @@
     }
     cell.textLabel.text=[titles objectAtIndex:indexPath.row];
     cell.detailTextLabel.text=[values objectAtIndex:indexPath.row];
-    //[values release];
-    // Configure the cell...
-    /*UIFont *font = self.font;
-    NSString *constant = [titles objectAtIndex:indexPath.row];
-    CGRect movedFrame = CGRectMake(cell.textLabel.frame.origin.x+100, cell.textLabel.frame.origin.y, [constant sizeWithFont:font].width, [constant sizeWithFont:font].height);
-    UILabel *movedLabel = [[UILabel alloc] initWithFrame:movedFrame];
-    movedLabel.text=constant;
-    movedLabel.font=font;
-    [cell.contentView addSubview:movedLabel];
-    */
-    if (![self.delegate isKindOfClass:[ConstantsTableViewController class]]) {
+    if (![[self presentingViewController] isKindOfClass:[ConstantsTableViewController class]]) {
         UILabel *numberLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, 20, 10)];
         numberLabel.text=[NSString stringWithFormat:@"%d", indexPath.row+1];
         numberLabel.font=[UIFont fontWithName:@"Courier" size:9];
@@ -97,54 +62,10 @@
     return cell;
 }
 
-//@synthesize font;
-
-/*
-// Override to support conditional editing of the table view.
-- (BOOL)tableView:(UITableView *)tableView canEditRowAtIndexPath:(NSIndexPath *)indexPath
-{
-    // Return NO if you do not want the specified item to be editable.
-    return YES;
-}
-*/
-
-/*
-// Override to support editing the table view.
-- (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath
-{
-    if (editingStyle == UITableViewCellEditingStyleDelete) {
-        // Delete the row from the data source
-        [tableView deleteRowsAtIndexPaths:[NSArray arrayWithObject:indexPath] withRowAnimation:UITableViewRowAnimationFade];
-    }   
-    else if (editingStyle == UITableViewCellEditingStyleInsert) {
-        // Create a new instance of the appropriate class, insert it into the array, and add a new row to the table view
-    }   
-}
-*/
-
-/*
-// Override to support rearranging the table view.
-- (void)tableView:(UITableView *)tableView moveRowAtIndexPath:(NSIndexPath *)fromIndexPath toIndexPath:(NSIndexPath *)toIndexPath
-{
-}
-*/
-
-/*
-// Override to support conditional rearranging of the table view.
-- (BOOL)tableView:(UITableView *)tableView canMoveRowAtIndexPath:(NSIndexPath *)indexPath
-{
-    // Return NO if you do not want the item to be re-orderable.
-    return YES;
-}
-*/
-
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
     if ([segue.identifier equals:@"Secrets"]) {
         ConstantsTableViewController *hiddenConstants = segue.destinationViewController;
-        hiddenConstants.constants = [self.delegate.delegate hiddenConstants];
-        hiddenConstants.delegate=self.delegate;
-    } else if ([segue.identifier equals:@"Settings"]) {
-        [[[segue.destinationViewController viewControllers] lastObject] setDelegate:self.delegate];
+        hiddenConstants.constants = [Variables hiddenConstants];
     }
 }
 

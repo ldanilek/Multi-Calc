@@ -416,7 +416,21 @@
 }
 
 - (NSString *)lastCharacter {
-    return [self substringFromIndex:self.length];
+    if (!self.length) {
+        return self;
+    }
+    return [self substringWithRange:[self rangeOfLastCharacter]];
+}
+
+- (NSRange)rangeOfLastCharacter {
+    return NSMakeRange(self.length-1, 1);
+}
+
+- (NSString *)deleteLastCharacter {
+    if (!self.length) {
+        return self;
+    }
+    return [self deleteRange:[self rangeOfLastCharacter]];
 }
 
 - (NSString *)firstCharacter {

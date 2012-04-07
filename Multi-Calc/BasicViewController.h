@@ -14,7 +14,6 @@
 @property (retain) IBOutlet UIActivityIndicatorView *spinner;
 @property (retain) IBOutlet UILabel * display;
 @property (retain, nonatomic) BasicCalcBrain *brain;
-@property (retain) id <BasicCalculatorDelegateProtocol> delegate;
 
 - (IBAction)digitPressed:(UIButton *)sender;
 - (IBAction)operationPressed:(UIButton *)sender;

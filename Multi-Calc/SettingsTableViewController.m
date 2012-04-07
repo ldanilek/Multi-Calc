@@ -57,7 +57,6 @@
 - (IBAction)backToMenu:(id)sender {
     [[self presentingViewController] dismissModalViewControllerAnimated:YES];
 }
-@synthesize delegate=_delegate;
 
 - (NSArray *)sectionArray
 {
@@ -86,11 +85,11 @@
 }
 
 - (void)setSetting:(Setting *)setting{
-    [self.delegate setSetting:setting];
+    [Setting setSetting:setting];
 }
 
 - (Setting *)settingForTitle:(NSString *)title{
-    return [self.delegate settingForTitle:title];
+    return [Setting settingForTitle:title];
 }
 
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
@@ -98,7 +97,6 @@
         SettingsEditTable *editSettingGroup = segue.destinationViewController;
         editSettingGroup.title=[[sender textLabel] text];
         editSettingGroup.settingNames = [self settingNamesForGroup:editSettingGroup.title];
-        editSettingGroup.delegate=(SettingsTableViewController <MathematicAnalyzationDelegate> *) self.delegate;
     } else if ([segue.identifier equals:@"Help"]) {
         UIPageViewController *helpViewController = segue.destinationViewController;
         helpViewController.delegate=self;

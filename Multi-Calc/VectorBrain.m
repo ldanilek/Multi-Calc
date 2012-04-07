@@ -7,6 +7,7 @@
 //
 
 #import "VectorBrain.h"
+#import "Setting.h"
 
 @implementation VectorBrain
 @synthesize inputTitles=_inputTitles;
@@ -39,14 +40,14 @@
 
 - (void)compute
 {
-    vector1 = [[self.inputs objectAtIndex:0] analyzeVectorDelegate:self.delegate];
-    vector2 = [[self.inputs objectAtIndex:1] analyzeVectorDelegate:self.delegate];
-    point1 = [[self.inputs objectAtIndex:2] analyzePointDelegate:self.delegate];
-    point2 = [[self.inputs objectAtIndex:3] analyzePointDelegate:self.delegate];
-    magnitude = [[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate];
-    direction = [[self.inputs objectAtIndex:5] analyzeAngleOutputDefault:NO delegate:self.delegate];
+    vector1 = [[self.inputs objectAtIndex:0] analyzeVector];
+    vector2 = [[self.inputs objectAtIndex:1] analyzeVector];
+    point1 = [[self.inputs objectAtIndex:2] analyzePoint];
+    point2 = [[self.inputs objectAtIndex:3] analyzePoint];
+    magnitude = [[self.inputs objectAtIndex:4] analyzeExpression];
+    direction = [[self.inputs objectAtIndex:5] analyzeAngle];
     direction.unit=Degree;
-    if ([self.delegate valueForSettingTitle:@"Radians"]) {
+    if ([Setting valueForSettingTitle:@"Radians"]) {
         direction.unit=Radian;
     }
     BOOL from2Points=nonBlankGoodCoordinate(point1)&&nonBlankGoodCoordinate(point2);
@@ -80,9 +81,9 @@
         answerVector=vector1;
         [self computeFromAnswerVector];
     }
-    NSString *vectorString=[NSString displayOfVector:answerVector delegate:self.delegate];
-    NSString *crossString=[NSString displayOfVector:cross delegate:self.delegate];
-    self.outputs=[NSArray arrayWithObjects:vectorString, [NSString displayOfValue:directionAnswer delegate:self.delegate], [NSString displayOfValue:magnitude delegate:self.delegate], [NSString  displayOfValue:angleBetween delegate:self.delegate], crossString, [NSString displayOfValue:dot delegate:self.delegate], nil];
+    NSString *vectorString=[NSString displayOfVector:answerVector];
+    NSString *crossString=[NSString displayOfVector:cross];
+    self.outputs=[NSArray arrayWithObjects:vectorString, [NSString displayOfValue:directionAnswer], [NSString displayOfValue:magnitude], [NSString  displayOfValue:angleBetween], crossString, [NSString displayOfValue:dot], nil];
     _formula=[NSString stringWithFormat:@"<p>Vector:%@</p><p>Cross Product:%@</p>", vectorString, crossString];
 }
 

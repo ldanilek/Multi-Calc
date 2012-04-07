@@ -11,7 +11,6 @@
 
 @implementation EditVariablesController
 
-
 - (BOOL)textFieldShouldBeginEditing:(UITextField *)textField
 {
     if ([textField isEqual:self.variableValue]) textField.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
@@ -44,7 +43,7 @@
 
 - (void)viewWillAppear:(BOOL)animated {
     self.variableName.text=self.oldVariable;
-    self.variableValue.text=[NSString displayOfValue:self.oldValue delegate:self.calculateDelegate];
+    self.variableValue.text=[NSString displayOfValue:self.oldValue];
     [super viewWillAppear:animated];
 }
 
@@ -58,8 +57,6 @@
 
 @synthesize delegate;
 
-@synthesize calculateDelegate=_calculateDelegate;
-
 - (IBAction)cancel:(id)sender{
     [[self presentingViewController] dismissModalViewControllerAnimated:YES];
 }
@@ -67,7 +64,7 @@
 - (IBAction)finished
 {
     if (self.variableName.text.length) {
-        [self.delegate editVariableController:(EditVariablesController *)self changedVariable:(NSString *)self.oldVariable toVariable:(NSString *)self.variableName.text andValue:self.oldValue toValue:[self.variableValue.text analyzeExpressionDelegate:self.calculateDelegate]];
+        [self.delegate editVariableController:(EditVariablesController *)self changedVariable:(NSString *)self.oldVariable toVariable:(NSString *)self.variableName.text andValue:self.oldValue toValue:[self.variableValue.text analyzeExpression]];
     }
 }
 

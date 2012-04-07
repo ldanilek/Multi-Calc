@@ -19,9 +19,9 @@
 
 - (void)compute
 {
-    point1=[[self.inputs objectAtIndex:0] analyzePointDelegate:self.delegate];
-    point2=[[self.inputs objectAtIndex:1] analyzePointDelegate:self.delegate];
-    point3=[[self.inputs objectAtIndex:2] analyzePointDelegate:self.delegate];
+    point1=[[self.inputs objectAtIndex:0] analyzePoint];
+    point2=[[self.inputs objectAtIndex:1] analyzePoint];
+    point3=[[self.inputs objectAtIndex:2] analyzePoint];
     //add programming stuff
     Vector vector1=VectorFromAToB(point1, point2);
     Vector vector2=VectorFromAToB(point1, point3);
@@ -31,10 +31,10 @@
     c=cross.deltaZ;
     d=Add(Add(Multiply(a,point1.x),Multiply(b,point1.y)),Multiply(c,point1.z));
     
-    NSString *astring=[NSString displayOfValue:a delegate:self.delegate];
-    NSString *bstring=[NSString displayOfValue:b delegate:self.delegate];
-    NSString *cstring=[NSString displayOfValue:c delegate:self.delegate];
-    NSString *dstring=[NSString displayOfValue:d delegate:self.delegate];
+    NSString *astring=[NSString displayOfValue:a];
+    NSString *bstring=[NSString displayOfValue:b];
+    NSString *cstring=[NSString displayOfValue:c];
+    NSString *dstring=[NSString displayOfValue:d];
     NSString *plane=[NSString stringWithFormat:@"%@x+%@y+%@z=%@", astring, bstring, cstring, dstring];
     self.outputs=[NSArray arrayWithObjects:astring, bstring, cstring, dstring, nil];
     _formula=plane;

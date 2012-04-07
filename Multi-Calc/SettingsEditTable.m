@@ -24,7 +24,6 @@
 }
 
 @synthesize settingNames;
-@synthesize delegate;
 
 #pragma mark - View lifecycle
 
@@ -33,7 +32,7 @@
         NSArray *rowsInSection = [self.settingNames objectForKey:key];
         int sectionNumber = [[self sectionsInOrder] indexOfObject:key];
         for (NSString *cellTitle in rowsInSection) {
-            Setting *original = [self.delegate settingForTitle:cellTitle];
+            Setting *original = [Setting settingForTitle:cellTitle];
             int rowNumber = [[self rowTitlesForSection:sectionNumber] indexOfObject:cellTitle];
             NSIndexPath *indexPath = [NSIndexPath indexPathForRow:rowNumber inSection:sectionNumber];
             UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath]; 
@@ -45,8 +44,8 @@
             } else if (cell.detailTextLabel.text.length) {
                 original.value = [cell.detailTextLabel.text doubleValue];
             }
-            
-            [self.delegate setSetting:original];//changed
+            Setting *changed= original;
+            [Setting setSetting:changed];
         }
     }
 }
@@ -104,7 +103,7 @@
 {
     NSString *CellIdentifier;
     NSString *title = [[self rowTitlesForSection:indexPath.section] objectAtIndex:indexPath.row];
-    Setting *cellSetting = [self.delegate settingForTitle:title];
+    Setting *cellSetting = [Setting settingForTitle:title];
     EdittingType type = cellSetting.type;
     if (type==YesNO) CellIdentifier=@"SwitchCell";
     else CellIdentifier=@"NumberCell";
@@ -149,7 +148,6 @@
     if ([segue.identifier equals:@"EditSettingValue"]) {
         EditValueSettingView *editValue = segue.destinationViewController;
         editValue.delegate=(id <EditSettingViewDelegateProtocol>)self;
-        editValue.calculateDelegate=(id <MathematicAnalyzationDelegate>)self.delegate;
         editValue.edittingIndexPath=[self.tableView indexPathForCell:sender];
         NSString *settingTitle = [[sender textLabel] text];
         double settingValue = [[[sender detailTextLabel] text] doubleValue];

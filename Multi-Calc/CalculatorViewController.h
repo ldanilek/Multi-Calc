@@ -29,7 +29,6 @@
 - (void)operationName:(NSString *)operation;
 
 @property (strong, readonly) CalculatorBrain *brain;
-@property (weak) id <CalculatorViewControllerDelegateProtocol,MathematicAnalyzationDelegate> delegate;
 
 @property (weak, nonatomic) IBOutlet UITableView *expressions;
 @property (weak, nonatomic) IBOutlet UIScrollView *buttonScrollView;

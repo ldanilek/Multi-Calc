@@ -43,8 +43,8 @@
 
 - (void)compute
 {
-    self.multiple = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
-    self.other = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate].value;
+    self.multiple = [[self.inputs objectAtIndex:0] analyzeExpression].value;
+    self.other = [[self.inputs objectAtIndex:1] analyzeExpression].value;
     if ((multiple==NIL_VALUE)||(other==NIL_VALUE)) {
         self.outputs=[NSArray arrayWithObjects:@"0", nil];
         [self updateOutputTitles];

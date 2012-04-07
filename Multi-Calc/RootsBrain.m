@@ -40,7 +40,7 @@
     
     double calculatedExpression = self.a0*pow(possible, 10) + self.b0*pow(possible, 9) + self.c0*pow(possible, 8) + self.d0*pow(possible, 7) + self.e0*pow(possible, 6) + self.a*pow(possible, 5) + self.b*pow(possible, 4) + self.c*cube(possible) + self.d*square(possible) + self.e*possible + self.f;//finds y value with possible
     if (!calculatedExpression) {//if possible is a root (no remainder)
-        [factors addObject:[NSString displayOfValue:value(possible) delegate:self.delegate]];//add to factors
+        [factors addObject:[NSString displayOfValue:value(possible)]];//add to factors
         //synthetic division
         double root = possible;
         double h = self.a0;
@@ -124,10 +124,10 @@
     
     if (leadingCoefficientName==@"f") {
         if (self.f) {
-            [factors addObject:[NSString displayOfValue:value(42) delegate:self.delegate]];
+            [factors addObject:[NSString displayOfValue:value(42)]];
         }
     } else if (leadingCoefficientName==@"e") {//1 degree (division)
-        [factors addObject:[NSString displayOfValue:value((-1*constant/self.e)) delegate:self.delegate]];
+        [factors addObject:[NSString displayOfValue:value((-1*constant/self.e))]];
         
     } else if (leadingCoefficientName == @"d") {//2 degree (quadratic formula)
         double realdiscriminant=square(self.e)-4*self.d*constant;
@@ -136,8 +136,8 @@
         NumberValue twoA = Multiply(value(2),value(self.d));
         NumberValue first=Divide(Add(negativeB,discriminant),twoA);
         NumberValue second=Divide(Subtract(negativeB,discriminant),twoA);
-        [factors addObject:[NSString displayOfValue:first delegate:self.delegate]];
-        [factors addObject:[NSString displayOfValue:second delegate:self.delegate]];
+        [factors addObject:[NSString displayOfValue:first]];
+        [factors addObject:[NSString displayOfValue:second]];
         
     } else if ((leadingCoefficientName == @"c") && !(forceRationalRoot)) {//3 degree (cubic formula)
         double(^cbrt)(double) = ^(double cubed) {
@@ -216,17 +216,17 @@
 {
     searches=0;
     forceRationalRoot=NO;
-    self.a = [[self.inputs objectAtIndex:5] analyzeExpressionDelegate:self.delegate].value;
-    self.b = [[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate].value;
-    self.c = [[self.inputs objectAtIndex:3] analyzeExpressionDelegate:self.delegate].value;
-    self.d = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate].value;
-    self.e = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate].value;
-    self.f = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
-    self.a0 = [[self.inputs objectAtIndex:10] analyzeExpressionDelegate:self.delegate].value;
-    self.b0 = [[self.inputs objectAtIndex:9] analyzeExpressionDelegate:self.delegate].value;
-    self.c0 = [[self.inputs objectAtIndex:8] analyzeExpressionDelegate:self.delegate].value;
-    self.d0 = [[self.inputs objectAtIndex:7] analyzeExpressionDelegate:self.delegate].value;
-    self.e0 = [[self.inputs objectAtIndex:6] analyzeExpressionDelegate:self.delegate].value;
+    self.a = [[self.inputs objectAtIndex:5] analyzeExpression].value;
+    self.b = [[self.inputs objectAtIndex:4] analyzeExpression].value;
+    self.c = [[self.inputs objectAtIndex:3] analyzeExpression].value;
+    self.d = [[self.inputs objectAtIndex:2] analyzeExpression].value;
+    self.e = [[self.inputs objectAtIndex:1] analyzeExpression].value;
+    self.f = [[self.inputs objectAtIndex:0] analyzeExpression].value;
+    self.a0 = [[self.inputs objectAtIndex:10] analyzeExpression].value;
+    self.b0 = [[self.inputs objectAtIndex:9] analyzeExpression].value;
+    self.c0 = [[self.inputs objectAtIndex:8] analyzeExpression].value;
+    self.d0 = [[self.inputs objectAtIndex:7] analyzeExpression].value;
+    self.e0 = [[self.inputs objectAtIndex:6] analyzeExpression].value;
     if ((a==NIL_VALUE)||(b==NIL_VALUE)||(c==NIL_VALUE)||(d==NIL_VALUE)||(e==NIL_VALUE)||(f==NIL_VALUE)) {
         self.outputs=[NSArray arrayWithObjects:@"Invalid", @"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
         return;
@@ -246,25 +246,25 @@
     
     
     if (factors.count>=1) {
-        self.x1 = [[factors objectAtIndex:0] analyzeExpressionDelegate:self.delegate];
+        self.x1 = [[factors objectAtIndex:0] analyzeExpression];
         if (factors.count>=2) {
-            self.x2 = [[factors objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
+            self.x2 = [[factors objectAtIndex:1] analyzeExpression];
             if (factors.count>=3) {
-                self.x3 = [[factors objectAtIndex:2] analyzeExpressionDelegate:self.delegate];
+                self.x3 = [[factors objectAtIndex:2] analyzeExpression];
                 if (factors.count>=4) {
-                    self.x4 = [[factors objectAtIndex:3] analyzeExpressionDelegate:self.delegate];
+                    self.x4 = [[factors objectAtIndex:3] analyzeExpression];
                     if (factors.count>=5) {
-                        self.x5 = [[factors objectAtIndex:4] analyzeExpressionDelegate:self.delegate];
+                        self.x5 = [[factors objectAtIndex:4] analyzeExpression];
                         if (factors.count>=6) {
-                            self.x6 = [[factors objectAtIndex:5] analyzeExpressionDelegate:self.delegate];
+                            self.x6 = [[factors objectAtIndex:5] analyzeExpression];
                             if (factors.count>=7) {
-                                self.x7 = [[factors objectAtIndex:6] analyzeExpressionDelegate:self.delegate];
+                                self.x7 = [[factors objectAtIndex:6] analyzeExpression];
                                 if (factors.count>=8) {
-                                    self.x8 = [[factors objectAtIndex:7] analyzeExpressionDelegate:self.delegate];
+                                    self.x8 = [[factors objectAtIndex:7] analyzeExpression];
                                     if (factors.count>=9) {
-                                        self.x9 = [[factors objectAtIndex:8] analyzeExpressionDelegate:self.delegate];
+                                        self.x9 = [[factors objectAtIndex:8] analyzeExpression];
                                         if (factors.count>=10) {
-                                            self.x10 = [[factors objectAtIndex:9] analyzeExpressionDelegate:self.delegate];
+                                            self.x10 = [[factors objectAtIndex:9] analyzeExpression];
                                         }
                                     }
                                 }
@@ -275,7 +275,7 @@
             }
         }
     }
-    self.outputs=[NSArray arrayWithObjects: [NSString displayOfValue:self.x1 delegate:self.delegate], [NSString displayOfValue:self.x2 delegate:self.delegate], [NSString displayOfValue:self.x3 delegate:self.delegate], [NSString displayOfValue:self.x4 delegate:self.delegate], [NSString displayOfValue:self.x5 delegate:self.delegate], [NSString displayOfValue:self.x6 delegate:self.delegate], [NSString displayOfValue:self.x7 delegate:self.delegate], [NSString displayOfValue:self.x8 delegate:self.delegate], [NSString displayOfValue:self.x9 delegate:self.delegate], [NSString displayOfValue:self.x10 delegate:self.delegate], nil];
+    self.outputs=[NSArray arrayWithObjects: [NSString displayOfValue:self.x1], [NSString displayOfValue:self.x2], [NSString displayOfValue:self.x3], [NSString displayOfValue:self.x4], [NSString displayOfValue:self.x5], [NSString displayOfValue:self.x6], [NSString displayOfValue:self.x7], [NSString displayOfValue:self.x8], [NSString displayOfValue:self.x9], [NSString displayOfValue:self.x10], nil];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;

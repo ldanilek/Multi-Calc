@@ -32,8 +32,8 @@
 
 - (void)compute
 {
-    self.point1 = [[self.inputs objectAtIndex:0] analyzePointDelegate:self.delegate];
-    self.point2 = [[self.inputs objectAtIndex:1] analyzePointDelegate:self.delegate];
+    self.point1 = [[self.inputs objectAtIndex:0] analyzePoint];
+    self.point2 = [[self.inputs objectAtIndex:1] analyzePoint];
     if ((!GoodCoordinate(self.point1))||(!GoodCoordinate(self.point2))) {
         self.outputs=[NSArray arrayWithObject:@"Bad Input"];
         return;
@@ -55,8 +55,8 @@
     NumberValue averageX=average(point1.x,point2.x);
     NumberValue averageY=average(point1.y,point2.y);
     NumberValue averageZ=average(point1.z,point2.z);
-    NSString *midpointOfSegment=[NSString stringWithFormat:@"(%@, %@, %@)", [NSString displayOfValue:averageX delegate:self.delegate], [NSString displayOfValue:averageY delegate:self.delegate], [NSString displayOfValue:averageZ delegate:self.delegate]];
-    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.d delegate:self.delegate], midpointOfSegment, nil];
+    NSString *midpointOfSegment=[NSString stringWithFormat:@"(%@, %@, %@)", [NSString displayOfValue:averageX], [NSString displayOfValue:averageY], [NSString displayOfValue:averageZ]];
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.d], midpointOfSegment, nil];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;

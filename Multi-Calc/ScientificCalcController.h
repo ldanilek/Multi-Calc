@@ -23,7 +23,7 @@
 
 @property BOOL isEdittingEquation;
 
-@property (retain) id <MenuProtocol, MathematicAnalyzationDelegate> delegate;
+@property (retain) id <MenuProtocol> delegate;
 @property (retain) IBOutlet UILabel *display1;
 @property (retain) IBOutlet UILabel *display2;
 @property (retain, nonatomic) NSString *display;

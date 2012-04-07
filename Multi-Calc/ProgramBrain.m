@@ -196,7 +196,6 @@
     AudioServicesPlayAlertSound(alertSound);
     AudioServicesDisposeSystemSoundID(alertSound);
 }
-@synthesize delegate=_delegate;
 @synthesize formula=_formula;
 @synthesize name=_name;
 @synthesize inputs=_inputs;
@@ -438,7 +437,7 @@
         if (fullTimesItGoesIntoDecimal) firstPlaceValueFound=YES;
         int times = floor(inDecimal/thePlaceValue);
         int toSubtract = times*thePlaceValue;
-        inDecimal = inDecimal-toSubtract;
+        inDecimal -= toSubtract;
         
         if (firstPlaceValueFound) [stringAnswer appendString:[values objectAtIndex:fullTimesItGoesIntoDecimal]];
         //}
@@ -587,16 +586,8 @@
     return factors;
 }
 
-- (void)totalProcessCount:(int)processes
-{
-    dispatch_async(dispatch_get_main_queue(), ^{
-        [[NSNotificationCenter defaultCenter] postNotificationName:TOTALPROGRAMPROCESSES object:self userInfo:[NSDictionary dictionaryWithObject:[NSNumber numberWithInt:processes] forKey:TOTALPROCESSESCOUNTKEY]];
-    });
+- (NSArray *)equationsForGraphing {
+    return nil;
 }
 
-- (void)startingProcess:(int)processNumber {
-    dispatch_async(dispatch_get_main_queue(), ^{
-        [[NSNotificationCenter defaultCenter] postNotificationName:STARTINGPROCESS object:self userInfo:[NSDictionary dictionaryWithObject:[NSNumber numberWithInt:processNumber] forKey:NEWPROCESSKEY]];
-    });
-}
 @end

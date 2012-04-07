@@ -9,6 +9,7 @@
 #import "TableViewController.h"
 #import "NSArray+Convenience.h"
 #import "Equation.h"
+#import "Variables.h"
 
 @interface TableViewController () <UITableViewDelegate, UITableViewDataSource>
 
@@ -16,7 +17,6 @@
 
 @implementation TableViewController
 @synthesize tableViews=_tableViews;
-@synthesize delegate=_delegate;
 @synthesize tablesScrollView;
 @synthesize equations=_equations;
 @synthesize brain=_brain;
@@ -37,7 +37,6 @@
 - (CalculatorBrain *)brain {
     if (!_brain) {
         _brain=[[CalculatorBrain alloc] init];
-        _brain.delegate=self.delegate;
     }
     return _brain;
 }
@@ -96,10 +95,6 @@
     return _tableViews;
 }
 
-- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
-    [[[[segue destinationViewController] viewControllers] lastObject] setDelegate:self.delegate];
-}
-
 - (void)scrollViewDidScrollToTop:(UIScrollView *)scrollView {
     for (UIScrollView *scrollView in self.tableViews) {
         scrollView.contentOffset=CGPointZero;
@@ -113,19 +108,15 @@
     return YES;
 }
 
-- (void)setDelegate:(UIViewController<CalculatorViewControllerDelegateProtocol> *)delegate {
-    self.min=[delegate valueForSettingTitle:@"Table Minimum"];
-    self.max=[delegate valueForSettingTitle:@"Table Maximum"];
-    self.increment=[delegate valueForSettingTitle:@"Table Increment"];
-    _delegate=delegate;
-}
-
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
 }
 
 - (void)viewDidLoad
 {
+    self.min=[Setting valueForSettingTitle:@"Table Minimum"];
+    self.max=[Setting valueForSettingTitle:@"Table Maximum"];
+    self.increment=[Setting valueForSettingTitle:@"Table Increment"];
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
 }
@@ -187,7 +178,7 @@
         cell=[[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:equation.functionString];
     }
     NSNumberFormatter *numberformatter = [[NSNumberFormatter alloc] init];
-    int decimalPlaces = [_delegate valueForSettingTitle:@"Round Decimal Place"];
+    int decimalPlaces = [Setting valueForSettingTitle:@"Round Decimal Place"];
     numberformatter.maximumFractionDigits=decimalPlaces;
     double value = equation.function([self xForIndex:indexPath.row]);
     if (equation.type==EquationTypeParametric) {
@@ -210,7 +201,7 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
-    [self.delegate setVariable:@"Ans" toValue:[cell.textLabel.text analyzeExpressionDelegate:self.delegate]];
+    [Variables setVariable:@"Ans" toValue:[cell.textLabel.text analyzeExpression]];
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
 }
 
@@ -220,7 +211,7 @@
 }
 
 - (IBAction)menu:(id)sender {
-    [self.delegate dismissModalViewControllerAnimated:YES];
+    [[self presentingViewController] dismissModalViewControllerAnimated:YES];
 }
 
 - (IBAction)refresh:(id)sender {

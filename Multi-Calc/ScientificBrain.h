@@ -11,7 +11,6 @@
 
 @interface ScientificBrain : NSObject
 
-@property (weak) id <MathematicAnalyzationDelegate> computeDelegate;
 @property NumberValue operand;
 - (NumberValue)computeExpression:(NSString *)expression;
 @property int nestedParenthesis;

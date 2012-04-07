@@ -38,15 +38,15 @@
 
 - (void)compute
 {
-    self.miperhour = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
-    self.kmperhour = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate].value;
-    self.ftpersecond = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate].value;
-    self.mpersecond = [[self.inputs objectAtIndex:3] analyzeExpressionDelegate:self.delegate].value;
-    self.knots = [[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate].value;
-    mileperminute = [[self.inputs objectAtIndex:5] analyzeExpressionDelegate:self.delegate].value;
-    mach = [[self.inputs objectAtIndex:6] analyzeExpressionDelegate:self.delegate].value;
-    milepersecond = [[self.inputs objectAtIndex:7] analyzeExpressionDelegate:self.delegate].value;
-    light = [[self.inputs objectAtIndex:8] analyzeExpressionDelegate:self.delegate].value;
+    self.miperhour = [[self.inputs objectAtIndex:0] analyzeExpression].value;
+    self.kmperhour = [[self.inputs objectAtIndex:1] analyzeExpression].value;
+    self.ftpersecond = [[self.inputs objectAtIndex:2] analyzeExpression].value;
+    self.mpersecond = [[self.inputs objectAtIndex:3] analyzeExpression].value;
+    self.knots = [[self.inputs objectAtIndex:4] analyzeExpression].value;
+    mileperminute = [[self.inputs objectAtIndex:5] analyzeExpression].value;
+    mach = [[self.inputs objectAtIndex:6] analyzeExpression].value;
+    milepersecond = [[self.inputs objectAtIndex:7] analyzeExpression].value;
+    light = [[self.inputs objectAtIndex:8] analyzeExpression].value;
     
     if ((miperhour==NIL_VALUE)||(kmperhour==NIL_VALUE)||(ftpersecond==NIL_VALUE)||(mpersecond==NIL_VALUE)||(knots==NIL_VALUE)||(mileperminute==NIL_VALUE)||(mach==NIL_VALUE)||(milepersecond==NIL_VALUE)||(light==NIL_VALUE)) {
         self.outputs=[NSArray arrayWithObject:@"Invalid"];

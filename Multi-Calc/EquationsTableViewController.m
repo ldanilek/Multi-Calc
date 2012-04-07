@@ -70,156 +70,14 @@
         return @"";
     }
 }
-
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
-{
-    static NSString *cellIdentifier = @"TableCell";
-    
-    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier];
-    if (cell == nil) {
-        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];
-    }
-    UIFont *font = [UIFont fontWithName:@"Courier New" size:16];
-    double OFFSET_TABLE_LABELS = IPHONE_OFFSET_TABLE_LABELS;
-    double originX = 5;
-    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
-        OFFSET_TABLE_LABELS=90;
-        originX = 190;
-    }
-    
-    CGRect labelFrame = CGRectMake(originX, LABELS_TOP_DISTANCE, LABELS_WIDTH, LABELS_HEIGHT);
-    UILabel *xLabel = [[UILabel alloc] initWithFrame:labelFrame];
-    xLabel.text=[self analyzeNumber:[[[self tableViewXValues] objectAtIndex:indexPath.row] doubleValue]];
-    double x=[xLabel.text doubleValue];
-    xLabel.font=font;
-    
-    labelFrame.origin.x+=OFFSET_TABLE_LABELS;
-    UILabel *y1Label = [[UILabel alloc] initWithFrame:labelFrame];
-    y1Label.text=[self analyzeNumber:[self.brain function:1 forX:x]];
-    y1Label.font=font;
-    
-    labelFrame.origin.x+=OFFSET_TABLE_LABELS;
-    UILabel *y2Label = [[UILabel alloc] initWithFrame:labelFrame];
-    y2Label.text=[self analyzeNumber:[self.brain function:2 forX:x]];
-    y2Label.font=font;
-    
-    labelFrame.origin.x+=OFFSET_TABLE_LABELS;
-    UILabel *y3Label = [[UILabel alloc] initWithFrame:labelFrame];
-    y3Label.text=[self analyzeNumber:[self.brain function:3 forX:x]];
-    y3Label.font=font;
-    
-    labelFrame.origin.x+=OFFSET_TABLE_LABELS;
-    UILabel *y4Label = [[UILabel alloc] initWithFrame:labelFrame];
-    y4Label.text=[self analyzeNumber:[self.brain function:4 forX:x]];
-    y4Label.font=font;
-    
-    labelFrame.origin.x+=OFFSET_TABLE_LABELS;
-    UILabel *y5Label = [[UILabel alloc] initWithFrame:labelFrame];
-    y5Label.text=[self analyzeNumber:[self.brain function:5 forX:x]];
-    y5Label.font=font;
-    
-    if (x==42) {
-        UILabel *hintLabel = [[UILabel alloc] initWithFrame:CGRectMake(5, 0, 250, 40)];
-        hintLabel.text = @"Use Passcode in Constants List";
-        [cell.contentView addSubview:hintLabel];
-    } else {
-        [cell.contentView addSubview:xLabel];
-        [cell.contentView addSubview:y1Label];
-        [cell.contentView addSubview:y2Label];
-        [cell.contentView addSubview:y3Label];
-        [cell.contentView addSubview:y4Label];
-        [cell.contentView addSubview:y5Label];
-    }
-    
-    cell.detailTextLabel.text = @"";
-    cell.textLabel.text = @"";
-    cell.selectionStyle = UITableViewCellSelectionStyleNone;
-    return cell;
-}*/
+*/
 
 @synthesize brain=_brain;
-
-@synthesize delegate=_delegate;
 
 + (NSArray *)arrayOfKindsOfEquations {
     return [NSArray arrayWithObjects:@"Function", @"Parametric", @"Polar", nil];
 }
 
-/*
- 
- - (NSString *)analyzeFunctionName:(NSString *)function {
- NSString *final = [[[function stringByReplacingOccurrencesOfString:@"Y=" withString:@""] stringByReplacingOccurrencesOfString:@"X=" withString:@""] stringByReplacingOccurrencesOfString:@"r=" withString:@""];
- return final;
- }
- 
- - (NSString *)variable {
- if ([self.delegate valueForSettingTitle:@"Polar"]) return THETA;
- if ([self.delegate valueForSettingTitle:@"Parametric"]) {
- return @"t";
- }
- return @"x";
- }
- 
- - (NSString *)analyzeFunctionInput:(NSString *)function {
- NSString *final = [[[function deleteSubstring:@"Y="] deleteSubstring:@"X="] deleteSubstring:@"r="];
- if ([final isEqualToString:@""]) {
- return @"";
- }
- final = [final deleteSubstring:@" "];
- final = [final stringByReplacingOccurrencesOfString:@"²" withString:@"^2"];
- while ([final occurancesOfString:@"("]>[final occurancesOfString:@")"]) {
- final=[final stringByAppendingString:@")"];
- }
- while ([final occurancesOfString:@"("]<[final occurancesOfString:@")"]) {
- final=[@"(" stringByAppendingString:final];
- }
- 
- if ([self.delegate valueForSettingTitle:@"analyzeExpressionDelegate"]) {
- final = [final stringByReplacingOccurrencesOfString:@"sec" withString:@"QW"];
- final = [final stringByReplacingOccurrencesOfString:@"π" withString:@"pi"];
- final = [final stringByReplacingOccurrencesOfString:@"Φ" withString:@"phi"];
- BOOL should = [final containsLetters];
- NSDictionary *variables = nil;
- NSDictionary *constants = nil;
- NSDictionary *hiddenConstants = nil;
- if ([_delegate valueForSettingTitle:@"Variables Enabled"]&&should) variables = [_delegate variables];
- if ([_delegate valueForSettingTitle:@"Constants Enabled"]&&should) constants = [_delegate constants];
- if ([_delegate valueForSettingTitle:@"Secrets Enabled"]&&should) hiddenConstants = [_delegate hiddenConstants];
- for (NSString *variable in variables) {
- if ([final containsString:variable]) {
- NSString *replacement = [NSString stringWithFormat:@"(%@)", [NSString stringForDouble:[[variables objectForKey:variable] doubleValue]]];
- final = [final stringByReplacingOccurrencesOfString:variable withString:replacement];
- }
- }
- 
- for (NSString *hiddenConstant in hiddenConstants) {
- if ([final containsString:hiddenConstant]) {
- NSString *replacement = [NSString stringWithFormat:@"(%@)", [NSString stringForDouble:[[hiddenConstants objectForKey:hiddenConstant] doubleValue]]];
- final = [final stringByReplacingOccurrencesOfString:hiddenConstant withString:replacement];
- }
- }
- 
- for (NSString *constant in constants) {
- if ([final containsString:constant]&&![constant isEqual:@"e"]) {
- NSString *replacement = [NSString stringWithFormat:@"(%@)", [NSString stringForDouble:[[constants objectForKey:constant] doubleValue]]];
- final = [final stringByReplacingOccurrencesOfString:constant withString:replacement];
- }
- }
- 
- if ([final containsString:@"e"]) {
- final = [final stringByReplacingOccurrencesOfString:@"e" withString:[NSString stringWithFormat:@"(%g)", [[constants objectForKey:@"e"] doubleValue]]];
- }
- final = [final stringByReplacingOccurrencesOfString:@"QW" withString:@"sec"];
- }
- 
- final = [final stringByReplacingOccurrencesOfString:@"*-" withString:@"*@%!"];
- final = [final stringByReplacingOccurrencesOfString:@"+-" withString:@"+@%!"];
- final = [final stringByReplacingOccurrencesOfString:@"/-" withString:@"/@%!"];
- final = [final stringByReplacingOccurrencesOfString:@"^-" withString:@"^@%!"];
- final = [final stringByReplacingOccurrencesOfString:@"(-" withString:@"(@%!"];
- 
- return final;
- }*/
 - (void)viewDidLoad
 {
     [super viewDidLoad];
@@ -302,8 +160,6 @@
             editvc.equationToEdit=equation;
         }
         editvc.delegate=self;
-    } else if ([segue.identifier equals:@"Settings"]) {
-        [[[[segue destinationViewController] viewControllers] lastObject] setDelegate:self.delegate];
     }
 }
 

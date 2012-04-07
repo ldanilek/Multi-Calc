@@ -31,5 +31,5 @@
 #import "VectorBrain.h"
 #import "PolygonAreaBrain.h"
 #import "PlaneBrain.h"
-
+#import "ConicBrain.h"
 

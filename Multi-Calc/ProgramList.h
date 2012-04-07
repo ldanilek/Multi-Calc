@@ -15,6 +15,5 @@
 @property BOOL basic;
 @property BOOL conversions;
 @property (retain, nonatomic) NSArray *programList;
-@property (retain) id <MenuProtocol> delegate;
 
 @end

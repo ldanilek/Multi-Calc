@@ -14,8 +14,6 @@
 @synthesize operand;
 @synthesize nestedParenthesis;
 
-
-
 - (void)deleteCharacter:(NSString *)character
 {
     if ([character isEqualToString:@"("]) {
@@ -24,8 +22,6 @@
         nestedParenthesis++;
     }
 }
-
-@synthesize computeDelegate;
 
 - (NumberValue)computeExpression:(NSString *)expression
 {
@@ -37,15 +33,9 @@
         expression = [@"(" stringByAppendingString:expression];
         nestedParenthesis++;
     }
-    self.operand = [expression analyzeExpressionDelegate:self.computeDelegate];
+    self.operand = [expression analyzeExpression];
     
     return operand;
-}
-
-- (void)dealloc
-{
-    
-    //[super dealloc];
 }
 
 - (id)init
@@ -56,6 +46,5 @@
     }
     return self;
 }
-
 
 @end

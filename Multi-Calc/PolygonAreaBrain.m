@@ -41,12 +41,12 @@
     };
     
     for (int n=0; n<self.inputs.count; n++) {
-        CGPoint firstPoint = pointFromThreeD([[self.inputs objectAtIndex:n] analyzePointDelegate:self.delegate]);
+        CGPoint firstPoint = pointFromThreeD([[self.inputs objectAtIndex:n] analyzePoint]);
         CGPoint secondPoint;
         if (n==self.inputs.count-1) {
-            secondPoint=pointFromThreeD([[self.inputs objectAtIndex:0] analyzePointDelegate:self.delegate]);
+            secondPoint=pointFromThreeD([[self.inputs objectAtIndex:0] analyzePoint]);
         } else {
-            secondPoint=pointFromThreeD([[self.inputs objectAtIndex:n+1] analyzePointDelegate:self.delegate]);
+            secondPoint=pointFromThreeD([[self.inputs objectAtIndex:n+1] analyzePoint]);
         }
         perimeter.value+= distance(firstPoint, secondPoint);
         area.value+=determinant(matrixFromPoints(firstPoint, secondPoint));
@@ -56,7 +56,7 @@
         area=Multiply(value(-1), area);
     }
     
-    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:area delegate:self.delegate], [NSString displayOfValue:perimeter delegate:self.delegate], nil];
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:area], [NSString displayOfValue:perimeter], nil];
 }
 
 @synthesize inputTitles=_inputTitles;

@@ -18,6 +18,8 @@
 #define DOMAINERROR @"Domain Error"
 #define INVALIDINPUT @"Invalid Input"
 
+#import <AudioToolbox/AudioToolbox.h>
+
 #define THETA @"θ"
 
 #define NIL_VALUE 12374218.75
@@ -315,7 +317,6 @@ static BOOL nonBlankGoodCoordinate(ThreeD coord) {
 @end
  */
 #pragma mark - Protocols -
-@protocol MenuProtocol;
 
 @protocol ProgramBrainProtocol <NSObject>
 
@@ -333,52 +334,10 @@ static BOOL nonBlankGoodCoordinate(ThreeD coord) {
 
 @end
 
-@protocol HelpDelegateProtocol <NSObject>
-
-- (void)dismissModalViewControllerAnimated:(BOOL)animated;
-
-@property (weak) id <MenuProtocol> delegate;
-
-@end
-
 @protocol MenuProtocol <NSObject>
 
-- (NumberValue)variable:(NSString *)variable;
-- (void)setStarterVariables;
-- (void)resetAllSettings;
-- (void)messUpStuff;
-- (void)setVariable:(NSString *)variable toValue:(NumberValue)value;
-- (double)valueForSettingTitle:(NSString *)settingTitle;
-- (void)playSound;
-- (void)dismissModalViewControllerAnimated:(BOOL)animated;
-
-@end
-
-@protocol MathematicAnalyzationDelegate;
-
-@protocol GraphEquationsDelegate <NSObject>
-
-- (double)function:(int)function forX:(double)x;
-- (void)computeFunction:(int)function starting:(double)min ending:(double)max step:(double)xStep;
-- (id)functionValues:(int)function;
-@property (retain, nonatomic) NSMutableArray *parametricValues;
-@property (retain, nonatomic) NSMutableArray *functionValues;//only function, not para or polar
-@property (retain, nonatomic) NSMutableArray *polarValues;
-- (void)functionIsMissing:(int)function xValue:(double)x;
-@property (weak) id <MathematicAnalyzationDelegate> delegate;
-
-@end
-
-@protocol CalculatorViewControllerDelegateProtocol <MathematicAnalyzationDelegate>
-
-- (double)valueForSettingTitle:(NSString *)settingTitle;
-- (void)setVariable:(NSString *)variable toValue:(NumberValue)value;
-- (NumberValue)variable:(NSString *)variable;
-- (void)dismissModalViewControllerAnimated:(BOOL)animated;
-- (NSDictionary *)hiddenConstants;
 - (void)playSound;
 - (void)playGoodSound;
-- (NSArray *)equationsForTitle:(NSString *)title;
 
 @end
 
@@ -390,60 +349,7 @@ static BOOL nonBlankGoodCoordinate(ThreeD coord) {
 
 @end
 
-@protocol MathematicAnalyzationDelegate <NSObject>
-
-- (void)setVariable:(NSString *)variable toValue:(NumberValue)value;
-- (double)valueForSettingTitle:(NSString *)settingTitle;
-- (NumberValue)variable:(NSString *)variable;
-- (NSDictionary *)constants;
-- (NSDictionary *)hiddenConstants;
-- (void)setStarterVariables;
-- (void)resetAllSettings;
-- (void)messUpStuff;
-@property (retain, nonatomic) NSDictionary *variables;
-- (void)setSetting:(Setting *)setting;
-- (Setting *)settingForTitle:(NSString *)title;
-
-@end
-
-@protocol DurationConvertDelegateProtocol <NSObject>
-
-- (NSArray *)password;
-
-@end
-
-@protocol VariablesDelegateProtocol <NSObject>
-
-- (NumberValue)variable:(NSString *)variable;
-- (void)deleteVariable:(NSString *)variable;
-@property (retain, nonatomic) NSDictionary *variables;
-- (NSDictionary *)constants;
-- (NSDictionary *)hiddenConstants;
-- (NSArray *)password;
-
-@end
-
-@protocol VariablesProtocol <NSObject>
-
-@property (weak) id <VariablesDelegateProtocol> delegate;
-
-@end
-
-@protocol BasicCalculatorDelegateProtocol <NSObject>
-
-- (void)setVariable:(NSString *)variable toValue:(NumberValue)value;
-- (NumberValue)variable:(NSString *)variable;
-- (void)dismissModalViewControllerAnimated:(BOOL)animated;
-
-@end
-
 @protocol MultiCalcProtocol <NSObject>
-
-@end
-
-@protocol GrapherProtocol <NSObject>
-
-@property (nonatomic, weak) UIViewController <CalculatorViewControllerDelegateProtocol> * delegate;
 
 @end
 
@@ -454,3 +360,29 @@ static BOOL nonBlankGoodCoordinate(ThreeD coord) {
 - (void)editEquationViewController:(id)editViewController changedEquation:(Equation *)oldEquation toEquation:(Equation *)newEquation;
 
 @end
+
+#pragma mark - Utilities
+static void vibrate()
+{
+    AudioServicesPlaySystemSound (kSystemSoundID_Vibrate);
+}
+
+static void playSound()
+{
+    SystemSoundID alertSound;
+    NSString *soundFilePath = [[NSBundle mainBundle] pathForResource:@"Basso" ofType:@"aiff"];
+    NSURL *soundFileURL = [NSURL URLWithString:soundFilePath];  
+    AudioServicesCreateSystemSoundID ((__bridge CFURLRef)soundFileURL, &alertSound);
+    AudioServicesPlayAlertSound(alertSound);
+    AudioServicesDisposeSystemSoundID(alertSound);
+}
+
+static void playGoodSound()
+{
+    SystemSoundID alertSound;
+    NSString *soundFilePath = [[NSBundle mainBundle] pathForResource:@"Blow" ofType:@"aiff"];
+    NSURL *soundFileURL = [NSURL URLWithString:soundFilePath];  
+    AudioServicesCreateSystemSoundID ((__bridge CFURLRef)soundFileURL, &alertSound);
+    AudioServicesPlayAlertSound(alertSound);
+    AudioServicesDisposeSystemSoundID(alertSound);
+}

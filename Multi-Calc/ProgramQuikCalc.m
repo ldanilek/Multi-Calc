@@ -103,11 +103,9 @@ numberOfRowsInComponent:(NSInteger)component {
     }
 }
 
-@synthesize calculateDelegate;
-
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
     if (!buttonIndex==[alertView cancelButtonIndex]) {
-        [[alertView.message deleteFirst:@"?"] analyzeVariableSetterDelegate:self.calculateDelegate];
+        [[alertView.message deleteFirst:@"?"] analyzeVariableSetter];
     }
 }
 
@@ -133,8 +131,8 @@ numberOfRowsInComponent:(NSInteger)component {
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
     [textField resignFirstResponder];
-    NumberValue answer = [[textField.text pad] analyzeExpressionDelegate:self.calculateDelegate];
-    NSString *answerString = [NSString displayOfValue:answer delegate:self.calculateDelegate];
+    NumberValue answer = [[textField.text pad] analyzeExpression];
+    NSString *answerString = [NSString displayOfValue:answer];
     _answerLabel.text=answerString;
     return YES;
 }

@@ -10,6 +10,7 @@
 
 #import "ProgramQuikCalc.h"
 #import "ProgramBrains.h"
+#import "GraphView.h"
 
 @interface ProgramViewController : UIViewController <UIScrollViewDelegate> {
     BOOL shouldAutoUpdate;
@@ -17,7 +18,7 @@
     BOOL shouldCalculate;
 }
 
-@property (weak) id <MathematicAnalyzationDelegate, DurationConvertDelegateProtocol>calculationDelegate;
+@property (weak, nonatomic) IBOutlet UIBarButtonItem *leftBarButtonItem;
 
 - (void)setUpInputsAndOutputs;
 
@@ -31,19 +32,19 @@
 
 - (void)setScrollViewSize;
 
-@property (retain) UITextField *firstResponding;
+@property (weak) UITextField *firstResponding;
 
-@property (retain) IBOutlet UIWebView *formulaDisplay;
+@property (weak) IBOutlet UIWebView *formulaDisplay;
 
 - (IBAction)compute;
 - (IBAction)computeFromButton;
 
 - (IBAction)clearInputs:(id)sender;
 
-@property (retain) IBOutlet UIScrollView *scrollView;
-@property (retain) IBOutlet UIView *viewToScroll;
+@property (weak) IBOutlet UIScrollView *scrollView;
+@property (weak) IBOutlet UIView *viewToScroll;
 
-@property (strong) ProgramBrain  *programBrain;
-- (id)initWithProgramName:(NSString *)programName delegate:(id <DurationConvertDelegateProtocol, MathematicAnalyzationDelegate>)delegate;
+@property (strong, nonatomic) ProgramBrain  *programBrain;
+- (id)initWithProgramName:(NSString *)programName;
 
 @end

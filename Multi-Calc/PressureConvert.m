@@ -12,16 +12,16 @@
 
 - (void)compute
 {
-    poundpersquarefoot = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate];
-    poundpersquareinch = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
-    atmosphere = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate];
-    bars = [[self.inputs objectAtIndex:3] analyzeExpressionDelegate:self.delegate];
-    inchesOfMercury = [[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate];
-    centimetersOfMercury = [[self.inputs objectAtIndex:5] analyzeExpressionDelegate:self.delegate];
-    milimetersOfMercury=[[self.inputs objectAtIndex:6] analyzeExpressionDelegate:self.delegate];
-    kilogramspersquaremeter = [[self.inputs objectAtIndex:7] analyzeExpressionDelegate:self.delegate];
-    pascals = [[self.inputs objectAtIndex:8] analyzeExpressionDelegate:self.delegate];
-    kiloPascals=[[self.inputs objectAtIndex:9] analyzeExpressionDelegate:self.delegate];
+    poundpersquarefoot = [[self.inputs objectAtIndex:0] analyzeExpression];
+    poundpersquareinch = [[self.inputs objectAtIndex:1] analyzeExpression];
+    atmosphere = [[self.inputs objectAtIndex:2] analyzeExpression];
+    bars = [[self.inputs objectAtIndex:3] analyzeExpression];
+    inchesOfMercury = [[self.inputs objectAtIndex:4] analyzeExpression];
+    centimetersOfMercury = [[self.inputs objectAtIndex:5] analyzeExpression];
+    milimetersOfMercury=[[self.inputs objectAtIndex:6] analyzeExpression];
+    kilogramspersquaremeter = [[self.inputs objectAtIndex:7] analyzeExpression];
+    pascals = [[self.inputs objectAtIndex:8] analyzeExpression];
+    kiloPascals=[[self.inputs objectAtIndex:9] analyzeExpression];
     
 	if ((!GoodValue(poundpersquarefoot))||(!GoodValue(poundpersquareinch))||(!GoodValue(atmosphere))||(!GoodValue(bars))||(!GoodValue(inchesOfMercury))||(!GoodValue(centimetersOfMercury))||(!GoodValue(kilogramspersquaremeter))||(!GoodValue(pascals))) {
         self.outputs=[NSArray arrayWithObject:@"Invalid"];
@@ -70,7 +70,7 @@
         }
     }
     
-    self.inputs = [NSArray arrayWithObjects:[NSString displayOfValue:poundpersquarefoot delegate:self.delegate], [NSString displayOfValue:poundpersquareinch delegate:self.delegate], [NSString displayOfValue:atmosphere delegate:self.delegate], [NSString displayOfValue:bars delegate:self.delegate], [NSString displayOfValue:inchesOfMercury delegate:self.delegate], [NSString displayOfValue:centimetersOfMercury delegate:self.delegate], [NSString displayOfValue:milimetersOfMercury delegate:self.delegate], [NSString displayOfValue:kilogramspersquaremeter delegate:self.delegate], [NSString displayOfValue:pascals delegate:self.delegate], [NSString displayOfValue:kiloPascals delegate:self.delegate], nil];
+    self.inputs = [NSArray arrayWithObjects:[NSString displayOfValue:poundpersquarefoot], [NSString displayOfValue:poundpersquareinch], [NSString displayOfValue:atmosphere], [NSString displayOfValue:bars], [NSString displayOfValue:inchesOfMercury], [NSString displayOfValue:centimetersOfMercury], [NSString displayOfValue:milimetersOfMercury], [NSString displayOfValue:kilogramspersquaremeter], [NSString displayOfValue:pascals], [NSString displayOfValue:kiloPascals], nil];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;

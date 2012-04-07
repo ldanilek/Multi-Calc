@@ -22,7 +22,7 @@
     NSMutableArray *mutableset = [NSMutableArray array];
     for (NSString *value in self.inputs) {
         if (value.length) {
-            double valueDouble = [value analyzeExpressionDelegate:self.delegate].value;
+            double valueDouble = [value analyzeExpression].value;
             if (valueDouble==NIL_VALUE) {
                 self.outputs=[NSArray arrayWithObjects:@"Invalid", @"Input", @"Try", @"Again", nil];
                 return;

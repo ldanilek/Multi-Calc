@@ -12,10 +12,13 @@
 #import "NSString+ConvenienceString.h"
 #import "NSString+MathematicAnalyzation.h"
 
-#define TOTALPROCESSESCOUNTKEY @"This is a total program Process count key"
-#define TOTALPROGRAMPROCESSES @"This is a notification with a dictionary with TOTALPROCESSCOUNT key"
-#define STARTINGPROCESS @"Notification to say that this program is starting a new process"
-#define NEWPROCESSKEY @"Key for current (new)process"
+//#define GRAPHNOTIFICATION @"Graph a given equation"
+//#define GRAPHEQUATIONKEY @"Key for an equation in a graph notification"
+
+//#define TOTALPROCESSESCOUNTKEY @"This is a total program Process count key"
+//#define TOTALPROGRAMPROCESSES @"This is a notification with a dictionary with TOTALPROCESSCOUNT key"
+//#define STARTINGPROCESS @"Notification to say that this program is starting a new process"
+//#define NEWPROCESSKEY @"Key for current (new)process"
 
 static NumberValue DotProduct(Vector u, Vector v) {
     NumberValue answer =Add(Add(Multiply(u.deltaX,v.deltaX),Multiply(u.deltaY,v.deltaY)),Multiply(u.deltaZ,v.deltaZ));
@@ -53,13 +56,11 @@ typedef enum{
 
 @interface ProgramBrain : NSObject <ProgramBrainProtocol>
 
-@property (weak) id <MathematicAnalyzationDelegate> delegate;
+- (NSArray *)equationsForGraphing;
 - (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait convert:(BOOL)convert;
 
 - (void)vibrate;
 - (void)playSound;
-- (void)totalProcessCount:(int)processes;
-- (void)startingProcess:(int)processNumber;
 + (NumberValue)angleBetweenVector1:(Vector)vector1 andVector:(Vector)vector2;
 + (Vector)sumOfVector1:(Vector)vector1 andVector2:(Vector)vector2;
 + (NumberValue)magnitudeOfVector:(Vector)vector;

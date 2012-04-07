@@ -10,18 +10,11 @@
 #import "Setting.h"
 #import "MultiCalcProtocol.h"
 
-#define FRAMESPERSECOND @"Frames Per Second"
-#define LIFEBACKGROUNDACTIVATED @"Background Present"
-#define LIFEWIDTH @"Life Horizontal Density"
-#define LIFEHEIGHT @"Life Vertical Density"
-#define CONWAYWRAPS @"Wraps Over Edges"
-
 @class SettingsTableViewController;
 
 @interface SettingsTableViewController : UITableViewController <UIPageViewControllerDelegate, UIPageViewControllerDataSource>
 
 @property (nonatomic) int helpView;
-@property (weak) id <MathematicAnalyzationDelegate> delegate;
 - (IBAction)backToMenu:(id)sender;
 + (NSArray *)helpViewControllers;
 @property (nonatomic, strong, readonly) NSArray *viewControllers;

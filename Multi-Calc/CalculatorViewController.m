@@ -122,13 +122,10 @@
 
 @synthesize brain=_brain;
 
-@synthesize delegate=_delegate;
-
 - (CalculatorBrain *)brain{
     if (!_brain)
     {
         _brain = [[CalculatorBrain alloc] init];
-        _brain.delegate=(id <MathematicAnalyzationDelegate>) self.delegate;
     }
     return _brain;
 }
@@ -142,17 +139,17 @@
     NSString *toCalculate = self.expressionTextView.text;
     dispatch_queue_t calculateQueue = dispatch_queue_create("Calculate on Graphing Calculator", NULL);//create queue
     
-    int decimals = [self.delegate valueForSettingTitle:@"Decimal Place Value"];
+    int decimals = [Setting valueForSettingTitle:@"Decimal Place Value"];
     dispatch_async(calculateQueue, ^{
         NumberValue answer = [self.brain computeExpression:toCalculate];//may take a while, send to other queue (allow other interface to work)
         answer.value = Round(answer.value,decimals);
         if (GoodValue(answer)) {
             if (answer.value==42) {
-                [self.delegate playGoodSound];
+                playGoodSound();
             }
         } else {
             //sound
-            [self.delegate playSound];
+            playSound();
         }
         
         dispatch_async(dispatch_get_main_queue(), ^{//update UI in main thread
@@ -198,7 +195,7 @@
 
 - (void)expressionAnswer:(NumberValue)answer {
     [self noBlinkingOrCursor];
-    NSString *answerString=[NSString displayOfValue:answer delegate:self.delegate];
+    NSString *answerString=[NSString displayOfValue:answer];
     NSString *expressionString = self.expressionTextView.text;
     self.expressionsAndAnswers = [self.expressionsAndAnswers arrayByAddingObject:[NSArray arrayWithObjects:expressionString, answerString, nil]];
     [self.expressions reloadData];
@@ -207,7 +204,7 @@
     self.expressionTextView.text=@"";
     self.cursorIndex=0;
     
-    [[NSString stringWithFormat:@"%@→Ans", expressionString] analyzeVariableSetterDelegate:self.delegate];
+    [[NSString stringWithFormat:@"%@→Ans", expressionString] analyzeVariableSetter];
     [self blink];
 }
 
@@ -363,10 +360,6 @@
     [super viewWillAppear:animated];
 }
 
-- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
-    [[[[segue destinationViewController] viewControllers] lastObject] setDelegate:self.delegate];
-}
-
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
     BOOL portrait = (self.interfaceOrientation == UIInterfaceOrientationPortrait)||(self.interfaceOrientation == UIInterfaceOrientationPortraitUpsideDown);
@@ -408,14 +401,15 @@
     return YES;
 }
 
+#define NOTFIRSTTIMEGRAPHER @"Has Started Grapher Up Before"
+
 - (void)viewDidAppear:(BOOL)animated
 {
     [self blink];
-    self.brain.radians = [self.delegate valueForSettingTitle:@"Radians"];
     [super viewDidAppear:animated];
     
-    if (![[NSUserDefaults standardUserDefaults] boolForKey:@"Has Started Grapher Up Before"]) {
-        [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"Has Started Grapher Up Before"];
+    if (![[NSUserDefaults standardUserDefaults] boolForKey:NOTFIRSTTIMEGRAPHER]) {
+        [[NSUserDefaults standardUserDefaults] setBool:YES forKey:NOTFIRSTTIMEGRAPHER];
         [[NSUserDefaults standardUserDefaults] synchronize];
         [self performScroll];
     }

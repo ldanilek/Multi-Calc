@@ -15,8 +15,6 @@
 }
 
 @property (strong) NSArray *password;
-@property (weak) id <VariablesProtocol> delegate;
 @property (strong) NSDictionary *constants;
-//@property (retain) UIFont *font;
 
 @end

@@ -36,18 +36,23 @@
 @synthesize outputTitles=_outputTitles;\
 \
 - (void)loadInputs \{\
-    \cf6 <#input variable#>\cf0  = [[\cf4 self\cf0 .\cf6 inputs\cf0  \cf7 objectAtIndex\cf0 :\cf8 0\cf0 ] \cf9 analyzeExpressionDelegate\cf0 :self.delegate];\
-    \cf6 <#input variable#>\cf0  = [[\cf4 self\cf0 .\cf6 inputs\cf0  \cf7 objectAtIndex\cf0 :\cf8 1\cf0 ] \cf9 analyzeExpressionDelegate\cf0 :self.delegate];\
+    self.\cf6 <#input variable#>\cf0  = [[\cf4 self\cf0 .\cf6 inputs\cf0  \cf7 objectAtIndex\cf0 :\cf8 0\cf0 ] \cf9 analyzeExpressionDelegate\cf0 :self.delegate];\
+    self.\cf6 <#input variable#>\cf0  = [[\cf4 self\cf0 .\cf6 inputs\cf0  \cf7 objectAtIndex\cf0 :\cf8 1\cf0 ] \cf9 analyzeExpressionDelegate\cf0 :self.delegate];\
+\}\
+\
+- (BOOL)inputsGood \{\
+	\cf4 if\cf0  (!GoodValue(<#input#>)||!GoodValue(<#input#>)) \{\
+        self.outputs=[NSArray arrayWithObjects:ErrorMessage];\
+        \cf4 return NO\cf0 ;\
+    \}\
+	return YES;\
 \}\
 \
 - (void)compute\
 \{\
 	[self loadInputs];\
 \
-	\cf4 if\cf0  (!GoodValue(<#input#>)||!GoodValue(<#input#>)) \{\
-        self.outputs=[NSArray arrayWithObjects:ErrorMessage];\
-        \cf4 return\cf0 ;\
-    \}\
+	if (![self inputsGood]) return;\
     //add programming stuff\
     \
     self.outputs=[NSArray arrayWithObjects:[NSString displayForValue:<#value#> delegate:self.delegate], [NSString displayForValue:<#value#> delegate:self.delegate], [NSString displayForValue:<#value#> delegate:self.delegate], nil];\

@@ -7,21 +7,38 @@
 //
 
 #import "GravityBrain.h"
+#import "Equation.h"
 
 @implementation GravityBrain
+
+- (Equation *)equationGraph {
+    double a = self.gravity/-2;
+    double velocityX = cos(angle)*velocity;
+    double velocityY = sin(angle)*velocity;
+    double cX = self.initialX;
+    double cY = self.initialY;
+    Equation *equationForGraph = [[Equation alloc] initWithFunction:[NSString stringWithFormat:@"%g*t+%g",velocityX,cX] variable:@"t"];
+    equationForGraph.type=EquationTypeParametric;
+    equationForGraph.functionYString=[NSString stringWithFormat:@"%g*t^2+%g*t+%g",a,velocityY,cY];
+    return equationForGraph;
+}
+
+- (NSArray *)equationsForGraphing {
+    return [NSArray arrayWithObject:[self equationGraph]];
+}
 
 @synthesize velocity, gravity, initialX, initialY, desiredHeight, desiredDistance, time1, time2, distance1, distance2;
 
 - (void)compute
 {
-    self.velocity = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
-    angle = [[self.inputs objectAtIndex:1] analyzeAngleOutputDefault:NO delegate:self.delegate].value;
-    self.desiredHeight = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate].value;
-    self.desiredDistance = [[self.inputs objectAtIndex:3] analyzeExpressionDelegate:self.delegate].value;
-    desiredTime = [[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate].value;
-    self.initialX = [[self.inputs objectAtIndex:5] analyzePointDelegate:self.delegate].x.value;
-    self.initialY = [[self.inputs objectAtIndex:5] analyzePointDelegate:self.delegate].y.value;
-    self.gravity = [[self.inputs objectAtIndex:6] analyzeExpressionDelegate:self.delegate].value;
+    self.velocity = [[self.inputs objectAtIndex:0] analyzeExpression].value;
+    angle = [[self.inputs objectAtIndex:1] analyzeAngle].value;
+    self.desiredHeight = [[self.inputs objectAtIndex:2] analyzeExpression].value;
+    self.desiredDistance = [[self.inputs objectAtIndex:3] analyzeExpression].value;
+    desiredTime = [[self.inputs objectAtIndex:4] analyzeExpression].value;
+    self.initialX = [[self.inputs objectAtIndex:5] analyzePoint].x.value;
+    self.initialY = [[self.inputs objectAtIndex:5] analyzePoint].y.value;
+    self.gravity = [[self.inputs objectAtIndex:6] analyzeExpression].value;
    
     if ((velocity==NIL_VALUE)||(angle==NIL_VALUE)||(desiredDistance==NIL_VALUE)||(desiredHeight==NIL_VALUE)||(gravity==NIL_VALUE)||(initialX==NIL_VALUE)||(initialY==NIL_VALUE)) {
         self.outputs=[NSArray arrayWithObjects:@"Bad", @"Input", @"Try", @"Again", @"", @"", @"", nil];
@@ -29,14 +46,14 @@
     }
     
     if (!gravity) {//if no gravity input, f/s^2
-        if ([self.delegate valueForSettingTitle:@"Metric"]) {
+        if ([Setting valueForSettingTitle:@"Metric"]) {
             gravity=9.8;
         } else {
             gravity=32;
         }
     }
     if (!angle) {
-        angle=[@"90°" analyzeAngleOutputDefault:NO delegate:self.delegate].value;
+        angle=[@"90°" analyzeAngle].value;
     }
     double velocityX = cos(angle)*velocity;
     double velocityY = sin(angle)*velocity;
@@ -100,7 +117,7 @@
 - (NSArray *)inputs {
     if (!_inputs) {
         NSString *gravityDefault = @"32";
-        if ([self.delegate valueForSettingTitle:@"Metric"]) {
+        if ([Setting valueForSettingTitle:@"Metric"]) {
             gravityDefault=@"9.8";
         }
         _inputs=[NSArray arrayWithObjects:@"", @"90°", @"0", @"", @"", @"(0,0)", gravityDefault, nil];

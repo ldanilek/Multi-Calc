@@ -16,7 +16,6 @@
 @end
 
 @implementation GraphView
-
 @synthesize equations=_equations;
 
 - (void)reloadEquations {
@@ -28,6 +27,13 @@
         _equations=[self.brain graphEquations];
     }
     return _equations;
+}
+
+- (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polarCoordinate {
+    Cartesian cartesian;
+    cartesian.x=cos(polarCoordinate.theta)*polarCoordinate.r;
+    cartesian.y=sin(polarCoordinate.theta)*polarCoordinate.r;
+    return cartesian;
 }
 
 @synthesize xMin=_xMin;//in graph units
@@ -104,6 +110,16 @@
         [self recalcDrawingValues];
         [self setNeedsDisplay];
     }
+}
+
+- (id)initWithFrame:(CGRect)frame {
+    self=[super initWithFrame:frame];
+    if (self) {
+        _scale=.543212345;
+        _graphOrigin=CGPointMake(self.bounds.size.width/2, self.bounds.size.height/2);
+        [self recalcDrawingValues];
+    }
+    return self;
 }
 
 - (id)initWithCoder:(NSCoder *)aDecoder {
@@ -347,7 +363,7 @@
     Polar initialPolarCoordinate;
     initialPolarCoordinate.r=previousR;
     initialPolarCoordinate.theta=_thetaMin;
-    Cartesian initialCartesian = [_brain cartesianCoordinateFromPolarCoordinate:initialPolarCoordinate];
+    Cartesian initialCartesian = [self cartesianCoordinateFromPolarCoordinate:initialPolarCoordinate];
     CGContextMoveToPoint(context, [self xInBoundsFromGraphX:initialCartesian.x], [self yInBoundsFromGraphY:initialCartesian.y]);
     CGPoint previousPoint = CGPointMake([self xInBoundsFromGraphX:initialCartesian.x], [self yInBoundsFromGraphY:initialCartesian.y]);
     CGRect myBounds = self.bounds;
@@ -356,7 +372,7 @@
         Polar polarCoordinate;
         polarCoordinate.r=r;
         polarCoordinate.theta=theta;
-        Cartesian cartesian = [_brain cartesianCoordinateFromPolarCoordinate:polarCoordinate];
+        Cartesian cartesian = [self cartesianCoordinateFromPolarCoordinate:polarCoordinate];
         CGPoint point = CGPointMake([self xInBoundsFromGraphX:cartesian.x], [self yInBoundsFromGraphY:cartesian.y]);
         BOOL badRadius = (r==NIL_VALUE)||(previousR==NIL_VALUE);
         BOOL notInBounds = !CGRectContainsPoint(myBounds, point)&&!CGRectContainsPoint(myBounds, previousPoint);
@@ -455,7 +471,8 @@
 - (void)drawRect:(CGRect)rect
 {
     if (_scale==.543212345||!_scale) {
-        _scale=[self.brain.delegate valueForSettingTitle:@"Scale"];
+        if ([self.brain respondsToSelector:@selector(graphScale)]) _scale=[(NSNumber *)[(id)self.brain graphScale] doubleValue];
+        else _scale=5;
         [self recalcDrawingValues];
     }
     CGContextRef context = UIGraphicsGetCurrentContext();

@@ -8,17 +8,17 @@
 
 #import "VariablesTableViewController.h"
 #import "ConstantsTableViewController.h"
-
+#import "Variables.h"
 
 @implementation VariablesTableViewController
 
 - (void)editVariableController:(EditVariablesController *)evc changedVariable:(NSString *)variable toVariable:(NSString *)newVariable andValue:(NumberValue)value toValue:(NumberValue)newValue
 {
-    [self.delegate deleteVariable:variable];
-    [self.delegate setVariable:newVariable toValue:newValue];
+    [Variables deleteVariable:variable];
+    [self.class setVariable:newVariable toValue:newValue];
     NSMutableDictionary *mutable = [[NSMutableDictionary alloc] initWithDictionary:self.variableDictionary];
     [mutable removeObjectForKey:variable];
-    [mutable setObject:[NSString displayOfValue:newValue delegate:self.delegate] forKey:newVariable];
+    [mutable setObject:[NSString displayOfValue:newValue] forKey:newVariable];
     self.variableDictionary=[[NSDictionary alloc] initWithDictionary:mutable];
     [self.tableView reloadData];
     [self dismissModalViewControllerAnimated:YES];
@@ -31,52 +31,18 @@
     return self;
 }
 
-- (id)initWithStyle:(UITableViewStyle)style
-{
-    self = [super initWithStyle:style];
-    if (self) {
-        // Custom initialization
-    }
-    return self;
-}
-
-
-- (void)didReceiveMemoryWarning
-{
-    // Releases the view if it doesn't have a superview.
-    [super didReceiveMemoryWarning];
-    
-    // Release any cached data, images, etc that aren't in use.
-}
-
 #pragma mark - View lifecycle
 
-- (IBAction)constantViewControllerAdd {
-    ConstantsTableViewController *constantvc = [[ConstantsTableViewController alloc] init];
-    constantvc.delegate = (id <VariablesProtocol>)self;
-    constantvc.password=[self.delegate password];
-    constantvc.constants = [self.delegate constants];
-    //constantvc.font=[self.tableView cellForRowAtIndexPath:[NSIndexPath indexPathForRow:1 inSection:1]].textLabel.font;
-    UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:constantvc];
-    [self presentModalViewController:navcon animated:YES];
-}
-
 - (IBAction)backToMenu:(id)sender {
-    [self.delegate dismissModalViewControllerAnimated:YES];
-}
-
-- (void)viewDidLoad
-{
-    [super viewDidLoad];
+    [[self presentingViewController] dismissModalViewControllerAnimated:YES];
 }
 
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
 {
     if ([segue.identifier isEqualToString:@"Constants"]) {
         ConstantsTableViewController *constants = segue.destinationViewController;
-        constants.delegate = (id <VariablesProtocol>)self;
-        constants.password=[self.delegate password];
-        constants.constants = [self.delegate constants];
+        constants.password=[Variables password];
+        constants.constants = [Variables constants];
         [constants.tableView reloadData];
     } else if ([segue.identifier equals:@"New Variable"]) {
         EditVariablesController *editVC = segue.destinationViewController;
@@ -88,9 +54,7 @@
         editVC.delegate = self;
         NSIndexPath *indexPath = [self.tableView indexPathForCell:sender];
         editVC.oldVariable=[[self variablesOrdered] objectAtIndex:indexPath.row];
-        editVC.oldValue=[[self.variableDictionary objectForKey:editVC.oldVariable] analyzeExpressionDelegate:self.delegate];
-    } else if ([segue.identifier equals:@"Settings"]) {
-        [[[segue.destinationViewController viewControllers] lastObject] setDelegate:self.delegate];
+        editVC.oldValue=[[self.variableDictionary objectForKey:editVC.oldVariable] analyzeExpression];
     }
 }
 
@@ -103,40 +67,7 @@
     [self.navigationController pushViewController:editVC animated:YES];
 }
 
-@synthesize variableDictionary;
-
-- (void)dealloc
-{/*
-    [variableDictionary release];
-    [super dealloc];*/
-}
-
-- (void)viewDidUnload
-{
-    [super viewDidUnload];
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
-}
-
-- (void)viewWillAppear:(BOOL)animated
-{
-    [super viewWillAppear:animated];
-}
-
-- (void)viewDidAppear:(BOOL)animated
-{
-    [super viewDidAppear:animated];
-}
-
-- (void)viewWillDisappear:(BOOL)animated
-{
-    [super viewWillDisappear:animated];
-}
-
-- (void)viewDidDisappear:(BOOL)animated
-{
-    [super viewDidDisappear:animated];
-}
+@synthesize variableDictionary=_variableDictionary;
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
 {
@@ -201,14 +132,12 @@
     return YES;
 }
 
-@synthesize delegate;
-
 // Override to support editing the table view.
 - (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath
 {
     if (editingStyle == UITableViewCellEditingStyleDelete) {
         NSString *toDelete = [[self variablesOrdered] objectAtIndex:indexPath.row];
-        [self.delegate deleteVariable:toDelete];
+        [Variables deleteVariable:toDelete];
         NSMutableDictionary *mutableVariables = [[NSMutableDictionary alloc] initWithDictionary:self.variableDictionary];
         [mutableVariables removeObjectForKey:toDelete];
         NSDictionary *newVariables = [[NSDictionary alloc] initWithDictionary:mutableVariables];

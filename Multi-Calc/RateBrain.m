@@ -14,9 +14,9 @@
 
 - (void)compute
 {
-    self.distance = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate];
-    self.time = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
-    self.rate = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate];
+    self.distance = [[self.inputs objectAtIndex:0] analyzeExpression];
+    self.time = [[self.inputs objectAtIndex:1] analyzeExpression];
+    self.rate = [[self.inputs objectAtIndex:2] analyzeExpression];
     if ((!GoodValue(distance))||(!GoodValue(time))||(!GoodValue(rate))) {
         self.outputs=[NSArray arrayWithObjects:@"Bad", @"Input", @"Retry", nil];
         return;
@@ -32,7 +32,7 @@
         time=Divide(distance,rate);
     }
     
-    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.distance delegate:self.delegate], [NSString displayOfValue:self.time delegate:self.delegate], [NSString displayOfValue:self.rate delegate:self.delegate], nil];
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.distance], [NSString displayOfValue:self.time], [NSString displayOfValue:self.rate], nil];
 }
 
 - (BOOL)onlyOneInput {

@@ -19,8 +19,8 @@
 @synthesize outputTitles=_outputTitles;
 
 - (void)loadInputs {
-    self.constant = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate];
-    self.exponent = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate].value;
+    self.constant = [[self.inputs objectAtIndex:0] analyzeExpression];
+    self.exponent = [[self.inputs objectAtIndex:1] analyzeExpression].value;
 }
 
 + (NumberValue)r:(double)r cis:(double)theta {
@@ -49,7 +49,7 @@
     double seedAngle=constantAngle/self.exponent;
     double angle=seedAngle;
     for (int n=0; n<self.exponent; n++) {
-        self.roots=[self.roots arrayByAddingObject:[NSString displayOfValue:[self.class r:radius cis:angle] delegate:self.delegate]];
+        self.roots=[self.roots arrayByAddingObject:[NSString displayOfValue:[self.class r:radius cis:angle]]];
         angle+=angleToProgress;
     }
     

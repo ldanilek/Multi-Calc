@@ -17,6 +17,4 @@
 
 @interface VariablePickerTableViewController : UIViewController
 
-- (void)setDelegate:(id)delegate;
-
 @end

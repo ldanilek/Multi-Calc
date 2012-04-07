@@ -17,8 +17,8 @@
         return tofactorial*factorial(tofactorial-1);
     };
     combo = [[self.inputs objectAtIndex:2] hasPrefix:@"c"];
-    n = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate];
-    r = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
+    n = [[self.inputs objectAtIndex:0] analyzeExpression];
+    r = [[self.inputs objectAtIndex:1] analyzeExpression];
     NumberValue k = Subtract(n,r);
 	if ((!GoodValue(n))||(!GoodValue(r))) {
         self.outputs=[NSArray arrayWithObject:@"0"];
@@ -52,7 +52,7 @@
         }
     }
     
-    self.outputs=[NSArray arrayWithObject:[NSString displayOfValue:answer delegate:self.delegate]];
+    self.outputs=[NSArray arrayWithObject:[NSString displayOfValue:answer]];
 }
 
 @synthesize inputTitles=_inputTitles;

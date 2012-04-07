@@ -33,9 +33,9 @@
 
 - (void)compute
 {
-    self.a = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate];
-    self.b = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
-    self.c = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate];
+    self.a = [[self.inputs objectAtIndex:0] analyzeExpression];
+    self.b = [[self.inputs objectAtIndex:1] analyzeExpression];
+    self.c = [[self.inputs objectAtIndex:2] analyzeExpression];
     if ((!GoodValue(a))||(!GoodValue(b))||(!GoodValue(c))) {
         self.outputs=[NSArray arrayWithObjects:@"Invalid", @"Inputs", @"Check", @"Again", @"Retry", nil];
         return;
@@ -62,7 +62,7 @@
         self.h=value(0);
     }
     
-    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.x1 delegate:self.delegate], [NSString displayOfValue:self.x2 delegate:self.delegate], [NSString stringWithFormat:@"(%@, %@)", [NSString displayOfValue:self.h delegate:self.delegate], [NSString displayOfValue:self.k delegate:self.delegate]], [NSString displayOfValue:underSQRT delegate:self.delegate], nil];
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.x1], [NSString displayOfValue:self.x2], [NSString stringWithFormat:@"(%@, %@)", [NSString displayOfValue:self.h], [NSString displayOfValue:self.k]], [NSString displayOfValue:underSQRT], nil];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;

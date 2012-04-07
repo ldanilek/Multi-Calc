@@ -11,13 +11,12 @@
 #import "CalculatorBrain.h"
 #import "Equation.h"
 
-@interface GraphView : UIView {
+@interface GraphView : UIView { 
     float _conversionFactorGraphUnitsXPerBoundUnit;
     float _conversionFactorBoundUnitsPerGraphUnitX;
     float _conversionFactorBoundUnitsPerGraphUnitY;
     float _conversionFactorGraphUnitsYPerBoundUnit;
     CGPoint pointToScaleAround;
-    
     //for zooming
     //float distanceX;
     //float distanceY;
@@ -45,6 +44,6 @@
 @property double thetaMax;
 @property double thetaStep;
 
-@property (strong) CalculatorBrain *brain;
+@property (strong) id brain;
 
 @end

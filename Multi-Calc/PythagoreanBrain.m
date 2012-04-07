@@ -36,9 +36,9 @@
 
 - (void)compute
 {
-    self.a = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate];
-    self.b = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
-    self.c = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate];
+    self.a = [[self.inputs objectAtIndex:0] analyzeExpression];
+    self.b = [[self.inputs objectAtIndex:1] analyzeExpression];
+    self.c = [[self.inputs objectAtIndex:2] analyzeExpression];
     if ((!GoodValue(a))||(!GoodValue(b))||(!GoodValue(c))) {
         self.outputs=[NSArray arrayWithObjects:@"Bad", @"Input", @"Retry", nil];
         return;
@@ -52,7 +52,7 @@
     if (!self.a.value){
         self.a = value(sqrt(Subtract(Multiply(c,c),Multiply(b,b)).value));
     }
-    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.a delegate:self.delegate], [NSString displayOfValue:self.b delegate:self.delegate], [NSString displayOfValue:self.c delegate:self.delegate], nil];
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.a], [NSString displayOfValue:self.b], [NSString displayOfValue:self.c], nil];
 }
 
 @synthesize inputTitles=_inputTitles;

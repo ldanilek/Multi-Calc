@@ -10,7 +10,7 @@
 #import "MultiCalcProtocol.h"
 #import "GraphView.h"
 
-@interface GraphViewController : UIViewController <GrapherProtocol>
+@interface GraphViewController : UIViewController
 @property (weak, nonatomic) IBOutlet GraphView *graphView;
 - (IBAction)backToMenu:(id)sender;
 - (IBAction)refresh:(id)sender;

@@ -19,6 +19,7 @@
 
 @interface CalculatorBrain : NSObject 
 
+- (NSNumber *)graphScale;
 - (void)storeEquation:(Equation *)equation;
 - (void)removeEquation:(Equation *)equation;
 - (NSArray *)equations;//equations
@@ -30,8 +31,6 @@
 - (NSArray *)functionsForParametric:(Equation *)equation;
 - (Function)functionForEquation:(NSString *)equation variable:(NSString *)variable;
 - (Function)functionForEquation:(Equation *)equation;
-@property BOOL radians;
-@property (weak, nonatomic) id <MathematicAnalyzationDelegate> delegate;
 @property NumberValue operand;
 - (NumberValue)computeExpression:(NSString *)expression;
 @property int nestedParenthesis;

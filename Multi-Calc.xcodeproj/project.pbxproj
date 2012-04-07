@@ -14,6 +14,7 @@
 		9B06B18B1515036F00C59726 /* GraphViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B06B18A1515036F00C59726 /* GraphViewController.m */; };
 		9B06B18E1515042F00C59726 /* EquationsTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B06B18D1515042F00C59726 /* EquationsTableViewController.m */; };
 		9B06B191151506DD00C59726 /* Equation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B06B190151506DD00C59726 /* Equation.m */; };
+		9B0AC03B152D06EE00A6EB7E /* ConicBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B0AC03A152D06EE00A6EB7E /* ConicBrain.m */; };
 		9B0D94D51506D92300E423C5 /* ProgramFormula.css in Resources */ = {isa = PBXBuildFile; fileRef = 9B0D94D41506D92300E423C5 /* ProgramFormula.css */; };
 		9B44A9CC14D09FC600FFBE6A /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */; };
 		9B44A9CF14D09FE100FFBE6A /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B44A9CE14D09FE100FFBE6A /* CoreData.framework */; };
@@ -146,6 +147,7 @@
 		9BE2315114F9D658007B0465 /* NSString+MathematicAnalyzation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BE2315014F9D658007B0465 /* NSString+MathematicAnalyzation.m */; };
 		9BEF974914EB1CD300360B71 /* PlaneBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BEF974814EB1CD300360B71 /* PlaneBrain.m */; };
 		9BF7680A14F69D1100BBE242 /* SecondGrapherIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BF7680914F69D1000BBE242 /* SecondGrapherIcon.png */; };
+		9BFAA6C41530ECAB00DB57F6 /* Variables.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BFAA6C31530ECAB00DB57F6 /* Variables.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -170,6 +172,8 @@
 		9B06B18D1515042F00C59726 /* EquationsTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = EquationsTableViewController.m; sourceTree = "<group>"; };
 		9B06B18F151506DD00C59726 /* Equation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Equation.h; sourceTree = "<group>"; };
 		9B06B190151506DD00C59726 /* Equation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Equation.m; sourceTree = "<group>"; };
+		9B0AC039152D06EE00A6EB7E /* ConicBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ConicBrain.h; sourceTree = "<group>"; };
+		9B0AC03A152D06EE00A6EB7E /* ConicBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ConicBrain.m; sourceTree = "<group>"; };
 		9B0D94D41506D92300E423C5 /* ProgramFormula.css */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.css; path = ProgramFormula.css; sourceTree = "<group>"; };
 		9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
 		9B44A9CE14D09FE100FFBE6A /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
@@ -370,6 +374,8 @@
 		9BEF974714EB1CD300360B71 /* PlaneBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PlaneBrain.h; sourceTree = "<group>"; };
 		9BEF974814EB1CD300360B71 /* PlaneBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PlaneBrain.m; sourceTree = "<group>"; };
 		9BF7680914F69D1000BBE242 /* SecondGrapherIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondGrapherIcon.png; sourceTree = "<group>"; };
+		9BFAA6C21530ECAB00DB57F6 /* Variables.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Variables.h; sourceTree = "<group>"; };
+		9BFAA6C31530ECAB00DB57F6 /* Variables.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Variables.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -407,6 +413,8 @@
 				9B7035BD14CFE05C000D5F41 /* EditVariablesController.m */,
 				9B70363E14CFE0FD000D5F41 /* VariablesTableViewController.h */,
 				9B70363F14CFE0FD000D5F41 /* VariablesTableViewController.m */,
+				9BFAA6C21530ECAB00DB57F6 /* Variables.h */,
+				9BFAA6C31530ECAB00DB57F6 /* Variables.m */,
 			);
 			name = Variables;
 			sourceTree = "<group>";
@@ -502,6 +510,8 @@
 			children = (
 				9B7035B414CFE05B000D5F41 /* CosinesBrain.h */,
 				9B7035B514CFE05B000D5F41 /* CosinesBrain.m */,
+				9B0AC039152D06EE00A6EB7E /* ConicBrain.h */,
+				9B0AC03A152D06EE00A6EB7E /* ConicBrain.m */,
 				9BAF761214D8FF5A00AFD82D /* VectorBrain.h */,
 				9BAF761314D8FF5A00AFD82D /* VectorBrain.m */,
 				9BEF974714EB1CD300360B71 /* PlaneBrain.h */,
@@ -992,6 +1002,8 @@
 				9BD3C58515169FAF00FB603C /* EquationEditViewController.m in Sources */,
 				9BD3C5881516A2EA00FB603C /* EditEquationSettingViewController.m in Sources */,
 				9BAA1B9F151AB9F700AAB58E /* TableViewController.m in Sources */,
+				9B0AC03B152D06EE00A6EB7E /* ConicBrain.m in Sources */,
+				9BFAA6C41530ECAB00DB57F6 /* Variables.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1056,8 +1068,8 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
 				CLANG_ENABLE_OBJC_ARC = YES;
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COPY_PHASE_STRIP = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
@@ -1085,8 +1097,8 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
 				CLANG_ENABLE_OBJC_ARC = YES;
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COPY_PHASE_STRIP = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
@@ -1106,8 +1118,8 @@
 		9B70358214CFDE20000D5F41 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Multi-Calc/Multi-Calc-Prefix.pch";
 				INFOPLIST_FILE = "Multi-Calc/Multi-Calc-Info.plist";
@@ -1123,8 +1135,8 @@
 		9B70358314CFDE20000D5F41 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "iPhone Distribution";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Multi-Calc/Multi-Calc-Prefix.pch";
 				INFOPLIST_FILE = "Multi-Calc/Multi-Calc-Info.plist";

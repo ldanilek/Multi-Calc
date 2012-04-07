@@ -50,31 +50,19 @@
     [super viewDidDisappear:animated];
 }
 
-
-- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
-{
-    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
-    self.modalTransitionStyle=UIModalTransitionStyleFlipHorizontal;
-    return self;
-}
-
 @synthesize spinner;
 
 @synthesize delegate=_delegate;
 
 @synthesize display;
 
-- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
-    [[[segue.destinationViewController viewControllers] lastObject] setDelegate:self.delegate];
-}
-
 - (IBAction)modePressed:(UIButton *)sender
 {
     NSString *mode = sender.titleLabel.text;
     if ([mode isEqualToString:@"Menu"]) {
-        [self.delegate dismissModalViewControllerAnimated:YES];
-    } else if ([mode isEqual:@"Ans"]) {
-        [self addToDisplayCharacter:@"Ans"];
+        [[self presentingViewController] dismissModalViewControllerAnimated:YES];
+    } else {
+        [self addToDisplayCharacter:mode];
     }
 }
 
@@ -119,7 +107,7 @@
 
 - (void)displayAnswer:(NumberValue)answer
 {
-    NSString *answerString = [NSString displayOfValue:answer delegate:self.brain.computeDelegate];
+    NSString *answerString = [NSString displayOfValue:answer];
     self.display2.text = answerString;
 }
 
@@ -150,7 +138,6 @@
 - (ScientificBrain *)brain{
     if (!_brain) {
         _brain = [[ScientificBrain alloc] init];
-        _brain.computeDelegate=self.delegate;
     }
     return _brain;
 }
@@ -217,7 +204,7 @@
                 hasNotChanged = [mayBeChanged isEqualToString:toCalculate];
                 if (hasNotChanged) {//if user hasn't changed equation
                     [self displayAnswer:answer];
-                    [[NSString stringWithFormat:@"%@→Ans", [NSString replacementForValue:answer delegate:self.delegate]] analyzeVariableSetterDelegate:self.delegate];
+                    [[NSString stringWithFormat:@"%@→Ans", [NSString replacementForValue:answer]] analyzeVariableSetter];
                 }
                 [spinner stopAnimating];//stop spinning
             });

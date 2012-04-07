@@ -21,8 +21,6 @@
 @synthesize field=_field;
 @synthesize label=_label;
 
-@synthesize calculateDelegate;
-
 - (void)viewDidLoad
 {
     self.field.text = [NSString stringWithFormat:@"%g", self.changing];
@@ -32,7 +30,7 @@
 }
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
-    double value = [self.field.text analyzeExpressionDelegate:self.calculateDelegate].value;
+    double value = [self.field.text analyzeExpression].value;
     [textField resignFirstResponder];
     [self.delegate returnedWithValue:value forIndexPath:self.edittingIndexPath];
     return YES;

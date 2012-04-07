@@ -34,11 +34,11 @@
 
 - (void)compute
 {
-    self.x1 = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
-    self.x2 = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate].value;
-    self.x3 = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate].value;
-    self.x4 = [[self.inputs objectAtIndex:3] analyzeExpressionDelegate:self.delegate].value;
-    ThreeD point = [[self.inputs objectAtIndex:4] analyzePointDelegate:self.delegate];
+    self.x1 = [[self.inputs objectAtIndex:0] analyzeExpression].value;
+    self.x2 = [[self.inputs objectAtIndex:1] analyzeExpression].value;
+    self.x3 = [[self.inputs objectAtIndex:2] analyzeExpression].value;
+    self.x4 = [[self.inputs objectAtIndex:3] analyzeExpression].value;
+    ThreeD point = [[self.inputs objectAtIndex:4] analyzePoint];
     self.h = point.x.value;
     self.k = point.y.value;
     if ((x1==NIL_VALUE)||(x2==NIL_VALUE)||(x3==NIL_VALUE)||(x4==NIL_VALUE)||(h==NIL_VALUE)||(k==NIL_VALUE)) {

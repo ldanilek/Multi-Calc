@@ -12,12 +12,12 @@
 
 - (void)compute
 {
-    gram = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
-    ounce = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate].value;
-    pound = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate].value;
-    kilogram = [[self.inputs objectAtIndex:3] analyzeExpressionDelegate:self.delegate].value;
-    ton = [[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate].value;
-    metricTon = [[self.inputs objectAtIndex:5] analyzeExpressionDelegate:self.delegate].value;
+    gram = [[self.inputs objectAtIndex:0] analyzeExpression].value;
+    ounce = [[self.inputs objectAtIndex:1] analyzeExpression].value;
+    pound = [[self.inputs objectAtIndex:2] analyzeExpression].value;
+    kilogram = [[self.inputs objectAtIndex:3] analyzeExpression].value;
+    ton = [[self.inputs objectAtIndex:4] analyzeExpression].value;
+    metricTon = [[self.inputs objectAtIndex:5] analyzeExpression].value;
     
 	if ((gram==NIL_VALUE)||(ounce==NIL_VALUE)||(pound==NIL_VALUE)||(kilogram==NIL_VALUE)||(ton==NIL_VALUE)||(metricTon==NIL_VALUE)) {
         self.outputs=[NSArray arrayWithObjects:@"Bad", @"Input", @"", @"", @"", @"", nil];

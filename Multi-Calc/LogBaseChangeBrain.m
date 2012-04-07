@@ -32,8 +32,8 @@
 
 - (void)compute
 {
-    self.b = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate];
-    self.y = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
+    self.b = [[self.inputs objectAtIndex:0] analyzeExpression];
+    self.y = [[self.inputs objectAtIndex:1] analyzeExpression];
     if ((!GoodValue(b))||(!GoodValue(y))) {
         self.outputs=[NSArray arrayWithObjects:@"Bad Input", nil];
         return;
@@ -41,7 +41,7 @@
     
     self.x = value(log(y.value)/log(b.value));
     
-    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.x delegate:self.delegate], nil];
+    self.outputs=[NSArray arrayWithObject:[NSString displayOfValue:self.x]];
 }
 @synthesize inputTitles=_inputTitles;
 @synthesize outputTitles=_outputTitles;

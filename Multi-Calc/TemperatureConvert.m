@@ -34,10 +34,10 @@
 
 - (void)compute
 {
-    self.fahrenheit = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate];
-    self.celsius = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate];
-    self.kelvin = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate];
-    rankine = [[self.inputs objectAtIndex:3] analyzeExpressionDelegate:self.delegate];
+    self.fahrenheit = [[self.inputs objectAtIndex:0] analyzeExpression];
+    self.celsius = [[self.inputs objectAtIndex:1] analyzeExpression];
+    self.kelvin = [[self.inputs objectAtIndex:2] analyzeExpression];
+    rankine = [[self.inputs objectAtIndex:3] analyzeExpression];
     //add programming stuff
     if (_fahrenheit.error!=BlankInput) {//if not blank
         _celsius.value=((_fahrenheit.value-32)/(1.8));
@@ -71,7 +71,7 @@
     if (_kelvin.value<0) {
         self.outputs=[NSArray arrayWithObjects:@"Negative", @"Density", @"Retry", @"Please", nil];
     }
-    self.inputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.fahrenheit delegate:self.delegate], [NSString displayOfValue:self.celsius delegate:self.delegate], [NSString displayOfValue:self.kelvin delegate:self.delegate], [NSString displayOfValue:rankine delegate:self.delegate], nil];
+    self.inputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.fahrenheit], [NSString displayOfValue:self.celsius], [NSString displayOfValue:self.kelvin], [NSString displayOfValue:rankine], nil];
 }
 
 @synthesize onlyOneInput;

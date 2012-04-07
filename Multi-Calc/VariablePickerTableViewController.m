@@ -8,6 +8,7 @@
 
 #import "VariablePickerTableViewController.h"
 #import "MultiCalcProtocol.h"
+#import "Variables.h"
 
 @interface VariablePickerTableViewController ()
 
@@ -25,27 +26,20 @@
 @synthesize constants=_constants;
 @synthesize variablesTableView;
 @synthesize constantsTableView;
-
-
-- (void)setDelegate:(id<MathematicAnalyzationDelegate, VariablesDelegateProtocol>)delegate
-{
-    self.variables=[delegate variables];
-    self.constants=[delegate constants];
-}
-
-- (void)didReceiveMemoryWarning
-{
-    // Releases the view if it doesn't have a superview.
-    [super didReceiveMemoryWarning];
-    
-    // Release any cached data, images, etc that aren't in use.
-}
-
 #pragma mark - View lifecycle
 
-- (void)viewDidLoad
-{
-    [super viewDidLoad];
+- (NSDictionary *)variables {
+    if (!_variables) {
+        _variables=[Variables variables];
+    }
+    return _variables;
+}
+
+- (NSDictionary *)constants {
+    if (!_constants) {
+        _constants=[Variables constants];
+    }
+    return _constants;
 }
 
 - (void)viewDidUnload
@@ -53,26 +47,6 @@
     [self setVariablesTableView:nil];
     [self setConstantsTableView:nil];
     [super viewDidUnload];
-}
-
-- (void)viewWillAppear:(BOOL)animated
-{
-    [super viewWillAppear:animated];
-}
-
-- (void)viewDidAppear:(BOOL)animated
-{
-    [super viewDidAppear:animated];
-}
-
-- (void)viewWillDisappear:(BOOL)animated
-{
-    [super viewWillDisappear:animated];
-}
-
-- (void)viewDidDisappear:(BOOL)animated
-{
-    [super viewDidDisappear:animated];
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation

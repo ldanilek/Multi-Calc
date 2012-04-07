@@ -8,6 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import "MultiCalcProtocol.h"
+#import "Setting.h"
 #import "NSString+ConvenienceString.h"
 
 #define ANALYZEINPUTTOTAL @"notification name analyze input total"
@@ -20,20 +21,18 @@
 @interface NSString (MathematicAnalyzation)
 
 - (NSString *)pad;
-- (Vector)analyzeVectorDelegate:(id <MathematicAnalyzationDelegate>)delegate;
-//- (double)analyzeFunctionRadians:(BOOL)radians;
-//- (double)maybeAnalyzeFunctionRadians:(BOOL)radians;
-- (NumberValue)analyzeAngleOutputDefault:(BOOL)outputShouldBeDefault delegate:(id <MathematicAnalyzationDelegate>)delegate;
+- (Vector)analyzeVector;
+- (NumberValue)analyzeAngle;
 - (BOOL)containsLetters;
 - (BOOL)justDouble;
 - (BOOL)letterBeforeIsntOperation:(NSString *)string;
 - (BOOL)isOperation;
-+ (NSString *)displayOfValue:(NumberValue)value delegate:(id <MathematicAnalyzationDelegate>)delegate;
-+ (NSString *)displayOfVector:(Vector)vector delegate:(id<MathematicAnalyzationDelegate>)delegate;
-+ (NSString *)replacementForValue:(NumberValue)number delegate:(id <MathematicAnalyzationDelegate>)delegate;
-- (ThreeD)analyzePointDelegate:(id <MathematicAnalyzationDelegate>)delegate;
-- (NumberValue)analyzeExpressionDelegate:(id <MathematicAnalyzationDelegate>)delegate;
-//- (double)analyzeFunctionWithVariable:(NSString *)variable ofValue:(double)value radians:(BOOL)radians;
-- (NumberValue)analyzeVariableSetterDelegate:(id<MathematicAnalyzationDelegate>)delegate;
++ (NSString *)displayOfCoordinate:(ThreeD)coordinate;
++ (NSString *)displayOfValue:(NumberValue)value;
++ (NSString *)displayOfVector:(Vector)vector;
++ (NSString *)replacementForValue:(NumberValue)number;
+- (ThreeD)analyzePoint;
+- (NumberValue)analyzeExpression;
+- (NumberValue)analyzeVariableSetter;
 
 @end

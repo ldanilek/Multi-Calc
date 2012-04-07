@@ -20,7 +20,6 @@
 @property (nonatomic, weak) IBOutlet UITextField *field;
 @property (nonatomic, weak) IBOutlet UILabel *label;
 @property (assign) id <EditSettingViewDelegateProtocol> delegate;
-@property (weak) id <MathematicAnalyzationDelegate> calculateDelegate;
 @property double changing;
 @property NSString *settingTitle;
 @property (retain) NSIndexPath *edittingIndexPath;

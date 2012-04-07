@@ -9,6 +9,7 @@
 #import "CalculatorBrain.h"
 #import "Equation.h"
 #import "NSArray+Convenience.h"
+#import "Setting.h"
 
 @interface CalculatorBrain ()
 
@@ -16,17 +17,14 @@
 
 @implementation CalculatorBrain
 
-@synthesize radians=_radians;
-@synthesize delegate=_delegate;
+- (NSNumber *)graphScale {
+    return [NSNumber numberWithDouble:[Setting valueForSettingTitle:@"Scale"]];
+}
 
 @synthesize operand;
 @synthesize nestedParenthesis;
 
 - (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polarCoordinate {
-    BOOL degrees = !_radians;
-    if (degrees) {
-        polarCoordinate.theta*=(M_PI/180);
-    }
     Cartesian cartesian;
     cartesian.x=cos(polarCoordinate.theta)*polarCoordinate.r;
     cartesian.y=sin(polarCoordinate.theta)*polarCoordinate.r;
@@ -138,13 +136,8 @@
         expression = [@"(" stringByAppendingString:expression];
         nestedParenthesis++;
     }
-    self.operand = [expression analyzeExpressionDelegate:self.delegate];
+    self.operand = [expression analyzeExpression];
     return operand;
-}
-
-- (void)setDelegate:(id<MathematicAnalyzationDelegate>)delegate {
-    self.radians=[delegate valueForSettingTitle:@"Radians"];
-    _delegate=delegate;
 }
 
 - (id)init

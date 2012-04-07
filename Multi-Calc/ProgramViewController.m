@@ -7,6 +7,7 @@
 //
 
 #import "ProgramViewController.h"
+#import "GraphViewController.h"
 
 @interface ProgramViewController() <UIAlertViewDelegate, UITextFieldDelegate>
 
@@ -17,10 +18,33 @@
 @end
 
 @implementation ProgramViewController
+
+@synthesize programBrain=_programBrain;
 @synthesize progressBar;
+
+- (NSArray *)graphEquations {
+    return [self.programBrain equationsForGraphing];
+}
+
+- (IBAction)graphEquation {
+    if ([self graphEquations]) {
+        GraphViewController *graphViewController = [[GraphViewController alloc] init];
+        graphViewController.title=self.title;
+        [self.navigationController pushViewController:graphViewController animated:YES];
+    }
+}
+
+- (void)setProgramBrain:(ProgramBrain *)programBrain {
+    _programBrain=programBrain;
+}
 
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
+    if ([self graphEquations]) {
+        self.leftBarButtonItem.target=self;
+        self.leftBarButtonItem.action=@selector(graphEquation);
+        self.leftBarButtonItem.title=@"Graph";
+    }
     [self resetFrames];
     [self.scrollView flashScrollIndicators];
 }
@@ -129,14 +153,13 @@
     return final;
 }
 
-@synthesize calculationDelegate = _calculationDelegate;
+@synthesize leftBarButtonItem;
 
 - (void)modifyQuikCalc:(ProgramQuikCalc *)calc
 {
     calc.view.backgroundColor=[UIColor colorWithRed:0 green:0 blue:0 alpha:.6];
     calc.outputsAndInputsToUse=[self.programBrain quikComputingValues];
     calc.nameOfProgram=self.programBrain.name;
-    calc.calculateDelegate = self.programBrain.delegate;
 }
 
 - (IBAction)quikCalc:(id)sender
@@ -165,7 +188,7 @@
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
     if (buttonIndex!=[alertView cancelButtonIndex]) {
-        [[alertView.message deleteSubstring:@"?"] analyzeVariableSetterDelegate:self.calculationDelegate];
+        [[alertView.message deleteSubstring:@"?"] analyzeVariableSetter];
     }
 }
 
@@ -490,8 +513,6 @@
 @synthesize outputs=_outputs;
 @synthesize outputTitles=_outputTitles;
 
-@synthesize programBrain;
-
 - (void)theKeyboardAppeared:(NSNotification *)notification
 {
     self.keyboardOnScreen=YES;
@@ -512,7 +533,7 @@
     [scrollView scrollRectToVisible:[[self.outputs objectAtIndex:0] frame] animated:YES];
 }
 
-- (id)initWithProgramName:(NSString *)programName delegate:(id <DurationConvertDelegateProtocol, MathematicAnalyzationDelegate>)delegate
+- (id)initWithProgramName:(NSString *)programName
 {
     self = [super init];
     if (self){
@@ -569,9 +590,9 @@
             self.programBrain = [[PolygonAreaBrain alloc] init];
         } else if ([programName isEqualToString:@"Plane"]) {
             self.programBrain = [[PlaneBrain alloc] init];
+        } else if ([programName isEqualToString:@"Conics"]) {
+            self.programBrain = [[ConicBrain alloc] init];
         }//!brains are released when dealloc
-        self.calculationDelegate=delegate;
-        self.programBrain.delegate = self.calculationDelegate;
         
         //notifications
         [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(theKeyboardAppeared:) name:UIKeyboardDidShowNotification object:self.view.window];
@@ -588,7 +609,7 @@
 - (void)setUpInputsAndOutputs
 {
     shouldCalculate= YES;
-    onlyInputs=[self.programBrain.inputs isEqual:self.programBrain.outputs]&&[programBrain onlyOneInput];
+    onlyInputs=[self.programBrain.inputs isEqual:self.programBrain.outputs]&&[self.programBrain onlyOneInput];
     //inputs
     [self loadInputs];
     [self loadOutputTitles];
@@ -689,7 +710,6 @@
 {
     [self setUpInputsAndOutputs];
     [self setScrollViewSize];
-    self.programBrain.delegate =self.calculationDelegate;
     [self setFormulaText:self.programBrain.formula];
     self.title = self.programBrain.name;
     [super viewDidLoad];
@@ -699,10 +719,7 @@
 
 - (void)viewWillAppear:(BOOL)animated
 {
-    id list = [[self.navigationController viewControllers] objectAtIndex:0];
     [self allComputingDone];
-    self.programBrain.delegate=(id <MathematicAnalyzationDelegate>)[list delegate];
-    //self.programBrain.delegate=(id <ProgramBrainDelegateProtocol>)[list delegate];
     self.keyboardOnScreen=NO;
     [self resetFrames];
     if (self.navigationController.navigationBar.barStyle==UIBarStyleDefault) {
@@ -720,7 +737,7 @@
     if (self.convert) {
         shouldAutoUpdate=YES;
     } else {
-        shouldAutoUpdate = [self.programBrain.delegate valueForSettingTitle:settingName];
+        shouldAutoUpdate = [Setting valueForSettingTitle:settingName];
     }
     
     if (!onlyInputs){
@@ -753,6 +770,8 @@
 {
     [self releaseStuff];
     [self setProgressBar:nil];
+    leftBarButtonItem = nil;
+    [self setLeftBarButtonItem:nil];
     [super viewDidUnload];
 }
 

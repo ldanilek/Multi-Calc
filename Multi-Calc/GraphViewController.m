@@ -147,35 +147,37 @@
     [self.graphView addGestureRecognizer:pinchgesture];
 }
 
-@synthesize delegate=_delegate;
-
 - (IBAction)backToMenu:(id)sender {
     [[self presentingViewController] dismissModalViewControllerAnimated:YES];
 }
 
 - (void)setGraphSettings {
-    self.graphView.tStep= [self.delegate valueForSettingTitle:@"T Increment"];
-    self.graphView.tMin = [self.delegate valueForSettingTitle:@"T Min"];
-    self.graphView.tMax = [self.delegate valueForSettingTitle:@"T Max"];
-    self.graphView.thetaStep= [self.delegate valueForSettingTitle:@"θ Increment"];
-    self.graphView.thetaMin = [self.delegate valueForSettingTitle:@"Min θ"];
-    self.graphView.thetaMax = [self.delegate valueForSettingTitle:@"Max θ"];
-}
-
-- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
-    [[[segue.destinationViewController viewControllers] lastObject] setDelegate:self.delegate];
+    self.graphView.tStep= [Setting valueForSettingTitle:@"T Increment"];
+    self.graphView.tMin = [Setting valueForSettingTitle:@"T Min"];
+    self.graphView.tMax = [Setting valueForSettingTitle:@"T Max"];
+    self.graphView.thetaStep= [Setting valueForSettingTitle:@"θ Increment"];
+    self.graphView.thetaMin = [Setting valueForSettingTitle:@"Min θ"];
+    self.graphView.thetaMax = [Setting valueForSettingTitle:@"Max θ"];
 }
 
 - (void)viewDidLoad
 {
     //[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(totalFunctionProcesses:) name:COMPUTEFUNCTIONTOTALPROGRESS object:self.brain];
     //[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(startingFunctionProcess:) name:COMPUTEFUNCTIONSTARTPROCESS object:self.brain];
+    if (!self.graphView) {
+        GraphView *graphView = [[GraphView alloc] initWithFrame:self.view.frame];
+        self.graphView=graphView;
+        self.graphView.autoresizingMask=UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight;
+        graphView.backgroundColor=[UIColor whiteColor];
+        [self.view addSubview:graphView];
+        self.graphView.brain=[[[self navigationController] viewControllers] objectAtIndex:1];
+    } else {
+        CalculatorBrain *brain = [[CalculatorBrain alloc] init];
+        self.graphView.brain=brain;
+    }
     [self setUpGestures];
-    CalculatorBrain *brain = [[CalculatorBrain alloc] init];
-    brain.delegate=self.delegate;
-    self.graphView.brain=brain;
     [self setGraphSettings];
-    self.graphView.scale=[self.delegate valueForSettingTitle:@"Scale"];
+    self.graphView.scale=[Setting valueForSettingTitle:@"Scale"];
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
 }
@@ -203,6 +205,9 @@
 }
 
 - (void)viewWillAppear:(BOOL)animated {
+    if (!self.tabBarController) {
+        self.graphView.frame=self.view.frame;
+    }
     [self.graphView reloadEquations];
     [self.graphView setNeedsDisplay];
     [super viewWillAppear:YES];

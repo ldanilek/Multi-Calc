@@ -14,8 +14,6 @@
 @synthesize basic=_basic;
 @synthesize conversions=_conversions;
 @synthesize programList=_programList;
-@synthesize delegate;
-
 
 - (NSArray *)programList{
     if (!_programList){
@@ -26,7 +24,7 @@
                 self.programList = [[NSArray alloc] initWithObjects:@"Pythagorean Theorem", @"Quadratic Formula", @"Distance Formula", @"Common Factors", @"Random Number", @"System of Two Equations", @"Work / Rate", @"Permutation/Combination", nil];
             }
         } else {//advanced
-            self.programList = [[NSArray alloc] initWithObjects:@"Solve Triangle", @"Gravity", @"Polygon Area",/*@"Code",*/ @"Logarithmic Base Change", @"Function Roots", @"Set Analyze", @"System of Three Equations", @"Function from Roots", @"Plane", @"Vectors", nil];
+            self.programList = [[NSArray alloc] initWithObjects:@"Solve Triangle", @"Gravity", @"Polygon Area",/*@"Code",*/ @"Logarithmic Base Change", @"Function Roots", @"Set Analyze", @"System of Three Equations", @"Function from Roots", @"Plane", @"Vectors", @"Conics", nil];
         }
     }
     return _programList;
@@ -65,7 +63,7 @@
 
 - (void)viewDidLoad
 {
-    UIBarButtonItem *menuButton = [[UIBarButtonItem alloc] initWithTitle:@"Menu" style:UIBarButtonItemStyleBordered target:self.delegate action:@selector(dismissModalViewControllerAnimated:)];
+    UIBarButtonItem *menuButton = [[UIBarButtonItem alloc] initWithTitle:@"Menu" style:UIBarButtonItemStyleBordered target:[self presentingViewController] action:@selector(dismissModalViewControllerAnimated:)];
     self.navigationItem.leftBarButtonItem = menuButton;
     //[menuButton release];
     
@@ -195,7 +193,6 @@
 {
 }
 
-
 /*
 // Override to support conditional rearranging of the table view.
 - (BOOL)tableView:(UITableView *)tableView canMoveRowAtIndexPath:(NSIndexPath *)indexPath
@@ -204,54 +201,15 @@
     return YES;
 }
 */
-/*
-#define TUTORIALDONE @"ProgramListTutorialDone"
-
-- (UIView *)tutorialView
-{
-    UIView *tutorialView = nil;
-    
-    if (![[NSUserDefaults standardUserDefaults] valueForKey:TUTORIALDONE]) {
-        
-        CGRect rect = self.view.bounds;
-        rect.origin.x+=10;
-        rect.origin.y+=10;
-        rect.size.width-=20;
-        rect.size.height-=20;
-        tutorialView = [[UIView alloc] initWithFrame:rect];
-        rect.origin.x+=5;
-        rect.origin.y+=5;
-        rect.size.width-=10;
-        rect.size.height-=10;
-        
-        UITextView *textView = [[UITextView alloc] initWithFrame:rect];
-        textView.text = @"This is the menu. It is organized with generic calculators on top, organised by complexity, and specialized programs below, also organized by complexity. Tap to access a calculator.";
-        tutorialView.backgroundColor = [UIColor colorWithWhite:1 alpha:.4];
-        
-        [tutorialView addSubview:textView];
-        
-    }
-    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:TUTORIALDONE];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-    
-    return tutorialView;
-}*/
-
-- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
-    if ([segue.identifier equals:@"Settings"]) {
-        [[[segue.destinationViewController viewControllers] lastObject] setDelegate:self.delegate];
-    }
-}
 
 #pragma mark - Table view delegate
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
     NSString *programName = [self.programList objectAtIndex:indexPath.row];
-    ProgramViewController *pvc = [[ProgramViewController alloc] initWithProgramName:programName delegate:(id <MathematicAnalyzationDelegate, DurationConvertDelegateProtocol>)self.delegate];
+    ProgramViewController *pvc = [[ProgramViewController alloc] initWithProgramName:programName];
     pvc.basic = self.basic;
     pvc.convert=self.conversions;
-    pvc.calculationDelegate=(id <MathematicAnalyzationDelegate, DurationConvertDelegateProtocol>)self.delegate;
     [self.navigationController pushViewController:pvc animated:YES];
 }
 

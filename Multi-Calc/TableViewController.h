@@ -10,7 +10,7 @@
 #import "MultiCalcProtocol.h"
 #import "CalculatorBrain.h"
 
-@interface TableViewController : UIViewController <GrapherProtocol>
+@interface TableViewController : UIViewController
 
 - (IBAction)menu:(id)sender;
 - (IBAction)refresh:(id)sender;

@@ -11,6 +11,7 @@
 
 @interface NSString (ConvenienceString)
 
+- (NSString *)deleteLastCharacter;
 - (NSString *)cutOffToWidth:(float)width withFont:(UIFont *)font;
 + (NSString *)aDouble:(double)number;
 + (NSArray *)numbersAndAlphabetValues;

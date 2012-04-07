@@ -5,7 +5,7 @@
 //  Created by Lee Danilek on 8/27/11.
 //  Copyright 2011 __MyCompanyName__. All rights reserved.
 //
-
+#import "Variables.h"
 #import "TimeConvert.h"
 
 @implementation TimeConvert
@@ -30,7 +30,7 @@
 
 - (NSArray *)passCode
 {
-    NSArray *full = [(id <DurationConvertDelegateProtocol>)self.delegate password];
+    NSArray *full = [Variables password];
     NSArray *onePlus = [NSArray array];
     for (int n=0; n<full.count; n++) {
         onePlus = [onePlus arrayByAddingObject:[NSNumber numberWithInt:[[full objectAtIndex:n] intValue]+1]];
@@ -40,7 +40,7 @@
 
 - (NSString *)passcodeString 
 {
-    return [NSString stringWithFormat:@"\n\n\n\n\n\nYou Passcode is %@.", [[self passCode] componentsJoinedByString:@", "]];
+    return [NSString stringWithFormat:@"<br /><br /><br /><br /><br />You Passcode is %@.", [[self passCode] componentsJoinedByString:@", "]];
 }
 
 - (NSString *)formula
@@ -55,13 +55,13 @@
 
 - (void)compute
 {
-    self.second = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
-    self.minute = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate].value;
-    self.hour = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate].value;
-    self.day = [[self.inputs objectAtIndex:3] analyzeExpressionDelegate:self.delegate].value;
-    self.week = [[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate].value;
-    self.month = [[self.inputs objectAtIndex:5] analyzeExpressionDelegate:self.delegate].value;
-    self.year = [[self.inputs objectAtIndex:6] analyzeExpressionDelegate:self.delegate].value;
+    self.second = [[self.inputs objectAtIndex:0] analyzeExpression].value;
+    self.minute = [[self.inputs objectAtIndex:1] analyzeExpression].value;
+    self.hour = [[self.inputs objectAtIndex:2] analyzeExpression].value;
+    self.day = [[self.inputs objectAtIndex:3] analyzeExpression].value;
+    self.week = [[self.inputs objectAtIndex:4] analyzeExpression].value;
+    self.month = [[self.inputs objectAtIndex:5] analyzeExpression].value;
+    self.year = [[self.inputs objectAtIndex:6] analyzeExpression].value;
     
     if ((second==NIL_VALUE)||(minute==NIL_VALUE)||(hour==NIL_VALUE)||(day==NIL_VALUE)||(week==NIL_VALUE)||(month==NIL_VALUE)||(year==NIL_VALUE)) {
         self.outputs=[NSArray arrayWithObject:@"Invalid"];

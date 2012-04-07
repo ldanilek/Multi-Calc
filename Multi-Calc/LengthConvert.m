@@ -38,14 +38,14 @@
 
 - (void)compute
 {
-    self.centimeter = [[self.inputs objectAtIndex:0] analyzeExpressionDelegate:self.delegate].value;
-    self.inch = [[self.inputs objectAtIndex:1] analyzeExpressionDelegate:self.delegate].value;
-    self.foot = [[self.inputs objectAtIndex:2] analyzeExpressionDelegate:self.delegate].value;
-    self.yard = [[self.inputs objectAtIndex:3] analyzeExpressionDelegate:self.delegate].value;
-    self.meter =[[self.inputs objectAtIndex:4] analyzeExpressionDelegate:self.delegate].value;
-    self.kilometer = [[self.inputs objectAtIndex:5] analyzeExpressionDelegate:self.delegate].value;
-    self.nauticalMile = [[self.inputs objectAtIndex:6] analyzeExpressionDelegate:self.delegate].value;
-    self.mile = [[self.inputs objectAtIndex:7] analyzeExpressionDelegate:self.delegate].value;
+    self.centimeter = [[self.inputs objectAtIndex:0] analyzeExpression].value;
+    self.inch = [[self.inputs objectAtIndex:1] analyzeExpression].value;
+    self.foot = [[self.inputs objectAtIndex:2] analyzeExpression].value;
+    self.yard = [[self.inputs objectAtIndex:3] analyzeExpression].value;
+    self.meter =[[self.inputs objectAtIndex:4] analyzeExpression].value;
+    self.kilometer = [[self.inputs objectAtIndex:5] analyzeExpression].value;
+    self.nauticalMile = [[self.inputs objectAtIndex:6] analyzeExpression].value;
+    self.mile = [[self.inputs objectAtIndex:7] analyzeExpression].value;
     
     if ((centimeter==NIL_VALUE)||(inch==NIL_VALUE)||(foot==NIL_VALUE)||(yard==NIL_VALUE)||(meter==NIL_VALUE)||(kilometer==NIL_VALUE)||(nauticalMile==NIL_VALUE)||(mile==NIL_VALUE)) {
         self.outputs=[NSArray arrayWithObject:@"Invalid"];

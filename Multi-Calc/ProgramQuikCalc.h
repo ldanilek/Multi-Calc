@@ -14,7 +14,6 @@
 @property (strong, nonatomic) IBOutlet UITextField *calculateExpression;
 @property (strong, nonatomic) IBOutlet UILabel *answerLabel;
 @property (strong, nonatomic) IBOutlet UIView *tapSensitiveView;
-@property (weak) id <MathematicAnalyzationDelegate> calculateDelegate;
 
 @property (strong, nonatomic) NSString *nameOfProgram;
 

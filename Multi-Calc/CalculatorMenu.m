@@ -5,10 +5,11 @@
 //  Created by Lee Danilek on 8/23/11.
 //  Copyright 2011 __MyCompanyName__. All rights reserved.
 //
-#import <AudioToolbox/AudioToolbox.h>
+
 #import "CalculatorMenu.h"
 #import "ProgramList.h"
 #import "SettingsTableViewController.h"
+#import "Variables.h"
 
 #import "Setting.h"
 
@@ -35,7 +36,7 @@
 @synthesize histeresisExcited=_histeresisExcited;
 
 - (double)sensitivity {
-    double user=[self valueForSettingTitle:@"Shake Sensitivity"];//0-10
+    double user=[Setting valueForSettingTitle:@"Shake Sensitivity"];//0-10
     if (user>10) {
         user=10;
     } else if (user<0) {
@@ -77,33 +78,28 @@
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
     if ([segue.identifier isEqualToString:@"Basic Calculator from Menu"]) {
         BasicViewController *basicViewController = segue.destinationViewController;
-        basicViewController.delegate = (id <BasicCalculatorDelegateProtocol>)self;
         self.currentViewController=basicViewController;
     } else if ([segue.identifier isEqualToString:@"Graphing Calculator"]) {
         UITabBarController *grapherTabBar = segue.destinationViewController;
-        for (UIViewController <GrapherProtocol> *viewController in grapherTabBar.viewControllers) {
-            viewController.delegate = (UIViewController <CalculatorViewControllerDelegateProtocol, MathematicAnalyzationDelegate> *)self;
+        for (UIViewController *viewController in grapherTabBar.viewControllers) {
             self.currentViewController=viewController;
         }
     } else if ([segue.identifier isEqualToString:@"Scientific Calculator"]) {
         ScientificCalcController *scientific = segue.destinationViewController;
-        scientific.delegate = (id<MenuProtocol, MathematicAnalyzationDelegate>)self;
         self.currentViewController=scientific;
     } else if ([segue.identifier isEqualToString:@"Variables"]) {
         UINavigationController *nav = segue.destinationViewController;
         VariablesTableViewController *variables = [[nav viewControllers]objectAtIndex:0];
         if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
-            [self setStarterVariables];
+            [Variables setStarterVariables];
         }
-        variables.variableDictionary=[self variables];
-        variables.delegate=(id <WorksWithVariables>)self;
+        variables.variableDictionary=[Variables variables];
         self.currentViewController=variables;
     } else if ([segue.identifier isEqualToString:@"Convert"]) {
         UINavigationController *nav = segue.destinationViewController;
         nav.navigationBar.barStyle = UIBarStyleBlackTranslucent;
         ProgramList *list = [[nav viewControllers] lastObject];
         self.currentViewController=list;
-        list.delegate = (id <MenuProtocol>)self;
         list.basic=YES;
         list.conversions=YES;
     } else if ([segue.identifier isEqualToString:@"Advanced"]) {
@@ -111,7 +107,6 @@
         ProgramList *list = [[navcon viewControllers] lastObject];
         navcon.navigationBar.barStyle = UIBarStyleBlackTranslucent;
         self.currentViewController=list;
-        list.delegate = (id <MenuProtocol>)self;
         list.basic=NO;
         list.conversions=NO;
     } else if ([segue.identifier isEqualToString:@"BasicProgram"]) {
@@ -119,13 +114,10 @@
         ProgramList *list = [[navcon viewControllers] lastObject];
         navcon.navigationBar.barStyle=UIBarStyleDefault;
         self.currentViewController=list;
-        list.delegate = (id <MenuProtocol>)self;
         list.basic = YES;
         list.conversions=NO;
     } else if ([segue.identifier isEqualToString:@"Settings"]) {
-        UINavigationController *navigation = segue.destinationViewController;
-        SettingsTableViewController *settings = [[navigation viewControllers] lastObject];
-        settings.delegate = (CalculatorMenu <MathematicAnalyzationDelegate> *)self;
+        
     } else {
         NSLog(@"Segue Identifier Unrecognized %@", segue.identifier);
     }
@@ -450,18 +442,6 @@
     [self addPicture:@"HelpIcon.png" highlighted:@"SecondHelpIcon.png"toButton:_settingsHelpButton];
     [self labelWithTitle:@"Settings/Help" button:_settingsHelpButton];
 }
-
-- (void)showVariableEditor
-{
-    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
-        [self setStarterVariables];
-    }
-    VariablesTableViewController *vtvc = [[VariablesTableViewController alloc] initWithVariables:[self variables]];
-    vtvc.delegate=(CalculatorMenu <WorksWithVariables> *) self;
-    UINavigationController *variableNavCon = [[UINavigationController alloc] initWithRootViewController:vtvc];
-    [self presentModalViewController:variableNavCon animated:YES];
-}
-
 #pragma mark - Life
 
 @synthesize conwayLifeView = _conwayLifeView;
@@ -541,12 +521,12 @@
 - (void)backgroundViewAdd {
     self.timesSwiped=0;
     UIPanGestureRecognizer *panGesture=[[UIPanGestureRecognizer alloc] initWithTarget:self action:@selector(lifePan:)];
-    if ([self valueForSettingTitle:LIFEBACKGROUNDACTIVATED]) {
-        ConwayDrawView *myLifeView=[[ConwayDrawView alloc] initWithFrame:self.view.bounds width:[self valueForSettingTitle:LIFEWIDTH] height:[self valueForSettingTitle:LIFEHEIGHT] framesPerSecond:[self valueForSettingTitle:FRAMESPERSECOND]];//3:4 good ratio
+    if ([Setting valueForSettingTitle:LIFEBACKGROUNDACTIVATED]) {
+        ConwayDrawView *myLifeView=[[ConwayDrawView alloc] initWithFrame:self.view.bounds width:[Setting valueForSettingTitle:LIFEWIDTH] height:[Setting valueForSettingTitle:LIFEHEIGHT] framesPerSecond:[Setting valueForSettingTitle:FRAMESPERSECOND]];//3:4 good ratio
         [myLifeView addGestureRecognizer:panGesture];
         myLifeView.liveColor=[UIColor blackColor];
         myLifeView.backgroundColor=[UIColor colorWithRed:0 green:0 blue:.5 alpha:1];
-        myLifeView.wraps=[self valueForSettingTitle:CONWAYWRAPS];
+        myLifeView.wraps=[Setting valueForSettingTitle:CONWAYWRAPS];
         UITapGestureRecognizer *reLoadGesture = [[UITapGestureRecognizer alloc] initWithTarget:myLifeView action:@selector(reLoadLife:)];
         reLoadGesture.numberOfTapsRequired=2;
         reLoadGesture.numberOfTouchesRequired=2;//double tap twice
@@ -569,192 +549,6 @@
         myInt/=uselessRandom;
     }
 }
-#pragma mark - System Direct
-
-- (void)vibrate
-{
-    AudioServicesPlaySystemSound (kSystemSoundID_Vibrate);
-}
-
-- (void)playSound
-{
-    SystemSoundID alertSound;
-    NSString *soundFilePath = [[NSBundle mainBundle] pathForResource:@"Basso" ofType:@"aiff"];
-    NSURL *soundFileURL = [NSURL URLWithString:soundFilePath];  
-    AudioServicesCreateSystemSoundID ((__bridge CFURLRef)soundFileURL, &alertSound);
-    AudioServicesPlayAlertSound(alertSound);
-    AudioServicesDisposeSystemSoundID(alertSound);
-}
-
-- (void)playGoodSound
-{
-    SystemSoundID alertSound;
-    NSString *soundFilePath = [[NSBundle mainBundle] pathForResource:@"Blow" ofType:@"aiff"];
-    NSURL *soundFileURL = [NSURL URLWithString:soundFilePath];  
-    AudioServicesCreateSystemSoundID ((__bridge CFURLRef)soundFileURL, &alertSound);
-    AudioServicesPlayAlertSound(alertSound);
-    AudioServicesDisposeSystemSoundID(alertSound);
-}
-
-#pragma mark - Variables, Constants, Secrets
-
-@synthesize variables=_variables;
-
-- (void)setStarterVariables {
-    NumberValue theta=value(42);
-    theta.unit=Degree;
-    NSDictionary *starter = [NSDictionary dictionaryWithObjectsAndKeys:[NSString displayOfValue:value(.35) delegate:self], @"tax", [NSString displayOfValue:value(.15) delegate:self], @"tip", [NSString displayOfValue:value(42) delegate:self], @"X", [NSString displayOfValue:value(42) delegate:self], @"Ans", [NSString displayOfValue:theta delegate:self], THETA, nil];
-    [[NSUserDefaults standardUserDefaults] setObject:starter forKey:@"Variables"];
-}
-
-- (NSDictionary *)variables{
-    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
-        [self setStarterVariables];
-    }
-    return [[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"];
-}
-
-- (NSDictionary *)constants{
-    double(^scientificnotation)(double, int) = ^(double P, int E) {
-        return P*pow(10, E);
-    };
-    NSMutableDictionary *contants = [[NSMutableDictionary alloc] init];
-    [contants setValue:[NSNumber numberWithDouble:M_PI] forKey:@"pi"];
-    [contants setValue:[NSNumber numberWithDouble:M_E] forKey:@"e"];
-    [contants setValue:[NSNumber numberWithDouble:(6.023*pow(10, 23))] forKey:@"Avagadro"];
-    [contants setValue:[NSNumber numberWithDouble:4.184] forKey:@"specific"];
-    [contants setValue:[NSNumber numberWithDouble:334] forKey:@"fusion"];
-    [contants setValue:[NSNumber numberWithDouble:2260] forKey:@"vapor"];
-    [contants setValue:[NSNumber numberWithDouble:1.618033988749894848204586834365638117720309] forKey:@"phi"];
-    [contants setValue:[NSNumber numberWithDouble:12] forKey:@"dozen"];
-    [contants setValue:[NSNumber numberWithDouble:144] forKey:@"gross"];
-    [contants setValue:[NSNumber numberWithDouble:6.626*pow(10, -34)] forKey:@"Planck"];
-    [contants setValue:[NSNumber numberWithDouble:299792458] forKey:@"light"];
-    [contants setValue:[NSNumber numberWithDouble:scientificnotation(6.67,-11)] forKey:@"gravity"];
-    [contants setValue:[NSNumber numberWithDouble:8.314] forKey:@"gas"];
-    [contants setValue:[NSNumber numberWithDouble:scientificnotation(1.38,-23)] forKey:@"boltzmann"];
-    [contants setValue:[NSNumber numberWithDouble:scientificnotation(1.6,-19)] forKey:@"electroncharge"];
-    return [contants copy];
-}
-
-- (NSDictionary *)hiddenConstants{//non-useful, just fun
-    NSMutableDictionary *contants = [[NSMutableDictionary alloc] init];
-    [contants setValue:[NSNumber numberWithDouble:42] forKey:@"apple"];//hee hee
-    [contants setValue:[NSNumber numberWithDouble:911] forKey:@"HELP"];
-    [contants setValue:[NSNumber numberWithDouble:5] forKey:@"Riven"];
-    [contants setValue:[NSNumber numberWithDouble:3] forKey:@"charm"];
-    [contants setValue:[NSNumber numberWithDouble:(pow(10, 100))] forKey:@"googol"];
-    [contants setValue:[NSNumber numberWithDouble:112358] forKey:@"Fibonacci"];
-    [contants setValue:[NSNumber numberWithDouble:NIL_VALUE] forKey:@"calculator"];
-    [contants setValue:[NSNumber numberWithDouble:13] forKey:@"bakersdozen"];
-    [contants setValue:[NSNumber numberWithDouble:7] forKey:@"magic"];
-    
-    return [contants copy];
-}
-
-- (void)setPassword
-{
-    int (^randomBetween)(int, int) = ^(int lower, int higher) {
-        int range = higher-lower+1;
-        int randomNumber = 0;
-        if (range>0) {
-            randomNumber = rand()%range+lower;
-        } else {
-            randomNumber = lower;
-        }
-        return randomNumber;
-    };
-    int first = randomBetween(0, [[self constants] count]-1);
-    int second = randomBetween(0, [[self constants] count]-1);
-    while (second==first) {
-        second=randomBetween(0,[[self constants] count]-1);
-    }
-    NSArray *password = [NSArray arrayWithObjects:[NSNumber numberWithInt:first], [NSNumber numberWithInt:second], nil];
-    [[NSUserDefaults standardUserDefaults] setObject:password forKey:@"Password"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-}
-
-- (NSArray *)password
-{
-    if (![[NSUserDefaults standardUserDefaults] objectForKey:@"Password"]) {
-        [self setPassword];
-        [[NSUserDefaults standardUserDefaults] synchronize];
-    }
-    return [[NSUserDefaults standardUserDefaults] objectForKey:@"Password"];
-}
-
-- (NumberValue)variable:(NSString *)variable
-{
-    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
-        [self setStarterVariables];
-    }
-    return [[[[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"] objectForKey:variable] analyzeExpressionDelegate:self];
-}
-
-- (void)setVariable:(NSString *)variable toValue:(NumberValue)newMemoryValue
-{
-    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
-        [self setStarterVariables];
-    }
-    NSDictionary *variablesDictionaryBeforeUpdate = [[NSDictionary alloc] initWithDictionary:[self variables]];
-    NSMutableDictionary *changingVariables = [[NSMutableDictionary alloc] initWithDictionary:variablesDictionaryBeforeUpdate];
-    [changingVariables setObject:[NSString displayOfValue:newMemoryValue delegate:(id <MathematicAnalyzationDelegate>)self] forKey:variable];
-    NSDictionary *variablesDictionary = [[NSDictionary alloc] initWithDictionary:changingVariables];
-    [[NSUserDefaults standardUserDefaults] setObject:variablesDictionary forKey:@"Variables"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-}
-
-- (void)deleteVariable:(NSString *)variable
-{
-    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
-        [self setStarterVariables];
-    }
-    NSDictionary *variablesDictionaryBeforeUpdate = [[NSDictionary alloc] initWithDictionary:[self variables]];
-    NSMutableDictionary *changingVariables = [[NSMutableDictionary alloc] initWithDictionary:variablesDictionaryBeforeUpdate];
-    [changingVariables removeObjectForKey:variable];
-    NSDictionary *variablesDictionary = [[NSDictionary alloc] initWithDictionary:changingVariables];
-    [[NSUserDefaults standardUserDefaults] setObject:variablesDictionary forKey:@"Variables"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-}
-
-#define PROBABILITY_RESET 20
-#define MIN_RANDOM_VARIABLE -100
-#define MAX_RANDOM_VARIABLE 100
-#define PROBABILITY_RANDOM_VARIABLES 70
-
-- (void)messUpVariables
-{
-    int (^randomBetween)(int, int) = ^(int lower, int higher) {
-        int range = higher-lower+1;
-        int randomNumber = 0;
-        if (range>0) {
-            randomNumber = rand()%range+lower;
-        } else {
-            randomNumber = lower;
-        }
-        return randomNumber;
-    };
-    int firstrandom = randomBetween(0,100);
-    if (firstrandom<PROBABILITY_RESET) {
-        [self setStarterVariables];
-    } else {
-        for (NSString *variable in self.variables) {
-            int random = randomBetween(0,100);
-            if (random>50) {
-                [self deleteVariable:variable];
-            } else {
-                [self setVariable:variable toValue:value(randomBetween(MIN_RANDOM_VARIABLE,MAX_RANDOM_VARIABLE))];
-            }
-        }
-    }
-    if (firstrandom<PROBABILITY_RANDOM_VARIABLES) {
-        for (int n=0; n<randomBetween(5,60); n++) {
-            [self setVariable:[NSString randomString] toValue:value(randomBetween(MIN_RANDOM_VARIABLE,MAX_RANDOM_VARIABLE))];
-        }
-    }
-}
-
-#pragma mark Communication
 
 #pragma mark - View lifecycle
 
@@ -780,7 +574,7 @@
     if (![[NSUserDefaults standardUserDefaults] boolForKey:NEW_APP]) {
         [[NSUserDefaults standardUserDefaults] setBool:YES forKey:NEW_APP];
         [[NSUserDefaults standardUserDefaults] synchronize];
-        [self setStarterVariables];
+        [Variables setStarterVariables];
     }
     [self setUp];
     [super viewDidLoad];
@@ -845,7 +639,7 @@
 
 - (void)viewWillAppear:(BOOL)animated
 {
-    if ([self valueForSettingTitle:@"Shake for Settings"]){
+    if ([Setting valueForSettingTitle:@"Shake for Settings"]){
         [UIAccelerometer sharedAccelerometer].delegate = self;
     }
     self.currentViewController=self;
@@ -857,207 +651,6 @@
     [self.conwayLifeView stop];
     [[UIDevice currentDevice] endGeneratingDeviceOrientationNotifications];
     [super viewWillDisappear:animated];
-}
-
-
-#pragma mark - Settings
-
-- (Setting *)settingFromArray:(NSArray *)array
-{
-    Setting *setting = [[Setting alloc] init];
-    setting.name=[array objectAtIndex:0];
-    setting.type=YesNO;
-    if ([[array objectAtIndex:1] intValue]) setting.type=Number;
-    setting.value=[[array objectAtIndex:2] doubleValue];
-    return setting;
-}
-
-- (NSArray *)arrayFromSetting:(Setting *)setting
-{
-    NSArray *array = [[NSArray alloc] init];
-    array =[array arrayByAddingObject:setting.name];
-    EdittingType type = setting.type;
-    NSNumber *typeNumber = nil;
-    switch (type) {
-        case YesNO:
-            typeNumber = [NSNumber numberWithInt:0];
-            break;
-            
-        case Number:
-            typeNumber = [NSNumber numberWithInt:1];
-            break;
-            
-        default:
-            break;
-    }
-    array = [array arrayByAddingObject:typeNumber];
-    double valueDouble = setting.value;
-    NSNumber *value = [NSNumber numberWithDouble:valueDouble];
-    array = [array arrayByAddingObject:value];
-    return array;
-}
-
-- (Setting *)resetSettingForTitle:(NSString *)title
-{
-    Setting *setting = [[Setting alloc] init];
-    setting.name=title;
-    if ([title isEqualToString:@"Radians"]) {
-        setting.value=YES;
-        setting.type=YesNO;
-    } else if ([title isEqualToString:@"Metric"]) {
-        setting.value=YES;
-        setting.type=YesNO;
-    } else if ([title isEqualToString:@"Variables Enabled"]) {
-        setting.value=YES;
-        setting.type=YesNO;
-    } else if ([title isEqualToString:@"Constants Enabled"]) {
-        setting.value=YES;
-        setting.type=YesNO;
-    } else if ([title isEqualToString:@"Secrets Enabled"]) {
-        setting.value=YES;
-        setting.type=YesNO;
-    } else if ([title isEqualToString:@"Table Increment"]) {
-        setting.value=1;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"Table Minimum"]) {
-        setting.value=-10;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"Table Maximum"]) {
-        setting.value=10;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"Basic Auto-Calculate"]) {
-        setting.value=NO;
-        setting.type=YesNO;
-    } else if ([title isEqualToString:@"Advanced Auto-Calculate"]) {
-        setting.value=NO;
-        setting.type=YesNO;
-    } else if ([title isEqualToString:@"Round Decimal Place"]) {
-        setting.value=2;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"Decimal Place Value"]) {
-        setting.value=5;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"T Min"]) {
-        setting.value=-20;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"T Max"]) {
-        setting.value=20;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"T Increment"]) {
-        setting.value=.01;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"Min θ"]) {
-        setting.value=0;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"Max θ"]) {
-        setting.value=M_PI*4;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"θ Increment"]) {
-        setting.value=.01;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"Scale"]) {
-        setting.value=.5;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"Y Scale"]) {
-        setting.value=1;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"Shake for Settings"]) {
-        setting.value=YES;
-        setting.type=YesNO;
-    } else if ([title isEqualToString:@"Shake Sensitivity"]) {
-        setting.value=5;
-        setting.type=Number;
-    } else if ([title isEqualToString:FRAMESPERSECOND]) {
-        setting.value=10;
-        setting.type=Number;
-    } else if ([title isEqualToString:LIFEBACKGROUNDACTIVATED]) {
-        setting.value=1;
-        setting.type=YesNO;
-    } else if ([title isEqualToString:LIFEWIDTH]) {
-        setting.value=60;
-        setting.type=Number;
-    } else if ([title isEqualToString:LIFEHEIGHT]) {
-        setting.value=80;
-        setting.type=Number;
-    } else if ([title isEqualToString:CONWAYWRAPS]) {
-        setting.value=1;
-        setting.type=YesNO;
-    } else {
-        abort();
-    }
-    [[NSUserDefaults standardUserDefaults] setObject:[self arrayFromSetting:setting] forKey:title];
-    return setting;
-}
-
-+ (NSArray *)settingTitles
-{
-    return [NSArray arrayWithObjects:@"Radians", @"Metric", @"Constants Enabled", @"Variables Enabled", @"Secrets Enabled", @"Table Increment", @"Table Maximum", @"Table Minimum", @"Basic Auto-Calculate", @"Advanced Auto-Calculate", @"Round Decimal Place", @"Decimal Place Value", @"T Min", @"T Max", @"T Increment", @"Axes", @"Min θ", @"Max θ", @"θ Increment",  @"Scale", @"Shake for Settings", nil];
-}
-
-- (Setting *)settingForTitle:(NSString *)title
-{
-    NSArray *settingArray = [[NSUserDefaults standardUserDefaults] objectForKey:title];
-    if (!settingArray) {
-        return [self resetSettingForTitle:title];
-    }
-    return [self settingFromArray:settingArray];
-}
-
-- (double)valueForSettingTitle:(NSString *)settingTitle {
-    return [self settingForTitle:settingTitle].value;
-}
-
-- (void)setSetting:(Setting *)setting {
-    NSString *name =setting.name;
-    NSArray *settingArray = [self arrayFromSetting:setting];
-    [[NSUserDefaults standardUserDefaults] setObject:settingArray forKey:name];
-    [[NSUserDefaults standardUserDefaults] synchronize];
-}
-
-
-#define RESET_SETTINGS 20
-#define NUMBER_PROB 70
-
-- (void)resetAllSettings {
-    NSArray *settingTitles = [CalculatorMenu settingTitles];
-    for (NSString *setting in settingTitles) {
-        [self resetSettingForTitle:setting];
-    }
-}
-
-- (void)messUpSettings
-{
-    int (^randomBetween)(int, int) = ^(int lower, int higher) {
-        int range = higher-lower+1;
-        int randomNumber = 0;
-        if (range>0) {
-            randomNumber = rand()%range+lower;
-        } else {
-            randomNumber = lower;
-        }
-        return randomNumber;
-    };
-    int random = randomBetween(0,100);
-    NSArray *settingTitles = [CalculatorMenu settingTitles];
-    for (NSString *setting in settingTitles) {
-        random = randomBetween(0,100);
-        Setting *fullSetting = [[Setting alloc] init];
-        EdittingType type = YesNO;
-        if (random<NUMBER_PROB) type=Number;
-        double value = randomBetween(0,1);
-        if (random<NUMBER_PROB) value = randomBetween(-30,30);
-        fullSetting.name = setting;
-        fullSetting.type = type;
-        fullSetting.value = value;
-        [self setSetting:fullSetting];
-    }
-}
-
-- (void)messUpStuff
-{
-    [self messUpVariables];
-    [self setPassword];
-    [self messUpSettings];
 }
 
 @end
