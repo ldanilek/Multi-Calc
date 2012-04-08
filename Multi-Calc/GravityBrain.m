@@ -14,7 +14,14 @@
 - (Equation *)equationGraph {
     double a = self.gravity/-2;
     double velocityX = cos(angle)*velocity;
+    double bound = pow(5, -8);
+    if (velocityX<bound&&velocityX>-1*bound) {
+        velocityX=0;
+    }
     double velocityY = sin(angle)*velocity;
+    if (velocityY<bound&&velocityY>-1*bound) {
+        velocityY=0;
+    }
     double cX = self.initialX;
     double cY = self.initialY;
     Equation *equationForGraph = [[Equation alloc] initWithFunction:[NSString stringWithFormat:@"%g*t+%g",velocityX,cX] variable:@"t"];

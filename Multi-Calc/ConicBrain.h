@@ -44,5 +44,9 @@ typedef enum {
 @property double distanceToCovertex;//b
 @property double distanceToFocus;//c
 @property BOOL typeGiven;
+@property double eccentricity;
+@property (nonatomic, strong) Equation *asymptote1;
+@property (nonatomic, strong) Equation *asymptote2;
+@property (nonatomic) double slope;//slope of asymptote
 
 @end

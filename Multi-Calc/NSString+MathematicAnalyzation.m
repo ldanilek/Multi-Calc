@@ -688,9 +688,7 @@ static long long factorial(long long toFactorial) {
     } else {
         angleInRadians = [self analyzeExpression];
     }
-    BOOL outputDegree = inDegrees;
-    if (outputDegree) return angleInDegrees;
-    else return angleInRadians;
+    return angleInRadians;
 }
 
 #pragma mark Math Convenience

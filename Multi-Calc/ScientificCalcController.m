@@ -52,8 +52,6 @@
 
 @synthesize spinner;
 
-@synthesize delegate=_delegate;
-
 @synthesize display;
 
 - (IBAction)modePressed:(UIButton *)sender

@@ -18,59 +18,6 @@
 @end
 
 @implementation EquationsTableViewController
-/*
-- (NSArray *)tableViewXValues {
-    NSMutableArray *toAddTo = [[NSMutableArray alloc] init];
-    double start = [self.delegate valueForSettingTitle:@"Table Minimum"];
-    double end = [self.delegate valueForSettingTitle:@"Table Maximum"];
-    double increase = [self.delegate valueForSettingTitle:@"Table Increment"];
-    for (double n=start; n<=end; n+=increase) {
-        //start = [self.delegate valueForSettingTitle:@"X Minimum"];
-        [toAddTo addObject:[NSNumber numberWithDouble:n]];
-    }
-    return [toAddTo copy];
-}
-
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
-{
-    int amount = [[self tableViewXValues] count];
-    return amount;
-}
-
-#define IPHONE_OFFSET_TABLE_LABELS 50
-#define LABELS_HEIGHT 30
-#define LABELS_WIDTH 50
-#define LABELS_TOP_DISTANCE 5
-
-- (NSString *)analyzeNumber:(double)number//for table
-{
-    double value = number;
-    if (value!=NIL_VALUE) {
-        return [NSString stringWithFormat:@"%g", Round(value, [self.delegate valueForSettingTitle:@"Round Decimal Place"])];
-    } else {
-        return @"";
-    }
-}
-
-- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
-{
-    NSString *spaces = @"      ";
-    NSString *startingSpace = @"";
-    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
-        spaces = @"               ";
-        startingSpace = @"                                     ";
-    }
-    if ([self.delegate valueForSettingTitle:@"Function"]) {
-        return [NSString stringWithFormat:@"%@x%@y1%@y2%@y3%@y4%@y5",startingSpace, spaces, spaces, spaces, spaces,spaces];
-    } else if ([self.delegate valueForSettingTitle:@"Parametric"]) {
-        return [NSString stringWithFormat:@"%@t%@x1%@y1%@x2%@y2",startingSpace, spaces, spaces, spaces, spaces];
-    } else if ([self.delegate valueForSettingTitle:@"Polar"]) {
-        return [NSString stringWithFormat:@"%@θ%@r1%@r2%@r3%@r4%@r5",startingSpace, spaces, spaces, spaces, spaces,spaces];
-    } else {
-        return @"";
-    }
-}
-*/
 
 @synthesize brain=_brain;
 

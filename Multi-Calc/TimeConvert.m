@@ -20,8 +20,6 @@
     return name;
 }
 
-//@synthesize delegate;
-
 @synthesize onlyOneInput;
 
 - (BOOL)onlyOneInput {

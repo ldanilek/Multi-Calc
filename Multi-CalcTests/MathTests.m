@@ -7,35 +7,29 @@
 //
 
 #import "MathTests.h"
-#import "CalculatorMenu.h"
+#import "Setting.h"
 #import "NSString+MathematicAnalyzation.h"
 #import "MonomialRootsBrain.h"
 #import "NSString+FuntionAnalyzation.h"
 
 #import "CosinesBrain.h"
 
-@interface CalculatorMockMenu : CalculatorMenu
-@end
-@implementation CalculatorMockMenu
-
-- (double)valueForSettingTitle:(NSString *)title {
-    if ([title equals:@"Radians"]) {
-        return 0;
-    }
-    return 0;
-}
-
-@end
-
 @implementation MathTests
 
-- (id <MathematicAnalyzationDelegate>)mockDelegate {
-    return [[CalculatorMockMenu alloc] init];
+- (void)setSettingBack:(Setting *)setting {
+    [Setting setSetting:setting];
+}
+
+- (void)temporarilySetSetting:(NSString *)setting toValue:(double)value {
+    Setting *original = [Setting settingForTitle:setting];
+    Setting *changing = [Setting settingForTitle:setting];
+    changing.value=value;
+    [Setting setSetting:changing];
+    [self performSelector:@selector(setSettingBack:) withObject:original afterDelay:.2];
 }
 
 - (void)testMonomialRoots {
     MonomialRootsBrain *rootsBrain = [[MonomialRootsBrain alloc] init];
-    rootsBrain.delegate=[self mockDelegate];
     rootsBrain.inputs=[NSArray arrayWithObjects:@"-1", @"5", nil];
     [rootsBrain compute];
     
@@ -221,20 +215,21 @@
 }
 
 - (void)testExpressionAnalyzer {
-    NumberValue answer=[@"5log(100)^sqrt(5^2-4^2)" analyzeExpressionDelegate:[self mockDelegate]];
-    NSString *stringForAnswer=[NSString displayOfValue:answer delegate:nil];
-    STAssertEquals(answer, value(40),@"Expression should evluate correctly");
+    NumberValue answer=[@"5log(100)^sqrt(5^2-4^2)" analyzeExpression];
+    NSString *stringForAnswer=[NSString displayOfValue:answer];
+    STAssertEquals(answer, value(40),@"Expression should evaluate correctly");
     STAssertEqualObjects(stringForAnswer, @"40", @"Expression should be displayed correctly");
 }
 
 - (void)testTriangleSolver {
     CosinesBrain *cosineBrain=[[CosinesBrain alloc] init];
-    cosineBrain.delegate=[self mockDelegate];
     cosineBrain.inputs = [[NSMutableArray alloc] initWithObjects:@"7", @"9", @"8", @"", @"", @"", nil];
+    [self temporarilySetSetting:@"Radians" toValue:0];
     [cosineBrain compute];
     NSArray *sss = [NSArray arrayWithObjects:@"7", @"9", @"8", @"48.1897°", @"73.3985°", @"58.4119°", @"26.8328", nil];
     STAssertEqualObjects(sss, cosineBrain.outputs,@"SSS");
     cosineBrain.inputs = [[NSMutableArray alloc] initWithObjects:@"5", @"6", @"", @"", @"", @"25.4", nil];
+    [self temporarilySetSetting:@"Radians" toValue:0];
     [cosineBrain compute];
     NSArray *sas = [NSArray arrayWithObjects:@"5", @"6", @"2.60766", @"55.3311°", @"99.2689°", @"25.4°", @"6.43403", nil];
     STAssertEqualObjects(sas, cosineBrain.outputs,@"ASA");

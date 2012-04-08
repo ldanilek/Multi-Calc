@@ -529,7 +529,6 @@
         myLifeView.wraps=[Setting valueForSettingTitle:CONWAYWRAPS];
         UITapGestureRecognizer *reLoadGesture = [[UITapGestureRecognizer alloc] initWithTarget:myLifeView action:@selector(reLoadLife:)];
         reLoadGesture.numberOfTapsRequired=2;
-        reLoadGesture.numberOfTouchesRequired=2;//double tap twice
         [myLifeView addGestureRecognizer:reLoadGesture];
         [myLifeView go];
         [self.view addSubview:myLifeView];

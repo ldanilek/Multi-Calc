@@ -36,8 +36,8 @@
 @synthesize outputTitles=_outputTitles;\
 \
 - (void)loadInputs \{\
-    self.\cf6 <#input variable#>\cf0  = [[\cf4 self\cf0 .\cf6 inputs\cf0  \cf7 objectAtIndex\cf0 :\cf8 0\cf0 ] \cf9 analyzeExpressionDelegate\cf0 :self.delegate];\
-    self.\cf6 <#input variable#>\cf0  = [[\cf4 self\cf0 .\cf6 inputs\cf0  \cf7 objectAtIndex\cf0 :\cf8 1\cf0 ] \cf9 analyzeExpressionDelegate\cf0 :self.delegate];\
+    self.\cf6 <#input variable#>\cf0  = [[\cf4 self\cf0 .\cf6 inputs\cf0  \cf7 objectAtIndex\cf0 :\cf8 0\cf0 ] \cf9 analyzeExpression\cf0 ];\
+    self.\cf6 <#input variable#>\cf0  = [[\cf4 self\cf0 .\cf6 inputs\cf0  \cf7 objectAtIndex\cf0 :\cf8 1\cf0 ] \cf9 analyzeExpression\cf0 ];\
 \}\
 \
 - (BOOL)inputsGood \{\
@@ -55,7 +55,7 @@
 	if (![self inputsGood]) return;\
     //add programming stuff\
     \
-    self.outputs=[NSArray arrayWithObjects:[NSString displayForValue:<#value#> delegate:self.delegate], [NSString displayForValue:<#value#> delegate:self.delegate], [NSString displayForValue:<#value#> delegate:self.delegate], nil];\
+    self.outputs=[NSArray arrayWithObjects:[NSString displayForValue:<#value#>], [NSString displayForValue:<#value#>], [NSString displayForValue:<#value#>], nil];\
 \}\
 \
 \
@@ -74,10 +74,10 @@
     \}\
     \cf4 return\cf0  _\cf6 outputTitles\cf0 ;\
 \}\
-\
+/*//uncomment to be like a conversion\
 - (\cf4 BOOL\cf0 )onlyOneInput \{\
-    \cf4 return\cf0  <#YESORNO#>;\
-\}\
+    \cf4 return\cf0  YES;\
+\}*/\
 \
 \cf4 @synthesize\cf0  formula=_formula;\
 @synthesize name=_name;\

@@ -28,6 +28,7 @@
 
 - (IBAction)graphEquation {
     if ([self graphEquations]) {
+        NSLog(@"Graph %@ Equations:%@", self.title, [self graphEquations]);
         GraphViewController *graphViewController = [[GraphViewController alloc] init];
         graphViewController.title=self.title;
         [self.navigationController pushViewController:graphViewController animated:YES];

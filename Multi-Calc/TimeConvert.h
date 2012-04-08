@@ -19,6 +19,5 @@
 @property double month;
 @property double year;
 @property (readonly, nonatomic) BOOL onlyOneInput;
-//@property (weak) id <ProgramBrainDelegateProtocol, DurationConvertDelegateProtocol> delegate;
 
 @end
