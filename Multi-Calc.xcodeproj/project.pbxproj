@@ -19,6 +19,7 @@
 		9B44A9CC14D09FC600FFBE6A /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */; };
 		9B44A9CF14D09FE100FFBE6A /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B44A9CE14D09FE100FFBE6A /* CoreData.framework */; };
 		9B5388AC1512A3D10063F2F6 /* NSString+FuntionAnalyzation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5388AB1512A3D00063F2F6 /* NSString+FuntionAnalyzation.m */; };
+		9B5454CD1534EF1A007F8704 /* HelpViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5454CC1534EF1A007F8704 /* HelpViewController.m */; };
 		9B58415A14F1E255004A487A /* VariablePickerTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B58415914F1E254004A487A /* VariablePickerTableViewController.m */; };
 		9B6BCAB014E5F7DB001C8820 /* PolarCircle-Landscape@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B6BCAAF14E5F7DB001C8820 /* PolarCircle-Landscape@2x.png */; };
 		9B70355014CFDE1F000D5F41 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B70354F14CFDE1F000D5F41 /* UIKit.framework */; };
@@ -180,6 +181,8 @@
 		9B48171F14DC812B0083770F /* ProgramBrains.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProgramBrains.h; sourceTree = "<group>"; };
 		9B5388AA1512A3D00063F2F6 /* NSString+FuntionAnalyzation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSString+FuntionAnalyzation.h"; sourceTree = "<group>"; };
 		9B5388AB1512A3D00063F2F6 /* NSString+FuntionAnalyzation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSString+FuntionAnalyzation.m"; sourceTree = "<group>"; };
+		9B5454CB1534EF1A007F8704 /* HelpViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HelpViewController.h; sourceTree = "<group>"; };
+		9B5454CC1534EF1A007F8704 /* HelpViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HelpViewController.m; sourceTree = "<group>"; };
 		9B58415814F1E253004A487A /* VariablePickerTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VariablePickerTableViewController.h; sourceTree = "<group>"; };
 		9B58415914F1E254004A487A /* VariablePickerTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VariablePickerTableViewController.m; sourceTree = "<group>"; };
 		9B6BCAAF14E5F7DB001C8820 /* PolarCircle-Landscape@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "PolarCircle-Landscape@2x.png"; sourceTree = "<group>"; };
@@ -452,6 +455,8 @@
 				9B7035CA14CFE05D000D5F41 /* Help6.html */,
 				9B7035CB14CFE05D000D5F41 /* Help7.html */,
 				9B7035CC14CFE05D000D5F41 /* Help8.html */,
+				9B5454CB1534EF1A007F8704 /* HelpViewController.h */,
+				9B5454CC1534EF1A007F8704 /* HelpViewController.m */,
 			);
 			name = Help;
 			sourceTree = "<group>";
@@ -1004,6 +1009,7 @@
 				9BAA1B9F151AB9F700AAB58E /* TableViewController.m in Sources */,
 				9B0AC03B152D06EE00A6EB7E /* ConicBrain.m in Sources */,
 				9BFAA6C41530ECAB00DB57F6 /* Variables.m in Sources */,
+				9B5454CD1534EF1A007F8704 /* HelpViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

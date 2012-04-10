@@ -13,6 +13,24 @@
 
 #pragma mark - Methods to use in subclasses
 
+- (NumberValue)analyzeExpressionInput:(unsigned int)inputIndex {
+    NSString *input = [self.inputs objectAtIndex:inputIndex];
+    NumberValue analyzed = [input analyzeExpression];
+    return analyzed;
+}
+
+- (NumberValue)analyzeAngleInput:(unsigned int)inputIndex {
+    NSString *input = [self.inputs objectAtIndex:inputIndex];
+    NumberValue analyzed = [input analyzeAngle];
+    return analyzed;
+}
+
+- (ThreeD)analyzeCoordinateInput:(unsigned int)inputIndex {
+    NSString *input = [self.inputs objectAtIndex:inputIndex];
+    ThreeD coord = [input analyzePoint];
+    return coord;
+}
+
 #define IPAD_Y_INITIAL 15
 #define IPAD_Y_INCREMENT 65
 #define IPHONE_Y_INITIAL 5
@@ -79,7 +97,7 @@
     if (!portrait) screenWidth = [self fullScreenRect].size.height;
     
     switch (type) {
-        case input:
+        case ProgramViewTypeInput:
             final.origin.x=INPUT_X;
             if (convert) {
                 if (iPad) {
@@ -112,7 +130,7 @@
             }
             break;
             
-        case outputTitle:
+        case ProgramViewTypeOutputTitle:
             if (convert) {//won't appear
                 if (iPad) {
                     if (portrait) {
@@ -150,7 +168,7 @@
             }
             break;
             
-        case output:
+        case ProgramViewTypeOutput:
             if (convert) {
                 return CGRectZero;
             } else {
@@ -178,7 +196,6 @@
             return CGRectZero;
             break;
     }
-    NSLog(@"Item at %@", NSStringFromCGRect(final));
     return final;
 }
 

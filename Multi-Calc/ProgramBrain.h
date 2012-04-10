@@ -49,12 +49,12 @@ static int factorial(unsigned int n)
 }
 
 typedef enum{
-    input,
-    output,
-    outputTitle,
+    ProgramViewTypeInput,
+    ProgramViewTypeOutput,
+    ProgramViewTypeOutputTitle,
 }ProgramViewType;
 
-@interface ProgramBrain : NSObject <ProgramBrainProtocol>
+@interface ProgramBrain : NSObject <ProgramBrainProtocol>// Abstract, do not create instance, only subclasses
 
 - (NSArray *)equationsForGraphing;
 - (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait convert:(BOOL)convert;
@@ -74,5 +74,10 @@ typedef enum{
 + (NSMutableArray *)commonFactorsOf:(int)one andOf:(int)two;
 + (int)randomBetweenMin:(int)min andMax:(int)max;
 + (NSString *)value:(NSString *)value convertBase:(int)base toBase:(int)newBase;
+
+//to be used by subclasses only
+- (NumberValue)analyzeExpressionInput:(unsigned int)inputIndex;
+- (NumberValue)analyzeAngleInput:(unsigned int)inputIndex;
+- (ThreeD)analyzeCoordinateInput:(unsigned int)inputIndex;
 
 @end

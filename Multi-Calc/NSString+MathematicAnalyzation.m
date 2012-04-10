@@ -108,8 +108,8 @@ static long long factorial(long long toFactorial) {
         }
     }
     
-    if ([expression containsString:@"e"]) {
-        expression = [expression stringByReplacingOccurrencesOfString:@"e" withString:[NSString stringWithFormat:@"(%g)", [[constants objectForKey:@"e"] doubleValue]]];
+    if ([expression equals:@"e"]) {
+        return value([[constants objectForKey:@"e"] doubleValue]);
     }
     
     expression = [expression stringByReplacingOccurrencesOfString:@"*-" withString:@"*@%!"];
@@ -567,6 +567,9 @@ static long long factorial(long long toFactorial) {
     BOOL justNumber = [[[[[[[[[[[[toCutDown deleteSubstring:@"0"] deleteSubstring:@"1"] deleteSubstring:@"2"] deleteSubstring:@"3"] deleteSubstring:@"4"] deleteSubstring:@"5"] deleteSubstring:@"6"] deleteSubstring:@"7"] deleteSubstring:@"8"] deleteSubstring:@"9"] deleteSubstring:@"."] equals:@""];
     if (justNumber) {
         return value([self doubleValue]);
+    }
+    if (![toCutDown equals:self]) {
+        return [[@"@%!" stringByAppendingString:toCutDown] analyzeExpression];
     }
     BOOL noOperations=(![self containsString:@"+"] && ([self occurancesOfString:@"-"]==[self occurancesOfString:@"e-"]) && ![self containsString:@"*"] && ![self containsString:@"/"] && ![self containsString:@"^"] && ![self containsString:@"²"] && ![self containsString:@")"] && ![self containsString:@"("]);
     if (self.length>2) {

@@ -14,12 +14,14 @@ typedef enum {
     ConicHyperbola,
     ConicParabola,
     ConicLine,
-    ConicPoint
+    ConicPoint,
+    ConicNone
 } ConicType;
 
 typedef enum {
     OrientationLeftRight,
-    OrientationUpDown
+    OrientationUpDown,
+    OrientationSkew
 } Orientation;
 
 @interface ConicBrain : ProgramBrain

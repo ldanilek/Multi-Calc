@@ -39,41 +39,64 @@
     double newD = self.D.value*cos(angleInRadians) + self.E.value*sin(angleInRadians);
     double newE = self.E.value*cos(angleInRadians) - self.D.value*sin(angleInRadians);
     double newF = self.F.value;
+    NSString *aString = [NSString stringWithFormat:@"%g", newA];
+    NSString *bString = [NSString stringWithFormat:@"%g", newB];
+    NSString *cString = [NSString stringWithFormat:@"%g", newC];
+    NSString *dString = [NSString stringWithFormat:@"%g", newD];
+    NSString *eString = [NSString stringWithFormat:@"%g", newE];
+    NSString *fString = [NSString stringWithFormat:@"%g", newF];
+    NSArray *newInputs = [NSArray arrayWithObjects:aString, bString, cString, dString, eString, fString, @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
+    ConicBrain *rotated = [[ConicBrain alloc] init];
+    rotated.inputs=newInputs;
+    [rotated compute];
+    return rotated;
 }
 
-- (ConicBrain *)conicRotatedToGetBToEqualZero {//will return nil if B==0 already otherwise return calculated brain
-    if (self.B.value) {//cot(2a)=(A-C)/B
+- (double)angleToRotateOntoAxis {
+    if (self.B.value) {
         double cot2a=(self.A.value-self.C.value)/self.B.value;
         double tan2a=1/cot2a;
         double aTimes2=atan(tan2a);
         double angle = aTimes2/2;
+        return angle;
+    }
+    return 0;
+}
+
+- (ConicBrain *)conicRotatedToGetBToEqualZero {//will return nil if B==0 already otherwise return calculated brain
+    if (self.B.value) {//cot(2a)=(A-C)/B
+        double angle = [self angleToRotateOntoAxis];
         return [self rotatedAngle:angle];
     } else {
         return nil;
     }
 }
 
-- (NSArray *)conicEquations {
-    UIColor *conicColor= [UIColor colorWithRed:0 green:.3 blue:1 alpha:1];
+- (NSArray *)stringEquationsOfConic {
     if (self.C.value) {
         NSString * a = [NSString stringWithFormat:@"(%g)", self.C.value];
         NSString * b = [NSString stringWithFormat:@"(%gx+%g)", self.B.value,self.E.value];
         NSString * c = [NSString stringWithFormat:@"(%g*x^2+%g*x+%g)",self.A.value,self.D.value,self.F.value];
         NSString *firstEquationString = [NSString stringWithFormat:@"(-1*%@+sqrt(%@^2-4*%@*%@))/(2*%@)",b,b,a,c,a];
         NSString *secondEquationString = [NSString stringWithFormat:@"(-1*%@-sqrt(%@^2-4*%@*%@))/(2*%@)",b,b,a,c,a];
-        Equation *firstEquation = [[Equation alloc] initWithFunction:firstEquationString variable:@"x"];
-        Equation *secondEquation = [[Equation alloc] initWithFunction:secondEquationString variable:@"x"];
-        firstEquation.color=conicColor;
-        secondEquation.color=conicColor;
-        return [NSArray arrayWithObjects:firstEquation,secondEquation, nil];
-    } else {//Ax^2+Bxy+Dx+Ey+F=0 //y=(ax^2+bx+c)/(dx+e)
+        return [NSArray arrayWithObjects:firstEquationString, secondEquationString, nil];
+    } else {
         NSString *numerator = [NSString stringWithFormat:@"%gx^2+%gx+%g", -1*self.A.value, -1*self.D.value, -1*self.F.value];//negative because subtracting over
         NSString *denominator = [NSString stringWithFormat:@"%gx+%g", self.B.value, self.E.value];//positive because dividing over
         NSString *equationString = [NSString stringWithFormat:@"(%@)/(%@)", numerator, denominator];
+        return [NSArray arrayWithObject:equationString];
+    }
+}
+
+- (NSArray *)conicEquations {
+    UIColor *conicColor= [UIColor colorWithRed:0 green:.3 blue:1 alpha:1];
+    NSMutableArray *conics = [NSMutableArray array];
+    for (NSString *equationString in [self stringEquationsOfConic]) {
         Equation *equation = [[Equation alloc] initWithFunction:equationString variable:@"x"];
         equation.color=conicColor;
-        return [NSArray arrayWithObject:equation];
+        [conics addObject:equation];
     }
+    return [conics copy];
 }
 
 @synthesize slope=_slope;
@@ -132,11 +155,14 @@
         [expanded replaceCharactersInRange:[expanded rangeOfString:@"+-"] withString:@"-"];
     }
     
-    return [[expanded deleteLastCharacter] stringByReplacingOccurrencesOfString:@"+1x" withString:@"+x"];
+    return [[[expanded deleteLastCharacter] stringByReplacingOccurrencesOfString:@"+1x" withString:@"+x"] stringByAppendingString:@"=0"];
 }
 
 - (NSString *)standardForm {
     NSString *standardForm = @"";
+    if (self.orientation==OrientationSkew) {
+        return @"Rotated Equation";
+    }
     switch (self.conicType) {
         case ConicEllipse:
             if (self.orientation==OrientationLeftRight) {
@@ -191,35 +217,35 @@
         return;
     }
     Equation *equation;
-    if ([equationString hasPrefix:@"X="]||[equationString hasPrefix:@"x="]) {
-        equationString=[equationString deleteSubstring:@"X="];
-        equationString=[equationString deleteSubstring:@"x="];
-        equation=[[Equation alloc] initWithFunction:equationString variable:@"y"];
+    if ([[equationString lowercaseString] hasPrefix:@"x="]) {
+        equationString=[[equationString lowercaseString] deleteSubstring:@"x="];
+        equation=[[Equation alloc] initWithFunction:equationString variable:@"t"];
+        equation.functionYString=@"t";
+        equation.type=EquationTypeParametric;//should be by default anyway, but just to make sure
     } else {
-        equationString=[equationString deleteSubstring:@"Y="];
-        equationString=[equationString deleteSubstring:@"y="];
+        equationString=[[equationString lowercaseString] deleteSubstring:@"y="];
         equation=[[Equation alloc] initWithFunction:equationString variable:@"x"];
     }
     self.directrix=equation;
 }
 
 - (void)loadInputs {
-    self.A = [[self.inputs objectAtIndex:0] analyzeExpression];
-    self.B = [[self.inputs objectAtIndex:1] analyzeExpression];
-    self.C = [[self.inputs objectAtIndex:2] analyzeExpression];
-    self.D = [[self.inputs objectAtIndex:3] analyzeExpression];
-    self.E = [[self.inputs objectAtIndex:4] analyzeExpression];
-    self.F = [[self.inputs objectAtIndex:5] analyzeExpression];
-    self.center = [[self.inputs objectAtIndex:6] analyzePoint];
-    self.vertex1=[[self.inputs objectAtIndex:7] analyzePoint];
-    self.vertex2=[[self.inputs objectAtIndex:8] analyzePoint];
-    self.coVertex1=[[self.inputs objectAtIndex:9] analyzePoint];
-    self.coVertex2=[[self.inputs objectAtIndex:10] analyzePoint];
-    self.focus1=[[self.inputs objectAtIndex:11] analyzePoint];
-    self.focus2=[[self.inputs objectAtIndex:12] analyzePoint];
+    self.A = [self analyzeExpressionInput:0];
+    self.B = [self analyzeExpressionInput:1];
+    self.C = [self analyzeExpressionInput:2];
+    self.D = [self analyzeExpressionInput:3];
+    self.E = [self analyzeExpressionInput:4];
+    self.F = [self analyzeExpressionInput:5];
+    self.center = [self analyzeCoordinateInput:6];
+    self.vertex1=[self analyzeCoordinateInput:7];
+    self.vertex2=[self analyzeCoordinateInput:8];
+    self.coVertex1=[self analyzeCoordinateInput:9];
+    self.coVertex2=[self analyzeCoordinateInput:10];
+    self.focus1=[self analyzeCoordinateInput:11];
+    self.focus2=[self analyzeCoordinateInput:12];
     [self loadEquationFromInput:(int)13];
-    self.distanceToVertex=[[self.inputs objectAtIndex:14] analyzeExpression].value;
-    self.distanceToCovertex=[[self.inputs objectAtIndex:15] analyzeExpression].value;
+    self.distanceToVertex=[self analyzeExpressionInput:14].value;
+    self.distanceToCovertex=[self analyzeExpressionInput:15].value;
     self.distanceToFocus=[[self.inputs objectAtIndex:16] analyzeExpression].value;
     [self conicTypeForString:[self.inputs objectAtIndex:17]];
     [self orientationForString:[self.inputs objectAtIndex:18]];
@@ -576,10 +602,45 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
                 self.F=value(4*p*k+(h*h));
             }
         }
+        if (self.directrix&&self.eccentricity&&nonBlankGoodCoordinate(self.focus1)&&[self directrixIsHorizontalOrVertical]) {//e=PF/PD PDe=PF
+            double Xf = self.focus1.x.value;
+            double Yf = self.focus1.y.value;
+            double e = self.eccentricity;
+            if (self.directrix.type==EquationTypeFunction) {
+                double Yd = self.directrix.function(100);
+                //e*sqrt((x-x)^2 + (y-Yd)^2)=sqrt((x-Xf)^2+(y-Yf)^2)
+                //e^2(y-Yd)^2 = (x-Xf)^2 + (y-Yf)^2
+                //e^2*y^2-2e^2Yd*y+e^2*Yd^2 = x^2-2Xf*x+Xf^2 + y^2-2Yf*y+Yf^2
+                //-x^2 + (e^2-1)y^2 + 2Xf*x + (2Yf-2Yde^2)y + Yd^2*e^2 - Xf^2 - Yf^2 = 0
+                self.A=value(-1);
+                self.B=value(0);
+                self.C=value(e*e-1);
+                self.D=value(2*Xf);
+                self.E=value(2*Yf-2*e*e*Yd);
+                self.F=value(Yd*Yd*e*e - Xf*Xf - Yf*Yf);
+            } else {//vertical directrix
+                double Xd = self.directrix.function(100);
+                //e*sqrt((x-Xd)^2 + (y-y)^2) = sqrt((x-Xf)^2+(y-Yf)^2)
+                //e^2(x-Xd)^2 = (x-Xf)^2+(y-Yf)^2
+                //e^2*x^2-2e^2Xd*x+e^2Xd^2 = x^2-2Xf*x+Xf^2 + y^2-2Yf*y+Yf^2
+                //(e^2-1)x^2 - y^2 + (2Xf-2Xde^2)x + 2Yf*y + Xd^2*e^2 - Xf^2 - Yf^2 = 0
+                self.A=value(e*e-1);
+                self.B=value(0);
+                self.C=value(-1);
+                self.D=value(2*Xf-2*e*e*Xd);
+                self.E=value(2*Yf);
+                self.F=value(Xd*Xd*e*e - Xf*Xf - Yf*Yf);
+            }
+            [self calculateTypeFromEquation];
+        }
     }
     
     
     if (!self.typeGiven)[self calculateTypeFromEquation];
+}
+
++ (ThreeD)rotate:(ThreeD)coordinate radians:(double)radians {//rotate around orgin counterclockwise
+    return ThreeDCoordinate(value(coordinate.x.value*cos(radians) + coordinate.y.value*sin(radians)), value(coordinate.y.value*cos(radians) - coordinate.x.value*sin(radians)), error(BlankInput));
 }
 
 - (void)setDirectrix:(Equation *)directrix {
@@ -607,6 +668,49 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
     //Ax^2+Bxy+Cy^2+Dx+Ey+F=0
     if (self.conicType==ConicEllipse||self.conicType==ConicHyperbola) {
         if (self.B.value) {
+            ConicBrain *bIsZero = [self conicRotatedToGetBToEqualZero];
+            double verySmallNumber = pow(5, -10);
+            double verySmallNegativeNumber = -1*verySmallNumber;
+            BOOL BLessThanSmall = bIsZero.B.value<verySmallNumber;
+            BOOL BGreaterThanSmallNegative = bIsZero.B.value>verySmallNegativeNumber;
+            BOOL BZero = BLessThanSmall&&BGreaterThanSmallNegative;
+            if (!BZero) {
+                NSLog(@"Should have rotated so B==0, unfortunately B==%g", bIsZero.B.value);
+                abort();//didn't work
+            }
+            ThreeD rotatedCenter = bIsZero.center;
+            ThreeD rotatedFocus1 = bIsZero.focus1;
+            ThreeD rotatedFocus2 = bIsZero.focus2;
+            ThreeD rotatedVertex1 = bIsZero.vertex1;
+            ThreeD rotatedVertex2 = bIsZero.vertex2;
+            ThreeD rotatedCovertex1 = bIsZero.coVertex1;
+            ThreeD rotatedCovertex2 = bIsZero.coVertex2;
+            
+            double angleToRotateBack = -1*[self angleToRotateOntoAxis];
+            ThreeD unRotatedCenter = [self.class rotate:rotatedCenter radians:angleToRotateBack];
+            ThreeD unRotatedFocus1 = [self.class rotate:rotatedFocus1 radians:angleToRotateBack];
+            ThreeD unRotatedFocus2 = [self.class rotate:rotatedFocus2 radians:angleToRotateBack];
+            ThreeD unRotatedVertex1 = [self.class rotate:rotatedVertex1 radians:angleToRotateBack];
+            ThreeD unRotatedVertex2 = [self.class rotate:rotatedVertex2 radians:angleToRotateBack];
+            ThreeD unRotatedCoVertex1 = [self.class rotate:rotatedCovertex1 radians:angleToRotateBack];
+            ThreeD unRotatedCoVertex2 = [self.class rotate:rotatedCovertex2 radians:angleToRotateBack];
+            
+            self.center=unRotatedCenter;
+            self.focus1=unRotatedFocus1;
+            self.focus2=unRotatedFocus2;
+            self.vertex1=unRotatedVertex1;
+            self.vertex2=unRotatedVertex2;
+            self.coVertex2=unRotatedCoVertex2;
+            self.coVertex1=unRotatedCoVertex1;
+            
+            //self.conicType=bIsZero.conicType;
+            self.distanceToFocus=bIsZero.distanceToFocus;
+            self.distanceToVertex=bIsZero.distanceToVertex;
+            self.distanceToCovertex=bIsZero.distanceToCovertex;
+            self.eccentricity=bIsZero.eccentricity;
+            
+            self.orientation=OrientationSkew;
+            return;
             //do something important here
         }
         double xSquaredCoefficient = self.A.value;
@@ -620,8 +724,11 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
         double yCompleteSquare = pow(yConstant/2, 2);
         otherSideOfEquation+=yCompleteSquare*ySquaredCoefficient;
         xSquaredCoefficient/=otherSideOfEquation;
-        
         ySquaredCoefficient/=otherSideOfEquation;
+        if (xSquaredCoefficient<0&&ySquaredCoefficient<0) {//not sure if this is right
+            self.conicType=ConicNone;
+            return;
+        }
         BOOL yShouldGoFirst;
         if (self.conicType==ConicEllipse) {
             yShouldGoFirst=xSquaredCoefficient>ySquaredCoefficient;//denominator under y is bigger
@@ -721,7 +828,9 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
         [self calculateAttributesFromEquation];
     } else {
         [self calculateAttributesFromEquation];
-        [self calculateEquationFromInputs];
+        if (self.orientation!=OrientationSkew) {
+            [self calculateEquationFromInputs];
+        }
     }
     
     
@@ -763,7 +872,7 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
 
 - (NSString *)formula
 {
-    _formula = [NSString stringWithFormat:@"Standard Form:%@<br />Expanded Form:%@<br />A conic is a parabola, hyperbola, or ellipse",[self standardForm], [self expandedForm]];
+    _formula = [NSString stringWithFormat:@"Standard Form:%@<br />Expanded Form:%@<br />A conic is a parabola, hyperbola, or ellipse.<br /><br />Equations graphed:%@",[self standardForm], [self expandedForm], [self stringEquationsOfConic]];
     return _formula;
 }
 

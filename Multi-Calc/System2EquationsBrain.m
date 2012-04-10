@@ -87,7 +87,7 @@
 }
 
 -  (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait convert:(BOOL)convert {
-    if (index==4&&type==output) {
+    if (index==4&&type==ProgramViewTypeOutput) {
         if (iPad) {
             return CGRectMake(0, 200, 400, 50);
         } else {
@@ -101,7 +101,7 @@
     unsigned int outputEquation = floor(index/2);
     unsigned int outputColumn = index%2;
     switch (type) {
-        case input:
+        case ProgramViewTypeInput:
             if (iPad) {
                 frame.origin.y=5+equation*90;
                 frame.size.height=50;
@@ -115,7 +115,7 @@
             }
             return frame;
             
-        case output:
+        case ProgramViewTypeOutput:
             if (iPad) {
                 frame.size.height=50;
                 frame.size.width=70;
@@ -129,9 +129,9 @@
             }
             return frame;
             
-        case outputTitle:
+        case ProgramViewTypeOutputTitle:
             
-            frame=[self frameForType:output index:index iPad:iPad orientationPortrait:portrait convert:convert];
+            frame=[self frameForType:ProgramViewTypeOutput index:index iPad:iPad orientationPortrait:portrait convert:convert];
             //frame.origin.x+=frame.size.width;
             return frame;
             break;

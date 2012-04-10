@@ -246,7 +246,7 @@
 
 - (void)setinputFrames {
     for (UITextField *inputTextField in self.inputs) {
-        inputTextField.frame=[self.programBrain frameForType:input index:[self.inputs indexOfObject:inputTextField] iPad:UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() orientationPortrait:[self portrait] convert:onlyInputs];
+        inputTextField.frame=[self.programBrain frameForType:ProgramViewTypeInput index:[self.inputs indexOfObject:inputTextField] iPad:UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() orientationPortrait:[self portrait] convert:onlyInputs];
     }
 }
 
@@ -265,7 +265,7 @@
     }
     for (int n=0; n<self.inputs.count; n++) {
         UITextField *inputField = [self.inputs objectAtIndex:n];
-        CGRect newFrame=[self.programBrain frameForType:input index:n iPad:UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() orientationPortrait:[self portrait] convert:onlyInputs];
+        CGRect newFrame=[self.programBrain frameForType:ProgramViewTypeInput index:n iPad:UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() orientationPortrait:[self portrait] convert:onlyInputs];
         if (![self sameRect:inputField.frame as:newFrame]) {
             [UIView animateWithDuration:.5 delay:0 options:UIViewAnimationOptionAllowUserInteraction|UIViewAnimationOptionBeginFromCurrentState animations:^{
                 inputField.frame=newFrame;
@@ -295,7 +295,7 @@
     self.outputs=nil;
     NSMutableArray *newOutputs = [[NSMutableArray alloc] initWithCapacity:self.programBrain.outputs.count];
     for (int n=0; n<self.programBrain.outputs.count; n++) {
-        UILabel *outputLabel=[[UILabel alloc] initWithFrame:[self.programBrain frameForType:output index:n iPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad orientationPortrait:[self portrait] convert:onlyInputs]];
+        UILabel *outputLabel=[[UILabel alloc] initWithFrame:[self.programBrain frameForType:ProgramViewTypeOutput index:n iPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad orientationPortrait:[self portrait] convert:onlyInputs]];
         outputLabel.text=[self.programBrain.outputs objectAtIndex:n];
         outputLabel.backgroundColor=[UIColor clearColor];
         outputLabel.textColor=[UIColor whiteColor];
@@ -332,7 +332,7 @@
     }
     for (int n=0; n<self.outputTitles.count; n++) {
         UILabel *outputTitleLabel = [self.outputTitles objectAtIndex:n];
-        outputTitleLabel.frame=[self.programBrain frameForType:outputTitle index:n iPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad orientationPortrait:[self portrait] convert:onlyInputs];
+        outputTitleLabel.frame=[self.programBrain frameForType:ProgramViewTypeOutputTitle index:n iPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad orientationPortrait:[self portrait] convert:onlyInputs];
         outputTitleLabel.text=[self.programBrain.outputTitles objectAtIndex:n];
         outputTitleLabel.backgroundColor=[UIColor clearColor];
         outputTitleLabel.textColor=[UIColor whiteColor];
