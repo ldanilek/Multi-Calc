@@ -14,5 +14,9 @@
 - (NSArray *)convertToEquations;
 - (BOOL)containsObjectWhichPasses:(BOOL(^)(id))block;
 - (BOOL)allObjectsPass:(BOOL(^)(id))block;
+- (id)objectOfClass:(Class)class;
+- (NSSet *)set;
+- (NSArray *)mixUp;
+- (void)performOnObjects:(void(^)(id))action;
 
 @end

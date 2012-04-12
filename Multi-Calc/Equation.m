@@ -8,8 +8,35 @@
 
 #import "Equation.h"
 #import "MultiCalcProtocol.h"
+#import "NSArray+Convenience.h"
 
 @implementation Equation
+
++ (Equation *)lineThroughPointA:(Cartesian)a andPointB:(Cartesian)b {
+    double slope = (b.y-a.y)/(b.x-a.x);
+    double yIntercept = -1*slope*a.x + a.y; //y-y1=m(x-x1), y=-mx1 + y
+    NSString *function = [NSString stringWithFormat:@"%gx+%g", slope, yIntercept];
+    Equation *line = [[Equation alloc] initWithFunction:function variable:@"x"];
+    return line;
+}
+
++ (Equation *)lineFromPointA:(Cartesian)a toPointB:(Cartesian)b {
+    double changeInX = b.x-a.x;
+    double changeInY = b.y-a.y;
+    double initialX = a.x;
+    double initialY = a.y;
+    NSString *xFunction = [NSString stringWithFormat:@"%gt+%g", changeInX, initialX];
+    NSString *yFunction = [NSString stringWithFormat:@"%gt+%g", changeInY, initialY];
+    Equation *line = [[Equation alloc] initWithFunction:xFunction variable:@"t"];
+    line.functionYString=yFunction;
+    line.minDomain=0;
+    line.maxDomain=1;
+    return line;
+}
+
+@synthesize minDomain=_minDomain;
+@synthesize maxDomain=_maxDomain;
+@synthesize domainIncrement=_domainIncrement;
 
 + (NSString *)dependentVariableForType:(EquationType)type {
     switch (type) {
@@ -62,6 +89,18 @@
     }
 }
 
++ (UIColor *)anyColor {
+    NSSet *allColors = [self colors];
+    UIColor *color = [allColors anyObject];
+    return color;
+}
+
++ (NSSet *)colors {
+    NSArray *allColors = [[self colorNames] allValues];
+    allColors =[allColors mixUp];
+    return [allColors set];
+}
+
 + (NSDictionary *)colorNames {
     return [NSDictionary dictionaryWithObjectsAndKeys:[UIColor blueColor], @"Blue", [UIColor redColor], @"Red", [UIColor purpleColor], @"Purple", [UIColor greenColor], @"Green", [UIColor orangeColor], @"Orange", [UIColor yellowColor], @"Yellow", [UIColor blackColor], @"Black", [UIColor grayColor], @"Gray", nil];
 }
@@ -92,6 +131,14 @@
     if (answer.type==EquationTypeParametric) {
         answer.functionYString=[dict objectForKey:@"FunctionY"];
     }
+    NSNumber *minDomain = [dict objectForKey:@"Min Domain"];//domain values are accessed separately in case dict has no values for these keys
+    NSNumber *maxDomain = [dict objectForKey:@"Max Domain"];
+    NSNumber *domainIncrement = [dict objectForKey:@"Domain Increment"];
+    if (minDomain) {
+        answer.minDomain=[minDomain doubleValue];
+        answer.maxDomain=[maxDomain doubleValue];
+        answer.domainIncrement=[domainIncrement doubleValue];
+    }
     return answer;
 }
 
@@ -105,6 +152,9 @@
     if (self.type==EquationTypeParametric) {
         [archive setObject:self.functionYString forKey:@"FunctionY"];
     }
+    [archive setObject:[NSNumber numberWithDouble:self.minDomain] forKey:@"Min Domain"];
+    [archive setObject:[NSNumber numberWithDouble:self.maxDomain] forKey:@"Max Domain"];
+    [archive setObject:[NSNumber numberWithDouble:self.domainIncrement] forKey:@"Domain Increment"];
     return [archive copy];
 }
 
@@ -152,6 +202,9 @@
         if (self.type==EquationTypeParametric) {
             self.functionYString = @"";
         }
+        self.maxDomain=NIL_VALUE;
+        self.minDomain=NIL_VALUE;
+        self.domainIncrement=NIL_VALUE;
     }
     return self;
 }

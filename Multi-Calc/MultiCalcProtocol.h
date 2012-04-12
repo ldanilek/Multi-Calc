@@ -349,10 +349,6 @@ static BOOL nonBlankGoodCoordinate(ThreeD coord) {
 
 @end
 
-@protocol MultiCalcProtocol <NSObject>
-
-@end
-
 @class Equation;
 
 @protocol EditEquationDelegate <NSObject>

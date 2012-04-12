@@ -27,11 +27,34 @@
     Equation *equationForGraph = [[Equation alloc] initWithFunction:[NSString stringWithFormat:@"%g*t+%g",velocityX,cX] variable:@"t"];
     equationForGraph.type=EquationTypeParametric;
     equationForGraph.functionYString=[NSString stringWithFormat:@"%g*t^2+%g*t+%g",a,velocityY,cY];
+    equationForGraph.minDomain=0;
+    equationForGraph.maxDomain=self.time1;
+    if (self.time1<self.time2) {
+        equationForGraph.maxDomain=self.time2;
+    }
+    equationForGraph.domainIncrement=.01;
+    equationForGraph.color=[UIColor redColor];
     return equationForGraph;
 }
 
 - (NSArray *)equationsForGraphing {
-    return [NSArray arrayWithObject:[self equationGraph]];
+    Equation *equationForDesired;
+    if (self.desiredDistance) {
+        equationForDesired=[[Equation alloc] initWithFunction:[NSString aDouble:self.desiredDistance] variable:@"t"];
+        equationForDesired.functionYString=@"t";
+        equationForDesired.minDomain=self.distance1.y-50;
+        equationForDesired.maxDomain=self.distance1.y+50;
+        equationForDesired.domainIncrement=2;
+    } else if (!desiredTime) {//height
+        equationForDesired=[[Equation alloc] initWithFunction:[NSString aDouble:self.desiredHeight] variable:@"x"];
+        equationForDesired.domainIncrement=5;//3 pixels per graphed point
+    }
+    equationForDesired.color=[UIColor colorWithRed:0 green:0 blue:1 alpha:.7];
+    if (equationForDesired) {
+        return [NSArray arrayWithObjects:equationForDesired, [self equationGraph], nil];
+    } else {
+        return [NSArray arrayWithObject:[self equationGraph]];
+    }
 }
 
 @synthesize velocity, gravity, initialX, initialY, desiredHeight, desiredDistance, time1, time2, distance1, distance2;

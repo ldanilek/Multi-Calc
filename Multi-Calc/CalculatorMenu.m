@@ -26,8 +26,6 @@
 
 @end
 
-#import "Equation.h"
-
 @implementation CalculatorMenu
 
 @synthesize currentViewController=_currentViewController;
@@ -529,6 +527,10 @@
         myLifeView.wraps=[Setting valueForSettingTitle:CONWAYWRAPS];
         UITapGestureRecognizer *reLoadGesture = [[UITapGestureRecognizer alloc] initWithTarget:myLifeView action:@selector(reLoadLife:)];
         reLoadGesture.numberOfTapsRequired=2;
+        [myLifeView addGestureRecognizer:reLoadGesture];
+        reLoadGesture.numberOfTouchesRequired=2;
+        [myLifeView addGestureRecognizer:reLoadGesture];
+        reLoadGesture.numberOfTouchesRequired=3;
         [myLifeView addGestureRecognizer:reLoadGesture];
         [myLifeView go];
         [self.view addSubview:myLifeView];

@@ -11,6 +11,82 @@
 
 @implementation NSString (MathematicAnalyzation)
 
+- (NSString *)replaceText:(NSString *)text withValue:(NSString *)value //replaces with (value)
+{
+    NSString *toReplace = [NSString stringWithFormat:@"(%@)", value];
+    return [self stringByReplacingOccurrencesOfString:text withString:toReplace];
+}
+
++ (NSSet *)operations {
+    return [NSSet setWithObjects:@"+", @"-", @"*", @"/", @"^", nil];
+}
+
+- (BOOL)hasOperationSuffix {
+    for (NSString *operation in [NSString operations]) {
+        if ([self hasSuffix:operation]) {
+            return YES;
+        }
+    }
+    return [self length]==0;
+}
+
+- (BOOL)hasOperationPrefix {
+    for (NSString *operation in [NSString operations]) {
+        if ([self hasPrefix:operation]) {
+            return YES;
+        }
+    }
+    return [self length]==0;
+}
+
+#define PHI @"Φ"
+#define PI @"π"
+
+- (NSString *)replaceSymbols {
+    NSString *symbolsReplaced = [NSString stringWithString:self];
+    symbolsReplaced=[symbolsReplaced stringByReplacingOccurrencesOfString:PI withString:@"pi"];
+    symbolsReplaced=[symbolsReplaced stringByReplacingOccurrencesOfString:PHI withString:@"phi"];
+    return symbolsReplaced;
+}
+
+- (NSString *)preRenderForCalculation {
+    NSString *preRendered = [self pad];
+    preRendered=[preRendered replaceSymbols];
+    for (NSString *variable in [Variables variables]) {
+        NSString *value = [[Variables variables] objectForKey:variable];
+        //replace varibles
+        preRendered=[preRendered replaceText:variable withValue:value];
+    }
+    for (NSString *constant in [Variables constants]) {
+        NSString *value = [[[Variables constants] objectForKey:constant] description];
+        //replace constants
+        if (![constant equals:@"e"]) {
+            preRendered=[preRendered replaceText:constant withValue:value];
+        } else {
+            NSString *toReplace = [NSString stringWithFormat:@"(%@)", value];
+            for (int indexOfLetter = 0; indexOfLetter<[preRendered length]; indexOfLetter++) {
+                NSRange letterRange = NSMakeRange(indexOfLetter, 1);
+                NSString *letter = [preRendered letterAtIndex:indexOfLetter];
+                if ([letter equals:@"e"]) {
+                    NSString *before = [preRendered substringToIndex:indexOfLetter];
+                    NSString *after = [preRendered substringFromIndex:indexOfLetter+1];
+                    BOOL beforeHasOperationAsSuffix = [before hasOperationSuffix];
+                    BOOL afterHasOperationAsPrefix = [after hasOperationPrefix];
+                    if (beforeHasOperationAsSuffix&&afterHasOperationAsPrefix) {
+                        preRendered=[preRendered stringByReplacingCharactersInRange:letterRange withString:toReplace];
+                    }
+                }
+            }
+        }
+    }
+    for (NSString *hiddenConstant in [Variables hiddenConstants]) {
+        NSString *value = [[[Variables hiddenConstants] objectForKey:hiddenConstant] description];
+        //replace hiddens
+        preRendered=[preRendered replaceText:hiddenConstant withValue:value];
+    }
+    return preRendered;
+}
+
 - (NSString *)pad {
     NSString *padded = [NSString stringWithString:self];
     while ([padded occurancesOfString:@"("]>[padded occurancesOfString:@")"]) {
@@ -286,7 +362,7 @@ static long long factorial(long long toFactorial) {
                             NSString *before=[expression substringToIndex:range4before.location];
                             NSString *after = [expression substringFromIndex:range4before.location];
                             expression=[NSString stringWithFormat:@"%@*%@", before, after];
-                            range4before=NSMakeRange(range4before.location+1, range4before.length);
+                            //range4before=NSMakeRange(range4before.location+1, range4before.length);
                             rangeOfParenthesis.location++;
                         }
                     }
@@ -559,7 +635,7 @@ static long long factorial(long long toFactorial) {
     if ([self equals:INVALIDINPUT]) {
         return error(InvalidInput);
     }
-    NumberValue analyzed = value(0);
+    NumberValue analyzed;
     NSString *toCutDown = [NSString stringWithString:self];
     if ([self hasPrefix:@"-"]) {
         toCutDown=[self deleteFirst:@"-"];
@@ -680,13 +756,12 @@ static long long factorial(long long toFactorial) {
     if (!self.length) {
         return error(BlankInput);
     }
-    NumberValue angleInDegrees = value(0);
-    NumberValue angleInRadians = value(0);
+    NumberValue angleInRadians;
     BOOL inDegrees = ![Setting valueForSettingTitle:@"Radians"];
     if ([self hasSuffix:@"degrees"]) inDegrees=YES;
     if ([self hasSuffix:@"°"]) inDegrees=YES;
     if (inDegrees) {
-        angleInDegrees = [self analyzeExpression];
+        NumberValue angleInDegrees = [self analyzeExpression];
         angleInRadians=Multiply(angleInDegrees, value(M_PI / 180));
     } else {
         angleInRadians = [self analyzeExpression];

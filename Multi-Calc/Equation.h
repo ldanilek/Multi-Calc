@@ -8,6 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import "NSString+FuntionAnalyzation.h"
+#import "MultiCalcProtocol.h"
 
 typedef enum {
     EquationTypeFunction,
@@ -17,6 +18,9 @@ typedef enum {
 
 @interface Equation : NSObject
 
++ (Equation *)lineFromPointA:(Cartesian)a toPointB:(Cartesian)b;
+
++ (UIColor *)anyColor;
 + (UIColor *)colorForName:(NSString *)colorName;
 + (NSString *)nameForColor:(UIColor *)color;
 - (NSString *)functionDescription;
@@ -35,5 +39,9 @@ typedef enum {
 @property (nonatomic, strong) Function function;
 @property (nonatomic, strong) Function functionY;
 @property (nonatomic, strong) UIColor *color;
+//for domain parameters, NIL_VALUE means default
+@property (nonatomic) double minDomain;//ignored in function
+@property (nonatomic) double maxDomain;//ignored in function
+@property (nonatomic) double domainIncrement;//for functions, this is in pixels per point graphed
 
 @end

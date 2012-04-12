@@ -43,11 +43,10 @@
     NumberValue(^square)(NumberValue) = ^(NumberValue toSquare) {
         return Multiply(toSquare, toSquare);
     };
-    NumberValue discriminant=value(0);
-    NumberValue underSQRT=value(0);
+    NumberValue underSQRT = value(0);
     if (a.value) {
         underSQRT = Subtract(square(b),Multiply(Multiply(value(4),a),c));
-        discriminant = SquareRoot(underSQRT);
+        NumberValue discriminant = SquareRoot(underSQRT);
         NumberValue negativeB = Multiply(value(-1),b);
         NumberValue twoA = Multiply(value(2),a);
         self.x1 = Divide(Add(negativeB,discriminant),twoA);

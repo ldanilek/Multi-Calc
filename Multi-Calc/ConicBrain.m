@@ -94,6 +94,7 @@
     for (NSString *equationString in [self stringEquationsOfConic]) {
         Equation *equation = [[Equation alloc] initWithFunction:equationString variable:@"x"];
         equation.color=conicColor;
+        equation.domainIncrement=.1;
         [conics addObject:equation];
     }
     return [conics copy];
@@ -774,7 +775,7 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
             self.focus1=ThreeDCoordinate(value(self.center.x.value+self.distanceToFocus), self.center.y, error(BlankInput));
             self.focus2=ThreeDCoordinate(value(self.center.x.value-self.distanceToFocus), self.center.y, error(BlankInput));
         }
-        otherSideOfEquation=1;
+        //otherSideOfEquation=1;
         
     } else if (self.conicType==ConicParabola) {
         self.eccentricity=1;
@@ -790,7 +791,7 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
             double k = -1*otherSideOfEquation/yCoefficient;//xSquaredCoefficient(x-h)^2=yCoefficent(y-k)
             self.vertex1=ThreeDCoordinate(value(h), value(k), error(BlankInput));
             double dividedOver=yCoefficient/xSquaredCoefficent;
-            xSquaredCoefficent=1;
+            //xSquaredCoefficent=1;
             double p=dividedOver/4;
             self.focus1=ThreeDCoordinate(value(h), value(k+p), error(BlankInput));
             [self setHorizontalDirectrix:k-p];
@@ -806,7 +807,7 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
             double h = -1*otherSideOfEquation/xCoefficient;//ySquaredCoefficient(y-k)^2=xCoefficient(x-h)
             self.vertex1=ThreeDCoordinate(value(h), value(k), error(BlankInput));
             double dividedOver = xCoefficient/ySquaredCoefficient;
-            ySquaredCoefficient=1;
+            //ySquaredCoefficient=1;
             double p = dividedOver/4;
             self.focus1=ThreeDCoordinate(value(h+p), value(k), error(BlankInput));
             [self setVerticalDirectrix:h-p];

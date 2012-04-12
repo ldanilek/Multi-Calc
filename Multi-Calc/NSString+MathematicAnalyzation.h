@@ -20,6 +20,7 @@
 
 @interface NSString (MathematicAnalyzation)
 
+- (NSString *)preRenderForCalculation;
 - (NSString *)pad;
 - (Vector)analyzeVector;
 - (NumberValue)analyzeAngle;

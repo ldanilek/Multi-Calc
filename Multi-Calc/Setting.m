@@ -190,7 +190,7 @@
         }
         return randomNumber;
     };
-    int random = randomBetween(0,100);
+    int random;
     NSArray *settingTitles = [self settingTitles];
     for (NSString *setting in settingTitles) {
         random = randomBetween(0,100);

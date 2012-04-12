@@ -8,6 +8,7 @@
 
 #import "EquationEditViewController.h"
 #import "CalculatorButtonsView.h"
+#import "NSString+MathematicAnalyzation.h"
 
 @interface EquationEditViewController ()
 @property (weak, nonatomic) IBOutlet UISegmentedControl *parametricInputControl;
@@ -71,7 +72,7 @@
 
 - (void)insertCursor {
     NSString *newLineText = self.equationTextView.text;
-    newLineText = [EquationEditViewController insertString:CURSOR intoString:self.equationTextView.text atIndex:self.cursorIndex];
+    newLineText = [EquationEditViewController insertString:CURSOR intoString:newLineText atIndex:self.cursorIndex];
     self.equationTextView.text=newLineText;
     [self performSelector:@selector(removeCursor) withObject:nil afterDelay:CURSOR_BLINK_TIME];
 }
@@ -254,9 +255,9 @@
 - (IBAction)save:(id)sender {
     [self noBlinkingOrCursor];
     if (self.changedEquation.type==EquationTypeParametric&&self.parametricInputControl.selectedSegmentIndex) {
-        self.changedEquation.functionYString=self.equationTextView.text;
+        self.changedEquation.functionYString=[self.equationTextView.text preRenderForCalculation];
     } else {
-         self.changedEquation.functionString=self.equationTextView.text;
+         self.changedEquation.functionString=[self.equationTextView.text preRenderForCalculation];
     }
     [self.delegate editEquationViewController:self changedEquation:self.equationToEdit toEquation:self.changedEquation];
 }

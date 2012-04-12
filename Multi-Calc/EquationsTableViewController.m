@@ -10,6 +10,7 @@
 #import "CalculatorBrain.h"
 #import "NSString+ConvenienceString.h"
 #import "Equation.h"
+#import "NSArray+Convenience.h"
 
 @interface EquationsTableViewController ()
 
@@ -25,8 +26,17 @@
     return [NSArray arrayWithObjects:@"Function", @"Parametric", @"Polar", nil];
 }
 
+//#define SHOULD_NOT_RELOAD_EQUATIONS @"don't reload equations"
+
 - (void)viewDidLoad
 {
+    /*if (![[NSUserDefaults standardUserDefaults] boolForKey:SHOULD_NOT_RELOAD_EQUATIONS]) {
+        for (Equation *equation in [self.brain equations]) {
+            [self.brain removeEquation:equation];
+            [self.brain storeEquation:equation];
+        }
+        //[[NSUserDefaults standardUserDefaults] setBool:YES forKey:SHOULD_NOT_RELOAD_EQUATIONS];
+    }*/
     [super viewDidLoad];
 
     // Uncomment the following line to preserve selection between presentations.
@@ -78,6 +88,9 @@
 }
 
 - (void)editEquationViewController:(id)editViewController changedEquation:(Equation *)oldEquation toEquation:(Equation *)newEquation {
+    if (!oldEquation.functionString.length) {
+        newEquation.color=[Equation anyColor];
+    }
     [self.brain removeEquation:oldEquation];
     [self.brain storeEquation:newEquation];
     if ([self presentedViewController]) {

@@ -7,11 +7,61 @@
 //
 
 #import "CosinesBrain.h"
+#import "Equation.h"
+#import "NSArray+Convenience.h"
 
 @implementation CosinesBrain
 
-@synthesize formula, name;
+- (Cartesian)vertexA {
+    double x = 0;
+    double y = 0;
+    Cartesian vertexA;
+    vertexA.x=x;
+    vertexA.y=y;
+    return vertexA;
+}
 
+- (Cartesian)vertexB {
+    double y = 0;
+    double x = self.c;
+    Cartesian vertexB;
+    vertexB.x=x;
+    vertexB.y=y;
+    return vertexB;
+}
+
++ (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polarCoordinate {
+    Cartesian cartesian;
+    cartesian.x=cos(polarCoordinate.theta)*polarCoordinate.r;
+    cartesian.y=sin(polarCoordinate.theta)*polarCoordinate.r;
+    return cartesian;
+}
+
+- (Cartesian)vertexC {
+    Polar polarCoordinate;
+    polarCoordinate.r=self.b;
+    polarCoordinate.theta=self.angleA;
+    if (![Setting valueForSettingTitle:@"Radians"]) {//is in degrees, convert back to radians
+        polarCoordinate.theta*=M_PI;
+        polarCoordinate.theta/=180;
+    }
+    Cartesian cartesianCoordinate = [self.class cartesianCoordinateFromPolarCoordinate:polarCoordinate];
+    return cartesianCoordinate;
+}
+
+- (NSArray *)equationsForGraphing {
+    Equation *lineA = [Equation lineFromPointA:[self vertexC] toPointB:[self vertexB]];
+    Equation *lineB = [Equation lineFromPointA:[self vertexA] toPointB:[self vertexC]];
+    Equation *lineC = [Equation lineFromPointA:[self vertexA] toPointB:[self vertexB]];
+    NSArray *lines = [NSArray arrayWithObjects:lineA, lineB, lineC, nil];
+    [lines performOnObjects:^(Equation *line) {
+        line.domainIncrement=.05;
+        line.color=[UIColor blueColor];
+    }];
+    return lines;
+}
+
+@synthesize formula, name;
 
 - (NSString *)name
 {

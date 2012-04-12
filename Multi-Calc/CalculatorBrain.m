@@ -40,7 +40,7 @@
     return [self functionForEquation:equation.functionString variable:equation.variable];
 }
 
-#define EQUATIONS_ARRAY_KEY @"Array of All Equations"
+#define EQUATIONS_ARRAY_KEY @"Key for Array of All Equations"
 
 - (NSArray *)equations {
     return [[self allEquations] convertToEquations];
@@ -88,7 +88,23 @@
 
 - (void)removeEquation:(Equation *)equation {
     NSMutableArray *currentEquations = [NSMutableArray arrayWithArray:[self allEquations]];
-    [currentEquations removeObject:[equation archiveCopy]];
+    NSDictionary *archive = [equation archiveCopy];//new version
+    /*while ([currentEquations containsObjectWhichPasses:^(NSDictionary *object) {//may be missing keys
+        for (NSString *key in archive) {
+            if (![object objectForKey:key]) {
+                return YES;
+            }
+        }
+        return NO;
+    }]) {
+        NSMutableDictionary *truncatedEquationDictionary = [NSMutableDictionary dictionaryWithDictionary:archive];
+        [truncatedEquationDictionary removeObjectForKey:@"Min Domain"];
+        [truncatedEquationDictionary removeObjectForKey:@"Max Domain"];
+        [truncatedEquationDictionary removeObjectForKey:@"Domain Increment"];
+        archive=[truncatedEquationDictionary copy];
+    }*/
+    [currentEquations removeObject:archive];
+    
     [[NSUserDefaults standardUserDefaults] setObject:[currentEquations copy] forKey:EQUATIONS_ARRAY_KEY];
     [[NSUserDefaults standardUserDefaults] synchronize];
 }

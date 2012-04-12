@@ -76,14 +76,6 @@
 
 @synthesize cursorIndex=_cursorIndex;
 
-- (unsigned int)safeCursorIndex {
-    NSString *lineText = self.expressionTextView.text;
-    if (_cursorIndex>lineText.length) {
-        _cursorIndex=lineText.length;
-    }
-    return _cursorIndex;
-}
-
 - (void)setCursorIndex:(unsigned int)cursorIndex {//range: 0 to end of screen
     if (cursorIndex!=_cursorIndex) {
         NSString *currentText = [self.expressionTextView.text stringByReplacingOccurrencesOfString:CURSOR withString:@""];
@@ -97,7 +89,7 @@
 
 - (void)insertCursor {
     NSString *newLineText = self.expressionTextView.text;
-    newLineText = [CalculatorViewController insertString:CURSOR intoString:self.expressionTextView.text atIndex:self.cursorIndex];
+    newLineText = [CalculatorViewController insertString:CURSOR intoString:newLineText atIndex:self.cursorIndex];
     self.expressionTextView.text=newLineText;
     [self performSelector:@selector(removeCursor) withObject:nil afterDelay:CURSOR_BLINK_TIME];
 }
@@ -362,7 +354,13 @@
 
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
-    BOOL portrait = (self.interfaceOrientation == UIInterfaceOrientationPortrait)||(self.interfaceOrientation == UIInterfaceOrientationPortraitUpsideDown);
+    UIDeviceOrientation orientation = [[UIDevice currentDevice] orientation];
+    BOOL portrait = (orientation == UIDeviceOrientationPortrait)||(orientation == UIDeviceOrientationPortraitUpsideDown)||(orientation == UIDeviceOrientationFaceDown)||(orientation==UIDeviceOrientationFaceUp);
+    NSString *mode = @"Landscape";
+    if (portrait) {
+        mode=@"Portrait";
+    }
+    NSLog(@"ViewDidLayoutSubviews is called in %@ mode", mode);
     if (portrait) {
         if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
             self.expressions.frame=CGRectMake(6, 50, 755, 318);
@@ -371,9 +369,10 @@
         }
     } else {
         CGRect screen = [[UIScreen mainScreen] bounds];
-        UINavigationBar *navigationBar = [[[self.view subviews] filter:^(UIView *view){
+        /*UINavigationBar *navigationBar = [[[self.view subviews] filter:^(UIView *view){
             return [view isKindOfClass:[UINavigationBar class]];
-        }] lastObject];
+        }] lastObject];*/
+        UINavigationBar *navigationBar = [self.view.subviews objectOfClass:[UINavigationBar class]];
         double topBarHeight = navigationBar.bounds.size.height;
         double bottomBarHeight = self.tabBarController.tabBar.bounds.size.height;
         double statusBar = 20;

@@ -11,6 +11,13 @@
 
 @implementation NSString (ConvenienceString)
 
+- (NSString *)letterAtIndex:(unsigned int)index {
+    if (index>=self.length) {
+        return nil;
+    }
+    return [self substringWithRange:NSMakeRange(index, 1)];
+}
+
 - (NSString *)cutOffToWidth:(float)width withFont:(UIFont *)font {
     CGSize initialSize = [self sizeWithFont:font];
     if (initialSize.width<width) {

@@ -10,12 +10,13 @@
 
 @implementation PermutComboBrain
 
+static long long factorialFunction(int tofactorial) {
+    if (tofactorial<=1) return (long long)1;
+    return tofactorial*factorialFunction(tofactorial-1);
+};
+
 - (void)compute
 {
-    long long(^factorial)(int) = ^(int tofactorial) {
-        if (tofactorial<=1) return (long long)1;
-        return tofactorial*factorial(tofactorial-1);
-    };
     combo = [[self.inputs objectAtIndex:2] hasPrefix:@"c"];
     n = [[self.inputs objectAtIndex:0] analyzeExpression];
     r = [[self.inputs objectAtIndex:1] analyzeExpression];
@@ -31,7 +32,7 @@
             for (int num=k.value+1; num<=n.value; num++) {
                 number*=num;
             }
-            long long rFactorial = factorial(r.value);
+            long long rFactorial = factorialFunction(r.value);
             answer.value=number/rFactorial;
         } else {
             if (n.value==r.value) {
@@ -41,7 +42,7 @@
                 for (long long num=r.value+1; num<=n.value; num++) {
                     number*=num;
                 }
-                long long kFactorial = factorial(k.value);
+                long long kFactorial = factorialFunction(k.value);
                 answer.value=number/kFactorial;
             }
         }

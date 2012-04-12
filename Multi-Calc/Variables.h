@@ -11,9 +11,9 @@
 
 @interface Variables : NSObject
 
-+ (NSDictionary *)hiddenConstants;
-+ (NSDictionary *)constants;
-+ (NSDictionary *)variables;
++ (NSDictionary *)hiddenConstants;//same as constants
++ (NSDictionary *)constants;//dictionary key constantname value nsnumber double
++ (NSDictionary *)variables;//dictionary key variablename value string numbervalue
 + (NumberValue)variable:(NSString *)variable;
 + (void)setVariable:(NSString *)variable toValue:(NumberValue)newMemoryValue;
 + (void)messUpVariables;

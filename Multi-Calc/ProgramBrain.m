@@ -354,7 +354,7 @@
     clearText = [@" " stringByAppendingString:clearText];
     for (int n=0; n<letters.count; n++) {
         NSString *letter = [letters objectAtIndex:n];
-        NSString *decodedLetter = letter;
+        NSString *decodedLetter;// = letter;
         if (![letter containsString:@"*"]) {
             if ([clearText containsString:letter]) {
                 int index = [[ProgramBrain value:letter convertBase:variation toBase:10] intValue];
