@@ -94,7 +94,7 @@
     for (NSString *equationString in [self stringEquationsOfConic]) {
         Equation *equation = [[Equation alloc] initWithFunction:equationString variable:@"x"];
         equation.color=conicColor;
-        equation.domainIncrement=.1;
+        equation.domainIncrement=1.0/3.0;//one graph point every 1/3 pixel
         [conics addObject:equation];
     }
     return [conics copy];

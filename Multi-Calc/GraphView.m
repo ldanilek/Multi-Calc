@@ -369,7 +369,7 @@
     //want xincrement and yincrement to be like .00001, .0005, 5, 1000, or 50000
     
     double xinbounds = [self xInBoundsFromGraphX:0];
-    for (NSNumber *number in [self yTicks]) {
+    for (NSNumber *number in [self yTicks]) {//along y axis
         double y=[number doubleValue];
         double yinbounds = [self yInBoundsFromGraphY:y];
         CGContextMoveToPoint(context, xinbounds-tickPixels, yinbounds);
@@ -377,6 +377,12 @@
         NSString *tickTitle = [yrounder stringFromNumber:number];
         CGSize sizeOfText = [tickTitle sizeWithFont:font];
         CGPoint pointForTickTitle = CGPointMake(xinbounds-tickPixels-sizeOfText.width, yinbounds-sizeOfText.height/2);
+        double maximumX = self.bounds.size.width-sizeOfText.width;
+        if (pointForTickTitle.x<0) {
+            pointForTickTitle.x=0;
+        } else if (pointForTickTitle.x>maximumX) {
+            pointForTickTitle.x=maximumX;
+        }
         [[yrounder stringFromNumber:number] drawAtPoint:pointForTickTitle withFont:font];
     }
     
@@ -389,6 +395,12 @@
         NSString *tickTitle = [xrounder stringFromNumber:number];
         CGSize sizeOfText = [tickTitle sizeWithFont:font];
         CGPoint pointForTickTitle = CGPointMake(xinbounds-sizeOfText.width/2, yinbounds+tickPixels);
+        double maximumY = self.bounds.size.height-sizeOfText.height;
+        if (pointForTickTitle.y<0) {
+            pointForTickTitle.y=0;
+        } else if (pointForTickTitle.y>maximumY) {
+            pointForTickTitle.y=maximumY;
+        }
         [tickTitle drawAtPoint:pointForTickTitle withFont:font];
     }
     
