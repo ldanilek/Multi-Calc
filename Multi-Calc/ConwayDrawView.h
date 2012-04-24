@@ -18,6 +18,8 @@
 - (void)go;
 - (id)initWithFrame:(CGRect)frame width:(unsigned int)width height:(unsigned int)height framesPerSecond:(double)framesPerSecond;
 
+- (void)reLoadLife;
+
 @property (nonatomic, strong) UIColor *liveColor;
 
 @end

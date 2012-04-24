@@ -7,7 +7,14 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "MultiCalcProtocol.h"
+
+@class EditVariablesController;
+
+@protocol EditVariableDelegateProtocol <NSObject>
+
+- (void)editVariableController:(EditVariablesController *)evc changedVariable:(NSString *)variable toVariable:(NSString *)newVariable andValue:(NSString *)value toValue:(NSString *)newValue;
+
+@end
 
 @interface EditVariablesController : UIViewController <UITextFieldDelegate>
 
@@ -16,7 +23,7 @@
 @property (weak, nonatomic) id <EditVariableDelegateProtocol> delegate;
 
 @property (strong, nonatomic) NSString *oldVariable;
-@property (nonatomic) NumberValue oldValue;
+@property (strong, nonatomic) NSString * oldValue;
 
 - (IBAction)finished;
 - (IBAction)cancel:(id)sender;

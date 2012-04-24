@@ -22,7 +22,7 @@
 
 @implementation ConwayDrawView
 
-- (void)reLoadLife:(UITapGestureRecognizer *)tapgr {
+- (void)reLoadLife {
     [self stop];
     self.brain=nil;
     [self go];

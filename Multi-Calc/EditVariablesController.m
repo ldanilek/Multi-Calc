@@ -34,16 +34,14 @@
 - (BOOL)textFieldShouldReturn:(UITextField *)textField{
     if (self.variableValue.text.length&&self.variableName.text.length) {
         [self finished];
-        return YES;
-    } else {
-        return NO;
     }
     [textField resignFirstResponder];
+    return YES;
 }
 
 - (void)viewWillAppear:(BOOL)animated {
     self.variableName.text=self.oldVariable;
-    self.variableValue.text=[NSString displayOfValue:self.oldValue];
+    self.variableValue.text=self.oldValue;
     [super viewWillAppear:animated];
 }
 
@@ -64,7 +62,7 @@
 - (IBAction)finished
 {
     if (self.variableName.text.length) {
-        [self.delegate editVariableController:(EditVariablesController *)self changedVariable:(NSString *)self.oldVariable toVariable:(NSString *)self.variableName.text andValue:self.oldValue toValue:[self.variableValue.text analyzeExpression]];
+        [self.delegate editVariableController:(EditVariablesController *)self changedVariable:(NSString *)self.oldVariable toVariable:(NSString *)self.variableName.text andValue:self.oldValue toValue:self.variableValue.text];
     }
 }
 

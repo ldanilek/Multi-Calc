@@ -7,10 +7,25 @@
 //
 
 #import "System2EquationsBrain.h"
+#import "Equation.h"
 
 @implementation System2EquationsBrain
 
 @synthesize formula, name;
+
+- (NSArray *)equationsForGraphing {
+    [self loadInputs];
+    //ax+by=c
+    //dx+ey=f
+    //y=(c-ax)/b
+    //y=(f-dx)/e
+    NSString *format = @"(%g-%gx)/%g";
+    NSString *firstEquation = [NSString stringWithFormat:format, self.c, self.a, self.b];
+    NSString *secondEquation = [NSString stringWithFormat:format, self.f, self.d, self.e];
+    Equation *first = [[Equation alloc] initWithFunction:firstEquation variable:@"x"];
+    Equation *second = [[Equation alloc] initWithFunction:secondEquation variable:@"x"];
+    return [NSArray arrayWithObjects:first, second, nil];
+}
 
 - (NSString *)name
 {
@@ -30,14 +45,18 @@
 
 @synthesize a, b, c, d, e, f, x, y;
 
-- (void)compute
-{
+- (void)loadInputs {
     self.a = [[self.inputs objectAtIndex:0] analyzeExpression].value;
     self.b = [[self.inputs objectAtIndex:1] analyzeExpression].value;
     self.c = [[self.inputs objectAtIndex:2] analyzeExpression].value;
     self.d = [[self.inputs objectAtIndex:3] analyzeExpression].value;
     self.e = [[self.inputs objectAtIndex:4] analyzeExpression].value;
     self.f = [[self.inputs objectAtIndex:5] analyzeExpression].value;
+}
+
+- (void)compute
+{
+    [self loadInputs];
     if ((a==NIL_VALUE)||(b==NIL_VALUE)||(c==NIL_VALUE)||(d==NIL_VALUE)||(e==NIL_VALUE)||(f==NIL_VALUE)) {
         self.outputs=[NSArray arrayWithObjects:@"(?)", @"(?)", nil];
         return;

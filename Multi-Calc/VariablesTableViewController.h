@@ -16,6 +16,5 @@
 - (IBAction)backToMenu:(id)sender;
 @property (strong) NSDictionary *variableDictionary;
 - (id)initWithVariables:(NSDictionary *)variables;
-- (void)editVariableController:(EditVariablesController *)evc changedVariable:(NSString *)variable toVariable:(NSString *)newVariable andValue:(NumberValue)value toValue:(NumberValue)newValue;
 
 @end

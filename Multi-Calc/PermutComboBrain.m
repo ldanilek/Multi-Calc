@@ -17,7 +17,7 @@ static long long factorialFunction(int tofactorial) {
 
 - (void)compute
 {
-    combo = [[self.inputs objectAtIndex:2] hasPrefix:@"c"];
+    combo = [[[self.inputs objectAtIndex:2] lowercaseString] hasPrefix:@"c"];
     n = [[self.inputs objectAtIndex:0] analyzeExpression];
     r = [[self.inputs objectAtIndex:1] analyzeExpression];
     NumberValue k = Subtract(n,r);
@@ -33,7 +33,7 @@ static long long factorialFunction(int tofactorial) {
                 number*=num;
             }
             long long rFactorial = factorialFunction(r.value);
-            answer.value=number/rFactorial;
+            answer=value(number/rFactorial);
         } else {
             if (n.value==r.value) {
                 answer=value(1);
@@ -43,7 +43,7 @@ static long long factorialFunction(int tofactorial) {
                     number*=num;
                 }
                 long long kFactorial = factorialFunction(k.value);
-                answer.value=number/kFactorial;
+                answer=value(number/kFactorial);
             }
         }
     } else {
@@ -62,7 +62,7 @@ static long long factorialFunction(int tofactorial) {
 - (NSArray *)inputTitles
 {
     if (!_inputTitles){
-        _inputTitles = [[NSMutableArray alloc] initWithObjects:@"n", @"r", @"p/c", nil];
+        _inputTitles = [[NSMutableArray alloc] initWithObjects:@"n", @"r", @"P", nil];
     }
     return _inputTitles;
 }
@@ -70,9 +70,32 @@ static long long factorialFunction(int tofactorial) {
 - (NSArray *)outputTitles
 {
     if (!_outputTitles){
-        _outputTitles = [[NSMutableArray alloc] initWithObjects:@"total", nil];
+        _outputTitles = [[NSMutableArray alloc] initWithObjects:@"=", nil];
     }
     return _outputTitles;
+}
+
+- (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait convert:(BOOL)convert {
+    CGRect frame=CGRectZero;
+    if (type==ProgramViewTypeInput) {
+        //custom
+        frame=[super frameForType:ProgramViewTypeInput index:1 iPad:iPad orientationPortrait:portrait convert:convert];
+        if (index==1) {
+            frame.origin.x+=140;
+            frame.size.width/=2;
+        } else if (index==2) {
+            frame.origin.x+=100;
+            frame.origin.y-=10;
+            frame.size.width/=2.7;
+        } else {
+            frame.size.width/=2;
+            frame.origin.x+=50;
+        }
+    } else {
+        frame=[super frameForType:type index:index iPad:iPad orientationPortrait:portrait convert:convert];
+        frame.origin.y+=30;
+    }
+    return frame;
 }
 
 @synthesize onlyOneInput;
@@ -89,7 +112,7 @@ static long long factorialFunction(int tofactorial) {
         if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
             name=@"Permutations and Combinations";
         } else {
-            name = @"Permut/Combo";
+            name = @"Combinatoric";
         }
     }
     return name;

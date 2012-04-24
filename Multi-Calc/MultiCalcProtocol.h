@@ -341,14 +341,6 @@ static BOOL nonBlankGoodCoordinate(ThreeD coord) {
 
 @end
 
-@class EditVariablesController;
-
-@protocol EditVariableDelegateProtocol <NSObject>
-
-- (void)editVariableController:(EditVariablesController *)evc changedVariable:(NSString *)variable toVariable:(NSString *)newVariable andValue:(NumberValue)value toValue:(NumberValue)newValue;
-
-@end
-
 @class Equation;
 
 @protocol EditEquationDelegate <NSObject>

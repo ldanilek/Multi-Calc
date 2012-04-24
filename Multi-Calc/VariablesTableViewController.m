@@ -12,13 +12,13 @@
 
 @implementation VariablesTableViewController
 
-- (void)editVariableController:(EditVariablesController *)evc changedVariable:(NSString *)variable toVariable:(NSString *)newVariable andValue:(NumberValue)value toValue:(NumberValue)newValue
+- (void)editVariableController:(EditVariablesController *)evc changedVariable:(NSString *)variable toVariable:(NSString *)newVariable andValue:(NSString *)value toValue:(NSString *)newValue
 {
     [Variables deleteVariable:variable];
-    [self.class setVariable:newVariable toValue:newValue];
+    [Variables setVariable:newVariable toValue:[newValue analyzeExpression]];
     NSMutableDictionary *mutable = [[NSMutableDictionary alloc] initWithDictionary:self.variableDictionary];
     [mutable removeObjectForKey:variable];
-    [mutable setObject:[NSString displayOfValue:newValue] forKey:newVariable];
+    [mutable setObject:newValue forKey:newVariable];
     self.variableDictionary=[[NSDictionary alloc] initWithDictionary:mutable];
     [self.tableView reloadData];
     [self dismissModalViewControllerAnimated:YES];
@@ -48,23 +48,14 @@
         EditVariablesController *editVC = segue.destinationViewController;
         editVC.delegate = self;
         editVC.oldVariable=@"";
-        editVC.oldValue=value(0);
+        editVC.oldValue=@"0";
     } else if ([segue.identifier equals:@"Edit Variable"]) {
         EditVariablesController *editVC = segue.destinationViewController;
         editVC.delegate = self;
         NSIndexPath *indexPath = [self.tableView indexPathForCell:sender];
         editVC.oldVariable=[[self variablesOrdered] objectAtIndex:indexPath.row];
-        editVC.oldValue=[[self.variableDictionary objectForKey:editVC.oldVariable] analyzeExpression];
+        editVC.oldValue=[self.variableDictionary objectForKey:editVC.oldVariable];
     }
-}
-
-- (IBAction)newVariable
-{
-    EditVariablesController *editVC = [[EditVariablesController alloc] init];
-    editVC.delegate = self;
-    editVC.oldVariable=@"";
-    editVC.oldValue=value(0);
-    [self.navigationController pushViewController:editVC animated:YES];
 }
 
 @synthesize variableDictionary=_variableDictionary;
@@ -118,7 +109,6 @@
     }
     cell.textLabel.text=[titles objectAtIndex:indexPath.row];
     cell.detailTextLabel.text=[NSString stringWithFormat:@"%@",[values objectAtIndex:indexPath.row]];
-    cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
     
     return cell;
 }
@@ -167,6 +157,7 @@
 }
 */
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
     [self performSegueWithIdentifier:@"Edit Variable" sender:[tableView cellForRowAtIndexPath:indexPath]];
 }
 

@@ -9,12 +9,13 @@
 #import "ProgramBrain.h"
 
 @interface PolygonAreaBrain : ProgramBrain {
-	NSMutableArray *points;
     NumberValue area;
     NumberValue perimeter;
 }
 
-@property (readonly, nonatomic) BOOL onlyOneInput;
+@property (nonatomic, strong) NSMutableArray *points;
+@property (nonatomic) unsigned int possiblePoints;
+@property (nonatomic, strong) NSMutableArray *equationsForGraphing;
 
 
 @end

@@ -516,6 +516,17 @@
     }
 }
 
+- (UIGestureRecognizer *)tapForReloadingWithFingers:(unsigned int)touches {
+    UITapGestureRecognizer *reloadGesture = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(reloadLife:)];
+    reloadGesture.numberOfTapsRequired=2;
+    reloadGesture.numberOfTouchesRequired=touches;
+    return reloadGesture;
+}
+
+- (void)reloadLife:(UITapGestureRecognizer *)tap {
+    [self.conwayLifeView reLoadLife];
+}
+
 - (void)backgroundViewAdd {
     self.timesSwiped=0;
     UIPanGestureRecognizer *panGesture=[[UIPanGestureRecognizer alloc] initWithTarget:self action:@selector(lifePan:)];
@@ -525,13 +536,9 @@
         myLifeView.liveColor=[UIColor blackColor];
         myLifeView.backgroundColor=[UIColor colorWithRed:0 green:0 blue:.5 alpha:1];
         myLifeView.wraps=[Setting valueForSettingTitle:CONWAYWRAPS];
-        UITapGestureRecognizer *reLoadGesture = [[UITapGestureRecognizer alloc] initWithTarget:myLifeView action:@selector(reLoadLife:)];
-        reLoadGesture.numberOfTapsRequired=2;
-        [myLifeView addGestureRecognizer:reLoadGesture];
-        reLoadGesture.numberOfTouchesRequired=2;
-        [myLifeView addGestureRecognizer:reLoadGesture];
-        reLoadGesture.numberOfTouchesRequired=3;
-        [myLifeView addGestureRecognizer:reLoadGesture];
+        [myLifeView addGestureRecognizer:[self tapForReloadingWithFingers:1]];
+        [myLifeView addGestureRecognizer:[self tapForReloadingWithFingers:2]];
+        [myLifeView addGestureRecognizer:[self tapForReloadingWithFingers:3]];
         [myLifeView go];
         [self.view addSubview:myLifeView];
         self.conwayLifeView=myLifeView;

@@ -53,9 +53,11 @@
     NSString *preRendered = [self pad];
     preRendered=[preRendered replaceSymbols];
     for (NSString *variable in [Variables variables]) {
-        NSString *value = [[Variables variables] objectForKey:variable];
-        //replace varibles
-        preRendered=[preRendered replaceText:variable withValue:value];
+        if (![THETA equals:variable]) {//don't want to replace theta
+            NSString *value = [[Variables variables] objectForKey:variable];
+            //replace varibles
+            preRendered=[preRendered replaceText:variable withValue:value];
+        }
     }
     for (NSString *constant in [Variables constants]) {
         NSString *value = [[[Variables constants] objectForKey:constant] description];
