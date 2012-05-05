@@ -10,27 +10,122 @@
 #import "CalculatorButtonsView.h"
 #import "NSString+MathematicAnalyzation.h"
 
-@interface EquationEditViewController ()
+@interface EquationEditViewController () <UIActionSheetDelegate>
 @property (weak, nonatomic) IBOutlet UISegmentedControl *parametricInputControl;
+@property (weak, nonatomic) IBOutlet UISegmentedControl *implicitInputControl;
+
+@property (strong, nonatomic) NSString *leftImplicit;
+@property (strong, nonatomic) NSString *rightImplicit;
+@property (strong, nonatomic) NSString *implicitRelationship;
 
 @end
 
 @implementation EquationEditViewController
 
+- (void)actionSheetCancel:(UIActionSheet *)actionSheet {
+    [self setText:self.implicitRelationship];
+}
+
+- (void)setImplicitRelationship:(NSString *)implicitRelationship {
+    _implicitRelationship=implicitRelationship;
+    [self.implicitInputControl setTitle:implicitRelationship forSegmentAtIndex:1];
+}
+
+- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
+    if ([actionSheet cancelButtonIndex]!=buttonIndex) {
+        self.implicitRelationship=[actionSheet buttonTitleAtIndex:buttonIndex];
+        [self setText:self.implicitRelationship];
+        [self.implicitInputControl setTitle:self.implicitRelationship forSegmentAtIndex:1];
+    }
+    self.implicitInputControl.selectedSegmentIndex=1;
+}
+
+@synthesize leftImplicit=_leftImplicit;
+@synthesize rightImplicit=_rightImplicit;
+@synthesize implicitRelationship=_implicitRelationship;
+
+- (NSString *)currentText {
+    return [self.equationTextView.text deleteSubstring:@"|"];
+}
+
+- (void)setText:(NSString *)text {
+    self.equationTextView.text=text;
+    self.cursorIndex=text.length;
+}
+
+- (void)chooseRelationship {
+    NSString *lessThan = [@"<" deleteFirst:self.implicitRelationship];
+    NSString *greaterThan = [@">" deleteFirst:self.implicitRelationship];
+    NSString *lessThanEqual = [@"≤" deleteFirst:self.implicitRelationship];
+    NSString *greaterThanEqual = [@"≥" deleteFirst:self.implicitRelationship];
+    NSMutableArray *otherButtons = [NSMutableArray arrayWithCapacity:4];
+    void(^maybeAdd)(NSString *) = ^(NSString *relationship) {
+        if (relationship.length) {
+            [otherButtons addObject:relationship];
+        }
+    };
+    maybeAdd(lessThan);
+    maybeAdd(greaterThan);
+    maybeAdd(lessThanEqual);
+    maybeAdd(greaterThanEqual);
+    UIActionSheet *actionSheet;
+    if ([self.implicitRelationship equals:@"="]) {
+        actionSheet=[[UIActionSheet alloc] initWithTitle:@"Choose Relationship" delegate:self cancelButtonTitle:nil destructiveButtonTitle:@"=" otherButtonTitles:@"<", @">", @"≤", @"≥", nil];
+    } else {
+        actionSheet = [[UIActionSheet alloc] initWithTitle:@"Choose Relationship" delegate:self cancelButtonTitle:self.implicitRelationship destructiveButtonTitle:@"=" otherButtonTitles:[otherButtons objectAtIndex:0], [otherButtons objectAtIndex:1], [otherButtons objectAtIndex:2], nil];
+    }
+    [actionSheet showFromTabBar:self.tabBarController.tabBar];
+}
+
+@synthesize oldImplicitValue;
+
+- (IBAction)implicitValueChanged:(UISegmentedControl *)sender {
+    switch (sender.selectedSegmentIndex) {
+        case 0://left
+            if (self.oldImplicitValue!=1) {
+                self.rightImplicit=[self currentText];
+            }
+            [self setText:self.leftImplicit];
+            break;
+            
+        case 1:
+            if (self.oldImplicitValue) {//right
+                self.rightImplicit=[self currentText];
+            } else {
+                self.leftImplicit=[self currentText];
+            }
+            [self setText:self.implicitRelationship];
+            [self chooseRelationship];
+            break;
+            
+        case 2:
+            if (self.oldImplicitValue!=1) {
+                self.leftImplicit=[self currentText];
+            }
+            [self setText:self.rightImplicit];
+            break;
+            
+        default:
+            NSLog(@"Outside of segmented controller bounds");
+            break;
+    }
+    self.oldImplicitValue=sender.selectedSegmentIndex;
+}
+
 - (IBAction)parametricInputValueChanged:(UISegmentedControl *)sender {
     if (self.parametricInputControl.selectedSegmentIndex) {
-        self.changedEquation.functionString=[self.equationTextView.text deleteSubstring:@"|"];
-        self.equationTextView.text=self.changedEquation.functionYString;
+        self.changedEquation.functionString=[self currentText];
+        [self setText:self.changedEquation.functionYString];
     } else {
-        self.changedEquation.functionYString=[self.equationTextView.text deleteSubstring:@"|"];
-        self.equationTextView.text=self.changedEquation.functionString;
+        self.changedEquation.functionYString=[self currentText];
+        [self setText:self.changedEquation.functionString];
     }
-    self.cursorIndex=self.equationTextView.text.length;
 }
 
 #define CURSOR @"|"
 
 @synthesize parametricInputControl = _parametricInputControl;
+@synthesize implicitInputControl = _implicitInputControl;
 
 @synthesize buttonViews=_buttonViews;
 @synthesize buttonScrollView = _buttonScrollView;
@@ -115,8 +210,10 @@
 @synthesize delegate=_delegate;
 
 - (void)addToDisplay:(NSString *)text {
-    self.equationTextView.text=[EquationEditViewController insertString:text intoString:self.equationTextView.text atIndex:self.cursorIndex];
-    self.cursorIndex+=text.length;
+    if (self.implicitInputControl.selectedSegmentIndex!=1) {
+        self.equationTextView.text=[EquationEditViewController insertString:text intoString:self.equationTextView.text atIndex:self.cursorIndex];
+        self.cursorIndex+=text.length;
+    }
 }
 
 - (void)clear {
@@ -129,14 +226,16 @@
 }
 
 - (void)deleteCharacter {
-    [self noBlinkingOrCursor];
-    NSString *text = [NSString stringWithString:self.equationTextView.text];
-    if (text.length) {
-        text=[text substringToIndex:text.length-1];
-        self.cursorIndex--;
+    if (self.implicitInputControl.selectedSegmentIndex!=1) {
+        [self noBlinkingOrCursor];
+        NSString *text = [NSString stringWithString:self.equationTextView.text];
+        if (text.length) {
+            text=[text substringToIndex:text.length-1];
+            self.cursorIndex--;
+        }
+        self.equationTextView.text=text;
+        [self blink];
     }
-    self.equationTextView.text=text;
-    [self blink];
 }
 
 - (IBAction)operationPressed:(UIButton *)sender {
@@ -187,9 +286,21 @@
 
 - (void)viewWillAppear:(BOOL)animated {
     [self.variableButton setTitle:self.changedEquation.variable forState:UIControlStateNormal];
-    self.equationTextView.text=self.changedEquation.functionString;
+    if (self.changedEquation.type==EquationTypeImplicit) {
+        NSString *relationship = [self.changedEquation.functionString relationshipString];
+        NSString *before = [self.changedEquation.functionString substringToIndex:[self.changedEquation.functionString rangeOfString:relationship].location];
+        NSString *after = [self.changedEquation.functionString substringFromIndex:[self.changedEquation.functionString rangeOfString:relationship].location+1];
+        self.leftImplicit=before;
+        self.rightImplicit=after;
+        self.implicitRelationship=relationship;
+        [self setText:self.leftImplicit];
+        [self makeVariableSmaller];
+    } else {
+        [self setText:self.changedEquation.functionString];
+    }
     self.typeControl.selectedSegmentIndex=[self indexOfType:self.changedEquation.type];
     self.parametricInputControl.hidden=self.changedEquation.type!=EquationTypeParametric;
+    self.implicitInputControl.hidden=self.changedEquation.type!=EquationTypeImplicit;
     self.equationTextView.textColor=self.changedEquation.color;
     self.cursorIndex=self.equationTextView.text.length;
     [self blink];
@@ -209,6 +320,7 @@
     [self setTypeControl:nil];
     [self setVariableButton:nil];
     [self setParametricInputControl:nil];
+    [self setImplicitInputControl:nil];
     [super viewDidUnload];
     // Release any retained subviews of the main view.
 }
@@ -220,14 +332,27 @@
         return EquationTypeParametric;
     } else if ([title equals:@"r ="]) {
         return EquationTypePolar;
+    } else if ([title equals:[self.typeControl titleForSegmentAtIndex:3]]) {
+        return EquationTypeImplicit;
     } else {
         NSLog(@"Unrecognized Type");
         return EquationTypeFunction;
     }
 }
 
+- (void)makeVariableSmaller {
+    self.variableButton.frame=CGRectMake(self.variableButton.frame.origin.x, self.variableButton.frame.origin.y, self.variableButton.frame.size.width/2.2, self.variableButton.frame.size.height);
+}
+
+- (void)makeVariableBigger {
+    self.variableButton.frame=CGRectMake(self.variableButton.frame.origin.x, self.variableButton.frame.origin.y, self.variableButton.frame.size.width*2.2, self.variableButton.frame.size.height);
+}
+
 - (IBAction)typeChanged:(UISegmentedControl *)sender
 {
+    if ([@"=" equals:self.changedEquation.functionString]) {
+        self.changedEquation.functionString=@"";
+    }
     [self noBlinkingOrCursor];
     NSString *title = [sender titleForSegmentAtIndex:sender.selectedSegmentIndex];
     self.changedEquation.type=[self typeForTitle:title];
@@ -235,13 +360,38 @@
     self.equationTextView.text = [self.equationTextView.text stringByReplacingOccurrencesOfString:self.variableButton.titleLabel.text withString:self.changedEquation.variable];
     [self.variableButton setTitle:self.changedEquation.variable forState:UIControlStateNormal];
     if (self.parametricInputControl.hidden||!self.parametricInputControl.selectedSegmentIndex) {
-        self.changedEquation.functionString=self.equationTextView.text;
+        if (self.implicitInputControl.hidden) {
+            self.changedEquation.functionString=self.equationTextView.text;
+        } else {
+            if (self.implicitInputControl.selectedSegmentIndex==0) {
+                self.leftImplicit=self.equationTextView.text;
+            } else if (self.implicitInputControl.selectedSegmentIndex==2) {
+                self.rightImplicit=self.equationTextView.text;
+            }
+        }
     } else {
         self.changedEquation.functionYString=self.equationTextView.text;
     }
+    if (!self.implicitInputControl.hidden) {
+        [self makeVariableBigger];
+    }
     self.parametricInputControl.hidden=self.changedEquation.type!=EquationTypeParametric;
     self.parametricInputControl.selectedSegmentIndex=0;
+    self.implicitInputControl.hidden=self.changedEquation.type!=EquationTypeImplicit;
+    self.implicitInputControl.selectedSegmentIndex=0;
     self.equationTextView.text=self.changedEquation.functionString;
+    
+    if (!self.implicitInputControl.hidden) {
+        if (![self.changedEquation.functionString containsString:[self.changedEquation.functionString relationshipString]]) {
+            self.changedEquation.functionString=@"=";
+        }
+        NSString *relationship = [self.changedEquation.functionString relationshipString];
+        self.implicitRelationship=relationship;
+        self.leftImplicit= [self.changedEquation.functionString substringToIndex:[self.changedEquation.functionString rangeOfString:relationship].location];
+        [self setText:self.leftImplicit];
+        self.rightImplicit=[self.changedEquation.functionString substringFromIndex:[self.changedEquation.functionString rangeOfString:relationship].location+1];
+        [self makeVariableSmaller];
+    }
     
     self.cursorIndex=self.equationTextView.text.length;
     [self blink];
@@ -256,6 +406,13 @@
     [self noBlinkingOrCursor];
     if (self.changedEquation.type==EquationTypeParametric&&self.parametricInputControl.selectedSegmentIndex) {
         self.changedEquation.functionYString=[self.equationTextView.text preRenderForCalculation];
+    } else if (self.changedEquation.type==EquationTypeImplicit) {
+        if (self.implicitInputControl.selectedSegmentIndex==0) {
+            self.leftImplicit=[self currentText];
+        } else if (self.implicitInputControl.selectedSegmentIndex==2) {
+            self.rightImplicit=[self currentText];
+        }
+        self.changedEquation.functionString=[NSString stringWithFormat:@"%@%@%@",[self.leftImplicit preRenderForCalculation], self.implicitRelationship, [self.rightImplicit preRenderForCalculation]];
     } else {
          self.changedEquation.functionString=[self.equationTextView.text preRenderForCalculation];
     }

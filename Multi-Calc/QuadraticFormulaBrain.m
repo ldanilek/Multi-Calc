@@ -7,6 +7,7 @@
 //
 
 #import "QuadraticFormulaBrain.h"
+#import "Equation.h"
 
 @implementation QuadraticFormulaBrain
 
@@ -27,6 +28,12 @@
         formula= @"<p>ax²+bx+c=y (x,0), Vertex, (x,0)</p><p>D=b²-4ac</p><p>x=(-b±√(D))/(2a)</p>";
     }
     return formula;
+}
+
+- (NSArray *)equationsForGraphing {
+    Equation *parabola = [[Equation alloc] initWithFunction:[NSString stringWithFormat:@"%gx^2+%gx+%g", self.a.value, self.b.value, self.c.value] variable:@"x"];
+    parabola.color=[UIColor colorWithRed:0 green:0 blue:.2 alpha:1];
+    return [NSArray arrayWithObject:parabola];
 }
 
 @synthesize a, b, c, x1, x2, h, k;

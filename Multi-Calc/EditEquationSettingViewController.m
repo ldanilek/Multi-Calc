@@ -7,6 +7,7 @@
 //
 
 #import "EditEquationSettingViewController.h"
+#import "UIColor+Convenience.h"
 
 @interface EditEquationSettingViewController ()
 
@@ -26,7 +27,7 @@
 }
 
 - (IBAction)colorChanged:(UISegmentedControl *)sender {
-    UIColor *newColor = [Equation colorForName:[sender titleForSegmentAtIndex:sender.selectedSegmentIndex]];
+    UIColor *newColor = [UIColor colorForName:[sender titleForSegmentAtIndex:sender.selectedSegmentIndex]];
     self.changedEquation.color=newColor;
 }
 
@@ -51,6 +52,9 @@
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    if (self.changedEquation.type==EquationTypeImplicit) {
+        return 1;
+    }
     return 2;
 }
 
@@ -59,7 +63,7 @@
 }
 
 - (void)viewWillAppear:(BOOL)animated {
-    NSString *colorName = [Equation nameForColor:self.changedEquation.color];
+    NSString *colorName = [self.changedEquation.color name];
     for (int index=0; index<self.colorPicker.numberOfSegments; index++) {
         NSString *segmentName = [self.colorPicker titleForSegmentAtIndex:index];
         if ([segmentName equals:colorName]) {

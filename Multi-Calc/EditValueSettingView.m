@@ -25,6 +25,7 @@
 {
     self.field.text = [NSString stringWithFormat:@"%g", self.changing];
     self.field.returnKeyType=UIReturnKeyDone;
+    self.field.placeholder=@"Setting Value";
     self.label.text=self.settingTitle;
     [super viewDidLoad];
 }

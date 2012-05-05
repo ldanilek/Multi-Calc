@@ -12,11 +12,7 @@
 #import "ProgramBrains.h"
 #import "GraphView.h"
 
-@interface ProgramViewController : UIViewController <UIScrollViewDelegate> {
-    BOOL shouldAutoUpdate;
-    BOOL onlyInputs;
-    BOOL shouldCalculate;
-}
+@interface ProgramViewController : UIViewController <UIScrollViewDelegate>
 
 @property (weak, nonatomic) IBOutlet UIBarButtonItem *leftBarButtonItem;
 

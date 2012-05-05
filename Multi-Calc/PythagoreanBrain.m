@@ -8,6 +8,8 @@
 
 #import "PythagoreanBrain.h"
 
+#import "Equation.h"
+
 @implementation PythagoreanBrain
 
 - (BOOL)onlyOneInput {
@@ -22,6 +24,37 @@
         name = @"Right Triangle";
     }
     return name;
+}
+
+- (Cartesian)pointA {
+    Cartesian point;
+    point.x=self.b.value+1;
+    point.y=1;
+    return point;
+}
+
+- (Cartesian)pointB {
+    Cartesian point;
+    point.x=1;
+    point.y=self.a.value+1;
+    return point;
+}
+
+- (Cartesian)pointC {
+    Cartesian point;
+    point.x=1;
+    point.y=1;
+    return point;
+}
+
+- (NSArray *)equationsForGraphing {
+    Equation *aEquation = [Equation lineFromPointA:[self pointB] toPointB:[self pointC]];
+    aEquation.color=[UIColor blueColor];
+    Equation *bEquation = [Equation lineFromPointA:[self pointA] toPointB:[self pointC]];
+    bEquation.color=[UIColor blueColor];
+    Equation *cEquation = [Equation lineFromPointA:[self pointA] toPointB:[self pointB]];
+    cEquation.color=[UIColor blueColor];
+    return [NSArray arrayWithObjects:aEquation, bEquation, cEquation, nil];
 }
 
 - (NSString *)formula

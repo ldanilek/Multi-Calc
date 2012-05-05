@@ -89,7 +89,7 @@
 - (NSString *)formula
 {
     if (!formula){
-        formula = @"Okay, this is mass, not weight. Convert grams, ounces, pound, kilogram, ton, and metric ton. I called it weight because for all practical purposes weight is mass.";
+        formula = @"Convert grams, ounces, pound, kilogram, ton, and metric ton. This is mass, not weight.  I called it weight because for practical everyday purposes weight is mass.";
     }
     return formula;
 }

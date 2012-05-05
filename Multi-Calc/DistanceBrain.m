@@ -8,7 +8,21 @@
 
 #import "DistanceBrain.h"
 
+#import "Equation.h"
+
 @implementation DistanceBrain
+
+- (NSArray *)equationsForGraphing {
+    Cartesian(^cartesianFromThreeD)(ThreeD) = ^(ThreeD coord) {
+        Cartesian cartesian;
+        cartesian.x=coord.x.value;
+        cartesian.y=coord.y.value;
+        return cartesian;
+    };
+    Equation *equation = [Equation lineFromPointA:cartesianFromThreeD(self.point1) toPointB:cartesianFromThreeD(self.point2)];
+    equation.color=[UIColor brownColor];
+    return [NSArray arrayWithObject:equation];
+}
 
 @synthesize formula, name;
 
@@ -55,7 +69,8 @@
     NumberValue averageX=average(point1.x,point2.x);
     NumberValue averageY=average(point1.y,point2.y);
     NumberValue averageZ=average(point1.z,point2.z);
-    NSString *midpointOfSegment=[NSString stringWithFormat:@"(%@, %@, %@)", [NSString displayOfValue:averageX], [NSString displayOfValue:averageY], [NSString displayOfValue:averageZ]];
+    ThreeD midpoint = ThreeDCoordinate(averageX, averageY, averageZ);
+    NSString *midpointOfSegment=[NSString displayOfCoordinate:midpoint];
     self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.d], midpointOfSegment, nil];
 }
 

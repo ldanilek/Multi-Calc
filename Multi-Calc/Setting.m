@@ -86,7 +86,7 @@
         setting.value=NO;
         setting.type=YesNO;
     } else if ([title isEqualToString:@"Round Decimal Place"]) {
-        setting.value=2;
+        setting.value=4;
         setting.type=Number;
     } else if ([title isEqualToString:@"Decimal Place Value"]) {
         setting.value=5;

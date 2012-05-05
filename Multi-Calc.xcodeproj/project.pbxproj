@@ -16,6 +16,9 @@
 		9B06B191151506DD00C59726 /* Equation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B06B190151506DD00C59726 /* Equation.m */; };
 		9B0AC03B152D06EE00A6EB7E /* ConicBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B0AC03A152D06EE00A6EB7E /* ConicBrain.m */; };
 		9B0D94D51506D92300E423C5 /* ProgramFormula.css in Resources */ = {isa = PBXBuildFile; fileRef = 9B0D94D41506D92300E423C5 /* ProgramFormula.css */; };
+		9B238C661554979E00AFDB8D /* ProgramBasicFormula.css in Resources */ = {isa = PBXBuildFile; fileRef = 9B238C651554979E00AFDB8D /* ProgramBasicFormula.css */; };
+		9B238C6A1554A00200AFDB8D /* UIColor+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B238C691554A00200AFDB8D /* UIColor+Convenience.m */; };
+		9B238C6D1554C74500AFDB8D /* SteveJobs.html in Resources */ = {isa = PBXBuildFile; fileRef = 9B238C6C1554C74400AFDB8D /* SteveJobs.html */; };
 		9B44A9CC14D09FC600FFBE6A /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */; };
 		9B44A9CF14D09FE100FFBE6A /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B44A9CE14D09FE100FFBE6A /* CoreData.framework */; };
 		9B5388AC1512A3D10063F2F6 /* NSString+FuntionAnalyzation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5388AB1512A3D00063F2F6 /* NSString+FuntionAnalyzation.m */; };
@@ -50,7 +53,6 @@
 		9B7035E114CFE05E000D5F41 /* CodeBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035B114CFE05B000D5F41 /* CodeBrain.m */; };
 		9B7035E214CFE05E000D5F41 /* ConstantsTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035B314CFE05B000D5F41 /* ConstantsTableViewController.m */; };
 		9B7035E314CFE05E000D5F41 /* CosinesBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035B514CFE05B000D5F41 /* CosinesBrain.m */; };
-		9B7035E414CFE05E000D5F41 /* CosineView.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9B7035B614CFE05C000D5F41 /* CosineView.xib */; };
 		9B7035E514CFE05E000D5F41 /* Description.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 9B7035B714CFE05C000D5F41 /* Description.rtf */; };
 		9B7035E614CFE05E000D5F41 /* DistanceBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035B914CFE05C000D5F41 /* DistanceBrain.m */; };
 		9B7035E714CFE05E000D5F41 /* EditValueSettingView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035BB14CFE05C000D5F41 /* EditValueSettingView.m */; };
@@ -176,6 +178,10 @@
 		9B0AC039152D06EE00A6EB7E /* ConicBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ConicBrain.h; sourceTree = "<group>"; };
 		9B0AC03A152D06EE00A6EB7E /* ConicBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ConicBrain.m; sourceTree = "<group>"; };
 		9B0D94D41506D92300E423C5 /* ProgramFormula.css */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.css; path = ProgramFormula.css; sourceTree = "<group>"; };
+		9B238C651554979E00AFDB8D /* ProgramBasicFormula.css */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.css; path = ProgramBasicFormula.css; sourceTree = "<group>"; };
+		9B238C681554A00000AFDB8D /* UIColor+Convenience.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIColor+Convenience.h"; sourceTree = "<group>"; };
+		9B238C691554A00200AFDB8D /* UIColor+Convenience.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIColor+Convenience.m"; sourceTree = "<group>"; };
+		9B238C6C1554C74400AFDB8D /* SteveJobs.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = SteveJobs.html; sourceTree = "<group>"; };
 		9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
 		9B44A9CE14D09FE100FFBE6A /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
 		9B48171F14DC812B0083770F /* ProgramBrains.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProgramBrains.h; sourceTree = "<group>"; };
@@ -230,7 +236,6 @@
 		9B7035B314CFE05B000D5F41 /* ConstantsTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ConstantsTableViewController.m; sourceTree = "<group>"; };
 		9B7035B414CFE05B000D5F41 /* CosinesBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CosinesBrain.h; sourceTree = "<group>"; };
 		9B7035B514CFE05B000D5F41 /* CosinesBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CosinesBrain.m; sourceTree = "<group>"; };
-		9B7035B614CFE05C000D5F41 /* CosineView.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CosineView.xib; sourceTree = "<group>"; };
 		9B7035B714CFE05C000D5F41 /* Description.rtf */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.rtf; path = Description.rtf; sourceTree = "<group>"; };
 		9B7035B814CFE05C000D5F41 /* DistanceBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DistanceBrain.h; sourceTree = "<group>"; };
 		9B7035B914CFE05C000D5F41 /* DistanceBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DistanceBrain.m; sourceTree = "<group>"; };
@@ -407,6 +412,23 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		9B238C6B1554A00B00AFDB8D /* Categories */ = {
+			isa = PBXGroup;
+			children = (
+				9BE2314C14F97B98007B0465 /* NSString+ConvenienceString.h */,
+				9BE2314D14F97B98007B0465 /* NSString+ConvenienceString.m */,
+				9BD3C5801516938E00FB603C /* NSArray+Convenience.h */,
+				9BD3C5811516938F00FB603C /* NSArray+Convenience.m */,
+				9BE2314F14F9D658007B0465 /* NSString+MathematicAnalyzation.h */,
+				9BE2315014F9D658007B0465 /* NSString+MathematicAnalyzation.m */,
+				9B5388AA1512A3D00063F2F6 /* NSString+FuntionAnalyzation.h */,
+				9B5388AB1512A3D00063F2F6 /* NSString+FuntionAnalyzation.m */,
+				9B238C681554A00000AFDB8D /* UIColor+Convenience.h */,
+				9B238C691554A00200AFDB8D /* UIColor+Convenience.m */,
+			);
+			name = Categories;
+			sourceTree = "<group>";
+		};
 		9B2AA7CD14D0A7EC00AC5675 /* Variables */ = {
 			isa = PBXGroup;
 			children = (
@@ -501,6 +523,8 @@
 				9B70360414CFE0E3000D5F41 /* ProgramQuikCalc.m */,
 				9B70360514CFE0E3000D5F41 /* ProgramQuikCalc.xib */,
 				9B0D94D41506D92300E423C5 /* ProgramFormula.css */,
+				9B238C651554979E00AFDB8D /* ProgramBasicFormula.css */,
+				9B238C6C1554C74400AFDB8D /* SteveJobs.html */,
 				9B70360614CFE0E3000D5F41 /* ProgramViewController.h */,
 				9B70360714CFE0E3000D5F41 /* ProgramViewController.m */,
 				9B70360814CFE0E3000D5F41 /* ProgramViewController.xib */,
@@ -660,14 +684,7 @@
 				9B70356814CFDE1F000D5F41 /* MultiCalcViewController.m */,
 				9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */,
 				9BA6B2BE14E20E50005C7B2F /* Todo.html */,
-				9BE2314C14F97B98007B0465 /* NSString+ConvenienceString.h */,
-				9BE2314D14F97B98007B0465 /* NSString+ConvenienceString.m */,
-				9BD3C5801516938E00FB603C /* NSArray+Convenience.h */,
-				9BD3C5811516938F00FB603C /* NSArray+Convenience.m */,
-				9BE2314F14F9D658007B0465 /* NSString+MathematicAnalyzation.h */,
-				9BE2315014F9D658007B0465 /* NSString+MathematicAnalyzation.m */,
-				9B5388AA1512A3D00063F2F6 /* NSString+FuntionAnalyzation.h */,
-				9B5388AB1512A3D00063F2F6 /* NSString+FuntionAnalyzation.m */,
+				9B238C6B1554A00B00AFDB8D /* Categories */,
 				9BA66E6614DF332A00FF8122 /* Reference */,
 				9B44A9D214D0A43800FFBE6A /* Menu */,
 				9B2AA7D314D0AB2300AC5675 /* Program */,
@@ -738,7 +755,6 @@
 				9BAA409F14F5A0F9007F4308 /* SecondVariableIcon.png */,
 				9BAA40A114F5A10A007F4308 /* HelpIcon.png */,
 				9BAA40A314F5A132007F4308 /* SecondHelpIcon.png */,
-				9B7035B614CFE05C000D5F41 /* CosineView.xib */,
 				9B06050E14D52AE000C00CF0 /* Logo.png */,
 				9BA66E8314DF7BA800FF8122 /* matrixMultiplication.png */,
 				9BA6B2BC14E1E202005C7B2F /* matrixDeterminant2x2.png */,
@@ -852,7 +868,6 @@
 				9B70359514CFDEAC000D5F41 /* Blow.aiff in Resources */,
 				9B70359814CFDEAC000D5F41 /* default Icon1.png in Resources */,
 				9B70359C14CFDEAC000D5F41 /* photo-13.png in Resources */,
-				9B7035E414CFE05E000D5F41 /* CosineView.xib in Resources */,
 				9B7035E514CFE05E000D5F41 /* Description.rtf in Resources */,
 				9B7035EC14CFE05E000D5F41 /* Help.css in Resources */,
 				9B7035ED14CFE05E000D5F41 /* Help1.html in Resources */,
@@ -907,6 +922,8 @@
 				9B01C68714F82604003497E7 /* default Icon.png in Resources */,
 				9B01C68914F82607003497E7 /* RetinaIcon.png in Resources */,
 				9B0D94D51506D92300E423C5 /* ProgramFormula.css in Resources */,
+				9B238C661554979E00AFDB8D /* ProgramBasicFormula.css in Resources */,
+				9B238C6D1554C74500AFDB8D /* SteveJobs.html in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1010,6 +1027,7 @@
 				9B0AC03B152D06EE00A6EB7E /* ConicBrain.m in Sources */,
 				9BFAA6C41530ECAB00DB57F6 /* Variables.m in Sources */,
 				9B5454CD1534EF1A007F8704 /* HelpViewController.m in Sources */,
+				9B238C6A1554A00200AFDB8D /* UIColor+Convenience.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -235,6 +235,18 @@
     STAssertEqualObjects(sas, cosineBrain.outputs,@"ASA");
 }
 
+- (void)testImplicitFunction {
+    ImplicitFunction circle = [@"x^2+y^2=36" analyzeImplicitFunctionForVariable:@"x" andVariable:@"y"];
+    NumberRelationship onCircle = circle(6,0);
+    STAssertEquals(onCircle, equalTo,@"Test implicit function");
+    NumberRelationship origin = circle(0,0);
+    STAssertEquals(origin, lessThan,@"Test origin");
+    NumberRelationship wayOut = circle(100,100);
+    STAssertEquals(wayOut, greaterThan,@"Test far off point");
+    NumberRelationship intermediate = circle(-6/sqrt(2),6/sqrt(2));
+    STAssertEquals(intermediate, equalTo,@"Test point on circle");
+}
+
 
 
 @end

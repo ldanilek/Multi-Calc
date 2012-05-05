@@ -7,7 +7,9 @@
 //
 
 #import "ProgramViewController.h"
+#import "WebViewController.h"
 #import "GraphViewController.h"
+#import "NSArray+Convenience.h"
 
 @interface ProgramViewController() <UIAlertViewDelegate, UITextFieldDelegate>
 
@@ -176,6 +178,7 @@
     UILabel *outputLabelTappedOn = nil;
     for (UILabel *output in self.outputs) {
         if (CGRectContainsPoint(output.frame, point)) {
+            [self getRidOfKeyboard];
             outputLabelTappedOn=output;
         }
     }
@@ -224,7 +227,7 @@
     } else {
         textField.keyboardAppearance=UIKeyboardAppearanceAlert;
     }
-    if ([[self.inputs lastObject] isEqual:textField]||onlyInputs) {
+    if ([[self.inputs lastObject] isEqual:textField]||self.programBrain.onlyOneInput) {
         textField.returnKeyType=UIReturnKeyDone;
     } else {
         textField.returnKeyType=UIReturnKeyNext;
@@ -246,7 +249,7 @@
 
 - (void)setinputFrames {
     for (UITextField *inputTextField in self.inputs) {
-        inputTextField.frame=[self.programBrain frameForType:ProgramViewTypeInput index:[self.inputs indexOfObject:inputTextField] iPad:UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() orientationPortrait:[self portrait] convert:onlyInputs];
+        inputTextField.frame=[self.programBrain frameForType:ProgramViewTypeInput index:[self.inputs indexOfObject:inputTextField] iPad:UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() orientationPortrait:[self portrait] convert:self.programBrain.onlyOneInput];
     }
 }
 
@@ -265,7 +268,7 @@
     }
     for (int n=0; n<self.inputs.count; n++) {
         UITextField *inputField = [self.inputs objectAtIndex:n];
-        CGRect newFrame=[self.programBrain frameForType:ProgramViewTypeInput index:n iPad:UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() orientationPortrait:[self portrait] convert:onlyInputs];
+        CGRect newFrame=[self.programBrain frameForType:ProgramViewTypeInput index:n iPad:UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() orientationPortrait:[self portrait] convert:self.programBrain.onlyOneInput];
         if (![self sameRect:inputField.frame as:newFrame]) {
             [UIView animateWithDuration:.5 delay:0 options:UIViewAnimationOptionAllowUserInteraction|UIViewAnimationOptionBeginFromCurrentState animations:^{
                 inputField.frame=newFrame;
@@ -295,7 +298,7 @@
     self.outputs=nil;
     NSMutableArray *newOutputs = [[NSMutableArray alloc] initWithCapacity:self.programBrain.outputs.count];
     for (int n=0; n<self.programBrain.outputs.count; n++) {
-        UILabel *outputLabel=[[UILabel alloc] initWithFrame:[self.programBrain frameForType:ProgramViewTypeOutput index:n iPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad orientationPortrait:[self portrait] convert:onlyInputs]];
+        UILabel *outputLabel=[[UILabel alloc] initWithFrame:[self.programBrain frameForType:ProgramViewTypeOutput index:n iPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad orientationPortrait:[self portrait] convert:self.programBrain.onlyOneInput]];
         outputLabel.text=[self.programBrain.outputs objectAtIndex:n];
         outputLabel.backgroundColor=[UIColor clearColor];
         outputLabel.textColor=[UIColor whiteColor];
@@ -332,11 +335,11 @@
     }
     for (int n=0; n<self.outputTitles.count; n++) {
         UILabel *outputTitleLabel = [self.outputTitles objectAtIndex:n];
-        outputTitleLabel.frame=[self.programBrain frameForType:ProgramViewTypeOutputTitle index:n iPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad orientationPortrait:[self portrait] convert:onlyInputs];
+        outputTitleLabel.frame=[self.programBrain frameForType:ProgramViewTypeOutputTitle index:n iPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad orientationPortrait:[self portrait] convert:self.programBrain.onlyOneInput];
         outputTitleLabel.text=[self.programBrain.outputTitles objectAtIndex:n];
         outputTitleLabel.backgroundColor=[UIColor clearColor];
         outputTitleLabel.textColor=[UIColor whiteColor];
-        if (onlyInputs) {
+        if (self.programBrain.onlyOneInput) {
             outputTitleLabel.textAlignment=UITextAlignmentLeft;
         } else {
             outputTitleLabel.textAlignment=UITextAlignmentRight;
@@ -364,7 +367,7 @@
 {
     self.firstResponding=textField;
     self.keyboardOnScreen=YES;
-    if ((![textField.text rangeOfString:@"→"].length)&&(shouldAutoUpdate)) {
+    if ((![textField.text rangeOfString:@"→"].length)&&(self.programBrain.autoCalculate)) {
         [self performSelector:@selector(autoCalculate) withObject:nil afterDelay:.2];
     }
 }
@@ -412,6 +415,9 @@
 
 - (void)setFormulaText:(NSString *)html {
     NSString *fullString = [[@"<html><head><link rel=\"stylesheet\" type=\"text/css\" href=\"ProgramFormula.css\" /></head><body>" stringByAppendingString:html] stringByAppendingString:@"</body></html>"];
+    if (self.basic&&!self.convert) {
+        fullString = [fullString stringByReplacingOccurrencesOfString:@"ProgramFormula.css" withString:@"ProgramBasicFormula.css"];
+    }
     NSString *basePath=[[NSBundle mainBundle] bundlePath];
     NSURL *baseURL = [NSURL fileURLWithPath:basePath];
     self.formulaDisplay.backgroundColor=self.view.backgroundColor;
@@ -430,14 +436,18 @@
 }
 
 - (void)steveJobs {
-    self.title=@"Steve Jobs";
-    self.programBrain.outputs = [NSArray arrayWithObjects:@"iGenius", @"Apple 1", @"Apple 2", @"Lisa", @"Macintosh", @"iMac", @"Macbook", @"Macbook Pro", @"iPod Classic", @"iPod Mini", @"Macbook Air", @"iPod Nano", @"iPod Shuffle", @"iPhone", @"iPod Touch", @"iPad", nil];
-    [self setFormulaText:@"<p>Original:</p><p>Here’s to the crazy ones. The misfits. The rebels. The troublemakers. The round pegs in the square holes. The ones who see things differently. They’re not fond of rules. And they have no respect for the status quo. You can quote them, disagree with them, glorify or vilify them. About the only thing you can’t do is ignore them. Because they change things. They invent. They imagine. They heal. They explore. They create. They inspire. They push the human race forward. Maybe they have to be crazy. How else can you stare at an empty canvas and see a work of art? Or sit in silence and hear a song that’s never been written? Or gaze at a red planet and see a laboratory on wheels? We make tools for these kinds of people. While some see them as the crazy ones, we see genius. Because the people who are crazy enough to think they can change the world, are the ones who do.</p><p> Full version: Here’s to the crazy ones. The misfits. The rebels. The troublemakers. The round pegs in the square holes. The ones who see things differently. They’re not fond of rules. And they have no respect for the status quo. You can quote them, disagree with them, glorify or vilify them. About the only thing you can’t do is ignore them. Because they change things. They push the human race forward. While some may see them as the crazy ones, we see genius. Because the people who are crazy enough to think they can change the world, are the ones who do. - Apple Inc.</p><p> Short version: Here’s to the crazy ones. The rebels. The troublemakers. The ones who see things differently. While some may see them as the crazy ones, we see genius. Because the people who are crazy enough to think they can change the world, are the ones who do. -</p>"];
-    
-    [self setUpInputsAndOutputs];
-    [self setScrollViewSize];
-    [self getRidOfKeyboard];
-    shouldCalculate=NO;
+    [[UIApplication sharedApplication] setStatusBarStyle:UIStatusBarStyleBlackOpaque];
+    WebViewController *controller = [[WebViewController alloc] init];
+    controller.fileName=@"SteveJobs.html";
+    controller.title=@"Steve Jobs";
+    UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:controller];
+    navcon.navigationBar.barStyle=UIBarStyleBlackTranslucent;
+    controller.navigationItem.leftBarButtonItem= [[UIBarButtonItem alloc] initWithTitle:@"Done" style:UIBarButtonItemStyleDone target:self action:@selector(dismissModalViewControllerAnimated:)];
+    [self presentModalViewController:navcon animated:YES];
+}
+
+- (void)dismissModalViewControllerAnimated:(BOOL)animated {
+    [super dismissModalViewControllerAnimated:YES];
 }
 
 - (void)convertComputeDisplay {
@@ -477,30 +487,36 @@
 
 - (void)compute
 {
+    if ([self.inputs containsObjectWhichPasses:^(UITextField *input) {
+        NSString *manipulated = [[input.text lowercaseString] deleteSubstring:@" "];
+        BOOL steve = [manipulated containsString:@"steve"];
+        BOOL jobs = [manipulated containsString:@"jobs"];
+        BOOL oneOrOther = steve||jobs;
+        return oneOrOther;
+    }]) {
+        [self steveJobs];
+        return;
+    }
     if (self.convert) {
         if (self.programBrain.onlyOneInput) {
             [self convertComputeDisplay];
             return;
         }
     }
-    if (!shouldAutoUpdate) [self getRidOfKeyboard];
-    
-    if ([[[self.inputs objectAtIndex:0] text] equals:@"Steve"]||[[[self.inputs objectAtIndex:0] text] equals:@"Jobs"]||[[[self.inputs objectAtIndex:0] text] equals:@"Steve Jobs"]) {
-        [self steveJobs];
-    } else {
-        NSMutableArray *newInputs = [NSMutableArray arrayWithCapacity:self.programBrain.inputs.count];
-        for (UILabel *input in self.inputs) {
-            [newInputs addObject:input.text];
-        }
-        self.programBrain.inputs=[newInputs copy];
-        [self setFormulaText:self.programBrain.formula];
-        self.title = self.programBrain.name;
+    if (!self.programBrain.autoCalculate) [self getRidOfKeyboard];
+    NSMutableArray *newInputs = [NSMutableArray arrayWithCapacity:self.programBrain.inputs.count];
+    for (UILabel *input in self.inputs) {
+        [newInputs addObject:input.text];
     }
+    self.programBrain.inputs=[newInputs copy];
+    [self setFormulaText:self.programBrain.formula];
+    self.title = self.programBrain.name;
+    
     dispatch_queue_t computeQueue = dispatch_queue_create("Compute Queue", NULL);//my first queue
     
     dispatch_async(computeQueue, ^{//frees up main queue for interaction while processing
         
-        if (shouldCalculate) [self.programBrain compute];
+        [self.programBrain compute];
         
         dispatch_async(dispatch_get_main_queue(), ^{//UI in main thread
             [self loadSubviewsFromBrain];
@@ -609,9 +625,6 @@
 
 - (void)setUpInputsAndOutputs
 {
-    shouldCalculate= YES;
-    onlyInputs=[self.programBrain.inputs isEqual:self.programBrain.outputs]&&[self.programBrain onlyOneInput];
-    //inputs
     [self loadInputs];
     [self loadOutputTitles];
     [self loadOutputs];
@@ -729,19 +742,8 @@
     } else {
         [UIApplication sharedApplication].statusBarStyle=UIStatusBarStyleBlackOpaque;
     }
-    NSString *settingName = @"Return Yes";
-    if (self.basic) {
-        settingName=@"Basic Auto-Calculate";
-    } else {
-        settingName=@"Advanced Auto-Calculate";
-    }
-    if (self.convert) {
-        shouldAutoUpdate=YES;
-    } else {
-        shouldAutoUpdate = [Setting valueForSettingTitle:settingName];
-    }
     
-    if (!onlyInputs){
+    if (!self.programBrain.onlyOneInput){
         UITapGestureRecognizer *tapSaveToAns = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(saveToAns:)];
         [self.viewToScroll addGestureRecognizer:tapSaveToAns];
     }

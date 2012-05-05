@@ -97,6 +97,11 @@
         equation.domainIncrement=1.0/3.0;//one graph point every 1/3 pixel
         [conics addObject:equation];
     }
+    NSString *implicitEquationString = [NSString stringWithFormat:@"%gx^2+%gxy+%gy^2+%gx+%gy+%g=0", self.A.value, self.B.value, self.C.value, self.D.value, self.E.value, self.F.value];
+    Equation *equation = [[Equation alloc] initWithFunction:implicitEquationString variable:@"y"];
+    equation.type=EquationTypeImplicit;
+    equation.color=conicColor;
+    [conics addObject:equation];
     return [conics copy];
 }
 

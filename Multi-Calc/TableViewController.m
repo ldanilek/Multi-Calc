@@ -11,7 +11,7 @@
 #import "Equation.h"
 #import "Variables.h"
 
-@interface TableViewController () <UITableViewDelegate, UITableViewDataSource>
+@interface TableViewController () <UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate>
 
 @end
 
@@ -31,6 +31,9 @@
 }
 
 - (double)xForIndex:(unsigned int)index {
+    if (index==(int)NIL_VALUE) {
+        return self.customIndependent;
+    }
     return self.min+index*self.increment;
 }
 
@@ -42,7 +45,7 @@
 }
 
 - (void)setEquations:(NSArray *)equations {
-    if ([equations allObjectsPass:^(id object) {return [object isKindOfClass:[Equation class]];}]) {
+    if ([equations allObjectsAreOfClass:[Equation class]]) {
         _equations=equations;
     } else if (!equations) {
         _equations=nil;
@@ -72,25 +75,59 @@
     }
 }
 
-- (NSArray *)tableViews {
-    BOOL notLoadedYet = !_tableViews;
-    if (notLoadedYet) {
-        NSMutableArray *tableViews = [[NSMutableArray alloc] initWithCapacity:self.equations.count];
-        double width = 150;
-        UITableView *xTableView = [[UITableView alloc] initWithFrame:CGRectMake(0, 0, width, self.tablesScrollView.bounds.size.height) style:UITableViewStylePlain];
-        [tableViews addObject:xTableView];
-        for (int n=1; n<=self.equations.count; n++) {
-            CGRect frame = CGRectMake(width*n, 0, width, self.tablesScrollView.bounds.size.height);
-            UITableView *tableView = [[UITableView alloc] initWithFrame:frame style:UITableViewStylePlain];
-            [tableViews addObject:tableView];
+#define TABLE_OFFSET 33
+
+- (UILabel *)labelForSectionHeaderOfEquation:(Equation *)equation {
+    NSString *text = [self sectionHeaderForEquation:equation];
+    if (!equation) {
+        text=[@"x, t, " stringByAppendingString:THETA];
+    }
+    UIFont *font = [UIFont boldSystemFontOfSize:18];
+    UILabel *label = [[UILabel alloc] initWithFrame:CGRectMake(TABLE_OFFSET, 0, [text sizeWithFont:font].width , [text sizeWithFont:font].width)];
+    label.backgroundColor=[UIColor lightGrayColor];
+    if (equation) {
+        label.textColor=equation.color;
+    }
+    label.text=text;
+    label.font=font;
+    return label;
+}
+
+- (double)widthOfEquation:(Equation *)equation {
+    UILabel *headerLabel = [self labelForSectionHeaderOfEquation:equation];
+    double maxWidth = headerLabel.bounds.size.width+headerLabel.bounds.origin.x;
+    for (int valueIndex=0; valueIndex<=self.length; valueIndex++) {
+        NSString *equationValue=[self valueStringForEquation:equation atIndex:valueIndex];
+        double valueWidth = [equationValue sizeWithFont:[UIFont boldSystemFontOfSize:18]].width+TABLE_OFFSET;
+        if (valueWidth>maxWidth) {
+            maxWidth=valueWidth;
         }
-        _tableViews=[NSArray arrayWithArray:tableViews];
-        for (UITableView *tableView in _tableViews) {
+    }
+    return maxWidth;
+}
+
+- (NSArray *)tableViews {
+    if (!_tableViews) {
+        double independentVariableWidth = self.tablesScrollView.frame.origin.x-2;
+        NSMutableArray *tableViews = [[NSMutableArray alloc] initWithCapacity:self.equations.count];
+        UITableView *xTableView = [[UITableView alloc] initWithFrame:CGRectMake(0, self.tablesScrollView.frame.origin.y, independentVariableWidth, self.tablesScrollView.bounds.size.height) style:UITableViewStylePlain];
+        xTableView.delegate=self;
+        xTableView.dataSource=self;
+        [self.view addSubview:xTableView];
+        [tableViews addObject:xTableView];
+        double width = 0;
+        for (Equation *equation in self.equations) {
+            double equationWidth = [self widthOfEquation:equation];
+            CGRect frame = CGRectMake(width, 0, equationWidth, self.tablesScrollView.bounds.size.height);
+            UITableView *tableView = [[UITableView alloc] initWithFrame:frame style:UITableViewStylePlain];
             tableView.delegate=self;
             tableView.dataSource=self;
             [self.tablesScrollView addSubview:tableView];
+            [tableViews addObject:tableView];
+            width+=equationWidth+1;
         }
-        self.tablesScrollView.contentSize=CGSizeMake(width*tableViews.count, self.tablesScrollView.bounds.size.height/2);
+        _tableViews=[tableViews copy];
+        self.tablesScrollView.contentSize=CGSizeMake(width, 2);
     }
     return _tableViews;
 }
@@ -143,20 +180,28 @@
     }
 }
 
-- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
-    int tableViewIndex = [self.tableViews indexOfObject:tableView]-1;
-    if (tableViewIndex>=0) {
-        Equation *equation = [self.equations objectAtIndex:tableViewIndex];
-        if (equation.type==EquationTypeParametric) {
-            return [NSString stringWithFormat:@"X=%@, Y=%@", equation.functionString, equation.functionYString];
-        } else if (equation.type==EquationTypePolar) {
-            return [NSString stringWithFormat:@"r=%@",equation.functionString];
-        } else {
-            return [NSString stringWithFormat:@"Y=%@", equation.functionString];
-        }
+@synthesize customIndependent=_customIndependent;
+
+- (NSString *)sectionHeaderForEquation:(Equation *)equation {
+    if (equation.type==EquationTypeParametric) {
+        return [NSString stringWithFormat:@" X=%@, Y=%@ ", equation.functionString, equation.functionYString];
+    } else if (equation.type==EquationTypePolar) {
+        return [NSString stringWithFormat:@" r=%@ ",equation.functionString];
+    } else if (equation.type==EquationTypeImplicit) {
+        NSLog(@"Tabling Implicit Equation Not Supported");
+        return @"Implicit";
     } else {
-        return [NSString stringWithFormat:@"x, t, %@", THETA];
+        return [NSString stringWithFormat:@" Y=%@ ", equation.functionString];
     }
+}
+
+- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
+    int tableViewIndex = [self.tableViews indexOfObject:tableView]-1;
+    Equation *equation;
+    if (tableViewIndex>=0) {
+        equation = [self.equations objectAtIndex:tableViewIndex];
+    }
+    return [self labelForSectionHeaderOfEquation:equation];
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
@@ -164,7 +209,32 @@
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return self.length;
+    return self.length+1;
+}
+
+- (NSString *)valueStringForEquation:(Equation *)equation atIndex:(int)index {
+    NSNumberFormatter *numberformatter = [[NSNumberFormatter alloc] init];
+    int decimalPlaces = [Setting valueForSettingTitle:@"Round Decimal Place"];
+    numberformatter.maximumFractionDigits=decimalPlaces;
+    double value = equation.function([self xForIndex:index]);
+    if (equation.type==EquationTypeParametric) {
+        double yValue = equation.functionY([self xForIndex:index]);
+        if (value==NIL_VALUE||yValue==NIL_VALUE) {
+            return @"Invalid";
+        } else {
+            return [NSString stringWithFormat:@"%@, %@", [numberformatter stringFromNumber:[NSNumber numberWithDouble:value]], [numberformatter stringFromNumber:[NSNumber numberWithDouble:yValue]]];
+        }
+    } else {
+        if (value==NIL_VALUE) {
+            return @"Invalid";
+        } else {
+            return [numberformatter stringFromNumber:[NSNumber numberWithDouble:value]];
+        }
+    }
+}
+
+- (NSString *)customEquationOutput:(Equation *)equation {
+    return [self valueStringForEquation:equation atIndex:(int)NIL_VALUE];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -177,25 +247,29 @@
     if (!cell) {
         cell=[[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:equation.functionString];
     }
-    NSNumberFormatter *numberformatter = [[NSNumberFormatter alloc] init];
-    int decimalPlaces = [Setting valueForSettingTitle:@"Round Decimal Place"];
-    numberformatter.maximumFractionDigits=decimalPlaces;
-    double value = equation.function([self xForIndex:indexPath.row]);
-    if (equation.type==EquationTypeParametric) {
-        double yValue = equation.functionY([self xForIndex:indexPath.row]);
-        if (value==NIL_VALUE||yValue==NIL_VALUE) {
-            cell.textLabel.text=@"Invalid";
-        } else {
-            cell.textLabel.text=[NSString stringWithFormat:@"%@, %@", [numberformatter stringFromNumber:[NSNumber numberWithDouble:value]], [numberformatter stringFromNumber:[NSNumber numberWithDouble:yValue]]];
-        }
-    } else {
-        if (value==NIL_VALUE) {
-            cell.textLabel.text=@"Invalid";
-        } else {
-            cell.textLabel.text=[numberformatter stringFromNumber:[NSNumber numberWithDouble:value]];
+    cell.textLabel.text=[self valueStringForEquation:equation atIndex:indexPath.row-1];
+    cell.textLabel.textColor=equation.color;
+    if (!indexPath.row) {
+        if (tableViewIndex>=0) {
+            cell.textLabel.text=[self customEquationOutput:equation];
+        } else {//independent variable column
+            double height = 30;
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"Custom Input Cell"];
+            UITextField *field = [[UITextField alloc] initWithFrame:CGRectMake(2, 7, self.tablesScrollView.frame.origin.x-6, height)];
+            if (!self.customInput) {
+                self.customInput=@"";
+            }
+            field.text=self.customInput;
+            field.returnKeyType=UIReturnKeyGo;
+            field.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
+            field.borderStyle=UITextBorderStyleRoundedRect;
+            field.clearsOnBeginEditing=YES;
+            field.placeholder=[@"x, t, " stringByAppendingString:THETA];
+            cell.textLabel.text=@"";
+            field.delegate=self;
+            [cell addSubview:field];
         }
     }
-    cell.textLabel.textColor=equation.color;
     return cell;
 }
 
@@ -218,4 +292,15 @@
     [self reloadEquations];
     [self.tableViews makeObjectsPerformSelector:@selector(reloadData)];
 }
+
+@synthesize customInput=_customInput;
+
+- (BOOL)textFieldShouldReturn:(UITextField *)textField {
+    [textField resignFirstResponder];
+    self.customInput=textField.text;
+    self.customIndependent = [textField.text analyzeExpression].value;
+    [self.tableViews makeObjectsPerformSelector:@selector(reloadData)];
+    return YES;
+}
+
 @end

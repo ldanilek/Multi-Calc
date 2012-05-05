@@ -29,7 +29,7 @@
 - (NSString *)formula
 {
     if (!formula){
-        formula = @"";
+        formula = @"Length, like temperature, mass, and time, is a fundamental property. Unlike density, speed, and pressure, it is found by measurement, rather than computation.";
     }
     return formula;
 }

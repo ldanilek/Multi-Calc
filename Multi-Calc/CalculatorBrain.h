@@ -20,6 +20,7 @@
 @interface CalculatorBrain : NSObject 
 
 - (NSNumber *)graphScale;
+- (void)replaceEquation:(Equation *)equation withEquation:(Equation *)equation;
 - (void)storeEquation:(Equation *)equation;
 - (void)removeEquation:(Equation *)equation;
 - (NSArray *)equations;//equations

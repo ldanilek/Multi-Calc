@@ -9,6 +9,7 @@
 #import "Equation.h"
 #import "MultiCalcProtocol.h"
 #import "NSArray+Convenience.h"
+#import "UIColor+Convenience.h"
 
 @implementation Equation
 
@@ -38,22 +39,26 @@
 @synthesize maxDomain=_maxDomain;
 @synthesize domainIncrement=_domainIncrement;
 
-+ (NSString *)dependentVariableForType:(EquationType)type {
++ (NSString *)dependentVariableDisplayForType:(EquationType)type {
     switch (type) {
         case EquationTypeFunction:
-            return @"Y";
+            return @"Y =";
             break;
             
         case EquationTypeParametric:
-            return @"X, Y";
+            return @"X, Y =";
             break;
             
         case EquationTypePolar:
-            return @"r";
+            return @"r =";
             break;
             
+        case EquationTypeImplicit:
+            return @"x < y";
+            
+            
         default:
-            return @"Y";
+            return @"Y =";
             NSLog(@"Unrecognized equation type");
             break;
     }
@@ -70,6 +75,8 @@
         return EquationTypeParametric;
     } else if ([title equals:@"Polar"]) {
         return EquationTypePolar;
+    } else if ([title equals:@"Implicit"]) {
+        return EquationTypeImplicit;
     } else {
         NSLog(@"Unrecognized Equation Type");
         return EquationTypeFunction;
@@ -83,42 +90,11 @@
         return EquationTypePolar;
     } else if ([self.variable equals:@"t"]) {
         return EquationTypeParametric;
+    } else if ([self.variable equals:@"y"]) {
+        return EquationTypeImplicit;
     } else {
         NSLog(@"Unrecognized Variable");
         return EquationTypeFunction;
-    }
-}
-
-+ (UIColor *)anyColor {
-    NSSet *allColors = [self colors];
-    UIColor *color = [allColors anyObject];
-    return color;
-}
-
-+ (NSSet *)colors {
-    NSArray *allColors = [[self colorNames] allValues];
-    allColors =[allColors mixUp];
-    return [allColors set];
-}
-
-+ (NSDictionary *)colorNames {
-    return [NSDictionary dictionaryWithObjectsAndKeys:[UIColor blueColor], @"Blue", [UIColor redColor], @"Red", [UIColor purpleColor], @"Purple", [UIColor greenColor], @"Green", [UIColor orangeColor], @"Orange", [UIColor yellowColor], @"Yellow", [UIColor blackColor], @"Black", [UIColor grayColor], @"Gray", nil];
-}
-
-+ (UIColor *)colorForName:(NSString *)colorName {
-    if ([[[Equation colorNames] allKeys] containsObject:colorName]) {
-        return [[Equation colorNames] objectForKey:colorName];
-    } else {
-        NSLog(@"Unrecognized Color");
-        return [UIColor blackColor];
-    }
-}
-
-+ (NSString *)nameForColor:(UIColor *)color {
-    if ([[Equation colorNames] allKeysForObject:color].count) {
-        return [[[Equation colorNames] allKeysForObject:color] lastObject];
-    } else {
-        return @"Black";
     }
 }
 
@@ -127,7 +103,7 @@
     answer.graph=[[dict objectForKey:@"Graph"] boolValue];
     answer.table = [[dict objectForKey:@"Table"] boolValue];
     answer.type=[answer typeFromVariable];
-    answer.color=[Equation colorForName:[dict objectForKey:@"Color"]];
+    answer.color=[UIColor colorForName:[dict objectForKey:@"Color"]];
     if (answer.type==EquationTypeParametric) {
         answer.functionYString=[dict objectForKey:@"FunctionY"];
     }
@@ -148,7 +124,7 @@
     [archive setObject:self.variable forKey:@"Variable"];
     [archive setObject:[NSNumber numberWithBool:self.graph] forKey:@"Graph"];
     [archive setObject:[NSNumber numberWithBool:self.table] forKey:@"Table"];
-    [archive setObject:[Equation nameForColor:self.color] forKey:@"Color"];
+    [archive setObject:[self.color name] forKey:@"Color"];
     if (self.type==EquationTypeParametric) {
         [archive setObject:self.functionYString forKey:@"FunctionY"];
     }
@@ -165,6 +141,8 @@
         return EquationTypeParametric;
     } else if ([variable equals:THETA]) {
         return EquationTypePolar;
+    } else if ([variable equals:@"y"]) {//implicit
+        return EquationTypeImplicit;
     } else {
         return EquationTypeFunction;
     }
@@ -182,6 +160,10 @@
             
         case EquationTypePolar:
             return THETA;
+            break;
+            
+        case EquationTypeImplicit:
+            return @"y";
             break;
             
         default:
@@ -210,6 +192,7 @@
 }
 
 @synthesize function=_function;
+@synthesize implicitFunction=_implicitFunction;
 @synthesize functionY=_functionY;
 
 - (Function)function {
@@ -217,6 +200,13 @@
         _function=[self.functionString analyzeFunctionForVariable:self.variable];
     }
     return _function;
+}
+
+- (ImplicitFunction)implicitFunction {
+    if (!_implicitFunction) {
+        _implicitFunction=[self.functionString analyzeImplicitFunctionForVariable:@"x" andVariable:self.variable];
+    }
+    return _implicitFunction;
 }
 
 - (Function)functionY {
@@ -246,6 +236,8 @@
         return [NSString stringWithFormat:@"Y=%@", self.functionString];
     } else if (self.type==EquationTypePolar) {
         return [NSString stringWithFormat:@"r=%@", self.functionString];
+    } else if (self.type==EquationTypeImplicit) {
+        return self.functionString;
     } else {
         NSLog(@"Unrecognized Type");
         abort();
@@ -253,7 +245,7 @@
 }
 
 - (NSString *)description {
-    return [NSString stringWithFormat:@"Equation:%@ with variable:%@. Graph:%d. Table:%d. Color:%@", [self functionDescription], self.variable, self.graph, self.table, [Equation nameForColor:self.color]];
+    return [NSString stringWithFormat:@"Equation:%@ with variable:%@. Graph:%d. Table:%d. Color:%@", [self functionDescription], self.variable, self.graph, self.table, [self.color name]];
 }
 
 @end

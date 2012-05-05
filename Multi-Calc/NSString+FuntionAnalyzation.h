@@ -15,8 +15,16 @@ typedef enum {
     lessThan
 } NumberRelationship;
 
+typedef enum {
+    isEqualTo,
+    isGreaterThan,
+    isLessThan,
+    isGreaterThanOrEqualTo,
+    isLessThanOrEqualTo
+} Relationship;//to test for
+
 typedef double(^Function)(double);
-typedef NumberRelationship(^ImplicitFunction)(double, double);
+typedef NumberRelationship(^ImplicitFunction)(double, double, double error);
 
 @interface NSString (FuntionAnalyzation)
 
@@ -24,5 +32,7 @@ typedef NumberRelationship(^ImplicitFunction)(double, double);
 - (Function)analyzeFunctionForVariable:(NSString *)independentVariable;//all inputs and outputs in radians
 
 - (ImplicitFunction)analyzeImplicitFunctionForVariable:(NSString *)one andVariable:(NSString *)other;
+- (Relationship)relationship;
+- (NSString *)relationshipString;
 
 @end

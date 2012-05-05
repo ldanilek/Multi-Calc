@@ -2255,7 +2255,7 @@
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="cDW-t9-Xuk">
-                                <rect key="frame" x="0.0" y="44" width="768" height="911"/>
+                                <rect key="frame" x="102" y="44" width="666" height="911"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <connections>
                                     <outlet property="delegate" destination="jfv-ym-fK4" id="bwK-Uz-CrM"/>
@@ -2523,6 +2523,7 @@
                                     <segment title="Y ="/>
                                     <segment title="X, Y ="/>
                                     <segment title="r ="/>
+                                    <segment title="x ≤ y"/>
                                 </segments>
                                 <connections>
                                     <action selector="typeChanged:" destination="BOJ-2U-rgJ" eventType="valueChanged" id="8UF-fG-J5Z"/>
@@ -2541,6 +2542,21 @@
                                 </state>
                                 <connections>
                                     <action selector="operationPressed:" destination="BOJ-2U-rgJ" eventType="touchUpInside" id="gdg-yG-7cc"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="eJ0-KZ-Ygu">
+                                <rect key="frame" x="166" y="606" width="121" height="90"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="120"/>
+                                <state key="normal" title="x">
+                                    <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="digitPressed:" destination="BOJ-2U-rgJ" eventType="touchUpInside" id="hwr-pg-Bc4"/>
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="7Sa-np-M84">
@@ -2569,6 +2585,18 @@
                                     <action selector="parametricInputValueChanged:" destination="BOJ-2U-rgJ" eventType="valueChanged" id="4Xd-7a-G9m"/>
                                 </connections>
                             </segmentedControl>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="bar" selectedSegmentIndex="0" id="rpZ-Ai-Vgm">
+                                <rect key="frame" x="57" y="92" width="654" height="30"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <segments>
+                                    <segment title="left"/>
+                                    <segment title="="/>
+                                    <segment title="right"/>
+                                </segments>
+                                <connections>
+                                    <action selector="implicitValueChanged:" destination="BOJ-2U-rgJ" eventType="valueChanged" id="sqZ-iZ-sJI"/>
+                                </connections>
+                            </segmentedControl>
                         </subviews>
                         <color key="backgroundColor" cocoaTouchSystemColor="scrollViewTexturedBackgroundColor"/>
                     </view>
@@ -2583,6 +2611,7 @@
                     <connections>
                         <outlet property="buttonScrollView" destination="r7D-m3-n8e" id="7eF-ca-7Rn"/>
                         <outlet property="equationTextView" destination="foH-lG-Km1" id="nHS-Bx-Dg1"/>
+                        <outlet property="implicitInputControl" destination="rpZ-Ai-Vgm" id="uLY-Xo-Ud9"/>
                         <outlet property="parametricInputControl" destination="ZtG-Rf-K30" id="wrN-TN-dzu"/>
                         <outlet property="typeControl" destination="2dQ-Pp-Y7X" id="qzj-bP-Tps"/>
                         <outlet property="variableButton" destination="7Sa-np-M84" id="o61-TY-bwu"/>
@@ -2666,11 +2695,13 @@
             <source key="sourceIdentifier" type="project" relativePath="./Classes/EquationEditViewController.h"/>
             <relationships>
                 <relationship kind="action" name="digitPressed:" candidateClass="UIButton"/>
+                <relationship kind="action" name="implicitValueChanged:" candidateClass="UISegmentedControl"/>
                 <relationship kind="action" name="operationPressed:" candidateClass="UIButton"/>
                 <relationship kind="action" name="save:"/>
                 <relationship kind="action" name="typeChanged:" candidateClass="UISegmentedControl"/>
                 <relationship kind="outlet" name="buttonScrollView" candidateClass="UIScrollView"/>
                 <relationship kind="outlet" name="equationTextView" candidateClass="UITextView"/>
+                <relationship kind="outlet" name="implicitInputControl" candidateClass="UISegmentedControl"/>
                 <relationship kind="outlet" name="parametricInputControl" candidateClass="UISegmentedControl"/>
                 <relationship kind="outlet" name="typeControl" candidateClass="UISegmentedControl"/>
                 <relationship kind="outlet" name="variableButton" candidateClass="UIButton"/>
@@ -2750,7 +2781,6 @@
             <source key="sourceIdentifier" type="project" relativePath="./Classes/VariablesTableViewController.h"/>
             <relationships>
                 <relationship kind="action" name="backToMenu:"/>
-                <relationship kind="action" name="constantViewControllerAdd"/>
             </relationships>
         </class>
     </classes>

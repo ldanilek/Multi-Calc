@@ -12,6 +12,14 @@
 
 @implementation NSArray (Convenience)
 
+- (NSArray *)reverseArray {
+    NSMutableArray *array = [NSMutableArray arrayWithCapacity:self.count];
+    for (id object in [self reverseObjectEnumerator]) {
+        [array addObject:object];
+    }
+    return [array copy];
+}
+
 - (NSArray *)mixUp {
     NSArray *mixed = [self sortedArrayWithOptions:NSSortConcurrent usingComparator:^(id obj1, id obj2) {
         if ([[obj1 description] length]>rand()%([[obj1 description] length]*2)) {
@@ -58,6 +66,12 @@
     for (id object in self) {
         action(object);
     }
+}
+
+- (BOOL)allObjectsAreOfClass:(Class)objectClass {
+    return [self allObjectsPass:^BOOL(id object) {
+        return [object isKindOfClass:objectClass];
+    }];
 }
 
 - (NSArray *)filter:(BOOL (^)(id))predicate {

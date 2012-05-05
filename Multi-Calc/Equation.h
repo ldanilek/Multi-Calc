@@ -13,19 +13,17 @@
 typedef enum {
     EquationTypeFunction,
     EquationTypeParametric,
-    EquationTypePolar
+    EquationTypePolar,
+    EquationTypeImplicit
 } EquationType;
 
 @interface Equation : NSObject
 
-+ (Equation *)lineFromPointA:(Cartesian)a toPointB:(Cartesian)b;
++ (Equation *)lineFromPointA:(Cartesian)a toPointB:(Cartesian)b;//bounds to stop at these points
 
-+ (UIColor *)anyColor;
-+ (UIColor *)colorForName:(NSString *)colorName;
-+ (NSString *)nameForColor:(UIColor *)color;
 - (NSString *)functionDescription;
 + (NSString *)variableForType:(EquationType)type;
-+ (NSString *)dependentVariableForType:(EquationType)type;
++ (NSString *)dependentVariableDisplayForType:(EquationType)type;
 + (EquationType)equationTypeForTitle:(NSString *)title;
 - (NSDictionary *)archiveCopy;
 + (Equation *)equationForDictionary:(NSDictionary *)dict;
@@ -37,7 +35,8 @@ typedef enum {
 @property (nonatomic) BOOL graph;
 @property (nonatomic) BOOL table;
 @property (nonatomic, strong) Function function;
-@property (nonatomic, strong) Function functionY;
+@property (nonatomic, strong) Function functionY;//only if parametric
+@property (nonatomic, strong) ImplicitFunction implicitFunction;//only if implicit
 @property (nonatomic, strong) UIColor *color;
 //for domain parameters, NIL_VALUE means default
 @property (nonatomic) double minDomain;//ignored in function

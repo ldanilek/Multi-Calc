@@ -37,15 +37,6 @@
     } else if ([group isEqualToString:@"Data"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Round Decimal Place", nil], @"Values", nil];
         
-    } else if ([group isEqualToString:@"Basic"]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Basic Auto-Calculate", nil], @"Auto-Calculate", nil];
-        
-    } else if ([group isEqualToString:@"Conversion"]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:nil];
-        
-    } else if ([group isEqualToString:@"Advanced"]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Advanced Auto-Calculate", nil], @"Auto-Calculate", nil];
-        
     } else if ([group isEqualToString:@"Life"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:LIFEBACKGROUNDACTIVATED, nil], @"General", [NSArray arrayWithObjects:FRAMESPERSECOND, nil], @"Speed", [NSArray arrayWithObjects:LIFEWIDTH, LIFEHEIGHT, CONWAYWRAPS, nil], @"Dimensions", nil];
     } else {
@@ -63,8 +54,7 @@
     NSArray *system = [NSArray arrayWithObjects: @"System", @"Life", @"Units", @"Variables", nil];
     NSArray *graph = [NSArray arrayWithObjects:@"Display", GRAPH_VIEW_NAME, nil];
     NSArray *tableArray = [NSArray arrayWithObjects:@"View", @"Data", nil];
-    NSArray *programs = [NSArray arrayWithObjects:@"Basic", @"Advanced", nil];
-    NSArray *sectionArray = [NSArray arrayWithObjects:system, graph, tableArray, programs, nil];
+    NSArray *sectionArray = [NSArray arrayWithObjects:system, graph, tableArray, nil];
     return sectionArray;
 }
 

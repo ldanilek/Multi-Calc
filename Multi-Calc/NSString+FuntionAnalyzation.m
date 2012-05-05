@@ -357,6 +357,30 @@ typedef double(^Function2Inputs)(double x, double y);
     return negativeString;
 }
 
+- (Relationship)relationship {
+    if ([self containsString:@"<"]) {
+        return isLessThan;
+    } else if ([self containsString:@">"]) {
+        return isGreaterThan;
+    } else if ([self containsString:@"≤"]) {
+        return isLessThanOrEqualTo;
+    } else if ([self containsString:@"≥"]) {
+        return isGreaterThanOrEqualTo;
+    } else {
+        return isEqualTo;
+    }
+}
+
+- (NSString *)relationshipString {
+    __block NSString *relationship = @"=";
+    [[[self.class relationshipSigns] allObjects] performOnObjects:^(id object) {
+        if ([self containsString:object]) {
+            relationship=object;
+        }
+    }];
+    return relationship;
+}
+
 - (Function)analyzeFunctionForVariable:(NSString *)independentVariable {//all inputs radians! All Outputs Radians!
     Function2Inputs function = [self functionForVariable:independentVariable andVariable:nil];
     Function simplifiedFunction = ^(double x) {
@@ -560,6 +584,8 @@ typedef double(^Function2Inputs)(double x, double y);
     return [NSSet setWithObjects:@">", @"<", @"≤", @"≥", @"=", nil];
 }
 
+#define LOWNUMBER 0.1
+
 - (ImplicitFunction)analyzeImplicitFunctionForVariable:(NSString *)one andVariable:(NSString *)other {
     NSString *relationshipSign;
     for (NSString *possibleRelationshipSign in [self.class relationshipSigns]) {
@@ -571,20 +597,24 @@ typedef double(^Function2Inputs)(double x, double y);
     NSString *first=[parts objectAtIndex:0];
     NSString *second=[parts lastObject];
     ImplicitFunctionDifference differenceFunction = [first differenceFromFunction:second withVariable:one andVariable:other];
-    BOOL(^veryLow)(double) = ^(double difference) {
-        if (difference<0) {
-            difference*=-1;
-        }
-        BOOL isClose = difference<.005;
-        return isClose;
-    };
-    ImplicitFunction function = ^ (double x, double y) {
+    
+    ImplicitFunction function = ^ (double x, double y, double error) {
         double difference = differenceFunction(x,y);
         NumberRelationship relationship = lessThan;
+        BOOL(^veryLow)(double) = ^(double difference) {
+            double change = difference;
+            if (change<0) {
+                change*=-1;
+            }
+            BOOL isClose = change<error;
+            return isClose;
+        };
         if (veryLow(difference)) {
             relationship = equalTo;
         } else if (difference>0) {
             relationship = greaterThan;
+        } else {
+            relationship = lessThan;
         }
         return relationship;
     };

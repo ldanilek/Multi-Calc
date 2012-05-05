@@ -10,9 +10,16 @@ p {
     text-indent:1em;
 }
 body {
-    background: #000000;
+    background: #191970;/*25 25 112*/
     color: #FFFFFF;
 }
 p.SmallText {
     font-size: 9px;
+}
+a#SteveJobsNarratedMovie {
+    color: #EE8000;
+    font-weight: bolder;
+    font-size: 20px;
+    text-align: center;
+    text-decoration: underline;
 }

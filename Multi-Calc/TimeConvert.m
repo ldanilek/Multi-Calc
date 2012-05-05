@@ -12,6 +12,10 @@
 
 @synthesize formula, name;
 
+- (BOOL)autoCalculate {
+    return YES;
+}
+
 - (NSString *)name
 {
     if (!name){

@@ -11,6 +11,7 @@
 #import "NSString+ConvenienceString.h"
 #import "Equation.h"
 #import "NSArray+Convenience.h"
+#import "UIColor+Convenience.h"
 
 @interface EquationsTableViewController ()
 
@@ -23,27 +24,14 @@
 @synthesize brain=_brain;
 
 + (NSArray *)arrayOfKindsOfEquations {
-    return [NSArray arrayWithObjects:@"Function", @"Parametric", @"Polar", nil];
+    return [NSArray arrayWithObjects:@"Function", @"Parametric", @"Polar", @"Implicit", nil];
 }
 
 //#define SHOULD_NOT_RELOAD_EQUATIONS @"don't reload equations"
 
 - (void)viewDidLoad
 {
-    /*if (![[NSUserDefaults standardUserDefaults] boolForKey:SHOULD_NOT_RELOAD_EQUATIONS]) {
-        for (Equation *equation in [self.brain equations]) {
-            [self.brain removeEquation:equation];
-            [self.brain storeEquation:equation];
-        }
-        //[[NSUserDefaults standardUserDefaults] setBool:YES forKey:SHOULD_NOT_RELOAD_EQUATIONS];
-    }*/
     [super viewDidLoad];
-
-    // Uncomment the following line to preserve selection between presentations.
-    // self.clearsSelectionOnViewWillAppear = NO;
- 
-    // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
-    // self.navigationItem.rightBarButtonItem = self.editButtonItem;
 }
 
 - (void)viewDidUnload
@@ -89,10 +77,9 @@
 
 - (void)editEquationViewController:(id)editViewController changedEquation:(Equation *)oldEquation toEquation:(Equation *)newEquation {
     if (!oldEquation.functionString.length) {
-        newEquation.color=[Equation anyColor];
+        newEquation.color=[UIColor anyColor];
     }
-    [self.brain removeEquation:oldEquation];
-    [self.brain storeEquation:newEquation];
+    [self.brain replaceEquation:oldEquation withEquation:newEquation];
     if ([self presentedViewController]) {
         [self dismissModalViewControllerAnimated:YES];
     }
@@ -155,7 +142,7 @@
         [self.brain removeEquation:toDelete];
         // Delete the row from the data source
         [tableView deleteRowsAtIndexPaths:[NSArray arrayWithObject:indexPath] withRowAnimation:UITableViewRowAnimationFade];
-    } 
+    }
 }
 #pragma mark - Table view delegate
 

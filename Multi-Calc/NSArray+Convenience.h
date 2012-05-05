@@ -10,10 +10,12 @@
 
 @interface NSArray (Convenience)
 
+- (NSArray *)reverseArray;
 - (NSArray *)filter:(BOOL(^)(id))predicate;
 - (NSArray *)convertToEquations;
 - (BOOL)containsObjectWhichPasses:(BOOL(^)(id))block;
 - (BOOL)allObjectsPass:(BOOL(^)(id))block;
+- (BOOL)allObjectsAreOfClass:(Class)objectClass;
 - (id)objectOfClass:(Class)class;
 - (NSSet *)set;
 - (NSArray *)mixUp;

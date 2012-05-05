@@ -558,6 +558,7 @@ static long long factorial(long long toFactorial) {
                         if (exponent.value<0) {
                             exponent.value*=-1;
                             decimalLonghand=Divide(value(1),decimalLonghand);
+                            initialDecimal=decimalLonghand;
                         }
                         if (exponent.value==0) {
                             return value(1);
@@ -575,6 +576,20 @@ static long long factorial(long long toFactorial) {
                     }
                 }
                 return decimalLonghand;
+            } else if ([expression containsString:@"P"]) {
+                NSString *n = [expression substringToIndex:[expression rangeOfString:@"P"].location];
+                NSString *r = [expression substringFromIndex:[expression rangeOfString:@"P"].location+1];
+                NumberValue nFactorial = [[n stringByAppendingString:@"!"] analyzeExpression];
+                NumberValue nMinusR = [[NSString stringWithFormat:@"((%@)-(%@))!", n, r] analyzeExpression];
+                //NumberValue rFactorial = [[r stringByAppendingString:@"!"] analyzeExpression];
+                analyzedInput=Divide(nFactorial, nMinusR);
+            } else if ([expression containsString:@"C"]) {
+                NSString *n = [expression substringToIndex:[expression rangeOfString:@"C"].location];
+                NSString *r = [expression substringFromIndex:[expression rangeOfString:@"C"].location+1];
+                NumberValue nFactorial = [[n stringByAppendingString:@"!"] analyzeExpression];
+                NumberValue nMinusR = [[NSString stringWithFormat:@"((%@)-(%@))!", n, r] analyzeExpression];
+                NumberValue rFactorial = [[r stringByAppendingString:@"!"] analyzeExpression];
+                analyzedInput=Divide(nFactorial, Multiply(nMinusR,rFactorial));
             } else {
                 if ([expression hasSuffix:@"%"]) {
                     NSString *allbutPercent=[expression substringToIndex:expression.length-1];
@@ -878,6 +893,15 @@ static long long factorial(long long toFactorial) {
     return realimagDisplay(number.value, number.imaginaryPart);
 }
 
++ (NSString *)displayOfDouble:(double)doubleNumber {
+    if (doubleNumber==-1*0) {//get rid of -0?
+        doubleNumber=0;
+    }
+    NSString *display = [[[NSString stringWithFormat:@"%g", doubleNumber] stringByReplacingOccurrencesOfString:@"e" withString:@"×10^"] deleteSubstring:@"+"];
+    display=[display stringByReplacingOccurrencesOfString:@"-0" withString:@"-"];
+    return display;
+}
+
 + (NSString *)displayOfValue:(NumberValue)number {
     if (number.error==Overflow) {
         return OVERFLOWERROR;
@@ -894,27 +918,32 @@ static long long factorial(long long toFactorial) {
     if (number.error==DomainError) {
         return DOMAINERROR;
     }
-    NSString *(^realimagDisplay)(double, double) = ^(double real, double imag) {
+    BOOL(^substantialDouble)(double) = ^(double value) {
         double minimum=-1*pow(10,-50);
         double maximum=pow(10, -50);
-        if (!((minimum<imag)&&(imag<maximum))) {
-            NSString *imagDisplay=[NSString stringWithFormat:@"%g", imag];
-            if (imag==1) {
-                imagDisplay=@"";
-            } else if (imag==-1) {
-                imagDisplay=@"-";
+        BOOL big = !((minimum<value)&&(value<maximum));
+        return big;
+    };
+    NSString *(^realimagDisplay)(double, double) = ^(double real, double imag) {
+        if (substantialDouble(imag)) {
+            BOOL imaginaryPartIsNegative = imag<0;
+            if (imaginaryPartIsNegative) {
+                imag*=-1;
             }
-            if (!((minimum<real)&&(real<maximum))) {
-                return [NSString stringWithFormat:@"%g+%@i", real, imagDisplay];
+            NSString *imagDisplay=[NSString displayOfDouble:imag];
+            if (imag==1) imagDisplay=@"";
+            if (substantialDouble(real)) {
+                NSString *realDisplay = [NSString displayOfDouble:real];
+                if (imaginaryPartIsNegative) {
+                    return [NSString stringWithFormat:@"%@-%@i", realDisplay, imagDisplay];
+                } else {
+                    return [NSString stringWithFormat:@"%@+%@i", realDisplay, imagDisplay];
+                }
             } else {
                 return [NSString stringWithFormat:@"%@i", imagDisplay];
             }
-        }
-        else {
-            if (real==-1*0) {//get rid of -0?
-                real=0;
-            }
-            return [NSString stringWithFormat:@"%g",real];
+        } else {
+            return [NSString displayOfDouble:real];
         } 
     };
     if (number.unit==Radian) {

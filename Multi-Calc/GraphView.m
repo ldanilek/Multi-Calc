@@ -408,6 +408,22 @@
     UIGraphicsPopContext();
 }
 
+static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
+    double minX = point1.x;
+    double width = point2.x-minX;
+    if (point2.x<minX) {
+        minX=point2.x;
+        width=point1.x-minX;
+    }
+    double minY = point1.y;
+    double height = point2.y-minY;
+    if (point2.y<minY) {
+        minY=point2.y;
+        height=point1.y-minY;
+    }
+    return CGRectMake(minX, minY, width, height);
+}
+
 - (void)drawPolar:(Function)polar inContext:(CGContextRef)context min:(double)minDomain max:(double)maxDomain increment:(double)domainIncrement {
     UIGraphicsPushContext(context);
     CGContextBeginPath(context);
@@ -438,7 +454,8 @@
         Cartesian cartesian = [self cartesianCoordinateFromPolarCoordinate:polarCoordinate];
         CGPoint point = CGPointMake([self xInBoundsFromGraphX:cartesian.x], [self yInBoundsFromGraphY:cartesian.y]);
         BOOL badRadius = (r==NIL_VALUE)||(previousR==NIL_VALUE);
-        BOOL notInBounds = !CGRectContainsPoint(myBounds, point)&&!CGRectContainsPoint(myBounds, previousPoint);
+        CGRect betweenPoints = rectFromPoints(point, previousPoint);
+        BOOL notInBounds = !CGRectIntersectsRect(betweenPoints, myBounds);
         if (badRadius||notInBounds) {
             CGContextMoveToPoint(context, point.x, point.y);
         } else {
@@ -481,7 +498,8 @@
         BOOL badValue = previousY==NIL_VALUE||y==NIL_VALUE;
         BOOL tooFarToDraw = tooFarAway(y, previousY);
         CGPoint point = CGPointMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y]);
-        BOOL notInBounds = !CGRectContainsPoint(myBounds, point)&&!CGRectContainsPoint(myBounds, previousPoint);
+        CGRect betweenPoints = rectFromPoints(point, previousPoint);
+        BOOL notInBounds = !CGRectIntersectsRect(betweenPoints, myBounds);
         if (badValue||tooFarToDraw||notInBounds) {
             CGContextMoveToPoint(context, point.x, point.y);
         } else {
@@ -518,7 +536,8 @@
         double y=yFunction(t);
         BOOL badPoint=(x==NIL_VALUE)||(previousX==NIL_VALUE)||(y==NIL_VALUE)||(previousY==NIL_VALUE);
         CGPoint point = CGPointMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y]);
-        BOOL notInBounds = !CGRectContainsPoint(myBounds, point)&&!CGRectContainsPoint(myBounds, previousPoint);
+        CGRect betweenPoints = rectFromPoints(point, previousPoint);
+        BOOL notInBounds = !CGRectIntersectsRect(betweenPoints, myBounds);
         if (badPoint||notInBounds) {
             CGContextMoveToPoint(context, point.x, point.y);
         } else {
@@ -533,6 +552,72 @@
     UIGraphicsPopContext();
 }
 
+- (BOOL)xValuesForY:(double)y function:(ImplicitFunction)function {
+    double error = _xStep*10;
+    double increment=_xStep*20;
+    double startRangeToSearch=_xMin;
+    double endRangeToSearch = startRangeToSearch+increment;
+    while (endRangeToSearch<=_xMax) {
+        NumberRelationship relationshipAtStart = function(startRangeToSearch,y,error);
+        NumberRelationship relationshipAtEnd = function(endRangeToSearch,y,error);
+        if ((relationshipAtStart==greaterThan&&relationshipAtEnd==lessThan)||(relationshipAtStart==lessThan&&relationshipAtEnd==greaterThan)) {
+            return YES;
+        }
+        if (relationshipAtStart==equalTo||relationshipAtEnd==equalTo) {
+            return YES;
+        }
+        startRangeToSearch+=increment;
+        endRangeToSearch+=increment;
+    }
+    return NO;
+}
+
+- (void)drawImplicit:(ImplicitFunction)function relationship:(Relationship)relationship inContext:(CGContextRef)context {
+    UIGraphicsPushContext(context);
+    CGContextBeginPath(context);
+    double pixel = 1/self.contentScaleFactor;
+    void(^drawPoint)(double,double) = ^(double x, double y) {
+        CGContextAddRect(context, CGRectMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y], pixel, pixel));
+    };
+    double error = _xStep*10;
+    for (double y=_yMin; y<=_yMax; y+=_xStep) {
+        if ([self xValuesForY:y function:function]) {
+            for (double x=_xMin; x<=_xMax; x+=_xStep) {
+                NumberRelationship relationshipOfPoint = function(x,y,error);
+                if (relationshipOfPoint==equalTo) {
+                    if (relationship==isEqualTo||relationship==isGreaterThanOrEqualTo||relationship==isLessThanOrEqualTo) {
+                        drawPoint(x,y);
+                    }
+                } else if (relationshipOfPoint==greaterThan) {
+                    if (relationship==isGreaterThan||relationship==isGreaterThanOrEqualTo) {
+                        drawPoint(x,y);
+                    }
+                } else {
+                    if (relationship==isLessThan||relationship==isLessThanOrEqualTo) {
+                        drawPoint(x,y);
+                    }
+                }
+            }
+        } else if (relationship==isGreaterThan||relationship==isGreaterThanOrEqualTo) {
+            for (double x=_xMin; x<=_xMax; x+=_xStep) {
+                NumberRelationship relationshipOfPoint = function(x,y,error);
+                if (relationshipOfPoint==greaterThan) {
+                    drawPoint(x,y);
+                }
+            }
+        } else if (relationship==isLessThan||relationship==isLessThanOrEqualTo) {
+            for (double x=_xMin; x<=_xMax; x+=_xStep) {
+                NumberRelationship relationshipOfPoint = function(x,y,error);
+                if (relationshipOfPoint==lessThan) {
+                    drawPoint(x,y);
+                }
+            }
+        }
+    }
+    CGContextStrokePath(context);
+    UIGraphicsPopContext();
+}
+
 - (void)drawEquation:(Equation *)equation inContext:(CGContextRef)context
 {
     [equation.color setStroke];
@@ -542,6 +627,8 @@
         [self drawParametricX:equation.function Y:equation.functionY inContext:context min:equation.minDomain max:equation.maxDomain increment:equation.domainIncrement];
     } else if (equation.type==EquationTypePolar) {
         [self drawPolar:equation.function inContext:context min:equation.minDomain max:equation.maxDomain increment:equation.domainIncrement];
+    } else if (equation.type==EquationTypeImplicit) {
+        [self drawImplicit:equation.implicitFunction relationship:[equation.functionString relationship] inContext:context];
     }
 }
 

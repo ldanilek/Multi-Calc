@@ -74,6 +74,7 @@ typedef enum{
 + (NSMutableArray *)commonFactorsOf:(int)one andOf:(int)two;
 + (int)randomBetweenMin:(int)min andMax:(int)max;
 + (NSString *)value:(NSString *)value convertBase:(int)base toBase:(int)newBase;
+@property (nonatomic, readonly) BOOL autoCalculate;
 
 //to be used by subclasses only
 - (NumberValue)analyzeExpressionInput:(unsigned int)inputIndex;

@@ -10,6 +10,7 @@
 #import "Equation.h"
 #import "NSArray+Convenience.h"
 #import "Setting.h"
+#import "UIColor+Convenience.h"
 
 @interface CalculatorBrain ()
 
@@ -67,8 +68,10 @@
     circle.color=[UIColor orangeColor];
     Equation *spiral = [[Equation alloc] initWithFunction:THETA variable:THETA];
     spiral.color=[UIColor greenColor];
+    Equation *ellipse = [[Equation alloc] initWithFunction:@"(x-5)^2/4+(y-4)^2/9≤1" variable:@"y"];
+    ellipse.color=[UIColor blackColor];
     
-    return [NSArray arrayWithObjects:[x archiveCopy], [xcubed archiveCopy], [tangent archiveCopy], [sidewaysParabola archiveCopy], [circle archiveCopy], [spiral archiveCopy], nil];
+    return [NSArray arrayWithObjects:[x archiveCopy], [xcubed archiveCopy], [tangent archiveCopy], [sidewaysParabola archiveCopy], [circle archiveCopy], [spiral archiveCopy], [ellipse archiveCopy], nil];
 }
 
 - (NSArray *)allEquations {
@@ -77,6 +80,20 @@
         [[NSUserDefaults standardUserDefaults] synchronize];
     }
     return [[NSUserDefaults standardUserDefaults] arrayForKey:EQUATIONS_ARRAY_KEY];
+}
+
+- (void)replaceEquation:(Equation *)oldEquation withEquation:(Equation *)newEquation {
+    if (oldEquation.functionString.length||![[oldEquation.color name] equals:@"Black"]||oldEquation.type!=EquationTypeFunction) {
+        NSMutableArray *currentEquations = [NSMutableArray arrayWithArray:[self allEquations]];
+        NSDictionary *hashableOldEquation = [oldEquation archiveCopy];
+        NSDictionary *hashableNewEquation = [newEquation archiveCopy];
+        int indexOfOld = [currentEquations indexOfObject:hashableOldEquation];
+        [currentEquations replaceObjectAtIndex:indexOfOld withObject:hashableNewEquation];
+        [[NSUserDefaults standardUserDefaults] setObject:[currentEquations copy] forKey:EQUATIONS_ARRAY_KEY];
+        [[NSUserDefaults standardUserDefaults] synchronize];
+    } else {
+        [self storeEquation:newEquation];
+    }
 }
 
 - (void)storeEquation:(Equation *)equation {
@@ -126,9 +143,13 @@
 }
 
 - (NSArray *)tableEquations {
-    return [[self allEquations] filter:^BOOL(NSDictionary *dict) {
-        return [[dict objectForKey:@"Table"] boolValue];
-    }];
+    return [[[self allEquations] filter:^BOOL(NSDictionary *dict) {
+        Equation *equation = [Equation equationForDictionary:dict];
+        if (equation.type!=EquationTypeImplicit) {
+            return equation.table;
+        }
+        return NO;
+    }] reverseArray];
 }
 
 #define PROCESS_SPEED 15

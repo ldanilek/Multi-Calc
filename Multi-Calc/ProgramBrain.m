@@ -11,6 +11,10 @@
 
 @implementation ProgramBrain
 
+- (BOOL)autoCalculate {
+    return self.onlyOneInput;
+}
+
 #pragma mark - Methods to use in subclasses
 
 - (NumberValue)analyzeExpressionInput:(unsigned int)inputIndex {
@@ -226,8 +230,12 @@
 
 - (NSArray *)quikComputingValues {
     NSMutableArray *mutableComputingValues = [[NSMutableArray alloc] initWithCapacity:self.inputs.count+self.outputs.count];
-    for (int outputIndex=0; outputIndex<self.outputs.count; outputIndex++) {
-        NSString *outputStringToAdd = [self.outputs objectAtIndex:outputIndex];
+    NSArray *arrayOfOutputedValues = self.outputs;
+    if (self.onlyOneInput) {
+        arrayOfOutputedValues=self.inputs;
+    }
+    for (int outputIndex=0; outputIndex<arrayOfOutputedValues.count; outputIndex++) {
+        NSString *outputStringToAdd = [arrayOfOutputedValues objectAtIndex:outputIndex];
         if (outputIndex<self.outputTitles.count) {
             outputStringToAdd=[NSString stringWithFormat:@"%@: %@",[self.outputTitles objectAtIndex:outputIndex], outputStringToAdd];
         }

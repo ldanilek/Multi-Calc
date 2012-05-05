@@ -22,5 +22,8 @@
 @property (nonatomic) double min;
 @property (nonatomic) double max;
 @property (nonatomic) double increment;
+@property (nonatomic) double customIndependent;
+
+@property (nonatomic, strong) NSString *customInput;
 
 @end

@@ -33,6 +33,7 @@
 
 - (void)compute
 {
+    self.equationsForGraphing=nil;
     self.points=[[NSMutableArray alloc] initWithCapacity:self.possiblePoints];
     for (int n=0; n<self.inputs.count; n++) {
         NSString *input = [self.inputs objectAtIndex:n];
