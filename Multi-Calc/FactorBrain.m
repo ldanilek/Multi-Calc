@@ -43,29 +43,25 @@
 
 - (void)compute
 {
-    self.multiple = [[self.inputs objectAtIndex:0] analyzeExpression].value;
-    self.other = [[self.inputs objectAtIndex:1] analyzeExpression].value;
+    self.multiple = (int)[self analyzeExpressionInput:0].value;
+    self.other = (int)[self analyzeExpressionInput:1].value;
     if ((multiple==NIL_VALUE)||(other==NIL_VALUE)) {
-        self.outputs=[NSArray arrayWithObjects:@"0", nil];
+        self.outputs=[NSArray arrayWithObjects:@"Invalid", nil];
         [self updateOutputTitles];
         return;
     }
-    NSMutableArray *factors = nil;
+    NSMutableArray *factors = [self.class factor:other];
     if (multiple&&other) {
-        factors = [ProgramBrain commonFactorsOf:multiple andOf:other];
-    } else {
-        factors = [ProgramBrain factor:multiple];
-        [factors addObjectsFromArray:[ProgramBrain factor:other]];
+        factors = [self.class commonFactorsOf:multiple andOf:other];
+    } else if (multiple) {
+        factors = [self.class factor:multiple];
     }
-        
-    for (int n=0; n<factors.count; n++) {
-        NSString *replacement = [NSString stringWithFormat:@"%g", [[factors objectAtIndex:n] doubleValue]];
-        [factors replaceObjectAtIndex:n withObject:replacement];
+    NSMutableArray *factorStrings=[[NSMutableArray alloc] initWithCapacity:factors.count];
+    for (NSNumber *factor in factors) {
+        NSString *replacement = [NSString displayOfDouble:[factor doubleValue]];
+        [factorStrings addObject:replacement];
     }
-    NSString *string1 = @"1";
-    [factors removeObject:string1];
-    [factors addObject:string1];
-    self.outputs = factors;
+    self.outputs = factorStrings;
     [self updateOutputTitles];
 }
 
@@ -83,6 +79,31 @@
         _outputTitles = [NSArray arrayWithObjects:@"factor", nil];
     }
     return _outputTitles;
+}
+
++ (NSMutableArray *)commonFactorsOf:(int)one andOf:(int)two
+{
+    NSMutableArray *factorsOf1 = [self factor:one];
+    NSMutableArray *factorsOf2 = [self factor:two];
+    NSMutableArray *factorsOfBoth = [[NSMutableArray alloc] init];
+    for (NSNumber *factorOf1 in factorsOf1) {
+        if ([factorsOf2 containsObject:factorOf1]) {
+            [factorsOfBoth addObject:factorOf1];
+        }
+    }
+    return factorsOfBoth;
+}
+
++ (NSMutableArray *)factor:(int)multiple//NSMutableArray of NSNumbers
+{
+    multiple=abs(multiple);
+    NSMutableArray *factors = [[NSMutableArray alloc] init];
+    for (int possibleFactor = multiple; possibleFactor>=1; possibleFactor--) {
+        if (!(multiple%possibleFactor)) {//doesn't have remainder, therefore factor
+            [factors addObject:[NSNumber numberWithInt:possibleFactor]];
+        }
+    }
+    return factors;
 }
 
 @end

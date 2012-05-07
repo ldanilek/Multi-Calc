@@ -8,6 +8,7 @@
 
 #import "ScientificCalcController.h"
 #import "CalculatorViewController.h"
+#import "Variables.h"
 #define CURSOR_BLINK_TIME .56
 
 @interface ScientificCalcController() <VariablePickerPresenterProtocol>
@@ -191,23 +192,28 @@
         self.isEdittingEquation=NO;
         NSString *toCalculate = self.display;
         [spinner startAnimating];
-        dispatch_queue_t calculateQueue = dispatch_queue_create("Calculate on Scientific Calculator", NULL);//create queue
-        dispatch_async(calculateQueue, ^{
+        void(^uiUpdate)(NumberValue) = ^(NumberValue answer) {
+            //update UI in main thread
+            
+            BOOL hasNotChanged = NO;
+            NSString *mayBeChanged = self.display;
+            hasNotChanged = [mayBeChanged isEqualToString:toCalculate];
+            if (hasNotChanged) {//if user hasn't changed equation
+                [self displayAnswer:answer];
+                [Variables setVariable:@"Ans" toValue:answer];
+            }
+            [spinner stopAnimating];//stop spinning
+        };
+        void(^calculation)(void) = ^{
             NumberValue answer = [self.brain computeExpression:toCalculate];//may take a while, send to other queue (allow other interface to work)
             
-            dispatch_async(dispatch_get_main_queue(), ^{//update UI in main thread
-                
-                BOOL hasNotChanged = NO;
-                NSString *mayBeChanged = self.display;
-                hasNotChanged = [mayBeChanged isEqualToString:toCalculate];
-                if (hasNotChanged) {//if user hasn't changed equation
-                    [self displayAnswer:answer];
-                    [[NSString stringWithFormat:@"%@→Ans", [NSString replacementForValue:answer]] analyzeVariableSetter];
-                }
-                [spinner stopAnimating];//stop spinning
-            });
-        });
-        dispatch_release(calculateQueue);
+            [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                uiUpdate(answer);
+            }];
+        };
+        NSOperationQueue * calculateQueue = [[NSOperationQueue alloc] init];
+        NSBlockOperation * calculationOperation = [NSBlockOperation blockOperationWithBlock:calculation];
+        [calculateQueue addOperation:calculationOperation];
     } else if ([operation isEqual:@"⬅"]) {
         [self deleteLetter];
     } else if ([operation isEqual:@"Del"]) {

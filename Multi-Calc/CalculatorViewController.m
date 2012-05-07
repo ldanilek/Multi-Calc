@@ -129,12 +129,17 @@
     
     [self noBlinkingOrCursor];
     NSString *toCalculate = self.expressionTextView.text;
-    dispatch_queue_t calculateQueue = dispatch_queue_create("Calculate on Graphing Calculator", NULL);//create queue
-    
-    int decimals = [Setting valueForSettingTitle:@"Decimal Place Value"];
-    dispatch_async(calculateQueue, ^{
+    NSOperationQueue * calculateQueue = [[NSOperationQueue alloc] init];
+    void(^uiBlock)(NumberValue) = ^(NumberValue answer) {
+        BOOL hasNotChanged = NO;
+        NSString *mayBeChanged = self.expressionTextView.text;
+        hasNotChanged = [mayBeChanged isEqualToString:toCalculate];
+        if (hasNotChanged) {//if user hasn't changed equation
+            [self expressionAnswer:answer];//adds "=<#answer#>"l
+        }
+    };
+    void(^calculationBlock)(void) = ^(void) {
         NumberValue answer = [self.brain computeExpression:toCalculate];//may take a while, send to other queue (allow other interface to work)
-        answer.value = Round(answer.value,decimals);
         if (GoodValue(answer)) {
             if (answer.value==42) {
                 playGoodSound();
@@ -143,17 +148,12 @@
             //sound
             playSound();
         }
-        
-        dispatch_async(dispatch_get_main_queue(), ^{//update UI in main thread
-           BOOL hasNotChanged = NO;
-           NSString *mayBeChanged = self.expressionTextView.text;
-           hasNotChanged = [mayBeChanged isEqualToString:toCalculate];
-           if (hasNotChanged) {//if user hasn't changed equation
-               [self expressionAnswer:answer];//adds "=<#answer#>"l
-           }
-        });
-    });
-    dispatch_release(calculateQueue);
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            uiBlock(answer);
+        }];
+    };
+    NSBlockOperation *calculation = [NSBlockOperation blockOperationWithBlock:calculationBlock];
+    [calculateQueue addOperation:calculation];
 }
 
 - (void)operationName:(NSString *)operation
@@ -196,7 +196,7 @@
     self.expressionTextView.text=@"";
     self.cursorIndex=0;
     
-    [[NSString stringWithFormat:@"%@→Ans", expressionString] analyzeVariableSetter];
+    [[NSString stringWithFormat:@"%@→Ans", answerString] analyzeVariableSetter];
     [self blink];
 }
 
@@ -355,7 +355,7 @@
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
     UIDeviceOrientation orientation = [[UIDevice currentDevice] orientation];
-    BOOL portrait = (orientation == UIDeviceOrientationPortrait)||(orientation == UIDeviceOrientationPortraitUpsideDown)||(orientation == UIDeviceOrientationFaceDown)||(orientation==UIDeviceOrientationFaceUp);
+    BOOL portrait = (orientation == UIDeviceOrientationPortrait)||(orientation == UIDeviceOrientationPortraitUpsideDown)||(orientation == UIDeviceOrientationFaceDown)||(orientation==UIDeviceOrientationFaceUp)||(orientation==UIDeviceOrientationUnknown);
     NSString *mode = @"Landscape";
     if (portrait) {
         mode=@"Portrait";

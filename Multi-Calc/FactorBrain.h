@@ -11,6 +11,9 @@
 
 @interface FactorBrain : ProgramBrain
 
++ (NSMutableArray *)factor:(int)multiple;
++ (NSMutableArray *)commonFactorsOf:(int)one andOf:(int)two;
+
 @property int multiple;
 @property int other;
 

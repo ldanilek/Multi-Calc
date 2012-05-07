@@ -237,13 +237,13 @@
 
 - (void)testImplicitFunction {
     ImplicitFunction circle = [@"x^2+y^2=36" analyzeImplicitFunctionForVariable:@"x" andVariable:@"y"];
-    NumberRelationship onCircle = circle(6,0);
+    NumberRelationship onCircle = circle(6,0,.0001);
     STAssertEquals(onCircle, equalTo,@"Test implicit function");
-    NumberRelationship origin = circle(0,0);
+    NumberRelationship origin = circle(0,0,.00001);
     STAssertEquals(origin, lessThan,@"Test origin");
-    NumberRelationship wayOut = circle(100,100);
+    NumberRelationship wayOut = circle(100,100,.0001);
     STAssertEquals(wayOut, greaterThan,@"Test far off point");
-    NumberRelationship intermediate = circle(-6/sqrt(2),6/sqrt(2));
+    NumberRelationship intermediate = circle(-6/sqrt(2),6/sqrt(2),.0001);
     STAssertEquals(intermediate, equalTo,@"Test point on circle");
 }
 

@@ -20,6 +20,7 @@
 
 @interface NSString (MathematicAnalyzation)
 
++ (NSString *)displayOfDouble:(double)doubleNumber;
 - (NSString *)preRenderForCalculation;
 - (NSString *)pad;
 - (Vector)analyzeVector;
@@ -35,5 +36,7 @@
 - (ThreeD)analyzePoint;
 - (NumberValue)analyzeExpression;
 - (NumberValue)analyzeVariableSetter;
+
+- (NSString *)convertBase:(int)base toBase:(int)base;
 
 @end

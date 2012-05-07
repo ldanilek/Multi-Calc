@@ -18,10 +18,6 @@
 
 @implementation CalculatorBrain
 
-- (NSNumber *)graphScale {
-    return [NSNumber numberWithDouble:[Setting valueForSettingTitle:@"Scale"]];
-}
-
 @synthesize operand;
 @synthesize nestedParenthesis;
 

@@ -177,7 +177,6 @@
     }
     [self setUpGestures];
     [self setGraphSettings];
-    self.graphView.scale=[Setting valueForSettingTitle:@"Scale"];
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
 }

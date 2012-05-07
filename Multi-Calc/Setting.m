@@ -56,18 +56,9 @@
     Setting *setting = [[Setting alloc] init];
     setting.name=title;
     if ([title isEqualToString:@"Radians"]) {
-        setting.value=YES;
+        setting.value=NO;
         setting.type=YesNO;
     } else if ([title isEqualToString:@"Metric"]) {
-        setting.value=YES;
-        setting.type=YesNO;
-    } else if ([title isEqualToString:@"Variables Enabled"]) {
-        setting.value=YES;
-        setting.type=YesNO;
-    } else if ([title isEqualToString:@"Constants Enabled"]) {
-        setting.value=YES;
-        setting.type=YesNO;
-    } else if ([title isEqualToString:@"Secrets Enabled"]) {
         setting.value=YES;
         setting.type=YesNO;
     } else if ([title isEqualToString:@"Table Increment"]) {
@@ -79,12 +70,6 @@
     } else if ([title isEqualToString:@"Table Maximum"]) {
         setting.value=10;
         setting.type=Number;
-    } else if ([title isEqualToString:@"Basic Auto-Calculate"]) {
-        setting.value=NO;
-        setting.type=YesNO;
-    } else if ([title isEqualToString:@"Advanced Auto-Calculate"]) {
-        setting.value=NO;
-        setting.type=YesNO;
     } else if ([title isEqualToString:@"Round Decimal Place"]) {
         setting.value=4;
         setting.type=Number;
@@ -109,20 +94,11 @@
     } else if ([title isEqualToString:@"θ Increment"]) {
         setting.value=.01;
         setting.type=Number;
-    } else if ([title isEqualToString:@"Scale"]) {
-        setting.value=.5;
-        setting.type=Number;
-    } else if ([title isEqualToString:@"Y Scale"]) {
-        setting.value=1;
-        setting.type=Number;
     } else if ([title isEqualToString:@"Shake for Settings"]) {
         setting.value=YES;
         setting.type=YesNO;
     } else if ([title isEqualToString:@"Shake Sensitivity"]) {
         setting.value=5;
-        setting.type=Number;
-    } else if ([title isEqualToString:FRAMESPERSECOND]) {
-        setting.value=10;
         setting.type=Number;
     } else if ([title isEqualToString:LIFEBACKGROUNDACTIVATED]) {
         setting.value=1;
@@ -145,7 +121,7 @@
 
 + (NSArray *)settingTitles
 {
-    return [NSArray arrayWithObjects:@"Radians", @"Metric", @"Constants Enabled", @"Variables Enabled", @"Secrets Enabled", @"Table Increment", @"Table Maximum", @"Table Minimum", @"Basic Auto-Calculate", @"Advanced Auto-Calculate", @"Round Decimal Place", @"Decimal Place Value", @"T Min", @"T Max", @"T Increment", @"Axes", @"Min θ", @"Max θ", @"θ Increment",  @"Scale", @"Shake for Settings", nil];
+    return [NSArray arrayWithObjects:@"Radians", @"Metric", @"Table Increment", @"Table Maximum", @"Table Minimum", @"Round Decimal Place", @"Decimal Place Value", @"T Min", @"T Max", @"T Increment", @"Min θ", @"Max θ", @"θ Increment", @"Shake for Settings", nil];
 }
 
 + (Setting *)settingForTitle:(NSString *)title

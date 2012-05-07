@@ -15,5 +15,6 @@
 @property BOOL basic;
 @property BOOL conversions;
 @property (retain, nonatomic) NSArray *programList;
+- (IBAction)menu;
 
 @end

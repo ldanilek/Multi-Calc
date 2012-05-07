@@ -12,14 +12,6 @@
 #import "NSString+ConvenienceString.h"
 #import "NSString+MathematicAnalyzation.h"
 
-//#define GRAPHNOTIFICATION @"Graph a given equation"
-//#define GRAPHEQUATIONKEY @"Key for an equation in a graph notification"
-
-//#define TOTALPROCESSESCOUNTKEY @"This is a total program Process count key"
-//#define TOTALPROGRAMPROCESSES @"This is a notification with a dictionary with TOTALPROCESSCOUNT key"
-//#define STARTINGPROCESS @"Notification to say that this program is starting a new process"
-//#define NEWPROCESSKEY @"Key for current (new)process"
-
 static NumberValue DotProduct(Vector u, Vector v) {
     NumberValue answer =Add(Add(Multiply(u.deltaX,v.deltaX),Multiply(u.deltaY,v.deltaY)),Multiply(u.deltaZ,v.deltaZ));
     answer.error=NoError;
@@ -57,7 +49,7 @@ typedef enum{
 @interface ProgramBrain : NSObject <ProgramBrainProtocol>// Abstract, do not create instance, only subclasses
 
 - (NSArray *)equationsForGraphing;
-- (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait convert:(BOOL)convert;
+- (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait;
 
 - (void)vibrate;
 - (void)playSound;
@@ -70,10 +62,7 @@ typedef enum{
 + (BOOL)isOdd:(double)integer;
 + (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polar;
 + (double)round:(double)toRound toDecimals:(int)decimalPlaces;
-+ (NSMutableArray *)factor:(int)multiple;
-+ (NSMutableArray *)commonFactorsOf:(int)one andOf:(int)two;
 + (int)randomBetweenMin:(int)min andMax:(int)max;
-+ (NSString *)value:(NSString *)value convertBase:(int)base toBase:(int)newBase;
 @property (nonatomic, readonly) BOOL autoCalculate;
 
 //to be used by subclasses only

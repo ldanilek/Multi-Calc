@@ -8,6 +8,7 @@
 
 #import "ConstantsTableViewController.h"
 #import "Variables.h"
+#import "NSString+MathematicAnalyzation.h"
 
 @implementation ConstantsTableViewController
 
@@ -48,7 +49,10 @@
     NSArray *titles=[self constantsOrdered];
     NSMutableArray *values = [[NSMutableArray alloc] init];
     for (NSString *variable in titles) {
-        [values addObject:[NSString stringWithFormat:@"%g", [[self.constants objectForKey:variable] doubleValue]]];
+        NSNumber *numberValue = [self.constants objectForKey:variable];
+        double value = [numberValue doubleValue];
+        NSString *displayValue = [NSString displayOfDouble:value];
+        [values addObject:displayValue];
     }
     cell.textLabel.text=[titles objectAtIndex:indexPath.row];
     cell.detailTextLabel.text=[values objectAtIndex:indexPath.row];

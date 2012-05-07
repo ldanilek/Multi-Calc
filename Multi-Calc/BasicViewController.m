@@ -8,6 +8,7 @@
 
 #import "BasicViewController.h"
 #import "Variables.h"
+#import "NSString+MathematicAnalyzation.h"
 
 @implementation BasicViewController
 
@@ -23,17 +24,17 @@
     [super viewWillDisappear:animated];
 }
 
-@synthesize spinner;
-@synthesize display;
-@synthesize userIsInTheMiddleOfTypingANumber;
-@synthesize brain;
+@synthesize spinner=_spinner;
+@synthesize display=_display;
+@synthesize userIsInTheMiddleOfTypingANumber=_userIsInTheMiddleOfTypingANumber;
+@synthesize brain=_brain;
 
 - (BasicCalcBrain *)brain
 {
-    if (!brain) {
-        brain = [[BasicCalcBrain alloc] init];
+    if (!_brain) {
+        _brain = [[BasicCalcBrain alloc] init];
     }
-    return brain;
+    return _brain;
 }
 
 - (IBAction)back
@@ -46,23 +47,23 @@
     NSString *digit = sender.titleLabel.text;
     
     if ([digit isEqualToString:@"X"]) {
-        digit = [NSString stringWithFormat:@"%g", [Variables variable:@"X"].value];
-        userIsInTheMiddleOfTypingANumber=NO;
-        display.text=digit;
+        digit = [NSString displayOfDouble:[Variables variable:@"X"].value];
+        self.userIsInTheMiddleOfTypingANumber=NO;
+        self.display.text=digit;
     } else {
-        if (userIsInTheMiddleOfTypingANumber) {
+        if (self.userIsInTheMiddleOfTypingANumber) {
             if ([digit isEqualToString:@"."]) {
-                double aDouble = [display.text doubleValue];
-                int anInt = [display.text intValue];
+                double aDouble = [self.display.text doubleValue];
+                int anInt = [self.display.text intValue];
                 if (aDouble == anInt) {
-                    display.text = [display.text stringByAppendingString:@"."];
+                    self.display.text = [self.display.text stringByAppendingString:@"."];
                 }
             } else {
-                display.text = [display.text stringByAppendingString:digit];
+                self.display.text = [self.display.text stringByAppendingString:digit];
             }
         } else {
-            userIsInTheMiddleOfTypingANumber = YES;
-            display.text = digit;
+            self.userIsInTheMiddleOfTypingANumber = YES;
+            self.display.text = digit;
         }
     }
 }
@@ -70,20 +71,19 @@
 - (IBAction)operationPressed:(UIButton *)sender
 {
     NSString *operation = sender.titleLabel.text;
-    userIsInTheMiddleOfTypingANumber = NO;
-    dispatch_queue_t calculateQueue = dispatch_queue_create("Basic Compute", NULL);
-    [spinner startAnimating];
-    NSString *displayText = display.text;
-    dispatch_async(calculateQueue, ^{
-        self.brain.operand = [displayText doubleValue];
+    self.userIsInTheMiddleOfTypingANumber = NO;
+    [self.spinner startAnimating];
+    NSOperationQueue *calculateQueue = [[NSOperationQueue alloc] init];
+    NSBlockOperation *calculation = [NSBlockOperation blockOperationWithBlock:^{
+        self.brain.operand = [self.display.text doubleValue];
         [self.brain performOperation:operation];
-        dispatch_async(dispatch_get_main_queue(), ^{
-            display.text = [NSString stringWithFormat:@"%g", self.brain.operand];
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            self.display.text = [NSString displayOfDouble:self.brain.operand];
             [Variables setVariable:@"Ans" toValue:value(self.brain.operand)];
-            [spinner stopAnimating];
-        });
-    });
-    dispatch_release(calculateQueue);
+            [self.spinner stopAnimating];
+        }];
+    }];
+    [calculateQueue addOperation:calculation];
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation

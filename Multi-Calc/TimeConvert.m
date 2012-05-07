@@ -111,7 +111,7 @@
         }
     }
     
-    self.outputs = [NSArray arrayWithObjects:[NSString aDouble:self.second], [NSString aDouble:self.minute], [NSString aDouble:self.hour], [NSString aDouble:self.day], [NSString aDouble:self.week], [NSString aDouble:month], [NSString aDouble:self.year], nil];
+    self.outputs = [NSArray arrayWithObjects:[NSString displayOfDouble:self.second], [NSString displayOfDouble:self.minute], [NSString displayOfDouble:self.hour], [NSString displayOfDouble:self.day], [NSString displayOfDouble:self.week], [NSString displayOfDouble:month], [NSString displayOfDouble:self.year], nil];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;

@@ -35,8 +35,6 @@ static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* curren
 
 @property (nonatomic)BOOL histeresisExcited;
 
-@property (nonatomic) unsigned int timesSwiped;
-
 @property(strong) UIAcceleration* lastAcceleration;
 
 @property (weak, nonatomic) IBOutlet UIButton *GrapherButton;

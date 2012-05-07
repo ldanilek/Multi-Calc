@@ -9,7 +9,6 @@
 #import <Foundation/Foundation.h>
 #import "MultiCalcProtocol.h"
 
-#define FRAMESPERSECOND @"Frames Per Second"
 #define LIFEBACKGROUNDACTIVATED @"Background Present"
 #define LIFEWIDTH @"Life Horizontal Density"
 #define LIFEHEIGHT @"Life Vertical Density"

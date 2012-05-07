@@ -11,10 +11,11 @@
 
 @interface NSString (ConvenienceString)
 
+- (NSString *)round;
++ (NSString *)stringRepresentationOfDouble:(double)value;//every single digit exact, no scientific notation or loss in precision caused by %g or %f
 - (NSString *)letterAtIndex:(unsigned int)index;
 - (NSString *)deleteLastCharacter;
 - (NSString *)cutOffToWidth:(float)width withFont:(UIFont *)font;
-+ (NSString *)aDouble:(double)number;
 + (NSArray *)numbersAndAlphabetValues;
 - (NSString *)lastCharacter;
 - (NSString *)firstCharacter;

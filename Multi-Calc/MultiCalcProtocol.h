@@ -83,20 +83,6 @@ static NumberValue error(ErrorType error) {
     return number;
 }
 
-static double Round(double number, int decimals) {
-    NSString *string = [NSString stringWithFormat:@"%g", number];
-    if ([string containsString:@"e"]) {//scientific notation
-        return number;
-    }
-    if ([string containsString:@"."]) {
-        int index = [string rangeOfString:@"."].location+1;
-        int indexOfEnd = index+decimals;
-        if (indexOfEnd>string.length) indexOfEnd=string.length;
-        string = [string substringToIndex:indexOfEnd];
-    }
-    return [string doubleValue];
-}
-
 static BOOL GoodValue(NumberValue value) {
     if (value.error==BlankInput) {
         return YES;

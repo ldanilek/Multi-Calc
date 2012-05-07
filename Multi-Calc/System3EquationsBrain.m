@@ -131,7 +131,7 @@
             break;
         
         default:
-            return [super frameForType:type index:index iPad:iPad orientationPortrait:portrait convert:convert];
+            return [super frameForType:type index:index iPad:iPad orientationPortrait:portrait];
             break;
     }
 }

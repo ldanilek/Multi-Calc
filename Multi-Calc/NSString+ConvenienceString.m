@@ -8,8 +8,103 @@
 
 #import "NSString+ConvenienceString.h"
 #import <UIKit/UIKit.h>
+#import "Setting.h"
 
 @implementation NSString (ConvenienceString)
+
+- (NSString *)round {
+    int decimals = [Setting valueForSettingTitle:@"Decimal Place Value"];
+    NSString *rounded = [NSString stringWithString:self];
+    if ([rounded containsString:@"."]) {
+        while ([[rounded lastCharacter] equals:@"0"]) {
+            rounded=[rounded substringToIndex:rounded.length-1];//delete trailing zeros
+        }
+        NSRange rangeOfDecimal = [rounded rangeOfString:@"."];
+        int locationOfDecimal = rangeOfDecimal.location;
+        int cutOff = locationOfDecimal+1+decimals;
+        if (cutOff<rounded.length) {
+            NSString *toRightOfDecimalAfterDelete = [rounded substringToIndex:cutOff];
+            BOOL isAllZeros = [[[toRightOfDecimalAfterDelete deleteSubstring:@"0"] deleteSubstring:@"."] equals:@""];
+            if (isAllZeros) {//scientific notation
+                int indexOfDecimalPoint = locationOfDecimal+1;
+                int placeValue=0;
+                while ([[rounded letterAtIndex:indexOfDecimalPoint] equals:@"0"]) {
+                    indexOfDecimalPoint++;
+                    placeValue--;
+                }
+                rounded=[rounded substringFromIndex:indexOfDecimalPoint];
+                indexOfDecimalPoint=1;
+                placeValue--;
+                rounded=[rounded stringByReplacingCharactersInRange:NSMakeRange(indexOfDecimalPoint, 0) withString:@"."];
+                rounded = [rounded round];
+                rounded=[rounded stringByAppendingFormat:@"×10^%d", placeValue];
+                
+            } else {
+                rounded=[rounded substringToIndex:cutOff];
+            }
+        }
+        while ([[rounded lastCharacter] equals:@"0"]) {
+            rounded=[rounded substringToIndex:rounded.length-1];//delete trailing zeros
+        }
+        if ([[rounded lastCharacter] equals:@"."]) {
+            rounded=[rounded substringToIndex:rounded.length-1];
+        }
+    } else {
+        if (rounded.length>decimals+3) {//scientific notation
+            int indexOfDecimalPoint=rounded.length;
+            int placeValue=0;
+            while (indexOfDecimalPoint>1) {
+                indexOfDecimalPoint--;
+                placeValue++;
+            }
+            rounded=[rounded stringByReplacingCharactersInRange:NSMakeRange(indexOfDecimalPoint, 0) withString:@"."];
+            rounded=[rounded round];
+            rounded=[rounded stringByAppendingFormat:@"×10^%d", placeValue];
+        }
+    }
+    return rounded;
+}
+
++ (NSString *)stringRepresentationOfDouble:(double)value {//decimal numbers only
+    NSMutableString *representation = [NSMutableString string];
+    BOOL negative = value<0;
+    double changingValue = value;
+    if (negative) {
+        changingValue*=-1;
+    }
+    
+    int placeValue=0;//0 means 1s place
+    while (pow(10, placeValue)<changingValue) {
+        placeValue++;
+    }
+    while (pow(10, placeValue)>changingValue) {
+        placeValue--;
+    }
+    if (placeValue<0) {
+        [representation appendString:@"0."];
+        int numberOfZeros = abs(placeValue)-1;
+        for (int n=1; n<=numberOfZeros; n++) {
+            [representation appendString:@"0"];
+        }
+    }
+    while (placeValue>-40) {
+        int firstDigit = floor(changingValue/pow(10, placeValue));
+        double valueOfFistDigit = (double)firstDigit*pow(10, placeValue);
+        changingValue-=valueOfFistDigit;
+        NSString *digitString = [[NSNumber numberWithInt:firstDigit] description];
+        [representation appendString:digitString];
+        if (!placeValue) {
+            [representation appendString:@"."];
+        }
+        placeValue--;
+    }
+    
+    
+    if (negative) {
+        representation = [NSMutableString stringWithFormat:@"-%@", representation];
+    }
+    return [representation copy];
+}
 
 - (NSString *)letterAtIndex:(unsigned int)index {
     if (index>=self.length) {
@@ -336,10 +431,6 @@
         }
     }
     return @"";
-}
-
-+ (NSString *)aDouble:(double)number {
-    return [NSString stringWithFormat:@"%g", number];
 }
 
 + (NSSet *)bad

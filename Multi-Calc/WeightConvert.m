@@ -51,7 +51,7 @@
         }
     }
     
-    self.inputs = [NSArray arrayWithObjects:[NSString aDouble:gram], [NSString aDouble:ounce], [NSString aDouble:pound], [NSString aDouble:kilogram], [NSString aDouble:ton], [NSString aDouble:metricTon], nil];
+    self.inputs = [NSArray arrayWithObjects:[NSString displayOfDouble:gram], [NSString displayOfDouble:ounce], [NSString displayOfDouble:pound], [NSString displayOfDouble:kilogram], [NSString displayOfDouble:ton], [NSString displayOfDouble:metricTon], nil];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;

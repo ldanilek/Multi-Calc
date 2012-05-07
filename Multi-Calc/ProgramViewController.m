@@ -24,6 +24,68 @@
 @synthesize programBrain=_programBrain;
 @synthesize progressBar;
 
+- (NSString *)programName {
+    return self.programBrain.name;
+}
+
+- (void)setProgramName:(NSString *)programName {
+    if ([programName isEqualToString:@"Pythagorean Theorem"]){
+        self.programBrain = [[PythagoreanBrain alloc] init];
+    } else if ([programName isEqualToString:@"Quadratic Formula"]){
+        self.programBrain = [[QuadraticFormulaBrain alloc] init];
+    } else if ([programName isEqualToString:@"Solve Triangle"]){
+        self.programBrain = [[CosinesBrain alloc] init];
+    } else if ([programName isEqualToString:@"Logarithmic Base Change"]){
+        self.programBrain = [[LogBaseChangeBrain alloc] init];
+    } else if ([programName isEqualToString:@"Function Roots"]){
+        self.programBrain = [[RootsBrain alloc] init];
+    } else if ([programName isEqualToString:@"Distance Formula"]){
+        self.programBrain = [[DistanceBrain alloc] init];
+    } else if ([programName isEqualToString:@"Common Factors"]) {
+        self.programBrain = [[FactorBrain alloc] init];
+    } else if ([programName isEqualToString:@"Random Number"]) {
+        self.programBrain = [[RandomBrain alloc] init];
+    } else if ([programName isEqualToString:@"System of Three Equations"]) {
+        self.programBrain = [[System3EquationsBrain alloc] init];
+    } else if ([programName isEqualToString:@"System of Two Equations"]) {
+        self.programBrain = [[System2EquationsBrain alloc] init];
+    } else if ([programName isEqualToString:@"Function from Roots"]) {
+        self.programBrain = [[RootsToFunctionBrain alloc] init];
+    } else if ([programName isEqualToString:@"Temperature"]) {
+        self.programBrain = [[TemperatureConvert alloc] init];
+    } else if ([programName isEqualToString:@"Speed"]) {
+        self.programBrain = [[SpeedConvert alloc] init];
+    } else if ([programName isEqualToString:@"Length"]) {
+        self.programBrain = [[LengthConvert alloc] init];
+    } else if ([programName isEqualToString:@"Duration"]) {
+        self.programBrain = [[TimeConvert alloc] init];
+    } else if ([programName isEqualToString:@"Gravity"]) {
+        self.programBrain = [[GravityBrain alloc] init];
+    } else if ([programName isEqualToString:@"Work / Rate"]) {
+        self.programBrain = [[RateBrain alloc] init];
+    } else if ([programName isEqualToString:@"Base"]) {
+        self.programBrain = [[BaseConvert alloc] init];
+    } else if ([programName isEqualToString:@"Permutation/Combination"]) {
+        self.programBrain = [[PermutComboBrain alloc] init];
+    } else if ([programName isEqualToString:@"Set Analyze"]) {
+        self.programBrain = [[SetBrain alloc] init];
+    } else if ([programName isEqualToString:@"Code"]) {
+        self.programBrain = [[CodeBrain alloc] init];
+    } else if ([programName isEqualToString:@"Weight"]) {
+        self.programBrain = [[WeightConvert alloc] init];
+    } else if ([programName isEqualToString:@"Pressure"]) {
+        self.programBrain = [[PressureConvert alloc] init];
+    } else if ([programName isEqualToString:@"Vectors"]) {
+        self.programBrain = [[VectorBrain alloc] init];
+    } else if ([programName isEqualToString:@"Polygon Area"]) {
+        self.programBrain = [[PolygonAreaBrain alloc] init];
+    } else if ([programName isEqualToString:@"Plane"]) {
+        self.programBrain = [[PlaneBrain alloc] init];
+    } else if ([programName isEqualToString:@"Conics"]) {
+        self.programBrain = [[ConicBrain alloc] init];
+    }
+}
+
 - (NSArray *)graphEquations {
     return [self.programBrain equationsForGraphing];
 }
@@ -32,13 +94,9 @@
     if ([self graphEquations]) {
         NSLog(@"Graph %@ Equations:%@", self.title, [self graphEquations]);
         GraphViewController *graphViewController = [[GraphViewController alloc] init];
-        graphViewController.title=self.title;
+        graphViewController.title=self.programName;
         [self.navigationController pushViewController:graphViewController animated:YES];
     }
-}
-
-- (void)setProgramBrain:(ProgramBrain *)programBrain {
-    _programBrain=programBrain;
 }
 
 - (void)viewDidAppear:(BOOL)animated {
@@ -158,35 +216,25 @@
 
 @synthesize leftBarButtonItem;
 
-- (void)modifyQuikCalc:(ProgramQuikCalc *)calc
-{
-    calc.view.backgroundColor=[UIColor colorWithRed:0 green:0 blue:0 alpha:.6];
-    calc.outputsAndInputsToUse=[self.programBrain quikComputingValues];
-    calc.nameOfProgram=self.programBrain.name;
-}
-
-- (IBAction)quikCalc:(id)sender
-{
-    ProgramQuikCalc *quikCalc = [[ProgramQuikCalc alloc] init];
-    [self modifyQuikCalc:quikCalc];
-    [self presentModalViewController:quikCalc animated:YES];
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
+    if ([@"Quik Calc" equals:segue.identifier]) {
+        ProgramQuikCalc *calc = segue.destinationViewController;
+        calc.outputsAndInputsToUse=[self.programBrain quikComputingValues];
+        calc.nameOfProgram=self.programName;
+    }
 }
 
 - (IBAction)saveToAns:(UITapGestureRecognizer *)tap
 {
     CGPoint point = [tap locationInView:self.scrollView];
-    UILabel *outputLabelTappedOn = nil;
     for (UILabel *output in self.outputs) {
         if (CGRectContainsPoint(output.frame, point)) {
             [self getRidOfKeyboard];
-            outputLabelTappedOn=output;
+            NSString *setter = [output.text stringByAppendingString:@"→Ans?"];
+            UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Set Answer" message:setter delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
+            [alert show];
+            return;
         }
-    }
-    
-    if (outputLabelTappedOn) {
-        NSString *setter = [outputLabelTappedOn.text stringByAppendingString:@"→Ans?"];
-        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Set Answer" message:setter delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
-        [alert show];
     }
 }
 
@@ -249,7 +297,7 @@
 
 - (void)setinputFrames {
     for (UITextField *inputTextField in self.inputs) {
-        inputTextField.frame=[self.programBrain frameForType:ProgramViewTypeInput index:[self.inputs indexOfObject:inputTextField] iPad:UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() orientationPortrait:[self portrait] convert:self.programBrain.onlyOneInput];
+        inputTextField.frame=[self.programBrain frameForType:ProgramViewTypeInput index:[self.inputs indexOfObject:inputTextField] iPad:UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() orientationPortrait:[self portrait]];
     }
 }
 
@@ -258,17 +306,18 @@
 }
 
 - (void)loadInputs {
+    NSOperationQueue *changeQueue = [[NSOperationQueue alloc] init];
     if (self.inputs.count!=self.programBrain.inputs.count) {
         [self.inputs makeObjectsPerformSelector:@selector(removeFromSuperview)];
         self.inputs=nil;
     }
     UIFont *font = [[self.outputTitles lastObject] font];
     if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
-        font = [UIFont fontWithName:@"Name?" size:36];
+        font = [UIFont systemFontOfSize:36];
     }
     for (int n=0; n<self.inputs.count; n++) {
         UITextField *inputField = [self.inputs objectAtIndex:n];
-        CGRect newFrame=[self.programBrain frameForType:ProgramViewTypeInput index:n iPad:UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() orientationPortrait:[self portrait] convert:self.programBrain.onlyOneInput];
+        CGRect newFrame=[self.programBrain frameForType:ProgramViewTypeInput index:n iPad:UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() orientationPortrait:[self portrait]];
         if (![self sameRect:inputField.frame as:newFrame]) {
             [UIView animateWithDuration:.5 delay:0 options:UIViewAnimationOptionAllowUserInteraction|UIViewAnimationOptionBeginFromCurrentState animations:^{
                 inputField.frame=newFrame;
@@ -290,6 +339,14 @@
         inputField.returnKeyType=UIReturnKeyDone;
         inputField.secureTextEntry=NO;
         
+        __weak ProgramViewController *weakSelf = self;
+        [[NSNotificationCenter defaultCenter] addObserverForName:UITextFieldTextDidChangeNotification object:inputField queue:changeQueue usingBlock:^(NSNotification *notification) {
+            if (weakSelf.programBrain.autoCalculate) {
+                [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                    [weakSelf compute];
+                }]; 
+            }
+        }];
     }
 }
 
@@ -298,7 +355,7 @@
     self.outputs=nil;
     NSMutableArray *newOutputs = [[NSMutableArray alloc] initWithCapacity:self.programBrain.outputs.count];
     for (int n=0; n<self.programBrain.outputs.count; n++) {
-        UILabel *outputLabel=[[UILabel alloc] initWithFrame:[self.programBrain frameForType:ProgramViewTypeOutput index:n iPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad orientationPortrait:[self portrait] convert:self.programBrain.onlyOneInput]];
+        UILabel *outputLabel=[[UILabel alloc] initWithFrame:[self.programBrain frameForType:ProgramViewTypeOutput index:n iPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad orientationPortrait:[self portrait]]];
         outputLabel.text=[self.programBrain.outputs objectAtIndex:n];
         outputLabel.backgroundColor=[UIColor clearColor];
         outputLabel.textColor=[UIColor whiteColor];
@@ -335,7 +392,7 @@
     }
     for (int n=0; n<self.outputTitles.count; n++) {
         UILabel *outputTitleLabel = [self.outputTitles objectAtIndex:n];
-        outputTitleLabel.frame=[self.programBrain frameForType:ProgramViewTypeOutputTitle index:n iPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad orientationPortrait:[self portrait] convert:self.programBrain.onlyOneInput];
+        outputTitleLabel.frame=[self.programBrain frameForType:ProgramViewTypeOutputTitle index:n iPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad orientationPortrait:[self portrait]];
         outputTitleLabel.text=[self.programBrain.outputTitles objectAtIndex:n];
         outputTitleLabel.backgroundColor=[UIColor clearColor];
         outputTitleLabel.textColor=[UIColor whiteColor];
@@ -367,15 +424,6 @@
 {
     self.firstResponding=textField;
     self.keyboardOnScreen=YES;
-    if ((![textField.text rangeOfString:@"→"].length)&&(self.programBrain.autoCalculate)) {
-        [self performSelector:@selector(autoCalculate) withObject:nil afterDelay:.2];
-    }
-}
-
-- (void)autoCalculate
-{
-    [self compute];
-    [self performSelector:@selector(autoCalculate) withObject:nil afterDelay:.2];
 }
 
 - (void)textFieldDidEndEditing:(UITextField *)textField
@@ -383,7 +431,6 @@
     self.keyboardOnScreen=NO;
     self.firstResponding.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
     self.firstResponding=nil;
-    [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(autoCalculate) object:nil];
 }
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField
@@ -431,6 +478,8 @@
 }
 
 - (void)allComputingDone {
+    [self.scrollView flashScrollIndicators];
+    [self.formulaDisplay.scrollView flashScrollIndicators];
     self.progressBar.hidden=YES;
     self.progressBar.progress=0;
 }
@@ -485,6 +534,15 @@
     }
 }
 
+@synthesize computeQueue=_computeQueue;
+
+- (NSOperationQueue *)computeQueue {
+    if (!_computeQueue) {
+        _computeQueue=[[NSOperationQueue alloc] init];
+    }
+    return _computeQueue;
+}
+
 - (void)compute
 {
     if ([self.inputs containsObjectWhichPasses:^(UITextField *input) {
@@ -494,6 +552,7 @@
         BOOL oneOrOther = steve||jobs;
         return oneOrOther;
     }]) {
+        [self getRidOfKeyboard];
         [self steveJobs];
         return;
     }
@@ -512,18 +571,20 @@
     [self setFormulaText:self.programBrain.formula];
     self.title = self.programBrain.name;
     
-    dispatch_queue_t computeQueue = dispatch_queue_create("Compute Queue", NULL);//my first queue
-    
-    dispatch_async(computeQueue, ^{//frees up main queue for interaction while processing
-        
+    void(^updateUIBlock)(void) = ^{
+        [self loadSubviewsFromBrain];
+        [self allComputingDone];
+    };
+
+    void(^computeBlock)(void) = ^{
         [self.programBrain compute];
-        
-        dispatch_async(dispatch_get_main_queue(), ^{//UI in main thread
-            [self loadSubviewsFromBrain];
-            [self allComputingDone];
-        });
-    });
-    dispatch_release(computeQueue);//won't go away until queue empty
+        [[NSOperationQueue mainQueue] addOperationWithBlock:updateUIBlock];
+    };
+    NSBlockOperation *operation = [NSBlockOperation blockOperationWithBlock:computeBlock];
+    operation.queuePriority=NSOperationQueuePriorityHigh;
+    operation.threadPriority=1;
+    [self.computeQueue cancelAllOperations];
+    [self.computeQueue addOperation:operation];
 }
 
 @synthesize inputs=_inputs;
@@ -546,77 +607,9 @@
 {
     self.keyboardOnScreen=NO;
     [self resetFrames];
-    
-    [scrollView scrollRectToVisible:[[self.outputs objectAtIndex:0] frame] animated:YES];
+    self.scrollView.contentOffset=CGPointZero;
 }
 
-- (id)initWithProgramName:(NSString *)programName
-{
-    self = [super init];
-    if (self){
-        
-        if ([programName isEqualToString:@"Pythagorean Theorem"]){
-            self.programBrain = [[PythagoreanBrain alloc] init];
-        } else if ([programName isEqualToString:@"Quadratic Formula"]){
-            self.programBrain = [[QuadraticFormulaBrain alloc] init];
-        } else if ([programName isEqualToString:@"Solve Triangle"]){
-            self.programBrain = [[CosinesBrain alloc] init];
-        } else if ([programName isEqualToString:@"Logarithmic Base Change"]){
-            self.programBrain = [[LogBaseChangeBrain alloc] init];
-        } else if ([programName isEqualToString:@"Function Roots"]){
-            self.programBrain = [[RootsBrain alloc] init];
-        } else if ([programName isEqualToString:@"Distance Formula"]){
-            self.programBrain = [[DistanceBrain alloc] init];
-        } else if ([programName isEqualToString:@"Common Factors"]) {
-            self.programBrain = [[FactorBrain alloc] init];
-        } else if ([programName isEqualToString:@"Random Number"]) {
-            self.programBrain = [[RandomBrain alloc] init];
-        } else if ([programName isEqualToString:@"System of Three Equations"]) {
-            self.programBrain = [[System3EquationsBrain alloc] init];
-        } else if ([programName isEqualToString:@"System of Two Equations"]) {
-            self.programBrain = [[System2EquationsBrain alloc] init];
-        } else if ([programName isEqualToString:@"Function from Roots"]) {
-            self.programBrain = [[RootsToFunctionBrain alloc] init];
-        } else if ([programName isEqualToString:@"Temperature"]) {
-            self.programBrain = [[TemperatureConvert alloc] init];
-        } else if ([programName isEqualToString:@"Speed"]) {
-            self.programBrain = [[SpeedConvert alloc] init];
-        } else if ([programName isEqualToString:@"Length"]) {
-            self.programBrain = [[LengthConvert alloc] init];
-        } else if ([programName isEqualToString:@"Duration"]) {
-            self.programBrain = [[TimeConvert alloc] init];
-        } else if ([programName isEqualToString:@"Gravity"]) {
-            self.programBrain = [[GravityBrain alloc] init];
-        } else if ([programName isEqualToString:@"Work / Rate"]) {
-            self.programBrain = [[RateBrain alloc] init];
-        } else if ([programName isEqualToString:@"Base"]) {
-            self.programBrain = [[BaseConvert alloc] init];
-        } else if ([programName isEqualToString:@"Permutation/Combination"]) {
-            self.programBrain = [[PermutComboBrain alloc] init];
-        } else if ([programName isEqualToString:@"Set Analyze"]) {
-            self.programBrain = [[SetBrain alloc] init];
-        } else if ([programName isEqualToString:@"Code"]) {
-            self.programBrain = [[CodeBrain alloc] init];
-        } else if ([programName isEqualToString:@"Weight"]) {
-            self.programBrain = [[WeightConvert alloc] init];
-        } else if ([programName isEqualToString:@"Pressure"]) {
-            self.programBrain = [[PressureConvert alloc] init];
-        } else if ([programName isEqualToString:@"Vectors"]) {
-            self.programBrain = [[VectorBrain alloc] init];
-        } else if ([programName isEqualToString:@"Polygon Area"]) {
-            self.programBrain = [[PolygonAreaBrain alloc] init];
-        } else if ([programName isEqualToString:@"Plane"]) {
-            self.programBrain = [[PlaneBrain alloc] init];
-        } else if ([programName isEqualToString:@"Conics"]) {
-            self.programBrain = [[ConicBrain alloc] init];
-        }//!brains are released when dealloc
-        
-        //notifications
-        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(theKeyboardAppeared:) name:UIKeyboardDidShowNotification object:self.view.window];
-        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(theKeyboardDisappeared:) name:UIKeyboardDidHideNotification object:self.view.window];
-    }
-    return self;
-}
 #pragma mark - View lifecycle
 
 - (void)viewDidLayoutSubviews {
@@ -722,17 +715,19 @@
 
 - (void)viewDidLoad
 {
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(theKeyboardAppeared:) name:UIKeyboardDidShowNotification object:self.view.window];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(theKeyboardDisappeared:) name:UIKeyboardDidHideNotification object:self.view.window];
+    [super viewDidLoad];
+}
+
+@synthesize keyboardOnScreen=_keyboardOnScreen;
+
+- (void)viewWillAppear:(BOOL)animated
+{
     [self setUpInputsAndOutputs];
     [self setScrollViewSize];
     [self setFormulaText:self.programBrain.formula];
     self.title = self.programBrain.name;
-    [super viewDidLoad];
-}
-
-@synthesize keyboardOnScreen;
-
-- (void)viewWillAppear:(BOOL)animated
-{
     [self allComputingDone];
     self.keyboardOnScreen=NO;
     [self resetFrames];
@@ -780,6 +775,7 @@
 
 - (void)dealloc
 {
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
     [self releaseStuff];
 }
 

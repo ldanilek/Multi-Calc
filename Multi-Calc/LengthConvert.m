@@ -89,7 +89,7 @@
         }
     }
     
-    self.inputs=[NSArray arrayWithObjects:[NSString stringWithFormat:@"%g", self.centimeter], [NSString stringWithFormat:@"%g", self.inch], [NSString stringWithFormat:@"%g", self.foot], [NSString stringWithFormat:@"%g", self.yard], [NSString stringWithFormat:@"%g", self.meter], [NSString stringWithFormat:@"%g", self.kilometer], [NSString stringWithFormat:@"%g", self.nauticalMile], [NSString stringWithFormat:@"%g", self.mile], nil];
+    self.inputs=[NSArray arrayWithObjects:[NSString displayOfDouble:self.centimeter], [NSString displayOfDouble:self.inch], [NSString displayOfDouble:self.foot], [NSString displayOfDouble:self.yard], [NSString displayOfDouble:self.meter], [NSString displayOfDouble:self.kilometer], [NSString displayOfDouble:self.nauticalMile], [NSString displayOfDouble:self.mile], nil];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;

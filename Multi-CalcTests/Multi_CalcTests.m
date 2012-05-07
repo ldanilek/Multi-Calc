@@ -10,6 +10,17 @@
 
 @implementation Multi_CalcTests
 
+- (void)testPrecision {
+    NSNumber *piNumber = [NSNumber numberWithDouble:M_PI];
+    double piDouble = [piNumber doubleValue];
+    NSString *stringFromNumber = [piNumber description];
+    NSString *stringFromDouble = [NSString stringWithFormat:@"%g", piDouble];
+    STAssertEquals(piDouble, M_PI,@"Check conversion with NSNumber and double");
+    NSString *stringRepresentationOfPi = [NSString stringRepresentationOfDouble:M_PI];
+    STAssertEqualObjects(stringFromNumber, stringRepresentationOfPi,@"Check homemade function");
+    //STAssertEqualObjects(stringFromDouble, stringFromNumber,@"Check Conversion with double and NSString");
+}
+
 - (void)testStringConvenience {
     STAssertFalse([@"NotHere" equals:@"HiThere"],@"Test equivalence string convenience method");
     STAssertTrue([[NSString numbersAndAlphabetValues] containsObject:[[NSString randomString] substringToIndex:1]], @"All letters should work");

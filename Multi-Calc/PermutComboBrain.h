@@ -9,12 +9,16 @@
 #import <Foundation/Foundation.h>
 #import "ProgramBrain.h"
 
-@interface PermutComboBrain : ProgramBrain {
-	NumberValue n;
-	NumberValue r;
-    NumberValue answer;
-    BOOL combo;
-}
+@interface PermutComboBrain : ProgramBrain 
+
+@property (nonatomic) NumberValue n;
+@property (nonatomic) NumberValue r;
+@property (nonatomic) NumberValue permutN;
+@property (nonatomic) NumberValue permutR;
+@property (nonatomic) int toFactorial;
+@property (nonatomic) unsigned long long factorialed;
+@property (nonatomic) unsigned long long comboAnswer;
+@property (nonatomic) unsigned long long permutAnswer;
 
 @property (readonly, nonatomic) BOOL onlyOneInput;
 

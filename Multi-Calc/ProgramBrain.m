@@ -85,8 +85,8 @@
 - (CGRect)frameForType:(ProgramViewType)type 
                  index:(unsigned int)index 
                   iPad:(BOOL)iPad //bigger
-   orientationPortrait:(BOOL)portrait //not stretched
-               convert:(BOOL)convert{//centered
+   orientationPortrait:(BOOL)portrait {//not stretched
+    BOOL convert = self.onlyOneInput;
     CGRect final=CGRectZero;
     
     if (iPad) {
@@ -309,7 +309,7 @@
         int decimalValue = [letter valueOfCharacter];
         if (decimalValue) {
             NSString *letterValue = [NSString stringWithFormat:@"%d", decimalValue];
-            NSString *baseLetter = [NSString stringWithFormat:@"%@ ", [ProgramBrain value:letterValue convertBase:10 toBase:variation]];
+            NSString *baseLetter = [NSString stringWithFormat:@"%@ ", [letterValue convertBase:10 toBase:variation]];
             
             NSString *adaptedBaseReplacement = baseLetter;
             for (int n=0; n<baseLetter.length-1; n++) {
@@ -365,7 +365,7 @@
         NSString *decodedLetter;// = letter;
         if (![letter containsString:@"*"]) {
             if ([clearText containsString:letter]) {
-                int index = [[ProgramBrain value:letter convertBase:variation toBase:10] intValue];
+                int index = [[letter convertBase:variation toBase:10] intValue];
                 decodedLetter = [NSString letter:index];
                 
                 int indexOfLetter = [clearText rangeOfString:letter].location;
@@ -418,9 +418,6 @@
     Cartesian cartesianCoordinate;
     cartesianCoordinate.x = 0;
     cartesianCoordinate.y = 0;
-    //double pretheta = [ProgramBrain analyzeCoordinateX:coordinate];
-    //double theta = [ProgramBrain analyzeAngle:[NSString stringWithFormat:@"%g", pretheta] outputDefault:NO];
-    //double radius = [ProgramBrain analyzeCoordinateY:coordinate];
     double sineTheta = sin(polar.theta);
     double cosineTheta = cos(polar.theta);
     //sine(theta)= y/r cosine(theta)=x/r
@@ -430,49 +427,7 @@
     return cartesianCoordinate;
 }
 
-+ (NSString *)value:(NSString *)value convertBase:(int)base toBase:(int)newBase
-{
-    if (newBase==1) return @"";
-    double inDecimal = 0;
-    //!convert to Decimal
-    double startingPlaceValue = 1;
-    if ([value containsString:@"."]) {
-        int decimalPlaces = [value substringFromIndex:[value rangeOfString:@"."].location+1].length;
-        startingPlaceValue = 1/pow(base, decimalPlaces);
-        value = [value stringByReplacingOccurrencesOfString:@"." withString:@""];
-    }
-    double placeValue = startingPlaceValue;
-    NSArray *values = [NSString numbersAndAlphabetValues];
-    for (int n=value.length-1; n>=0; n--) {
-        NSString *letter = [value substringWithRange:NSMakeRange(n, 1)];
-        if ([letter isEqual:@"-"]) {
-            inDecimal*=-1;
-        } else {
-        int valueOfLetter = [values indexOfObject:letter];
-        inDecimal += valueOfLetter*placeValue;
-        placeValue *= base;
-        }
-    }
-    inDecimal=inDecimal;
-    NSMutableString *stringAnswer = [[NSMutableString alloc] initWithString:@""];
-    double thePlaceValue = pow(newBase, 10);
-    BOOL firstPlaceValueFound = NO;
-    while (thePlaceValue>=1) {
-        int fullTimesItGoesIntoDecimal = floor(inDecimal/thePlaceValue);
-        if (fullTimesItGoesIntoDecimal) firstPlaceValueFound=YES;
-        int times = floor(inDecimal/thePlaceValue);
-        int toSubtract = times*thePlaceValue;
-        inDecimal -= toSubtract;
-        
-        if (firstPlaceValueFound) [stringAnswer appendString:[values objectAtIndex:fullTimesItGoesIntoDecimal]];
-        //}
-        thePlaceValue /= newBase;
-    }
-    
-    //!convert to New Base From Decimal
-    NSString *answer = [stringAnswer copy];
-    return answer;
-}
+
 
 + (BOOL)isInt:(double)mightBeInt
 {
@@ -555,26 +510,6 @@
     return direction;
 }
 
-
-+ (NSMutableArray *)commonFactorsOf:(int)one andOf:(int)two
-{
-    NSMutableArray *factorsOf1 = [ProgramBrain factor:one];
-    NSMutableArray *factorsOf2 = [ProgramBrain factor:two];
-    NSMutableArray *factorsOfBoth = [[NSMutableArray alloc] init];
-    unsigned int n=0;
-    while (n<factorsOf1.count) {
-        unsigned int m=0;
-        while (m<factorsOf2.count) {
-            if ([[factorsOf1 objectAtIndex:n] isEqual:[factorsOf2 objectAtIndex:m]]) {
-                [factorsOfBoth addObject:[factorsOf1 objectAtIndex:n]];
-            }
-            m++;
-        }
-        n++;
-    }
-    return factorsOfBoth;
-}
-
 + (int)randomBetweenMin:(int)min andMax:(int)max
 {
     int range = max-min+1;
@@ -585,30 +520,6 @@
         randomNumber = min;
     }
     return randomNumber;
-}
-
-+ (NSMutableArray *)factor:(int)multiple//NSMutableArray of NSNumbers
-{
-    NSMutableArray *factors = [[NSMutableArray alloc] init];
-
-    double n=1;
-    double theMultiple = multiple;
-    BOOL negative = NO;
-    if (theMultiple<0) negative = YES;
-    
-    if (negative) n*=-1;
-    int s = n;
-    n=multiple;
-    while (abs(n)>=1) {
-        
-        int theInt = theMultiple/n;
-        double theDouble = theMultiple/n;
-        if (theInt==theDouble) {
-            [factors addObject:[NSNumber numberWithInt:n]];
-        }
-        n -= s;
-    }
-    return factors;
 }
 
 - (NSArray *)equationsForGraphing {

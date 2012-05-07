@@ -91,7 +91,7 @@
         
     }
     
-    self.inputs = [NSArray arrayWithObjects:[NSString stringWithFormat:@"%g", self.miperhour], [NSString stringWithFormat:@"%g", self.kmperhour], [NSString stringWithFormat:@"%g", self.ftpersecond], [NSString stringWithFormat:@"%g", self.mpersecond], [NSString stringWithFormat:@"%g", self.knots], [NSString stringWithFormat:@"%g", mileperminute], [NSString stringWithFormat:@"%g", mach], [NSString stringWithFormat:@"%g", milepersecond], [NSString stringWithFormat:@"%g", light], nil];
+    self.inputs = [NSArray arrayWithObjects:[NSString displayOfDouble:self.miperhour], [NSString displayOfDouble:self.kmperhour], [NSString displayOfDouble:self.ftpersecond], [NSString displayOfDouble:self.mpersecond], [NSString displayOfDouble:self.knots], [NSString displayOfDouble:mileperminute], [NSString displayOfDouble:mach], [NSString displayOfDouble:milepersecond], [NSString displayOfDouble:light], nil];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;

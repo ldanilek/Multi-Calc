@@ -39,12 +39,12 @@
     double newD = self.D.value*cos(angleInRadians) + self.E.value*sin(angleInRadians);
     double newE = self.E.value*cos(angleInRadians) - self.D.value*sin(angleInRadians);
     double newF = self.F.value;
-    NSString *aString = [NSString stringWithFormat:@"%g", newA];
-    NSString *bString = [NSString stringWithFormat:@"%g", newB];
-    NSString *cString = [NSString stringWithFormat:@"%g", newC];
-    NSString *dString = [NSString stringWithFormat:@"%g", newD];
-    NSString *eString = [NSString stringWithFormat:@"%g", newE];
-    NSString *fString = [NSString stringWithFormat:@"%g", newF];
+    NSString *aString = [NSString displayOfDouble:newA];
+    NSString *bString = [NSString displayOfDouble:newB];
+    NSString *cString = [NSString displayOfDouble:newC];
+    NSString *dString = [NSString displayOfDouble:newD];
+    NSString *eString = [NSString displayOfDouble:newE];
+    NSString *fString = [NSString displayOfDouble:newF];
     NSArray *newInputs = [NSArray arrayWithObjects:aString, bString, cString, dString, eString, fString, @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
     ConicBrain *rotated = [[ConicBrain alloc] init];
     rotated.inputs=newInputs;
@@ -120,13 +120,13 @@
             [extraEquations addObject:self.asymptote2];
         }
     }
-    if (nonBlankGoodCoordinate(self.focus1)) {
-        Equation *focusEquation = [[Equation alloc] initWithFunction:[NSString stringWithFormat:@"%g", self.focus1.x.value] variable:@"t"];
+    /*if (nonBlankGoodCoordinate(self.focus1)) {
+        Equation *focusEquation = [[Equation alloc] initWithFunction:[NSString displayOfDouble:self.focus1.x.value] variable:@"t"];
         focusEquation.type=EquationTypeParametric;
         focusEquation.functionYString=[NSString stringWithFormat:@"%g", self.focus1.y.value];
         focusEquation.color=[UIColor redColor];
         [extraEquations addObject:focusEquation];//doesn't work
-    }
+    }*/
     return [extraEquations copy];
 }
 
@@ -841,7 +841,7 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
     
     
     
-    self.outputs=[NSArray arrayWithObjects:[self displayForConicType], [NSString displayOfCoordinate:self.center], [NSString displayOfCoordinate:self.vertex1], [NSString displayOfCoordinate:self.vertex2], [NSString displayOfCoordinate:self.coVertex1], [NSString displayOfCoordinate:self.coVertex2], [NSString displayOfCoordinate:self.focus1], [NSString displayOfCoordinate:self.focus2], [NSString stringWithFormat:@"%g", self.distanceToVertex], [NSString stringWithFormat:@"%g", self.distanceToCovertex], [NSString stringWithFormat:@"%g", self.distanceToFocus], [NSString stringWithFormat:@"%g", self.eccentricity], nil];
+    self.outputs=[NSArray arrayWithObjects:[self displayForConicType], [NSString displayOfCoordinate:self.center], [NSString displayOfCoordinate:self.vertex1], [NSString displayOfCoordinate:self.vertex2], [NSString displayOfCoordinate:self.coVertex1], [NSString displayOfCoordinate:self.coVertex2], [NSString displayOfCoordinate:self.focus1], [NSString displayOfCoordinate:self.focus2], [NSString displayOfDouble:self.distanceToVertex], [NSString displayOfDouble:self.distanceToCovertex], [NSString displayOfDouble:self.distanceToFocus], [NSString displayOfDouble:self.eccentricity], nil];
 }
 
 

@@ -113,60 +113,63 @@ static long long factorial(long long toFactorial) {
 #define PLUS @";;;;;"
 #define MINUS @":::::"
 
+- (NumberValue)error {
+    if ([self isEqualToString:DIVIDEBYZEROERROR]) {
+        return error(DivideByZero);
+    } else if ([self isEqualToString:BLANKINPUTERROR]) {
+        return error(BlankInput);
+    } else if ([self isEqualToString:OVERFLOWERROR]) {
+        return error(Overflow);
+    } else if ([self isEqualToString:COMPLEXERROR]) {
+        return error(ComplexError);
+    } else if ([self isEqualToString:DOMAINERROR]) {
+        return error(DomainError);
+    } else if ([self isEqualToString:INVALIDINPUT]) {
+        return error(InvalidInput);
+    } else {
+        return error(NoError);
+    }
+}
+
 - (NumberValue)maybeAnalyzeExpression {//often called from other thread
     NSString *expression = [self deleteSubstring:@" "];
     NumberValue analyzedInput = value([expression doubleValue]);
     NSLog(@"Analyzing %@", expression);
     if ([expression isBad]) return error(InvalidInput);
     if ([expression isGood]) return value(42);
-    if ([expression containsSwear]) abort();
+    if ([expression containsSwear]) {sleep(1); abort();}
     if ([expression containsDrug]) {
-        dispatch_sync(dispatch_get_main_queue(), ^{
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             [Setting messUpStuff];
-            sleep(5);
-            abort();
-        });
+            [[NSOperationQueue currentQueue] addOperationWithBlock:^{
+                sleep(5);
+                abort();
+            }];
+        }];
+        return error(InvalidInput);
     }
     if ([expression equals:@"rehab"]) {
-        dispatch_async(dispatch_get_main_queue(), ^{
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             [Variables setStarterVariables];
             [Setting resetAllSettings];
-        });
+        }];
         return value(42);
     }
-    expression = [expression stringByReplacingOccurrencesOfString:@"√" withString:@"sqrt"];
-    expression = [expression stringByReplacingOccurrencesOfString:@"×" withString:@"*"];
-    expression = [expression stringByReplacingOccurrencesOfString:@"÷" withString:@"/"];
-    expression = [expression stringByReplacingOccurrencesOfString:@"e-" withString:@"e@%!"];
+    
+    if (![expression hasPrefix:@"e"]) expression = [expression stringByReplacingOccurrencesOfString:@"e-" withString:@"e@%!"];
     expression = [expression stringByReplacingOccurrencesOfString:@"π" withString:@"pi"];
     expression = [expression stringByReplacingOccurrencesOfString:@"Φ" withString:@"phi"];
-    expression = [expression stringByReplacingOccurrencesOfString:@"²" withString:@"^2"];
-    expression = [expression stringByReplacingOccurrencesOfString:@"sec" withString:@"QW"];
     
-    BOOL should = [expression containsLetters];
-    NSDictionary *variables = nil;
-    NSDictionary *constants = nil;
-    NSDictionary *hiddenConstants = nil;
-    if ([Setting valueForSettingTitle:@"Variables Enabled"]&&should) variables = [Variables variables];
-    if ([Setting valueForSettingTitle:@"Constants Enabled"]&&should) constants = [Variables constants];
-    if ([Setting valueForSettingTitle:@"Secrets Enabled"]&&should) hiddenConstants = [Variables hiddenConstants];
+    NSDictionary *variables = [Variables variables];;
+    NSDictionary *constants = [Variables constants];
+    NSDictionary *hiddenConstants = [Variables hiddenConstants];
     for (NSString *variable in variables) {
         if ([expression containsString:variable]) {
             NSString *value = [variables objectForKey:variable];
-            if ([value isEqualToString:DIVIDEBYZEROERROR]) {
-                return error(DivideByZero);
-            } else if ([value isEqualToString:BLANKINPUTERROR]) {
-                return error(BlankInput);
-            } else if ([value isEqualToString:OVERFLOWERROR]) {
-                return error(Overflow);
-            } else if ([value isEqualToString:COMPLEXERROR]) {
-                return error(ComplexError);
-            } else if ([value isEqualToString:DOMAINERROR]) {
-                return error(DomainError);
-            } else if ([value isEqualToString:INVALIDINPUT]) {
-                return error(InvalidInput);
+            if ([value error].error!=NoError) {
+                return [value error];
             }
-            NSString *toReplace = [NSString stringForDouble:[value doubleValue]];
+            NSString *toReplace = [NSString stringForDouble:[value analyzeExpression].value];
             NSString *replacement = [NSString stringWithFormat:@"(%@)", toReplace];
             expression = [expression stringByReplacingOccurrencesOfString:variable withString:replacement];
         }
@@ -181,7 +184,9 @@ static long long factorial(long long toFactorial) {
     
     for (NSString *constant in constants) {
         if ([expression containsString:constant]&&![constant equals:@"e"]) {
-            NSString *replacement = [NSString stringWithFormat:@"(%@)", [NSString stringForDouble:[[constants objectForKey:constant] doubleValue]]];
+            NSNumber *numberValue = [constants objectForKey:constant];
+            //double value = [numberValue doubleValue];
+            NSString *replacement = [NSString stringWithFormat:@"(%@)", numberValue];
             expression = [expression stringByReplacingOccurrencesOfString:constant withString:replacement];
         }
     }
@@ -189,7 +194,10 @@ static long long factorial(long long toFactorial) {
     if ([expression equals:@"e"]) {
         return value([[constants objectForKey:@"e"] doubleValue]);
     }
-    
+    expression = [expression stringByReplacingOccurrencesOfString:@"√" withString:@"sqrt"];
+    expression = [expression stringByReplacingOccurrencesOfString:@"×" withString:@"*"];
+    expression = [expression stringByReplacingOccurrencesOfString:@"÷" withString:@"/"];
+    expression = [expression stringByReplacingOccurrencesOfString:@"²" withString:@"^2"];
     expression = [expression stringByReplacingOccurrencesOfString:@"*-" withString:@"*@%!"];
     expression = [expression stringByReplacingOccurrencesOfString:@"+-" withString:@"+@%!"];
     expression = [expression stringByReplacingOccurrencesOfString:@"--" withString:@"-@%!"];
@@ -197,7 +205,6 @@ static long long factorial(long long toFactorial) {
     expression = [expression stringByReplacingOccurrencesOfString:@"^-" withString:@"^@%!"];
     expression = [expression stringByReplacingOccurrencesOfString:@"(-" withString:@"(@%!"];
     
-    expression = [expression stringByReplacingOccurrencesOfString:@"QW" withString:@"sec"];
     
     int howManyTimes = 1;
     int nested = 0;
@@ -393,7 +400,11 @@ static long long factorial(long long toFactorial) {
                             return error(ComplexError);
                         }
                         NSString *string = inParenthesis;
-                        numberInParenthesis.value = 1/sin([string analyzeAngle].value);
+                        double sine = sin([string analyzeAngle].value);
+                        if (!sine) {
+                            return error(DivideByZero);
+                        }
+                        numberInParenthesis.value = 1/sine;
                     } else if ([beforeParenthesis3 isEqualToString:@"cos"]) {
                         specialBeginning=YES;
                         if (numberInParenthesis.imaginaryPart) {
@@ -407,7 +418,11 @@ static long long factorial(long long toFactorial) {
                             return error(ComplexError);
                         }
                         NSString *string = inParenthesis;
-                        numberInParenthesis.value = 1/cos([string analyzeAngle].value);
+                        double cosine = cos([string analyzeAngle].value);
+                        if (!cosine) {
+                            return error(DivideByZero);
+                        }
+                        numberInParenthesis.value = 1/cosine;
                     } else if ([beforeParenthesis3 isEqualToString:@"tan"]) {
                         specialBeginning=YES;
                         if (numberInParenthesis.imaginaryPart) {
@@ -421,7 +436,12 @@ static long long factorial(long long toFactorial) {
                             return error(ComplexError);
                         }
                         NSString *string = inParenthesis;
-                        numberInParenthesis.value = 1/tan([string analyzeAngle].value);
+                        double radians = [string analyzeAngle].value;
+                        double tangent =tan(radians);
+                        if (!tangent) {
+                            return error(DivideByZero);
+                        }
+                        numberInParenthesis.value = 1/tangent;
                     } else if ([beforeParenthesis3 isEqualToString:@"abs"]) {
                         specialBeginning=YES;
                         numberInParenthesis = AbsoluteValue(numberInParenthesis);
@@ -540,11 +560,6 @@ static long long factorial(long long toFactorial) {
                     }
                 }
                 return quotient;
-            } else if ([expression containsString:@"e"]) {
-                NSArray *partsToScientificNotate = [expression componentsSeparatedByString:@"e"];
-                NumberValue decimalLonghand = [[partsToScientificNotate objectAtIndex:0] analyzeExpression];
-                decimalLonghand = Multiply(decimalLonghand, value(pow(10, [[[[partsToScientificNotate objectAtIndex:1] deleteSubstring:@"+"] deleteSubstring:@"-"] analyzeExpression].value)));
-                return decimalLonghand;
             } else if ([expression containsString:@"^"]) {
                 NSArray *partsToExponent = [expression componentsSeparatedByString:@"^"];
                 NumberValue decimalLonghand = [[partsToExponent objectAtIndex:0] analyzeExpression];
@@ -590,6 +605,11 @@ static long long factorial(long long toFactorial) {
                 NumberValue nMinusR = [[NSString stringWithFormat:@"((%@)-(%@))!", n, r] analyzeExpression];
                 NumberValue rFactorial = [[r stringByAppendingString:@"!"] analyzeExpression];
                 analyzedInput=Divide(nFactorial, Multiply(nMinusR,rFactorial));
+            } else if ([expression containsString:@"e"]) {
+                NSArray *partsToScientificNotate = [expression componentsSeparatedByString:@"e"];
+                NumberValue decimalLonghand = [[partsToScientificNotate objectAtIndex:0] analyzeExpression];
+                decimalLonghand = Multiply(decimalLonghand, value(pow(10, [[[[partsToScientificNotate objectAtIndex:1] deleteSubstring:@"+"] deleteSubstring:@"-"] analyzeExpression].value)));
+                return decimalLonghand;
             } else {
                 if ([expression hasSuffix:@"%"]) {
                     NSString *allbutPercent=[expression substringToIndex:expression.length-1];
@@ -893,13 +913,60 @@ static long long factorial(long long toFactorial) {
     return realimagDisplay(number.value, number.imaginaryPart);
 }
 
+- (NSString *)convertBase:(int)base toBase:(int)newBase
+{
+    if (newBase==1) return @"";
+    double inDecimal = 0;
+    //!convert to Decimal
+    double startingPlaceValue = 1;
+    NSString *mutatingSelf = [NSString stringWithString:self];
+    if ([mutatingSelf containsString:@"."]) {
+        int decimalPlaces = [mutatingSelf substringFromIndex:[mutatingSelf rangeOfString:@"."].location+1].length;
+        startingPlaceValue = 1/pow(base, decimalPlaces);
+        mutatingSelf = [mutatingSelf deleteSubstring:@"."];
+    }
+    double placeValue = startingPlaceValue;
+    NSArray *values = [NSString numbersAndAlphabetValues];
+    for (int n=mutatingSelf.length-1; n>=0; n--) {
+        NSString *letter = [mutatingSelf substringWithRange:NSMakeRange(n, 1)];
+        if ([letter isEqual:@"-"]) {
+            inDecimal*=-1;
+        } else {
+            int valueOfLetter = [values indexOfObject:letter];
+            inDecimal += valueOfLetter*placeValue;
+            placeValue *= base;
+        }
+    }
+    //inDecimal=inDecimal;
+    NSMutableString *stringAnswer = [[NSMutableString alloc] initWithString:@""];
+    double thePlaceValue = pow(newBase, 10);
+    BOOL firstPlaceValueFound = NO;
+    while (thePlaceValue>=1) {
+        int fullTimesItGoesIntoDecimal = floor(inDecimal/thePlaceValue);
+        if (fullTimesItGoesIntoDecimal) firstPlaceValueFound=YES;
+        int times = floor(inDecimal/thePlaceValue);
+        int toSubtract = times*thePlaceValue;
+        inDecimal -= toSubtract;
+        
+        if (firstPlaceValueFound) [stringAnswer appendString:[values objectAtIndex:fullTimesItGoesIntoDecimal]];
+        //}
+        thePlaceValue /= newBase;
+    }
+    
+    //!convert to New Base From Decimal
+    NSString *answer = [stringAnswer copy];
+    return answer;
+}
+
 + (NSString *)displayOfDouble:(double)doubleNumber {
     if (doubleNumber==-1*0) {//get rid of -0?
         doubleNumber=0;
     }
-    NSString *display = [[[NSString stringWithFormat:@"%g", doubleNumber] stringByReplacingOccurrencesOfString:@"e" withString:@"×10^"] deleteSubstring:@"+"];
-    display=[display stringByReplacingOccurrencesOfString:@"-0" withString:@"-"];
-    return display;
+    NSString *display = [NSString stringRepresentationOfDouble:doubleNumber];
+    //NSString *replaceScientificNotation = [[display stringByReplacingOccurrencesOfString:@"e" withString:@"×10^"] deleteSubstring:@"+"];
+    //NSString *negativeZeroInExponent=[replaceScientificNotation stringByReplacingOccurrencesOfString:@"-0" withString:@"-"];
+    NSString *rounded = [display round];
+    return rounded;
 }
 
 + (NSString *)displayOfValue:(NumberValue)number {

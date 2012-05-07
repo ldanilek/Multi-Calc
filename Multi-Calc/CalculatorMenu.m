@@ -464,7 +464,7 @@
     return NO;
 }*/
 - (void)randomInfo {
-    int randomint = rand()%4;
+    int randomint = rand()%10;
     WebViewController *controller = [[WebViewController alloc] init];
     NSString *fileName=nil;
     switch (randomint) {
@@ -483,6 +483,14 @@
         case 3:
             fileName=@"Template.rtf";
             break;
+        
+        case 4:
+            fileName=@"Description.rtf";
+            break;
+            
+        case 5:
+            fileName=@"SteveJobs.html";
+            break;
             
         default:
             fileName=@"Todo.html";
@@ -496,23 +504,10 @@
     [self presentModalViewController:navcontroller animated:YES];
 }
 
-- (void)lifePan:(UIPanGestureRecognizer *)gesture {
+- (void)lifeSwipe:(UISwipeGestureRecognizer *)gesture {
     if (gesture.state==UIGestureRecognizerStateEnded) {
-        CGPoint translation = [gesture translationInView:self.conwayLifeView];
-        if (translation.x<30) {
-            if (translation.x>-30) {
-                if (translation.y<-400) {
-                    self.timesSwiped++;
-                    NSLog(@"Times Swiped=%d", self.timesSwiped);
-                    if (self.timesSwiped>4) {
-                        NSLog(@"Showing random info");
-                        self.timesSwiped=0;
-                        [self randomInfo];
-                    }
-                }
-            }
-        }
-        [gesture setTranslation:CGPointZero inView:self.conwayLifeView];
+        NSLog(@"Swipe");
+        [self randomInfo];
     }
 }
 
@@ -528,11 +523,11 @@
 }
 
 - (void)backgroundViewAdd {
-    self.timesSwiped=0;
-    UIPanGestureRecognizer *panGesture=[[UIPanGestureRecognizer alloc] initWithTarget:self action:@selector(lifePan:)];
+    UISwipeGestureRecognizer *swipeGesture=[[UISwipeGestureRecognizer alloc] initWithTarget:self action:@selector(lifeSwipe:)];
+    swipeGesture.direction=UISwipeGestureRecognizerDirectionUp;
     if ([Setting valueForSettingTitle:LIFEBACKGROUNDACTIVATED]) {
-        ConwayDrawView *myLifeView=[[ConwayDrawView alloc] initWithFrame:self.view.bounds width:[Setting valueForSettingTitle:LIFEWIDTH] height:[Setting valueForSettingTitle:LIFEHEIGHT] framesPerSecond:[Setting valueForSettingTitle:FRAMESPERSECOND]];//3:4 good ratio
-        [myLifeView addGestureRecognizer:panGesture];
+        ConwayDrawView *myLifeView=[[ConwayDrawView alloc] initWithFrame:self.view.bounds width:[Setting valueForSettingTitle:LIFEWIDTH] height:[Setting valueForSettingTitle:LIFEHEIGHT] framesPerSecond:100];//3:4 good ratio
+        [myLifeView addGestureRecognizer:swipeGesture];
         myLifeView.liveColor=[UIColor blackColor];
         myLifeView.backgroundColor=[UIColor colorWithRed:0 green:0 blue:.5 alpha:1];
         myLifeView.wraps=[Setting valueForSettingTitle:CONWAYWRAPS];
@@ -544,8 +539,6 @@
         self.conwayLifeView=myLifeView;
     }
 }
-
-@synthesize timesSwiped=_timesSwiped;
 
 - (void)resetRandom {
     NSTimeInterval veryRandomInterval = [[NSDate date] timeIntervalSince1970];

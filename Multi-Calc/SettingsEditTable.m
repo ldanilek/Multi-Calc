@@ -9,6 +9,7 @@
 #import "SettingsEditTable.h"
 #import "Setting.h"
 #import "EditValueSettingView.h"
+#import "NSString+MathematicAnalyzation.h"
 
 @implementation SettingsEditTable
 
@@ -125,7 +126,7 @@
         //[onoffswitch release];
         cell.detailTextLabel.text=@"";
     } else {
-        cell.detailTextLabel.text = [NSString stringWithFormat:@"%g", cellSetting.value];
+        cell.detailTextLabel.text = [NSString displayOfDouble:cellSetting.value];
         if (cell.accessoryView) [cell.accessoryView removeFromSuperview];
     }
     //cell
@@ -137,7 +138,7 @@
 
 - (void)returnedWithValue:(double)value forIndexPath:(NSIndexPath *)indexPath{
     UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:indexPath];
-    cell.detailTextLabel.text = [NSString stringWithFormat:@"%g", value];
+    cell.detailTextLabel.text = [NSString displayOfDouble:value];
     [self dismissModalViewControllerAnimated:YES];
     [self save];
 }

@@ -115,7 +115,7 @@
 - (id)initWithFrame:(CGRect)frame {
     self=[super initWithFrame:frame];
     if (self) {
-        _scale=.543212345;
+        _scale=.5;
         _graphOrigin=CGPointMake(self.bounds.size.width/2, self.bounds.size.height/2);
         [self recalcDrawingValues];
     }
@@ -124,7 +124,7 @@
 
 - (id)initWithCoder:(NSCoder *)aDecoder {
     self = [super initWithCoder:aDecoder];
-    _scale=.543212345;
+    _scale=.5;
     _graphOrigin=CGPointMake(self.bounds.size.width/2, self.bounds.size.height/2);
     [self recalcDrawingValues];
     return self;
@@ -500,9 +500,18 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
         CGPoint point = CGPointMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y]);
         CGRect betweenPoints = rectFromPoints(point, previousPoint);
         BOOL notInBounds = !CGRectIntersectsRect(betweenPoints, myBounds);
-        if (badValue||tooFarToDraw||notInBounds) {
+        if (badValue||notInBounds) {
             CGContextMoveToPoint(context, point.x, point.y);
         } else {
+            if (tooFarToDraw) {
+                if (y>0) {//jumped from bottom to top
+                    CGContextAddLineToPoint(context, point.x, [self yInBoundsFromGraphY:_yMin]);
+                    CGContextMoveToPoint(context, point.x, [self yInBoundsFromGraphY:_yMax]);
+                } else {//jumped from top to bottom
+                    CGContextAddLineToPoint(context, point.x, [self yInBoundsFromGraphY:_yMax]);
+                    CGContextMoveToPoint(context, point.x, [self yInBoundsFromGraphY:_yMin]);
+                }
+            }
             CGContextAddLineToPoint(context, point.x, point.y);
         }
         previousY=y;
@@ -636,11 +645,6 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
 // An empty implementation adversely affects performance during animation.
 - (void)drawRect:(CGRect)rect
 {
-    if (_scale==.543212345||!_scale) {
-        if ([self.brain respondsToSelector:@selector(graphScale)]) _scale=[(NSNumber *)[(id)self.brain graphScale] doubleValue];
-        else _scale=5;
-        [self recalcDrawingValues];
-    }
     CGContextRef context = UIGraphicsGetCurrentContext();
     CGContextSetLineWidth(context, 1/self.contentScaleFactor);
     [[UIColor blackColor] setStroke];

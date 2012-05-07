@@ -296,7 +296,7 @@
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="2Yl-JY-MaR" style="IBUITableViewCellStyleDefault" id="okp-iI-ERy">
-                                        <rect key="frame" x="0.0" y="143" width="768" height="44"/>
+                                        <rect key="frame" x="0.0" y="143" width="768" height="45"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
                                             <rect key="frame" x="45" y="0.0" width="658" height="43"/>
@@ -314,31 +314,12 @@
                                         </view>
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                     </tableViewCell>
-                                    <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="fjI-k8-063" style="IBUITableViewCellStyleDefault" id="aeN-NH-8e7">
-                                        <rect key="frame" x="0.0" y="187" width="768" height="45"/>
-                                        <autoresizingMask key="autoresizingMask"/>
-                                        <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
-                                            <rect key="frame" x="45" y="0.0" width="658" height="43"/>
-                                            <autoresizingMask key="autoresizingMask"/>
-                                            <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" text="Variables" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" id="fjI-k8-063">
-                                                    <rect key="frame" x="10" y="0.0" width="638" height="43"/>
-                                                    <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
-                                                    <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
-                                                </label>
-                                            </subviews>
-                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
-                                        </view>
-                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                                    </tableViewCell>
                                 </cells>
                             </tableViewSection>
                             <tableViewSection headerTitle="Graph" id="mml-Lb-2Lu">
                                 <cells>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="FQ0-K0-EJf" style="IBUITableViewCellStyleDefault" id="0Wn-O4-pt0">
-                                        <rect key="frame" x="0.0" y="276" width="768" height="45"/>
+                                        <rect key="frame" x="0.0" y="232" width="768" height="45"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
                                             <rect key="frame" x="45" y="1" width="658" height="43"/>
@@ -357,7 +338,7 @@
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="A8Q-AS-o9V" style="IBUITableViewCellStyleDefault" id="U2B-rR-cLX">
-                                        <rect key="frame" x="0.0" y="321" width="768" height="45"/>
+                                        <rect key="frame" x="0.0" y="277" width="768" height="45"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
                                             <rect key="frame" x="45" y="0.0" width="658" height="43"/>
@@ -380,7 +361,7 @@
                             <tableViewSection headerTitle="Table" id="ZbX-O0-cMd">
                                 <cells>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="z5u-P4-NFj" style="IBUITableViewCellStyleDefault" id="ZZf-ab-ymr">
-                                        <rect key="frame" x="0.0" y="410" width="768" height="45"/>
+                                        <rect key="frame" x="0.0" y="366" width="768" height="45"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
                                             <rect key="frame" x="45" y="1" width="658" height="43"/>
@@ -399,55 +380,13 @@
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="nsi-BJ-imZ" style="IBUITableViewCellStyleDefault" id="2UB-bh-3ZV">
-                                        <rect key="frame" x="0.0" y="455" width="768" height="45"/>
+                                        <rect key="frame" x="0.0" y="411" width="768" height="45"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
                                             <rect key="frame" x="45" y="0.0" width="658" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" text="Data" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" id="nsi-BJ-imZ">
-                                                    <rect key="frame" x="10" y="0.0" width="638" height="43"/>
-                                                    <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
-                                                    <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
-                                                </label>
-                                            </subviews>
-                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
-                                        </view>
-                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                                    </tableViewCell>
-                                </cells>
-                            </tableViewSection>
-                            <tableViewSection headerTitle="Programs" id="jhX-kU-Dd8">
-                                <cells>
-                                    <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="7De-Lj-zWK" style="IBUITableViewCellStyleDefault" id="GDb-cA-cGx">
-                                        <rect key="frame" x="0.0" y="544" width="768" height="45"/>
-                                        <autoresizingMask key="autoresizingMask"/>
-                                        <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
-                                            <rect key="frame" x="45" y="1" width="658" height="43"/>
-                                            <autoresizingMask key="autoresizingMask"/>
-                                            <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" text="Basic" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" id="7De-Lj-zWK">
-                                                    <rect key="frame" x="10" y="0.0" width="638" height="43"/>
-                                                    <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
-                                                    <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
-                                                </label>
-                                            </subviews>
-                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
-                                        </view>
-                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                                    </tableViewCell>
-                                    <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="YcR-DY-rzr" style="IBUITableViewCellStyleDefault" id="VEJ-ZC-KLY">
-                                        <rect key="frame" x="0.0" y="589" width="768" height="45"/>
-                                        <autoresizingMask key="autoresizingMask"/>
-                                        <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
-                                            <rect key="frame" x="45" y="0.0" width="658" height="43"/>
-                                            <autoresizingMask key="autoresizingMask"/>
-                                            <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" text="Advanced" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" id="YcR-DY-rzr">
                                                     <rect key="frame" x="10" y="0.0" width="638" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
@@ -1852,9 +1791,16 @@
                             <outlet property="delegate" destination="m29-0n-VDn" id="gg7-VU-oof"/>
                         </connections>
                     </tableView>
-                    <navigationItem key="navigationItem" id="AaG-Hw-fty"/>
+                    <navigationItem key="navigationItem" id="AaG-Hw-fty">
+                        <barButtonItem key="leftBarButtonItem" title="Menu" style="done" id="P8g-Op-YuP">
+                            <connections>
+                                <action selector="menu" destination="m29-0n-VDn" id="7ne-DJ-fXi"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
                     <connections>
                         <segue destination="9jf-l2-mMf" kind="modal" identifier="Settings" id="wI2-C4-nBJ"/>
+                        <segue destination="15u-2g-d6v" kind="push" identifier="Program" id="lAo-4d-e3m"/>
                     </connections>
                 </tableViewController>
             </objects>
@@ -2620,6 +2566,165 @@
             </objects>
             <point key="canvasLocation" x="6313" y="-4179"/>
         </scene>
+        <!--Program View Controller-->
+        <scene sceneID="pkC-Ue-lsx">
+            <objects>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="LAW-L2-4FU" userLabel="First Responder" sceneMemberID="firstResponder"/>
+                <viewController id="15u-2g-d6v" customClass="ProgramViewController" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Aoq-0B-tOB">
+                        <rect key="frame" x="0.0" y="64" width="768" height="960"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <progressView opaque="NO" contentMode="scaleToFill" progress="0.5" id="qks-cu-xkL">
+                                <rect key="frame" x="20" y="476" width="728" height="9"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
+                            </progressView>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="Hgy-Zv-LYM">
+                                <rect key="frame" x="0.0" y="4" width="768" height="450"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES" flexibleMaxY="YES"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" id="am8-UV-H8r">
+                                        <rect key="frame" x="0.0" y="0.0" width="768" height="217"/>
+                                        <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
+                                        <color key="backgroundColor" white="1" alpha="0.0" colorSpace="custom" customColorSpace="calibratedWhite"/>
+                                        <gestureRecognizers/>
+                                        <connections>
+                                            <outletCollection property="gestureRecognizers" destination="pfC-Ye-CGE" appends="YES" id="5wp-RX-zkc"/>
+                                        </connections>
+                                    </view>
+                                </subviews>
+                                <connections>
+                                    <outlet property="delegate" destination="15u-2g-d6v" id="ZS2-N9-vp0"/>
+                                </connections>
+                            </scrollView>
+                            <webView contentMode="scaleToFill" id="Nbb-ql-fGy">
+                                <rect key="frame" x="0.0" y="764" width="768" height="152"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                            </webView>
+                            <toolbar opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" barStyle="blackTranslucent" id="T0R-TC-Jb3">
+                                <rect key="frame" x="0.0" y="916" width="768" height="44"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
+                                <items>
+                                    <barButtonItem title="Clear Inputs" id="GaW-eK-Hbw">
+                                        <connections>
+                                            <action selector="clearInputs:" destination="15u-2g-d6v" id="JP5-8Y-Z9P"/>
+                                        </connections>
+                                    </barButtonItem>
+                                    <barButtonItem style="plain" systemItem="flexibleSpace" id="kdu-KG-6wL"/>
+                                    <barButtonItem title="Quick Calculator" id="94B-1Q-MfB">
+                                        <connections>
+                                            <action selector="quikCalc:" destination="15u-2g-d6v" id="hoa-HW-xO1"/>
+                                            <segue destination="XXf-H9-M3w" kind="modal" identifier="Quik Calc" modalPresentationStyle="formSheet" modalTransitionStyle="flipHorizontal" id="ynM-Ib-lfj"/>
+                                        </connections>
+                                    </barButtonItem>
+                                </items>
+                            </toolbar>
+                        </subviews>
+                        <color key="backgroundColor" red="0.098039217289999994" green="0.098039217289999994" blue="0.43921568989999998" alpha="1" colorSpace="calibratedRGB"/>
+                        <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="5wU-8Z-RKn"/>
+                    <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
+                    <connections>
+                        <outlet property="formulaDisplay" destination="Nbb-ql-fGy" id="8nb-id-wd5"/>
+                        <outlet property="leftBarButtonItem" destination="GaW-eK-Hbw" id="tTf-JI-dtz"/>
+                        <outlet property="progressBar" destination="qks-cu-xkL" id="IXT-cv-DcH"/>
+                        <outlet property="scrollView" destination="Hgy-Zv-LYM" id="bjJ-yd-lpd"/>
+                        <outlet property="viewToScroll" destination="am8-UV-H8r" id="9VM-UO-bIh"/>
+                    </connections>
+                </viewController>
+                <tapGestureRecognizer id="pfC-Ye-CGE">
+                    <connections>
+                        <action selector="saveToAns:" destination="15u-2g-d6v" id="oQy-As-pCN"/>
+                        <outlet property="delegate" destination="15u-2g-d6v" id="xHH-bk-wB5"/>
+                    </connections>
+                </tapGestureRecognizer>
+            </objects>
+            <point key="canvasLocation" x="7289" y="-2221"/>
+        </scene>
+        <!--Program Quik Calc-->
+        <scene sceneID="Btf-Qi-Wcc">
+            <objects>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="vGN-18-Wun" userLabel="First Responder" sceneMemberID="firstResponder"/>
+                <viewController id="XXf-H9-M3w" customClass="ProgramQuikCalc" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="3N2-tl-zPu">
+                        <rect key="frame" x="0.0" y="20" width="540" height="600"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <pickerView contentMode="scaleToFill" id="Pe5-qD-i1t">
+                                <rect key="frame" x="0.0" y="384" width="540" height="216"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
+                            </pickerView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="lH5-V1-sf5">
+                                <rect key="frame" x="33" y="10" width="472" height="37"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                <state key="normal" title="Back">
+                                    <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="backToProgram:" destination="XXf-H9-M3w" eventType="touchUpInside" id="S6c-AF-rnc"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" id="dBq-hd-aDM">
+                                <rect key="frame" x="274" y="470" width="256" height="43"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
+                                <color key="backgroundColor" cocoaTouchSystemColor="darkTextColor"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                <state key="normal" title="Add to Expression">
+                                    <color key="titleColor" red="0.0" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="addToComputation:" destination="XXf-H9-M3w" eventType="touchUpInside" id="ry9-kn-2AR"/>
+                                </connections>
+                            </button>
+                            <view contentMode="scaleToFill" id="WgR-Hs-RiR">
+                                <rect key="frame" x="13" y="96" width="515" height="70"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
+                                <subviews>
+                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="0" textAlignment="right" lineBreakMode="tailTruncation" minimumFontSize="10" id="CBF-WY-O7I">
+                                        <rect key="frame" x="7" y="4" width="500" height="56"/>
+                                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="70"/>
+                                        <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                        <color key="highlightedColor" red="0.57939191990000005" green="0.63840362149999996" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                    </label>
+                                </subviews>
+                                <color key="backgroundColor" white="1" alpha="0.0" colorSpace="custom" customColorSpace="calibratedWhite"/>
+                            </view>
+                            <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" minimumFontSize="17" id="97A-rT-fxx">
+                                <rect key="frame" x="33" y="55" width="472" height="31"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                                <connections>
+                                    <outlet property="delegate" destination="XXf-H9-M3w" id="rLz-Yp-dBt"/>
+                                </connections>
+                            </textField>
+                        </subviews>
+                        <color key="backgroundColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
+                        <simulatedStatusBarMetrics key="simulatedStatusBarMetrics"/>
+                    </view>
+                    <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
+                    <connections>
+                        <outlet property="answerLabel" destination="CBF-WY-O7I" id="rju-AZ-tYS"/>
+                        <outlet property="calculateExpression" destination="97A-rT-fxx" id="DSn-dR-n6C"/>
+                        <outlet property="picker" destination="Pe5-qD-i1t" id="dyR-X9-oAW"/>
+                        <outlet property="tapSensitiveView" destination="WgR-Hs-RiR" id="uKZ-yM-O1c"/>
+                    </connections>
+                </viewController>
+            </objects>
+            <point key="canvasLocation" x="8193" y="-2221"/>
+        </scene>
     </scenes>
     <classes>
         <class className="BasicViewController" superclassName="UIViewController">
@@ -2736,6 +2841,33 @@
         </class>
         <class className="ProgramList" superclassName="UITableViewController">
             <source key="sourceIdentifier" type="project" relativePath="./Classes/ProgramList.h"/>
+            <relationships>
+                <relationship kind="action" name="menu"/>
+            </relationships>
+        </class>
+        <class className="ProgramQuikCalc" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/ProgramQuikCalc.h"/>
+            <relationships>
+                <relationship kind="action" name="backToProgram:"/>
+                <relationship kind="outlet" name="answerLabel" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="backButton" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="calculateExpression" candidateClass="UITextField"/>
+                <relationship kind="outlet" name="picker" candidateClass="UIPickerView"/>
+                <relationship kind="outlet" name="tapSensitiveView" candidateClass="UIView"/>
+            </relationships>
+        </class>
+        <class className="ProgramViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/ProgramViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="clearInputs:"/>
+                <relationship kind="action" name="compute"/>
+                <relationship kind="action" name="computeFromButton"/>
+                <relationship kind="outlet" name="formulaDisplay" candidateClass="UIWebView"/>
+                <relationship kind="outlet" name="leftBarButtonItem" candidateClass="UIBarButtonItem"/>
+                <relationship kind="outlet" name="progressBar" candidateClass="UIProgressView"/>
+                <relationship kind="outlet" name="scrollView" candidateClass="UIScrollView"/>
+                <relationship kind="outlet" name="viewToScroll" candidateClass="UIView"/>
+            </relationships>
         </class>
         <class className="ScientificCalcController" superclassName="UIViewController">
             <source key="sourceIdentifier" type="project" relativePath="./Classes/ScientificCalcController.h"/>
@@ -2791,7 +2923,7 @@
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
         <segue reference="L7Z-QR-iig"/>
-        <segue reference="PRb-ce-Cv4"/>
         <segue reference="Xmv-Of-BRt"/>
+        <segue reference="wI2-C4-nBJ"/>
     </inferredMetricsTieBreakers>
 </document>

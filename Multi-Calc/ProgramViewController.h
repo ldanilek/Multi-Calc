@@ -14,6 +14,8 @@
 
 @interface ProgramViewController : UIViewController <UIScrollViewDelegate>
 
+@property (readwrite, nonatomic) NSString *programName;
+
 @property (weak, nonatomic) IBOutlet UIBarButtonItem *leftBarButtonItem;
 
 - (void)setUpInputsAndOutputs;
@@ -32,6 +34,8 @@
 
 @property (weak) IBOutlet UIWebView *formulaDisplay;
 
+@property (strong, nonatomic) NSOperationQueue *computeQueue;
+
 - (IBAction)compute;
 - (IBAction)computeFromButton;
 
@@ -41,6 +45,5 @@
 @property (weak) IBOutlet UIView *viewToScroll;
 
 @property (strong, nonatomic) ProgramBrain  *programBrain;
-- (id)initWithProgramName:(NSString *)programName;
 
 @end

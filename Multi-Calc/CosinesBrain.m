@@ -16,8 +16,8 @@
     double x = 0;
     double y = 0;
     Cartesian vertexA;
-    vertexA.x=x;
-    vertexA.y=y;
+    vertexA.x=x+1;
+    vertexA.y=y+1;
     return vertexA;
 }
 
@@ -25,15 +25,15 @@
     double y = 0;
     double x = self.c;
     Cartesian vertexB;
-    vertexB.x=x;
-    vertexB.y=y;
+    vertexB.x=x+1;
+    vertexB.y=y+1;
     return vertexB;
 }
 
 + (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polarCoordinate {
     Cartesian cartesian;
-    cartesian.x=cos(polarCoordinate.theta)*polarCoordinate.r;
-    cartesian.y=sin(polarCoordinate.theta)*polarCoordinate.r;
+    cartesian.x=cos(polarCoordinate.theta)*polarCoordinate.r+1;
+    cartesian.y=sin(polarCoordinate.theta)*polarCoordinate.r+1;
     return cartesian;
 }
 
@@ -394,9 +394,9 @@
         degreeString=@"";
     }
     
-    NSString *output1 = [NSString stringWithFormat:@"%g", self.a];
-    NSString *output2 = [NSString stringWithFormat:@"%g", self.b];
-    NSString *output3 = [NSString stringWithFormat:@"%g", self.c];
+    NSString *output1 = [NSString displayOfDouble:self.a];
+    NSString *output2 = [NSString displayOfDouble:self.b];
+    NSString *output3 = [NSString displayOfDouble:self.c];
     NSString *output4 = [NSString stringWithFormat:@"%g%@", self.angleA, degreeString];
     NSString *output5 = [NSString stringWithFormat:@"%g%@", self.angleB, degreeString];
     NSString *output6 = [NSString stringWithFormat:@"%g%@", self.angleC, degreeString];
@@ -413,7 +413,7 @@
     }
     
     if (inequality && angleLimits) {
-        self.outputs=[NSArray arrayWithObjects:output1, output2, output3, output4, output5, output6, [NSString stringWithFormat:@"%g", self.area], nil];
+        self.outputs=[NSArray arrayWithObjects:output1, output2, output3, output4, output5, output6, [NSString displayOfDouble:self.area], nil];
     } else {
         self.outputs=[NSArray arrayWithObjects:@"Not", @"Viable", @"Triangle", @"Check Side", @"Inequality", @"And Angle", @"Sum", nil];
     }

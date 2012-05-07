@@ -275,7 +275,7 @@
         }
     }
     
-    self.outputs=[NSArray arrayWithObjects:[NSString stringWithFormat:@"%g", self.a], [NSString stringWithFormat:@"%g", self.b], [NSString stringWithFormat:@"%g", self.c], [NSString stringWithFormat:@"%g", self.d], [NSString stringWithFormat:@"%g", self.e], nil];
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfDouble:self.a], [NSString displayOfDouble:self.b], [NSString displayOfDouble:self.c], [NSString displayOfDouble:self.d], [NSString displayOfDouble:self.e], nil];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;

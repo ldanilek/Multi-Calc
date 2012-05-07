@@ -29,23 +29,24 @@
     double(^scientificnotation)(double, int) = ^(double P, int E) {
         return P*pow(10, E);
     };
-    NSMutableDictionary *contants = [[NSMutableDictionary alloc] init];
-    [contants setValue:[NSNumber numberWithDouble:M_PI] forKey:@"pi"];
-    [contants setValue:[NSNumber numberWithDouble:M_E] forKey:@"e"];
-    [contants setValue:[NSNumber numberWithDouble:(6.023*pow(10, 23))] forKey:@"Avagadro"];
-    [contants setValue:[NSNumber numberWithDouble:4.184] forKey:@"specific"];
-    [contants setValue:[NSNumber numberWithDouble:334] forKey:@"fusion"];
-    [contants setValue:[NSNumber numberWithDouble:2260] forKey:@"vapor"];
-    [contants setValue:[NSNumber numberWithDouble:1.618033988749894848204586834365638117720309] forKey:@"phi"];
-    [contants setValue:[NSNumber numberWithDouble:12] forKey:@"dozen"];
-    [contants setValue:[NSNumber numberWithDouble:144] forKey:@"gross"];
-    [contants setValue:[NSNumber numberWithDouble:6.626*pow(10, -34)] forKey:@"Planck"];
-    [contants setValue:[NSNumber numberWithDouble:299792458] forKey:@"light"];
-    [contants setValue:[NSNumber numberWithDouble:scientificnotation(6.67,-11)] forKey:@"gravity"];
-    [contants setValue:[NSNumber numberWithDouble:8.314] forKey:@"gas"];
-    [contants setValue:[NSNumber numberWithDouble:scientificnotation(1.38,-23)] forKey:@"boltzmann"];
-    [contants setValue:[NSNumber numberWithDouble:scientificnotation(1.6,-19)] forKey:@"electroncharge"];
-    return [contants copy];
+    NSMutableDictionary *contantDictionary = [[NSMutableDictionary alloc] init];
+    [contantDictionary setValue:[NSNumber numberWithDouble:M_PI] forKey:@"pi"];
+    [contantDictionary setValue:[NSNumber numberWithDouble:M_E] forKey:@"e"];
+    [contantDictionary setValue:[NSNumber numberWithDouble:(6.023*pow(10, 23))] forKey:@"Avagadro"];
+    [contantDictionary setValue:[NSNumber numberWithDouble:4.184] forKey:@"specific"];
+    [contantDictionary setValue:[NSNumber numberWithDouble:334] forKey:@"fusion"];
+    [contantDictionary setValue:[NSNumber numberWithDouble:2260] forKey:@"vapor"];
+    [contantDictionary setValue:[NSNumber numberWithDouble:1.618033988749894848204586834365638117720309] forKey:@"phi"];
+    [contantDictionary setValue:[NSNumber numberWithDouble:12] forKey:@"dozen"];
+    [contantDictionary setValue:[NSNumber numberWithDouble:144] forKey:@"gross"];
+    [contantDictionary setValue:[NSNumber numberWithDouble:6.626*pow(10, -34)] forKey:@"Planck"];
+    [contantDictionary setValue:[NSNumber numberWithDouble:299792458] forKey:@"light"];
+    [contantDictionary setValue:[NSNumber numberWithDouble:scientificnotation(6.67,-11)] forKey:@"gravity"];
+    [contantDictionary setValue:[NSNumber numberWithDouble:8.314] forKey:@"gas"];
+    [contantDictionary setValue:[NSNumber numberWithDouble:scientificnotation(1.38,-23)] forKey:@"boltzmann"];
+    [contantDictionary setValue:[NSNumber numberWithDouble:scientificnotation(1.6,-19)] forKey:@"electroncharge"];
+    //NSLog(@"Constants are %@", contantDictionary);
+    return [contantDictionary copy];
 }
 
 + (NSDictionary *)hiddenConstants {//non-useful, just fun

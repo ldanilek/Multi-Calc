@@ -27,6 +27,10 @@
     return [NSArray arrayWithObjects:first, second, nil];
 }
 
+- (NSArray *)quikComputingValues {
+    return [NSArray arrayWithObjects:[NSString stringWithFormat:@"x: %g", self.x], [NSString stringWithFormat:@"y: %g", self.y],/* [NSString stringWithFormat:@"a: %g", self.a], [NSString stringWithFormat:@"b: %g", self.b], [NSString stringWithFormat:@"c: %g", self.c], [NSString stringWithFormat:@"d: %g", self.d], [NSString stringWithFormat:@"e: %g", self.e], [NSString stringWithFormat:@"f: %g", self.f],*/ nil];
+}
+
 - (NSString *)name
 {
     if (!name){
@@ -156,7 +160,7 @@
             break;
             
         default:
-            return [super frameForType:type index:index iPad:iPad orientationPortrait:portrait convert:convert];
+            return [super frameForType:type index:index iPad:iPad orientationPortrait:portrait];
             break;
     }
 }

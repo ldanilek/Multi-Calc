@@ -23,7 +23,7 @@
 
 - (void)viewDidLoad
 {
-    self.field.text = [NSString stringWithFormat:@"%g", self.changing];
+    self.field.text = [NSString displayOfDouble:self.changing];
     self.field.returnKeyType=UIReturnKeyDone;
     self.field.placeholder=@"Setting Value";
     self.label.text=self.settingTitle;

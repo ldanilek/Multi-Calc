@@ -40,13 +40,13 @@
 - (NSArray *)equationsForGraphing {
     Equation *equationForDesired;
     if (self.desiredDistance) {
-        equationForDesired=[[Equation alloc] initWithFunction:[NSString aDouble:self.desiredDistance] variable:@"t"];
+        equationForDesired=[[Equation alloc] initWithFunction:[NSString stringForDouble:self.desiredDistance] variable:@"t"];
         equationForDesired.functionYString=@"t";
         equationForDesired.minDomain=self.distance1.y-50;
         equationForDesired.maxDomain=self.distance1.y+50;
         equationForDesired.domainIncrement=2;
     } else if (!desiredTime) {//height
-        equationForDesired=[[Equation alloc] initWithFunction:[NSString aDouble:self.desiredHeight] variable:@"x"];
+        equationForDesired=[[Equation alloc] initWithFunction:[NSString stringForDouble:self.desiredHeight] variable:@"x"];
         equationForDesired.domainIncrement=5;//3 pixels per graphed point
     }
     equationForDesired.color=[UIColor colorWithRed:0 green:0 blue:1 alpha:.7];
@@ -132,7 +132,7 @@
     
     //Y(x)=-gravity/2*(x-initialX)/velocityX + velocityY*(x-initialX)/velocityX + initialY
     
-    self.outputs=[NSArray arrayWithObjects:[NSString stringWithFormat:@"%g", self.time1], [NSString stringWithFormat:@"(%g, %g)", self.distance1.x, self.distance1.y], [NSString stringWithFormat:@"%g", self.time2], [NSString stringWithFormat:@"(%g, %g)", self.distance2.x, self.distance2.y], [NSString stringWithFormat:@"(%g, %g)", h,k], [NSString stringWithFormat:@"%g", t], nil];
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfDouble:self.time1], [NSString stringWithFormat:@"(%g, %g)", self.distance1.x, self.distance1.y], [NSString displayOfDouble:self.time2], [NSString stringWithFormat:@"(%g, %g)", self.distance2.x, self.distance2.y], [NSString stringWithFormat:@"(%g, %g)", h,k], [NSString displayOfDouble:t], nil];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;

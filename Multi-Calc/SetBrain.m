@@ -85,7 +85,7 @@
     otherSum/=(amount-1);
     sample=sqrt(otherSum);
     
-    self.outputs=[NSArray arrayWithObjects:[NSString stringWithFormat:@"%g", mean], [NSString stringWithFormat:@"%g", range], [NSString stringWithFormat:@"%g", mode], [NSString stringWithFormat:@"%g", median], [NSString stringWithFormat:@"%g", geometricmean], [NSString stringWithFormat:@"%g", standardDeviation], [NSString stringWithFormat:@"%g", sample], nil];
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfDouble:mean], [NSString displayOfDouble:range], [NSString displayOfDouble:mode], [NSString displayOfDouble:median], [NSString displayOfDouble:geometricmean], [NSString displayOfDouble:standardDeviation], [NSString displayOfDouble:sample], nil];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;

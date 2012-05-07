@@ -76,9 +76,7 @@
 		9B70361C14CFE0E6000D5F41 /* ProgramBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70360014CFE0E3000D5F41 /* ProgramBrain.m */; };
 		9B70361D14CFE0E6000D5F41 /* ProgramList.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70360214CFE0E3000D5F41 /* ProgramList.m */; };
 		9B70361E14CFE0E6000D5F41 /* ProgramQuikCalc.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70360414CFE0E3000D5F41 /* ProgramQuikCalc.m */; };
-		9B70361F14CFE0E6000D5F41 /* ProgramQuikCalc.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9B70360514CFE0E3000D5F41 /* ProgramQuikCalc.xib */; };
 		9B70362014CFE0E6000D5F41 /* ProgramViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70360714CFE0E3000D5F41 /* ProgramViewController.m */; };
-		9B70362114CFE0E6000D5F41 /* ProgramViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9B70360814CFE0E3000D5F41 /* ProgramViewController.xib */; };
 		9B70362214CFE0E6000D5F41 /* PythagoreanBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70360A14CFE0E3000D5F41 /* PythagoreanBrain.m */; };
 		9B70362314CFE0E6000D5F41 /* QuadraticFormulaBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70360C14CFE0E3000D5F41 /* QuadraticFormulaBrain.m */; };
 		9B70362414CFE0E6000D5F41 /* RandomBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70360E14CFE0E4000D5F41 /* RandomBrain.m */; };
@@ -272,10 +270,8 @@
 		9B70360214CFE0E3000D5F41 /* ProgramList.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ProgramList.m; sourceTree = "<group>"; };
 		9B70360314CFE0E3000D5F41 /* ProgramQuikCalc.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProgramQuikCalc.h; sourceTree = "<group>"; };
 		9B70360414CFE0E3000D5F41 /* ProgramQuikCalc.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ProgramQuikCalc.m; sourceTree = "<group>"; };
-		9B70360514CFE0E3000D5F41 /* ProgramQuikCalc.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ProgramQuikCalc.xib; sourceTree = "<group>"; };
 		9B70360614CFE0E3000D5F41 /* ProgramViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProgramViewController.h; sourceTree = "<group>"; };
 		9B70360714CFE0E3000D5F41 /* ProgramViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ProgramViewController.m; sourceTree = "<group>"; };
-		9B70360814CFE0E3000D5F41 /* ProgramViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ProgramViewController.xib; sourceTree = "<group>"; };
 		9B70360914CFE0E3000D5F41 /* PythagoreanBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PythagoreanBrain.h; sourceTree = "<group>"; };
 		9B70360A14CFE0E3000D5F41 /* PythagoreanBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PythagoreanBrain.m; sourceTree = "<group>"; };
 		9B70360B14CFE0E3000D5F41 /* QuadraticFormulaBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QuadraticFormulaBrain.h; sourceTree = "<group>"; };
@@ -521,13 +517,11 @@
 				9B70360214CFE0E3000D5F41 /* ProgramList.m */,
 				9B70360314CFE0E3000D5F41 /* ProgramQuikCalc.h */,
 				9B70360414CFE0E3000D5F41 /* ProgramQuikCalc.m */,
-				9B70360514CFE0E3000D5F41 /* ProgramQuikCalc.xib */,
 				9B0D94D41506D92300E423C5 /* ProgramFormula.css */,
 				9B238C651554979E00AFDB8D /* ProgramBasicFormula.css */,
 				9B238C6C1554C74400AFDB8D /* SteveJobs.html */,
 				9B70360614CFE0E3000D5F41 /* ProgramViewController.h */,
 				9B70360714CFE0E3000D5F41 /* ProgramViewController.m */,
-				9B70360814CFE0E3000D5F41 /* ProgramViewController.xib */,
 				9B2AA7CF14D0A9FE00AC5675 /* Convert */,
 				9B2AA7D414D0ABC600AC5675 /* Brains */,
 			);
@@ -878,8 +872,6 @@
 				9B7035F214CFE05E000D5F41 /* Help6.html in Resources */,
 				9B7035F314CFE05E000D5F41 /* Help7.html in Resources */,
 				9B7035F414CFE05E000D5F41 /* Help8.html in Resources */,
-				9B70361F14CFE0E6000D5F41 /* ProgramQuikCalc.xib in Resources */,
-				9B70362114CFE0E6000D5F41 /* ProgramViewController.xib in Resources */,
 				9B70364A14CFE0FE000D5F41 /* Template.rtf in Resources */,
 				9B06050F14D52AE000C00CF0 /* Logo.png in Resources */,
 				9BA66E6B14DF3C9900FF8122 /* FunctionsReference.html in Resources */,

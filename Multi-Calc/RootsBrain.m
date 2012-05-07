@@ -8,6 +8,7 @@
 
 #import "RootsBrain.h"
 #import "Equation.h"
+#import "FactorBrain.h"
 
 @implementation RootsBrain
 
@@ -25,7 +26,7 @@
 - (NSString *)formula
 {
     if (!formula){
-        formula= @"0=ax¹⁰+bx⁹+cx⁸+dx⁷+ex⁶+fx⁵+gx⁴+hx³+ix²+jx+k, not all inputs necessary. It can be any function of degree 10 or less. Outputs will be any roots accessible via rational root theorem, cubic formula, quadratic formula, and linear division and subtraction.";
+        formula= @"0=ax¹⁰+bx⁹+cx⁸+dx⁷+ex⁶+fx⁵+gx⁴+hx³+ix²+jx+k, not all inputs necessary. Solve for roots of any function degree 10 or less (if you would like it to go higher, just <a href=\"mailto:shipshapemath@me.com\">ask</a>). Outputs should be any roots accessible via rational root theorem, cubic formula, quadratic formula, and linear division and subtraction. For irrational roots, tap Graph button and zoom in on x-axis.";
     }
     return formula;
 }
@@ -125,7 +126,8 @@
     
     if (leadingCoefficientName==@"f") {
         if (self.f) {
-            [factors addObject:[NSString displayOfValue:value(42)]];
+            NSLog(@"something went wrong");
+            //[factors addObject:[NSString displayOfValue:value(42)]];
         }
     } else if (leadingCoefficientName==@"e") {//1 degree (division)
         [factors addObject:[NSString displayOfValue:value((-1*constant/self.e))]];
@@ -186,8 +188,8 @@
         
     } else {//4-10 degree (rational roots)
         
-        NSArray *factorsOfLeadingCoefficient = [ProgramBrain factor:(int)leadingCoefficient];//factors of q
-        NSArray *factorsOfConstant = [ProgramBrain factor:(int)constant];//factors of p
+        NSArray *factorsOfLeadingCoefficient = [FactorBrain factor:(int)leadingCoefficient];//factors of q
+        NSArray *factorsOfConstant = [FactorBrain factor:(int)constant];//factors of p
         NSMutableArray *possibleRationalRoots = [[NSMutableArray alloc] init];
         
         for (int n=0; n<(factorsOfLeadingCoefficient.count); n++) {//enumerate objects in factorsOfLeadingCoefficient
@@ -211,13 +213,15 @@
     return factors;
 }
 
-@synthesize a, b, c, d, e, f, a0, b0, c0, d0, e0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10;
+@synthesize a, b, c, d, e, f, a0, b0, c0, d0, e0;
 
 - (NSArray *)equationsForGraphing {
     Equation *equation = [[Equation alloc] initWithFunction:[NSString stringWithFormat:@"%gx^10+%gx^9+%gx^8+%gx^7+%gx^6+%gx^5+%gx^4+%gx^3+%gx^2+%gx+%g", [self analyzeExpressionInput:10].value, [self analyzeExpressionInput:9].value, [self analyzeExpressionInput:8].value, [self analyzeExpressionInput:7].value, [self analyzeExpressionInput:6].value, [self analyzeExpressionInput:5].value, [self analyzeExpressionInput:4].value, [self analyzeExpressionInput:3].value, [self analyzeExpressionInput:2].value, [self analyzeExpressionInput:1].value, [self analyzeExpressionInput:0].value] variable:@"x"];
     equation.color=[UIColor colorWithRed:0 green:.5 blue:.2 alpha:1];
     return [NSArray arrayWithObject:equation];
 }
+
+@synthesize roots=_roots;
 
 - (void)compute
 {
@@ -238,55 +242,15 @@
         self.outputs=[NSArray arrayWithObjects:@"Invalid", @"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
         return;
     }
-    self.x1 = error(BlankInput);
-    self.x2 = error(BlankInput);
-    self.x3 = error(BlankInput);
-    self.x4 = error(BlankInput);
-    self.x5 = error(BlankInput);
-    self.x6 = error(BlankInput);
-    self.x7 = error(BlankInput);
-    self.x8 = error(BlankInput);
-    self.x9 = error(BlankInput);
-    self.x10 = error(BlankInput);
     NSMutableArray *factors = [[NSMutableArray alloc] init];
     factors = [self computeRationalRootsAndQuadraticAndLinearToArray:factors];///will be full of STRINGS!
     
-    
-    if (factors.count>=1) {
-        self.x1 = [[factors objectAtIndex:0] analyzeExpression];
-        if (factors.count>=2) {
-            self.x2 = [[factors objectAtIndex:1] analyzeExpression];
-            if (factors.count>=3) {
-                self.x3 = [[factors objectAtIndex:2] analyzeExpression];
-                if (factors.count>=4) {
-                    self.x4 = [[factors objectAtIndex:3] analyzeExpression];
-                    if (factors.count>=5) {
-                        self.x5 = [[factors objectAtIndex:4] analyzeExpression];
-                        if (factors.count>=6) {
-                            self.x6 = [[factors objectAtIndex:5] analyzeExpression];
-                            if (factors.count>=7) {
-                                self.x7 = [[factors objectAtIndex:6] analyzeExpression];
-                                if (factors.count>=8) {
-                                    self.x8 = [[factors objectAtIndex:7] analyzeExpression];
-                                    if (factors.count>=9) {
-                                        self.x9 = [[factors objectAtIndex:8] analyzeExpression];
-                                        if (factors.count>=10) {
-                                            self.x10 = [[factors objectAtIndex:9] analyzeExpression];
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    self.outputs=[NSArray arrayWithObjects: [NSString displayOfValue:self.x1], [NSString displayOfValue:self.x2], [NSString displayOfValue:self.x3], [NSString displayOfValue:self.x4], [NSString displayOfValue:self.x5], [NSString displayOfValue:self.x6], [NSString displayOfValue:self.x7], [NSString displayOfValue:self.x8], [NSString displayOfValue:self.x9], [NSString displayOfValue:self.x10], nil];
+    self.roots=[NSSet setWithArray:factors];
+    self.outputs=[NSArray arrayWithArray:factors];
 }
 
-@synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
-
+@synthesize inputTitles=_inputTitles;
+@synthesize outputs=_outputs;
 - (NSArray *)inputTitles
 {
     if (!_inputTitles){
@@ -295,12 +259,20 @@
     return _inputTitles;
 }
 
+- (NSArray *)outputs {
+    if (!_outputs) {
+        _outputs=[NSArray array];
+    }
+    return _outputs;
+}
+
 - (NSArray *)outputTitles
 {
-    if (!_outputTitles){
-        _outputTitles = [[NSMutableArray alloc] initWithObjects:@"x", @"x", @"x", @"x", @"x", @"x", @"x", @"x", @"x", @"x", nil];
+    NSMutableArray *outputTitles=[NSMutableArray arrayWithCapacity:self.outputs.count];
+    for (int n=0; n<self.outputs.count; n++) {
+        [outputTitles addObject:@"x"];
     }
-    return _outputTitles;
+    return [outputTitles copy];
 }
 
 @end

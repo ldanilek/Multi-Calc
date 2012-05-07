@@ -26,16 +26,8 @@
 @property double c0;
 @property double d0;
 @property double e0;
-@property NumberValue x1;
-@property NumberValue x2;
-@property NumberValue x3;
-@property NumberValue x4;
-@property NumberValue x5;
-@property NumberValue x6;
-@property NumberValue x7;
-@property NumberValue x8;
-@property NumberValue x9;
-@property NumberValue x10;
+
+@property (nonatomic, strong) NSSet *roots;
 
 
 
