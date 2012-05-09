@@ -18,7 +18,6 @@
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
 {
-    // Return YES for supported orientations
     return YES;
 }
 
@@ -56,7 +55,7 @@
     }
     cell.textLabel.text=[titles objectAtIndex:indexPath.row];
     cell.detailTextLabel.text=[values objectAtIndex:indexPath.row];
-    if (![[self presentingViewController] isKindOfClass:[ConstantsTableViewController class]]) {
+    if ([self regularConstants]) {
         UILabel *numberLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, 20, 10)];
         numberLabel.text=[NSString stringWithFormat:@"%d", indexPath.row+1];
         numberLabel.font=[UIFont fontWithName:@"Courier" size:9];
@@ -73,34 +72,46 @@
     }
 }
 
+- (BOOL)regularConstants {
+    BOOL regularConstants = [[self.constants objectForKey:@"pi"] isKindOfClass:[NSNumber class]];
+    return regularConstants;
+}
+
 #pragma mark - Table view delegate
 
 @synthesize password;
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    int tappedOn = indexPath.row;
-    int first = [[self.password objectAtIndex:0] intValue];
-    if (self.password.count==2) {
-        int second = [[self.password objectAtIndex:1] intValue];
-        BOOL alreadyStarted = startedPasswordCorrectly;
-        if (alreadyStarted) {
-            if (second==tappedOn) {
-                [self performSegueWithIdentifier:@"Secrets" sender:[tableView cellForRowAtIndexPath:indexPath]];
-                startedPasswordCorrectly=NO;
+    if ([self regularConstants]) {
+        int tappedOn = indexPath.row;
+        int first = [[self.password objectAtIndex:0] intValue];
+        if (self.password.count==2) {
+            int second = [[self.password objectAtIndex:1] intValue];
+            BOOL alreadyStarted = startedPasswordCorrectly;
+            if (alreadyStarted) {
+                if (second==tappedOn) {
+                    [self performSegueWithIdentifier:@"Secrets" sender:[tableView cellForRowAtIndexPath:indexPath]];
+                    startedPasswordCorrectly=NO;
+                } else {
+                    startedPasswordCorrectly=NO;
+                }
             } else {
-                startedPasswordCorrectly=NO;
+                if (first==tappedOn) {
+                    startedPasswordCorrectly=YES;
+                }
             }
-        } else {
+        } else if (self.password.count==1) {
             if (first==tappedOn) {
-                startedPasswordCorrectly=YES;
+                [self performSegueWithIdentifier:@"Secrets" sender:[tableView cellForRowAtIndexPath:indexPath]];
             }
-        }
-    } else if (self.password.count==1) {
-        if (first==tappedOn) {
-            [self performSegueWithIdentifier:@"Secrets" sender:[tableView cellForRowAtIndexPath:indexPath]];
         }
     }
+    UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
+    NSString *value = cell.detailTextLabel.text;
+    [Variables setVariable:@"X" toValue:[value analyzeExpression]];
+    UIPasteboard *pasteboard = [UIPasteboard pasteboardWithName:PASTEBOARD_NAME create:YES];
+    pasteboard.string=cell.textLabel.text;
 }
 
 @end

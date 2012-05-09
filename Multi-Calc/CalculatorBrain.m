@@ -37,7 +37,7 @@
     return [self functionForEquation:equation.functionString variable:equation.variable];
 }
 
-#define EQUATIONS_ARRAY_KEY @"Key for Array of All Equations"
+#define EQUATIONS_ARRAY_KEY @"Array of All Equations"
 
 - (NSArray *)equations {
     return [[self allEquations] convertToEquations];
@@ -99,27 +99,18 @@
     [[NSUserDefaults standardUserDefaults] synchronize];
 }
 
-- (void)removeEquation:(Equation *)equation {
+- (void)removeEquationDictionary:(NSDictionary *)equationDictionary {
     NSMutableArray *currentEquations = [NSMutableArray arrayWithArray:[self allEquations]];
-    NSDictionary *archive = [equation archiveCopy];//new version
-    /*while ([currentEquations containsObjectWhichPasses:^(NSDictionary *object) {//may be missing keys
-        for (NSString *key in archive) {
-            if (![object objectForKey:key]) {
-                return YES;
-            }
-        }
-        return NO;
-    }]) {
-        NSMutableDictionary *truncatedEquationDictionary = [NSMutableDictionary dictionaryWithDictionary:archive];
-        [truncatedEquationDictionary removeObjectForKey:@"Min Domain"];
-        [truncatedEquationDictionary removeObjectForKey:@"Max Domain"];
-        [truncatedEquationDictionary removeObjectForKey:@"Domain Increment"];
-        archive=[truncatedEquationDictionary copy];
-    }*/
+    NSDictionary *archive = equationDictionary;//new version
+    
     [currentEquations removeObject:archive];
     
     [[NSUserDefaults standardUserDefaults] setObject:[currentEquations copy] forKey:EQUATIONS_ARRAY_KEY];
     [[NSUserDefaults standardUserDefaults] synchronize];
+}
+
+- (void)removeEquation:(Equation *)equation {
+    [self removeEquationDictionary:[equation archiveCopy]];
 }
 
 - (NSArray *)graphEquations {
@@ -172,10 +163,23 @@
     self.operand = [expression analyzeExpression];
     return operand;
 }
+#define SHOULD_NOT_CHANGE_EQUATION_DICTIONARY @"Shouldn't change equations"
 
 - (id)init
 {
     if (self=[super init]) {
+        BOOL shouldChangeEquations = [[NSUserDefaults standardUserDefaults] boolForKey:SHOULD_NOT_CHANGE_EQUATION_DICTIONARY];
+        if (!shouldChangeEquations) {
+            NSMutableArray *equationsToAdd=[NSMutableArray array];
+            for (NSDictionary *equationDictionary in [self allEquations]) {
+                [self removeEquationDictionary:equationDictionary];
+                Equation *updatedEquation = [Equation equationForDictionary:equationDictionary];
+                [equationsToAdd addObject:updatedEquation];
+            }
+            for (Equation *equation in equationsToAdd) {
+                [self storeEquation:equation];
+            }
+        }
         self.nestedParenthesis = 0;
         self.operand=value(0);
     }

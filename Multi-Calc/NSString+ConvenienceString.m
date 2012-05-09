@@ -12,13 +12,17 @@
 
 @implementation NSString (ConvenienceString)
 
-- (NSString *)round {
-    int decimals = [Setting valueForSettingTitle:@"Decimal Place Value"];
+- (NSString *)roundDecimalPlaces:(unsigned int)decimals {
     NSString *rounded = [NSString stringWithString:self];
     if ([rounded containsString:@"."]) {
         while ([[rounded lastCharacter] equals:@"0"]) {
             rounded=[rounded substringToIndex:rounded.length-1];//delete trailing zeros
         }
+        if ([[rounded lastCharacter] equals:@"."]) {
+            rounded=[rounded substringToIndex:rounded.length-1];
+        }
+    }
+    if ([rounded containsString:@"."]) {
         NSRange rangeOfDecimal = [rounded rangeOfString:@"."];
         int locationOfDecimal = rangeOfDecimal.location;
         int cutOff = locationOfDecimal+1+decimals;
@@ -36,18 +40,20 @@
                 indexOfDecimalPoint=1;
                 placeValue--;
                 rounded=[rounded stringByReplacingCharactersInRange:NSMakeRange(indexOfDecimalPoint, 0) withString:@"."];
-                rounded = [rounded round];
+                rounded = [rounded roundDecimalPlaces:decimals];
                 rounded=[rounded stringByAppendingFormat:@"×10^%d", placeValue];
                 
             } else {
                 rounded=[rounded substringToIndex:cutOff];
             }
         }
-        while ([[rounded lastCharacter] equals:@"0"]) {
-            rounded=[rounded substringToIndex:rounded.length-1];//delete trailing zeros
-        }
-        if ([[rounded lastCharacter] equals:@"."]) {
-            rounded=[rounded substringToIndex:rounded.length-1];
+        if (![rounded containsString:@"^"]) {
+            while ([[rounded lastCharacter] equals:@"0"]) {
+                rounded=[rounded substringToIndex:rounded.length-1];//delete trailing zeros
+            }
+            if ([[rounded lastCharacter] equals:@"."]) {
+                rounded=[rounded substringToIndex:rounded.length-1];
+            }
         }
     } else {
         if (rounded.length>decimals+3) {//scientific notation
@@ -58,7 +64,7 @@
                 placeValue++;
             }
             rounded=[rounded stringByReplacingCharactersInRange:NSMakeRange(indexOfDecimalPoint, 0) withString:@"."];
-            rounded=[rounded round];
+            rounded=[rounded roundDecimalPlaces:decimals];
             rounded=[rounded stringByAppendingFormat:@"×10^%d", placeValue];
         }
     }
@@ -87,8 +93,11 @@
             [representation appendString:@"0"];
         }
     }
-    while (placeValue>-40) {
+    while (placeValue>-40&&changingValue) {
         int firstDigit = floor(changingValue/pow(10, placeValue));
+        if (firstDigit<0) {
+            firstDigit=0;
+        }
         double valueOfFistDigit = (double)firstDigit*pow(10, placeValue);
         changingValue-=valueOfFistDigit;
         NSString *digitString = [[NSNumber numberWithInt:firstDigit] description];

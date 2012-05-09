@@ -77,8 +77,10 @@
     NSBlockOperation *calculation = [NSBlockOperation blockOperationWithBlock:^{
         self.brain.operand = [self.display.text doubleValue];
         [self.brain performOperation:operation];
+        NSString *answerString = [NSString displayOfDouble:self.brain.operand];
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            self.display.text = [NSString displayOfDouble:self.brain.operand];
+            self.display.text = answerString;
+            NSLog(@"4-Function calculator answer:%@", answerString);
             [Variables setVariable:@"Ans" toValue:value(self.brain.operand)];
             [self.spinner stopAnimating];
         }];

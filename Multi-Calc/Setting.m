@@ -74,7 +74,7 @@
         setting.value=4;
         setting.type=Number;
     } else if ([title isEqualToString:@"Decimal Place Value"]) {
-        setting.value=5;
+        setting.value=7;
         setting.type=Number;
     } else if ([title isEqualToString:@"T Min"]) {
         setting.value=-20;

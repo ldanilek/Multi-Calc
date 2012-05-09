@@ -146,6 +146,7 @@
 		9BD3C5881516A2EA00FB603C /* EditEquationSettingViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD3C5871516A2EA00FB603C /* EditEquationSettingViewController.m */; };
 		9BE2314E14F97B98007B0465 /* NSString+ConvenienceString.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BE2314D14F97B98007B0465 /* NSString+ConvenienceString.m */; };
 		9BE2315114F9D658007B0465 /* NSString+MathematicAnalyzation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BE2315014F9D658007B0465 /* NSString+MathematicAnalyzation.m */; };
+		9BE891EE1559FEAA00A9C8DC /* UIViewController+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BE891ED1559FEAA00A9C8DC /* UIViewController+Convenience.m */; };
 		9BEF974914EB1CD300360B71 /* PlaneBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BEF974814EB1CD300360B71 /* PlaneBrain.m */; };
 		9BF7680A14F69D1100BBE242 /* SecondGrapherIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BF7680914F69D1000BBE242 /* SecondGrapherIcon.png */; };
 		9BFAA6C41530ECAB00DB57F6 /* Variables.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BFAA6C31530ECAB00DB57F6 /* Variables.m */; };
@@ -375,6 +376,8 @@
 		9BE2314D14F97B98007B0465 /* NSString+ConvenienceString.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSString+ConvenienceString.m"; sourceTree = "<group>"; };
 		9BE2314F14F9D658007B0465 /* NSString+MathematicAnalyzation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSString+MathematicAnalyzation.h"; sourceTree = "<group>"; };
 		9BE2315014F9D658007B0465 /* NSString+MathematicAnalyzation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSString+MathematicAnalyzation.m"; sourceTree = "<group>"; };
+		9BE891EC1559FEAA00A9C8DC /* UIViewController+Convenience.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIViewController+Convenience.h"; sourceTree = "<group>"; };
+		9BE891ED1559FEAA00A9C8DC /* UIViewController+Convenience.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIViewController+Convenience.m"; sourceTree = "<group>"; };
 		9BEF974714EB1CD300360B71 /* PlaneBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PlaneBrain.h; sourceTree = "<group>"; };
 		9BEF974814EB1CD300360B71 /* PlaneBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PlaneBrain.m; sourceTree = "<group>"; };
 		9BF7680914F69D1000BBE242 /* SecondGrapherIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondGrapherIcon.png; sourceTree = "<group>"; };
@@ -421,6 +424,8 @@
 				9B5388AB1512A3D00063F2F6 /* NSString+FuntionAnalyzation.m */,
 				9B238C681554A00000AFDB8D /* UIColor+Convenience.h */,
 				9B238C691554A00200AFDB8D /* UIColor+Convenience.m */,
+				9BE891EC1559FEAA00A9C8DC /* UIViewController+Convenience.h */,
+				9BE891ED1559FEAA00A9C8DC /* UIViewController+Convenience.m */,
 			);
 			name = Categories;
 			sourceTree = "<group>";
@@ -1020,6 +1025,7 @@
 				9BFAA6C41530ECAB00DB57F6 /* Variables.m in Sources */,
 				9B5454CD1534EF1A007F8704 /* HelpViewController.m in Sources */,
 				9B238C6A1554A00200AFDB8D /* UIColor+Convenience.m in Sources */,
+				9BE891EE1559FEAA00A9C8DC /* UIViewController+Convenience.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

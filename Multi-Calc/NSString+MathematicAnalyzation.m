@@ -177,7 +177,7 @@ static long long factorial(long long toFactorial) {
     
     for (NSString *hiddenConstant in hiddenConstants) {
         if ([expression containsString:hiddenConstant]) {
-            NSString *replacement = [NSString stringWithFormat:@"(%@)", [NSString stringForDouble:[[hiddenConstants objectForKey:hiddenConstant] doubleValue]]];
+            NSString *replacement = [NSString stringWithFormat:@"(%@)", [NSString displayOfDouble:[[hiddenConstants objectForKey:hiddenConstant] doubleValue]]];
             expression = [expression stringByReplacingOccurrencesOfString:hiddenConstant withString:replacement];
         }
     }
@@ -185,8 +185,8 @@ static long long factorial(long long toFactorial) {
     for (NSString *constant in constants) {
         if ([expression containsString:constant]&&![constant equals:@"e"]) {
             NSNumber *numberValue = [constants objectForKey:constant];
-            //double value = [numberValue doubleValue];
-            NSString *replacement = [NSString stringWithFormat:@"(%@)", numberValue];
+            double value = [numberValue doubleValue];
+            NSString *replacement = [NSString stringWithFormat:@"(%@)", [NSString displayOfDouble:value]];
             expression = [expression stringByReplacingOccurrencesOfString:constant withString:replacement];
         }
     }
@@ -204,7 +204,6 @@ static long long factorial(long long toFactorial) {
     expression = [expression stringByReplacingOccurrencesOfString:@"/-" withString:@"/@%!"];
     expression = [expression stringByReplacingOccurrencesOfString:@"^-" withString:@"^@%!"];
     expression = [expression stringByReplacingOccurrencesOfString:@"(-" withString:@"(@%!"];
-    
     
     int howManyTimes = 1;
     int nested = 0;
@@ -546,7 +545,7 @@ static long long factorial(long long toFactorial) {
                 for (NSString *divisorstring in partsToDivide) {//for every string
                     NumberValue divisor = [divisorstring analyzeExpression];
                     double divisorvalue=AbsoluteValue(divisor).value;
-                    if ((divisorvalue<.007) && (divisorvalue>-.007)) {
+                    if ((divisorvalue<.000001) && (divisorvalue>-.000001)) {
                         return error(DivideByZero);
                     }
                     if (!GoodValue(divisor)) {
@@ -846,7 +845,11 @@ static long long factorial(long long toFactorial) {
 + (NSString *)displayOfVector:(Vector)vector
 {
     if (GoodVector(vector)) {
-        return [NSString stringWithFormat:@"<%@, %@, %@>", [self displayOfValue:vector.deltaX], [self displayOfValue:vector.deltaY], [self displayOfValue:vector.deltaZ]];
+        if (nonBlankGoodValue(vector.deltaZ)) {
+            return [NSString stringWithFormat:@"<%@, %@, %@>", [self displayOfValue:vector.deltaX], [self displayOfValue:vector.deltaY], [self displayOfValue:vector.deltaZ]];
+        } else {
+            return [NSString stringWithFormat:@"<%@, %@>", [self displayOfValue:vector.deltaX], [self displayOfValue:vector.deltaY]];
+        }
     }
     else {
         return @"Bad Vector";
@@ -963,9 +966,8 @@ static long long factorial(long long toFactorial) {
         doubleNumber=0;
     }
     NSString *display = [NSString stringRepresentationOfDouble:doubleNumber];
-    //NSString *replaceScientificNotation = [[display stringByReplacingOccurrencesOfString:@"e" withString:@"×10^"] deleteSubstring:@"+"];
-    //NSString *negativeZeroInExponent=[replaceScientificNotation stringByReplacingOccurrencesOfString:@"-0" withString:@"-"];
-    NSString *rounded = [display round];
+    NSString *rounded = [display roundDecimalPlaces:[Setting valueForSettingTitle:@"Decimal Place Value"]];
+    //NSLog(@"Display of %g is %@", doubleNumber, rounded);
     return rounded;
 }
 

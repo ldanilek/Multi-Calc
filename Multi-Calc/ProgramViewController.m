@@ -65,7 +65,7 @@
         self.programBrain = [[RateBrain alloc] init];
     } else if ([programName isEqualToString:@"Base"]) {
         self.programBrain = [[BaseConvert alloc] init];
-    } else if ([programName isEqualToString:@"Permutation/Combination"]) {
+    } else if ([programName isEqualToString:@"Combinatorics"]) {
         self.programBrain = [[PermutComboBrain alloc] init];
     } else if ([programName isEqualToString:@"Set Analyze"]) {
         self.programBrain = [[SetBrain alloc] init];
@@ -224,14 +224,14 @@
     }
 }
 
-- (IBAction)saveToAns:(UITapGestureRecognizer *)tap
+- (IBAction)saveToX:(UITapGestureRecognizer *)tap
 {
     CGPoint point = [tap locationInView:self.scrollView];
     for (UILabel *output in self.outputs) {
         if (CGRectContainsPoint(output.frame, point)) {
             [self getRidOfKeyboard];
-            NSString *setter = [output.text stringByAppendingString:@"→Ans?"];
-            UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Set Answer" message:setter delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
+            NSString *setter = [output.text stringByAppendingString:@"→X?"];
+            UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Set X" message:setter delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
             [alert show];
             return;
         }
@@ -739,8 +739,8 @@
     }
     
     if (!self.programBrain.onlyOneInput){
-        UITapGestureRecognizer *tapSaveToAns = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(saveToAns:)];
-        [self.viewToScroll addGestureRecognizer:tapSaveToAns];
+        UITapGestureRecognizer *tapSaveToX = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(saveToX:)];
+        [self.viewToScroll addGestureRecognizer:tapSaveToX];
     }
     
     UIBarButtonItem *barButton = [[UIBarButtonItem alloc] initWithTitle:@"Compute" style:UIBarButtonItemStyleDone target:self action:@selector(computeFromButton)];

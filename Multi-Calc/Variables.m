@@ -29,39 +29,44 @@
     double(^scientificnotation)(double, int) = ^(double P, int E) {
         return P*pow(10, E);
     };
-    NSMutableDictionary *contantDictionary = [[NSMutableDictionary alloc] init];
-    [contantDictionary setValue:[NSNumber numberWithDouble:M_PI] forKey:@"pi"];
-    [contantDictionary setValue:[NSNumber numberWithDouble:M_E] forKey:@"e"];
-    [contantDictionary setValue:[NSNumber numberWithDouble:(6.023*pow(10, 23))] forKey:@"Avagadro"];
-    [contantDictionary setValue:[NSNumber numberWithDouble:4.184] forKey:@"specific"];
-    [contantDictionary setValue:[NSNumber numberWithDouble:334] forKey:@"fusion"];
-    [contantDictionary setValue:[NSNumber numberWithDouble:2260] forKey:@"vapor"];
-    [contantDictionary setValue:[NSNumber numberWithDouble:1.618033988749894848204586834365638117720309] forKey:@"phi"];
-    [contantDictionary setValue:[NSNumber numberWithDouble:12] forKey:@"dozen"];
-    [contantDictionary setValue:[NSNumber numberWithDouble:144] forKey:@"gross"];
-    [contantDictionary setValue:[NSNumber numberWithDouble:6.626*pow(10, -34)] forKey:@"Planck"];
-    [contantDictionary setValue:[NSNumber numberWithDouble:299792458] forKey:@"light"];
-    [contantDictionary setValue:[NSNumber numberWithDouble:scientificnotation(6.67,-11)] forKey:@"gravity"];
-    [contantDictionary setValue:[NSNumber numberWithDouble:8.314] forKey:@"gas"];
-    [contantDictionary setValue:[NSNumber numberWithDouble:scientificnotation(1.38,-23)] forKey:@"boltzmann"];
-    [contantDictionary setValue:[NSNumber numberWithDouble:scientificnotation(1.6,-19)] forKey:@"electroncharge"];
-    //NSLog(@"Constants are %@", contantDictionary);
-    return [contantDictionary copy];
+    NSMutableDictionary *constantDictionary = [[NSMutableDictionary alloc] init];
+    void(^addValueForConstant)(double, NSString *) = ^(double value, NSString *constant) {
+        [constantDictionary setValue:[NSNumber numberWithDouble:value] forKey:constant];
+    };
+    addValueForConstant(M_PI, @"pi");
+    addValueForConstant(M_E, @"e");
+    addValueForConstant(scientificnotation(6.02214129, 23), @"Avagadro");
+    addValueForConstant(4.184, @"specific");
+    addValueForConstant(334, @"vapor");
+    addValueForConstant(2260, @"vapor");
+    addValueForConstant(1.618033988749894848204586834365638117720309, @"phi");
+    addValueForConstant(12, @"dozen");
+    addValueForConstant(144, @"gross");
+    addValueForConstant(scientificnotation(6.626, -34), @"Planck");
+    addValueForConstant(299792458, @"light");
+    addValueForConstant(scientificnotation(6.67384, -11), @"gravity");
+    addValueForConstant(8.314, @"gas");
+    addValueForConstant(scientificnotation(1.3806488,-23), @"boltzmann");
+    addValueForConstant(scientificnotation(1.6, -19), @"electroncharge");
+    return [constantDictionary copy];
 }
 
 + (NSDictionary *)hiddenConstants {//non-useful, just fun
-    NSMutableDictionary *contants = [[NSMutableDictionary alloc] init];
-    [contants setValue:[NSNumber numberWithDouble:42] forKey:@"apple"];//hee hee
-    [contants setValue:[NSNumber numberWithDouble:911] forKey:@"HELP"];
-    [contants setValue:[NSNumber numberWithDouble:5] forKey:@"Riven"];
-    [contants setValue:[NSNumber numberWithDouble:3] forKey:@"charm"];
-    [contants setValue:[NSNumber numberWithDouble:(pow(10, 100))] forKey:@"googol"];
-    [contants setValue:[NSNumber numberWithDouble:112358] forKey:@"Fibonacci"];
-    [contants setValue:[NSNumber numberWithDouble:NIL_VALUE] forKey:@"calculator"];
-    [contants setValue:[NSNumber numberWithDouble:13] forKey:@"bakersdozen"];
-    [contants setValue:[NSNumber numberWithDouble:7] forKey:@"magic"];
+    NSMutableDictionary *hiddenConstants = [[NSMutableDictionary alloc] init];
+    void(^addValueForHiddenConstant)(double, NSString *) = ^(double value, NSString *hiddenConstant) {
+        [hiddenConstants setValue:[NSNumber numberWithDouble:value] forKey:hiddenConstant];
+    };
+    addValueForHiddenConstant(42,@"apple");//hee hee
+    addValueForHiddenConstant(911,@"HELP");
+    addValueForHiddenConstant(5,@"Riven");
+    addValueForHiddenConstant(3,@"charm");
+    addValueForHiddenConstant((pow(10, 100)),@"googol");
+    addValueForHiddenConstant(112358,@"Fibonacci");
+    addValueForHiddenConstant(NIL_VALUE,@"calculator");
+    addValueForHiddenConstant(13,@"bakersdozen");
+    addValueForHiddenConstant(7,@"magic");
     
-    return [contants copy];
+    return [hiddenConstants copy];
 }
 
 + (NumberValue)variable:(NSString *)variable

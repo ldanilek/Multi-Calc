@@ -114,6 +114,10 @@
         answer.minDomain=[minDomain doubleValue];
         answer.maxDomain=[maxDomain doubleValue];
         answer.domainIncrement=[domainIncrement doubleValue];
+    } else {
+        answer.minDomain=DEFAULT_EQUATION_BOUNDS_VALUE;
+        answer.maxDomain=DEFAULT_EQUATION_BOUNDS_VALUE;
+        answer.domainIncrement=DEFAULT_EQUATION_BOUNDS_VALUE;
     }
     return answer;
 }
@@ -184,9 +188,9 @@
         if (self.type==EquationTypeParametric) {
             self.functionYString = @"";
         }
-        self.maxDomain=NIL_VALUE;
-        self.minDomain=NIL_VALUE;
-        self.domainIncrement=NIL_VALUE;
+        self.maxDomain=DEFAULT_EQUATION_BOUNDS_VALUE;
+        self.minDomain=DEFAULT_EQUATION_BOUNDS_VALUE;
+        self.domainIncrement=DEFAULT_EQUATION_BOUNDS_VALUE;
     }
     return self;
 }

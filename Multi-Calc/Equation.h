@@ -10,6 +10,8 @@
 #import "NSString+FuntionAnalyzation.h"
 #import "MultiCalcProtocol.h"
 
+#define DEFAULT_EQUATION_BOUNDS_VALUE NIL_VALUE
+
 typedef enum {
     EquationTypeFunction,
     EquationTypeParametric,

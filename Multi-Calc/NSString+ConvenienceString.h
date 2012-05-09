@@ -11,7 +11,7 @@
 
 @interface NSString (ConvenienceString)
 
-- (NSString *)round;
+- (NSString *)roundDecimalPlaces:(unsigned int)decimalPlaces;
 + (NSString *)stringRepresentationOfDouble:(double)value;//every single digit exact, no scientific notation or loss in precision caused by %g or %f
 - (NSString *)letterAtIndex:(unsigned int)index;
 - (NSString *)deleteLastCharacter;

@@ -11,7 +11,7 @@
 #import "Equation.h"
 #import "Variables.h"
 
-@interface TableViewController () <UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate>
+@interface TableViewController () <UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate, UIAlertViewDelegate>
 
 @end
 
@@ -146,6 +146,7 @@
 }
 
 - (void)viewDidLayoutSubviews {
+    //[self reloadEquations];
     [super viewDidLayoutSubviews];
 }
 
@@ -169,6 +170,7 @@
 
 - (void)viewWillAppear:(BOOL)animated {
     [self reloadEquations];
+    [super viewWillAppear:animated];
 }
 
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView {
@@ -275,12 +277,21 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
-    [Variables setVariable:@"Ans" toValue:[cell.textLabel.text analyzeExpression]];
+    NSString *setter = [NSString stringWithFormat:@"%@→X?", cell.textLabel.text];
+    UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Set X" message:setter delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
+    [alert show];
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
+}
+
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
+    if (!buttonIndex==[alertView cancelButtonIndex]) {
+        [[alertView.message deleteFirst:@"?"] analyzeVariableSetter];
+    }
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
 {
+    [self reloadEquations];
     return YES;
 }
 

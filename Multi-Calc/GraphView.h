@@ -22,6 +22,8 @@
     //float distanceY;
 }
 
+@property (readonly, nonatomic) BOOL changedOrientation;
+- (void)moveTranslation:(CGPoint)translation;
 - (void)reloadEquations;
 @property (strong, nonatomic, readonly) NSArray *equations;
 - (IBAction)zoom:(UIPinchGestureRecognizer *)pinch;

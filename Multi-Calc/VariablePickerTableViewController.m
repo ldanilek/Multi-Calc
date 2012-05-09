@@ -9,6 +9,7 @@
 #import "VariablePickerTableViewController.h"
 #import "MultiCalcProtocol.h"
 #import "Variables.h"
+#import "NSString+MathematicAnalyzation.h"
 
 @interface VariablePickerTableViewController ()
 
@@ -90,10 +91,28 @@
     if ([tableView isEqual:self.constantsTableView]) dict = [self constants];
     NSArray *organized = [[dict allKeys] sortedArrayUsingSelector:@selector(localizedCaseInsensitiveCompare:)];
     NSString *varorconst = [organized objectAtIndex:indexPath.row];
-    NSString *value = [dict objectForKey:varorconst];
+    id value = [dict objectForKey:varorconst];
+    NSString *displayValue = value;
+    if ([value isKindOfClass:[NSNumber class]]) {
+        double doubleValue = [value doubleValue];
+        displayValue=[NSString displayOfDouble:doubleValue];
+    }
     cell.textLabel.text = varorconst;
-    cell.detailTextLabel.text=[NSString stringWithFormat:@"%@", value];
+    cell.detailTextLabel.text = displayValue;
     return cell;
+}
+
+- (void)viewDidLayoutSubviews {
+    [self performSelector:@selector(changeSize) withObject:nil afterDelay:0];
+    [super viewDidLayoutSubviews];
+}
+
+- (void)changeSize {
+    UINavigationBar *navigationBar = self.navigationController.navigationBar;
+    double heightOfNavigationBar = navigationBar.bounds.size.height;
+    double heightOfTable = self.view.bounds.size.height-heightOfNavigationBar;
+    self.variablesTableView.frame=CGRectMake(self.variablesTableView.frame.origin.x, heightOfNavigationBar, self.variablesTableView.frame.size.width, heightOfTable);
+    self.constantsTableView.frame=CGRectMake(self.constantsTableView.frame.origin.x, heightOfNavigationBar, self.constantsTableView.frame.size.width, heightOfTable);
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {

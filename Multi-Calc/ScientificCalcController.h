@@ -19,6 +19,8 @@
 }
 @property BOOL shouldBlinkCursor;
 
+- (IBAction)longTapOnExpression:(UIGestureRecognizer *)sender;
+
 @property (retain) IBOutlet UIActivityIndicatorView *spinner;
 
 @property BOOL isEdittingEquation;

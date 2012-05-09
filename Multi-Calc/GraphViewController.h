@@ -15,4 +15,7 @@
 - (IBAction)backToMenu:(id)sender;
 - (IBAction)refresh:(id)sender;
 
+@property (nonatomic) double fractionVertical;
+@property (nonatomic) double fractionHorizontal;
+
 @end

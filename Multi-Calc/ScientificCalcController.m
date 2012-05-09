@@ -17,6 +17,11 @@
 
 @implementation ScientificCalcController
 
+- (IBAction)longTapOnExpression:(UIGestureRecognizer *)sender {
+    UIPasteboard *pasteboard = [UIPasteboard pasteboardWithName:PASTEBOARD_NAME create:NO];
+    [self addToDisplayCharacter:[NSString stringWithFormat:@"(%@)", pasteboard.string]];
+}
+
 - (void)variablePicker:(VariablePickerTableViewController *)variablePicker pickedVariableOrConstant:(NSString *)variableOrConstant withValue:(NSString *)variableValue {
     [self addToDisplayCharacter:variableOrConstant];
     [self dismissModalViewControllerAnimated:YES];

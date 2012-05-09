@@ -10,6 +10,7 @@
 #import "ProgramList.h"
 #import "SettingsTableViewController.h"
 #import "Variables.h"
+#import "UIViewController+Convenience.h"
 
 #import "Setting.h"
 
@@ -81,6 +82,9 @@
         UITabBarController *grapherTabBar = segue.destinationViewController;
         for (UIViewController *viewController in grapherTabBar.viewControllers) {
             self.currentViewController=viewController;
+        }
+        if (!self.portrait) {
+            [self orientationNotSupportedAlertWithMessage:@"For better results, rotate device right-side-up to open Graphing Calculator, or rotate device now"];
         }
     } else if ([segue.identifier isEqualToString:@"Scientific Calculator"]) {
         ScientificCalcController *scientific = segue.destinationViewController;

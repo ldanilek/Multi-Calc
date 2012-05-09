@@ -97,8 +97,8 @@ numberOfRowsInComponent:(NSInteger)component {
 - (void)maybeSaveAnswer:(UITapGestureRecognizer *)tap {
     CGPoint point = [tap locationInView:self.tapSensitiveView];
     if (CGRectContainsPoint(_answerLabel.frame, point)) {
-        NSString *setter = [NSString stringWithFormat:@"%@→Ans?", _answerLabel.text];
-        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Set Ans" message:setter delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
+        NSString *setter = [NSString stringWithFormat:@"%@→X?", _answerLabel.text];
+        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Set X" message:setter delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
         [alert show];
     }
 }

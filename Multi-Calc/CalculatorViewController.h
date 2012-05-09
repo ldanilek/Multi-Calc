@@ -19,6 +19,8 @@
 @interface CalculatorViewController : UIViewController <UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate, UITextViewDelegate>
 - (IBAction)backToMenu:(id)sender;
 
+- (IBAction)longTapOnExpression:(UIGestureRecognizer *)sender;
+
 @property (nonatomic, strong)NSArray *expressionsAndAnswers;
 - (void)blink;
 - (void)insertCursor;

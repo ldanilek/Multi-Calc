@@ -10,6 +10,7 @@
 #import "CalculatorViewController.h"
 #import "NSString+ConvenienceString.h"
 #import "NSArray+Convenience.h"
+#import "UIViewController+Convenience.h"
 
 @interface CalculatorViewController()
 @property (weak, nonatomic) IBOutlet UIPageControl *pageControl;
@@ -346,6 +347,11 @@
     return self;
 }
 
+- (IBAction)longTapOnExpression:(UIGestureRecognizer *)sender {
+    UIPasteboard *pasteboard = [UIPasteboard pasteboardWithName:PASTEBOARD_NAME create:NO];
+    [self addToDisplayCharacter:[NSString stringWithFormat:@"(%@)", pasteboard.string]];
+}
+
 - (void)viewWillAppear:(BOOL)animated
 {
     [self loadButtons];
@@ -354,14 +360,12 @@
 
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
-    UIDeviceOrientation orientation = [[UIDevice currentDevice] orientation];
-    BOOL portrait = (orientation == UIDeviceOrientationPortrait)||(orientation == UIDeviceOrientationPortraitUpsideDown)||(orientation == UIDeviceOrientationFaceDown)||(orientation==UIDeviceOrientationFaceUp)||(orientation==UIDeviceOrientationUnknown);
     NSString *mode = @"Landscape";
-    if (portrait) {
+    if (self.portrait||self.upsideDown) {
         mode=@"Portrait";
     }
     NSLog(@"ViewDidLayoutSubviews is called in %@ mode", mode);
-    if (portrait) {
+    if (self.portrait||self.upsideDown) {
         if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
             self.expressions.frame=CGRectMake(6, 50, 755, 318);
         } else {

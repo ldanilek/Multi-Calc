@@ -49,9 +49,13 @@
 {
     if ((pan.state==UIGestureRecognizerStateChanged)||(pan.state==UIGestureRecognizerStateEnded)) {
         CGPoint translation = [pan translationInView:self];
-        self.graphOrigin=CGPointMake(self.graphOrigin.x+translation.x, self.graphOrigin.y+translation.y);
+        [self moveTranslation:translation];
         [pan setTranslation:CGPointZero inView:self];
     }
+}
+
+- (void)moveTranslation:(CGPoint)translation {
+    self.graphOrigin=CGPointMake(self.graphOrigin.x+translation.x, self.graphOrigin.y+translation.y);
 }
 
 - (IBAction)zoom:(UIPinchGestureRecognizer *)pinch
@@ -110,6 +114,12 @@
         [self recalcDrawingValues];
         [self setNeedsDisplay];
     }
+}
+
+- (BOOL)changedOrientation {
+    double oldXStep = self.xStep;
+    [self recalcDrawingValues];
+    return oldXStep!=self.xStep;
 }
 
 - (id)initWithFrame:(CGRect)frame {
@@ -428,13 +438,13 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     UIGraphicsPushContext(context);
     CGContextBeginPath(context);
     
-    if (minDomain==NIL_VALUE) {
+    if (minDomain==DEFAULT_EQUATION_BOUNDS_VALUE) {
         minDomain=self.thetaMin;
     }
-    if (maxDomain==NIL_VALUE) {
+    if (maxDomain==DEFAULT_EQUATION_BOUNDS_VALUE) {
         maxDomain=self.thetaMax;
     }
-    if (domainIncrement==NIL_VALUE) {
+    if (domainIncrement==DEFAULT_EQUATION_BOUNDS_VALUE) {
         domainIncrement=self.thetaStep;
     }
     
@@ -474,7 +484,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     CGContextBeginPath(context);
     double minDomain = self.xMin;
     double maxDomain = self.xMax;
-    if (domainIncrement==NIL_VALUE) {
+    if (domainIncrement==DEFAULT_EQUATION_BOUNDS_VALUE) {
         domainIncrement=self.xStep;
     } else {//domain increment is in increment/pixel (xstep)
         domainIncrement*=self.xStep;
@@ -526,13 +536,13 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     UIGraphicsPushContext(context);
     CGContextBeginPath(context);
     
-    if (minDomain==NIL_VALUE) {
+    if (minDomain==DEFAULT_EQUATION_BOUNDS_VALUE) {
         minDomain=self.tMin;
     }
-    if (maxDomain==NIL_VALUE) {
+    if (maxDomain==DEFAULT_EQUATION_BOUNDS_VALUE) {
         maxDomain=self.tMax;
     }
-    if (domainIncrement==NIL_VALUE) {
+    if (domainIncrement==DEFAULT_EQUATION_BOUNDS_VALUE) {
         domainIncrement=self.tStep;
     }
     double previousX = xFunction(minDomain);

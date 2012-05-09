@@ -1,4 +1,4 @@
-//
+///
 //  GraphViewController.m
 //  Multi-Calc
 //
@@ -160,10 +160,11 @@
     self.graphView.thetaMax = [Setting valueForSettingTitle:@"Max θ"];
 }
 
+@synthesize fractionVertical=_fractionVertical;
+@synthesize fractionHorizontal=_fractionHorizontal;
+
 - (void)viewDidLoad
 {
-    //[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(totalFunctionProcesses:) name:COMPUTEFUNCTIONTOTALPROGRESS object:self.brain];
-    //[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(startingFunctionProcess:) name:COMPUTEFUNCTIONSTARTPROCESS object:self.brain];
     if (!self.graphView) {
         GraphView *graphView = [[GraphView alloc] initWithFrame:self.view.frame];
         self.graphView=graphView;
@@ -188,27 +189,43 @@
     // Release any retained subviews of the main view.
 }
 
+- (void)reloadGraph {
+    [self.graphView reloadEquations];
+    if (self.graphView.changedOrientation) {//reloads graph values
+        CGPoint newOrigin = CGPointMake(self.fractionHorizontal*self.graphView.bounds.size.width, self.fractionVertical*self.graphView.bounds.size.height);
+        self.graphView.graphOrigin=newOrigin;
+        [self storeOriginRelativePosition];
+    }
+    [self.graphView setNeedsDisplay];
+}
+
 - (IBAction)refresh:(id)sender {
     [self.graphView reloadEquations];
     [self setGraphSettings];
-    [self.graphView setNeedsDisplay];
+    [self reloadGraph];
+}
+
+- (void)storeOriginRelativePosition {
+    self.fractionHorizontal = self.graphView.graphOrigin.x/self.graphView.bounds.size.width;
+    self.fractionVertical = self.graphView.graphOrigin.y/self.graphView.bounds.size.height;
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
 {
+    [self storeOriginRelativePosition];
     return YES;
 }
 
-- (void)viewWillLayoutSubviews {
-    [self.graphView setNeedsDisplay];
+- (void)viewDidLayoutSubviews {
+    [self reloadGraph];
 }
 
 - (void)viewWillAppear:(BOOL)animated {
     if (!self.tabBarController) {
         self.graphView.frame=self.view.frame;
     }
-    [self.graphView reloadEquations];
-    [self.graphView setNeedsDisplay];
+    [self storeOriginRelativePosition];
+    [self reloadGraph];
     [super viewWillAppear:YES];
 }
 

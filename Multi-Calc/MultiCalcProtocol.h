@@ -18,6 +18,8 @@
 #define DOMAINERROR @"Domain Error"
 #define INVALIDINPUT @"Invalid Input"
 
+#define PASTEBOARD_NAME @"Multi-Calc Pasteboard"
+
 #import <AudioToolbox/AudioToolbox.h>
 
 #define THETA @"θ"
