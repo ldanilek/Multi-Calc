@@ -79,7 +79,7 @@
     self.outputs=[NSArray arrayWithObjects:[NSString stringWithFormat:@"(%g)", self.x], [NSString stringWithFormat:@"(%g)", self.y], [NSString stringWithFormat:@"(%g)", self.z], [NSString stringWithFormat:@"(%g, %g, %g)", x, y, z], nil];
 }
 
-- (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait convert:(BOOL)convert {//ignore convert
+- (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait {//ignore convert
     
     if (index==9&&type==ProgramViewTypeOutput) {
         if (iPad) {
@@ -125,7 +125,7 @@
             
         case ProgramViewTypeOutputTitle:
             
-            frame=[self frameForType:ProgramViewTypeOutput index:index iPad:iPad orientationPortrait:portrait convert:convert];
+            frame=[self frameForType:ProgramViewTypeOutput index:index iPad:iPad orientationPortrait:portrait];
             //frame.origin.x+=frame.size.width;
             return frame;
             break;

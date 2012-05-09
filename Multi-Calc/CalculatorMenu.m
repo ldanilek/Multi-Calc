@@ -84,7 +84,7 @@
             self.currentViewController=viewController;
         }
         if (!self.portrait) {
-            [self orientationNotSupportedAlertWithMessage:@"For better results, rotate device right-side-up to open Graphing Calculator, or rotate device now"];
+            [self orientationNotSupportedAlertWithMessage:@"For better results, rotate device right-side-up before opening Graphing Calculator, or rotate device now"];
         }
     } else if ([segue.identifier isEqualToString:@"Scientific Calculator"]) {
         ScientificCalcController *scientific = segue.destinationViewController;

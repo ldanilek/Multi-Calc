@@ -109,7 +109,7 @@
     return outputs;
 }
 
--  (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait convert:(BOOL)convert {
+-  (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait {
     if (index==4&&type==ProgramViewTypeOutput) {
         if (iPad) {
             return CGRectMake(0, 200, 400, 50);
@@ -154,7 +154,7 @@
             
         case ProgramViewTypeOutputTitle:
             
-            frame=[self frameForType:ProgramViewTypeOutput index:index iPad:iPad orientationPortrait:portrait convert:convert];
+            frame=[self frameForType:ProgramViewTypeOutput index:index iPad:iPad orientationPortrait:portrait];
             //frame.origin.x+=frame.size.width;
             return frame;
             break;

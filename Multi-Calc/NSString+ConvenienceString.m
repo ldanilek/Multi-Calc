@@ -93,7 +93,7 @@
             [representation appendString:@"0"];
         }
     }
-    while (placeValue>-40&&changingValue) {
+    while (placeValue>-40) {
         int firstDigit = floor(changingValue/pow(10, placeValue));
         if (firstDigit<0) {
             firstDigit=0;
