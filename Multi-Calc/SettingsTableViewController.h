@@ -9,13 +9,14 @@
 #import <UIKit/UIKit.h>
 #import "Setting.h"
 #import "MultiCalcProtocol.h"
-#import "HelpViewController.h"
+#import "AppHelpViewController.h"
 
 @class SettingsTableViewController;
 
 @interface SettingsTableViewController : UITableViewController <UIPageViewControllerDelegate, UIPageViewControllerDataSource>
 
+- (IBAction)help:(id)sender;
 - (IBAction)backToMenu:(id)sender;
-@property (nonatomic, weak) IBOutlet UIPageControl *pageControl;
+@property (nonatomic, weak) UIPageControl *helpPageIdentifier;
 
 @end

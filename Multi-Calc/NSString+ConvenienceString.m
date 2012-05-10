@@ -123,15 +123,13 @@
 }
 
 - (NSString *)cutOffToWidth:(float)width withFont:(UIFont *)font {
-    CGSize initialSize = [self sizeWithFont:font];
-    if (initialSize.width<width) {
-        return self;
+    double decimalPlaces = 20;
+    NSString *rounded = [NSString stringWithString:self];
+    while ([rounded sizeWithFont:font].width>width) {
+        decimalPlaces--;
+        rounded=[rounded roundDecimalPlaces:decimalPlaces];
     }
-    NSString *cutOff = [NSString stringWithString:self];
-    while ([[cutOff stringByAppendingString:@"…"] sizeWithFont:font].width>width) {
-        cutOff=[cutOff substringToIndex:cutOff.length-1];
-    }
-    return [cutOff stringByAppendingString:@"…"];
+    return rounded;
 }
 
 - (NSString *)insertString:(NSString *)string atIndex:(int)index {

@@ -21,5 +21,4 @@
 @property double centimeter;
 @property (readonly, nonatomic) BOOL onlyOneInput;
 
-
 @end

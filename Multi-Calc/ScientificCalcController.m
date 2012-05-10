@@ -65,6 +65,7 @@
     NSString *mode = sender.titleLabel.text;
     if ([mode isEqualToString:@"Menu"]) {
         [[self presentingViewController] dismissModalViewControllerAnimated:YES];
+    } else if ([mode isEqualToString:@"Vars"]) {
     } else {
         [self addToDisplayCharacter:mode];
     }

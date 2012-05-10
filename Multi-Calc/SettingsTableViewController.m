@@ -84,39 +84,27 @@
         SettingsEditTable *editSettingGroup = segue.destinationViewController;
         editSettingGroup.title=[[sender textLabel] text];
         editSettingGroup.settingNames = [self settingNamesForGroup:editSettingGroup.title];
-    } else if ([segue.identifier equals:@"Help"]) {
-        UIPageViewController *helpViewController = segue.destinationViewController;
-        helpViewController.delegate=self;
-        helpViewController.dataSource=self;
-        [helpViewController setViewControllers:[self.class initialHelpViewController] direction:UIPageViewControllerNavigationDirectionForward animated:YES completion:nil];
-        helpViewController.title=@"Help";
-        [helpViewController.view addSubview:self.pageControl];
     } else {
         NSLog(@"Unrecognized Identifier %@", segue.identifier);
-        //abort();
     }
 }
 
-- (UIPageControl *)pageControl {
-    UIPageControl *pageControl = _pageControl;
-    if (!pageControl) {
+- (UIPageControl *)helpPageIdentifier {
+    UIPageControl *helpPageIdentifier= _helpPageIdentifier;
+    if (!_helpPageIdentifier) {
         CGRect rect = [[UIScreen mainScreen] bounds];
         double width = 200;
         double height = 50;
         CGRect frame = CGRectMake(rect.size.width/2-width/2, rect.size.height-height, width, height);
-        pageControl =[[UIPageControl alloc] initWithFrame:frame];
-        pageControl.currentPage=0;
-        pageControl.numberOfPages=8;
-        _pageControl=pageControl;
+        helpPageIdentifier =[[UIPageControl alloc] initWithFrame:frame];
+        helpPageIdentifier.currentPage=0;
+        helpPageIdentifier.numberOfPages=8;
+        _helpPageIdentifier=helpPageIdentifier;
     }
-    return _pageControl;
+    return helpPageIdentifier;
 }
 
 #pragma mark - Table view delegate
-
-+ (NSArray *)initialHelpViewController {
-    return [NSArray arrayWithObject:[self viewControllerForHelpPage:0]];
-}
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
@@ -125,35 +113,50 @@
 
 #pragma mark - Help Page View
 
-@synthesize pageControl=_pageControl;
+@synthesize helpPageIdentifier=_helpPageIdentifier;
 
 - (UIPageViewControllerSpineLocation)pageViewController:(UIPageViewController *)pageViewController spineLocationForInterfaceOrientation:(UIInterfaceOrientation)orientation {
     return UIPageViewControllerSpineLocationMin;
 }
 
 - (UIViewController *)pageViewController:(UIPageViewController *)pageViewController
-       viewControllerAfterViewController:(HelpViewController *)viewController {
+       viewControllerAfterViewController:(AppHelpViewController *)viewController {
     int newPage=viewController.helpPage+1;
     if (newPage>=8) {
         return nil;
     }
-    self.pageControl.currentPage=newPage;
+    self.helpPageIdentifier.currentPage=newPage;
     return [self.class viewControllerForHelpPage:newPage];
 }
 
-- (UIViewController *)pageViewController:(UIPageViewController *)pageViewController viewControllerBeforeViewController:(HelpViewController *)viewController {
+- (UIViewController *)pageViewController:(UIPageViewController *)pageViewController viewControllerBeforeViewController:(AppHelpViewController *)viewController {
     int newPage=viewController.helpPage-1;
     if (newPage<=-1) {
         return nil;
     }
-    self.pageControl.currentPage=newPage;
+    self.helpPageIdentifier.currentPage=newPage;
     return [self.class viewControllerForHelpPage:newPage];
 }
 
-+ (HelpViewController *)viewControllerForHelpPage:(int)helpPage {
-    HelpViewController *viewController = [[HelpViewController alloc] init];
+- (IBAction)help:(id)sender {
+    UIPageViewController *pager = [[UIPageViewController alloc] initWithTransitionStyle:UIPageViewControllerTransitionStylePageCurl navigationOrientation:UIPageViewControllerNavigationDirectionForward options:nil];
+    pager.delegate=self;
+    pager.dataSource=self;
+    AppHelpViewController *firstHelpViewController = [self.class viewControllerForHelpPage:0];
+    NSArray *firstViewControllers= [NSArray arrayWithObject:firstHelpViewController];
+    [pager setViewControllers:firstViewControllers direction:UIPageViewControllerNavigationDirectionForward animated:NO completion:nil];
+    [pager.view addSubview:self.helpPageIdentifier];
+    pager.hidesBottomBarWhenPushed=YES;
+    self.hidesBottomBarWhenPushed=NO;
+    pager.title=@"App Help";
+    [self.navigationController pushViewController:pager animated:YES];
+    
+}
+
++ (AppHelpViewController *)viewControllerForHelpPage:(int)helpPage {
+    AppHelpViewController *viewController = [[AppHelpViewController alloc] init];
     viewController.helpPage=helpPage;//loads webview and everything
-    CGRect webViewFrame = viewController.view.bounds;
+    CGRect webViewFrame = [[UIScreen mainScreen] bounds];
     double navigationHeight = [[UINavigationController alloc] init].navigationBar.bounds.size.height;
     webViewFrame.origin.y+=navigationHeight;
     webViewFrame.size.height-=navigationHeight;

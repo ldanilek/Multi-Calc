@@ -306,7 +306,7 @@
 }
 
 - (void)loadInputs {
-    NSOperationQueue *changeQueue = [[NSOperationQueue alloc] init];
+    [[NSNotificationCenter defaultCenter] removeObserver:self name:UITextFieldTextDidChangeNotification object:nil];
     if (self.inputs.count!=self.programBrain.inputs.count) {
         [self.inputs makeObjectsPerformSelector:@selector(removeFromSuperview)];
         self.inputs=nil;
@@ -339,14 +339,9 @@
         inputField.returnKeyType=UIReturnKeyDone;
         inputField.secureTextEntry=NO;
         
-        __weak ProgramViewController *weakSelf = self;
-        [[NSNotificationCenter defaultCenter] addObserverForName:UITextFieldTextDidChangeNotification object:inputField queue:changeQueue usingBlock:^(NSNotification *notification) {
-            if (weakSelf.programBrain.autoCalculate) {
-                [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-                    [weakSelf compute];
-                }]; 
-            }
-        }];
+        if (self.programBrain.autoCalculate) {
+            [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(compute) name:UITextFieldTextDidChangeNotification object:inputField];
+        }
     }
 }
 

@@ -1313,7 +1313,7 @@
                         <barButtonItem style="plain" systemItem="flexibleSpace" id="2r2-hg-D4A"/>
                         <barButtonItem title="Multi-Calc Help" id="Pld-DO-kft">
                             <connections>
-                                <segue destination="vPA-st-jgz" kind="push" identifier="Help" id="NBy-hP-9rx"/>
+                                <action selector="help:" destination="VRY-uY-KSX" id="fgu-UD-KP2"/>
                             </connections>
                         </barButtonItem>
                     </toolbarItems>
@@ -1333,16 +1333,6 @@
                 </tableViewController>
             </objects>
             <point key="canvasLocation" x="3758" y="-367"/>
-        </scene>
-        <!--Page View Controller-->
-        <scene sceneID="c7Y-Oy-whq">
-            <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="7CU-1T-3xH" userLabel="First Responder" sceneMemberID="firstResponder"/>
-                <pageViewController autoresizesArchivedViewToFullSize="NO" hidesBottomBarWhenPushed="YES" transitionStyle="pageCurl" navigationOrientation="horizontal" spineLocation="min" id="vPA-st-jgz" sceneMemberID="viewController">
-                    <navigationItem key="navigationItem" id="Ifj-Cl-dgf"/>
-                </pageViewController>
-            </objects>
-            <point key="canvasLocation" x="4296" y="-71"/>
         </scene>
         <!--Settings Edit Table - Setting Group-->
         <scene sceneID="81p-sw-cAw">
@@ -2899,7 +2889,7 @@
             <source key="sourceIdentifier" type="project" relativePath="./Classes/SettingsTableViewController.h"/>
             <relationships>
                 <relationship kind="action" name="backToMenu:"/>
-                <relationship kind="outlet" name="pageControl" candidateClass="UIPageControl"/>
+                <relationship kind="action" name="help:"/>
             </relationships>
         </class>
         <class className="TableViewController" superclassName="UIViewController">

@@ -545,9 +545,6 @@ static long long factorial(long long toFactorial) {
                 for (NSString *divisorstring in partsToDivide) {//for every string
                     NumberValue divisor = [divisorstring analyzeExpression];
                     double divisorvalue=AbsoluteValue(divisor).value;
-                    if ((divisorvalue<.000001) && (divisorvalue>-.000001)) {
-                        return error(DivideByZero);
-                    }
                     if (!GoodValue(divisor)) {
                         return error(divisor.error);
                     }
@@ -555,6 +552,9 @@ static long long factorial(long long toFactorial) {
                         quotient=divisor;
                         firstTime=NO;
                     } else {
+                        if ((divisorvalue<.0000001) && (divisorvalue>-.0000001)) {
+                            return error(DivideByZero);
+                        }
                         quotient=Divide(quotient, divisor);
                     }
                 }

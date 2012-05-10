@@ -594,41 +594,52 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
 - (void)drawImplicit:(ImplicitFunction)function relationship:(Relationship)relationship inContext:(CGContextRef)context {
     UIGraphicsPushContext(context);
     CGContextBeginPath(context);
+    double xStep = _xStep;
     double pixel = 1/self.contentScaleFactor;
-    void(^drawPoint)(double,double) = ^(double x, double y) {
-        CGContextAddRect(context, CGRectMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y], pixel, pixel));
+    double multiplier=1;
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {//too large screen to do every pixel
+        multiplier=2;//multiple of 2, because of pixel
+    }
+    xStep*=multiplier;
+    pixel*=multiplier;
+    void(^drawPoint)(double,double,BOOL) = ^(double x, double y, BOOL isEqualTo) {
+        double rectSize=pixel;
+        if (isEqualTo) {
+            rectSize*=4;
+        }
+        CGContextAddRect(context, CGRectMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y], rectSize, rectSize));
     };
-    double error = _xStep*10;
-    for (double y=_yMin; y<=_yMax; y+=_xStep) {
+    double error = xStep*10;
+    for (double y=_yMin-xStep; y<=_yMax; y+=xStep) {
         if ([self xValuesForY:y function:function]) {
-            for (double x=_xMin; x<=_xMax; x+=_xStep) {
+            for (double x=_xMin; x<=_xMax; x+=xStep) {
                 NumberRelationship relationshipOfPoint = function(x,y,error);
                 if (relationshipOfPoint==equalTo) {
                     if (relationship==isEqualTo||relationship==isGreaterThanOrEqualTo||relationship==isLessThanOrEqualTo) {
-                        drawPoint(x,y);
+                        drawPoint(x,y,YES);
                     }
                 } else if (relationshipOfPoint==greaterThan) {
                     if (relationship==isGreaterThan||relationship==isGreaterThanOrEqualTo) {
-                        drawPoint(x,y);
+                        drawPoint(x,y,NO);
                     }
                 } else {
                     if (relationship==isLessThan||relationship==isLessThanOrEqualTo) {
-                        drawPoint(x,y);
+                        drawPoint(x,y,NO);
                     }
                 }
             }
         } else if (relationship==isGreaterThan||relationship==isGreaterThanOrEqualTo) {
-            for (double x=_xMin; x<=_xMax; x+=_xStep) {
+            for (double x=_xMin; x<=_xMax; x+=xStep) {
                 NumberRelationship relationshipOfPoint = function(x,y,error);
                 if (relationshipOfPoint==greaterThan) {
-                    drawPoint(x,y);
+                    drawPoint(x,y,NO);
                 }
             }
         } else if (relationship==isLessThan||relationship==isLessThanOrEqualTo) {
-            for (double x=_xMin; x<=_xMax; x+=_xStep) {
+            for (double x=_xMin; x<=_xMax; x+=xStep) {
                 NumberRelationship relationshipOfPoint = function(x,y,error);
                 if (relationshipOfPoint==lessThan) {
-                    drawPoint(x,y);
+                    drawPoint(x,y,NO);
                 }
             }
         }

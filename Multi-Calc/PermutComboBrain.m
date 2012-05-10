@@ -32,7 +32,7 @@ static unsigned long long factorialFunction(int tofactorial) {
     int r=self.r.value;
     int nMinusR = n-r;
 	
-    unsigned long long factorialed = factorialFunction(self.toFactorial);
+    self.factorialed = factorialFunction(self.toFactorial);
     //add programming stuff
     if (nMinusR>r) {
         int number=1;
@@ -67,7 +67,7 @@ static unsigned long long factorialFunction(int tofactorial) {
         return display;
     };
     NSString *permutString = longLongDisplay(self.permutAnswer);
-    NSString *factorialedString = longLongDisplay(factorialed);
+    NSString *factorialedString = longLongDisplay(self.factorialed);
     NSString *comboString = longLongDisplay(self.comboAnswer);
     
     self.outputs=[NSArray arrayWithObjects:comboString, permutString, factorialedString, nil];
@@ -137,18 +137,18 @@ static unsigned long long factorialFunction(int tofactorial) {
     return NO;
 }
 
-@synthesize formula, name;
+@synthesize formula, name=_name;
 
 - (NSString *)name
 {
-    if (!name){
+    if (!_name){
         if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
-            name=@"Permutations and Combinations";
+            _name=@"Permutations and Combinations";
         } else {
-            name = @"Combinatoric";
+            _name = @"Combinatorics";
         }
     }
-    return name;
+    return _name;
 }
 
 - (NSString *)formula
@@ -157,6 +157,22 @@ static unsigned long long factorialFunction(int tofactorial) {
         formula = @"n is total objects that can be in permutation or combination. r is slots that you care about. The output is the total permutations or combinations. The ! takes the factorial of that number. Example: There are 10 people in your office, and elections for high positions are coming up. You want to know what is the probability you become president and your friend is vice president. That is a permutation with n=10 and r=2. The chance is 1/90. If you want to know the probability that you and your friend get the top two positions but you don't care who gets what, it's a combination. The probability is 1/45. I apologize for the lack of answers when factorials get too high, because iOS devices have trouble working with numbers in that range.";
     }
     return formula;
+}
+
+- (NSArray *)quikComputingValues {
+    NSString *(^longLongDisplay)(unsigned long long) = ^(unsigned long long longLong) {
+        NSString *display = [NSString stringWithFormat:@"%lld", longLong];
+        return display;
+    };
+    NSString *(^displayOutput)(NSString *name, unsigned long long) = ^(NSString *name, unsigned long long value) {
+        NSString *display = [NSString stringWithFormat:@"%@: %@", name, longLongDisplay(value)];
+        return display;
+    };
+    NSString *(^displayInput)(NSString *, NumberValue) = ^(NSString *name, NumberValue value) {
+        NSString *display = [NSString stringWithFormat:@"%@: %@", name, [NSString displayOfValue:value]];
+        return display;
+    };
+    return [NSArray arrayWithObjects:displayOutput(@"C", self.comboAnswer), displayOutput(@"P", self.permutAnswer), displayInput(@"Cn", self.n), displayInput(@"Cr", self.r), displayInput(@"Pn", self.permutN), displayInput(@"Pr", self.permutR), displayOutput(@"x!", self.factorialed), displayInput(@"x", value(self.toFactorial)), nil];
 }
 
 @end

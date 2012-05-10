@@ -584,8 +584,6 @@ typedef double(^Function2Inputs)(double x, double y);
     return [NSSet setWithObjects:@">", @"<", @"≤", @"≥", @"=", nil];
 }
 
-#define LOWNUMBER 0.1
-
 - (ImplicitFunction)analyzeImplicitFunctionForVariable:(NSString *)one andVariable:(NSString *)other {
     NSString *relationshipSign;
     for (NSString *possibleRelationshipSign in [self.class relationshipSigns]) {
