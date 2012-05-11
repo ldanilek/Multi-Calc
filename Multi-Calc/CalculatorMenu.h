@@ -50,4 +50,6 @@ static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* curren
 
 - (void)resetRandom;
 
+@property double easterEggSwipeCount;
+
 @end

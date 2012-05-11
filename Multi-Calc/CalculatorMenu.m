@@ -29,6 +29,8 @@
 
 @implementation CalculatorMenu
 
+@synthesize easterEggSwipeCount=_easterEggSwipeCount;
+
 @synthesize currentViewController=_currentViewController;
 #pragma mark - Shake
 
@@ -510,8 +512,12 @@
 
 - (void)lifeSwipe:(UISwipeGestureRecognizer *)gesture {
     if (gesture.state==UIGestureRecognizerStateEnded) {
-        NSLog(@"Swipe");
-        [self randomInfo];
+        self.easterEggSwipeCount++;
+        if (self.easterEggSwipeCount>2) {
+            NSLog(@"Swipe");
+            [self randomInfo];
+            self.easterEggSwipeCount=0;
+        }
     }
 }
 
@@ -522,13 +528,18 @@
     return reloadGesture;
 }
 
-- (void)reloadLife:(UITapGestureRecognizer *)tap {
+- (void)reloadLife:(UIGestureRecognizer *)gesture {
     [self.conwayLifeView reLoadLife];
 }
 
 - (void)backgroundViewAdd {
     UISwipeGestureRecognizer *swipeGesture=[[UISwipeGestureRecognizer alloc] initWithTarget:self action:@selector(lifeSwipe:)];
     swipeGesture.direction=UISwipeGestureRecognizerDirectionUp;
+    UISwipeGestureRecognizer *(^gestureForDirection)(UISwipeGestureRecognizerDirection) = ^(UISwipeGestureRecognizerDirection direction) {
+        UISwipeGestureRecognizer *gesture = [[UISwipeGestureRecognizer alloc] initWithTarget:self action:@selector(reloadLife:)];
+        gesture.direction=direction;
+        return gesture;
+    };
     if ([Setting valueForSettingTitle:LIFEBACKGROUNDACTIVATED]) {
         ConwayDrawView *myLifeView=[[ConwayDrawView alloc] initWithFrame:self.view.bounds width:[Setting valueForSettingTitle:LIFEWIDTH] height:[Setting valueForSettingTitle:LIFEHEIGHT] framesPerSecond:100];//3:4 good ratio
         [myLifeView addGestureRecognizer:swipeGesture];
@@ -538,6 +549,9 @@
         [myLifeView addGestureRecognizer:[self tapForReloadingWithFingers:1]];
         [myLifeView addGestureRecognizer:[self tapForReloadingWithFingers:2]];
         [myLifeView addGestureRecognizer:[self tapForReloadingWithFingers:3]];
+        [myLifeView addGestureRecognizer:gestureForDirection(UISwipeGestureRecognizerDirectionDown)];
+        [myLifeView addGestureRecognizer:gestureForDirection(UISwipeGestureRecognizerDirectionLeft)];
+        [myLifeView addGestureRecognizer:gestureForDirection(UISwipeGestureRecognizerDirectionRight)];
         [myLifeView go];
         [self.view addSubview:myLifeView];
         self.conwayLifeView=myLifeView;

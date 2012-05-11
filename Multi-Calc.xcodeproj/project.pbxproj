@@ -24,6 +24,9 @@
 		9B52FC6D155B0CF2005A378C /* AppHelpViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B52FC6C155B0CF1005A378C /* AppHelpViewController.m */; };
 		9B5388AC1512A3D10063F2F6 /* NSString+FuntionAnalyzation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5388AB1512A3D00063F2F6 /* NSString+FuntionAnalyzation.m */; };
 		9B58415A14F1E255004A487A /* VariablePickerTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B58415914F1E254004A487A /* VariablePickerTableViewController.m */; };
+		9B639C73155C8C4B0001F45C /* Expression.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B639C72155C8C4B0001F45C /* Expression.m */; };
+		9B639C76155C8F230001F45C /* ExpressionNumber.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B639C75155C8F230001F45C /* ExpressionNumber.m */; };
+		9B639C79155C96C50001F45C /* NSNumber+ExpressionNumber.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B639C78155C96C50001F45C /* NSNumber+ExpressionNumber.m */; };
 		9B6BCAB014E5F7DB001C8820 /* PolarCircle-Landscape@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B6BCAAF14E5F7DB001C8820 /* PolarCircle-Landscape@2x.png */; };
 		9B70355014CFDE1F000D5F41 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B70354F14CFDE1F000D5F41 /* UIKit.framework */; };
 		9B70355214CFDE1F000D5F41 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B70355114CFDE1F000D5F41 /* Foundation.framework */; };
@@ -190,6 +193,12 @@
 		9B5388AB1512A3D00063F2F6 /* NSString+FuntionAnalyzation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSString+FuntionAnalyzation.m"; sourceTree = "<group>"; };
 		9B58415814F1E253004A487A /* VariablePickerTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VariablePickerTableViewController.h; sourceTree = "<group>"; };
 		9B58415914F1E254004A487A /* VariablePickerTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VariablePickerTableViewController.m; sourceTree = "<group>"; };
+		9B639C71155C8C4B0001F45C /* Expression.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Expression.h; sourceTree = "<group>"; };
+		9B639C72155C8C4B0001F45C /* Expression.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Expression.m; sourceTree = "<group>"; };
+		9B639C74155C8F230001F45C /* ExpressionNumber.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ExpressionNumber.h; sourceTree = "<group>"; };
+		9B639C75155C8F230001F45C /* ExpressionNumber.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ExpressionNumber.m; sourceTree = "<group>"; };
+		9B639C77155C96C50001F45C /* NSNumber+ExpressionNumber.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSNumber+ExpressionNumber.h"; sourceTree = "<group>"; };
+		9B639C78155C96C50001F45C /* NSNumber+ExpressionNumber.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSNumber+ExpressionNumber.m"; sourceTree = "<group>"; };
 		9B6BCAAF14E5F7DB001C8820 /* PolarCircle-Landscape@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "PolarCircle-Landscape@2x.png"; sourceTree = "<group>"; };
 		9B70354B14CFDE1F000D5F41 /* Multi-Calc.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Multi-Calc.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B70354F14CFDE1F000D5F41 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
@@ -682,6 +691,12 @@
 				9B70356714CFDE1F000D5F41 /* MultiCalcViewController.h */,
 				9B70356814CFDE1F000D5F41 /* MultiCalcViewController.m */,
 				9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */,
+				9B639C71155C8C4B0001F45C /* Expression.h */,
+				9B639C72155C8C4B0001F45C /* Expression.m */,
+				9B639C74155C8F230001F45C /* ExpressionNumber.h */,
+				9B639C77155C96C50001F45C /* NSNumber+ExpressionNumber.h */,
+				9B639C78155C96C50001F45C /* NSNumber+ExpressionNumber.m */,
+				9B639C75155C8F230001F45C /* ExpressionNumber.m */,
 				9BA6B2BE14E20E50005C7B2F /* Todo.html */,
 				9B238C6B1554A00B00AFDB8D /* Categories */,
 				9BA66E6614DF332A00FF8122 /* Reference */,
@@ -1026,6 +1041,9 @@
 				9B238C6A1554A00200AFDB8D /* UIColor+Convenience.m in Sources */,
 				9BE891EE1559FEAA00A9C8DC /* UIViewController+Convenience.m in Sources */,
 				9B52FC6D155B0CF2005A378C /* AppHelpViewController.m in Sources */,
+				9B639C73155C8C4B0001F45C /* Expression.m in Sources */,
+				9B639C76155C8F230001F45C /* ExpressionNumber.m in Sources */,
+				9B639C79155C96C50001F45C /* NSNumber+ExpressionNumber.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1090,7 +1108,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
 				CLANG_ENABLE_OBJC_ARC = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				COPY_PHASE_STRIP = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
@@ -1119,8 +1137,8 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
 				CLANG_ENABLE_OBJC_ARC = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				COPY_PHASE_STRIP = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
@@ -1140,8 +1158,8 @@
 		9B70358214CFDE20000D5F41 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Multi-Calc/Multi-Calc-Prefix.pch";
 				INFOPLIST_FILE = "Multi-Calc/Multi-Calc-Info.plist";
@@ -1157,8 +1175,8 @@
 		9B70358314CFDE20000D5F41 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "iPhone Distribution";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Multi-Calc/Multi-Calc-Prefix.pch";
 				INFOPLIST_FILE = "Multi-Calc/Multi-Calc-Info.plist";
