@@ -48,7 +48,7 @@ typedef double(^Function2Inputs)(double x, double y);
 #define DIVIDE_IN_PARENTHESIS @"%"
 #define POWER_IN_PARENTHESIS @"$"
 
-#define NEGATIVE_FUNCTION @"–"
+
 
 #define MINUS @"-"
 

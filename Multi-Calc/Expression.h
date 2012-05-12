@@ -7,24 +7,46 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "ExpressionNumber.h"
+#import "NSNumber+ExpressionNumber.h"
 
 typedef enum {
     OperationAdd,
     OperationSubtract,
     OperationDivide,
     OperationMultiply,
+    OperationPower,
     OperationSquareRoot,
+    OperationVariable,
+    
+    OperationArcCosine,
+    OperationArcSine,
+    OperationArcTangent,
+    OperationArcCosecant,
+    OperationArcCotangent,
+    OperationArcSecant,
+    
+    OperationCosine,
+    OperationSine,
+    OperationTangent,
+    OperationCosecant,
+    OperationCotangent,
+    OperationSecant,
+    
+    OperationLog,
+    OperationLn,
+    OperationAbs,
+    OperationInt,
+    
 } Operation;
 
 @interface Expression : NSObject <MathExpressionProtocol>
 
 @property Operation operation;
-@property (strong) NSArray *operands;
+@property (strong, nonatomic) NSArray *operands;
 @property (strong) NSString *variable;
-@property (nonatomic, readonly) BOOL isConstant;//varible not included
 
-- (id)factorOut:(id)factor;
-+ (Expression *)expressionForString:(NSString *)expressionString;
++ (id <MathExpressionProtocol>)expressionForString:(NSString *)expressionString;
+
++ (Expression *)expressionType:(Operation)operation operands:(NSArray *)operands;
 
 @end

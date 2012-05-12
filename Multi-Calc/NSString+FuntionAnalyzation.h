@@ -9,6 +9,8 @@
 #import <Foundation/Foundation.h>
 #import "NSString+ConvenienceString.h"
 
+#define NEGATIVE_FUNCTION @"–"
+
 typedef enum {
     equalTo,
     greaterThan,
@@ -28,6 +30,11 @@ typedef NumberRelationship(^ImplicitFunction)(double, double, double error);
 
 @interface NSString (FuntionAnalyzation)
 
+- (NSString *)replaceNegative;
+- (NSString *)replaceOperationsInParenthesis;
+- (NSString *)replaceOperationsInParenthesisBack;
+- (NSString *)insideParenthesis;
++ (NSArray *)parenthesisPrefixes;
 - (NSString *)phantomMultiplication;
 - (Function)analyzeFunctionForVariable:(NSString *)independentVariable;//all inputs and outputs in radians
 

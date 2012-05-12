@@ -8,11 +8,13 @@
 
 #import "QuadraticFormulaBrain.h"
 #import "Equation.h"
+#import "Expression.h"
 
 @implementation QuadraticFormulaBrain
 
 @synthesize formula, name;
 
+@synthesize expressionX1=_expressionX1, expressionX2=_expressionX2;
 
 - (NSString *)name
 {
@@ -24,9 +26,7 @@
 
 - (NSString *)formula
 {
-    if (!formula){
-        formula= @"<p>ax²+bx+c=y (x,0), Vertex, (x,0)</p><p>D=b²-4ac</p><p>x=(-b±√(D))/(2a)</p>";
-    }
+    formula= [NSString stringWithFormat:@"<p>Generic equation:ax²+bx+c=y</p><p>Points passed through:(x,0), Vertex, (x,0)<br />x=%@<br />x=%@</p><p>D=b²-4ac</p><p>x=(-b±√(D))/(2a)</p>", self.expressionX1, self.expressionX2];
     return formula;
 }
 
@@ -34,6 +34,14 @@
     Equation *parabola = [[Equation alloc] initWithFunction:[NSString stringWithFormat:@"%gx^2+%gx+%g", self.a.value, self.b.value, self.c.value] variable:@"x"];
     parabola.color=[UIColor colorWithRed:0 green:0 blue:.2 alpha:1];
     return [NSArray arrayWithObject:parabola];
+}
+
+- (Expression *)expressionX1 {
+    if (!_expressionX1) {
+        _expressionX1=(Expression *)@"0 (enter values)";
+        _expressionX2=(Expression *)@"0 (enter values)";
+    }
+    return _expressionX1;
 }
 
 @synthesize a, b, c, x1, x2, h, k;
@@ -67,6 +75,12 @@
         self.k=c;
         self.h=value(0);
     }
+    Expression *x1Expression = [[Expression expressionForString:[NSString stringWithFormat:@"(%g+sqrt(%g^2-4*%g*%g))/(2*%g)", -1*self.b.value, self.b.value, self.a.value, self.c.value, self.a.value]] simplified];
+    Expression *x2Expression = [[Expression expressionForString:[NSString stringWithFormat:@"(%g-sqrt(%g^2-4*%g*%g))/(2*%g)", -1*self.b.value, self.b.value, self.a.value, self.c.value, self.a.value]] simplified];
+    NSLog(@"X1 is %@", x1Expression);
+    NSLog(@"X2 is %@", x2Expression);
+    self.expressionX1=x1Expression;
+    self.expressionX2=x2Expression;
     
     self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.x1], [NSString displayOfValue:self.x2], [NSString stringWithFormat:@"(%@, %@)", [NSString displayOfValue:self.h], [NSString displayOfValue:self.k]], [NSString displayOfValue:underSQRT], nil];
 }

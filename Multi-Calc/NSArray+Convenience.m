@@ -12,6 +12,12 @@
 
 @implementation NSArray (Convenience)
 
+- (BOOL)allObjectsConformToProtocol:(Protocol *)protocol {
+    return [self allObjectsPass:^(id object){
+        return [object conformsToProtocol:protocol];
+    }];
+}
+
 - (NSArray *)reverseArray {
     NSMutableArray *array = [NSMutableArray arrayWithCapacity:self.count];
     for (id object in [self reverseObjectEnumerator]) {

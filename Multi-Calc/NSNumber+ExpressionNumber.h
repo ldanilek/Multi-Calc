@@ -6,23 +6,6 @@
 //  Copyright (c) 2012 Ship Shape. All rights reserved.
 //
 
-#import <Foundation/Foundation.h>
-
-@protocol MathExpressionProtocol <NSObject>
-
-@property (nonatomic, readonly) NSSet *factors;
-@property (nonatomic, readonly) NSString *display;
-
-@end
-
-@interface NSNumber (ExpressionNumber) <MathExpressionProtocol>
-
-@property (nonatomic) BOOL imaginary;
-
-@end
-
-#define NIL_VALUE 12374218.75
-
 typedef enum {
     BlankInput,
     DivideByZero,
@@ -42,18 +25,52 @@ typedef enum {
 } UnitType;
 
 typedef struct {
-    double topLeft;
-    double topRight;
-    double bottomLeft;
-    double bottomRight;
-} Matrix22;
-
-typedef struct {
     double value;
     double imaginaryPart;
     UnitType unit;
     ErrorType error;
 } NumberValue;
+
+#import <Foundation/Foundation.h>
+
+@protocol MathExpressionProtocol <NSObject>
+
+@property (nonatomic, readonly) NSSet *factors;
+@property (nonatomic, readonly) NSString *display;
+- (id <MathExpressionProtocol>)reciprocal;
+- (id <MathExpressionProtocol>)copy;
+- (BOOL)isConstant;//varible not included
+- (id <MathExpressionProtocol>)factorOut:(id)factor;
+- (BOOL)isSquare;
+- (id <MathExpressionProtocol>)square;
+- (id <MathExpressionProtocol>)squareRoot;
+- (BOOL)isEqualTo:(id <MathExpressionProtocol>)expression;
+- (id <MathExpressionProtocol>)copy;
+- (id <MathExpressionProtocol>)negative;
+- (id <MathExpressionProtocol>)simplified;
+- (NumberValue)numberValue;
+
+@end
+
+@interface NSNumber (ExpressionNumber) <MathExpressionProtocol>
+
+@property (nonatomic) BOOL imaginary;
++ (NSNumber *)imaginaryNumberWithDouble:(double)value;
++ (NSNumber *)one;
++ (NSNumber *)zero;
++ (NSNumber *)i;
++ (NSNumber *)negativeOne;
+
+@end
+
+#define NIL_VALUE 12374218.75
+
+typedef struct {
+    double topLeft;
+    double topRight;
+    double bottomLeft;
+    double bottomRight;
+} Matrix22;
 
 static NumberValue value(double value) {
     NumberValue number;

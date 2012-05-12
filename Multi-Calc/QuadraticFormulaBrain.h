@@ -8,6 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import "ProgramBrain.h"
+#import "Expression.h"
 
 @interface QuadraticFormulaBrain : ProgramBrain
 
@@ -18,5 +19,7 @@
 @property NumberValue x2;
 @property NumberValue h;
 @property NumberValue k;
+@property (nonatomic, strong) Expression *expressionX1;
+@property (nonatomic, strong) Expression *expressionX2;
 
 @end

@@ -8,9 +8,88 @@
 
 #import "NSNumber+ExpressionNumber.h"
 #import <objc/runtime.h>
-
+#import "NSString+MathematicAnalyzation.m"
+#import "Expression.h"
 
 @implementation NSNumber (ExpressionNumber)
+
++ (NSNumber *)one {
+    return [NSNumber numberWithDouble:1];
+}
+
++ (NSNumber *)zero {
+    return [NSNumber numberWithDouble:0];
+}
+
++ (NSNumber *)i {
+    return [NSNumber imaginaryNumberWithDouble:1];
+}
+
++ (NSNumber *)negativeOne {
+    return [NSNumber numberWithDouble:-1];
+}
+
+- (id <MathExpressionProtocol>)simplified {
+    return [self copy];
+}
+
+- (id <MathExpressionProtocol>)negative {
+    NSNumber *negative = [NSNumber numberWithDouble:-1*[self doubleValue]];
+    negative.imaginary=self.imaginary;
+    return negative;
+}
+
+- (id <MathExpressionProtocol>)squareRoot {
+    double value = [self doubleValue];
+    NSNumber *number = [NSNumber numberWithDouble:sqrt(value)];
+    if (self.imaginary) {
+        double realValue = value*sqrt(2)/2;
+        double imaginaryValue = realValue;
+        NSNumber *realNumber = [NSNumber numberWithDouble:realValue];
+        NSNumber *imaginaryNumber = [NSNumber numberWithDouble:imaginaryValue];
+        Expression *expression = [[Expression alloc] init];
+        expression.operation=OperationAdd;
+        expression.operands=[NSArray arrayWithObjects:realNumber, imaginaryNumber, nil];
+        return expression;
+    }
+    return number;
+}
+
+- (id <MathExpressionProtocol>)square {
+    NSNumber *squared = [NSNumber numberWithDouble:[self doubleValue]*[self doubleValue]];
+    return squared;
+}
+
+- (BOOL)isSquare {
+    double value = [self doubleValue];
+    return floor(sqrt(value))==sqrt(value)&&!self.imaginary;
+}
+
+- (BOOL)isConstant {
+    return YES;
+}
+
+- (NSNumber *)factorOut:(NSNumber *)factor {
+    double value = [self doubleValue]/[factor doubleValue];
+    if (factor.imaginary) {
+        value*=-1;
+    }
+    NSNumber *factoredOut = [NSNumber numberWithDouble:value];
+    factoredOut.imaginary=self.imaginary;
+    return factoredOut;
+}
+
+- (NSNumber *)copy {
+    NSNumber *copy = [NSNumber numberWithDouble:[self doubleValue]];
+    copy.imaginary=self.imaginary;
+    return copy;
+}
+
+- (id <MathExpressionProtocol>)reciprocal {
+    NSNumber *reciprocal = [NSNumber numberWithDouble:1/[self doubleValue]];
+    reciprocal.imaginary=self.imaginary;
+    return reciprocal;
+}
 
 - (NumberValue)numberValue {
     NumberValue numberValue = value([self doubleValue]);
@@ -27,27 +106,46 @@
     return real;
 }
 
-+ (NSSet *)factorsOfDouble:(double)number {
++ (NSSet *)factorsOfDouble:(double)number {//not including 1
     NSMutableSet *factorSet = [NSMutableSet set];
-    for (int possibleFactor=1; possibleFactor<=number; possibleFactor++) {
-        if (!number%possibleFactor) {//is factor because no remainder
-            int factor = possibleFactor;
-            NSNumber *expressionNumber = [NSNumber numberWithDouble:factor];
-            int negativeFactor = -1*factor;
-            NSNumber *negativeNumber = [NSNumber numberWithDouble:negativeFactor];
-            [factorSet addObject:expressionNumber];
-            [factorSet addObject:negativeNumber];
+    if (number==1) {
+        return [NSSet set];
+    }
+    if (floor(number)==number) {
+        int positiveNumber = number;
+        if (positiveNumber<0) {
+            positiveNumber*=-1;
+        }
+        for (int possibleFactor=2; possibleFactor<=positiveNumber; possibleFactor++) {
+            int remainder = (int)positiveNumber%possibleFactor;
+            if (!remainder) {//is factor because no remainder
+                int factor = possibleFactor;
+                NSNumber *expressionNumber = [NSNumber numberWithDouble:factor];
+                [factorSet addObject:expressionNumber];
+            }
         }
     }
-    [factorSet addObject:[NSNumber numberWithDouble:number]];
-    [factorSet addObject:[NSNumber numberWithDouble:1]];
-    [factorSet addObject:[NSNumber imaginaryNumberWithDouble:1]];
+    if (number<0) {
+        number*=-1;
+        [factorSet addObject:[NSNumber numberWithDouble:-1]];//factor out negative
+    }
+    [factorSet addObject:[NSNumber numberWithDouble:number]];//in case not int
     
     return [factorSet copy];
 }
 
+- (BOOL)isEqualTo:(id<MathExpressionProtocol>)expression {
+    if ([expression isKindOfClass:[self class]]) {
+        NSNumber *number= (NSNumber *)expression;
+        return ([number doubleValue]==[self doubleValue]&&number.imaginary==self.imaginary);
+    }
+    return NO;
+}
+
 - (NSSet *)factors {
-    return [self.class factorsOfDouble:[self doubleValue]];
+    NSSet *factors = [self.class factorsOfDouble:[self doubleValue]];
+    if (self.imaginary) factors=[factors setByAddingObject:[NSNumber imaginaryNumberWithDouble:1]];// to factor out i
+    return factors;
 }
 
 - (NSString *)display {

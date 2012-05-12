@@ -18,6 +18,8 @@
 
 #define STORE @"→"
 
+#import "NSNumber+ExpressionNumber.h"
+
 @interface NSString (MathematicAnalyzation)
 
 + (NSString *)displayOfDouble:(double)doubleNumber;

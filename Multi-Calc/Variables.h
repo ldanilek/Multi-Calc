@@ -8,6 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import "MultiCalcProtocol.h"
+#import "NSNumber+ExpressionNumber.h"
 
 @interface Variables : NSObject
 

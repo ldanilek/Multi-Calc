@@ -20,5 +20,6 @@
 - (NSSet *)set;
 - (NSArray *)mixUp;
 - (void)performOnObjects:(void(^)(id))action;
+- (BOOL)allObjectsConformToProtocol:(Protocol *)protocol;
 
 @end

@@ -8,6 +8,8 @@
 
 #import <SenTestingKit/SenTestingKit.h>
 
+#import "Expression.h"
+
 @interface MathTests : SenTestCase
 
 @end

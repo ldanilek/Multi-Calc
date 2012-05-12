@@ -7,14 +7,59 @@
 //
 
 #import "MathTests.h"
+#import "Equation.h"
 #import "Setting.h"
 #import "NSString+MathematicAnalyzation.h"
 #import "MonomialRootsBrain.h"
 #import "NSString+FuntionAnalyzation.h"
-
+#import "Expression.h"
 #import "CosinesBrain.h"
+#import "NSSet+Expression.h"
 
 @implementation MathTests
+
+- (void)testExpressionFactors {
+    Expression *testAdditionExpression = [[Expression alloc] init];
+    testAdditionExpression.operation=OperationAdd;
+    testAdditionExpression.operands=[NSArray arrayWithObjects:[NSNumber numberWithDouble:15], [NSNumber numberWithDouble:25], nil];
+    NSNumber *factor = [NSNumber numberWithDouble:5];
+    Expression *factorFromAddition = [testAdditionExpression factorOut:factor];
+    Expression *whatFactoredShouldBe=[[Expression alloc] init];
+    whatFactoredShouldBe.operation=OperationAdd;
+    whatFactoredShouldBe.operands=[NSArray arrayWithObjects:[NSNumber numberWithDouble:3], [NSNumber numberWithDouble:5], nil];
+    STAssertTrue([whatFactoredShouldBe isEqualTo:factorFromAddition],@"Factor out of addition");
+    STAssertTrue([testAdditionExpression.factors containsExpression:factor], @"Test Addition factoring");
+    testAdditionExpression.operation=OperationMultiply;
+    STAssertTrue([testAdditionExpression.factors containsExpression:[NSNumber numberWithDouble:25]],@"Test Multiplication factoring");
+    Expression *factoredOut5 = [testAdditionExpression factorOut:[NSNumber numberWithDouble:5]];
+    NSLog(@"Factored a five to get %@", factoredOut5.display);
+    whatFactoredShouldBe=[[Expression alloc] init];
+    whatFactoredShouldBe.operands=[NSArray arrayWithObjects:[NSNumber numberWithDouble:3], [NSNumber numberWithDouble:25], nil];
+    whatFactoredShouldBe.operation=OperationMultiply;
+    STAssertTrue([whatFactoredShouldBe isEqualTo:factoredOut5],@"Test factoring");
+    Expression *divisionCancel = [[Expression expressionForString:@"2*(3.4/6)"] simplified];
+    NSLog(@"2*(3.4/2)=%@", divisionCancel);
+    STAssertEqualsWithAccuracy([divisionCancel numberValue].value, 3.4/3, .0001,@"Division cancels");
+    divisionCancel=[[Expression expressionForString:@"(-36)/(-8)"] simplified];
+    NSLog(@"(-36)/(-8)=%@", divisionCancel);
+    Expression *testDivisionCancel = [Expression expressionType:OperationDivide operands:[NSArray arrayWithObjects:[NSNumber numberWithDouble:9], [NSNumber numberWithDouble:2], nil]];
+    STAssertTrue([testDivisionCancel isEqualTo:divisionCancel],@"Multiple factors division cancel");
+}
+
+- (void)testExpressionAnalyzeFromString {
+    Expression *additionExpression = [Expression expressionForString:@"5+3+2"];
+    NSArray *additionSet = [NSArray arrayWithObjects:[NSNumber numberWithDouble:5], [NSNumber numberWithDouble:3], [NSNumber numberWithDouble:2], nil];
+    STAssertEqualObjects(additionExpression.operands, additionSet, @"check operands");
+    Expression *subtractExpression = [Expression expressionForString:@"5-3-2"];
+    STAssertEqualObjects(subtractExpression.operands, additionSet, @"check subtract operands");
+    Expression *parenthesisExpression = [Expression expressionForString:@"4+2+(5-3-2)+4"];
+    NSLog(@"Expression:%@", parenthesisExpression);
+    NSArray *additionWithPlus = [NSArray arrayWithObjects:[NSNumber numberWithDouble:4], [NSNumber numberWithDouble:2], subtractExpression, [NSNumber numberWithDouble:4], nil];
+    Expression *additionWithPlusExpession=[[Expression alloc] init];
+    additionWithPlusExpession.operands=additionWithPlus;
+    additionWithPlusExpession.operation=OperationAdd;
+    STAssertTrue([additionWithPlusExpession isEqualTo:parenthesisExpression],@"Parenthesis, nested expressions");
+}
 
 - (void)setSettingBack:(Setting *)setting {
     [Setting setSetting:setting];
@@ -226,12 +271,12 @@
     cosineBrain.inputs = [[NSMutableArray alloc] initWithObjects:@"7", @"9", @"8", @"", @"", @"", nil];
     [self temporarilySetSetting:@"Radians" toValue:0];
     [cosineBrain compute];
-    NSArray *sss = [NSArray arrayWithObjects:@"7", @"9", @"8", @"48.1897°", @"73.3985°", @"58.4119°", @"26.8328", nil];
+    NSArray *sss = [NSArray arrayWithObjects:@"7", @"9", @"8", @"48.1897°", @"73.3985°", @"58.4119°", @"26.8328157299", nil];
     STAssertEqualObjects(sss, cosineBrain.outputs,@"SSS");
     cosineBrain.inputs = [[NSMutableArray alloc] initWithObjects:@"5", @"6", @"", @"", @"", @"25.4", nil];
     [self temporarilySetSetting:@"Radians" toValue:0];
     [cosineBrain compute];
-    NSArray *sas = [NSArray arrayWithObjects:@"5", @"6", @"2.60766", @"55.3311°", @"99.2689°", @"25.4°", @"6.43403", nil];
+    NSArray *sas = [NSArray arrayWithObjects:@"5", @"6", @"2.6076584186", @"55.3311°", @"99.2689°", @"25.4°", @"6.434027001", nil];
     STAssertEqualObjects(sas, cosineBrain.outputs,@"ASA");
 }
 
