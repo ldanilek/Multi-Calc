@@ -100,6 +100,9 @@
 		9B70364B14CFE0FE000D5F41 /* TimeConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363D14CFE0FD000D5F41 /* TimeConvert.m */; };
 		9B70364C14CFE0FE000D5F41 /* VariablesTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363F14CFE0FD000D5F41 /* VariablesTableViewController.m */; };
 		9B70364D14CFE0FE000D5F41 /* WeightConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70364114CFE0FE000D5F41 /* WeightConvert.m */; };
+		9B89CDDE1561ECA900447497 /* NumberValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B89CDDD1561ECA900447497 /* NumberValue.m */; };
+		9B9B2CF7156C2765005265BC /* NSDecimalNumber+AdvancedMath.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B9B2CF6156C2765005265BC /* NSDecimalNumber+AdvancedMath.m */; };
+		9B9B2CFB156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B9B2CFA156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m */; };
 		9BA026E014E797570009E17C /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA026DF14E797570009E17C /* Default.png */; };
 		9BA026ED14E799840009E17C /* Default-Portrait~ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA026EC14E799840009E17C /* Default-Portrait~ipad.png */; };
 		9BA026EF14E79F470009E17C /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA026EE14E79F470009E17C /* Default@2x.png */; };
@@ -321,6 +324,12 @@
 		9B70363F14CFE0FD000D5F41 /* VariablesTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VariablesTableViewController.m; sourceTree = "<group>"; };
 		9B70364014CFE0FE000D5F41 /* WeightConvert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WeightConvert.h; sourceTree = "<group>"; };
 		9B70364114CFE0FE000D5F41 /* WeightConvert.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WeightConvert.m; sourceTree = "<group>"; };
+		9B89CDDC1561ECA900447497 /* NumberValue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NumberValue.h; sourceTree = "<group>"; };
+		9B89CDDD1561ECA900447497 /* NumberValue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NumberValue.m; sourceTree = "<group>"; };
+		9B9B2CF5156C2765005265BC /* NSDecimalNumber+AdvancedMath.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSDecimalNumber+AdvancedMath.h"; sourceTree = "<group>"; };
+		9B9B2CF6156C2765005265BC /* NSDecimalNumber+AdvancedMath.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSDecimalNumber+AdvancedMath.m"; sourceTree = "<group>"; };
+		9B9B2CF9156C46A4005265BC /* NSNumberFormatter+DecimalNumber.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSNumberFormatter+DecimalNumber.h"; sourceTree = "<group>"; };
+		9B9B2CFA156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSNumberFormatter+DecimalNumber.m"; sourceTree = "<group>"; };
 		9BA026DF14E797570009E17C /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = "<group>"; };
 		9BA026EC14E799840009E17C /* Default-Portrait~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-Portrait~ipad.png"; sourceTree = "<group>"; };
 		9BA026EE14E79F470009E17C /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x.png"; sourceTree = "<group>"; };
@@ -695,8 +704,14 @@
 				9B639C7B155DA3880001F45C /* NSSet+Expression.m */,
 				9B639C71155C8C4B0001F45C /* Expression.h */,
 				9B639C72155C8C4B0001F45C /* Expression.m */,
+				9B89CDDC1561ECA900447497 /* NumberValue.h */,
+				9B89CDDD1561ECA900447497 /* NumberValue.m */,
 				9B639C77155C96C50001F45C /* NSNumber+ExpressionNumber.h */,
 				9B639C78155C96C50001F45C /* NSNumber+ExpressionNumber.m */,
+				9B9B2CF5156C2765005265BC /* NSDecimalNumber+AdvancedMath.h */,
+				9B9B2CF6156C2765005265BC /* NSDecimalNumber+AdvancedMath.m */,
+				9B9B2CF9156C46A4005265BC /* NSNumberFormatter+DecimalNumber.h */,
+				9B9B2CFA156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m */,
 				9BA6B2BE14E20E50005C7B2F /* Todo.html */,
 				9B238C6B1554A00B00AFDB8D /* Categories */,
 				9BA66E6614DF332A00FF8122 /* Reference */,
@@ -1044,6 +1059,9 @@
 				9B639C73155C8C4B0001F45C /* Expression.m in Sources */,
 				9B639C79155C96C50001F45C /* NSNumber+ExpressionNumber.m in Sources */,
 				9B639C7C155DA3880001F45C /* NSSet+Expression.m in Sources */,
+				9B89CDDE1561ECA900447497 /* NumberValue.m in Sources */,
+				9B9B2CF7156C2765005265BC /* NSDecimalNumber+AdvancedMath.m in Sources */,
+				9B9B2CFB156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

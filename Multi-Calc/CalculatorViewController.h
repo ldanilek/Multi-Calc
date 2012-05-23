@@ -18,6 +18,7 @@
 
 @interface CalculatorViewController : UIViewController <UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate, UITextViewDelegate>
 - (IBAction)backToMenu:(id)sender;
+@property BOOL onScreen;
 
 - (IBAction)longTapOnExpression:(UIGestureRecognizer *)sender;
 

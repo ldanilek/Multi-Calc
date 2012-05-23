@@ -35,60 +35,44 @@
 {
     self.equationsForGraphing=nil;
     self.points=[[NSMutableArray alloc] initWithCapacity:self.possiblePoints];
-    for (int n=0; n<self.inputs.count; n++) {
-        NSString *input = [self.inputs objectAtIndex:n];
-        if (input.length) [self.points addObject:input];
+    for (NSString *input in self.inputs) {
+        if (input.length) {
+            [self.points addObject:input];
+        }
     }
-    perimeter=value(0);
-    area=value(0);
+    perimeter=[NumberValue value:0];
+    area=[NumberValue value:0];
     //add programming stuff
-    double (^determinant)(Matrix22) = ^(Matrix22 matrix) {
-        return (matrix.topLeft*matrix.bottomRight-matrix.topRight*matrix.bottomLeft);
-    };
-    Matrix22(^matrixFromPoints)(Cartesian, Cartesian) = ^(Cartesian first, Cartesian second) {
-        Matrix22 matrix;
-        matrix.topLeft=first.x;
-        matrix.topRight=first.y;
-        matrix.bottomLeft=second.x;
-        matrix.bottomRight=second.y;
+    
+    NumberMatrix *(^matrixFromPoints)(NumberCoordinate *, NumberCoordinate *) = ^(NumberCoordinate * first, NumberCoordinate * second) {
+        NumberMatrix * matrix = [[NumberMatrix alloc] initWithColumns:2 rows:2];
+        matrix.topLeft=first.x.value;
+        matrix.topRight=first.y.value;
+        matrix.bottomLeft=second.x.value;
+        matrix.bottomRight=second.y.value;
         return matrix;
-    };
-    double (^square)(double) = ^(double tosquare) {
-        return tosquare*tosquare;
-    };
-    double (^distance)(Cartesian, Cartesian) = ^(Cartesian first, Cartesian second) {
-        double xdifference = first.x-second.x;
-        double ydifference = first.y-second.y;
-        double undersqrt = square(xdifference)+square(ydifference);
-        return sqrt(undersqrt);
-    };
-    Cartesian(^pointFromThreeD)(ThreeD) = ^(ThreeD point) {
-        Cartesian cartesian;
-        cartesian.x=point.x.value;
-        cartesian.y=point.y.value;
-        return cartesian;
     };
     
     for (int n=0; n<self.points.count; n++) {
-        Cartesian firstPoint = pointFromThreeD([[self.points objectAtIndex:n] analyzePoint]);
-        Cartesian secondPoint;
+        NumberCoordinate * firstPoint = [[self.points objectAtIndex:n] analyzePoint];
+        NumberCoordinate * secondPoint;
         if (n==self.points.count-1) {
-            secondPoint=pointFromThreeD([[self.points objectAtIndex:0] analyzePoint]);
+            secondPoint=[[self.points objectAtIndex:0] analyzePoint];
         } else {
-            secondPoint=pointFromThreeD([[self.points objectAtIndex:n+1] analyzePoint]);
+            secondPoint=[[self.points objectAtIndex:n+1] analyzePoint];
         }
         Equation *equationBetweenFirstAndSecond = [Equation lineFromPointA:firstPoint toPointB:secondPoint];
         equationBetweenFirstAndSecond.color=[UIColor orangeColor];
         [self.equationsForGraphing addObject:equationBetweenFirstAndSecond];
-        perimeter.value+= distance(firstPoint, secondPoint);
-        area.value+=determinant(matrixFromPoints(firstPoint, secondPoint));
+        perimeter.value+= [firstPoint distanceToPoint:secondPoint].value;
+        area.value+=[matrixFromPoints(firstPoint, secondPoint) determinant].value;
     }
-    area=Divide(area, value(2));
+    area=[area divideBy:[NumberValue value:2]];
     if (area.value<0) {
-        area=Multiply(value(-1), area);
+        area=[[NumberValue value:-1] multiplyBy:area];
     }
     
-    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:area], [NSString displayOfValue:perimeter], nil];
+    self.outputs=[NSArray arrayWithObjects:[area display], [perimeter display], nil];
 }
 
 @synthesize inputTitles=_inputTitles;

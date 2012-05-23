@@ -11,8 +11,8 @@
 
 @interface DistanceBrain : ProgramBrain
 
-@property ThreeD point1;
-@property ThreeD point2;
-@property NumberValue d;
+@property NumberCoordinate *point1;
+@property NumberCoordinate *point2;
+@property NumberValue *d;
 
 @end

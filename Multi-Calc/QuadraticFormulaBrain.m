@@ -51,29 +51,29 @@
     self.a = [[self.inputs objectAtIndex:0] analyzeExpression];
     self.b = [[self.inputs objectAtIndex:1] analyzeExpression];
     self.c = [[self.inputs objectAtIndex:2] analyzeExpression];
-    if ((!GoodValue(a))||(!GoodValue(b))||(!GoodValue(c))) {
+    if ((![a goodNumber])||(![b goodNumber])||(![c goodNumber])) {
         self.outputs=[NSArray arrayWithObjects:@"Invalid", @"Inputs", @"Check", @"Again", @"Retry", nil];
         return;
     }
-    NumberValue(^square)(NumberValue) = ^(NumberValue toSquare) {
-        return Multiply(toSquare, toSquare);
+    NumberValue *(^square)(NumberValue *) = ^(NumberValue *toSquare) {
+        return [toSquare multiplyBy:toSquare];
     };
-    NumberValue underSQRT = value(0);
+    NumberValue *underSQRT = [NumberValue value:0];
     if (a.value) {
-        underSQRT = Subtract(square(b),Multiply(Multiply(value(4),a),c));
-        NumberValue discriminant = SquareRoot(underSQRT);
-        NumberValue negativeB = Multiply(value(-1),b);
-        NumberValue twoA = Multiply(value(2),a);
-        self.x1 = Divide(Add(negativeB,discriminant),twoA);
-        self.x2 = Divide(Subtract(negativeB,discriminant),twoA);
-        self.h = Divide(negativeB,twoA);
-        self.k = Add(Add(Multiply(a,square(h)),Multiply(b,h)),c);
+        underSQRT = [square(b) subtract:[[[NumberValue value:4] multiplyBy:a] multiplyBy:c]];
+        NumberValue *discriminant = [underSQRT squareRoot];
+        NumberValue *negativeB = [[NumberValue value:-1] multiplyBy:b];
+        NumberValue *twoA = [[NumberValue value:2] multiplyBy:a];
+        self.x1 = [[negativeB add:discriminant] divideBy:twoA];
+        self.x2 = [[negativeB subtract:discriminant] divideBy:twoA];
+        self.h = [negativeB divideBy:twoA];
+        self.k = [[[a multiplyBy:square(h)] add:[b multiplyBy:h]] add:c];
     } else {
         //bx+c=0
-        self.x1 = Multiply(value(-1),Divide(c,b));
-        self.x1 = Multiply(value(-1),Divide(c,b));
+        self.x1 = [[NumberValue value:-1] multiplyBy:[c divideBy:b]];
+        self.x2 = [[NumberValue value:-1] multiplyBy:[c divideBy:b]];
         self.k=c;
-        self.h=value(0);
+        self.h=[NumberValue value:0];
     }
     Expression *x1Expression = [[Expression expressionForString:[NSString stringWithFormat:@"(%g+sqrt(%g^2-4*%g*%g))/(2*%g)", -1*self.b.value, self.b.value, self.a.value, self.c.value, self.a.value]] simplified];
     Expression *x2Expression = [[Expression expressionForString:[NSString stringWithFormat:@"(%g-sqrt(%g^2-4*%g*%g))/(2*%g)", -1*self.b.value, self.b.value, self.a.value, self.c.value, self.a.value]] simplified];
@@ -82,7 +82,7 @@
     self.expressionX1=x1Expression;
     self.expressionX2=x2Expression;
     
-    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.x1], [NSString displayOfValue:self.x2], [NSString stringWithFormat:@"(%@, %@)", [NSString displayOfValue:self.h], [NSString displayOfValue:self.k]], [NSString displayOfValue:underSQRT], nil];
+    self.outputs=[NSArray arrayWithObjects:[self.x1 display], [self.x2 display], [NSString stringWithFormat:@"(%@, %@)", [self.h display], [self.k display]], [underSQRT display], nil];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;

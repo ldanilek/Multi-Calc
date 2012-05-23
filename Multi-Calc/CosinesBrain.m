@@ -10,6 +10,16 @@
 #import "Equation.h"
 #import "NSArray+Convenience.h"
 
+typedef struct {
+    double x;
+    double y;
+}Cartesian;
+
+typedef struct {
+    double r;
+    double theta;
+}Polar;
+
 @implementation CosinesBrain
 
 - (Cartesian)vertexA {
@@ -50,9 +60,12 @@
 }
 
 - (NSArray *)equationsForGraphing {
-    Equation *lineA = [Equation lineFromPointA:[self vertexC] toPointB:[self vertexB]];
-    Equation *lineB = [Equation lineFromPointA:[self vertexA] toPointB:[self vertexC]];
-    Equation *lineC = [Equation lineFromPointA:[self vertexA] toPointB:[self vertexB]];
+    NumberCoordinate *(^coordinateFromCartesian)(Cartesian) = ^(Cartesian point) {
+        return [[NumberCoordinate alloc] initWithX:[NumberValue value:point.x] y:[NumberValue value:point.y] z:[NumberValue error:BlankInput]];
+    };
+    Equation *lineA = [Equation lineFromPointA:coordinateFromCartesian([self vertexC]) toPointB:coordinateFromCartesian([self vertexB])];
+    Equation *lineB = [Equation lineFromPointA:coordinateFromCartesian([self vertexA]) toPointB:coordinateFromCartesian([self vertexC])];
+    Equation *lineC = [Equation lineFromPointA:coordinateFromCartesian([self vertexA]) toPointB:coordinateFromCartesian([self vertexB])];
     NSArray *lines = [NSArray arrayWithObjects:lineA, lineB, lineC, nil];
     [lines performOnObjects:^(Equation *line) {
         line.domainIncrement=.05;
@@ -190,16 +203,16 @@
     angleBnumber = [[self.inputs objectAtIndex:4] analyzeAngle];//output radians
     angleCnumber = [[self.inputs objectAtIndex:5] analyzeAngle];
     
-    if ((!GoodValue(anumber))||(!GoodValue(bnumber))||(!GoodValue(cnumber))||(!GoodValue(angleAnumber))||(!GoodValue(angleBnumber))||(!GoodValue(angleCnumber))) {
+    if ((![anumber goodNumber])||(![bnumber goodNumber])||(![cnumber goodNumber])||(![angleAnumber good])||(![angleBnumber good])||(![angleCnumber good])) {
         self.outputs=[NSArray arrayWithObjects:@"Bad", @"Input", @"", @"", @"", @"", @"", nil];
         return;
     }
     self.a=anumber.value;
     self.b=bnumber.value;
     self.c=cnumber.value;
-    self.angleA=angleAnumber.value;
-    self.angleB=angleBnumber.value;
-    self.angleC=angleCnumber.value;
+    self.angleA=angleAnumber.numberValue.value;
+    self.angleB=angleBnumber.numberValue.value;
+    self.angleC=angleCnumber.numberValue.value;
     
     while (angleA>M_PI) {
         angleA=2*M_PI-angleA;

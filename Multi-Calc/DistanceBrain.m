@@ -13,13 +13,7 @@
 @implementation DistanceBrain
 
 - (NSArray *)equationsForGraphing {
-    Cartesian(^cartesianFromThreeD)(ThreeD) = ^(ThreeD coord) {
-        Cartesian cartesian;
-        cartesian.x=coord.x.value;
-        cartesian.y=coord.y.value;
-        return cartesian;
-    };
-    Equation *equation = [Equation lineFromPointA:cartesianFromThreeD(self.point1) toPointB:cartesianFromThreeD(self.point2)];
+    Equation *equation = [Equation lineFromPointA:self.point1 toPointB:self.point2];
     equation.color=[UIColor brownColor];
     return [NSArray arrayWithObject:equation];
 }
@@ -48,30 +42,16 @@
 {
     self.point1 = [[self.inputs objectAtIndex:0] analyzePoint];
     self.point2 = [[self.inputs objectAtIndex:1] analyzePoint];
-    if ((!GoodCoordinate(self.point1))||(!GoodCoordinate(self.point2))) {
+    if ((![self.point1 good])||(![self.point2 good])) {
         self.outputs=[NSArray arrayWithObject:@"Bad Input"];
         return;
     }
     
-    NumberValue(^square)(NumberValue) = ^(NumberValue toSquare) {
-        return Multiply(toSquare, toSquare);
-    };
-    NumberValue(^average)(NumberValue, NumberValue) = ^(NumberValue first, NumberValue second) {
-        return Divide(Add(first,second),value(2));
-    };
+    self.d=[point1 distanceToPoint:point2];
     
-    NumberValue zChangeSquared = square(Subtract(point2.z,point1.z));
-    NumberValue xChangeSquared = square(Subtract(point2.x,point1.x));
-    NumberValue yChangeSquared = square(Subtract(point2.y,point1.y));
-    NumberValue distance = value(sqrt(Add(Add(xChangeSquared,yChangeSquared),zChangeSquared).value));
-    self.d=distance;
-    
-    NumberValue averageX=average(point1.x,point2.x);
-    NumberValue averageY=average(point1.y,point2.y);
-    NumberValue averageZ=average(point1.z,point2.z);
-    ThreeD midpoint = ThreeDCoordinate(averageX, averageY, averageZ);
-    NSString *midpointOfSegment=[NSString displayOfCoordinate:midpoint];
-    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.d], midpointOfSegment, nil];
+    NumberCoordinate * midpoint = [point1 midpointWithPoint:point2];
+    NSString *midpointOfSegment=[midpoint display];
+    self.outputs=[NSArray arrayWithObjects:[self.d display], midpointOfSegment, nil];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;

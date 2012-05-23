@@ -10,16 +10,16 @@
 #import "ProgramBrain.h"
 
 @interface PressureConvert : ProgramBrain {
-	NumberValue poundpersquareinch;
-	NumberValue poundpersquarefoot;
-	NumberValue atmosphere;
-	NumberValue bars;
-    NumberValue inchesOfMercury;
-    NumberValue centimetersOfMercury;
-    NumberValue kilogramspersquaremeter;
-    NumberValue pascals;
-    NumberValue milimetersOfMercury;
-    NumberValue kiloPascals;
+	NumberValue *poundpersquareinch;
+	NumberValue *poundpersquarefoot;
+	NumberValue *atmosphere;
+	NumberValue *bars;
+    NumberValue *inchesOfMercury;
+    NumberValue *centimetersOfMercury;
+    NumberValue *kilogramspersquaremeter;
+    NumberValue *pascals;
+    NumberValue *milimetersOfMercury;
+    NumberValue *kiloPascals;
 }
 @property (readonly, nonatomic) BOOL onlyOneInput;
 

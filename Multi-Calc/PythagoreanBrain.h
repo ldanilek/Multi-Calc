@@ -11,8 +11,8 @@
 
 @interface PythagoreanBrain : ProgramBrain
 
-@property NumberValue a;
-@property NumberValue b;
-@property NumberValue c;
+@property NumberValue *a;
+@property NumberValue *b;
+@property NumberValue *c;
 
 @end

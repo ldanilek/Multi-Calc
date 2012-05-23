@@ -131,8 +131,8 @@ numberOfRowsInComponent:(NSInteger)component {
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
     [textField resignFirstResponder];
-    NumberValue answer = [[textField.text pad] analyzeExpression];
-    NSString *answerString = [NSString displayOfValue:answer];
+    NumberValue *answer = [[textField.text pad] analyzeExpression];
+    NSString *answerString = [answer display];
     _answerLabel.text=answerString;
     return YES;
 }

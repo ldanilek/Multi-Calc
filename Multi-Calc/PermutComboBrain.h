@@ -11,10 +11,10 @@
 
 @interface PermutComboBrain : ProgramBrain 
 
-@property (nonatomic) NumberValue n;
-@property (nonatomic) NumberValue r;
-@property (nonatomic) NumberValue permutN;
-@property (nonatomic) NumberValue permutR;
+@property (nonatomic) NumberValue *n;
+@property (nonatomic) NumberValue *r;
+@property (nonatomic) NumberValue *permutN;
+@property (nonatomic) NumberValue *permutR;
 @property (nonatomic) int toFactorial;
 @property (nonatomic) unsigned long long factorialed;
 @property (nonatomic) unsigned long long comboAnswer;

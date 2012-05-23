@@ -10,6 +10,11 @@
 
 #import "Equation.h"
 
+typedef struct {
+    double x;
+    double y;
+} Cartesian;
+
 @implementation PythagoreanBrain
 
 - (BOOL)onlyOneInput {
@@ -48,11 +53,14 @@
 }
 
 - (NSArray *)equationsForGraphing {
-    Equation *aEquation = [Equation lineFromPointA:[self pointB] toPointB:[self pointC]];
+    NumberCoordinate *(^coordinateFromCartesian)(Cartesian) = ^(Cartesian point) {
+        return [[NumberCoordinate alloc] initWithX:[NumberValue value:point.x] y:[NumberValue value:point.y] z:[NumberValue error:BlankInput]];
+    };
+    Equation *aEquation = [Equation lineFromPointA:coordinateFromCartesian([self pointB]) toPointB:coordinateFromCartesian([self pointC])];
     aEquation.color=[UIColor blueColor];
-    Equation *bEquation = [Equation lineFromPointA:[self pointA] toPointB:[self pointC]];
+    Equation *bEquation = [Equation lineFromPointA:coordinateFromCartesian([self pointA]) toPointB:coordinateFromCartesian([self pointC])];
     bEquation.color=[UIColor blueColor];
-    Equation *cEquation = [Equation lineFromPointA:[self pointA] toPointB:[self pointB]];
+    Equation *cEquation = [Equation lineFromPointA:coordinateFromCartesian([self pointA]) toPointB:coordinateFromCartesian([self pointB])];
     cEquation.color=[UIColor blueColor];
     return [NSArray arrayWithObjects:aEquation, bEquation, cEquation, nil];
 }
@@ -72,20 +80,20 @@
     self.a = [[self.inputs objectAtIndex:0] analyzeExpression];
     self.b = [[self.inputs objectAtIndex:1] analyzeExpression];
     self.c = [[self.inputs objectAtIndex:2] analyzeExpression];
-    if ((!GoodValue(a))||(!GoodValue(b))||(!GoodValue(c))) {
+    if ((![a goodNumber])||(![b goodNumber])||(![c goodNumber])) {
         self.outputs=[NSArray arrayWithObjects:@"Bad", @"Input", @"Retry", nil];
         return;
     }
     if (!self.c.value){
-        self.c = value(sqrt(Add(Multiply(a, a), Multiply(b, b)).value));
+        self.c = [[[a multiplyBy:a] add:[b multiplyBy:b]] squareRoot];
     }
     if (!self.b.value){
-        self.b = value(sqrt(Subtract(Multiply(c,c),Multiply(a,a)).value));
+        self.b = [[[c multiplyBy:c] subtract:[a multiplyBy:a]] squareRoot];
     }
     if (!self.a.value){
-        self.a = value(sqrt(Subtract(Multiply(c,c),Multiply(b,b)).value));
+        self.a = [[[c multiplyBy:c] subtract:[b multiplyBy:b]] squareRoot];
     }
-    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.a], [NSString displayOfValue:self.b], [NSString displayOfValue:self.c], nil];
+    self.outputs=[NSArray arrayWithObjects:[self.a display], [self.b display], [self.c display], nil];
 }
 
 @synthesize inputTitles=_inputTitles;

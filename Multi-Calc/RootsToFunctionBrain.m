@@ -45,7 +45,7 @@
     self.x2 = [[self.inputs objectAtIndex:1] analyzeExpression].value;
     self.x3 = [[self.inputs objectAtIndex:2] analyzeExpression].value;
     self.x4 = [[self.inputs objectAtIndex:3] analyzeExpression].value;
-    ThreeD point = [[self.inputs objectAtIndex:4] analyzePoint];
+    NumberCoordinate * point = [[self.inputs objectAtIndex:4] analyzePoint];
     self.h = point.x.value;
     self.k = point.y.value;
     if ((x1==NIL_VALUE)||(x2==NIL_VALUE)||(x3==NIL_VALUE)||(x4==NIL_VALUE)||(h==NIL_VALUE)||(k==NIL_VALUE)) {

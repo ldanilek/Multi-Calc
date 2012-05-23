@@ -18,5 +18,6 @@
 - (IBAction)help:(id)sender;
 - (IBAction)backToMenu:(id)sender;
 @property (nonatomic, weak) UIPageControl *helpPageIdentifier;
+@property BOOL transitioning;
 
 @end

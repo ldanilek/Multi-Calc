@@ -13,19 +13,19 @@
 
 @implementation Equation
 
-+ (Equation *)lineThroughPointA:(Cartesian)a andPointB:(Cartesian)b {
-    double slope = (b.y-a.y)/(b.x-a.x);
-    double yIntercept = -1*slope*a.x + a.y; //y-y1=m(x-x1), y=-mx1 + y
++ (Equation *)lineThroughPointA:(NumberCoordinate *)a andPointB:(NumberCoordinate *)b {
+    double slope = (b.y.value-a.y.value)/(b.x.value-a.x.value);
+    double yIntercept = -1*slope*a.x.value + a.y.value; //y-y1=m(x-x1), y=-mx1 + y
     NSString *function = [NSString stringWithFormat:@"%gx+%g", slope, yIntercept];
     Equation *line = [[Equation alloc] initWithFunction:function variable:@"x"];
     return line;
 }
 
-+ (Equation *)lineFromPointA:(Cartesian)a toPointB:(Cartesian)b {
-    double changeInX = b.x-a.x;
-    double changeInY = b.y-a.y;
-    double initialX = a.x;
-    double initialY = a.y;
++ (Equation *)lineFromPointA:(NumberCoordinate *)a toPointB:(NumberCoordinate *)b {
+    double changeInX = b.x.value-a.x.value;
+    double changeInY = b.y.value-a.y.value;
+    double initialX = a.x.value;
+    double initialY = a.y.value;
     NSString *xFunction = [NSString stringWithFormat:@"%gt+%g", changeInX, initialX];
     NSString *yFunction = [NSString stringWithFormat:@"%gt+%g", changeInY, initialY];
     Equation *line = [[Equation alloc] initWithFunction:xFunction variable:@"t"];

@@ -17,6 +17,16 @@
 #define FUNCTIONTOTALKEY @"key for function total"
 #define NEXTFUNCTIONPROCESSKEY @"key for next process in function"
 
+typedef struct {
+    double x;
+    double y;
+} Cartesian;
+
+typedef struct {
+    double r;
+    double theta;
+} Polar;
+
 @interface CalculatorBrain : NSObject 
 
 - (void)replaceEquation:(Equation *)equation withEquation:(Equation *)equation;
@@ -31,8 +41,8 @@
 - (NSArray *)functionsForParametric:(Equation *)equation;
 - (Function)functionForEquation:(NSString *)equation variable:(NSString *)variable;
 - (Function)functionForEquation:(Equation *)equation;
-@property NumberValue operand;
-- (NumberValue)computeExpression:(NSString *)expression;
+@property NumberValue * operand;
+- (NumberValue *)computeExpression:(NSString *)expression;
 @property int nestedParenthesis;
 - (void)deleteCharacter:(NSString *)character;
 

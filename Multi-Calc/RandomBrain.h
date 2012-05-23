@@ -11,8 +11,8 @@
 
 @interface RandomBrain : ProgramBrain
 
-@property NumberValue max;
-@property NumberValue min;
-@property NumberValue x;
+@property NumberValue *max;
+@property NumberValue *min;
+@property NumberValue *x;
 
 @end

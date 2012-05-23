@@ -16,24 +16,19 @@
 @synthesize name=_name;
 
 - (void)onlyOneVector {
-    Vector(^emptyVector)() = ^ {
-        NumberValue x=value(NIL_VALUE);
-        x.error=BlankInput;
-        NumberValue y=value(NIL_VALUE);
-        y.error=BlankInput;
-        NumberValue z=value(NIL_VALUE);
-        z.error=BlankInput;
-        return VectorWithComponents(x, y, z);
+    NumberVector *(^emptyVector)() = ^ {
+        return [[NumberVector alloc] initWithX:[NumberValue error:BlankInput] y:[NumberValue error:BlankInput] z:[NumberValue error:BlankInput]];
     };
-    dot=value(NIL_VALUE);
-    angleBetween=value(NIL_VALUE);
+    dot=[NumberValue error:BlankInput];
+    angleBetween=[[NumberAngle alloc] init];
+    angleBetween.numberValue=[NumberValue error:BlankInput];
     cross=emptyVector();
 }
 
 - (void)computeFromAnswerVector {
-    directionAnswer=[self.class directionOfVector:answerVector];
-    magnitude=[self.class magnitudeOfVector:answerVector];
-    directionAnswer.error=NoError;
+    directionAnswer=[answerVector direction];
+    magnitude=[answerVector magnitude];
+    directionAnswer.numberValue.error=NoError;
     magnitude.error=NoError;
     [self onlyOneVector];
 }
@@ -46,14 +41,11 @@
     point2 = [[self.inputs objectAtIndex:3] analyzePoint];
     magnitude = [[self.inputs objectAtIndex:4] analyzeExpression];
     direction = [[self.inputs objectAtIndex:5] analyzeAngle];
-    direction.unit=Degree;
-    if ([Setting valueForSettingTitle:@"Radians"]) {
-        direction.unit=Radian;
-    }
-    BOOL from2Points=nonBlankGoodCoordinate(point1)&&nonBlankGoodCoordinate(point2);
-    BOOL fromMagAndDir = nonBlankGoodValue(magnitude)&&nonBlankGoodValue(direction);
-    BOOL fromVectors= nonBlankGoodVector(vector1)&&nonBlankGoodVector(vector2);
-    BOOL fromVector = nonBlankGoodVector(vector1)&&!fromVectors;
+    direction.radians=[Setting valueForSettingTitle:@"Radians"];
+    BOOL from2Points=[point1 goodAndNotBlank]&&[point2 goodAndNotBlank];
+    BOOL fromMagAndDir = [magnitude goodAndNotBlank]&&[direction goodAndNotBlank];
+    BOOL fromVectors= [vector1 goodAndNotBlank]&&[vector2 goodAndNotBlank];
+    BOOL fromVector = [vector1 goodAndNotBlank]&&!fromVectors;
 	if (!(fromVector||from2Points||fromMagAndDir||fromVectors)) {
         self.outputs=[NSArray arrayWithObjects:@"Bad", @"Points", @"Vectors", @"Or", @"Dimensions", @"Retry", nil];
         return;
@@ -61,29 +53,29 @@
     //add programming stuff
     if (from2Points) {//given both points
         //find vector from points
-        answerVector=VectorFromAToB(point1, point2);
+        answerVector=[point1 vectorToPoint:point2];
         [self computeFromAnswerVector];
     } else if (fromMagAndDir) {
         //sin(direction)=y/magnitude
-        NumberValue deltaY= Multiply(magnitude,value(sin(direction.value)));
+        NumberValue *deltaY= [magnitude multiplyBy:[direction sine]];
         //cos(direction)=y/magnitude
-        NumberValue deltaX= Multiply(magnitude, value(cos(direction.value)));
-        NumberValue deltaZ=value(0);
-        answerVector=VectorWithComponents(deltaX, deltaY, deltaZ);
+        NumberValue *deltaX= [magnitude multiplyBy:[direction cosine]];
+        NumberValue *deltaZ=[NumberValue value:0];
+        answerVector=[[NumberVector alloc] initWithX:deltaX y:deltaY z:deltaZ];
         [self computeFromAnswerVector];
     } else if (fromVectors) {
-        answerVector=[self.class sumOfVector1:vector1 andVector2:vector2];
+        answerVector=[vector1 sumWithVector:vector2];
         [self computeFromAnswerVector];
-        cross=CrossProduct(vector1, vector2);
-        dot = DotProduct(vector1, vector2);
-        angleBetween = [self.class angleBetweenVector1:vector1 andVector:vector2];
+        cross=[vector1 crossProduct:vector2];
+        dot = [vector1 dotProduct:vector2];
+        angleBetween = [vector1 angleWithVector:vector2];
     } else if (fromVector) {
         answerVector=vector1;
         [self computeFromAnswerVector];
     }
-    NSString *vectorString=[NSString displayOfVector:answerVector];
-    NSString *crossString=[NSString displayOfVector:cross];
-    self.outputs=[NSArray arrayWithObjects:vectorString, [NSString displayOfValue:directionAnswer], [NSString displayOfValue:magnitude], [NSString  displayOfValue:angleBetween], crossString, [NSString displayOfValue:dot], nil];
+    NSString *vectorString=[answerVector display];
+    NSString *crossString=[cross display];
+    self.outputs=[NSArray arrayWithObjects:vectorString, [directionAnswer display], [magnitude display], [angleBetween display], crossString, [dot display], nil];
     _formula=[NSString stringWithFormat:@"<p>Vector:%@</p><p>Cross Product:%@</p>", vectorString, crossString];
 }
 

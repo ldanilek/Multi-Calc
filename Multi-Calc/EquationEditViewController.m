@@ -414,7 +414,8 @@
         }
         self.changedEquation.functionString=[NSString stringWithFormat:@"%@%@%@",[self.leftImplicit preRenderForCalculation], self.implicitRelationship, [self.rightImplicit preRenderForCalculation]];
     } else {
-         self.changedEquation.functionString=[self.equationTextView.text preRenderForCalculation];
+        NSString *functionString = [[[self.equationTextView.text stringByReplacingOccurrencesOfString:THETA withString:@"`"] preRenderForCalculation] stringByReplacingOccurrencesOfString:@"`" withString:THETA];
+         self.changedEquation.functionString=functionString;
     }
     [self.delegate editEquationViewController:self changedEquation:self.equationToEdit toEquation:self.changedEquation];
 }

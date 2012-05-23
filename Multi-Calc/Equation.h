@@ -21,7 +21,7 @@ typedef enum {
 
 @interface Equation : NSObject
 
-+ (Equation *)lineFromPointA:(Cartesian)a toPointB:(Cartesian)b;//bounds to stop at these points
++ (Equation *)lineFromPointA:(NumberCoordinate *)a toPointB:(NumberCoordinate *)b;//bounds to stop at these points
 
 - (NSString *)functionDescription;
 + (NSString *)variableForType:(EquationType)type;

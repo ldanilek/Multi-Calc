@@ -10,8 +10,8 @@
 
 @interface RateBrain : ProgramBrain
 
-@property NumberValue distance;
-@property NumberValue rate;
-@property NumberValue time;
+@property NumberValue *distance;
+@property NumberValue *rate;
+@property NumberValue *time;
 
 @end

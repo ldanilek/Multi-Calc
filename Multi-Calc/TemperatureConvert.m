@@ -39,31 +39,32 @@
     self.kelvin = [[self.inputs objectAtIndex:2] analyzeExpression];
     rankine = [[self.inputs objectAtIndex:3] analyzeExpression];
     //add programming stuff
+    NumberValue *absoluteValue = [NumberValue value:ABSOLUTE_ZERO_CELSUIS];
     if (_fahrenheit.error!=BlankInput) {//if not blank
         _celsius.value=((_fahrenheit.value-32)/(1.8));
-        _kelvin=Add(_celsius,value(ABSOLUTE_ZERO_CELSUIS));
-        rankine=Multiply(_kelvin,value(1.8));
+        _kelvin=[_celsius add:absoluteValue];
+        rankine=[_kelvin multiplyBy:[NumberValue value:1.8]];
     } else if (_celsius.error!=BlankInput) {
         _fahrenheit.error=NoError;
         _fahrenheit.value=((_celsius.value*1.8)+32);
-        _kelvin=Add(_celsius,value(ABSOLUTE_ZERO_CELSUIS));
-        rankine=Multiply(_kelvin,value(1.8));
+        _kelvin=[_celsius add:absoluteValue];
+        rankine=[_kelvin multiplyBy:[NumberValue value:1.8]];
     } else if (_kelvin.error!=BlankInput) {
-        _celsius=Subtract(_kelvin,value(ABSOLUTE_ZERO_CELSUIS));
+        _celsius=[_kelvin subtract:absoluteValue];
         _fahrenheit.error=NoError;
         _fahrenheit.value=((_celsius.value*1.8)+32);
-        rankine=Multiply(_kelvin,value(1.8));
+        rankine=[_kelvin multiplyBy:[NumberValue value:1.8]];
     } else if (rankine.error!=BlankInput) {
-        _kelvin=Divide(rankine,value(1.8));
-        _celsius=Subtract(_kelvin,value(ABSOLUTE_ZERO_CELSUIS));
+        _kelvin=[rankine divideBy:[NumberValue value:1.8]];
+        _celsius=[_kelvin subtract:absoluteValue];
         _fahrenheit.error=NoError;
         _fahrenheit.value=((_celsius.value*1.8)+32);
     } else {
-        _kelvin=value(0);
-        _celsius=Subtract(_kelvin,value(ABSOLUTE_ZERO_CELSUIS));
+        _kelvin=[NumberValue value:0];
+        _celsius=[_kelvin subtract:absoluteValue];
         _fahrenheit.error=NoError;
         _fahrenheit.value=((_celsius.value*1.8)+32);
-        rankine=value(0);
+        rankine=[NumberValue value:0];
     }
     _celsius.error=NoError;
     _kelvin.error=NoError;
@@ -71,7 +72,7 @@
     if (_kelvin.value<0) {
         self.outputs=[NSArray arrayWithObjects:@"Negative", @"Density", @"Retry", @"Please", nil];
     }
-    self.inputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.fahrenheit], [NSString displayOfValue:self.celsius], [NSString displayOfValue:self.kelvin], [NSString displayOfValue:rankine], nil];
+    self.inputs=[NSArray arrayWithObjects:[self.fahrenheit display], [self.celsius display], [self.kelvin display], [rankine display], nil];
 }
 
 @synthesize onlyOneInput;

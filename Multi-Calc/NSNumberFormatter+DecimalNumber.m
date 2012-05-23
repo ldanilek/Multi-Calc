@@ -1,0 +1,28 @@
+//
+//  NSNumberFormatter+DecimalNumber.m
+//  Multi-Calc
+//
+//  Created by Lee Danilek on 5/22/12.
+//  Copyright (c) 2012 Ship Shape. All rights reserved.
+//
+
+#import "NSNumberFormatter+DecimalNumber.h"
+#import "NSString+ConvenienceString.h"
+#import "Setting.h"
+
+@implementation NSNumberFormatter (DecimalNumber)
+
+- (NSString *)stringFromDecimal:(NSDecimalNumber *)number {
+    NSString *descriptionUnrounded = [number descriptionWithLocale:[NSLocale systemLocale]];
+    NSString *descriptionRounded = [descriptionUnrounded roundDecimalPlaces:self.maximumFractionDigits];
+    return descriptionRounded;
+}
+
++ (NSNumberFormatter *)decimalNumberFormatter {
+    NSNumberFormatter *formatter = [[NSNumberFormatter alloc] init];
+    formatter.maximumFractionDigits=[Setting valueForSettingTitle:@"Decimal Place Value"];
+    formatter.generatesDecimalNumbers=YES;
+    return formatter;
+}
+
+@end

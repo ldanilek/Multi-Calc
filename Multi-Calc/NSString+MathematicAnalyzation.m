@@ -8,6 +8,8 @@
 
 #import "NSString+MathematicAnalyzation.h"
 #import "Variables.h"
+#import "Expression.h"
+#import "NSDecimalNumber+AdvancedMath.h"
 
 @implementation NSString (MathematicAnalyzation)
 
@@ -53,11 +55,9 @@
     NSString *preRendered = [self pad];
     preRendered=[preRendered replaceSymbols];
     for (NSString *variable in [Variables variables]) {
-        if (![THETA equals:variable]) {//don't want to replace theta
-            NSString *value = [[Variables variables] objectForKey:variable];
-            //replace varibles
-            preRendered=[preRendered replaceText:variable withValue:value];
-        }
+        NSString *value = [[Variables variable:variable] display];
+        //replace varibles
+        preRendered=[preRendered replaceText:variable withValue:value];
     }
     for (NSString *constant in [Variables constants]) {
         NSString *value = [[[Variables constants] objectForKey:constant] description];
@@ -113,30 +113,41 @@ static long long factorial(long long toFactorial) {
 #define PLUS @";;;;;"
 #define MINUS @":::::"
 
-- (NumberValue)error {
+- (NumberValue *)error {
     if ([self isEqualToString:DIVIDEBYZEROERROR]) {
-        return error(DivideByZero);
+        return [NumberValue error:DivideByZero];
     } else if ([self isEqualToString:BLANKINPUTERROR]) {
-        return error(BlankInput);
+        return [NumberValue error:BlankInput];
     } else if ([self isEqualToString:OVERFLOWERROR]) {
-        return error(Overflow);
+        return [NumberValue error:Overflow];
     } else if ([self isEqualToString:COMPLEXERROR]) {
-        return error(ComplexError);
+        return [NumberValue error:ComplexError];
     } else if ([self isEqualToString:DOMAINERROR]) {
-        return error(DomainError);
+        return [NumberValue error:DomainError];
     } else if ([self isEqualToString:INVALIDINPUT]) {
-        return error(InvalidInput);
+        return [NumberValue error:InvalidInput];
     } else {
-        return error(NoError);
+        return [NumberValue value:0];
     }
 }
 
-- (NumberValue)maybeAnalyzeExpression {//often called from other thread
+- (NumberValue *)maybeAnalyzeExpression {
+    NSLog(@"Analyze:%@", self);
+    Expression *expression = [Expression expressionForString:self];
+    NSLog(@"Expression:%@", expression);
+    Expression *simplified = [expression simplified];
+    NSLog(@"Simplified:%@", simplified);
+    NumberValue *answer = [simplified numberValue];
+    NSLog(@"Answer:%@", answer);
+    return answer;
+}
+/*
+- (NumberValue *)maybeAnalyzeExpression {//often called from other thread
     NSString *expression = [self deleteSubstring:@" "];
-    NumberValue analyzedInput = value([expression doubleValue]);
+    NumberValue *analyzedInput = [NumberValue value:[expression doubleValue]];
     NSLog(@"Analyzing %@", expression);
-    if ([expression isBad]) return error(InvalidInput);
-    if ([expression isGood]) return value(42);
+    if ([expression isBad]) return [NumberValue error:InvalidInput];
+    if ([expression isGood]) return [NumberValue value:(42)];
     if ([expression containsSwear]) {sleep(1); abort();}
     if ([expression containsDrug]) {
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
@@ -146,14 +157,14 @@ static long long factorial(long long toFactorial) {
                 abort();
             }];
         }];
-        return error(InvalidInput);
+        return [NumberValue error:(InvalidInput)];
     }
     if ([expression equals:@"rehab"]) {
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             [Variables setStarterVariables];
             [Setting resetAllSettings];
         }];
-        return value(42);
+        return [NumberValue value:(42)];
     }
     
     if (![expression hasPrefix:@"e"]) expression = [expression stringByReplacingOccurrencesOfString:@"e-" withString:@"e@%!"];
@@ -192,7 +203,7 @@ static long long factorial(long long toFactorial) {
     }
     
     if ([expression equals:@"e"]) {
-        return value([[constants objectForKey:@"e"] doubleValue]);
+        return [NumberValue value:[[constants objectForKey:@"e"] doubleValue]];
     }
     expression = [expression stringByReplacingOccurrencesOfString:@"√" withString:@"sqrt"];
     expression = [expression stringByReplacingOccurrencesOfString:@"×" withString:@"*"];
@@ -231,7 +242,7 @@ static long long factorial(long long toFactorial) {
             }
         }
         if (![expression isEqualToString:@""]) {//if something is in the string
-            analyzedInput = value([expression doubleValue]);
+            analyzedInput = [NumberValue value:([expression doubleValue])];
             
             //PEMDAS!
             if ([expression containsString:@"("]) {
@@ -267,8 +278,8 @@ static long long factorial(long long toFactorial) {
                 NSRange rangeOfParenthesis = NSMakeRange(startLocation, (endLocation-startLocation));
                 NSString *inParenthesis = [expression substringWithRange:rangeOfParenthesis];
                 
-                NumberValue numberInParenthesis=[inParenthesis analyzeExpression];
-                if (!GoodValue(numberInParenthesis)) return error(numberInParenthesis.error);
+                NumberValue *numberInParenthesis=[inParenthesis analyzeExpression];
+                if (![numberInParenthesis goodNumber]) return [NumberValue error:(numberInParenthesis.error)];
                 
                 BOOL specialBeginning = NO;
                 
@@ -279,19 +290,19 @@ static long long factorial(long long toFactorial) {
                     if ([beforeParenthesis4 isEqualToString:@"sqrt"]) {
                         specialBeginning=YES;
                         if (numberInParenthesis.imaginaryPart) {
-                            return error(ComplexError);
+                            return [NumberValue error:(ComplexError)];
                         }
-                        numberInParenthesis=SquareRoot(numberInParenthesis);
+                        numberInParenthesis=[numberInParenthesis squareRoot];
                     } else if ([beforeParenthesis4 isEqualToString:@"atan"]) {//input ratio output radian or degree, depending on setting
                         specialBeginning=YES;
                         if (numberInParenthesis.imaginaryPart) {
-                            return error(ComplexError);
+                            return [NumberValue error:(ComplexError)];
                         }
                         numberInParenthesis.value = atan(numberInParenthesis.value);//radians
                         BOOL inDegrees = ![Setting valueForSettingTitle:@"Radians"];
-                        numberInParenthesis.unit=Radian;
+                        //numberInParenthesis.unit=Radian;
                         if (inDegrees) {
-                            numberInParenthesis = Multiply(numberInParenthesis,value(180/M_PI));
+                            numberInParenthesis = [numberInParenthesis multiplyBy:[NumberValue value:180/M_PI]];
                             numberInParenthesis.unit=Degree;
                         }
                     } else if ([beforeParenthesis4 isEqualToString:@"acot"]) {
@@ -501,7 +512,7 @@ static long long factorial(long long toFactorial) {
                 expression = [expression deleteFirst:@"("];
                 expression = [expression deleteFirst:@")"];
                 
-            } else if ([expression containsString:@"+"]/* && ![ProgramBrain string:input containsString:@"e+"]*/) {
+            } else if ([expression containsString:@"+"] && ![ProgramBrain string:input containsString:@"e+"]) {
                 
                 NSArray *partsToAdd = [expression componentsSeparatedByString:@"+"];
                 NumberValue sum = value(0);
@@ -648,37 +659,45 @@ static long long factorial(long long toFactorial) {
     NSLog(@"Evaluated %g", analyzedInput);
     return analyzedInput;
 }
+*/
 
-- (NumberValue)analyzeExpression {
+- (NSDecimalNumber *)decimalNumberValue {
+    return [NSDecimalNumber decimalNumberWithString:self];
+}
+
+- (NumberValue *)analyzeExpression {
     if (!self.length) {
-        return error(BlankInput);
+        return [NumberValue error:BlankInput];
     }
     if ([self equals:DIVIDEBYZEROERROR]) {
-        return error(DivideByZero);
+        return [NumberValue error:(DivideByZero)];
     }
     if ([self equals:COMPLEXERROR]) {
-        return error(ComplexError);
+        return [NumberValue error:(ComplexError)];
     }
     if ([self equals:OVERFLOWERROR]) {
-        return error(Overflow);
+        return [NumberValue error:(Overflow)];
     }
     if ([self equals:BLANKINPUTERROR]) {
-        return error(BlankInput);
+        return [NumberValue error:(BlankInput)];
     }
     if ([self equals:DOMAINERROR]) {
-        return error(DomainError);
+        return [NumberValue error:(DomainError)];
     }
     if ([self equals:INVALIDINPUT]) {
-        return error(InvalidInput);
+        return [NumberValue error:(InvalidInput)];
     }
-    NumberValue analyzed;
+    NumberValue *analyzed=[[NumberValue alloc] init];
     NSString *toCutDown = [NSString stringWithString:self];
     if ([self hasPrefix:@"-"]) {
         toCutDown=[self deleteFirst:@"-"];
     }
     BOOL justNumber = [[[[[[[[[[[[toCutDown deleteSubstring:@"0"] deleteSubstring:@"1"] deleteSubstring:@"2"] deleteSubstring:@"3"] deleteSubstring:@"4"] deleteSubstring:@"5"] deleteSubstring:@"6"] deleteSubstring:@"7"] deleteSubstring:@"8"] deleteSubstring:@"9"] deleteSubstring:@"."] equals:@""];
     if (justNumber) {
-        return value([self doubleValue]);
+        NSDecimalNumber *number = [self decimalNumberValue];
+        NumberValue *value = [NumberValue value:0];
+        value.real=number;
+        return value;
     }
     if (![toCutDown equals:self]) {
         return [[@"@%!" stringByAppendingString:toCutDown] analyzeExpression];
@@ -688,9 +707,9 @@ static long long factorial(long long toFactorial) {
         NSString *first3Letters = [self substringToIndex:3];
         if ([first3Letters isEqual:@"@%!"] && noOperations) {
             NSString *positive = [self substringFromIndex:3];
-            if ([positive isEqualToString:@""]) return value(-1);
+            if ([positive isEqualToString:@""]) return [NumberValue value:-1];
             if ([positive hasSuffix:@"i"]) {
-                NumberValue number = value(0);
+                NumberValue *number = [NumberValue value:0];
                 double positiveImaginary = [positive doubleValue];
                 if (!positiveImaginary) {
                     positiveImaginary=1;
@@ -698,7 +717,7 @@ static long long factorial(long long toFactorial) {
                 number.imaginaryPart=-1*positiveImaginary;
                 return number;
             } else {
-                return value(-1*[positive doubleValue]);
+                return [NumberValue value:-1*[positive doubleValue]];
             }
         }
     }
@@ -715,21 +734,24 @@ static long long factorial(long long toFactorial) {
     return analyzed;
 }
 
-- (NumberValue)analyzeVariableSetter {
-    NSArray *array = [self componentsSeparatedByString:@"→"];
-    NumberValue variableValue = [[array objectAtIndex:0] analyzeExpression];
-    [Variables setVariable:[array lastObject] toValue:variableValue];
-    return variableValue;
+- (NumberValue *)analyzeVariableSetter {
+    if ([self containsString:@"→"]) {
+        NSArray *array = [self componentsSeparatedByString:@"→"];
+        NumberValue *variableValue = [[array objectAtIndex:0] analyzeExpression];
+        [Variables setVariable:[array lastObject] toValue:variableValue];
+        return variableValue;
+    }
+    return [self analyzeExpression];
 }
 
 #pragma mark Analyze Other Inputs
 
-- (ThreeD)analyzePoint {
+- (NumberCoordinate *)analyzePoint {
     if (!self.length) {
-        return ThreeDCoordinate(error(BlankInput), error(BlankInput), error(BlankInput));
+        return [NumberCoordinate blankCoordinate];
     }
     NSString *toAnalyze=[NSString stringWithString:self];
-    ThreeD point;
+    NumberCoordinate * point = [[NumberCoordinate alloc] init];
     if ([[toAnalyze firstCharacter] equals:@"("]) {
         toAnalyze = [toAnalyze deleteRange:NSMakeRange(0, 1)];
     }
@@ -741,42 +763,24 @@ static long long factorial(long long toFactorial) {
     if (partsInCoordinate>=1) {
         point.x = [[coordinateParts objectAtIndex:0] analyzeExpression];
     } else {
-        point.x=error(BlankInput);
+        point.x=[NumberValue error:BlankInput];
     }
     if (partsInCoordinate>=2) {
         point.y=[[coordinateParts objectAtIndex:1] analyzeExpression];
     } else {
-        point.y=error(BlankInput);
+        point.y=[NumberValue error:BlankInput];
     }
     if (partsInCoordinate>=3) {
         point.z=[[coordinateParts objectAtIndex:2] analyzeExpression];
     } else {
-        point.z=error(BlankInput);
+        point.z=[NumberValue error:BlankInput];
     }
     return point;
 }
 
-+ (NSString *)displayOfCoordinate:(ThreeD)coordinate {
-    if (nonBlankGoodCoordinate(coordinate)) {
-        if (nonBlankGoodValue(coordinate.z)) {
-            return [NSString stringWithFormat:@"(%@, %@, %@)", [NSString displayOfValue:coordinate.x], [NSString displayOfValue:coordinate.y], [NSString displayOfValue:coordinate.z]];
-        } else {
-            return [NSString stringWithFormat:@"(%@, %@)", [NSString displayOfValue:coordinate.x], [NSString displayOfValue:coordinate.y]];
-        }
-    } else {
-        return @"";
-    }
-}
-
-- (Vector)analyzeVector {
-    Vector(^emptyVector)() = ^ {
-        NumberValue x=value(NIL_VALUE);
-        x.error=BlankInput;
-        NumberValue y=value(NIL_VALUE);
-        y.error=BlankInput;
-        NumberValue z=value(NIL_VALUE);
-        z.error=BlankInput;
-        return VectorWithComponents(x, y, z);
+- (NumberVector *)analyzeVector {
+    NumberVector *(^emptyVector)() = ^ {
+        return [NumberVector blankVector];
     };
     if (!self.length) {
         return emptyVector();
@@ -784,24 +788,25 @@ static long long factorial(long long toFactorial) {
     NSString *vectorString= [NSString stringWithString:self];
     vectorString=[vectorString deleteSubstring:@"<"];
     vectorString=[vectorString deleteSubstring:@">"];
-    ThreeD pointFromVectorString=[vectorString analyzePoint];
-    return VectorWithComponents(pointFromVectorString.x, pointFromVectorString.y, pointFromVectorString.z);
+    NumberCoordinate *pointFromVectorString=[vectorString analyzePoint];
+    return [[NumberVector alloc] initWithX:pointFromVectorString.x y:pointFromVectorString.y z:pointFromVectorString.z];
 }
 
-- (NumberValue)analyzeAngle {
+- (NumberAngle *)analyzeAngle {
     if (!self.length) {
-        return error(BlankInput);
+        return [NumberAngle error:BlankInput];
     }
-    NumberValue angleInRadians;
+    NumberAngle *angleInRadians;
     BOOL inDegrees = ![Setting valueForSettingTitle:@"Radians"];
     if ([self hasSuffix:@"degrees"]) inDegrees=YES;
     if ([self hasSuffix:@"°"]) inDegrees=YES;
     if (inDegrees) {
-        NumberValue angleInDegrees = [self analyzeExpression];
-        angleInRadians=Multiply(angleInDegrees, value(M_PI / 180));
+        NumberValue *angleInDegrees = [self analyzeExpression];
+        angleInRadians.numberValue=[angleInDegrees multiplyBy:[NumberValue value:M_PI / 180]];
     } else {
-        angleInRadians = [self analyzeExpression];
+        angleInRadians.numberValue = [self analyzeExpression];
     }
+    angleInRadians.radians=YES;
     return angleInRadians;
 }
 
@@ -840,81 +845,6 @@ static long long factorial(long long toFactorial) {
     return NO;
 }
 
-#pragma mark Strings From Math Objects
-
-+ (NSString *)displayOfVector:(Vector)vector
-{
-    if (GoodVector(vector)) {
-        if (nonBlankGoodValue(vector.deltaZ)) {
-            return [NSString stringWithFormat:@"<%@, %@, %@>", [self displayOfValue:vector.deltaX], [self displayOfValue:vector.deltaY], [self displayOfValue:vector.deltaZ]];
-        } else {
-            return [NSString stringWithFormat:@"<%@, %@>", [self displayOfValue:vector.deltaX], [self displayOfValue:vector.deltaY]];
-        }
-    }
-    else {
-        return @"Bad Vector";
-    }
-}
-
-+ (NSString *)replacementForValue:(NumberValue)number {
-    if (number.error==Overflow) {
-        return OVERFLOWERROR;
-    }
-    if (number.error==BlankInput) {
-        return BLANKINPUTERROR;
-    }
-    if (number.error==DivideByZero) {
-        return DIVIDEBYZEROERROR;
-    }
-    if (number.error==ComplexError) {
-        return COMPLEXERROR;
-    }
-    if (number.error==DomainError) {
-        return DOMAINERROR;
-    }
-    if (number.error==InvalidInput) {
-        return INVALIDINPUT;
-    }
-    NSString *(^realimagDisplay)(double, double) = ^(double real, double imag) {
-        double minimum=-1*pow(10,-50);
-        double maximum=pow(10, -50);
-        if (!((minimum<imag)&&(imag<maximum))) {
-            NSString *imagDisplay=[self stringForDouble:imag];
-            NSString *plusOrMinus=PLUS;
-            if (imag==1) {
-                imagDisplay=@"1";
-            } else if (imag<0) {
-                plusOrMinus=MINUS;
-                imagDisplay=[imagDisplay stringByReplacingOccurrencesOfString:@"-" withString:@""];
-            }
-            if (!((minimum<real)&&(real<maximum))) {
-                return [NSString stringWithFormat:@"%@%@%@i", [self stringForDouble:real], plusOrMinus, imagDisplay];
-            } else {
-                return [NSString stringWithFormat:@"%@i", imagDisplay];
-            }
-        }
-        else {
-            if (real==-1*0) {//get rid of -0?
-                real=0;
-            }
-            return [self stringForDouble:real];
-        }
-    };
-    if (number.unit==Radian) {
-        if ([Setting valueForSettingTitle:@"Radians"]) {
-            return realimagDisplay(number.value, number.imaginaryPart);
-        } else {
-            return [NSString stringWithFormat:@"%@°", realimagDisplay((number.value*180/M_PI),(number.imaginaryPart*180/M_PI))];
-        }
-    } else if (number.unit==Degree) {
-        if ([Setting valueForSettingTitle:@"Radians"]) {
-            return realimagDisplay((number.value/180*M_PI),(number.imaginaryPart/180*M_PI));
-        } else {
-            return [NSString stringWithFormat:@"%@°", realimagDisplay(number.value, number.imaginaryPart)];
-        }
-    }
-    return realimagDisplay(number.value, number.imaginaryPart);
-}
 
 - (NSString *)convertBase:(int)base toBase:(int)newBase
 {
@@ -971,66 +901,5 @@ static long long factorial(long long toFactorial) {
     return rounded;
 }
 
-+ (NSString *)displayOfValue:(NumberValue)number {
-    if (number.error==Overflow) {
-        return OVERFLOWERROR;
-    }
-    if (number.error==BlankInput) {
-        return BLANKINPUTERROR;
-    }
-    if (number.error==DivideByZero) {
-        return DIVIDEBYZEROERROR;
-    }
-    if (number.error==ComplexError) {
-        return COMPLEXERROR;
-    }
-    if (number.error==DomainError) {
-        return DOMAINERROR;
-    }
-    BOOL(^substantialDouble)(double) = ^(double value) {
-        double minimum=-1*pow(10,-50);
-        double maximum=pow(10, -50);
-        BOOL big = !((minimum<value)&&(value<maximum));
-        return big;
-    };
-    NSString *(^realimagDisplay)(double, double) = ^(double real, double imag) {
-        if (substantialDouble(imag)) {
-            BOOL imaginaryPartIsNegative = imag<0;
-            if (imaginaryPartIsNegative) {
-                imag*=-1;
-            }
-            NSString *imagDisplay=[NSString displayOfDouble:imag];
-            if (imag==1) imagDisplay=@"";
-            if (substantialDouble(real)) {
-                NSString *realDisplay = [NSString displayOfDouble:real];
-                if (imaginaryPartIsNegative) {
-                    return [NSString stringWithFormat:@"%@-%@i", realDisplay, imagDisplay];
-                } else {
-                    return [NSString stringWithFormat:@"%@+%@i", realDisplay, imagDisplay];
-                }
-            } else {
-                return [NSString stringWithFormat:@"%@i", imagDisplay];
-            }
-        } else {
-            return [NSString displayOfDouble:real];
-        } 
-    };
-    if (number.unit==Radian) {
-        if ([Setting valueForSettingTitle:@"Radians"]) {
-            return realimagDisplay(number.value, number.imaginaryPart);
-        } else {
-            return [NSString stringWithFormat:@"%@°", realimagDisplay((number.value*180/M_PI),(number.imaginaryPart*180/M_PI))];
-        }
-    } else if (number.unit==Degree) {
-        if ([Setting valueForSettingTitle:@"Radians"]) {
-            return realimagDisplay((number.value/180*M_PI),(number.imaginaryPart/180*M_PI));
-        } else {
-            return [NSString stringWithFormat:@"%@°", realimagDisplay(number.value, number.imaginaryPart)];
-        }
-    } else if (number.unit==Dollars) {
-        return [NSString stringWithFormat:@"$%@", realimagDisplay(number.value,number.imaginaryPart)];
-    }
-    return realimagDisplay(number.value, number.imaginaryPart);
-}
 
 @end

@@ -42,7 +42,7 @@
     
     double calculatedExpression = self.a0*pow(possible, 10) + self.b0*pow(possible, 9) + self.c0*pow(possible, 8) + self.d0*pow(possible, 7) + self.e0*pow(possible, 6) + self.a*pow(possible, 5) + self.b*pow(possible, 4) + self.c*cube(possible) + self.d*square(possible) + self.e*possible + self.f;//finds y value with possible
     if (!calculatedExpression) {//if possible is a root (no remainder)
-        [factors addObject:[NSString displayOfValue:value(possible)]];//add to factors
+        [factors addObject:[[NumberValue value:possible] display]];//add to factors
         //synthetic division
         double root = possible;
         double h = self.a0;
@@ -130,17 +130,17 @@
             //[factors addObject:[NSString displayOfValue:value(42)]];
         }
     } else if (leadingCoefficientName==@"e") {//1 degree (division)
-        [factors addObject:[NSString displayOfValue:value((-1*constant/self.e))]];
+        [factors addObject:[[NumberValue value:((-1*constant/self.e))] display]];
         
     } else if (leadingCoefficientName == @"d") {//2 degree (quadratic formula)
         double realdiscriminant=square(self.e)-4*self.d*constant;
-        NumberValue discriminant = SquareRoot(value(realdiscriminant));
-        NumberValue negativeB = Multiply(value(-1),value(self.e));
-        NumberValue twoA = Multiply(value(2),value(self.d));
-        NumberValue first=Divide(Add(negativeB,discriminant),twoA);
-        NumberValue second=Divide(Subtract(negativeB,discriminant),twoA);
-        [factors addObject:[NSString displayOfValue:first]];
-        [factors addObject:[NSString displayOfValue:second]];
+        NumberValue *discriminant = [[NumberValue value:realdiscriminant] squareRoot];
+        NumberValue *negativeB = [[NumberValue value:-1] multiplyBy:[NumberValue value:self.e]];
+        NumberValue *twoA = [[NumberValue value:2] multiplyBy:[NumberValue value:self.d]];
+        NumberValue *first=[[negativeB add:discriminant] divideBy:twoA];
+        NumberValue *second=[[negativeB subtract:discriminant] divideBy:twoA];
+        [factors addObject:[first display]];
+        [factors addObject:[second display]];
         
     } else if ((leadingCoefficientName == @"c") && !(forceRationalRoot)) {//3 degree (cubic formula)
         double(^cbrt)(double) = ^(double cubed) {

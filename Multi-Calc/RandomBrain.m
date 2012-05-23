@@ -34,13 +34,13 @@
 {
     self.min = [[self.inputs objectAtIndex:0] analyzeExpression];
     self.max = [[self.inputs objectAtIndex:1] analyzeExpression];
-    if ((!GoodValue(min))||(!GoodValue(max))) {
+    if ((![min goodNumber])||(![max goodNumber])) {
         self.outputs=[NSArray arrayWithObject:@"Invalid"];
         return;
     }
-    self.x = value([ProgramBrain randomBetweenMin:self.min.value andMax:self.max.value]);
+    self.x = [NumberValue value:[ProgramBrain randomBetweenMin:self.min.value andMax:self.max.value]];
     
-    self.outputs=[NSArray arrayWithObject:[NSString displayOfValue:self.x]];
+    self.outputs=[NSArray arrayWithObject:[self.x display]];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;

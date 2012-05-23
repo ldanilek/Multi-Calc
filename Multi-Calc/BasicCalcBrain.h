@@ -10,13 +10,10 @@
 
 @interface BasicCalcBrain : NSObject
 
-
-
-@property double operand;
+@property NSDecimalNumber * operand;
 - (void)performOperation:(NSString *)operation;
 @property (retain) NSString *waitingOperation;
-@property double waitingOperand;
+@property NSDecimalNumber * waitingOperand;
 - (void)performWaitingOperation;
-
 
 @end

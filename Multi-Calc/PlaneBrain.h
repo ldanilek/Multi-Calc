@@ -9,12 +9,12 @@
 #import "ProgramBrain.h"
 
 @interface PlaneBrain : ProgramBrain {
-	ThreeD point1;
-    ThreeD point2;
-    ThreeD point3;
-	NumberValue a;
-	NumberValue b;
-	NumberValue c;
-    NumberValue d;
+	NumberCoordinate *point1;
+    NumberCoordinate *point2;
+    NumberCoordinate *point3;
+	NumberValue *a;
+	NumberValue *b;
+	NumberValue *c;
+    NumberValue *d;
 }
 @end

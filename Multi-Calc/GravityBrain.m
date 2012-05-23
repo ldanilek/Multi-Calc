@@ -42,8 +42,8 @@
     if (self.desiredDistance) {
         equationForDesired=[[Equation alloc] initWithFunction:[NSString stringForDouble:self.desiredDistance] variable:@"t"];
         equationForDesired.functionYString=@"t";
-        equationForDesired.minDomain=self.distance1.y-50;
-        equationForDesired.maxDomain=self.distance1.y+50;
+        equationForDesired.minDomain=self.distance1.y.value-50;
+        equationForDesired.maxDomain=self.distance1.y.value+50;
         equationForDesired.domainIncrement=2;
     } else if (!desiredTime) {//height
         equationForDesired=[[Equation alloc] initWithFunction:[NSString stringForDouble:self.desiredHeight] variable:@"x"];
@@ -62,7 +62,7 @@
 - (void)compute
 {
     self.velocity = [[self.inputs objectAtIndex:0] analyzeExpression].value;
-    angle = [[self.inputs objectAtIndex:1] analyzeAngle].value;
+    angle = [[self.inputs objectAtIndex:1] analyzeAngle].numberValue.value;
     self.desiredHeight = [[self.inputs objectAtIndex:2] analyzeExpression].value;
     self.desiredDistance = [[self.inputs objectAtIndex:3] analyzeExpression].value;
     desiredTime = [[self.inputs objectAtIndex:4] analyzeExpression].value;
@@ -83,7 +83,7 @@
         }
     }
     if (!angle) {
-        angle=[@"90°" analyzeAngle].value;
+        angle=[@"90°" analyzeAngle].numberValue.value;
     }
     double velocityX = cos(angle)*velocity;
     double velocityY = sin(angle)*velocity;
@@ -98,13 +98,13 @@
         //t=(X-initialX)/velocityX
         time1=(desiredDistance-initialX)/velocityX;
         time2=time1;
-        distance1.y=-gravity/2*square(time1) + velocityY*time1 + initialY;
-        distance1.y=[ProgramBrain round:distance1.y toDecimals:6];
-        distance1.x=desiredDistance;
+        distance1.y.value=-gravity/2*square(time1) + velocityY*time1 + initialY;
+        distance1.y.value=[ProgramBrain round:distance1.y.value toDecimals:6];
+        distance1.x.value=desiredDistance;
         distance2=distance1;
     } else if (desiredTime) {
-        distance1.x=velocityX*desiredTime+initialX;
-        distance1.y=-gravity/2*(desiredTime*desiredTime) + velocityY*desiredTime + initialY;
+        distance1.x.value=velocityX*desiredTime+initialX;
+        distance1.y.value=-gravity/2*(desiredTime*desiredTime) + velocityY*desiredTime + initialY;
         distance2=distance1;
         time1=desiredTime;
         time2=desiredTime;
@@ -113,12 +113,12 @@
         //t=(velocityY + sqrt(velocityY²+2*gravity*(initialY-Y)))/gravity
         time1=(velocityY - sqrt(square(velocityY) + 2*gravity*(initialY-desiredHeight)))/gravity;
         time2=(velocityY + sqrt(square(velocityY) + 2*gravity*(initialY-desiredHeight)))/gravity;
-        distance1.x=velocityX*time1 + initialX;
-        distance2.x=velocityX*time2 + initialX;
-        distance1.x = [ProgramBrain round:distance1.x toDecimals:6];
-        distance2.x = [ProgramBrain round:distance2.x toDecimals:6];
-        distance1.y=desiredHeight;
-        distance1.y=desiredHeight;
+        distance1.x.value=velocityX*time1 + initialX;
+        distance2.x.value=velocityX*time2 + initialX;
+        distance1.x.value = [ProgramBrain round:distance1.x.value toDecimals:6];
+        distance2.x.value = [ProgramBrain round:distance2.x.value toDecimals:6];
+        distance1.y.value=desiredHeight;
+        distance1.y.value=desiredHeight;
     }
     double (^average)(double, double) = ^(double first, double second) {
         return (first+second)/2;
@@ -126,7 +126,7 @@
     double h=0;
     double k=0;
     double t=0;
-    h=average(distance1.x, distance2.x);
+    h=average(distance1.x.value, distance2.x.value);
     t=average(time1, time2);
     k=-gravity/2*square(t) + velocityY*t + initialY;
     

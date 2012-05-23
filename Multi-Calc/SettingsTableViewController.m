@@ -57,9 +57,14 @@
 
 #pragma mark - View lifecycle
 
+@synthesize transitioning;
+
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
 {
     // Return YES for supported orientations
+    if (self.transitioning) {
+        return (UIInterfaceOrientationPortrait==interfaceOrientation)||(UIInterfaceOrientationPortraitUpsideDown==interfaceOrientation);
+    }
     return YES;
 }
 
@@ -139,18 +144,24 @@
 }
 
 - (IBAction)help:(id)sender {
-    UIPageViewController *pager = [[UIPageViewController alloc] initWithTransitionStyle:UIPageViewControllerTransitionStylePageCurl navigationOrientation:UIPageViewControllerNavigationDirectionForward options:nil];
-    pager.delegate=self;
-    pager.dataSource=self;
-    AppHelpViewController *firstHelpViewController = [self.class viewControllerForHelpPage:0];
-    NSArray *firstViewControllers= [NSArray arrayWithObject:firstHelpViewController];
-    [pager setViewControllers:firstViewControllers direction:UIPageViewControllerNavigationDirectionForward animated:NO completion:nil];
-    [pager.view addSubview:self.helpPageIdentifier];
-    pager.hidesBottomBarWhenPushed=YES;
-    self.hidesBottomBarWhenPushed=NO;
-    pager.title=@"App Help";
-    [self.navigationController pushViewController:pager animated:YES];
-    
+    UIViewController *uselessViewController = [[UIViewController alloc] init];
+    self.transitioning=YES;
+    [self presentViewController:uselessViewController animated:NO completion:^{
+        [self dismissViewControllerAnimated:NO completion:^{
+            UIPageViewController *pager = [[UIPageViewController alloc] initWithTransitionStyle:UIPageViewControllerTransitionStylePageCurl navigationOrientation:UIPageViewControllerNavigationDirectionForward options:nil];
+            pager.delegate=self;
+            pager.dataSource=self;
+            AppHelpViewController *firstHelpViewController = [self.class viewControllerForHelpPage:0];
+            NSArray *firstViewControllers= [NSArray arrayWithObject:firstHelpViewController];
+            [pager setViewControllers:firstViewControllers direction:UIPageViewControllerNavigationDirectionForward animated:NO completion:nil];
+            [pager.view addSubview:self.helpPageIdentifier];
+            pager.hidesBottomBarWhenPushed=YES;
+            self.hidesBottomBarWhenPushed=NO;
+            pager.title=@"App Help";
+            [self.navigationController pushViewController:pager animated:YES];
+            self.transitioning=NO;
+        }];
+    }];
 }
 
 + (AppHelpViewController *)viewControllerForHelpPage:(int)helpPage {

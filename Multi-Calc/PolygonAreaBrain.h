@@ -9,8 +9,8 @@
 #import "ProgramBrain.h"
 
 @interface PolygonAreaBrain : ProgramBrain {
-    NumberValue area;
-    NumberValue perimeter;
+    NumberValue *area;
+    NumberValue *perimeter;
 }
 
 @property (nonatomic, strong) NSMutableArray *points;

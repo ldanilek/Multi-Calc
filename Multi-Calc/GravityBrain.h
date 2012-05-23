@@ -22,8 +22,8 @@
 @property double desiredDistance;
 @property double time1;
 @property double time2;
-@property Cartesian distance1;
-@property Cartesian distance2;
+@property NumberCoordinate * distance1;
+@property NumberCoordinate * distance2;
 
 @end
 

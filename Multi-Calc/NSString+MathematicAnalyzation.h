@@ -20,24 +20,22 @@
 
 #import "NSNumber+ExpressionNumber.h"
 
+#import "NumberValue.h"
+
 @interface NSString (MathematicAnalyzation)
 
 + (NSString *)displayOfDouble:(double)doubleNumber;
 - (NSString *)preRenderForCalculation;
 - (NSString *)pad;
-- (Vector)analyzeVector;
-- (NumberValue)analyzeAngle;
+- (NumberVector *)analyzeVector;
+- (NumberAngle *)analyzeAngle;
 - (BOOL)containsLetters;
 - (BOOL)justDouble;
 - (BOOL)letterBeforeIsntOperation:(NSString *)string;
 - (BOOL)isOperation;
-+ (NSString *)displayOfCoordinate:(ThreeD)coordinate;
-+ (NSString *)displayOfValue:(NumberValue)value;
-+ (NSString *)displayOfVector:(Vector)vector;
-+ (NSString *)replacementForValue:(NumberValue)number;
-- (ThreeD)analyzePoint;
-- (NumberValue)analyzeExpression;
-- (NumberValue)analyzeVariableSetter;
+- (NumberCoordinate *)analyzePoint;
+- (NumberValue *)analyzeExpression;
+- (NumberValue *)analyzeVariableSetter;
 
 - (NSString *)convertBase:(int)base toBase:(int)base;
 

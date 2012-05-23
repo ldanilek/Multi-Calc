@@ -11,9 +11,9 @@
 
 @interface LogBaseChangeBrain : ProgramBrain
 
-@property NumberValue b;
-@property NumberValue y;
-@property NumberValue x;
+@property NumberValue *b;
+@property NumberValue *y;
+@property NumberValue *x;
 
 
 @end

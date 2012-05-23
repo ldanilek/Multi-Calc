@@ -10,7 +10,7 @@
 
 @interface MonomialRootsBrain : ProgramBrain
 
-@property NumberValue constant;
+@property NumberValue *constant;
 @property double exponent;
 @property NSArray *roots;
 

@@ -11,8 +11,8 @@
 
 @interface ScientificBrain : NSObject
 
-@property NumberValue operand;
-- (NumberValue)computeExpression:(NSString *)expression;
+@property NumberValue *operand;
+- (NumberValue *)computeExpression:(NSString *)expression;
 @property int nestedParenthesis;
 - (void)deleteCharacter:(NSString *)character;
 

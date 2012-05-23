@@ -15,12 +15,14 @@
 + (NSDictionary *)hiddenConstants;//same as constants
 + (NSDictionary *)constants;//dictionary key constantname value nsnumber double
 + (NSDictionary *)variables;//dictionary key variablename value string numbervalue
-+ (NumberValue)variable:(NSString *)variable;
-+ (void)setVariable:(NSString *)variable toValue:(NumberValue)newMemoryValue;
++ (NumberValue *)variable:(NSString *)variable;
++ (void)setVariable:(NSString *)variable toValue:(NumberValue *)newMemoryValue;
 + (void)messUpVariables;
 + (void)setPassword;
 + (void)setStarterVariables;
 + (NSArray *)password;
 + (void)deleteVariable:(NSString *)variable;
++ (id)valueForStoredVariable:(NSDictionary *)storedVariable;
++ (NSDictionary *)storageForValue:(id)value;
 
 @end

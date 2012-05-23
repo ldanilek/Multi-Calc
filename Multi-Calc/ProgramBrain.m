@@ -17,21 +17,21 @@
 
 #pragma mark - Methods to use in subclasses
 
-- (NumberValue)analyzeExpressionInput:(unsigned int)inputIndex {
+- (NumberValue *)analyzeExpressionInput:(unsigned int)inputIndex {
     NSString *input = [self.inputs objectAtIndex:inputIndex];
-    NumberValue analyzed = [input analyzeExpression];
+    NumberValue *analyzed = [input analyzeExpression];
     return analyzed;
 }
 
-- (NumberValue)analyzeAngleInput:(unsigned int)inputIndex {
+- (NumberAngle *)analyzeAngleInput:(unsigned int)inputIndex {
     NSString *input = [self.inputs objectAtIndex:inputIndex];
-    NumberValue analyzed = [input analyzeAngle];
+    NumberAngle *analyzed = [input analyzeAngle];
     return analyzed;
 }
 
-- (ThreeD)analyzeCoordinateInput:(unsigned int)inputIndex {
+- (NumberCoordinate *)analyzeCoordinateInput:(unsigned int)inputIndex {
     NSString *input = [self.inputs objectAtIndex:inputIndex];
-    ThreeD coord = [input analyzePoint];
+    NumberCoordinate * coord = [input analyzePoint];
     return coord;
 }
 
@@ -453,61 +453,6 @@
         string = [string substringToIndex:indexOfEnd];
     }
     return [string doubleValue];
-}
-
-+ (NumberValue)inverseCosine:(NumberValue)ratio {
-    NumberValue angle = value(acos(ratio.value));
-    angle.unit=Radian;
-    return angle;
-}
-
-+ (NumberValue)angleBetweenVector1:(Vector)vector1 andVector:(Vector)vector2 {
-    NumberValue numerator = DotProduct(vector1, vector2);
-    NumberValue magnitude1= [self magnitudeOfVector:vector1];
-    NumberValue magnitude2= [self magnitudeOfVector:vector2];
-    NumberValue denominator= Multiply(magnitude1, magnitude2);
-    NumberValue cosinetheta=Divide(numerator, denominator);
-    return [self inverseCosine:cosinetheta];
-}
-
-+ (Vector)sumOfVector1:(Vector)vector1 andVector2:(Vector)vector2 {
-    return VectorWithComponents(Add(vector1.deltaX, vector2.deltaX), Add(vector1.deltaY, vector2.deltaY), Add(vector1.deltaZ, vector2.deltaZ));
-}
-
-+ (NumberValue)magnitudeOfVector:(Vector)vector {
-    NumberValue(^square)(NumberValue) = ^(NumberValue tosquare) {
-        return Multiply(tosquare,tosquare);
-    };
-    NumberValue(^squareroot)(NumberValue) = ^(NumberValue squared) {
-        NumberValue number;
-        number.error=squared.error;
-        if (squared.imaginaryPart) {
-            number.error=Overflow;
-        }
-        number.unit=squared.unit;
-        if (squared.value<0) {
-            number.value=0;
-            number.imaginaryPart=squared.value;
-        } else {
-            number.value=sqrt(squared.value);
-        }
-        return number;
-    };
-    NumberValue(^distance)(NumberValue, NumberValue, NumberValue) = ^(NumberValue one, NumberValue two, NumberValue three) {
-        NumberValue thevalue= squareroot(Add(Add(square(one),square(two)),square(three)));
-        return thevalue;
-    };
-    return distance(vector.deltaX, vector.deltaY, vector.deltaZ);
-}
-
-+ (NumberValue)directionOfVector:(Vector)vector {
-    double inversetan=atan(vector.deltaY.value/vector.deltaX.value);
-    NumberValue direction= value(inversetan);
-    if (vector.deltaY.imaginaryPart||vector.deltaX.imaginaryPart) {
-        direction.error=ComplexError;
-    }
-    direction.unit=Radian;
-    return direction;
 }
 
 + (int)randomBetweenMin:(int)min andMax:(int)max

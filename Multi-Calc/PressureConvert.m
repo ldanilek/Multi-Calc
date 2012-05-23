@@ -23,7 +23,7 @@
     pascals = [[self.inputs objectAtIndex:8] analyzeExpression];
     kiloPascals=[[self.inputs objectAtIndex:9] analyzeExpression];
     
-	if ((!GoodValue(poundpersquarefoot))||(!GoodValue(poundpersquareinch))||(!GoodValue(atmosphere))||(!GoodValue(bars))||(!GoodValue(inchesOfMercury))||(!GoodValue(centimetersOfMercury))||(!GoodValue(kilogramspersquaremeter))||(!GoodValue(pascals))) {
+	if ((![poundpersquarefoot goodNumber])||(![poundpersquareinch goodNumber])||(![atmosphere goodNumber])||(![bars goodNumber])||(![inchesOfMercury goodNumber])||(![centimetersOfMercury goodNumber])||(![kilogramspersquaremeter goodNumber])||(![pascals goodNumber])) {
         self.outputs=[NSArray arrayWithObject:@"Invalid"];
         return;
     }
@@ -31,46 +31,46 @@
     
     for (int n=0; n<20; n++) {
         if (atmosphere.value||atmosphere.imaginaryPart) {
-            pascals=Multiply(atmosphere,value(101325));
-            kilogramspersquaremeter=Multiply(atmosphere,value(10332.274));
-            centimetersOfMercury=Multiply(atmosphere,value(76));
-            inchesOfMercury=Multiply(atmosphere,value(19.921255));
-            bars=Multiply(atmosphere,value(1.01325));
-            poundpersquareinch=Multiply(atmosphere,value(14.695949));
-            poundpersquarefoot=Multiply(atmosphere,value(2116.2166));
+            pascals=[atmosphere multiplyBy:[NumberValue value:101325]];
+            kilogramspersquaremeter=[atmosphere multiplyBy:[NumberValue value:10332.274]];
+            centimetersOfMercury=[atmosphere multiplyBy:[NumberValue value:76]];
+            inchesOfMercury=[atmosphere multiplyBy:[NumberValue value:19.921255]];
+            bars=[atmosphere multiplyBy:[NumberValue value:1.01325]];
+            poundpersquareinch=[atmosphere multiplyBy:[NumberValue value:14.695949]];
+            poundpersquarefoot=[atmosphere multiplyBy:[NumberValue value:2116.2166]];
         }
         if (pascals.value||pascals.imaginaryPart) {
-            atmosphere=Divide(pascals,value(101325));
-            kiloPascals=Divide(pascals, value(1000));
+            atmosphere=[pascals divideBy:[NumberValue value:101325]];
+            kiloPascals=[pascals divideBy:[NumberValue value:1000]];
         }
         if (kilogramspersquaremeter.value||kilogramspersquaremeter.imaginaryPart) {
-            atmosphere=Divide(kilogramspersquaremeter,value(10332.274));
+            atmosphere=[kilogramspersquaremeter divideBy:[NumberValue value:10332.274]];
         }
         if (centimetersOfMercury.value||centimetersOfMercury.imaginaryPart) {
-            atmosphere=Divide(centimetersOfMercury,value(76));
-            milimetersOfMercury=Multiply(centimetersOfMercury, value(10));
+            atmosphere=[centimetersOfMercury divideBy:[NumberValue value:76]];
+            milimetersOfMercury=[centimetersOfMercury multiplyBy:[NumberValue value:10]];
         }
         if (milimetersOfMercury.value||milimetersOfMercury.imaginaryPart) {
-            centimetersOfMercury=Divide(milimetersOfMercury, value(10));
+            centimetersOfMercury=[milimetersOfMercury divideBy:[NumberValue value:10]];
         }
         if (kiloPascals.value||kiloPascals.imaginaryPart) {
-            pascals=Multiply(kiloPascals, value(1000));
+            pascals=[kiloPascals multiplyBy:[NumberValue value:1000]];
         }
         if (inchesOfMercury.value||inchesOfMercury.imaginaryPart) {
-            atmosphere=Divide(inchesOfMercury,value(19.921255));
+            atmosphere=[inchesOfMercury divideBy:[NumberValue value:19.921255]];
         }
         if (bars.value||bars.imaginaryPart) {
-            atmosphere=Divide(bars,value(1.01325));
+            atmosphere=[bars divideBy:[NumberValue value:1.01325]];
         }
         if (poundpersquareinch.value||poundpersquareinch.imaginaryPart) {
-            atmosphere=Divide(poundpersquareinch,value(14.695949));
+            atmosphere=[poundpersquareinch divideBy:[NumberValue value:14.695949]];
         }
         if (poundpersquarefoot.value||poundpersquarefoot.imaginaryPart) {
-            atmosphere=Divide(poundpersquarefoot,value(2116.2166));
+            atmosphere=[poundpersquarefoot divideBy:[NumberValue value:2116.2166]];
         }
     }
     
-    self.inputs = [NSArray arrayWithObjects:[NSString displayOfValue:poundpersquarefoot], [NSString displayOfValue:poundpersquareinch], [NSString displayOfValue:atmosphere], [NSString displayOfValue:bars], [NSString displayOfValue:inchesOfMercury], [NSString displayOfValue:centimetersOfMercury], [NSString displayOfValue:milimetersOfMercury], [NSString displayOfValue:kilogramspersquaremeter], [NSString displayOfValue:pascals], [NSString displayOfValue:kiloPascals], nil];
+    self.inputs = [NSArray arrayWithObjects:[poundpersquarefoot display], [poundpersquareinch display], [atmosphere display], [bars display], [inchesOfMercury display], [centimetersOfMercury display], [milimetersOfMercury display], [kilogramspersquaremeter display], [pascals display], [kiloPascals display], nil];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;

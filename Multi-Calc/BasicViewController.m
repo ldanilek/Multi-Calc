@@ -10,6 +10,7 @@
 #import "Variables.h"
 #import "NSNumber+ExpressionNumber.h"
 #import "NSString+MathematicAnalyzation.h"
+#import "NSNumberFormatter+DecimalNumber.h"
 
 @implementation BasicViewController
 
@@ -76,13 +77,15 @@
     [self.spinner startAnimating];
     NSOperationQueue *calculateQueue = [[NSOperationQueue alloc] init];
     NSBlockOperation *calculation = [NSBlockOperation blockOperationWithBlock:^{
-        self.brain.operand = [self.display.text doubleValue];
+        self.brain.operand = [self.display.text analyzeExpression].real;
         [self.brain performOperation:operation];
-        NSString *answerString = [NSString displayOfDouble:self.brain.operand];
+        NSString *answerString = [[NSNumberFormatter decimalNumberFormatter] stringFromDecimal:self.brain.operand];
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             self.display.text = answerString;
             NSLog(@"4-Function calculator answer:%@", answerString);
-            [Variables setVariable:@"Ans" toValue:value(self.brain.operand)];
+            NumberValue *newAnswer = [NumberValue value:0];
+            newAnswer.real=self.brain.operand;
+            [Variables setVariable:@"Ans" toValue:newAnswer];
             [self.spinner stopAnimating];
         }];
     }];

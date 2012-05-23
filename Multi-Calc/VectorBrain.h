@@ -9,22 +9,18 @@
 #import "MultiCalcProtocol.h"
 #import "ProgramBrain.h"
 
-static BOOL nonBlankGoodVector(Vector vect) {
-    return nonBlankGoodValue(vect.deltaX)&&nonBlankGoodValue(vect.deltaY);
-}
-
 @interface VectorBrain : ProgramBrain{
-	ThreeD point1;
-	ThreeD point2;
-	Vector vector1;
-    Vector vector2;
-    NumberValue magnitude;
-    NumberValue direction;
-    Vector answerVector;
-    NumberValue directionAnswer;
-    Vector cross;
-    NumberValue dot;
-    NumberValue angleBetween;
+	NumberCoordinate *point1;
+	NumberCoordinate *point2;
+	NumberVector *vector1;
+    NumberVector *vector2;
+    NumberValue *magnitude;
+    NumberAngle *direction;
+    NumberVector *answerVector;
+    NumberAngle * directionAnswer;
+    NumberVector* cross;
+    NumberValue *dot;
+    NumberAngle *angleBetween;
 }
 @property (readonly, nonatomic) BOOL onlyOneInput;
 

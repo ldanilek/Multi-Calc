@@ -12,13 +12,13 @@
 
 @interface QuadraticFormulaBrain : ProgramBrain
 
-@property NumberValue a;
-@property NumberValue b;
-@property NumberValue c;
-@property NumberValue x1;
-@property NumberValue x2;
-@property NumberValue h;
-@property NumberValue k;
+@property NumberValue *a;
+@property NumberValue *b;
+@property NumberValue *c;
+@property NumberValue *x1;
+@property NumberValue *x2;
+@property NumberValue *h;
+@property NumberValue *k;
 @property (nonatomic, strong) Expression *expressionX1;
 @property (nonatomic, strong) Expression *expressionX2;
 

@@ -10,11 +10,12 @@
 #import "NSArray+Convenience.h"
 #import "NSString+FuntionAnalyzation.h"
 #import "NSSet+Expression.h"
+#import "NSString+MathematicAnalyzation.h"
 
 @implementation Expression
 
 - (BOOL)niceNumber {
-    BOOL(^simpleValue)(NumberValue) = ^(NumberValue number) {
+    BOOL(^simpleValue)(NumberValue *) = ^(NumberValue *number) {
         BOOL realIsSimple = floor(number.value)==number.value;
         BOOL imaginaryIsSimple = floor(number.imaginaryPart)==number.imaginaryPart;
         BOOL both = realIsSimple&&imaginaryIsSimple;
@@ -23,16 +24,20 @@
     return simpleValue([self numberValue]);
 }
 
-- (NumberValue)numberValue {
-    NumberValue numberValue=value(0);
+- (BOOL)operandIsAngle {
+    return self.operation==OperationSine||self.operation==OperationCosine||self.operation==OperationTangent||self.operation==OperationCosecant||self.operation==OperationSecant||self.operation==OperationCotangent;
+}
+
+- (NumberValue *)numberValue {
+    NumberValue *numberValue=[NumberValue value:0];
     if (self.operation==OperationAdd) {
         for (id <MathExpressionProtocol> toAdd in self.operands) {
-            numberValue=Add(numberValue, [toAdd numberValue]);
+            numberValue=[numberValue add:[toAdd numberValue]];
         }
     } else if (self.operation==OperationMultiply) {
-        numberValue=value(1);
+        numberValue=[NumberValue value:1];
         for (id <MathExpressionProtocol> toMultiply in self.operands) {
-            numberValue=Multiply(numberValue, [toMultiply numberValue]);
+            numberValue=[numberValue multiplyBy:[toMultiply numberValue]];
         }
     } else if (self.operation==OperationSubtract) {
         BOOL first=YES;
@@ -40,7 +45,7 @@
             if (first) {
                 numberValue=[toSubtract numberValue];
             } else {
-                numberValue=Subtract(numberValue, [toSubtract numberValue]);
+                numberValue=[numberValue subtract:[toSubtract numberValue]];
             }
             first=NO;
         }
@@ -50,7 +55,7 @@
             if (first) {
                 numberValue=[toDivide numberValue];
             } else {
-                numberValue=Divide(numberValue, [toDivide numberValue]);
+                numberValue=[numberValue divideBy:[toDivide numberValue]];
             }
             first=NO;
         }
@@ -60,23 +65,62 @@
             if (first) {
                 numberValue=[toPower numberValue];
             } else {
-                numberValue=Power(numberValue, [toPower numberValue]);
+                numberValue=[numberValue toPower:[toPower numberValue]];
             }
             first=NO;
         }
     } else if (self.operation==OperationVariable) {
         NSLog(@"Variables not supported");
+        abort();
     } else {//unary operation
         id <MathExpressionProtocol> operand=[self.operands lastObject];
         numberValue=[operand numberValue];
+        if ([self operandIsAngle]) {
+            numberValue=(NumberValue *)[[NumberAngle alloc] initWithNumberValue:numberValue];
+        }
         if (self.operation==OperationSquareRoot) {
-            numberValue=SquareRoot(numberValue);
+            numberValue=[numberValue squareRoot];
+        } else if (self.operation==OperationSine) {
+            numberValue=[(NumberAngle *)numberValue sine];
+        } else if (self.operation==OperationCosine) {
+            numberValue=[(NumberAngle *)numberValue cosine];
+        } else if (self.operation==OperationTangent) {
+            numberValue=[(NumberAngle *)numberValue tangent];
+        } else if (self.operation==OperationCosecant) {
+            numberValue=[(NumberAngle *)numberValue cosecant];
+        } else if (self.operation==OperationSecant) {
+            numberValue=[(NumberAngle *)numberValue secant];
+        } else if (self.operation==OperationCotangent) {
+            numberValue=[(NumberAngle *)numberValue cotangent];
+        } else if (self.operation==OperationArcSine) {
+            numberValue=(NumberValue *)[numberValue arcsine];
+        } else if (self.operation==OperationArcCosine) {
+            numberValue=(NumberValue *)[numberValue arccosine];
+        } else if (self.operation==OperationArcTangent) {
+            numberValue=(NumberValue *)[numberValue arctangent];
+        } else if (self.operation==OperationArcCosecant) {
+            numberValue=(NumberValue *)[numberValue arccosecant];
+        } else if (self.operation==OperationArcSecant) {
+            numberValue=(NumberValue *)[numberValue arcsecant];
+        } else if (self.operation==OperationArcCotangent) {
+            numberValue=(NumberValue *)[numberValue arccotangent];
+        } else if (self.operation==OperationLog) {
+            numberValue=[numberValue logBase10];
+        } else if (self.operation==OperationLn) {
+            numberValue=[numberValue logNatural];
+        } else if (self.operation==OperationInt) {
+            numberValue=[numberValue integer];
+        } else if (self.operation=OperationAbs) {
+            numberValue=[numberValue absoluteValue];
+        } else {
+            NSLog(@"Operation not implemented yet");
+            abort();
         }
     }
     return numberValue;
 }
 
-+ (id <MathExpressionProtocol>)expressionForValue:(NumberValue)number {
++ (id <MathExpressionProtocol>)expressionForValue:(NumberValue *)number {
     if (number.imaginaryPart) {
         if (number.value) {
             Expression *expression = [[Expression alloc] init];
@@ -118,7 +162,7 @@
         NSSet *factors = [simplified.factors copy];
         for (id <MathExpressionProtocol> factor in factors) {
             for (id <MathExpressionProtocol> checkFactor in factors) {
-                NumberValue multiplied = Multiply([factor numberValue], [checkFactor numberValue]);
+                NumberValue *multiplied = [[factor numberValue] multiplyBy:[checkFactor numberValue]];
                 if (multiplied.value==1&&multiplied.imaginaryPart==0) {
                     if ([simplified.factors containsExpression:factor]&&[simplified.factors containsExpression:checkFactor]) {//check to see if already has been factored out
                         NSLog(@"Factor:%@ and Factor:%@ cancel, changing %@", factor, checkFactor, simplified);
@@ -522,6 +566,11 @@
 + (id <MathExpressionProtocol>)expressionForString:(NSString *)expressionString {
     NSString *functionString = [expressionString stringByReplacingOccurrencesOfString:@"x" withString:[NSString stringWithFormat:@"(%@)", @"x"]];
     functionString=[functionString stringByReplacingOccurrencesOfString:@"y" withString:[NSString stringWithFormat:@"(%@)", @"y"]];
+    functionString = [functionString stringByReplacingOccurrencesOfString:@"√" withString:@"sqrt"];
+    functionString = [functionString stringByReplacingOccurrencesOfString:@"×" withString:@"*"];
+    functionString = [functionString stringByReplacingOccurrencesOfString:@"÷" withString:@"/"];
+    functionString = [functionString stringByReplacingOccurrencesOfString:@"²" withString:@"^2"];
+    functionString = [functionString preRenderForCalculation];
     functionString = [functionString insideParenthesis];//strips of parenthesis on both ends which are redundant
     Expression *expression = [[Expression alloc] init];
     expression.operands=[NSArray array];

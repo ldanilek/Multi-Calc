@@ -91,8 +91,8 @@
     return reciprocal;
 }
 
-- (NumberValue)numberValue {
-    NumberValue numberValue = value([self doubleValue]);
+- (NumberValue *)numberValue {
+    NumberValue *numberValue = [NumberValue value:[self doubleValue]];
     if (self.imaginary) {
         numberValue.imaginaryPart=[self doubleValue];
         numberValue.value=0;
@@ -144,13 +144,13 @@
 
 - (NSSet *)factors {
     NSSet *factors = [self.class factorsOfDouble:[self doubleValue]];
-    if (self.imaginary) factors=[factors setByAddingObject:[NSNumber imaginaryNumberWithDouble:1]];// to factor out i
+    if (self.imaginary) factors=[factors setByAddingObject:[self.class i]];// to factor out i
     return factors;
 }
 
 - (NSString *)display {
-    NumberValue value = [self numberValue];
-    return [NSString displayOfValue:value];
+    NumberValue *value = [self numberValue];
+    return [value display];
 }
 
 static char const *imaginaryNumberKey = "NSNumber is imaginary key";

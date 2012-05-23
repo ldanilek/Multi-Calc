@@ -131,7 +131,7 @@
     [self noBlinkingOrCursor];
     NSString *toCalculate = self.expressionTextView.text;
     NSOperationQueue * calculateQueue = [[NSOperationQueue alloc] init];
-    void(^uiBlock)(NumberValue) = ^(NumberValue answer) {
+    void(^uiBlock)(NumberValue *) = ^(NumberValue *answer) {
         BOOL hasNotChanged = NO;
         NSString *mayBeChanged = self.expressionTextView.text;
         hasNotChanged = [mayBeChanged isEqualToString:toCalculate];
@@ -140,8 +140,8 @@
         }
     };
     void(^calculationBlock)(void) = ^(void) {
-        NumberValue answer = [self.brain computeExpression:toCalculate];//may take a while, send to other queue (allow other interface to work)
-        if (GoodValue(answer)) {
+        NumberValue *answer = [self.brain computeExpression:toCalculate];//may take a while, send to other queue (allow other interface to work)
+        if ([answer goodNumber]) {
             if (answer.value==42) {
                 playGoodSound();
             }
@@ -186,9 +186,9 @@
     return [[NSSet alloc] initWithObjects:@"+", @"*", @"/", @"^", @"²", @"→", nil];
 }
 
-- (void)expressionAnswer:(NumberValue)answer {
+- (void)expressionAnswer:(NumberValue *)answer {
     [self noBlinkingOrCursor];
-    NSString *answerString=[NSString displayOfValue:answer];
+    NSString *answerString=[answer display];
     NSString *expressionString = self.expressionTextView.text;
     self.expressionsAndAnswers = [self.expressionsAndAnswers arrayByAddingObject:[NSArray arrayWithObjects:expressionString, answerString, nil]];
     [self.expressions reloadData];
@@ -360,12 +360,7 @@
 
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
-    NSString *mode = @"Landscape";
-    if (self.portrait||self.upsideDown) {
-        mode=@"Portrait";
-    }
-    NSLog(@"ViewDidLayoutSubviews is called in %@ mode", mode);
-    if (self.portrait||self.upsideDown) {
+    if (self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown) {
         if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
             self.expressions.frame=CGRectMake(6, 50, 755, 318);
         } else {
@@ -399,9 +394,14 @@
     [super viewDidUnload];
 }
 
+@synthesize onScreen;
+
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
 {
-    return YES;
+    if (self.onScreen) {
+        return YES;
+    }
+    return (interfaceOrientation==UIInterfaceOrientationPortrait);
 }
 
 #define NOTFIRSTTIMEGRAPHER @"Has Started Grapher Up Before"
@@ -417,6 +417,7 @@
         [self performScroll];
     }
     [self.buttonScrollView flashScrollIndicators];
+    self.onScreen=YES;
 }
 
 @end

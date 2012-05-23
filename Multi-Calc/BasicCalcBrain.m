@@ -7,29 +7,30 @@
 //
 
 #import "BasicCalcBrain.h"
+#import "NSDecimalNumber+AdvancedMath.h"
 
 @implementation BasicCalcBrain
 
-@synthesize operand;
-@synthesize waitingOperand;
-@synthesize waitingOperation;
+@synthesize operand=_operand;
+@synthesize waitingOperand=_waitingOperand;
+@synthesize waitingOperation=_waitingOperation;
 
 - (void)performWaitingOperation
 {
-    if ([@"+" isEqual:waitingOperation])
+    if ([@"+" isEqual:self.waitingOperation])
     {
-        operand = waitingOperand + operand;
-    } else if ([@"-" isEqual:waitingOperation])
+        self.operand = [self.waitingOperand decimalNumberByAdding:self.operand];
+    } else if ([@"-" isEqual:self.waitingOperation])
     {
-        operand = waitingOperand - operand;
-    } else if ([@"×" isEqual:waitingOperation])
+        self.operand = [self.waitingOperand decimalNumberBySubtracting:self.operand];
+    } else if ([@"×" isEqual:self.waitingOperation])
     {
-        operand = waitingOperand * operand;
-    } else if ([waitingOperation isEqual:@"÷"])
+        self.operand = [self.waitingOperand decimalNumberByMultiplyingBy:self.operand];
+    } else if ([self.waitingOperation isEqual:@"÷"])
     {
-        if (operand) //prevents divide by 0 (only divides if operand is not 0)
+        if (self.operand) //prevents divide by 0 (only divides if operand is not 0)
         {
-            operand = waitingOperand / operand;
+            self.operand = [self.waitingOperand decimalNumberByDividingBy:self.operand];
         }
     }
 }
@@ -38,43 +39,33 @@
 {
     if ([operation isEqualToString:(@"√")]) 
     {
-        if (operand >= 0)
-        {operand = sqrt(operand);
+        if ([self.operand doubleValue] >= 0)
+        {self.operand = [self.operand squareRoot];
         }
-        waitingOperand = 0;
-        waitingOperation = @"";
+        self.waitingOperand = 0;
+        self.waitingOperation = @"";
     } else if ([operation isEqual:@"⅟x"])
     {
-        if (operand)
+        if ([self.operand doubleValue])
         {
-            operand = (1/operand);
+            self.operand = [[NSDecimalNumber one] decimalNumberByDividingBy:self.operand];
         }
-        waitingOperand = 0;
-        waitingOperation = @"";
+        self.waitingOperand = [NSDecimalNumber number:0];
+        self.waitingOperation = @"";
     } else if ([operation isEqualToString:@"C"])
     {
-        operand = 0;
-        waitingOperand = 0;
-        waitingOperation = @"";
+        self.operand = [NSDecimalNumber number:0];
+        self.waitingOperand = [NSDecimalNumber number:0];
+        self.waitingOperation = @"";
     } else if ([operation isEqual:@"±"])
     {
-        operand = operand * -1;
+        self.operand = [self.operand decimalNumberByMultiplyingBy:[NSDecimalNumber number:-1]];
     } else {
         [self performWaitingOperation];
-        waitingOperation = operation;
-        waitingOperand = operand;
+        self.waitingOperation = operation;
+        self.waitingOperand = self.operand;
     }
 
-}
-
-- (id)init
-{
-    self = [super init];
-    if (self) {
-        // Initialization code here.
-    }
-    
-    return self;
 }
 
 @end

@@ -17,22 +17,22 @@
     self.distance = [[self.inputs objectAtIndex:0] analyzeExpression];
     self.time = [[self.inputs objectAtIndex:1] analyzeExpression];
     self.rate = [[self.inputs objectAtIndex:2] analyzeExpression];
-    if ((!GoodValue(distance))||(!GoodValue(time))||(!GoodValue(rate))) {
+    if ((![distance goodNumber])||(![time goodNumber])||(![rate goodNumber])) {
         self.outputs=[NSArray arrayWithObjects:@"Bad", @"Input", @"Retry", nil];
         return;
     }
     //add programming stuff
     if (!rate.value&&time.value) {
-        rate=Divide(distance,time);
+        rate=[distance divideBy:time];
     }
     if (!distance.value) {
-        distance=Multiply(rate,time);
+        distance=[rate multiplyBy:time];
     }
     if (!time.value&&rate.value) {
-        time=Divide(distance,rate);
+        time=[distance divideBy:rate];
     }
     
-    self.outputs=[NSArray arrayWithObjects:[NSString displayOfValue:self.distance], [NSString displayOfValue:self.time], [NSString displayOfValue:self.rate], nil];
+    self.outputs=[NSArray arrayWithObjects:[self.distance display], [self.time display], [self.rate display], nil];
 }
 
 - (BOOL)onlyOneInput {

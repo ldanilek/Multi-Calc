@@ -23,7 +23,7 @@
     }
 }
 
-- (NumberValue)computeExpression:(NSString *)expression
+- (NumberValue *)computeExpression:(NSString *)expression
 {
     while (nestedParenthesis>0) {
         expression = [expression stringByAppendingString:@")"];
@@ -42,7 +42,7 @@
 {
     if (self=[super init]) {
         self.nestedParenthesis = 0;
-        self.operand=value(0);
+        self.operand=[NumberValue value:0];
     }
     return self;
 }

@@ -12,25 +12,7 @@
 #import "NSString+ConvenienceString.h"
 #import "NSString+MathematicAnalyzation.h"
 
-static NumberValue DotProduct(Vector u, Vector v) {
-    NumberValue answer =Add(Add(Multiply(u.deltaX,v.deltaX),Multiply(u.deltaY,v.deltaY)),Multiply(u.deltaZ,v.deltaZ));
-    answer.error=NoError;
-    answer.unit=Number;
-    return answer;
-}
 
-static Vector CrossProduct(Vector u, Vector v) {
-    NumberValue icoefficient = Subtract(Multiply(u.deltaY,v.deltaZ),Multiply(u.deltaZ,v.deltaY));
-    NumberValue jcoefficient = Subtract(Multiply(u.deltaX, v.deltaZ), Multiply(u.deltaZ, v.deltaX));
-    jcoefficient.value*=-1;
-    jcoefficient.imaginaryPart*=-1;
-    NumberValue kcoefficient = Subtract(Multiply(u.deltaX, v.deltaY), Multiply(u.deltaY, v.deltaX));
-    return VectorWithComponents(icoefficient, jcoefficient, kcoefficient);
-}
-
-static Vector VectorFromAToB(ThreeD a, ThreeD b) {
-    return VectorWithComponents(Subtract(b.x,a.x), Subtract(b.y,a.y), Subtract(b.z,a.z));
-}
 
 static int factorial(unsigned int n) 
 {
@@ -46,28 +28,36 @@ typedef enum{
     ProgramViewTypeOutputTitle,
 }ProgramViewType;
 
-@interface ProgramBrain : NSObject <ProgramBrainProtocol>// Abstract, do not create instance, only subclasses
+@interface ProgramBrain : NSObject // Abstract, do not create instance, only subclasses
 
 - (NSArray *)equationsForGraphing;
 - (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait;
 
 - (void)vibrate;
 - (void)playSound;
-+ (NumberValue)angleBetweenVector1:(Vector)vector1 andVector:(Vector)vector2;
-+ (Vector)sumOfVector1:(Vector)vector1 andVector2:(Vector)vector2;
-+ (NumberValue)magnitudeOfVector:(Vector)vector;
-+ (NumberValue)directionOfVector:(Vector)vector;
+
 + (NSString *)decodeCode:(NSString *)code withCodeType:(CodeType)type variation:(int)variation;
 + (NSString *)codeClearText:(NSString *)clearText withCodeType:(CodeType)type variation:(int)variation;
 + (BOOL)isOdd:(double)integer;
-+ (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polar;
+//+ (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polar;
 + (double)round:(double)toRound toDecimals:(int)decimalPlaces;
 + (int)randomBetweenMin:(int)min andMax:(int)max;
 @property (nonatomic, readonly) BOOL autoCalculate;
 
+@property (retain, nonatomic) NSArray *inputs;//strings
+@property (retain, nonatomic) NSArray *outputs;//strings
+@property (nonatomic, strong, readonly) NSArray *inputTitles;
+@property (nonatomic, strong, readonly) NSArray *outputTitles;
+@property (retain, nonatomic, readonly) NSString *formula;
+@property (retain, nonatomic, readonly) NSString *name;//Must be short (navigation controller)
+@property (retain, nonatomic, readonly) NSArray *quikComputingValues;
+@property (nonatomic, readonly) BOOL onlyOneInput;
+
+- (void)compute;
+
 //to be used by subclasses only
-- (NumberValue)analyzeExpressionInput:(unsigned int)inputIndex;
-- (NumberValue)analyzeAngleInput:(unsigned int)inputIndex;
-- (ThreeD)analyzeCoordinateInput:(unsigned int)inputIndex;
+- (NumberValue *)analyzeExpressionInput:(unsigned int)inputIndex;
+- (NumberValue *)analyzeAngleInput:(unsigned int)inputIndex;
+- (NumberCoordinate *)analyzeCoordinateInput:(unsigned int)inputIndex;
 
 @end

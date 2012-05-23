@@ -10,12 +10,12 @@
 #import "ProgramBrain.h"
 
 @interface TemperatureConvert : ProgramBrain {
-    NumberValue rankine;
+    NumberValue *rankine;
 }
 
-@property NumberValue fahrenheit;
-@property NumberValue celsius;
-@property NumberValue kelvin;
+@property NumberValue *fahrenheit;
+@property NumberValue *celsius;
+@property NumberValue *kelvin;
 @property (readonly, nonatomic) BOOL onlyOneInput;
 
 @end

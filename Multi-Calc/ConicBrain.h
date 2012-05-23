@@ -26,20 +26,20 @@ typedef enum {
 
 @interface ConicBrain : ProgramBrain
 
-@property NumberValue A;//Ax^2+Bxy+Cy^2+Dx+Ey+F
-@property NumberValue B;
-@property NumberValue C;
-@property NumberValue D;
-@property NumberValue E;
-@property NumberValue F;
+@property (strong) NumberValue *A;//Ax^2+Bxy+Cy^2+Dx+Ey+F
+@property (strong) NumberValue *B;
+@property (strong) NumberValue *C;
+@property (strong) NumberValue *D;
+@property (strong) NumberValue *E;
+@property (strong) NumberValue *F;
 @property ConicType conicType;
-@property ThreeD center;
-@property ThreeD vertex1;
-@property ThreeD vertex2;
-@property ThreeD coVertex1;
-@property ThreeD coVertex2;
-@property ThreeD focus1;
-@property ThreeD focus2;
+@property (strong) NumberCoordinate *center;
+@property (strong) NumberCoordinate * vertex1;
+@property (strong) NumberCoordinate * vertex2;
+@property (strong) NumberCoordinate * coVertex1;
+@property (strong) NumberCoordinate * coVertex2;
+@property (strong) NumberCoordinate * focus1;
+@property (strong) NumberCoordinate * focus2;
 @property (nonatomic, strong) Equation *directrix;
 @property Orientation orientation;
 @property double distanceToVertex;//a

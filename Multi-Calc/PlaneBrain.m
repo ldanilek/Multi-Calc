@@ -23,18 +23,18 @@
     point2=[[self.inputs objectAtIndex:1] analyzePoint];
     point3=[[self.inputs objectAtIndex:2] analyzePoint];
     //add programming stuff
-    Vector vector1=VectorFromAToB(point1, point2);
-    Vector vector2=VectorFromAToB(point1, point3);
-    Vector cross=CrossProduct(vector1, vector2);
-    a=cross.deltaX;
-    b=cross.deltaY;
-    c=cross.deltaZ;
-    d=Add(Add(Multiply(a,point1.x),Multiply(b,point1.y)),Multiply(c,point1.z));
+    NumberVector * vector1=[point1 vectorToPoint:point2];
+    NumberVector * vector2=[point1 vectorToPoint:point3];
+    NumberVector * cross=[vector1 crossProduct:vector2];
+    a=cross.x;
+    b=cross.y;
+    c=cross.z;
+    d=[[[a multiplyBy:point1.x] add:[b multiplyBy:point1.y]] add:[c multiplyBy:point1.z]];
     
-    NSString *astring=[NSString displayOfValue:a];
-    NSString *bstring=[NSString displayOfValue:b];
-    NSString *cstring=[NSString displayOfValue:c];
-    NSString *dstring=[NSString displayOfValue:d];
+    NSString *astring=[a display];
+    NSString *bstring=[b display];
+    NSString *cstring=[c display];
+    NSString *dstring=[d display];
     NSString *plane=[NSString stringWithFormat:@"%@x+%@y+%@z=%@", astring, bstring, cstring, dstring];
     self.outputs=[NSArray arrayWithObjects:astring, bstring, cstring, dstring, nil];
     _formula=plane;

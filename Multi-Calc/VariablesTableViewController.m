@@ -18,7 +18,7 @@
     [Variables setVariable:newVariable toValue:[newValue analyzeExpression]];
     NSMutableDictionary *mutable = [[NSMutableDictionary alloc] initWithDictionary:self.variableDictionary];
     [mutable removeObjectForKey:variable];
-    [mutable setObject:newValue forKey:newVariable];
+    [mutable setObject:[Variables storageForValue:[newValue analyzeExpression]] forKey:newVariable];
     self.variableDictionary=[[NSDictionary alloc] initWithDictionary:mutable];
     [self.tableView reloadData];
     [self dismissModalViewControllerAnimated:YES];
@@ -54,7 +54,7 @@
         editVC.delegate = self;
         NSIndexPath *indexPath = [self.tableView indexPathForCell:sender];
         editVC.oldVariable=[[self variablesOrdered] objectAtIndex:indexPath.row];
-        editVC.oldValue=[self.variableDictionary objectForKey:editVC.oldVariable];
+        editVC.oldValue=[[Variables valueForStoredVariable:[self.variableDictionary objectForKey:editVC.oldVariable]] display];
     }
 }
 
@@ -77,14 +77,13 @@
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
     // Return the number of rows in the section.
-    return [self.variableDictionary count]+1;
+    return [self.variableDictionary count];
 }
 
 - (NSArray *)variablesOrdered
 {
     NSArray *outOfOrder = [self.variableDictionary allKeys];
     NSArray *inOrder = [outOfOrder sortedArrayUsingSelector:@selector(localizedCaseInsensitiveCompare:)];
-    inOrder = [inOrder arrayByAddingObject:@""];
     return inOrder;
 }
 
@@ -101,7 +100,16 @@
     NSArray *titles=[self variablesOrdered];
     NSMutableArray *values = [[NSMutableArray alloc] init];
     for (NSString *variable in titles) {
-        NSString *valueText = [self.variableDictionary objectForKey:variable];
+        id value = [self.variableDictionary objectForKey:variable];
+        NSString *valueText;
+        if ([value isKindOfClass:[NSDictionary class]]) {
+            valueText = [[Variables valueForStoredVariable:value] display];
+        } else {
+            [Variables setStarterVariables];
+            self.variableDictionary=[Variables variables];
+            id value = [self.variableDictionary objectForKey:variable];
+            valueText=[[Variables valueForStoredVariable:value] display];
+        }
         if (!valueText) {
             valueText=@"";
         }

@@ -34,14 +34,14 @@
 {
     self.b = [[self.inputs objectAtIndex:0] analyzeExpression];
     self.y = [[self.inputs objectAtIndex:1] analyzeExpression];
-    if ((!GoodValue(b))||(!GoodValue(y))) {
+    if ((![self.b goodNumber])||(![self.y goodNumber])) {
         self.outputs=[NSArray arrayWithObjects:@"Bad Input", nil];
         return;
     }
     
-    self.x = value(log(y.value)/log(b.value));
+    self.x = [NumberValue value:(log(y.value)/log(b.value))];
     
-    self.outputs=[NSArray arrayWithObject:[NSString displayOfValue:self.x]];
+    self.outputs=[NSArray arrayWithObject:[self.x display]];
 }
 @synthesize inputTitles=_inputTitles;
 @synthesize outputTitles=_outputTitles;

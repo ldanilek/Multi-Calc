@@ -24,7 +24,7 @@ static unsigned long long factorialFunction(int tofactorial) {
     self.toFactorial=[[self.inputs objectAtIndex:4] intValue];
     self.permutN=[self analyzeExpressionInput:2];
     self.permutR=[self analyzeExpressionInput:3];
-    if ((!GoodValue(self.n))||(!GoodValue(self.r)||!GoodValue(self.permutN)||!GoodValue(self.permutR))) {
+    if ((![self.n goodNumber])||(![self.r goodNumber])||![self.permutN goodNumber]||![self.permutR goodNumber]) {
         self.outputs=[NSArray arrayWithObject:@"0"];
         return;
     }
@@ -168,11 +168,11 @@ static unsigned long long factorialFunction(int tofactorial) {
         NSString *display = [NSString stringWithFormat:@"%@: %@", name, longLongDisplay(value)];
         return display;
     };
-    NSString *(^displayInput)(NSString *, NumberValue) = ^(NSString *name, NumberValue value) {
-        NSString *display = [NSString stringWithFormat:@"%@: %@", name, [NSString displayOfValue:value]];
+    NSString *(^displayInput)(NSString *, NumberValue *) = ^(NSString *name, NumberValue *value) {
+        NSString *display = [NSString stringWithFormat:@"%@: %@", name, [value display]];
         return display;
     };
-    return [NSArray arrayWithObjects:displayOutput(@"C", self.comboAnswer), displayOutput(@"P", self.permutAnswer), displayInput(@"Cn", self.n), displayInput(@"Cr", self.r), displayInput(@"Pn", self.permutN), displayInput(@"Pr", self.permutR), displayOutput(@"x!", self.factorialed), displayInput(@"x", value(self.toFactorial)), nil];
+    return [NSArray arrayWithObjects:displayOutput(@"C", self.comboAnswer), displayOutput(@"P", self.permutAnswer), displayInput(@"Cn", self.n), displayInput(@"Cr", self.r), displayInput(@"Pn", self.permutN), displayInput(@"Pr", self.permutR), displayOutput(@"x!", self.factorialed), displayInput(@"x", [NumberValue value:self.toFactorial]), nil];
 }
 
 @end

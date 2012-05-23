@@ -110,9 +110,9 @@
     if (![character isEqualToString:@"|"])  [self blink];
 }
 
-- (void)displayAnswer:(NumberValue)answer
+- (void)displayAnswer:(NumberValue *)answer
 {
-    NSString *answerString = [NSString displayOfValue:answer];
+    NSString *answerString = [answer display];
     self.display2.text = answerString;
 }
 
@@ -198,7 +198,7 @@
         self.isEdittingEquation=NO;
         NSString *toCalculate = self.display;
         [spinner startAnimating];
-        void(^uiUpdate)(NumberValue) = ^(NumberValue answer) {
+        void(^uiUpdate)(NumberValue *) = ^(NumberValue *answer) {
             //update UI in main thread
             
             BOOL hasNotChanged = NO;
@@ -211,7 +211,7 @@
             [spinner stopAnimating];//stop spinning
         };
         void(^calculation)(void) = ^{
-            NumberValue answer = [self.brain computeExpression:toCalculate];//may take a while, send to other queue (allow other interface to work)
+            NumberValue *answer = [self.brain computeExpression:toCalculate];//may take a while, send to other queue (allow other interface to work)
             
             [[NSOperationQueue mainQueue] addOperationWithBlock:^{
                 uiUpdate(answer);
@@ -264,7 +264,7 @@
 {
     self.isEdittingEquation=YES;
     self.display1.text = @"";
-    [self displayAnswer:value(0)];
+    [self displayAnswer:[NumberValue value:0]];
     [super viewDidLoad];
 }
 

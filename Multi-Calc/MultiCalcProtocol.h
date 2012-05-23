@@ -56,21 +56,6 @@ typedef enum {
  */
 #pragma mark - Protocols -
 
-@protocol ProgramBrainProtocol <NSObject>
-
-@required
-@property (retain, nonatomic) NSArray *inputs;//strings
-@property (retain, nonatomic) NSArray *outputs;//strings
-@property (nonatomic, strong, readonly) NSArray *inputTitles;
-@property (nonatomic, strong, readonly) NSArray *outputTitles;
-@property (retain, nonatomic, readonly) NSString *formula;
-@property (retain, nonatomic, readonly) NSString *name;//Must be short (navigation controller)
-@property (retain, nonatomic, readonly) NSArray *quikComputingValues;
-@property (nonatomic, readonly) BOOL onlyOneInput;
-
-- (void)compute;
-
-@end
 
 @protocol MenuProtocol <NSObject>
 

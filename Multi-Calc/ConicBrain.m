@@ -66,6 +66,7 @@
 - (ConicBrain *)conicRotatedToGetBToEqualZero {//will return nil if B==0 already otherwise return calculated brain
     if (self.B.value) {//cot(2a)=(A-C)/B
         double angle = [self angleToRotateOntoAxis];
+        NSLog(@"Rotate angle %g", angle);
         return [self rotatedAngle:angle];
     } else {
         return nil;
@@ -263,7 +264,7 @@
 }
 
 - (BOOL)inputsGood {
-	if (!GoodValue(self.A)||!GoodValue(self.B)||!GoodValue(self.C)||!GoodValue(self.D)||!GoodValue(self.E)||!GoodValue(self.F)) {
+	if (![self.A goodNumber]||![self.B goodNumber]||![self.C goodNumber]||![self.D goodNumber]||![self.E goodNumber]||![self.F goodNumber]) {
         self.outputs=[NSArray arrayWithObjects:@"Invalid", nil];
         return NO;
     }
@@ -343,21 +344,17 @@
     } 
 }
 
-static double distanceBetweenPoints(ThreeD point1, ThreeD point2) {
-    return SquareRoot(Add(Power(Subtract(point1.x,point2.x), value(2)), Power(Subtract(point1.y, point2.y), value(2)))).value;
-}
-
 - (BOOL)shouldCalculateEquation {
-    BOOL givenEquation = (nonBlankGoodValue(self.A)||nonBlankGoodValue(self.B)||nonBlankGoodValue(self.C)||nonBlankGoodValue(self.D)||nonBlankGoodValue(self.E)||nonBlankGoodValue(self.F));
+    BOOL givenEquation = ([self.A goodAndNotBlank]||[self.B goodAndNotBlank]||[self.C goodAndNotBlank]||[self.D goodAndNotBlank]||[self.E goodAndNotBlank]||[self.F goodAndNotBlank]);
     return !givenEquation;
 }
 
 - (void)calculateTypeFromAttributes {
-    if (nonBlankGoodCoordinate(self.vertex2)||nonBlankGoodCoordinate(self.coVertex1)||nonBlankGoodCoordinate(self.coVertex2)||nonBlankGoodCoordinate(self.focus2)||self.distanceToVertex||self.distanceToCovertex) {
-        if (nonBlankGoodCoordinate(self.center)&&nonBlankGoodCoordinate(self.vertex1)) {
-            self.distanceToVertex = distanceBetweenPoints(self.center, self.vertex1);
-        } else if (nonBlankGoodCoordinate(self.center)&&nonBlankGoodCoordinate(self.vertex2)) {
-            self.distanceToVertex   = distanceBetweenPoints(self.center, self.vertex2);
+    if ([self.vertex2 goodAndNotBlank]||[self.coVertex1 goodAndNotBlank]||[self.coVertex2 goodAndNotBlank]||[self.focus2 goodAndNotBlank]||self.distanceToVertex||self.distanceToCovertex) {
+        if ([self.center goodAndNotBlank]&&[self.vertex1 goodAndNotBlank]) {
+            self.distanceToVertex = [self.center distanceToPoint:self.vertex1].value;
+        } else if ([self.center goodAndNotBlank]&&[self.vertex2 goodAndNotBlank]) {
+            self.distanceToVertex = [self.center distanceToPoint:self.vertex2].value;
         }
         if (distanceToVertex&&distanceToCovertex) {
             if (self.distanceToVertex>self.distanceToCovertex) {
@@ -365,31 +362,16 @@ static double distanceBetweenPoints(ThreeD point1, ThreeD point2) {
             }
         }
         
-    } else if (nonBlankGoodCoordinate(self.vertex1)||nonBlankGoodCoordinate(self.focus1)||self.directrix.functionString.length) {
+    } else if ([self.vertex1 goodAndNotBlank]||[self.focus1 goodAndNotBlank]||self.directrix.functionString.length) {
         self.conicType=ConicParabola;
     }
-}
-
-static ThreeD Midpoint(ThreeD first, ThreeD second) {
-    NumberValue(^average)(NumberValue, NumberValue) = ^(NumberValue value1, NumberValue value2) {
-        return Divide(Add(value1, value2), value(2));
-    };
-    return ThreeDCoordinate(average(first.x,second.x), average(first.y,second.y), average(first.z,second.z));
-}
-
-static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
-    NumberValue(^valueCommaAverage)(NumberValue, NumberValue) = ^(NumberValue value, NumberValue average) {
-        NumberValue difference = Subtract(value, average);
-        return Subtract(average, difference);
-    };
-    return ThreeDCoordinate(valueCommaAverage(first.x, second.x), valueCommaAverage(first.y, second.y), valueCommaAverage(first.z, second.z));
 }
 
 - (void)calculateEquationFromInputs {
     if (!self.typeGiven)[self calculateTypeFromAttributes];
     
     for (int n=0; n<20; n++) {
-        if (self.distanceToVertex&&self.distanceToCovertex&&self.conicType==ConicHyperbola&&nonBlankGoodCoordinate(self.center)) {//calculate asymptotes
+        if (self.distanceToVertex&&self.distanceToCovertex&&self.conicType==ConicHyperbola&&[self.center goodAndNotBlank]) {//calculate asymptotes
             if (self.orientation==OrientationUpDown) {
                 self.slope=self.distanceToVertex/self.distanceToCovertex;
             } else {
@@ -408,7 +390,7 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
             self.asymptote1=oneAsymptote;
             self.asymptote2=twoAsymptote;
         }
-        if (nonBlankGoodCoordinate(self.vertex1)&&nonBlankGoodCoordinate(self.focus1)&&self.conicType==ConicParabola) {
+        if ([self.vertex1 goodAndNotBlank]&&[self.focus1 goodAndNotBlank]&&self.conicType==ConicParabola) {
             if (self.vertex1.x.value==self.focus1.x.value) {
                 self.orientation=OrientationUpDown;
                 double p = self.focus1.y.value-self.vertex1.y.value;
@@ -423,36 +405,36 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
                 [self setVerticalDirectrix:h-p];
             }
         }
-        if (self.conicType==ConicParabola&&nonBlankGoodCoordinate(self.vertex1)&&self.directrix) {
+        if (self.conicType==ConicParabola&&[self.vertex1 goodAndNotBlank]&&self.directrix) {
             if (self.directrix.type==EquationTypeParametric) {//vertical directrix Left Right
                 self.orientation=OrientationLeftRight;
                 double directrixValue = self.directrix.function(2);
                 double h = self.vertex1.x.value;//h-p=directrixValue
                 double p = h-directrixValue;
                 self.distanceToFocus=p;
-                self.focus1=ThreeDCoordinate(value(h+p), value(self.vertex1.y.value), error(BlankInput));
+                self.focus1=[[NumberCoordinate alloc] initWithX:[NumberValue value:h+p] y:[NumberValue value:self.vertex1.y.value] z:[NumberValue error:BlankInput]];
             } else {
                 self.orientation=OrientationUpDown;
                 double directrixValue = self.directrix.function(2);
                 double k = self.vertex1.y.value;//k-p=directrixvalue
                 double p = k-directrixValue;
                 self.distanceToFocus=p;
-                self.focus1=ThreeDCoordinate(value(self.vertex1.x.value), value(k+p), error(BlankInput));
+                self.focus1=[[NumberCoordinate alloc] initWithX:[NumberValue value:self.vertex1.x.value] y:[NumberValue value:k+p] z:[NumberValue error:BlankInput]];
             }
         }
-        if (self.conicType==ConicParabola&&nonBlankGoodCoordinate(self.focus1)&&self.directrix) {
+        if (self.conicType==ConicParabola&&[self.focus1 goodAndNotBlank]&&self.directrix) {
             double directrixValue = self.directrix.function(2);
             if (self.directrix.type==EquationTypeParametric) {//left or right parabola
                 self.orientation=OrientationLeftRight;
-                ThreeD pointOnDirectrix= ThreeDCoordinate(value(directrixValue), value(self.focus1.y.value), error(BlankInput));
-                self.vertex1=Midpoint(pointOnDirectrix, self.focus1);
-                self.distanceToFocus=distanceBetweenPoints(self.focus1, self.vertex1);
+                NumberCoordinate * pointOnDirectrix=[[NumberCoordinate alloc] initWithX:[NumberValue value:directrixValue] y:[NumberValue value:self.focus1.y.value] z:[NumberValue error:BlankInput]];
+                self.vertex1=[pointOnDirectrix midpointWithPoint:self.focus1];
+                self.distanceToFocus=[self.focus1 distanceToPoint:self.vertex1].value;
             } else {
                 self.orientation=OrientationUpDown;
                 double directrixValue = self.directrix.function(2);
-                ThreeD pointOnDirectrix = ThreeDCoordinate(value(self.focus1.x.value), value(directrixValue), error(BlankInput));
-                self.vertex1=Midpoint(pointOnDirectrix, self.focus1);
-                self.distanceToFocus=distanceBetweenPoints(self.vertex1, self.focus1);
+                NumberCoordinate *pointOnDirectrix = [[NumberCoordinate alloc] initWithX:[NumberValue value:self.focus1.x.value] y:[NumberValue value:directrixValue] z:[NumberValue error:BlankInput]];
+                self.vertex1=[pointOnDirectrix midpointWithPoint:self.focus1];
+                self.distanceToFocus=[self.vertex1 distanceToPoint:self.focus1].value;
             }
         }
         if (self.distanceToVertex&&self.distanceToCovertex&&self.conicType==ConicHyperbola) {
@@ -481,34 +463,34 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
                 }
             }
         }
-        if (nonBlankGoodCoordinate(focus1)&&nonBlankGoodCoordinate(focus2)) {
-            self.center = Midpoint(self.focus1, self.focus2);
+        if ([focus1 goodAndNotBlank]&&[focus2 goodAndNotBlank]) {
+            self.center = [self.focus1 midpointWithPoint:self.focus2];
             if (self.center.x.value==self.focus1.x.value) {
                 self.orientation=OrientationUpDown;
             } else {
                 self.orientation=OrientationLeftRight;
             }
-            self.distanceToFocus=distanceBetweenPoints(self.center, self.focus1);
+            self.distanceToFocus=[self.center distanceToPoint:self.focus1].value;
         }
-        BOOL given1Vertex = nonBlankGoodCoordinate(self.vertex1);
-        BOOL given2Vertex = nonBlankGoodCoordinate(self.vertex2);
+        BOOL given1Vertex = [self.vertex1 goodAndNotBlank];
+        BOOL given2Vertex = [self.vertex2 goodAndNotBlank];
         if (given1Vertex&&given2Vertex) {
-            self.center=Midpoint(self.vertex1, self.vertex2);
+            self.center=[self.vertex1 midpointWithPoint:self.vertex2];
             if (self.center.x.value==self.vertex1.x.value) {
                 self.orientation=OrientationUpDown;
             } else {
                 self.orientation=OrientationLeftRight;
             }
-            self.distanceToVertex=distanceBetweenPoints(self.center, self.vertex1);
+            self.distanceToVertex=[self.center distanceToPoint:self.vertex1].value;
         }
-        if (nonBlankGoodCoordinate(self.coVertex1)&&nonBlankGoodCoordinate(self.coVertex2)) {
-            self.center=Midpoint(self.coVertex1, self.coVertex2);
+        if ([self.coVertex1 goodAndNotBlank]&&[self.coVertex2 goodAndNotBlank]) {
+            self.center=[self.coVertex1 midpointWithPoint:self.coVertex2];
             if (self.center.y.value==self.coVertex1.y.value) {
                 self.orientation=OrientationUpDown;
             } else {
                 self.orientation=OrientationLeftRight;
             }
-            self.distanceToCovertex=distanceBetweenPoints(self.center, self.coVertex1);
+            self.distanceToCovertex=[self.center distanceToPoint:self.coVertex1].value;
         }
         if (self.eccentricity&&self.distanceToVertex) {//find c given e and a e=c/a
             self.distanceToFocus=self.eccentricity*self.distanceToVertex;
@@ -544,71 +526,71 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
         if (self.distanceToFocus&&self.distanceToVertex&&(self.conicType==ConicEllipse||self.conicType==ConicHyperbola)) {
             self.eccentricity=self.distanceToFocus/self.distanceToVertex;//e=c/a
         }
-        if (nonBlankGoodCoordinate(self.vertex1)&&nonBlankGoodCoordinate(self.center)) {
-            self.vertex2=ReflectPointOverPoint(self.vertex1, self.center);
+        if ([self.vertex1 goodAndNotBlank]&&[self.center goodAndNotBlank]) {
+            self.vertex2=[self.vertex1 reflectOverPoint:self.center];
         }
-        if (nonBlankGoodCoordinate(self.vertex2)&&nonBlankGoodCoordinate(self.center)) {
-            self.vertex1=ReflectPointOverPoint(self.vertex2, self.center);
+        if ([self.vertex2 goodAndNotBlank]&&[self.center goodAndNotBlank]) {
+            self.vertex1=[self.vertex2 reflectOverPoint:self.center];
         }
-        if (nonBlankGoodCoordinate(self.focus1)&&nonBlankGoodCoordinate(self.center)) {
-            self.focus2=ReflectPointOverPoint(self.focus1, self.center);
+        if ([self.focus1 goodAndNotBlank]&&[self.center goodAndNotBlank]) {
+            self.focus2=[self.focus1 reflectOverPoint:self.center];
         }
-        if (nonBlankGoodCoordinate(self.focus2)&&nonBlankGoodCoordinate(self.center)) {
-            self.focus1=ReflectPointOverPoint(self.focus2, self.center);
+        if ([self.focus2 goodAndNotBlank]&&[self.center goodAndNotBlank]) {
+            self.focus1=[self.focus2 reflectOverPoint:self.center];
         }
-        if (nonBlankGoodCoordinate(self.coVertex1)&&nonBlankGoodCoordinate(self.center)) {
-            self.coVertex2=ReflectPointOverPoint(self.coVertex1, self.center);
+        if ([self.coVertex1 goodAndNotBlank]&&[self.center goodAndNotBlank]) {
+            self.coVertex2=[self.coVertex1 reflectOverPoint:self.center];
         }
-        if (nonBlankGoodCoordinate(self.coVertex2)&&nonBlankGoodCoordinate(self.center)) {
-            self.coVertex1=ReflectPointOverPoint(self.coVertex2, self.center);
+        if ([self.coVertex2 goodAndNotBlank]&&[self.center goodAndNotBlank]) {
+            self.coVertex1=[self.coVertex2 reflectOverPoint:self.center];
         }
         
-        if (nonBlankGoodCoordinate(self.center)&&self.distanceToVertex&&self.distanceToCovertex&&self.distanceToFocus) {
+        if ([self.center goodAndNotBlank]&&self.distanceToVertex&&self.distanceToCovertex&&self.distanceToFocus) {
             double aSquared= self.distanceToVertex*self.distanceToVertex;
             double bSquared= self.distanceToCovertex*self.distanceToCovertex;
             if (self.conicType==ConicHyperbola) {
                 bSquared*=-1;
             }
             if (self.orientation==OrientationLeftRight) {
-                self.A=value(1/aSquared);
-                self.C=value(1/bSquared);
-                self.B=value(0);
-                self.D=value((self.center.x.value*-2)/aSquared);
-                self.E=value((self.center.y.value*-2)/bSquared);
-                self.F=value((self.center.x.value*self.center.x.value)/aSquared+(self.center.y.value*self.center.y.value)/bSquared-1);
+                self.A=[NumberValue value:(1/aSquared)];
+                self.C=[NumberValue value:(1/bSquared)];
+                self.B=[NumberValue value:(0)];
+                self.D=[NumberValue value:((self.center.x.value*-2)/aSquared)];
+                self.E=[NumberValue value:((self.center.y.value*-2)/bSquared)];
+                self.F=[NumberValue value:((self.center.x.value*self.center.x.value)/aSquared+(self.center.y.value*self.center.y.value)/bSquared-1)];
             } else {
-                self.A=value(1/bSquared);
-                self.B=value(0);
-                self.C=value(1/aSquared);
-                self.D=value((self.center.x.value*-2)/bSquared);
-                self.E=value((self.center.y.value*-2)/aSquared);
-                self.F=value((self.center.x.value*self.center.x.value)/bSquared+(self.center.y.value*self.center.y.value)/aSquared-1);
+                self.A=[NumberValue value:(1/bSquared)];
+                self.B=[NumberValue value:(0)];
+                self.C=[NumberValue value:(1/aSquared)];
+                self.D=[NumberValue value:((self.center.x.value*-2)/bSquared)];
+                self.E=[NumberValue value:((self.center.y.value*-2)/aSquared)];
+                self.F=[NumberValue value:((self.center.x.value*self.center.x.value)/bSquared+(self.center.y.value*self.center.y.value)/aSquared-1)];
             }
         }
-        if (self.conicType==ConicParabola&&nonBlankGoodCoordinate(self.vertex1)&&nonBlankGoodCoordinate(self.focus1)) {
+        if (self.conicType==ConicParabola&&[self.vertex1 goodAndNotBlank]&&[self.focus1 goodAndNotBlank]) {
             double h = self.vertex1.x.value;
             double k = self.vertex1.y.value;
             if (self.orientation==OrientationLeftRight) {
                 double p = self.focus1.x.value-self.vertex1.x.value;
                 self.distanceToFocus=p;
-                self.A=value(0);
-                self.B=value(0);
-                self.C=value(1);
-                self.D=value(-4*p);
-                self.E=value(-2*k);
-                self.F=value(4*p*h+(k*k));
+                self.A=[NumberValue value:(0)];
+                self.B=[NumberValue value:(0)];
+                self.C=[NumberValue value:(1)];
+                self.D=[NumberValue value:(-4*p)];
+                self.E=[NumberValue value:(-2*k)];
+                self.F=[NumberValue value:(4*p*h+(k*k))];
             } else {
                 double p = self.focus1.y.value-self.vertex1.y.value;
                 self.distanceToFocus=p;
-                self.A=value(1);
-                self.B=value(0);
-                self.C=value(0);
-                self.D=value(-2*h);
-                self.E=value(-4*p);
-                self.F=value(4*p*k+(h*h));
+                self.A=[NumberValue value:(1)];
+                self.B=[NumberValue value:(0)];
+                self.C=[NumberValue value:(0)];
+                self.D=[NumberValue value:(-2*h)];
+                self.E=[NumberValue value:(-4*p)];
+                self.F=[NumberValue value:(4*p*k+(h*h))];
             }
         }
-        if (self.directrix&&self.eccentricity&&nonBlankGoodCoordinate(self.focus1)&&[self directrixIsHorizontalOrVertical]) {//e=PF/PD PDe=PF
+        if (self.directrix&&self.eccentricity&&[self.focus1 goodAndNotBlank]&&[self directrixIsHorizontalOrVertical]) {//e=PF/PD PDe=PF
             double Xf = self.focus1.x.value;
             double Yf = self.focus1.y.value;
             double e = self.eccentricity;
@@ -618,24 +600,24 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
                 //e^2(y-Yd)^2 = (x-Xf)^2 + (y-Yf)^2
                 //e^2*y^2-2e^2Yd*y+e^2*Yd^2 = x^2-2Xf*x+Xf^2 + y^2-2Yf*y+Yf^2
                 //-x^2 + (e^2-1)y^2 + 2Xf*x + (2Yf-2Yde^2)y + Yd^2*e^2 - Xf^2 - Yf^2 = 0
-                self.A=value(-1);
-                self.B=value(0);
-                self.C=value(e*e-1);
-                self.D=value(2*Xf);
-                self.E=value(2*Yf-2*e*e*Yd);
-                self.F=value(Yd*Yd*e*e - Xf*Xf - Yf*Yf);
+                self.A=[NumberValue value:(-1)];
+                self.B=[NumberValue value:(0)];
+                self.C=[NumberValue value:(e*e-1)];
+                self.D=[NumberValue value:(2*Xf)];
+                self.E=[NumberValue value:(2*Yf-2*e*e*Yd)];
+                self.F=[NumberValue value:(Yd*Yd*e*e - Xf*Xf - Yf*Yf)];
             } else {//vertical directrix
                 double Xd = self.directrix.function(100);
                 //e*sqrt((x-Xd)^2 + (y-y)^2) = sqrt((x-Xf)^2+(y-Yf)^2)
                 //e^2(x-Xd)^2 = (x-Xf)^2+(y-Yf)^2
                 //e^2*x^2-2e^2Xd*x+e^2Xd^2 = x^2-2Xf*x+Xf^2 + y^2-2Yf*y+Yf^2
                 //(e^2-1)x^2 - y^2 + (2Xf-2Xde^2)x + 2Yf*y + Xd^2*e^2 - Xf^2 - Yf^2 = 0
-                self.A=value(e*e-1);
-                self.B=value(0);
-                self.C=value(-1);
-                self.D=value(2*Xf-2*e*e*Xd);
-                self.E=value(2*Yf);
-                self.F=value(Xd*Xd*e*e - Xf*Xf - Yf*Yf);
+                self.A=[NumberValue value:(e*e-1)];
+                self.B=[NumberValue value:(0)];
+                self.C=[NumberValue value:(-1)];
+                self.D=[NumberValue value:(2*Xf-2*e*e*Xd)];
+                self.E=[NumberValue value:(2*Yf)];
+                self.F=[NumberValue value:(Xd*Xd*e*e - Xf*Xf - Yf*Yf)];
             }
             [self calculateTypeFromEquation];
         }
@@ -643,10 +625,6 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
     
     
     if (!self.typeGiven)[self calculateTypeFromEquation];
-}
-
-+ (ThreeD)rotate:(ThreeD)coordinate radians:(double)radians {//rotate around orgin counterclockwise
-    return ThreeDCoordinate(value(coordinate.x.value*cos(radians) + coordinate.y.value*sin(radians)), value(coordinate.y.value*cos(radians) - coordinate.x.value*sin(radians)), error(BlankInput));
 }
 
 - (void)setDirectrix:(Equation *)directrix {
@@ -668,38 +646,37 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
 
 @synthesize eccentricity;
 
+- (BOOL)bEntered {
+    return !(.05>self.B.value&&self.B.value>-.05);
+}
+
 - (void)calculateAttributesFromEquation {
     [self calculateTypeFromEquation];
     
     //Ax^2+Bxy+Cy^2+Dx+Ey+F=0
     if (self.conicType==ConicEllipse||self.conicType==ConicHyperbola) {
-        if (self.B.value) {
+        if ([self bEntered]) {
             ConicBrain *bIsZero = [self conicRotatedToGetBToEqualZero];
-            double verySmallNumber = pow(5, -10);
-            double verySmallNegativeNumber = -1*verySmallNumber;
-            BOOL BLessThanSmall = bIsZero.B.value<verySmallNumber;
-            BOOL BGreaterThanSmallNegative = bIsZero.B.value>verySmallNegativeNumber;
-            BOOL BZero = BLessThanSmall&&BGreaterThanSmallNegative;
-            if (!BZero) {
+            if ([bIsZero bEntered]) {
                 NSLog(@"Should have rotated so B==0, unfortunately B==%g", bIsZero.B.value);
                 abort();//didn't work
             }
-            ThreeD rotatedCenter = bIsZero.center;
-            ThreeD rotatedFocus1 = bIsZero.focus1;
-            ThreeD rotatedFocus2 = bIsZero.focus2;
-            ThreeD rotatedVertex1 = bIsZero.vertex1;
-            ThreeD rotatedVertex2 = bIsZero.vertex2;
-            ThreeD rotatedCovertex1 = bIsZero.coVertex1;
-            ThreeD rotatedCovertex2 = bIsZero.coVertex2;
+            NumberCoordinate * rotatedCenter = [bIsZero.center copy];
+            NumberCoordinate * rotatedFocus1 = [bIsZero.focus1 copy];
+            NumberCoordinate * rotatedFocus2 = [bIsZero.focus2 copy];
+            NumberCoordinate * rotatedVertex1 = [bIsZero.vertex1 copy];
+            NumberCoordinate * rotatedVertex2 = [bIsZero.vertex2 copy];
+            NumberCoordinate * rotatedCovertex1 = [bIsZero.coVertex1 copy];
+            NumberCoordinate * rotatedCovertex2 = [bIsZero.coVertex2 copy];
             
             double angleToRotateBack = -1*[self angleToRotateOntoAxis];
-            ThreeD unRotatedCenter = [self.class rotate:rotatedCenter radians:angleToRotateBack];
-            ThreeD unRotatedFocus1 = [self.class rotate:rotatedFocus1 radians:angleToRotateBack];
-            ThreeD unRotatedFocus2 = [self.class rotate:rotatedFocus2 radians:angleToRotateBack];
-            ThreeD unRotatedVertex1 = [self.class rotate:rotatedVertex1 radians:angleToRotateBack];
-            ThreeD unRotatedVertex2 = [self.class rotate:rotatedVertex2 radians:angleToRotateBack];
-            ThreeD unRotatedCoVertex1 = [self.class rotate:rotatedCovertex1 radians:angleToRotateBack];
-            ThreeD unRotatedCoVertex2 = [self.class rotate:rotatedCovertex2 radians:angleToRotateBack];
+            NumberCoordinate * unRotatedCenter = [rotatedCenter rotateRadians:angleToRotateBack];
+            NumberCoordinate * unRotatedFocus1 = [rotatedFocus1 rotateRadians:angleToRotateBack];
+            NumberCoordinate * unRotatedFocus2 = [rotatedFocus2 rotateRadians:angleToRotateBack];
+            NumberCoordinate * unRotatedVertex1 = [rotatedVertex1 rotateRadians:angleToRotateBack];
+            NumberCoordinate * unRotatedVertex2 = [rotatedVertex2 rotateRadians:angleToRotateBack];
+            NumberCoordinate * unRotatedCoVertex1 = [rotatedCovertex1 rotateRadians:angleToRotateBack];
+            NumberCoordinate * unRotatedCoVertex2 = [rotatedCovertex2 rotateRadians:angleToRotateBack];
             
             self.center=unRotatedCenter;
             self.focus1=unRotatedFocus1;
@@ -723,7 +700,7 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
         double ySquaredCoefficient = self.C.value;
         double xConstant = self.D.value/xSquaredCoefficient;
         double yConstant = self.E.value/ySquaredCoefficient;
-        self.center=ThreeDCoordinate(value(xConstant/-2), value(yConstant/-2), error(BlankInput));
+        self.center=[[NumberCoordinate alloc] initWithX:[NumberValue value:(xConstant/-2)] y:[NumberValue value:(yConstant/-2)] z:[NumberValue error:BlankInput]];
         double otherSideOfEquation = -1*self.F.value;
         double xCompleteSquare = pow(xConstant/2, 2);
         otherSideOfEquation+=xCompleteSquare*xSquaredCoefficient;
@@ -756,15 +733,15 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
         }
         
         if (self.orientation==OrientationUpDown) {
-            self.vertex1=ThreeDCoordinate(self.center.x, value(self.center.y.value+self.distanceToVertex), error(BlankInput));
-            self.vertex2=ThreeDCoordinate(self.center.x, value(self.center.y.value-self.distanceToVertex), error(BlankInput));
-            self.coVertex1=ThreeDCoordinate(value(self.center.x.value+self.distanceToCovertex), self.center.y, error(BlankInput));
-            self.coVertex2=ThreeDCoordinate(value(self.center.x.value-self.distanceToCovertex), self.center.y, error(BlankInput));
+            self.vertex1=[[NumberCoordinate alloc] initWithX:self.center.x y:[NumberValue value:(self.center.y.value+self.distanceToVertex)] z:[NumberValue error:BlankInput]];
+            self.vertex2=[[NumberCoordinate alloc] initWithX:self.center.x y:[NumberValue value:(self.center.y.value-self.distanceToVertex)] z:[NumberValue error:BlankInput]];
+            self.coVertex1=[[NumberCoordinate alloc] initWithX:[NumberValue value:(self.center.x.value+self.distanceToCovertex)] y:self.center.y z:[NumberValue error:BlankInput]];
+            self.coVertex2=[[NumberCoordinate alloc] initWithX:[NumberValue value:(self.center.x.value-self.distanceToCovertex)] y:self.center.y z:[NumberValue error:BlankInput]];
         } else {//leftright
-            self.vertex1=ThreeDCoordinate(value(self.center.x.value+self.distanceToVertex), self.center.y, error(BlankInput));
-            self.vertex2=ThreeDCoordinate(value(self.center.x.value-self.distanceToVertex), self.center.y, error(BlankInput));
-            self.coVertex1=ThreeDCoordinate(self.center.x, value(self.center.y.value+self.distanceToCovertex), error(BlankInput));
-            self.coVertex2=ThreeDCoordinate(self.center.x, value(self.center.y.value-self.distanceToCovertex), error(BlankInput));
+            self.vertex1=[[NumberCoordinate alloc] initWithX:[NumberValue value:(self.center.x.value+self.distanceToVertex)] y:self.center.y z:[NumberValue error:BlankInput]];
+            self.vertex2=[[NumberCoordinate alloc] initWithX:[NumberValue value:(self.center.x.value-self.distanceToVertex)] y:self.center.y z:[NumberValue error:BlankInput]];
+            self.coVertex1=[[NumberCoordinate alloc] initWithX:self.center.x y:[NumberValue value:(self.center.y.value+self.distanceToCovertex)] z:[NumberValue error:BlankInput]];
+            self.coVertex2=[[NumberCoordinate alloc] initWithX:self.center.x y:[NumberValue value:(self.center.y.value-self.distanceToCovertex)] z:[NumberValue error:BlankInput]];
         }
         if (self.conicType==ConicEllipse) {//a^2=b^2+c^2
             self.distanceToFocus=sqrt(self.distanceToVertex*self.distanceToVertex-self.distanceToCovertex*self.distanceToCovertex);
@@ -774,11 +751,11 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
             self.eccentricity=self.distanceToFocus/self.distanceToVertex;
         }
         if (self.orientation==OrientationUpDown) {
-            self.focus1=ThreeDCoordinate(self.center.x, value(self.center.y.value+self.distanceToFocus), error(BlankInput));
-            self.focus2=ThreeDCoordinate(self.center.x, value(self.center.y.value-self.distanceToFocus), error(BlankInput));
+            self.focus1=[[NumberCoordinate alloc] initWithX:self.center.x y:[NumberValue value:(self.center.y.value+self.distanceToFocus)] z:[NumberValue error:BlankInput]];
+            self.focus2=[[NumberCoordinate alloc] initWithX:self.center.x y:[NumberValue value:(self.center.y.value-self.distanceToFocus)] z:[NumberValue error:BlankInput]];
         } else {//leftright
-            self.focus1=ThreeDCoordinate(value(self.center.x.value+self.distanceToFocus), self.center.y, error(BlankInput));
-            self.focus2=ThreeDCoordinate(value(self.center.x.value-self.distanceToFocus), self.center.y, error(BlankInput));
+            self.focus1=[[NumberCoordinate alloc] initWithX:[NumberValue value:(self.center.x.value+self.distanceToFocus)] y:self.center.y z:[NumberValue error:BlankInput]];
+            self.focus2=[[NumberCoordinate alloc] initWithX:[NumberValue value:(self.center.x.value-self.distanceToFocus)] y:self.center.y z:[NumberValue error:BlankInput]];
         }
         //otherSideOfEquation=1;
         
@@ -794,11 +771,11 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
             otherSideOfEquation+=xCompleteSquare*xSquaredCoefficent;
             double yCoefficient = -1*self.E.value;
             double k = -1*otherSideOfEquation/yCoefficient;//xSquaredCoefficient(x-h)^2=yCoefficent(y-k)
-            self.vertex1=ThreeDCoordinate(value(h), value(k), error(BlankInput));
+            self.vertex1=[[NumberCoordinate alloc] initWithX:[NumberValue value:h] y:[NumberValue value:k] z:[NumberValue error:BlankInput]];
             double dividedOver=yCoefficient/xSquaredCoefficent;
             //xSquaredCoefficent=1;
             double p=dividedOver/4;
-            self.focus1=ThreeDCoordinate(value(h), value(k+p), error(BlankInput));
+            self.focus1=[[NumberCoordinate alloc] initWithX:[NumberValue value:h] y:[NumberValue value:k+p] z:[NumberValue error:BlankInput]];
             [self setHorizontalDirectrix:k-p];
         } else if (self.C.value) {
             self.orientation=OrientationLeftRight;
@@ -810,11 +787,11 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
             otherSideOfEquation+=yCompleteSquare*ySquaredCoefficient;
             double xCoefficient = -1*self.D.value;
             double h = -1*otherSideOfEquation/xCoefficient;//ySquaredCoefficient(y-k)^2=xCoefficient(x-h)
-            self.vertex1=ThreeDCoordinate(value(h), value(k), error(BlankInput));
+            self.vertex1=[[NumberCoordinate alloc] initWithX:[NumberValue value:h] y:[NumberValue value:k] z:[NumberValue error:BlankInput]];
             double dividedOver = xCoefficient/ySquaredCoefficient;
             //ySquaredCoefficient=1;
             double p = dividedOver/4;
-            self.focus1=ThreeDCoordinate(value(h+p), value(k), error(BlankInput));
+            self.focus1=[[NumberCoordinate alloc] initWithX:[NumberValue value:h+p] y:[NumberValue value:k] z:[NumberValue error:BlankInput]];
             [self setVerticalDirectrix:h-p];
         } else {
             self.conicType=ConicLine;
@@ -841,7 +818,7 @@ static ThreeD ReflectPointOverPoint(ThreeD first, ThreeD second) {
     
     
     
-    self.outputs=[NSArray arrayWithObjects:[self displayForConicType], [NSString displayOfCoordinate:self.center], [NSString displayOfCoordinate:self.vertex1], [NSString displayOfCoordinate:self.vertex2], [NSString displayOfCoordinate:self.coVertex1], [NSString displayOfCoordinate:self.coVertex2], [NSString displayOfCoordinate:self.focus1], [NSString displayOfCoordinate:self.focus2], [NSString displayOfDouble:self.distanceToVertex], [NSString displayOfDouble:self.distanceToCovertex], [NSString displayOfDouble:self.distanceToFocus], [NSString displayOfDouble:self.eccentricity], nil];
+    self.outputs=[NSArray arrayWithObjects:[self displayForConicType], [self.center display], [self.vertex1 display], [self.vertex2 display], [self.coVertex1 display], [self.coVertex2 display], [self.focus1 display], [self.focus2 display], [NSString displayOfDouble:self.distanceToVertex], [NSString displayOfDouble:self.distanceToCovertex], [NSString displayOfDouble:self.distanceToFocus], [NSString displayOfDouble:self.eccentricity], nil];
 }
 
 

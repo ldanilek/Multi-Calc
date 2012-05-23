@@ -85,9 +85,6 @@
         for (UIViewController *viewController in grapherTabBar.viewControllers) {
             self.currentViewController=viewController;
         }
-        if (!self.portrait) {
-            [self orientationNotSupportedAlertWithMessage:@"For better results, rotate device right-side-up before opening Graphing Calculator, or rotate device now"];
-        }
     } else if ([segue.identifier isEqualToString:@"Scientific Calculator"]) {
         ScientificCalcController *scientific = segue.destinationViewController;
         self.currentViewController=scientific;
@@ -587,6 +584,18 @@
     [[UIDevice currentDevice] beginGeneratingDeviceOrientationNotifications];
 }
 
+- (void)loadVariables {
+    if (![[NSUserDefaults standardUserDefaults] dictionaryForKey:@"Variables"]) {
+        [Variables setStarterVariables];
+    } else {
+        NSDictionary *variables = [Variables variables];
+        NSString *randomVariable = [[variables allKeys] lastObject];
+        if ([[variables objectForKey:randomVariable] isKindOfClass:[NSString class]]) {
+            [Variables setStarterVariables];
+        }
+    }
+}
+
 - (void)viewDidLoad
 {
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(deviceOrientationChanged:) name:UIDeviceOrientationDidChangeNotification object:[UIDevice currentDevice]];
@@ -595,6 +604,7 @@
         [[NSUserDefaults standardUserDefaults] synchronize];
         [Variables setStarterVariables];
     }
+    [self loadVariables];
     [self setUp];
     [super viewDidLoad];
 }
