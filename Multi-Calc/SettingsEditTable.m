@@ -106,7 +106,7 @@
     NSString *title = [[self rowTitlesForSection:indexPath.section] objectAtIndex:indexPath.row];
     Setting *cellSetting = [Setting settingForTitle:title];
     EdittingType type = cellSetting.type;
-    if (type==YesNO) CellIdentifier=@"SwitchCell";
+    if (type==SettingTypeBoolean) CellIdentifier=@"SwitchCell";
     else CellIdentifier=@"NumberCell";
     
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
@@ -116,7 +116,7 @@
     
     cell.textLabel.text = title;
     
-    if (type==YesNO) {
+    if (type==SettingTypeBoolean) {
         UISwitch *onoffswitch = [[UISwitch alloc] initWithFrame:CGRectMake(0, 0, 10, 10)];
         BOOL shouldBeOn = cellSetting.value;
         [onoffswitch setOn:shouldBeOn animated:NO];

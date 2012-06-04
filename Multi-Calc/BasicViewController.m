@@ -79,7 +79,7 @@
     NSBlockOperation *calculation = [NSBlockOperation blockOperationWithBlock:^{
         self.brain.operand = [self.display.text analyzeExpression].real;
         [self.brain performOperation:operation];
-        NSString *answerString = [[NSNumberFormatter decimalNumberFormatter] stringFromDecimal:self.brain.operand];
+        NSString *answerString = [NSNumberFormatter stringFromDecimal:self.brain.operand];
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             self.display.text = answerString;
             NSLog(@"4-Function calculator answer:%@", answerString);

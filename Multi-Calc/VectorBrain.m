@@ -41,9 +41,8 @@
     point2 = [[self.inputs objectAtIndex:3] analyzePoint];
     magnitude = [[self.inputs objectAtIndex:4] analyzeExpression];
     direction = [[self.inputs objectAtIndex:5] analyzeAngle];
-    direction.radians=[Setting valueForSettingTitle:@"Radians"];
     BOOL from2Points=[point1 goodAndNotBlank]&&[point2 goodAndNotBlank];
-    BOOL fromMagAndDir = [magnitude goodAndNotBlank]&&[direction goodAndNotBlank];
+    BOOL fromMagAndDir = [magnitude goodAndNotBlank]&&[(id)direction goodAndNotBlank];
     BOOL fromVectors= [vector1 goodAndNotBlank]&&[vector2 goodAndNotBlank];
     BOOL fromVector = [vector1 goodAndNotBlank]&&!fromVectors;
 	if (!(fromVector||from2Points||fromMagAndDir||fromVectors)) {

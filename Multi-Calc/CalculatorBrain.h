@@ -29,6 +29,8 @@ typedef struct {
 
 @interface CalculatorBrain : NSObject 
 
+@property (nonatomic, readonly) BOOL rpn;
+
 - (void)replaceEquation:(Equation *)equation withEquation:(Equation *)equation;
 - (void)storeEquation:(Equation *)equation;
 - (void)removeEquation:(Equation *)equation;
@@ -41,9 +43,23 @@ typedef struct {
 - (NSArray *)functionsForParametric:(Equation *)equation;
 - (Function)functionForEquation:(NSString *)equation variable:(NSString *)variable;
 - (Function)functionForEquation:(Equation *)equation;
-@property NumberValue * operand;
-- (NumberValue *)computeExpression:(NSString *)expression;
-@property int nestedParenthesis;
-- (void)deleteCharacter:(NSString *)character;
+- (void)deleteCharacterAtIndex:(int)index;
+
+- (void)deleteExpressionIndex:(int)index;
+- (int)expressionCount;
+- (NSString *)expressionAtIndex:(int)index;
+- (NSString *)answerAtIndex:(int)index;
+- (NSString *)simplifiedAtIndex:(int)index;
+- (void)simplifyExpressionAtIndex:(int)index;
+
+- (NSString *)expressionToDisplay;
+
+- (void)equalsPressed;
+- (void)clearPressed;
+- (void)digitPressed:(NSString *)digit atIndex:(int)index;
+- (void)operationPressed:(NSString *)operation atIndex:(int)index;
+
+- (void)moveOperandUp:(int)index;
+- (void)moveOperandDown:(int)index;
 
 @end

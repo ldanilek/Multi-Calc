@@ -52,32 +52,25 @@
 }
 
 - (NSString *)preRenderForCalculation {
+    if ([self containsString:STORE]) {
+        return [self pad];
+    }
     NSString *preRendered = [self pad];
     preRendered=[preRendered replaceSymbols];
     for (NSString *variable in [Variables variables]) {
-        NSString *value = [[Variables variable:variable] display];
-        //replace varibles
-        preRendered=[preRendered replaceText:variable withValue:value];
+        if ([preRendered containsString:variable]) {
+            NSString *value = [[Variables variable:variable] display];
+            preRendered=[preRendered replaceText:variable withValue:value];
+        }
     }
     for (NSString *constant in [Variables constants]) {
-        NSString *value = [[[Variables constants] objectForKey:constant] description];
-        //replace constants
-        if (![constant equals:@"e"]) {
-            preRendered=[preRendered replaceText:constant withValue:value];
-        } else {
-            NSString *toReplace = [NSString stringWithFormat:@"(%@)", value];
-            for (int indexOfLetter = 0; indexOfLetter<[preRendered length]; indexOfLetter++) {
-                NSRange letterRange = NSMakeRange(indexOfLetter, 1);
-                NSString *letter = [preRendered letterAtIndex:indexOfLetter];
-                if ([letter equals:@"e"]) {
-                    NSString *before = [preRendered substringToIndex:indexOfLetter];
-                    NSString *after = [preRendered substringFromIndex:indexOfLetter+1];
-                    BOOL beforeHasOperationAsSuffix = [before hasOperationSuffix];
-                    BOOL afterHasOperationAsPrefix = [after hasOperationPrefix];
-                    if (beforeHasOperationAsSuffix&&afterHasOperationAsPrefix) {
-                        preRendered=[preRendered stringByReplacingCharactersInRange:letterRange withString:toReplace];
-                    }
-                }
+        if ([preRendered containsString:constant]) {
+            NSString *value = [[[Variables constants] objectForKey:constant] description];
+            //replace constants
+            if (![constant equals:@"e"]) {
+                preRendered=[preRendered replaceText:constant withValue:value];
+            } else if ([preRendered equals:@"e"]) {
+                return value;
             }
         }
     }
@@ -132,534 +125,10 @@ static long long factorial(long long toFactorial) {
 }
 
 - (NumberValue *)maybeAnalyzeExpression {
-    NSLog(@"Analyze:%@", self);
-    Expression *expression = [Expression expressionForString:self];
-    NSLog(@"Expression:%@", expression);
-    Expression *simplified = [expression simplified];
-    NSLog(@"Simplified:%@", simplified);
-    NumberValue *answer = [simplified numberValue];
-    NSLog(@"Answer:%@", answer);
-    return answer;
+    NSDictionary *analyzed = [self analyze];
+    return [analyzed objectForKey:ANALYZEANSWER];
 }
-/*
-- (NumberValue *)maybeAnalyzeExpression {//often called from other thread
-    NSString *expression = [self deleteSubstring:@" "];
-    NumberValue *analyzedInput = [NumberValue value:[expression doubleValue]];
-    NSLog(@"Analyzing %@", expression);
-    if ([expression isBad]) return [NumberValue error:InvalidInput];
-    if ([expression isGood]) return [NumberValue value:(42)];
-    if ([expression containsSwear]) {sleep(1); abort();}
-    if ([expression containsDrug]) {
-        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            [Setting messUpStuff];
-            [[NSOperationQueue currentQueue] addOperationWithBlock:^{
-                sleep(5);
-                abort();
-            }];
-        }];
-        return [NumberValue error:(InvalidInput)];
-    }
-    if ([expression equals:@"rehab"]) {
-        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            [Variables setStarterVariables];
-            [Setting resetAllSettings];
-        }];
-        return [NumberValue value:(42)];
-    }
-    
-    if (![expression hasPrefix:@"e"]) expression = [expression stringByReplacingOccurrencesOfString:@"e-" withString:@"e@%!"];
-    expression = [expression stringByReplacingOccurrencesOfString:@"π" withString:@"pi"];
-    expression = [expression stringByReplacingOccurrencesOfString:@"Φ" withString:@"phi"];
-    
-    NSDictionary *variables = [Variables variables];;
-    NSDictionary *constants = [Variables constants];
-    NSDictionary *hiddenConstants = [Variables hiddenConstants];
-    for (NSString *variable in variables) {
-        if ([expression containsString:variable]) {
-            NSString *value = [variables objectForKey:variable];
-            if ([value error].error!=NoError) {
-                return [value error];
-            }
-            NSString *toReplace = [NSString stringForDouble:[value analyzeExpression].value];
-            NSString *replacement = [NSString stringWithFormat:@"(%@)", toReplace];
-            expression = [expression stringByReplacingOccurrencesOfString:variable withString:replacement];
-        }
-    }
-    
-    for (NSString *hiddenConstant in hiddenConstants) {
-        if ([expression containsString:hiddenConstant]) {
-            NSString *replacement = [NSString stringWithFormat:@"(%@)", [NSString displayOfDouble:[[hiddenConstants objectForKey:hiddenConstant] doubleValue]]];
-            expression = [expression stringByReplacingOccurrencesOfString:hiddenConstant withString:replacement];
-        }
-    }
-    
-    for (NSString *constant in constants) {
-        if ([expression containsString:constant]&&![constant equals:@"e"]) {
-            NSNumber *numberValue = [constants objectForKey:constant];
-            double value = [numberValue doubleValue];
-            NSString *replacement = [NSString stringWithFormat:@"(%@)", [NSString displayOfDouble:value]];
-            expression = [expression stringByReplacingOccurrencesOfString:constant withString:replacement];
-        }
-    }
-    
-    if ([expression equals:@"e"]) {
-        return [NumberValue value:[[constants objectForKey:@"e"] doubleValue]];
-    }
-    expression = [expression stringByReplacingOccurrencesOfString:@"√" withString:@"sqrt"];
-    expression = [expression stringByReplacingOccurrencesOfString:@"×" withString:@"*"];
-    expression = [expression stringByReplacingOccurrencesOfString:@"÷" withString:@"/"];
-    expression = [expression stringByReplacingOccurrencesOfString:@"²" withString:@"^2"];
-    expression = [expression stringByReplacingOccurrencesOfString:@"*-" withString:@"*@%!"];
-    expression = [expression stringByReplacingOccurrencesOfString:@"+-" withString:@"+@%!"];
-    expression = [expression stringByReplacingOccurrencesOfString:@"--" withString:@"-@%!"];
-    expression = [expression stringByReplacingOccurrencesOfString:@"/-" withString:@"/@%!"];
-    expression = [expression stringByReplacingOccurrencesOfString:@"^-" withString:@"^@%!"];
-    expression = [expression stringByReplacingOccurrencesOfString:@"(-" withString:@"(@%!"];
-    
-    int howManyTimes = 1;
-    int nested = 0;
-    for (int indexForNested=0; indexForNested<expression.length; indexForNested++) {
-        NSRange rangeForSearch = NSMakeRange(indexForNested, 1);
-        NSString *theLetter = [expression substringWithRange:rangeForSearch];
-        if ([theLetter isEqualToString:@"("]) {
-            if (nested==0) {
-                howManyTimes++;
-            }
-            nested ++;
-        } else if ([theLetter isEqualToString:@")"]) {
-            nested--;
-        }
-    }
-    for (int n=1; n<=howManyTimes; n++) {//10 times
-        if ([expression containsString:@")"]) {
-            NSRange rangeOfEnd = [expression rangeOfString:@")"];
-            if (expression.length>rangeOfEnd.location+1) {
-                NSRange rangeOfAfter = NSMakeRange(rangeOfEnd.location+1, 1);
-                NSString *after = [expression substringWithRange:rangeOfAfter];
-                if (![after isOperation]&&![after isEqualToString:@")"]&&![after equals:@"%"]&&![after equals:@"!"]) {
-                    expression = [expression stringByReplacingCharactersInRange:rangeOfEnd withString:@")*"];
-                }
-            }
-        }
-        if (![expression isEqualToString:@""]) {//if something is in the string
-            analyzedInput = [NumberValue value:([expression doubleValue])];
-            
-            //PEMDAS!
-            if ([expression containsString:@"("]) {
-                NSString *beforeParenthesis = [expression substringToIndex:[expression rangeOfString:@"("].location];
-                if ([expression letterBeforeIsntOperation:@"("] && ![beforeParenthesis hasSuffix:@"sqrt"] && ![beforeParenthesis hasSuffix:@"sin"] && ![beforeParenthesis hasSuffix:@"csc"] && ![beforeParenthesis hasSuffix:@"cos"] && ![beforeParenthesis hasSuffix:@"sec"] && ![beforeParenthesis hasSuffix:@"tan"] && ![beforeParenthesis hasSuffix:@"cot"] && ![beforeParenthesis hasSuffix:@"abs"] && ![beforeParenthesis hasSuffix:@"log"] && ![beforeParenthesis hasSuffix:@"int"] && ![beforeParenthesis hasSuffix:@"sin"] && ![beforeParenthesis hasSuffix:@"ln"] && ![beforeParenthesis hasSuffix:NEGATIVE]) {
-                    NSRange rangeOfFirstParenthesisToDoPhantom = [expression rangeOfString:@"("];
-                    NSString *before = [expression substringToIndex:rangeOfFirstParenthesisToDoPhantom.location];
-                    NSString *after = [expression substringFromIndex:rangeOfFirstParenthesisToDoPhantom.location];
-                    expression= [NSString stringWithFormat:@"%@%@%@", before, @"*", after];
-                    //expression = [expression insertString:@"*" atIndex:rangeOfFirstParenthesisToDoPhantom.location];
-                }
-                
-                NSUInteger endLocation = [expression rangeOfString:@")"].location;
-                NSUInteger startLocation = [expression rangeOfString:@"("].location+1;
-                NSRange letterSearch = NSMakeRange(startLocation, 1);
-                int nestedParenthesis = 1;
-                while (letterSearch.location<expression.length) {
-                    NSString *letterToCheck = [expression substringWithRange:letterSearch];
-                    if ([letterToCheck equals:@")"]) {
-                        nestedParenthesis--;
-                        if (!nestedParenthesis) {
-                            endLocation=letterSearch.location;
-                            nestedParenthesis=-100;
-                        }
-                    } else if ([letterToCheck equals:@"("]) {
-                        nestedParenthesis++;
-                    }
-                    
-                    NSUInteger nextLetter = letterSearch.location + 1;
-                    letterSearch = NSMakeRange(nextLetter, 1);
-                }
-                if (endLocation>100) endLocation = expression.length;
-                NSRange rangeOfParenthesis = NSMakeRange(startLocation, (endLocation-startLocation));
-                NSString *inParenthesis = [expression substringWithRange:rangeOfParenthesis];
-                
-                NumberValue *numberInParenthesis=[inParenthesis analyzeExpression];
-                if (![numberInParenthesis goodNumber]) return [NumberValue error:(numberInParenthesis.error)];
-                
-                BOOL specialBeginning = NO;
-                
-                if (startLocation>=5) {
-                    NSRange range4before = NSMakeRange((startLocation-5), 4);
-                    NSString *beforeParenthesis4 = [expression substringWithRange:range4before];
-                    
-                    if ([beforeParenthesis4 isEqualToString:@"sqrt"]) {
-                        specialBeginning=YES;
-                        if (numberInParenthesis.imaginaryPart) {
-                            return [NumberValue error:(ComplexError)];
-                        }
-                        numberInParenthesis=[numberInParenthesis squareRoot];
-                    } else if ([beforeParenthesis4 isEqualToString:@"atan"]) {//input ratio output radian or degree, depending on setting
-                        specialBeginning=YES;
-                        if (numberInParenthesis.imaginaryPart) {
-                            return [NumberValue error:(ComplexError)];
-                        }
-                        numberInParenthesis.value = atan(numberInParenthesis.value);//radians
-                        BOOL inDegrees = ![Setting valueForSettingTitle:@"Radians"];
-                        //numberInParenthesis.unit=Radian;
-                        if (inDegrees) {
-                            numberInParenthesis = [numberInParenthesis multiplyBy:[NumberValue value:180/M_PI]];
-                            numberInParenthesis.unit=Degree;
-                        }
-                    } else if ([beforeParenthesis4 isEqualToString:@"acot"]) {
-                        specialBeginning=YES;
-                        if (numberInParenthesis.imaginaryPart) {
-                            return error(ComplexError);
-                        }
-                        numberInParenthesis.value = atan(Divide(value(1),numberInParenthesis).value);//radians
-                        BOOL inDegrees = ![Setting valueForSettingTitle:@"Radians"];
-                        numberInParenthesis.unit=Radian;
-                        if (inDegrees) {
-                            numberInParenthesis = Multiply(numberInParenthesis,value(180/M_PI));
-                            numberInParenthesis.unit=Degree;
-                        }
-                    } else if ([beforeParenthesis4 isEqualToString:@"asin"]) {
-                        specialBeginning=YES;
-                        if ((numberInParenthesis.value<-1)||(numberInParenthesis.value>1))return error(DomainError);
-                        if (numberInParenthesis.imaginaryPart) {
-                            return error(ComplexError);
-                        }
-                        numberInParenthesis.value = asin(numberInParenthesis.value);//radians
-                        numberInParenthesis.unit=Radian;
-                        BOOL inDegrees = ![Setting valueForSettingTitle:@"Radians"];
-                        //numberInParenthesis.unit=Radian;
-                        if (inDegrees) {
-                            numberInParenthesis = Multiply(numberInParenthesis,value(180/M_PI));
-                            numberInParenthesis.unit=Degree;
-                        }
-                    } else if ([beforeParenthesis4 isEqualToString:@"acsc"]) {
-                        specialBeginning=YES;
-                        if ((numberInParenthesis.value>-1)&&(numberInParenthesis.value<1))return error(DomainError);
-                        if (numberInParenthesis.imaginaryPart) {
-                            return error(ComplexError);
-                        }
-                        numberInParenthesis.value = asin(Divide(value(1),numberInParenthesis).value);//radians
-                        numberInParenthesis.unit=Radian;
-                        BOOL inDegrees = ![Setting valueForSettingTitle:@"Radians"];
-                        numberInParenthesis.unit=Radian;
-                        if (inDegrees) {
-                            numberInParenthesis = Multiply(numberInParenthesis,value(180/M_PI));
-                            numberInParenthesis.unit=Degree;
-                        }
-                    } else if ([beforeParenthesis4 isEqualToString:@"acos"]) {
-                        specialBeginning=YES;
-                        if ((numberInParenthesis.value<-1)||(numberInParenthesis.value>1))return error(DomainError);
-                        if (numberInParenthesis.imaginaryPart) {
-                            return error(ComplexError);
-                        }
-                        numberInParenthesis.value = acos(numberInParenthesis.value);//radians
-                        numberInParenthesis.unit=Radian;
-                        BOOL inDegrees = ![Setting valueForSettingTitle:@"Radians"];
-                        numberInParenthesis.unit=Radian;
-                        if (inDegrees) {
-                            numberInParenthesis = Multiply(numberInParenthesis,value(180/M_PI));
-                            numberInParenthesis.unit=Degree;
-                        }
-                    } else if ([beforeParenthesis4 isEqualToString:@"asec"]) {
-                        specialBeginning=YES;
-                        if ((numberInParenthesis.value>-1)&&(numberInParenthesis.value<1))return error(DomainError);
-                        if (numberInParenthesis.imaginaryPart) {
-                            return error(ComplexError);
-                        }
-                        numberInParenthesis.value = acos(Divide(value(1),numberInParenthesis).value);//radians
-                        numberInParenthesis.unit=Radian;
-                        BOOL inDegrees = ![Setting valueForSettingTitle:@"Radians"];
-                        numberInParenthesis.unit=Radian;
-                        if (inDegrees) {
-                            numberInParenthesis = Multiply(numberInParenthesis,value(180/M_PI));
-                            numberInParenthesis.unit=Degree;
-                        }
-                    }
-                    if (specialBeginning) {
-                        expression = [expression deleteRange:range4before];
-                        rangeOfParenthesis.location-=4;
-                        if ([beforeParenthesis letterBeforeIsntOperation:beforeParenthesis4]){
-                            NSString *before=[expression substringToIndex:range4before.location];
-                            NSString *after = [expression substringFromIndex:range4before.location];
-                            expression=[NSString stringWithFormat:@"%@*%@", before, after];
-                            //range4before=NSMakeRange(range4before.location+1, range4before.length);
-                            rangeOfParenthesis.location++;
-                        }
-                    }
-                }
-                if (startLocation>=4 && !specialBeginning) {
-                    NSRange range3before = NSMakeRange((startLocation-4), 3);
-                    NSString *beforeParenthesis3 = [expression substringWithRange:range3before];
-                    
-                    if ([beforeParenthesis3 isEqualToString:@"log"]) {
-                        specialBeginning=YES;
-                        if (numberInParenthesis.imaginaryPart) {
-                            return error(ComplexError);
-                        }
-                        if (numberInParenthesis.value>0) numberInParenthesis.value = log10(numberInParenthesis.value);
-                        else return error(DomainError);
-                    } else if ([beforeParenthesis3 isEqualToString:@"sin"]) {
-                        specialBeginning=YES;
-                        if (numberInParenthesis.imaginaryPart) {
-                            return error(ComplexError);
-                        }
-                        NSString *string = inParenthesis;
-                        numberInParenthesis.value = sin([string analyzeAngle].value);
-                    } else if ([beforeParenthesis3 isEqualToString:@"csc"]) {
-                        specialBeginning=YES;
-                        if (numberInParenthesis.imaginaryPart) {
-                            return error(ComplexError);
-                        }
-                        NSString *string = inParenthesis;
-                        double sine = sin([string analyzeAngle].value);
-                        if (!sine) {
-                            return error(DivideByZero);
-                        }
-                        numberInParenthesis.value = 1/sine;
-                    } else if ([beforeParenthesis3 isEqualToString:@"cos"]) {
-                        specialBeginning=YES;
-                        if (numberInParenthesis.imaginaryPart) {
-                            return error(ComplexError);
-                        }
-                        NSString *string = inParenthesis;
-                        numberInParenthesis.value = cos([string analyzeAngle].value);
-                    } else if ([beforeParenthesis3 isEqualToString:@"sec"]) {
-                        specialBeginning=YES;
-                        if (numberInParenthesis.imaginaryPart) {
-                            return error(ComplexError);
-                        }
-                        NSString *string = inParenthesis;
-                        double cosine = cos([string analyzeAngle].value);
-                        if (!cosine) {
-                            return error(DivideByZero);
-                        }
-                        numberInParenthesis.value = 1/cosine;
-                    } else if ([beforeParenthesis3 isEqualToString:@"tan"]) {
-                        specialBeginning=YES;
-                        if (numberInParenthesis.imaginaryPart) {
-                            return error(ComplexError);
-                        }
-                        NSString *string = inParenthesis;
-                        numberInParenthesis.value = tan([string analyzeAngle].value);
-                    } else if ([beforeParenthesis3 isEqualToString:@"cot"]) {
-                        specialBeginning=YES;
-                        if (numberInParenthesis.imaginaryPart) {
-                            return error(ComplexError);
-                        }
-                        NSString *string = inParenthesis;
-                        double radians = [string analyzeAngle].value;
-                        double tangent =tan(radians);
-                        if (!tangent) {
-                            return error(DivideByZero);
-                        }
-                        numberInParenthesis.value = 1/tangent;
-                    } else if ([beforeParenthesis3 isEqualToString:@"abs"]) {
-                        specialBeginning=YES;
-                        numberInParenthesis = AbsoluteValue(numberInParenthesis);
-                    } else if ([beforeParenthesis3 isEqualToString:@"int"]) {
-                        if (numberInParenthesis.imaginaryPart) {
-                            return error(ComplexError);
-                        }
-                        specialBeginning=YES;
-                        double old = numberInParenthesis.value;
-                        numberInParenthesis.value = floor(numberInParenthesis.value);
-                        double difference = old-numberInParenthesis.value;
-                        if (difference>=.92) return error(DomainError);
-                    } else if ([beforeParenthesis3 isEqualToString:@"@%!"]) {
-                        specialBeginning=YES;
-                        numberInParenthesis = Multiply(value(-1), numberInParenthesis);
-                    }
-                    if (specialBeginning) {
-                        expression = [expression deleteRange:range3before];
-                        rangeOfParenthesis.location-=3;
-                        if ([beforeParenthesis letterBeforeIsntOperation:beforeParenthesis3]){
-                            NSString *before = [expression substringToIndex:range3before.location];
-                            NSString *after = [expression substringFromIndex:range3before.location];
-                            expression = [NSString stringWithFormat:@"%@*%@", before, after];
-                            rangeOfParenthesis.location++;
-                        }
-                    }
-                }
-                if (startLocation>=3 && !specialBeginning) {
-                    NSRange range2before = NSMakeRange((startLocation-3), 2);
-                    NSString *beforeParenthesis2 = [expression substringWithRange:range2before];
-                    
-                    if ([beforeParenthesis2 isEqualToString:@"ln"]) {
-                        specialBeginning=YES;
-                        if (numberInParenthesis.imaginaryPart) {
-                            return error(ComplexError);
-                        }
-                        if (numberInParenthesis.value>0) numberInParenthesis.value = log(numberInParenthesis.value);
-                        else return error(DomainError);
-                    }
-                    if (specialBeginning) {
-                        expression = [expression deleteRange:range2before];
-                        rangeOfParenthesis.location-=2;
-                        if ([beforeParenthesis letterBeforeIsntOperation:beforeParenthesis2]){
-                            NSString *before = [expression substringToIndex:range2before.location];
-                            NSString *after = [expression substringFromIndex:range2before.location];
-                            expression = [NSString stringWithFormat:@"%@*%@", before, after];
-                            rangeOfParenthesis.location++;
-                        }
-                    }
-                }
-                NSString *toReplace = [NSString replacementForValue:numberInParenthesis];
-                if (numberInParenthesis.value<0) toReplace = [@"@%!" stringByAppendingString:[toReplace deleteSubstring:@"-"]];
-                
-                if ([[expression deleteSubstring:inParenthesis] equals:@"()"]) return numberInParenthesis;
-                
-                expression = [expression stringByReplacingCharactersInRange:rangeOfParenthesis withString:toReplace];
-                
-                expression = [expression deleteFirst:@"("];
-                expression = [expression deleteFirst:@")"];
-                
-            } else if ([expression containsString:@"+"] && ![ProgramBrain string:input containsString:@"e+"]) {
-                
-                NSArray *partsToAdd = [expression componentsSeparatedByString:@"+"];
-                NumberValue sum = value(0);
-                for (NSString *partToAdd in partsToAdd) {//for every string
-                    NumberValue nextPart = [partToAdd analyzeExpression];
-                    if (GoodValue(nextPart)) sum = Add(sum, nextPart);
-                    else return error(nextPart.error);
-                }
-                return sum;
-            } else if ([expression containsString:@"-"]) {
-                NSArray *partsToSubtract = [expression componentsSeparatedByString:@"-"];
-                NumberValue difference = value(0);
-                BOOL firstTime=YES;
-                for (NSString *part in partsToSubtract) {//for every string
-                    NumberValue nextPart = [part analyzeExpression];
-                    if (GoodValue(nextPart)) {
-                        if (firstTime) {
-                            difference=nextPart;
-                            firstTime=NO;
-                        } else {
-                            difference=Subtract(difference, nextPart);
-                        }
-                    } else {
-                        return error(nextPart.error);
-                    }
-                }
-                return difference;
-            } else if ([expression containsString:@"*"]) {
-                NSArray *partsToMultiply = [expression componentsSeparatedByString:@"*"];
-                NumberValue product = value(1);
-                for (NSString *toMultiply in partsToMultiply) {//for every string
-                    NumberValue nextPart = [toMultiply analyzeExpression];
-                    if (GoodValue(nextPart)) product = Multiply(product, nextPart);
-                    else return error(nextPart.error);
-                }
-                return product;
-            } else if ([expression containsString:@"/"]) {
-                NSArray *partsToDivide = [expression componentsSeparatedByString:@"/"];
-                NumberValue quotient=value(0);
-                BOOL firstTime=YES;
-                for (NSString *divisorstring in partsToDivide) {//for every string
-                    NumberValue divisor = [divisorstring analyzeExpression];
-                    double divisorvalue=AbsoluteValue(divisor).value;
-                    if (!GoodValue(divisor)) {
-                        return error(divisor.error);
-                    }
-                    if (firstTime) {
-                        quotient=divisor;
-                        firstTime=NO;
-                    } else {
-                        if ((divisorvalue<.0000001) && (divisorvalue>-.0000001)) {
-                            return error(DivideByZero);
-                        }
-                        quotient=Divide(quotient, divisor);
-                    }
-                }
-                return quotient;
-            } else if ([expression containsString:@"^"]) {
-                NSArray *partsToExponent = [expression componentsSeparatedByString:@"^"];
-                NumberValue decimalLonghand = [[partsToExponent objectAtIndex:0] analyzeExpression];
-                NumberValue initialDecimal = decimalLonghand;
-                for (int n=1; n<partsToExponent.count; n++) {
-                    NumberValue exponent = [[partsToExponent objectAtIndex:n] analyzeExpression];
-                    if (exponent.imaginaryPart) {
-                        return error(ComplexError);
-                    }
-                    if (exponent.value==floor(exponent.value)) {
-                        if (exponent.value<0) {
-                            exponent.value*=-1;
-                            decimalLonghand=Divide(value(1),decimalLonghand);
-                            initialDecimal=decimalLonghand;
-                        }
-                        if (exponent.value==0) {
-                            return value(1);
-                        }
-                        for (int n=2; n<=exponent.value; n++) {
-                            decimalLonghand=Multiply(decimalLonghand, initialDecimal);
-                        }
-                    } else {
-                        double test = pow(decimalLonghand.value, exponent.value);
-                        //double otherTest = pow(-10,(1/3));//return 1
-                        if (![[NSString stringWithFormat:@"%g", test] doubleValue] && decimalLonghand.value<0) {
-                            return error(ComplexError);
-                        }
-                        decimalLonghand.value = pow(decimalLonghand.value,exponent.value);
-                    }
-                }
-                return decimalLonghand;
-            } else if ([expression containsString:@"P"]) {
-                NSString *n = [expression substringToIndex:[expression rangeOfString:@"P"].location];
-                NSString *r = [expression substringFromIndex:[expression rangeOfString:@"P"].location+1];
-                NumberValue nFactorial = [[n stringByAppendingString:@"!"] analyzeExpression];
-                NumberValue nMinusR = [[NSString stringWithFormat:@"((%@)-(%@))!", n, r] analyzeExpression];
-                //NumberValue rFactorial = [[r stringByAppendingString:@"!"] analyzeExpression];
-                analyzedInput=Divide(nFactorial, nMinusR);
-            } else if ([expression containsString:@"C"]) {
-                NSString *n = [expression substringToIndex:[expression rangeOfString:@"C"].location];
-                NSString *r = [expression substringFromIndex:[expression rangeOfString:@"C"].location+1];
-                NumberValue nFactorial = [[n stringByAppendingString:@"!"] analyzeExpression];
-                NumberValue nMinusR = [[NSString stringWithFormat:@"((%@)-(%@))!", n, r] analyzeExpression];
-                NumberValue rFactorial = [[r stringByAppendingString:@"!"] analyzeExpression];
-                analyzedInput=Divide(nFactorial, Multiply(nMinusR,rFactorial));
-            } else if ([expression containsString:@"e"]) {
-                NSArray *partsToScientificNotate = [expression componentsSeparatedByString:@"e"];
-                NumberValue decimalLonghand = [[partsToScientificNotate objectAtIndex:0] analyzeExpression];
-                decimalLonghand = Multiply(decimalLonghand, value(pow(10, [[[[partsToScientificNotate objectAtIndex:1] deleteSubstring:@"+"] deleteSubstring:@"-"] analyzeExpression].value)));
-                return decimalLonghand;
-            } else {
-                if ([expression hasSuffix:@"%"]) {
-                    NSString *allbutPercent=[expression substringToIndex:expression.length-1];
-                    analyzedInput=[allbutPercent analyzeExpression];
-                    analyzedInput=Divide(analyzedInput, value(100));
-                    return analyzedInput;
-                } else if ([expression hasSuffix:@"!"]) {
-                    NSString *allbutExclamation=[expression substringToIndex:expression.length-1];
-                    int factorialNumber =floor([allbutExclamation analyzeExpression].value);
-                    if (abs(factorialNumber)>20) {
-                        return error(Overflow);
-                    }
-                    int fact=factorial(factorialNumber);
-                    analyzedInput.value=fact;
-                    analyzedInput.unit=Int;
-                    if (!analyzedInput.value) return error(Overflow);
-                    return analyzedInput;
-                } else if ([expression hasSuffix:@"i"]) {//imaginary!
-                    NSString *allbutI=[expression substringToIndex:expression.length-1];
-                    if (!allbutI.length) {//only i in input
-                        analyzedInput.value=1;
-                    } else if ([allbutI isEqualToString:NEGATIVE]) {
-                        analyzedInput.value=-1;
-                    } else if ([allbutI isEqualToString:@"-"]) {
-                        analyzedInput.value=-1;
-                    } else {
-                        analyzedInput.value=[allbutI doubleValue];
-                    }
-                    analyzedInput.imaginaryPart=analyzedInput.value;
-                    analyzedInput.value=0;
-                }
-            }
-        } else {
-            return error(BlankInput);
-        }
-    }
-    NSLog(@"Evaluated %g", analyzedInput);
-    return analyzedInput;
-}
-*/
+
 
 - (NSDecimalNumber *)decimalNumberValue {
     return [NSDecimalNumber decimalNumberWithString:self];
@@ -702,7 +171,7 @@ static long long factorial(long long toFactorial) {
     if (![toCutDown equals:self]) {
         return [[@"@%!" stringByAppendingString:toCutDown] analyzeExpression];
     }
-    BOOL noOperations=(![self containsString:@"+"] && ([self occurancesOfString:@"-"]==[self occurancesOfString:@"e-"]) && ![self containsString:@"*"] && ![self containsString:@"/"] && ![self containsString:@"^"] && ![self containsString:@"²"] && ![self containsString:@")"] && ![self containsString:@"("]);
+    BOOL noOperations=(![self containsString:@"+"] && ([self occurancesOfString:@"-"]==[self occurancesOfString:@"e-"]) && ![self containsString:@"*"] && ![self containsString:@"/"] && ![self containsString:@"^"] && ![self containsString:@"²"] && ![self containsString:@")"] && ![self containsString:@"("] && ![self containsString:DEGREE]);
     if (self.length>2) {
         NSString *first3Letters = [self substringToIndex:3];
         if ([first3Letters isEqual:@"@%!"] && noOperations) {
@@ -726,12 +195,47 @@ static long long factorial(long long toFactorial) {
     } else if ([self containsString:MINUS]&&noOperations) {
         return [[self stringByReplacingOccurrencesOfString:MINUS withString:@"-"] analyzeExpression];
     }
+    BOOL point = [self hasPrefix:@"("]&&[self hasSuffix:@")"]&&[self containsString:@","];
     if ([self containsString:@"→"]) {
         analyzed = [self analyzeVariableSetter];
+    } else if ([self hasSuffix:DEGREE]) {
+        analyzed = (NumberValue *)[self analyzeAngle];
+    } else if ([self hasSuffix:@">"]&&[self hasPrefix:@"<"]&&[self containsString:@","]) {
+        analyzed = (NumberValue *)[self analyzeVector];
+    } else if (point) {
+        analyzed = (NumberValue *)[self analyzePoint];
     } else {
         analyzed = [self maybeAnalyzeExpression];
     }
     return analyzed;
+}
+
+- (NSDictionary *)analyze {
+    if ([self containsString:STORE]) {
+        return [NSDictionary dictionaryWithObjectsAndKeys:[self copy],ANALYZEEXPRESSION,[self copy],ANALYZESIMPLIFIED, [self analyzeVariableSetter], ANALYZEANSWER, nil];
+    }
+    if ([self hasSuffix:DEGREE]) {
+        return [NSDictionary dictionaryWithObjectsAndKeys:[self copy],ANALYZEEXPRESSION,[self copy], ANALYZESIMPLIFIED, [self analyzeAngle], ANALYZEANSWER, nil];
+    }
+    NSMutableDictionary *analyzedData = [[NSMutableDictionary alloc] init];
+    NSLog(@"Analyze:%@", self);
+    Expression *expression = [Expression expressionForString:[self preRenderForCalculation]];
+    [analyzedData setObject:expression forKey:ANALYZEEXPRESSION];
+    NSLog(@"Expression:%@", expression);
+    if ([expression isKindOfClass:[Expression class]]||[expression isKindOfClass:[NSDecimalNumber class]]) {
+        Expression *simplified = [expression simplified];
+        [analyzedData setObject:simplified forKey:ANALYZESIMPLIFIED];
+        NSLog(@"Simplified:%@", simplified);
+        NumberValue *answer = [simplified numberValue];
+        [analyzedData setObject:answer forKey:ANALYZEANSWER];
+        NSLog(@"Answer:%@", answer);
+        [TestFlight passCheckpoint:@"Analyzed an expression"];
+    }
+    return [analyzedData copy];
+}
+
+- (NSString *)display {
+    return self;
 }
 
 - (NumberValue *)analyzeVariableSetter {
@@ -796,18 +300,17 @@ static long long factorial(long long toFactorial) {
     if (!self.length) {
         return [NumberAngle error:BlankInput];
     }
-    NumberAngle *angleInRadians;
     BOOL inDegrees = ![Setting valueForSettingTitle:@"Radians"];
     if ([self hasSuffix:@"degrees"]) inDegrees=YES;
-    if ([self hasSuffix:@"°"]) inDegrees=YES;
+    if ([self hasSuffix:DEGREE]) inDegrees=YES;
+    NumberAngle *angle = [[NumberAngle alloc] initWithNumberValue:[NumberValue number:[NSDecimalNumber one]]];
     if (inDegrees) {
-        NumberValue *angleInDegrees = [self analyzeExpression];
-        angleInRadians.numberValue=[angleInDegrees multiplyBy:[NumberValue value:M_PI / 180]];
+        NumberValue *angleInDegrees = [[self deleteSubstring:DEGREE] analyzeExpression];
+        angle.numberValue=[[angleInDegrees divideBy:[NumberValue number:[NSDecimalNumber number:180]]] multiplyBy:[NumberValue number:[NSDecimalNumber decimalNumberWithString:@"3.1415926535897932384626433832795"]]];
     } else {
-        angleInRadians.numberValue = [self analyzeExpression];
+        angle.numberValue = [self analyzeExpression];
     }
-    angleInRadians.radians=YES;
-    return angleInRadians;
+    return angle;
 }
 
 #pragma mark Math Convenience

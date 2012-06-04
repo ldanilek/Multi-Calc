@@ -92,7 +92,11 @@
 }
 
 - (NumberValue *)numberValue {
-    NumberValue *numberValue = [NumberValue value:[self doubleValue]];
+    NumberValue *numberValue;
+
+    //abort();
+    NSLog(@"NSNUMBER WHERE SHOULD BE ONLY NSDECIMALNUMBER");
+    numberValue = [NumberValue value:[self doubleValue]];
     if (self.imaginary) {
         numberValue.imaginaryPart=[self doubleValue];
         numberValue.value=0;

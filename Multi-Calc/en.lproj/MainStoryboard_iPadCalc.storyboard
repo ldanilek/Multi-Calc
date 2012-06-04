@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="1.1" toolsVersion="2182" systemVersion="11D50" targetRuntime="iOS.CocoaTouch.iPad" propertyAccessControl="none" initialViewController="2">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="1.1" toolsVersion="2182" systemVersion="11E53" targetRuntime="iOS.CocoaTouch.iPad" propertyAccessControl="none" initialViewController="2">
     <dependencies>
         <deployment defaultVersion="1296" identifier="iOS"/>
         <development defaultVersion="4200" identifier="xcode"/>
@@ -318,7 +318,7 @@
                                     </tableViewCell>
                                 </cells>
                             </tableViewSection>
-                            <tableViewSection headerTitle="Graph" id="mml-Lb-2Lu">
+                            <tableViewSection headerTitle="Graphing Calculator" id="mml-Lb-2Lu">
                                 <cells>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="FQ0-K0-EJf" style="IBUITableViewCellStyleDefault" id="0Wn-O4-pt0">
                                         <rect key="frame" x="0.0" y="232" width="768" height="45"/>
@@ -327,7 +327,7 @@
                                             <rect key="frame" x="45" y="1" width="658" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" text="Display" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" id="FQ0-K0-EJf">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" text="Graph" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" id="FQ0-K0-EJf">
                                                     <rect key="frame" x="10" y="0.0" width="638" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
@@ -340,13 +340,13 @@
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="A8Q-AS-o9V" style="IBUITableViewCellStyleDefault" id="U2B-rR-cLX">
-                                        <rect key="frame" x="0.0" y="277" width="768" height="45"/>
+                                        <rect key="frame" x="0.0" y="277" width="768" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
                                             <rect key="frame" x="45" y="0.0" width="658" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" text="Graph Data" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" id="A8Q-AS-o9V">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" text="Table" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" id="A8Q-AS-o9V">
                                                     <rect key="frame" x="10" y="0.0" width="638" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
@@ -358,37 +358,14 @@
                                         </view>
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                     </tableViewCell>
-                                </cells>
-                            </tableViewSection>
-                            <tableViewSection headerTitle="Table" id="ZbX-O0-cMd">
-                                <cells>
-                                    <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="z5u-P4-NFj" style="IBUITableViewCellStyleDefault" id="ZZf-ab-ymr">
-                                        <rect key="frame" x="0.0" y="366" width="768" height="45"/>
-                                        <autoresizingMask key="autoresizingMask"/>
-                                        <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
-                                            <rect key="frame" x="45" y="1" width="658" height="43"/>
-                                            <autoresizingMask key="autoresizingMask"/>
-                                            <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" text="View" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" id="z5u-P4-NFj">
-                                                    <rect key="frame" x="10" y="0.0" width="638" height="43"/>
-                                                    <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
-                                                    <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
-                                                </label>
-                                            </subviews>
-                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
-                                        </view>
-                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                                    </tableViewCell>
-                                    <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="nsi-BJ-imZ" style="IBUITableViewCellStyleDefault" id="2UB-bh-3ZV">
-                                        <rect key="frame" x="0.0" y="411" width="768" height="45"/>
+                                    <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="SettingGroupCell" textLabel="hQH-pR-IJM" style="IBUITableViewCellStyleDefault" id="Dzj-5u-ipg">
+                                        <rect key="frame" x="0.0" y="321" width="768" height="45"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
                                             <rect key="frame" x="45" y="0.0" width="658" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" text="Data" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" id="nsi-BJ-imZ">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" text="Calculator" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" id="hQH-pR-IJM">
                                                     <rect key="frame" x="10" y="0.0" width="638" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
@@ -2124,7 +2101,6 @@
                     <tabBarItem key="tabBarItem" title="Expression" id="W4o-wC-hDe"/>
                     <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
                     <connections>
-                        <outlet property="answerKey" destination="8sT-uQ-yT7" id="pfu-T2-lV2"/>
                         <outlet property="buttonScrollView" destination="z7N-0w-0uO" id="O18-Nf-zud"/>
                         <outlet property="expressionTextView" destination="xok-Cp-mPa" id="REL-Ib-7wh"/>
                         <outlet property="expressions" destination="r3X-Zh-ig5" id="pyG-dY-aTC"/>
@@ -2725,6 +2701,6 @@
     <inferredMetricsTieBreakers>
         <segue reference="L7Z-QR-iig"/>
         <segue reference="Xmv-Of-BRt"/>
-        <segue reference="jBC-2X-TPX"/>
+        <segue reference="LUZ-cB-YNS"/>
     </inferredMetricsTieBreakers>
 </document>

@@ -17,10 +17,15 @@
 #define CURRENTPROCESSKEY @"key for current process"
 
 #define STORE @"→"
+#define DEGREE @"°"
 
 #import "NSNumber+ExpressionNumber.h"
 
 #import "NumberValue.h"
+
+#define ANALYZEEXPRESSION @"Analyze expression key"
+#define ANALYZESIMPLIFIED @"Analyze simplified key"
+#define ANALYZEANSWER @"Analyze answer key"
 
 @interface NSString (MathematicAnalyzation)
 
@@ -36,7 +41,9 @@
 - (NumberCoordinate *)analyzePoint;
 - (NumberValue *)analyzeExpression;
 - (NumberValue *)analyzeVariableSetter;
+- (NSDictionary *)analyze;
 
 - (NSString *)convertBase:(int)base toBase:(int)base;
+- (NSDictionary *)analyze;
 
 @end

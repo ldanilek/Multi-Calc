@@ -15,7 +15,8 @@
 - (void)editVariableController:(EditVariablesController *)evc changedVariable:(NSString *)variable toVariable:(NSString *)newVariable andValue:(NSString *)value toValue:(NSString *)newValue
 {
     [Variables deleteVariable:variable];
-    [Variables setVariable:newVariable toValue:[newValue analyzeExpression]];
+    id newValueAnalyzed = [newValue analyzeExpression];
+    [Variables setVariable:newVariable toValue:newValueAnalyzed];
     NSMutableDictionary *mutable = [[NSMutableDictionary alloc] initWithDictionary:self.variableDictionary];
     [mutable removeObjectForKey:variable];
     [mutable setObject:[Variables storageForValue:[newValue analyzeExpression]] forKey:newVariable];

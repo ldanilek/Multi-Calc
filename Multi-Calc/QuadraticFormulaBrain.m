@@ -75,8 +75,8 @@
         self.k=c;
         self.h=[NumberValue value:0];
     }
-    Expression *x1Expression = [[Expression expressionForString:[NSString stringWithFormat:@"(%g+sqrt(%g^2-4*%g*%g))/(2*%g)", -1*self.b.value, self.b.value, self.a.value, self.c.value, self.a.value]] simplified];
-    Expression *x2Expression = [[Expression expressionForString:[NSString stringWithFormat:@"(%g-sqrt(%g^2-4*%g*%g))/(2*%g)", -1*self.b.value, self.b.value, self.a.value, self.c.value, self.a.value]] simplified];
+    Expression *x1Expression = [[Expression expressionForString:[NSString stringWithFormat:@"(%g+sqrt(%@^2-4*%@*%@))/(2*%@)", -1*self.b.value, self.b, self.a, self.c, self.a]] simplified];
+    Expression *x2Expression = [[Expression expressionForString:[NSString stringWithFormat:@"(%g-sqrt(%@^2-4*%@*%@))/(2*%@)", -1*self.b.value, self.b, self.a, self.c, self.a]] simplified];
     NSLog(@"X1 is %@", x1Expression);
     NSLog(@"X2 is %@", x2Expression);
     self.expressionX1=x1Expression;

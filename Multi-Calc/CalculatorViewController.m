@@ -12,7 +12,7 @@
 #import "NSArray+Convenience.h"
 #import "UIViewController+Convenience.h"
 
-@interface CalculatorViewController()
+@interface CalculatorViewController() <UIActionSheetDelegate>
 @property (weak, nonatomic) IBOutlet UIPageControl *pageControl;
 + (NSString *)insertString:(NSString *)inserted intoString:(NSString *)superstring atIndex:(unsigned int)index;
 - (void)performScroll;
@@ -21,6 +21,31 @@
 @end
 
 @implementation CalculatorViewController
+
+- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
+    NSString *titleOfButton = [actionSheet buttonTitleAtIndex:buttonIndex];
+    int expressionIndex = [self.expressions indexPathForSelectedRow].row;
+    if ([titleOfButton containsString:@"Insert Expression"]) {
+        [self.brain digitPressed:[NSString stringWithFormat:@"(%@)",[self.brain expressionAtIndex:expressionIndex]] atIndex:self.cursorIndex];
+        self.cursorIndex+=2+[self.brain expressionAtIndex:expressionIndex].length;
+    } else if ([titleOfButton containsString:@"Insert Answer"]) {
+        [self.brain digitPressed:[self.brain answerAtIndex:expressionIndex] atIndex:self.cursorIndex]; self.cursorIndex+=[self.brain answerAtIndex:expressionIndex].length;
+    } else if ([titleOfButton containsString:@"Simplify"]) {
+        [self.brain simplifyExpressionAtIndex:expressionIndex];
+    } else if (buttonIndex==actionSheet.destructiveButtonIndex) {
+        [self.brain deleteExpressionIndex:expressionIndex];
+    } else if ([titleOfButton containsString:@"Up"]) {
+        [self.brain moveOperandUp:(int)expressionIndex];
+    } else if ([titleOfButton containsString:@"Down"]) {
+        [self.brain moveOperandDown:(int)expressionIndex];
+    } else if ([titleOfButton containsString:@"Insert Operand"]) {
+        [self.brain digitPressed:[self.brain answerAtIndex:expressionIndex] atIndex:self.cursorIndex]; self.cursorIndex+=[self.brain answerAtIndex:expressionIndex].length;
+    }
+    if (expressionIndex!=actionSheet.cancelButtonIndex) {
+        [self expressionsChanged];
+    }
+    [self.expressions deselectRowAtIndexPath:[self.expressions indexPathForSelectedRow] animated:YES];
+}
 
 #pragma mark - Typing
 @synthesize expressionTextView = _expressionTextView;
@@ -32,29 +57,7 @@
     return [NSString stringWithFormat:@"%@%@%@", before, inserted, after];
 }
 
-- (void)addTextToDisplay:(NSString *)text {
-    self.expressionTextView.text=[CalculatorViewController insertString:text intoString:self.expressionTextView.text atIndex:self.cursorIndex];
-    self.cursorIndex+=text.length;
-}
-
-@synthesize expressionsAndAnswers=_expressionsAndAnswers;
-
-- (void)addToDisplayCharacter:(NSString *)character
-{
-    if (!character.length) {
-        NSLog(@"No Character"); return;
-    }
-    [self noBlinkingOrCursor];
-    if ([[self.class operationsWhichNeedArgumentBefore] containsObject:character]) {//auto-insert Ans
-        if (!self.expressionTextView.text.length) {
-            character = [@"Ans" stringByAppendingString:character];
-        }
-    }
-    [self addTextToDisplay:character];
-    [self blink];
-    NSRange cursorRange =[self.expressionTextView.text rangeOfString:CURSOR];
-    [self.expressionTextView scrollRangeToVisible:cursorRange];
-}
+@synthesize expressions=_expressions;
 
 - (IBAction)backToMenu:(id)sender {
     [[self presentingViewController] dismissModalViewControllerAnimated:YES];
@@ -64,6 +67,10 @@
 {
     NSString *operation = sender.currentTitle;
     [self operationName:operation];
+    if (self.brain.rpn) {
+        self.cursorIndex=0;
+    }
+    [self expressionsChanged];
 }
 
 - (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView {
@@ -77,17 +84,6 @@
 
 @synthesize cursorIndex=_cursorIndex;
 
-- (void)setCursorIndex:(unsigned int)cursorIndex {//range: 0 to end of screen
-    if (cursorIndex!=_cursorIndex) {
-        NSString *currentText = [self.expressionTextView.text stringByReplacingOccurrencesOfString:CURSOR withString:@""];
-        if (cursorIndex>currentText.length) {
-            cursorIndex=currentText.length;
-        }
-        _cursorIndex=cursorIndex;
-        [self blink];
-    }
-}
-
 - (void)insertCursor {
     NSString *newLineText = self.expressionTextView.text;
     newLineText = [CalculatorViewController insertString:CURSOR intoString:newLineText atIndex:self.cursorIndex];
@@ -98,6 +94,8 @@
 - (void)blink {
     [self noBlinkingOrCursor];
     [self insertCursor];
+    NSRange cursorRange =[self.expressionTextView.text rangeOfString:CURSOR];
+    [self.expressionTextView scrollRangeToVisible:cursorRange];
 }
 
 - (void)noBlinkingOrCursor {
@@ -125,32 +123,17 @@
 
 - (void)equals {
     if (!self.expressionTextView.text.length) {
-        [self addToDisplayCharacter:@"Ans"];
+        [self.brain digitPressed:@"Ans" atIndex:self.cursorIndex];
     }
-    
-    [self noBlinkingOrCursor];
-    NSString *toCalculate = self.expressionTextView.text;
     NSOperationQueue * calculateQueue = [[NSOperationQueue alloc] init];
-    void(^uiBlock)(NumberValue *) = ^(NumberValue *answer) {
-        BOOL hasNotChanged = NO;
-        NSString *mayBeChanged = self.expressionTextView.text;
-        hasNotChanged = [mayBeChanged isEqualToString:toCalculate];
-        if (hasNotChanged) {//if user hasn't changed equation
-            [self expressionAnswer:answer];//adds "=<#answer#>"l
-        }
+    void(^uiBlock)(void) = ^ {
+        self.cursorIndex=0;
+        [self expressionsChanged];
     };
     void(^calculationBlock)(void) = ^(void) {
-        NumberValue *answer = [self.brain computeExpression:toCalculate];//may take a while, send to other queue (allow other interface to work)
-        if ([answer goodNumber]) {
-            if (answer.value==42) {
-                playGoodSound();
-            }
-        } else {
-            //sound
-            playSound();
-        }
+        [self.brain equalsPressed];
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            uiBlock(answer);
+            uiBlock();
         }];
     };
     NSBlockOperation *calculation = [NSBlockOperation blockOperationWithBlock:calculationBlock];
@@ -165,18 +148,21 @@
     } else if ([operation isEqualToString:@"="]) {//=
         [self equals];
     } else if ([operation isEqual:@"⬅"]) {
-        [self.brain deleteCharacter:[self deleteLastCharacter]];
-    } else if ([[CalculatorButtonsView operationsWithParenthesisValue] containsObject:operation]) {
-        [self addToDisplayCharacter:[operation stringByAppendingString:@"("]];
-        self.brain.nestedParenthesis++;
-    } else if ([operation isEqualToString:@")"]) {
-        [self addToDisplayCharacter:@")"];
-        self.brain.nestedParenthesis--;
-    } else if ([operation isEqualToString:@"("]) {
-        [self addToDisplayCharacter:@"("];
-        self.brain.nestedParenthesis++;
+        if (self.cursorIndex) {
+            self.cursorIndex--;
+        }
+        [self.brain deleteCharacterAtIndex:self.cursorIndex];
     } else {
-        [self addToDisplayCharacter:operation];
+        if (!self.brain.rpn) {
+            if ([[CalculatorButtonsView operationsWithParenthesisValue] containsObject:operation]) {
+                operation=[operation stringByAppendingString:@"("];
+            } else if ([[self.class operationsWhichNeedArgumentBefore] containsObject:operation]) {
+                if (![self.brain expressionToDisplay].length) operation=[@"Ans" stringByAppendingString:operation];
+            }
+        }
+        
+        [self.brain operationPressed:operation atIndex:self.cursorIndex];
+        self.cursorIndex+=[operation length];
     }
 }
 
@@ -186,46 +172,25 @@
     return [[NSSet alloc] initWithObjects:@"+", @"*", @"/", @"^", @"²", @"→", nil];
 }
 
-- (void)expressionAnswer:(NumberValue *)answer {
-    [self noBlinkingOrCursor];
-    NSString *answerString=[answer display];
-    NSString *expressionString = self.expressionTextView.text;
-    self.expressionsAndAnswers = [self.expressionsAndAnswers arrayByAddingObject:[NSArray arrayWithObjects:expressionString, answerString, nil]];
-    [self.expressions reloadData];
-    NSIndexPath *lastIndexPath = [NSIndexPath indexPathForRow:self.expressionsAndAnswers.count-1 inSection:0];
-    [self.expressions scrollToRowAtIndexPath:lastIndexPath atScrollPosition:UITableViewScrollPositionBottom animated:YES];
-    self.expressionTextView.text=@"";
-    self.cursorIndex=0;
-    
-    [[NSString stringWithFormat:@"%@→Ans", answerString] analyzeVariableSetter];
-    [self blink];
+- (void)scrollToLastExpression {
+    if ([self.brain expressionCount]) {
+        NSIndexPath *lastIndexPath = [NSIndexPath indexPathForRow:[self.brain expressionCount]-1 inSection:0];
+        [self.expressions scrollToRowAtIndexPath:lastIndexPath atScrollPosition:UITableViewScrollPositionBottom animated:YES];
+    }
 }
 
 - (IBAction)digitPressed:(UIButton *)sender
 {
     NSString *digit = sender.titleLabel.text;
-    [self addToDisplayCharacter:digit];
-}
-
-- (NSString *)deleteLastCharacter//returns character deleted
-{
-    if (!self.cursorIndex) {
-        [self blink];return @"";
-    }
-    [self noBlinkingOrCursor];
-    NSString *current=self.expressionTextView.text;
-    NSRange range = NSMakeRange(self.cursorIndex-1, 1);
-    NSString *deleted = [current substringWithRange:range];
-    self.expressionTextView.text=[current deleteRange:range];
-    self.cursorIndex--;
-    [self blink];
-    return deleted;
+    [self.brain digitPressed:digit atIndex:self.cursorIndex];
+    self.cursorIndex+=digit.length;
+    [self reloadExpression];
 }
 
 - (void)clear {
-    self.expressionTextView.text=@"";
+    [self.brain clearPressed];
     self.cursorIndex=0;
-    self.brain.nestedParenthesis=0;
+    [self expressionsChanged];
     [self blink];
 }
 
@@ -233,7 +198,6 @@
 
 @synthesize buttonViews=_buttonViews;
 @synthesize buttonScrollView=_buttonScrollView;
-@synthesize answerKey=_answerKey;
 
 - (void)loadButtons
 {
@@ -266,30 +230,44 @@
     [self scrollToButtonView:2];
     [self performSelector:@selector(scrollBack) withObject:nil afterDelay:2];
 }
-#pragma mark - Table
 
-- (NSArray *)expressionsAndAnswers {
-    if (!_expressionsAndAnswers) {
-        _expressionsAndAnswers=[NSArray array];
-    }
-    return _expressionsAndAnswers;
+- (void)reloadExpression {
+    self.expressionTextView.text=[self.brain expressionToDisplay];
+    [self blink];
 }
 
-@synthesize expressions=_expressions;
+- (void)expressionsChanged {
+    [self reloadExpression];
+    [self.expressions reloadData];
+    [self scrollToLastExpression];
+}
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
     return 1;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return [self.expressionsAndAnswers count];
+    return [self.brain expressionCount];
+}
+
+- (CGRect)rectOfTableViewCellFrame:(CGRect)cellFrame {
+    return CGRectMake(self.expressions.frame.origin.x+cellFrame.origin.x,self.expressions.frame.origin.y+cellFrame.origin.y,cellFrame.size.width,cellFrame.size.height);
+}
+
+- (void)presentExpressionOptions {
+    UIActionSheet *actionSheet;
+    if (self.brain.rpn) {
+        actionSheet = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Operand" otherButtonTitles:@"Insert Operand", @"Move Up", @"Move Down", nil];
+    } else {
+        actionSheet = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Insert Answer", @"Insert Expression", @"Simplify", nil];
+    }
+    BOOL iPad = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM();
+    if (iPad)[actionSheet showFromRect:[self rectOfTableViewCellFrame:[self.expressions rectForRowAtIndexPath:[self.expressions indexPathForSelectedRow]]] inView:self.view animated:YES];
+    else [actionSheet showFromTabBar:self.tabBarController.tabBar];
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    NSString *expression = [tableView cellForRowAtIndexPath:indexPath].textLabel.text;
-    [tableView deselectRowAtIndexPath:indexPath animated:YES];
-    self.expressionTextView.text=expression;
-    self.cursorIndex=expression.length;
+    [self presentExpressionOptions];
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -306,8 +284,8 @@
     if (!cell) {
         cell=[[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue2 reuseIdentifier:CellIdentifier];
     }
-    NSString *title = [[self.expressionsAndAnswers objectAtIndex:indexPath.row] objectAtIndex:0];
-    NSString *answer = [[self.expressionsAndAnswers objectAtIndex:indexPath.row] lastObject];
+    NSString *title = [self.brain expressionAtIndex:indexPath.row];
+    NSString *answer = [self.brain answerAtIndex:indexPath.row];
     cell.textLabel.text=title;
     cell.detailTextLabel.text=answer;
     if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
@@ -321,6 +299,7 @@
 
 - (IBAction)modePressed:(UIButton *)sender
 {
+    [self noBlinkingOrCursor];
     NSString *mode = sender.titleLabel.text;
     if ([mode isEqualToString:@"Menu"]) {
         [[self presentingViewController] dismissModalViewControllerAnimated:YES];
@@ -329,6 +308,7 @@
     } else if ([mode isEqualToString:@">"]) {
         self.cursorIndex++;
     }
+    [self blink];
 }
 
 #pragma mark - View lifecycle
@@ -349,7 +329,8 @@
 
 - (IBAction)longTapOnExpression:(UIGestureRecognizer *)sender {
     UIPasteboard *pasteboard = [UIPasteboard pasteboardWithName:PASTEBOARD_NAME create:NO];
-    [self addToDisplayCharacter:[NSString stringWithFormat:@"(%@)", pasteboard.string]];
+    [self.brain digitPressed:[NSString stringWithFormat:@"(%@)", pasteboard.string] atIndex:self.cursorIndex];
+    self.cursorIndex+=2+pasteboard.string.length;
 }
 
 - (void)viewWillAppear:(BOOL)animated

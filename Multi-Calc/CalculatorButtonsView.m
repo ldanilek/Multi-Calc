@@ -35,7 +35,7 @@
 }
 
 + (NSArray *)secondButtonPage {
-    return [NSArray arrayWithObjects:@"sqrt", @"sin", @"cos", @"tan", @"²", @"asec", @"acos", @"atan", @"π", @"csc", @"sec", @"cot", @"Φ", @"acsc", @"asec", @"acot", nil];
+    return [NSArray arrayWithObjects:@"sqrt", @"sin", @"cos", @"tan", @"²", @"asin", @"acos", @"atan", @"π", @"csc", @"sec", @"cot", @"Φ", @"acsc", @"asec", @"acot", nil];
 }
 
 + (NSArray *)thirdButtonPage {
@@ -104,7 +104,13 @@
     }
     NSString *title = [titles objectAtIndex:index];
     
-    if (buttonPage==1||buttonPage==2||buttonPage==3) toSend=@selector(operationPressed:);
+    if (buttonPage==1||buttonPage==2||buttonPage==3||buttonPage==5) toSend=@selector(operationPressed:);
+    if (title.length==1&&![title isEqualToString:@"%"]&&![title isEqualToString:@"!"]) {
+        toSend=@selector(digitPressed:);
+    }
+    if (!buttonPage&&![title doubleValue]&&![title isEqualToString:@"."]&&![title isEqualToString:@"0"]) {
+        toSend=@selector(operationPressed:);
+    }
     double biggerFontMultiplier = 1;
     if (iPad) {
         biggerFontMultiplier=2;

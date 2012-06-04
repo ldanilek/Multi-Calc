@@ -93,7 +93,10 @@
     NSString *varorconst = [organized objectAtIndex:indexPath.row];
     id value = [dict objectForKey:varorconst];
     NSString *displayValue = value;
-    if ([value isKindOfClass:[NSNumber class]]) {
+    if ([value isKindOfClass:[NSDictionary class]]) {
+        id variableValue = [Variables valueForStoredVariable:value];
+        displayValue=[variableValue display];
+    } else if ([value isKindOfClass:[NSNumber class]]) {
         double doubleValue = [value doubleValue];
         displayValue=[NSString displayOfDouble:doubleValue];
     }

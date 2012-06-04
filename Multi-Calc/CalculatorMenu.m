@@ -590,8 +590,21 @@
     } else {
         NSDictionary *variables = [Variables variables];
         NSString *randomVariable = [[variables allKeys] lastObject];
-        if ([[variables objectForKey:randomVariable] isKindOfClass:[NSString class]]) {
+        id randomVariableValue = [variables objectForKey:randomVariable];
+        if ([randomVariableValue isKindOfClass:[NSString class]]) {
             [Variables setStarterVariables];
+        } else if ([randomVariableValue isKindOfClass:[NSDictionary class]]) {
+            NSDictionary *variableValue = randomVariableValue;
+            @try {
+                id value = [Variables valueForStoredVariable:variableValue];
+                NSLog(@"Value:%@", value);
+            }
+            @catch (NSException *exception) {
+                NSLog(@"Exception %@", exception);
+            }
+            @finally {
+                [Variables setStarterVariables];
+            }
         }
     }
 }

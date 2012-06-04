@@ -20,8 +20,8 @@
 {
     Setting *setting = [[Setting alloc] init];
     setting.name=[array objectAtIndex:0];
-    setting.type=YesNO;
-    if ([[array objectAtIndex:1] intValue]) setting.type=Number;
+    setting.type=SettingTypeBoolean;
+    if ([[array objectAtIndex:1] intValue]) setting.type=SettingTypeNumber;
     setting.value=[[array objectAtIndex:2] doubleValue];
     return setting;
 }
@@ -33,11 +33,11 @@
     EdittingType type = setting.type;
     NSNumber *typeNumber = nil;
     switch (type) {
-        case YesNO:
+        case SettingTypeBoolean:
             typeNumber = [NSNumber numberWithInt:0];
             break;
             
-        case Number:
+        case SettingTypeNumber:
             typeNumber = [NSNumber numberWithInt:1];
             break;
             
@@ -57,61 +57,64 @@
     setting.name=title;
     if ([title isEqualToString:@"Radians"]) {
         setting.value=NO;
-        setting.type=YesNO;
+        setting.type=SettingTypeBoolean;
     } else if ([title isEqualToString:@"Metric"]) {
         setting.value=YES;
-        setting.type=YesNO;
+        setting.type=SettingTypeBoolean;
     } else if ([title isEqualToString:@"Table Increment"]) {
         setting.value=1;
-        setting.type=Number;
+        setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:@"Table Minimum"]) {
         setting.value=-10;
-        setting.type=Number;
+        setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:@"Table Maximum"]) {
         setting.value=10;
-        setting.type=Number;
+        setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:@"Round Decimal Place"]) {
         setting.value=4;
-        setting.type=Number;
+        setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:@"Decimal Place Value"]) {
         setting.value=7;
-        setting.type=Number;
+        setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:@"T Min"]) {
         setting.value=-20;
-        setting.type=Number;
+        setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:@"T Max"]) {
         setting.value=20;
-        setting.type=Number;
+        setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:@"T Increment"]) {
         setting.value=.01;
-        setting.type=Number;
+        setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:@"Min θ"]) {
         setting.value=0;
-        setting.type=Number;
+        setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:@"Max θ"]) {
         setting.value=M_PI*4;
-        setting.type=Number;
+        setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:@"θ Increment"]) {
         setting.value=.01;
-        setting.type=Number;
+        setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:@"Shake for Settings"]) {
         setting.value=YES;
-        setting.type=YesNO;
+        setting.type=SettingTypeBoolean;
     } else if ([title isEqualToString:@"Shake Sensitivity"]) {
         setting.value=5;
-        setting.type=Number;
+        setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:LIFEBACKGROUNDACTIVATED]) {
         setting.value=1;
-        setting.type=YesNO;
+        setting.type=SettingTypeBoolean;
     } else if ([title isEqualToString:LIFEWIDTH]) {
         setting.value=60;
-        setting.type=Number;
+        setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:LIFEHEIGHT]) {
         setting.value=80;
-        setting.type=Number;
+        setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:CONWAYWRAPS]) {
         setting.value=1;
-        setting.type=YesNO;
+        setting.type=SettingTypeBoolean;
+    } else if ([title equals:@"Reverse Polish Notation"]) {
+        setting.value=0;
+        setting.type=SettingTypeBoolean;
     } else {
         abort();
     }
@@ -171,8 +174,8 @@
     for (NSString *setting in settingTitles) {
         random = randomBetween(0,100);
         Setting *fullSetting = [[Setting alloc] init];
-        EdittingType type = YesNO;
-        if (random<NUMBER_PROB) type=Number;
+        EdittingType type = SettingTypeBoolean;
+        if (random<NUMBER_PROB) type=SettingTypeNumber;
         double value = randomBetween(0,1);
         if (random<NUMBER_PROB) value = randomBetween(-30,30);
         fullSetting.name = setting;
@@ -193,7 +196,7 @@
 {
     self = [super init];
     if (self) {
-        self.type=YesNO;
+        self.type=SettingTypeBoolean;
         self.value=YES;
         self.name=@"Untitled";
         // Initialization code here.

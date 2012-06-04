@@ -37,6 +37,8 @@ typedef enum {
     OperationAbs,
     OperationInt,
     
+    OperationFactorial,
+    
 } Operation;
 
 @interface Expression : NSObject <MathExpressionProtocol>

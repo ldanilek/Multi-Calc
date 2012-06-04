@@ -42,9 +42,13 @@ typedef enum {
 
 + (NumberValue *)value:(double)value;
 + (NumberValue *)error:(ErrorType)error;
++ (NumberValue *)number:(NSDecimalNumber *)real;
 
 - (BOOL)goodNumber;
 - (BOOL)goodAndNotBlank;
+
+@property (nonatomic,readonly) NSDecimalNumber *r;
+@property (nonatomic, readonly)NSDecimalNumber *theta;
 
 - (NumberValue *)multiplyBy:(NumberValue *)number;
 - (NumberValue *)divideBy:(NumberValue *)number;
@@ -66,6 +70,8 @@ typedef enum {
 - (NumberValue *)logBase10;
 - (NumberValue *)logNatural;
 
+- (NumberValue *)factorial;
+
 - (NSString *)display;
 
 - (NumberValue *)averageWithNumber:(NumberValue *)other;
@@ -74,18 +80,15 @@ typedef enum {
 
 @interface NumberAngle : NSObject
 
-- (id)initWithValue:(double)value radians:(BOOL)radians;
-- (id)initWithNumberValue:(NumberValue *)value;//radians according to default
+- (id)initWithNumberValue:(NumberValue *)value;
+- (id)initWithValue:(double)value;
 
-@property (nonatomic) BOOL radians;
 @property (nonatomic, strong) NumberValue *numberValue;
 - (BOOL)good;
 @property (nonatomic) double value;
-- (BOOL)goodAndNotBlank;
 - (NumberValue *)sine;
 - (NumberValue *)cosine;
 - (NSString *)display;
-@property (nonatomic, readonly) double radiansValue;
 
 + (NumberAngle *)value:(double)value;
 + (NumberAngle *)error:(ErrorType)error;

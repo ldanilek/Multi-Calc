@@ -13,5 +13,12 @@
 - (NSDecimalNumber *)squareRoot;
 + (NSDecimalNumber *)imaginaryNumber:(double)value;
 + (NSDecimalNumber *)number:(double)value;
+- (NSDecimalNumber *)integerRoot:(NSDecimalNumber *)integerRoot;
+- (NSDecimalNumber *)toPower:(NSDecimalNumber *)power;
+- (NSDecimalNumber *)naturalLog;
+- (NSDecimalNumber *)logBase10;
+- (NSDecimalNumber *)toIntegerPower:(long long int)integerPower;
+- (NSDecimalNumber *)factorial;
+- (NSDecimalNumber *)percent;
 
 @end

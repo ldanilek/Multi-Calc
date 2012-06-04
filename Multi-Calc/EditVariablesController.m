@@ -42,6 +42,8 @@
 - (void)viewWillAppear:(BOOL)animated {
     self.variableName.text=self.oldVariable;
     self.variableValue.text=self.oldValue;
+    self.variableName.clearsOnBeginEditing=NO;
+    self.variableValue.clearsOnBeginEditing=NO;
     [super viewWillAppear:animated];
 }
 

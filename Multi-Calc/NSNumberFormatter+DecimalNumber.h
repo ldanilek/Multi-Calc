@@ -10,7 +10,7 @@
 
 @interface NSNumberFormatter (DecimalNumber)
 
-- (NSString *)stringFromDecimal:(NSDecimalNumber *)number;
++ (NSString *)stringFromDecimal:(NSDecimalNumber *)number;
 + (NSNumberFormatter *)decimalNumberFormatter;
 
 @end

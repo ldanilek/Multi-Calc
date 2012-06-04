@@ -9,18 +9,14 @@
 #import "SettingsTableViewController.h"
 #import "SettingsEditTable.h"
 #import "MathTableViewController.h"
-
-#define GRAPH_VIEW_NAME @"Graph Data"
+#import "MultiCalcProtocol.h"
 
 @implementation SettingsTableViewController
 
 - (NSDictionary *)settingNamesForGroup:(NSString *)group//array of settings
 {
-    if ([group isEqualToString:@"Display"]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects: @"T Increment", @"θ Increment", nil], @"Precision", nil];
-        
-    } else if ([group isEqualToString:GRAPH_VIEW_NAME]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"T Min", @"T Max", nil], @"Parametric", [NSArray arrayWithObjects:@"Min θ", @"Max θ", nil], @"Polar", nil];
+    if ([group isEqualToString:@"Graph"]) {
+        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"T Min", @"T Max", nil], @"Parametric", [NSArray arrayWithObjects:@"Min θ", @"Max θ", nil], @"Polar", [NSArray arrayWithObjects: @"T Increment", @"θ Increment", nil], @"Precision", nil];
         
     } else if ([group isEqualToString:@"Units"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Radians", @"Metric", nil], @"Input type", [NSArray arrayWithObjects:@"Decimal Place Value", nil], @"Rounding", nil];
@@ -28,14 +24,13 @@
     } else if ([group isEqualToString:@"System"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Shake for Settings", nil], @"Shortcuts",[NSArray arrayWithObjects:@"Shake Sensitivity", nil], @"Sensitivity", nil];
         
-    } else if ([group isEqualToString:@"View"]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Table Minimum", @"Table Maximum", @"Table Increment", nil], @"Display", nil];
-        
-    } else if ([group isEqualToString:@"Data"]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Round Decimal Place", nil], @"Values", nil];
+    } else if ([group isEqualToString:@"Table"]) {
+        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Table Minimum", @"Table Maximum", @"Table Increment", nil], @"Display", [NSArray arrayWithObjects:@"Round Decimal Place", nil], @"Values", nil];
         
     } else if ([group isEqualToString:@"Life"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:LIFEBACKGROUNDACTIVATED, nil], @"General", [NSArray arrayWithObjects:LIFEWIDTH, LIFEHEIGHT, CONWAYWRAPS, nil], @"Dimensions", nil];
+    } else if ([group equals:@"Calculator"]) {
+        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Reverse Polish Notation", nil], @"Type", nil];
     } else {
         NSLog(@"Unknown Settings Group Name");
         return nil;
@@ -49,9 +44,8 @@
 - (NSArray *)sectionArray
 {
     NSArray *system = [NSArray arrayWithObjects: @"System", @"Life", @"Units", nil];
-    NSArray *graph = [NSArray arrayWithObjects:@"Display", GRAPH_VIEW_NAME, nil];
-    NSArray *tableArray = [NSArray arrayWithObjects:@"View", @"Data", nil];
-    NSArray *sectionArray = [NSArray arrayWithObjects:system, graph, tableArray, nil];
+    NSArray *graphingcalculator = [NSArray arrayWithObjects:@"Graph", @"Table", @"Calculator", nil];
+    NSArray *sectionArray = [NSArray arrayWithObjects:system, graphingcalculator, nil];
     return sectionArray;
 }
 
@@ -158,10 +152,17 @@
             pager.hidesBottomBarWhenPushed=YES;
             self.hidesBottomBarWhenPushed=NO;
             pager.title=@"App Help";
+            if (BETA_TESTING) {
+                pager.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"Feedback" style:UIBarButtonItemStyleBordered target:self action:@selector(feedbackWindow)];
+            }
             [self.navigationController pushViewController:pager animated:YES];
             self.transitioning=NO;
         }];
     }];
+}
+
+- (void)feedbackWindow {
+    [TestFlight openFeedbackView];
 }
 
 + (AppHelpViewController *)viewControllerForHelpPage:(int)helpPage {

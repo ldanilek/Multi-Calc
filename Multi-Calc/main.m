@@ -7,11 +7,30 @@
 //
 
 #import <UIKit/UIKit.h>
+#import <Foundation/NSObjCRuntime.h>
+#import <objc/message.h>
+#import <objc/runtime.h>
 
 #import "MultiCalcAppDelegate.h"
 
 int main(int argc, char *argv[])
 {
+    //do this to save hours of debugging 6/3/12
+    Method addDecimalSwizzled = class_getInstanceMethod([NSDecimalNumber class],@selector(addDecimal:));
+    Method oldAddDecimal = class_getInstanceMethod([NSDecimalNumber class],@selector(decimalNumberByAdding:));
+    method_exchangeImplementations(addDecimalSwizzled,oldAddDecimal);
+    Method subtractDecimalSwizzled = class_getInstanceMethod([NSDecimalNumber class], @selector(subtractDecimal:));
+    Method oldSubtract = class_getInstanceMethod([NSDecimalNumber class], @selector(decimalNumberBySubtracting:));
+    method_exchangeImplementations(subtractDecimalSwizzled, oldSubtract);
+    Method multiplyNew = class_getInstanceMethod([NSDecimalNumber class], @selector(decimalNumberByMultiplyingBy:));
+    Method multiplyOld = class_getInstanceMethod([NSDecimalNumber class], @selector(multiplyDecimal:));
+    method_exchangeImplementations(multiplyNew, multiplyOld);
+    Method newDivide = class_getInstanceMethod([NSDecimalNumber class], @selector(divideDecimal:));
+    Method oldDivide = class_getInstanceMethod([NSDecimalNumber class], @selector(decimalNumberByDividingBy:));
+    method_exchangeImplementations(newDivide, oldDivide);
+    Method newPower = class_getInstanceMethod([NSDecimalNumber class], @selector(powerDecimal:));
+    Method oldPower = class_getInstanceMethod([NSDecimalNumber class], @selector(decimalNumberByRaisingToPower:));
+    method_exchangeImplementations(newPower, oldPower);
     @autoreleasepool {
         return UIApplicationMain(argc, argv, nil, NSStringFromClass([MultiCalcAppDelegate class]));
     }

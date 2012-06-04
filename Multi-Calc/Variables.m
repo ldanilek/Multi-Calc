@@ -8,12 +8,12 @@
 
 #import "Variables.h"
 #import "NSString+MathematicAnalyzation.h"
+#import "NSNumberFormatter+DecimalNumber.h"
 
 @implementation Variables
 
 + (void)setStarterVariables {
-    NumberAngle *theta = [NumberAngle value:42];
-    theta.radians=YES;
+    NumberAngle *theta = [[NSString stringWithFormat:@"42%@",DEGREE] analyzeAngle];
     NSDictionary *starter = [NSDictionary dictionaryWithObjectsAndKeys:[self storageForValue:[NumberValue value:.35]], @"tax", [self storageForValue:[NumberValue value:.15]], @"tip", [self storageForValue:[NumberValue value:42]], @"X", [self storageForValue:[NumberValue value:42]], @"Ans", [self storageForValue:[[NumberCoordinate alloc] initWithX:[NumberValue value:10] y:[NumberValue value:3] z:[NumberValue value:2]]], @"point", [self storageForValue:theta], THETA, nil];
     [[NSUserDefaults standardUserDefaults] setObject:starter forKey:@"Variables"];
     [[NSUserDefaults standardUserDefaults] synchronize];
@@ -24,45 +24,40 @@
 }
 
 + (NSDictionary *)constants {
-    double(^scientificnotation)(double, int) = ^(double P, int E) {
-        return P*pow(10, E);
-    };
     NSMutableDictionary *constantDictionary = [[NSMutableDictionary alloc] init];
-    void(^addValueForConstant)(double, NSString *) = ^(double value, NSString *constant) {
-        [constantDictionary setValue:[NSNumber numberWithDouble:value] forKey:constant];
+    void(^addValueForConstant)(NSString *, NSString *) = ^(NSString *number, NSString *constant) {
+        [constantDictionary setValue:number forKey:constant];
     };
-    addValueForConstant(M_PI, @"pi");
-    addValueForConstant(M_E, @"e");
-    addValueForConstant(scientificnotation(6.02214129, 23), @"Avagadro");
-    addValueForConstant(4.184, @"specific");
-    addValueForConstant(334, @"vapor");
-    addValueForConstant(2260, @"vapor");
-    addValueForConstant(1.618033988749894848204586834365638117720309, @"phi");
-    addValueForConstant(12, @"dozen");
-    addValueForConstant(144, @"gross");
-    addValueForConstant(scientificnotation(6.626, -34), @"Planck");
-    addValueForConstant(299792458, @"light");
-    addValueForConstant(scientificnotation(6.67384, -11), @"gravity");
-    addValueForConstant(8.314, @"gas");
-    addValueForConstant(scientificnotation(1.3806488,-23), @"boltzmann");
-    addValueForConstant(scientificnotation(1.6, -19), @"electroncharge");
+    addValueForConstant(@"3.1415926535897932384626433832795", @"pi");
+    addValueForConstant(@"2.71828182845904523536028747135266249", @"e");
+    addValueForConstant(@"6.02214129*10^23", @"Avagadro");
+    addValueForConstant(@"4.184", @"specific");
+    addValueForConstant(@"1.618033988749894848204586834365638117720309", @"phi");
+    addValueForConstant(@"12", @"dozen");
+    addValueForConstant(@"144", @"gross");
+    addValueForConstant(@"6.626*10^-34", @"Planck");
+    addValueForConstant(@"299792458", @"light");
+    addValueForConstant(@"6.67384*10^-11", @"gravity");
+    addValueForConstant(@"8.314", @"gas");
+    addValueForConstant(@"1.3806488*10^-23", @"boltzmann");
+    addValueForConstant(@"1.6*10^-19", @"electroncharge");
     return [constantDictionary copy];
 }
 
 + (NSDictionary *)hiddenConstants {//non-useful, just fun
     NSMutableDictionary *hiddenConstants = [[NSMutableDictionary alloc] init];
-    void(^addValueForHiddenConstant)(double, NSString *) = ^(double value, NSString *hiddenConstant) {
-        [hiddenConstants setValue:[NSNumber numberWithDouble:value] forKey:hiddenConstant];
+    void(^addValueForHiddenConstant)(NSString *, NSString *) = ^(NSString * value, NSString *hiddenConstant) {
+        [hiddenConstants setValue:value forKey:hiddenConstant];
     };
-    addValueForHiddenConstant(42,@"apple");//hee hee
-    addValueForHiddenConstant(911,@"HELP");
-    addValueForHiddenConstant(5,@"Riven");
-    addValueForHiddenConstant(3,@"charm");
-    addValueForHiddenConstant((pow(10, 100)),@"googol");
-    addValueForHiddenConstant(112358,@"Fibonacci");
-    addValueForHiddenConstant(NIL_VALUE,@"calculator");
-    addValueForHiddenConstant(13,@"bakersdozen");
-    addValueForHiddenConstant(7,@"magic");
+    addValueForHiddenConstant(@"42",@"apple");//hee hee
+    addValueForHiddenConstant(@"911",@"HELP");
+    addValueForHiddenConstant(@"5",@"Riven");
+    addValueForHiddenConstant(@"3",@"charm");
+    addValueForHiddenConstant(@"10*10^100",@"googol");
+    addValueForHiddenConstant(@"11235813213455",@"Fibonacci");
+    addValueForHiddenConstant(@"12374218.75",@"calculator");
+    addValueForHiddenConstant(@"13",@"bakersdozen");
+    addValueForHiddenConstant(@"7",@"magic");
     
     return [hiddenConstants copy];
 }
@@ -78,7 +73,6 @@
 #define NUMBER_VARIABLE_VALUE_KEY @"Key for number variable value"
 #define NUMBER_VARIABLE_IMAGINARY_KEY @"Key for number variable imaginary value"
 #define NUMBER_VARIABLE_ERROR_KEY @"Key for number variable error"
-#define ANGLE_VARIABLE_RADIANS_KEY @"Key for angle radians in variable"
 
 #define COORD_VECTOR_X_KEY @"Key for x part of coord or vector"
 #define COORD_VECTOR_Y_KEY @"Key for y part of coord or vector"
@@ -149,14 +143,13 @@
     int type = [[storedVariable valueForKey:VARIABLE_TYPE_KEY] intValue];
     id variableValue;
     if (type==VARIABLE_NUMBER) {
-        NumberValue *number=[NumberValue value:[[storedVariable objectForKey:NUMBER_VARIABLE_VALUE_KEY] doubleValue]];
-        number.imaginaryPart=[[storedVariable objectForKey:NUMBER_VARIABLE_IMAGINARY_KEY] doubleValue];
+        NumberValue *number=[NumberValue number:[NSDecimalNumber decimalNumberWithString:[storedVariable objectForKey:NUMBER_VARIABLE_VALUE_KEY]]];
+        number.imaginary=[NSDecimalNumber decimalNumberWithString:[storedVariable objectForKey:NUMBER_VARIABLE_IMAGINARY_KEY]];
         number.error=[self errorForInt:[[storedVariable objectForKey:NUMBER_VARIABLE_ERROR_KEY] intValue]];
         variableValue=number;
     } else if (type==VARIABLE_ANGLE) {
-        NumberAngle *angle = [NumberAngle value:[[storedVariable objectForKey:NUMBER_VARIABLE_VALUE_KEY] doubleValue]];
-        angle.numberValue.imaginaryPart=[[storedVariable objectForKey:NUMBER_VARIABLE_IMAGINARY_KEY] doubleValue];
-        angle.radians=[[storedVariable objectForKey:ANGLE_VARIABLE_RADIANS_KEY] boolValue];
+        NumberAngle *angle = [[NumberAngle alloc] initWithNumberValue:[NumberValue number:[NSDecimalNumber decimalNumberWithString:[storedVariable objectForKey:NUMBER_VARIABLE_VALUE_KEY]]]];
+        angle.numberValue.imaginary=[NSDecimalNumber decimalNumberWithString:[storedVariable objectForKey:NUMBER_VARIABLE_IMAGINARY_KEY]];
         angle.numberValue.error=[self errorForInt:[[storedVariable objectForKey:NUMBER_VARIABLE_ERROR_KEY] intValue]];
         variableValue=angle;
     } else if (type==VARIABLE_COORDINATE) {
@@ -182,15 +175,14 @@
     if ([value isKindOfClass:[NumberValue class]]) {
         [store setObject:[NSNumber numberWithInt:VARIABLE_NUMBER] forKey:VARIABLE_TYPE_KEY];
         NumberValue *number = value;
-        [store setObject:[NSNumber numberWithDouble:number.value] forKey:NUMBER_VARIABLE_VALUE_KEY];
-        [store setObject:[NSNumber numberWithDouble:number.imaginaryPart] forKey:NUMBER_VARIABLE_IMAGINARY_KEY];
+        [store setObject:[NSNumberFormatter stringFromDecimal:number.real] forKey:NUMBER_VARIABLE_VALUE_KEY];
+        [store setObject:[NSNumberFormatter stringFromDecimal:number.imaginary] forKey:NUMBER_VARIABLE_IMAGINARY_KEY];
         [store setObject:[NSNumber numberWithInt:[self intForErrorType:number.error]] forKey:NUMBER_VARIABLE_ERROR_KEY];
     } else if ([value isKindOfClass:[NumberAngle class]]) {
         [store setObject:[NSNumber numberWithInt:VARIABLE_ANGLE] forKey:VARIABLE_TYPE_KEY];
         NumberAngle *angle = value;
-        [store setObject:[NSNumber numberWithDouble:angle.numberValue.value] forKey:NUMBER_VARIABLE_VALUE_KEY];
-        [store setObject:[NSNumber numberWithDouble:angle.numberValue.imaginaryPart] forKey:NUMBER_VARIABLE_IMAGINARY_KEY];
-        [store setObject:[NSNumber numberWithBool:angle.radians] forKey:ANGLE_VARIABLE_RADIANS_KEY];
+        [store setObject:[NSNumberFormatter stringFromDecimal:angle.numberValue.real] forKey:NUMBER_VARIABLE_VALUE_KEY];
+        [store setObject:[NSNumberFormatter stringFromDecimal:angle.numberValue.imaginary] forKey:NUMBER_VARIABLE_IMAGINARY_KEY];
         [store setObject:[NSNumber numberWithInt:[self intForErrorType:angle.numberValue.error]] forKey:NUMBER_VARIABLE_ERROR_KEY];
     } else if ([value isKindOfClass:[NumberCoordinate class]]) {
         [store setObject:[NSNumber numberWithInt:VARIABLE_COORDINATE] forKey:VARIABLE_TYPE_KEY];

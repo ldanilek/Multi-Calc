@@ -16,6 +16,12 @@
 
 - (BOOL)niceNumber {
     BOOL(^simpleValue)(NumberValue *) = ^(NumberValue *number) {
+        if ([number isKindOfClass:[NumberAngle class]]) {
+            BOOL realIsSimple = floor([(NumberAngle *)number numberValue].value)==[(NumberAngle *)number numberValue].value;
+            BOOL imaginaryIsSimple = floor([(NumberAngle *)number numberValue].imaginaryPart)==[(NumberAngle *)number numberValue].imaginaryPart;
+            BOOL both = realIsSimple&&imaginaryIsSimple;
+            return both;
+        }
         BOOL realIsSimple = floor(number.value)==number.value;
         BOOL imaginaryIsSimple = floor(number.imaginaryPart)==number.imaginaryPart;
         BOOL both = realIsSimple&&imaginaryIsSimple;
@@ -72,6 +78,8 @@
     } else if (self.operation==OperationVariable) {
         NSLog(@"Variables not supported");
         abort();
+    } else if (self.operation==OperationFactorial) {
+        numberValue=[[[self.operands lastObject] numberValue] factorial];
     } else {//unary operation
         id <MathExpressionProtocol> operand=[self.operands lastObject];
         numberValue=[operand numberValue];
@@ -124,14 +132,19 @@
     if (number.imaginaryPart) {
         if (number.value) {
             Expression *expression = [[Expression alloc] init];
-            expression.operands=[NSArray arrayWithObjects:[NSNumber imaginaryNumberWithDouble:number.imaginaryPart], [NSNumber numberWithDouble:number.value], nil];
-            expression.operation=OperationAdd;
+            expression.operands=[NSArray arrayWithObjects:number.real, number.imaginary, nil];
+            if (number.imaginaryPart<0) {
+                expression.operation=OperationSubtract;
+            }
+            else {
+                expression.operation=OperationAdd;
+            }
             return expression;
         } else {
-            return [NSNumber imaginaryNumberWithDouble:number.imaginaryPart];
+            return number.imaginary;
         }
     } else {
-        return [NSNumber numberWithDouble:number.value];
+        return number.real;
     }
 }
 
@@ -276,6 +289,10 @@
     return [NSString stringWithFormat:@"%@(%@)", unary, [[self.operands lastObject] display]];
 }
 
+- (NSString *)operandSuffixedBy:(NSString *)suffix {
+    return [[[self.operands lastObject] display] stringByAppendingString:suffix];
+}
+
 - (NSString *)display {
     if (self.operation==OperationVariable) {
         return self.variable;
@@ -287,6 +304,8 @@
         return [self operandsCombinedBy:@"*"];
     } else if (self.operation==OperationDivide) {
         return [self operandsCombinedBy:@"/"];
+    } else if (self.operation==OperationFactorial) {
+        return [self operandSuffixedBy:@"!"];
     } else if (self.operation==OperationSquareRoot) {
         return [self unaryOperationDisplay:@"√"];
     } else if (self.operation==OperationPower) {
@@ -570,7 +589,6 @@
     functionString = [functionString stringByReplacingOccurrencesOfString:@"×" withString:@"*"];
     functionString = [functionString stringByReplacingOccurrencesOfString:@"÷" withString:@"/"];
     functionString = [functionString stringByReplacingOccurrencesOfString:@"²" withString:@"^2"];
-    functionString = [functionString preRenderForCalculation];
     functionString = [functionString insideParenthesis];//strips of parenthesis on both ends which are redundant
     Expression *expression = [[Expression alloc] init];
     expression.operands=[NSArray array];
@@ -606,8 +624,17 @@
         }
         return expression;
     }
-    
+    else if ([functionString hasPrefix:@"-"]) {
+        if ([functionString occurancesOfString:@"-"]==1) {
+            BOOL justNumber = [[[[[[[[[[[[[functionString deleteSubstring:@"-"] deleteSubstring:@"0"] deleteSubstring:@"1"] deleteSubstring:@"2"] deleteSubstring:@"3"] deleteSubstring:@"4"] deleteSubstring:@"5"] deleteSubstring:@"6"] deleteSubstring:@"7"] deleteSubstring:@"8"] deleteSubstring:@"9"] deleteSubstring:@"."] equals:@""];
+            if (justNumber) {
+                return [NSDecimalNumber decimalNumberWithString:functionString];
+            }
+        }
+        functionString=[@"0" stringByAppendingString:functionString];
+    }
     if ([functionString containsString:@"-"]) {
+        
         NSArray *stringsToSubtract = [functionString componentsSeparatedByString:@"-"];
         expression.operation=OperationSubtract;
         for (NSString *toSubtract in stringsToSubtract) {
@@ -647,16 +674,38 @@
         return expression;
     }
     
+    if ([functionString hasSuffix:@"!"]) {
+        expression.operation=OperationFactorial;
+        expression.operands=[NSArray arrayWithObject:[Expression expressionForString:[functionString deleteLastCharacter]]];
+        return expression;
+    }
+    //check special cases
     if ([@"x" equals:functionString]) {
         expression.operation=OperationVariable;
         expression.variable=@"x";
+        return expression;
     } else if ([@"y" equals:functionString]) {
         expression.operation=OperationVariable;
         expression.variable=@"y";
+        return expression;
+    }
+    if ([functionString equals:@"i"]) {
+        NSDecimalNumber *number = [NSDecimalNumber one];
+        number.imaginary=YES;
+        return number;
+    } else if ([functionString equals:@"-i"]) {
+        NSDecimalNumber *number = [NSDecimalNumber decimalNumberWithMantissa:1 exponent:0 isNegative:YES];
+        number.imaginary=YES;
+        return number;
+    } else if ([functionString equals:@"e"]) {
+        return [Expression expressionForString:[functionString preRenderForCalculation]];
     }
     functionString=[functionString stringByReplacingOccurrencesOfString:NEGATIVE_FUNCTION withString:@"-"];
-    double doubleValue = [functionString doubleValue];
-    NSNumber *doubleNumber = [NSNumber numberWithDouble:doubleValue];
+    functionString=[functionString stringByReplacingOccurrencesOfString:NEGATIVE withString:@"-"];
+    NSDecimalNumber *doubleNumber = [NSDecimalNumber decimalNumberWithString:functionString];
+    BOOL shouldBeImaginary = [functionString hasSuffix:@"i"];
+    doubleNumber.imaginary=shouldBeImaginary;
+    
     return doubleNumber;
 }
 

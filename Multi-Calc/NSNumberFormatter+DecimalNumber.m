@@ -12,9 +12,12 @@
 
 @implementation NSNumberFormatter (DecimalNumber)
 
-- (NSString *)stringFromDecimal:(NSDecimalNumber *)number {
++ (NSString *)stringFromDecimal:(NSDecimalNumber *)number {
     NSString *descriptionUnrounded = [number descriptionWithLocale:[NSLocale systemLocale]];
-    NSString *descriptionRounded = [descriptionUnrounded roundDecimalPlaces:self.maximumFractionDigits];
+    NSString *descriptionRounded = [descriptionUnrounded roundDecimalPlaces:[self decimalNumberFormatter].maximumFractionDigits];
+    if (number.imaginary) {
+        descriptionRounded=[descriptionRounded stringByAppendingString:@"i"];
+    }
     return descriptionRounded;
 }
 

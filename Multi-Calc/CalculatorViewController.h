@@ -17,12 +17,13 @@
 #define CURSOR @"|"
 
 @interface CalculatorViewController : UIViewController <UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate, UITextViewDelegate>
+
+- (void)expressionsChanged;
 - (IBAction)backToMenu:(id)sender;
 @property BOOL onScreen;
 
 - (IBAction)longTapOnExpression:(UIGestureRecognizer *)sender;
 
-@property (nonatomic, strong)NSArray *expressionsAndAnswers;
 - (void)blink;
 - (void)insertCursor;
 + (NSSet *)operationsWhichNeedArgumentBefore;
@@ -40,13 +41,9 @@
 - (IBAction)operationPressed:(UIButton *)sender;
 - (IBAction)modePressed:(UIButton *)sender;
 
-- (void)addToDisplayCharacter:(NSString *)character;
-
 @property (nonatomic) unsigned int cursorIndex;
 
 - (void)removeCursor;
-
-@property (weak) IBOutlet UIButton *answerKey;
 
 @end
 

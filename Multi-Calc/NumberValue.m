@@ -14,8 +14,22 @@
 
 @implementation NumberValue
 
+- (id)forwardingTargetForSelector:(SEL)aSelector {
+    return [[NumberAngle alloc] initWithNumberValue:self];
+}
+
 - (NSString *)description {
     return [self display];
+}
+
+- (NSDecimalNumber *)theta {//need to check quadrants
+    NSDecimalNumber *ratio = [self.imaginary decimalNumberByDividingBy:self.real];
+    NumberAngle *angle = [[NumberValue number:ratio] arctangent];
+    return [(id)angle real];
+}
+
+- (NSDecimalNumber *)r {
+    return [self absoluteValue].real;
 }
 
 - (NumberValue *)averageWithNumber:(NumberValue *)other {
@@ -45,6 +59,15 @@
     self.imaginary=number;
 }
 
+- (void)setImaginary:(NSDecimalNumber *)imaginary {
+    if (!imaginary.imaginary) {
+        NSLog(@"Setting imaginary to real number");
+    }
+    imaginary.imaginary=YES;
+    _imaginary=imaginary;
+    _imaginary.imaginary=YES;
+}
+
 + (NumberValue *)value:(double)value {
     NumberValue *output = [[NumberValue alloc] init];
     output.imaginary=[NSDecimalNumber imaginaryNumber:0];
@@ -60,6 +83,17 @@
     }
     output.error=error;
     return output;
+}
+
++ (NumberValue *)number:(NSDecimalNumber *)real {
+    if ([real isKindOfClass:[NSDecimalNumber class]]) {
+        NumberValue *output = [NumberValue value:0];
+        output.real=real;
+        return output;
+    } else {
+        NSLog(@"Bad real number setting");
+        abort();
+    }
 }
 
 - (BOOL)goodNumber {
@@ -110,27 +144,34 @@
         return [NumberValue error:DivideByZero];
     }
     answer.real=[numerator.real decimalNumberByDividingBy:denominator];
-    answer.imaginary=[numerator.imaginary decimalNumberByDividingBy:denominator];
+    NSDecimalNumber *imaginary = [numerator.imaginary decimalNumberByDividingBy:denominator];
+    imaginary.imaginary=YES;
+    answer.imaginary=imaginary;
     return answer;
 }
 
 - (NumberValue *)add:(NumberValue *)number {
     NumberValue *answer = [self prepareForBasicOperationWith:number];
     answer.real=[self.real decimalNumberByAdding:number.real];
-    answer.imaginary=[self.imaginary decimalNumberByAdding:number.imaginary];
+    NSDecimalNumber *imaginary = [self.imaginary decimalNumberByAdding:number.imaginary];
+    imaginary.imaginary=YES;
+    answer.imaginary=imaginary;
     return answer;
 }
 
 - (NumberValue *)subtract:(NumberValue *)number {
     NumberValue *answer = [self prepareForBasicOperationWith:number];
     answer.real=[self.real decimalNumberBySubtracting:number.real];
-    answer.imaginary=[self.imaginary decimalNumberBySubtracting:number.imaginary];
+    NSDecimalNumber *imaginary =[self.imaginary decimalNumberBySubtracting:number.imaginary];
+    imaginary.imaginary=YES;
+    answer.imaginary=imaginary;
     return answer;
 }
 
 - (NumberValue *)toPower:(NumberValue *)exponent {
     NumberValue *answer = [self prepareForBasicOperationWith:exponent];
     answer.real=self.real;
+    answer.imaginary=self.imaginary;
     if (exponent.imaginaryPart) {//actually not complex error, try and figure out
         return [NumberValue error:ComplexError];
     }
@@ -147,12 +188,7 @@
             answer=[answer multiplyBy:baseNumber];
         }
     } else {
-        double test = pow(self.value, exponent.value);
-        //double otherTest = pow(-10,(1/3));//return 1
-        if (![[NSString stringWithFormat:@"%g", test] doubleValue] && self.value<0) {
-            return [NumberValue error:ComplexError];
-        }
-        answer.value = pow(answer.value,exponent.value);
+        answer=[NumberValue number:[self.real toPower:exponent.real]];
     }
     return answer;
 }
@@ -163,9 +199,9 @@
     return answer;
 }
 
-- (NumberValue *)absoluteValue {
+- (NumberValue *)absoluteValue {//untested
     NumberValue *answer = [self prepareForUnaryOperation];
-    answer.value=sqrt(self.value*self.value+self.imaginaryPart*self.imaginaryPart);
+    answer.real=[[[self.real decimalNumberByMultiplyingBy:self.real] decimalNumberByAdding:[self.imaginary decimalNumberByMultiplyingBy:self.imaginary]] squareRoot];
     return answer;
 }
 
@@ -175,8 +211,8 @@
         return [NumberValue error:ComplexError];//!deal with sqrt(i) here!
     } else {
         if (self.value<0) {
-            answer.imaginary=[self.real squareRoot];
-        } else {
+            answer.imaginary=[[self.real decimalNumberByMultiplyingBy:[NSDecimalNumber number:-1]] squareRoot];
+        } else if (self.value>0) {
             answer.real=[self.real squareRoot];
         }
     }
@@ -190,35 +226,34 @@
 - (NumberAngle *)inverseCosine {
     NumberAngle *angle = [[NumberAngle alloc] init];
     angle.value=acos(self.value);
-    angle.radians=YES;
     return angle;
 }
 
 - (NumberAngle *)arcsine {
-    return [[NumberAngle alloc] initWithValue:asin(self.value) radians:YES];
+    return [[NumberAngle alloc] initWithValue:asin(self.value)];
 }
 - (NumberAngle *)arccosine {
-    return [[NumberAngle alloc] initWithValue:acos(self.value) radians:YES];
+    return [[NumberAngle alloc] initWithValue:acos(self.value)];
 }
 - (NumberAngle *)arctangent {
-    return [[NumberAngle alloc] initWithValue:atan(self.value) radians:YES];
+    return [[NumberAngle alloc] initWithValue:atan(self.value)];
 }
 - (NumberAngle *)arccosecant {
-    NumberAngle *angle = [[NumberAngle alloc] initWithValue:asin(1/self.value) radians:YES];
+    NumberAngle *angle = [[NumberAngle alloc] initWithValue:asin(1/self.value)];
     if (!self.value) {
         angle.numberValue.error=DivideByZero;
     }
     return angle;
 }
 - (NumberAngle *)arcsecant {
-    NumberAngle *angle = [[NumberAngle alloc] initWithValue:acos(1/self.value) radians:YES];
+    NumberAngle *angle = [[NumberAngle alloc] initWithValue:acos(1/self.value)];
     if (!self.value) {
         angle.numberValue.error=DivideByZero;
     }
     return angle;
 }
 - (NumberAngle *)arccotangent {
-    NumberAngle *angle = [[NumberAngle alloc] initWithValue:atan(1/self.value) radians:YES];
+    NumberAngle *angle = [[NumberAngle alloc] initWithValue:atan(1/self.value)];
     if (!self.value) {
         angle.numberValue.error=DivideByZero;
     }
@@ -226,14 +261,14 @@
 }
 
 - (NumberValue *)logBase10 {
-    return [NumberValue value:log10(self.value)];
+    return [NumberValue number:[self.real logBase10]];//[NumberValue value:log10(self.value)];
 }
 - (NumberValue *)logNatural {
-    return [NumberValue value:log(self.value)];
+    return [NumberValue number:[self.real naturalLog]];//[NumberValue value:log(self.value)];
 }
 - (NumberValue *)integer {
     NumberValue *floored = [NumberValue value:floor(self.value)];
-    floored.imaginaryPart=floor(self.value);
+    floored.imaginaryPart=floor(self.imaginaryPart);
     return floored;
 }
 
@@ -248,6 +283,10 @@
 - (NumberValue *)otherValueWithAverage:(NumberValue *)average {
     NumberValue *difference = [self subtract:average];
     return [average subtract:difference];
+}
+
+- (NumberValue *)factorial {
+    return [NumberValue number:[self.real factorial]];
 }
 
 - (NSString *)display {
@@ -272,9 +311,6 @@
         BOOL big = !((minimum<value)&&(value<maximum));
         return big;
     };
-    NSNumberFormatter *formatter = [[NSNumberFormatter alloc] init];
-    formatter.generatesDecimalNumbers=YES;
-    formatter.maximumFractionDigits=[Setting valueForSettingTitle:@"Decimal Place Value"];//get from code
     NSString *(^realimagDisplay)(NSDecimalNumber *, NSDecimalNumber *) = ^(NSDecimalNumber * realDecimal, NSDecimalNumber * imagDecimal) {
         double imag = [imagDecimal doubleValue];
         double real=[realDecimal doubleValue];
@@ -283,47 +319,67 @@
             if (imaginaryPartIsNegative) {
                 imagDecimal = [imagDecimal decimalNumberByMultiplyingBy:[NSDecimalNumber number:-1]];
             }
-            NSString *imagDisplay=[formatter stringFromDecimal:imagDecimal];
+            NSString *imagDisplay=[NSNumberFormatter stringFromDecimal:imagDecimal];
             if (imag==1) imagDisplay=@"";
             if (substantialDouble(real)) {
-                NSString *realDisplay = [formatter stringFromDecimal:imagDecimal];
+                NSString *realDisplay = [NSNumberFormatter stringFromDecimal:realDecimal];
                 if (imaginaryPartIsNegative) {
-                    return [NSString stringWithFormat:@"%@-%@i", realDisplay, imagDisplay];
+                    return [NSString stringWithFormat:@"%@-%@", realDisplay, imagDisplay];
                 } else {
-                    return [NSString stringWithFormat:@"%@+%@i", realDisplay, imagDisplay];
+                    return [NSString stringWithFormat:@"%@+%@", realDisplay, imagDisplay];
                 }
             } else {
-                return [NSString stringWithFormat:@"%@i", imagDisplay];
+                if (imaginaryPartIsNegative) {
+                    return [NSString stringWithFormat:@"-%@", imagDisplay];
+                }
+                return [NSString stringWithFormat:@"%@", imagDisplay];
             }
         } else {
-            NSString *display = [formatter stringFromDecimal:realDecimal];
+            NSString *display = [NSNumberFormatter stringFromDecimal:realDecimal];
             return display;
         } 
     };
     return realimagDisplay(self.real, self.imaginary);
 }
 
+- (void)setReal:(NSDecimalNumber *)real {
+    if ([real isKindOfClass:[NSDecimalNumber class]]) {
+        if (real.imaginary) {
+            abort();
+        }
+        real.imaginary=NO;
+        _real=real;
+    } else {
+        NSLog(@"Bad real setting");
+    }
+}
+
 @end
 
 @implementation NumberAngle
+@dynamic value;
+
+- (id)forwardingTargetForSelector:(SEL)aSelector {
+    if ([self.numberValue respondsToSelector:aSelector]) {
+        return self.numberValue;
+    }
+    return nil;
+}
 
 - (id)initWithNumberValue:(NumberValue *)value {
     if (self=[super init]) {
         self.numberValue=value;
-        self.radians=[Setting valueForSettingTitle:@"Radians"];
     }
     return self;
 }
 
-- (id)initWithValue:(double)value radians:(BOOL)radians {
+- (id)initWithValue:(double)value {
     if (self=[super init]) {
-        self.value=value;
-        self.radians=radians;
+        self.numberValue=[NumberValue number:[NSDecimalNumber number:value]];
     }
     return self;
 }
 
-@synthesize radians=_radians;
 @synthesize numberValue=_numberValue;
 
 - (NSString *)description {
@@ -338,24 +394,11 @@
     return [self.numberValue goodNumber];
 }
 
-- (BOOL)goodAndNotBlank {
-    return [self.numberValue goodAndNotBlank];
-}
-
 - (id)init {
     if (self=[super init]) {
-        self.radians=YES;
         self.numberValue=[NumberValue value:0];
     }
     return self;
-}
-
-- (double)value {
-    return self.numberValue.value;
-}
-
-- (void)setValue:(double)value {
-    self.numberValue.value=value;
 }
 
 - (NSString *)display {
@@ -380,76 +423,75 @@
         BOOL big = !((minimum<value)&&(value<maximum));
         return big;
     };
-    NSString *(^realimagDisplay)(double, double) = ^(double real, double imag) {
-        if (substantialDouble(imag)) {
-            BOOL imaginaryPartIsNegative = imag<0;
+    NSString *(^realimagDisplay)(NSDecimalNumber *, NSDecimalNumber *) = ^(NSDecimalNumber * real, NSDecimalNumber * imag) {
+        double imaginary = [imag doubleValue];
+        double realNumber = [real doubleValue];
+        if (substantialDouble(imaginary)) {
+            BOOL imaginaryPartIsNegative = imaginary<0;
             if (imaginaryPartIsNegative) {
-                imag*=-1;
+                imaginary*=-1;
+                imag=[imag decimalNumberByMultiplyingBy:[NSDecimalNumber number:-1]];
             }
-            NSString *imagDisplay=[NSString displayOfDouble:imag];
-            if (imag==1) imagDisplay=@"";
-            if (substantialDouble(real)) {
-                NSString *realDisplay = [NSString displayOfDouble:real];
+            NSString *imagDisplay=[NSNumberFormatter stringFromDecimal:imag];
+            if (imaginary==1) imagDisplay=@"";
+            if (substantialDouble(realNumber)) {
+                NSString *realDisplay = [NSNumberFormatter stringFromDecimal:real];
                 if (imaginaryPartIsNegative) {
-                    return [NSString stringWithFormat:@"%@-%@i", realDisplay, imagDisplay];
+                    return [NSString stringWithFormat:@"%@-%@", realDisplay, imagDisplay];
                 } else {
-                    return [NSString stringWithFormat:@"%@+%@i", realDisplay, imagDisplay];
+                    return [NSString stringWithFormat:@"%@+%@", realDisplay, imagDisplay];
                 }
             } else {
-                return [NSString stringWithFormat:@"%@i", imagDisplay];
+                if (imaginaryPartIsNegative) {
+                    return [NSString stringWithFormat:@"-%@", imagDisplay];
+                }
+                return [NSString stringWithFormat:@"%@", imagDisplay];
             }
         } else {
-            return [NSString displayOfDouble:real];
+            return [NSNumberFormatter stringFromDecimal:real];
         } 
     };
-    if (self.radians) {
-        if ([self settingRadians]) {
-            return realimagDisplay(self.numberValue.value, self.numberValue.imaginaryPart);
-        } else {
-            return [NSString stringWithFormat:@"%@°", realimagDisplay((self.numberValue.value*180/M_PI),(self.numberValue.imaginaryPart*180/M_PI))];
-        }
+    if ([self settingRadians]) {
+        return realimagDisplay(self.numberValue.real, self.numberValue.imaginary);
     } else {
-        if ([self settingRadians]) {
-            return realimagDisplay((self.numberValue.value/180*M_PI),(self.numberValue.imaginaryPart/180*M_PI));
+        if ([self.numberValue.real isKindOfClass:[NSDecimalNumber class]]) {
+            NSDecimalNumber * real = [self.numberValue.real decimalNumberByMultiplyingBy:[NSDecimalNumber decimalNumberWithString:@"180"]];
+            real = [real decimalNumberByDividingBy:[NSDecimalNumber decimalNumberWithString:@"3.1415926535897932384626433832795"]];
+            NSDecimalNumber * imaginary = [self.numberValue.imaginary decimalNumberByMultiplyingBy:[NSDecimalNumber decimalNumberWithString:@"180"]];
+            imaginary = [imaginary decimalNumberByDividingBy:[NSDecimalNumber decimalNumberWithString:@"3.1415926535897932384626433832795"]];
+            return [NSString stringWithFormat:@"%@°", realimagDisplay(self.numberValue.real,self.numberValue.imaginary)];
         } else {
-            return [NSString stringWithFormat:@"%@°", realimagDisplay(self.numberValue.value, self.numberValue.imaginaryPart)];
+            NSLog(@"%@", [self.numberValue.real class]);
+            abort();
         }
-    }
-}
-
-- (double)radiansValue {
-    if (self.radians) {
-        return self.value;
-    } else {
-        return self.value/180*M_PI;
     }
 }
 
 - (NumberValue *)sine {
-    return [NumberValue value:sin(self.radiansValue)];
+    return [NumberValue value:sin(self.value)];
 }
 - (NumberValue *)cosine {
-    return [NumberValue value:cos(self.radiansValue)];
+    return [NumberValue value:cos(self.value)];
 }
 - (NumberValue *)tangent {
-    return [NumberValue value:tan(self.radiansValue)];
+    return [NumberValue value:tan(self.value)];
 }
 - (NumberValue *)cosecant {
-    NumberValue *csc = [NumberValue value:1/sin(self.radiansValue)];
+    NumberValue *csc = [NumberValue value:1/sin(self.value)];
     if (!sin(self.value)) {
         csc.error=DivideByZero;
     }
     return csc;
 }
 - (NumberValue *)secant {
-    NumberValue *csc = [NumberValue value:1/cos(self.radiansValue)];
+    NumberValue *csc = [NumberValue value:1/cos(self.value)];
     if (!cos(self.value)) {
         csc.error=DivideByZero;
     }
     return csc;
 }
 - (NumberValue *)cotangent {
-    NumberValue *csc = [NumberValue value:1/tan(self.radiansValue)];
+    NumberValue *csc = [NumberValue value:1/tan(self.value)];
     if (!tan(self.value)) {
         csc.error=DivideByZero;
     }
@@ -461,7 +503,6 @@
     output.numberValue.imaginary=[NSDecimalNumber imaginaryNumber:0];
     output.numberValue.real=[NSDecimalNumber number:value];
     output.numberValue.error=NoError;
-    output.radians=NO;
     return output;
 }
 
@@ -586,7 +627,6 @@
     if (self.y.imaginaryPart||self.x.imaginaryPart) {
         direction.numberValue.error=ComplexError;
     }
-    direction.radians=YES;
     return direction;
 }
 

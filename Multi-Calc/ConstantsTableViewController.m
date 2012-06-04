@@ -48,10 +48,7 @@
     NSArray *titles=[self constantsOrdered];
     NSMutableArray *values = [[NSMutableArray alloc] init];
     for (NSString *variable in titles) {
-        NSNumber *numberValue = [self.constants objectForKey:variable];
-        double value = [numberValue doubleValue];
-        NSString *displayValue = [NSString displayOfDouble:value];
-        [values addObject:displayValue];
+        [values addObject:[self.constants objectForKey:variable]];
     }
     cell.textLabel.text=[titles objectAtIndex:indexPath.row];
     cell.detailTextLabel.text=[values objectAtIndex:indexPath.row];
@@ -73,7 +70,7 @@
 }
 
 - (BOOL)regularConstants {
-    BOOL regularConstants = [[self.constants objectForKey:@"pi"] isKindOfClass:[NSNumber class]];
+    BOOL regularConstants = [[self.constants allKeys] containsObject:@"pi"];
     return regularConstants;
 }
 

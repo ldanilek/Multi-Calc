@@ -23,16 +23,12 @@
 #import <AudioToolbox/AudioToolbox.h>
 
 #define THETA @"θ"
-
-
-
 @class Setting;
 
 typedef enum {
-    YesNO,
-    Number
+    SettingTypeBoolean,
+    SettingTypeNumber
 } EdittingType;
-
 
 
 typedef enum {
