@@ -94,9 +94,15 @@
     }
     [self.brain replaceEquation:oldEquation withEquation:newEquation];
     if ([self presentedViewController]) {
+        if (BETA_TESTING) {
+            [TestFlight passCheckpoint:@"Finished Changing Equation Settings"];
+        }
         [self dismissModalViewControllerAnimated:YES];
     }
     if (![[self.navigationController.viewControllers lastObject] isEqual:self]) {
+        if (BETA_TESTING) {
+            [TestFlight passCheckpoint:@"Finished Editing Equation"];
+        }
         [self.navigationController popViewControllerAnimated:YES];
     }
     [self.tableView reloadData];
@@ -105,6 +111,9 @@
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
     NSIndexPath *indexPath = sender;
     if ([segue.identifier equals:@"Edit Equation Settings"]) {
+        if (BETA_TESTING) {
+            [TestFlight passCheckpoint:@"Edited an Equation's Settings"];
+        }
         EditEquationSettingViewController *editvc = segue.destinationViewController;
         NSArray *equations = [self.brain equationsForType:[Equation equationTypeForTitle:[self tableView:self.tableView titleForHeaderInSection:indexPath.section]]];
         Equation *equation = [equations objectAtIndex:indexPath.row];

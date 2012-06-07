@@ -7,7 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "NSNumber+ExpressionNumber.h"
+@protocol MathExpressionProtocol;
 
 @interface NSSet (Expression)
 

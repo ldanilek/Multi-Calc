@@ -137,6 +137,9 @@
 }
 
 - (void)returnedWithValue:(double)value forIndexPath:(NSIndexPath *)indexPath{
+    if (BETA_TESTING) {
+        [TestFlight passCheckpoint:@"Changed Setting"];
+    }
     UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:indexPath];
     cell.detailTextLabel.text = [NSString displayOfDouble:value];
     [self dismissModalViewControllerAnimated:YES];

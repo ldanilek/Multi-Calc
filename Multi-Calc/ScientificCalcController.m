@@ -270,6 +270,9 @@
 
 - (void)viewDidUnload
 {
+    if (BETA_TESTING) {
+        [TestFlight passCheckpoint:@"Used Scientific Calculator"];
+    }
     [self releaseOutlets];
     [super viewDidUnload];
     // Release any retained subviews of the main view.

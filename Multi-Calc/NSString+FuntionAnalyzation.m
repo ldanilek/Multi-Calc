@@ -9,6 +9,7 @@
 #import "NSString+FuntionAnalyzation.h"
 #import "MultiCalcProtocol.h"
 #import "NSArray+Convenience.h"
+#import "NumberValue.h"
 //fornil value
 
 typedef double(^ImplicitFunctionDifference)(double x, double y);

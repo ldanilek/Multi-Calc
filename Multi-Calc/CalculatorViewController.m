@@ -11,6 +11,7 @@
 #import "NSString+ConvenienceString.h"
 #import "NSArray+Convenience.h"
 #import "UIViewController+Convenience.h"
+#import "NSArray+Convenience.h"
 
 @interface CalculatorViewController() <UIActionSheetDelegate>
 @property (weak, nonatomic) IBOutlet UIPageControl *pageControl;
@@ -22,6 +23,17 @@
 
 @implementation CalculatorViewController
 
+- (void)tryToSimplify:(NSNumber *)expressionNumber {
+    int expressionIndex = [expressionNumber intValue];
+    if ([self.brain simplifiedAtIndex:expressionIndex]) {//happens asynchronously so might not be done simplifying yet.
+        [self.brain simplifyExpressionAtIndex:expressionIndex];
+        [[self.view.subviews objectOfClass:[UIActivityIndicatorView class]] removeFromSuperview];
+        [self expressionsChanged];
+    } else {
+        [self performSelector:@selector(tryToSimplify:) withObject:expressionNumber afterDelay:.1];
+    }
+}
+
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
     NSString *titleOfButton = [actionSheet buttonTitleAtIndex:buttonIndex];
     int expressionIndex = [self.expressions indexPathForSelectedRow].row;
@@ -31,7 +43,13 @@
     } else if ([titleOfButton containsString:@"Insert Answer"]) {
         [self.brain digitPressed:[self.brain answerAtIndex:expressionIndex] atIndex:self.cursorIndex]; self.cursorIndex+=[self.brain answerAtIndex:expressionIndex].length;
     } else if ([titleOfButton containsString:@"Simplify"]) {
-        [self.brain simplifyExpressionAtIndex:expressionIndex];
+        if (![self.brain simplifiedAtIndex:expressionIndex]) {
+            UIActivityIndicatorView *activityIndicator = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleWhiteLarge];
+            activityIndicator.center=[[self.view.subviews objectOfClass:[UINavigationBar class]] center];
+            [self.view addSubview:activityIndicator];
+            [activityIndicator startAnimating];
+        }
+        [self tryToSimplify:[NSNumber numberWithInt:expressionIndex]];
     } else if (buttonIndex==actionSheet.destructiveButtonIndex) {
         [self.brain deleteExpressionIndex:expressionIndex];
     } else if ([titleOfButton containsString:@"Up"]) {
@@ -93,6 +111,9 @@
 
 - (void)blink {
     [self noBlinkingOrCursor];
+    if (self.cursorIndex>self.expressionTextView.text.length) {
+        self.cursorIndex=self.expressionTextView.text.length;
+    }
     [self insertCursor];
     NSRange cursorRange =[self.expressionTextView.text rangeOfString:CURSOR];
     [self.expressionTextView scrollRangeToVisible:cursorRange];
@@ -240,6 +261,13 @@
     [self reloadExpression];
     [self.expressions reloadData];
     [self scrollToLastExpression];
+    if (BETA_TESTING) {
+        if (self.brain.rpn) {
+            [TestFlight passCheckpoint:@"Did RPN Calculation"];
+        } else {
+            [TestFlight passCheckpoint:@"Analyzed Expression in Graphing Calculator"];
+        }
+    }
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {

@@ -597,7 +597,7 @@
             NSDictionary *variableValue = randomVariableValue;
             @try {
                 id value = [Variables valueForStoredVariable:variableValue];
-                NSLog(@"Value:%@", value);
+                NSLog(@"Testing value:%@",value);
             }
             @catch (NSException *exception) {
                 NSLog(@"Exception %@", exception);

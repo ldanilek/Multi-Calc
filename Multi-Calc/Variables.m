@@ -81,76 +81,18 @@
 #define POLAR_R_KEY @"Key for polar r value"
 #define POLAR_THETA_KEY @"Key for polar theta value"
 
-+ (ErrorType)errorForInt:(int)number {
-    switch (number) {
-        case 0:
-            return NoError;
-            break;
-            
-        case 1:
-            return BlankInput;
-            break;
-        
-        case 2:
-            return Overflow;
-            
-        case 3:
-            return InvalidInput;
-            
-        case 4:
-            return ComplexError;
-            
-        case 5:
-            return DivideByZero;
-            
-        case 6:
-            return DomainError;
-            
-        default:
-            break;
-    }
-    return 0;
-}
-
-+ (int)intForErrorType:(ErrorType)error {
-    switch (error) {
-        case NoError:
-            return 0;
-            break;
-            
-        case BlankInput:
-            return 1;
-            
-        case Overflow:
-            return 2;
-            
-        case InvalidInput:
-            return 3;
-            
-        case ComplexError:
-            return 4;
-            
-        case DivideByZero:
-            return 5;
-        
-        case DomainError:
-            return 6;
-    }
-    return 0;
-}
-
 + (id)valueForStoredVariable:(NSDictionary *)storedVariable {
     int type = [[storedVariable valueForKey:VARIABLE_TYPE_KEY] intValue];
     id variableValue;
     if (type==VARIABLE_NUMBER) {
         NumberValue *number=[NumberValue number:[NSDecimalNumber decimalNumberWithString:[storedVariable objectForKey:NUMBER_VARIABLE_VALUE_KEY]]];
         number.imaginary=[NSDecimalNumber decimalNumberWithString:[storedVariable objectForKey:NUMBER_VARIABLE_IMAGINARY_KEY]];
-        number.error=[self errorForInt:[[storedVariable objectForKey:NUMBER_VARIABLE_ERROR_KEY] intValue]];
+        number.error=[storedVariable objectForKey:NUMBER_VARIABLE_ERROR_KEY];
         variableValue=number;
     } else if (type==VARIABLE_ANGLE) {
         NumberAngle *angle = [[NumberAngle alloc] initWithNumberValue:[NumberValue number:[NSDecimalNumber decimalNumberWithString:[storedVariable objectForKey:NUMBER_VARIABLE_VALUE_KEY]]]];
         angle.numberValue.imaginary=[NSDecimalNumber decimalNumberWithString:[storedVariable objectForKey:NUMBER_VARIABLE_IMAGINARY_KEY]];
-        angle.numberValue.error=[self errorForInt:[[storedVariable objectForKey:NUMBER_VARIABLE_ERROR_KEY] intValue]];
+        angle.numberValue.error=[storedVariable objectForKey:NUMBER_VARIABLE_ERROR_KEY];
         variableValue=angle;
     } else if (type==VARIABLE_COORDINATE) {
         NumberCoordinate *coord = [[NumberCoordinate alloc] initWithX:[self valueForStoredVariable:[storedVariable objectForKey:COORD_VECTOR_X_KEY]] y:[self valueForStoredVariable:[storedVariable objectForKey:COORD_VECTOR_Y_KEY]] z:[self valueForStoredVariable:[storedVariable objectForKey:COORD_VECTOR_Z_KEY]]];
@@ -177,13 +119,15 @@
         NumberValue *number = value;
         [store setObject:[NSNumberFormatter stringFromDecimal:number.real] forKey:NUMBER_VARIABLE_VALUE_KEY];
         [store setObject:[NSNumberFormatter stringFromDecimal:number.imaginary] forKey:NUMBER_VARIABLE_IMAGINARY_KEY];
-        [store setObject:[NSNumber numberWithInt:[self intForErrorType:number.error]] forKey:NUMBER_VARIABLE_ERROR_KEY];
+        if (number.error) {
+            [store setObject:number.error forKey:NUMBER_VARIABLE_ERROR_KEY];
+        }
     } else if ([value isKindOfClass:[NumberAngle class]]) {
         [store setObject:[NSNumber numberWithInt:VARIABLE_ANGLE] forKey:VARIABLE_TYPE_KEY];
         NumberAngle *angle = value;
         [store setObject:[NSNumberFormatter stringFromDecimal:angle.numberValue.real] forKey:NUMBER_VARIABLE_VALUE_KEY];
         [store setObject:[NSNumberFormatter stringFromDecimal:angle.numberValue.imaginary] forKey:NUMBER_VARIABLE_IMAGINARY_KEY];
-        [store setObject:[NSNumber numberWithInt:[self intForErrorType:angle.numberValue.error]] forKey:NUMBER_VARIABLE_ERROR_KEY];
+        if (angle.numberValue.error)[store setObject:angle.numberValue.error forKey:NUMBER_VARIABLE_ERROR_KEY];
     } else if ([value isKindOfClass:[NumberCoordinate class]]) {
         [store setObject:[NSNumber numberWithInt:VARIABLE_COORDINATE] forKey:VARIABLE_TYPE_KEY];
         NumberCoordinate *coordinate = value;

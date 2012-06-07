@@ -10,9 +10,10 @@
 	<string>${EXECUTABLE_NAME}</string>
 	<key>CFBundleIconFiles</key>
 	<array>
-		<string>default Icon-72.png</string>
-		<string>default Icon.png</string>
-		<string>RetinaIcon.png</string>
+		<string>multiCalcIconiPadReg.png</string>
+		<string>multiCalcIconiPhoneReg.png</string>
+		<string>multiCalcIconiPhoneRetina.png</string>
+		<string>multiCalcIconiPadRetina.png</string>
 	</array>
 	<key>CFBundleIcons</key>
 	<dict>
@@ -20,9 +21,10 @@
 		<dict>
 			<key>CFBundleIconFiles</key>
 			<array>
-				<string>default Icon-72.png</string>
-				<string>default Icon.png</string>
-				<string>RetinaIcon.png</string>
+				<string>multiCalcIconiPadReg.png</string>
+				<string>multiCalcIconiPhoneReg.png</string>
+				<string>multiCalcIconiPhoneRetina.png</string>
+				<string>multiCalcIconiPadRetina.png</string>
 			</array>
 		</dict>
 	</dict>

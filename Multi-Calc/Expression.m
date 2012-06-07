@@ -10,9 +10,14 @@
 #import "NSArray+Convenience.h"
 #import "NSString+FuntionAnalyzation.h"
 #import "NSSet+Expression.h"
+#import "NSDecimalNumber+AdvancedMath.h"
 #import "NSString+MathematicAnalyzation.h"
 
 @implementation Expression
+
+- (BOOL)isPowerOf10 {
+    return NO;
+}
 
 - (BOOL)niceNumber {
     BOOL(^simpleValue)(NumberValue *) = ^(NumberValue *number) {
@@ -170,9 +175,46 @@
         return [Expression expressionForValue:[simplified numberValue]];
     }
     
+    //combine operands
+    BOOL simplifiedFirst = YES;
+    if (self.operands.count>1) {
+        NSMutableArray *mutatingOperands = [NSMutableArray array];
+        Expression *replacement = [Expression expressionType:simplified.operation operands:mutatingOperands];
+        NSMutableArray *notNiceOperands = [NSMutableArray array];
+        BOOL first = YES;
+        for (id <MathExpressionProtocol> operand in simplified.operands) {
+            [mutatingOperands addObject:operand];
+            if (![replacement niceNumber]) {
+                [mutatingOperands removeLastObject];
+                [notNiceOperands addObject:operand];
+                if (first) {
+                    if (simplified.operation==OperationDivide) {
+                        simplifiedFirst=NO;
+                        [mutatingOperands addObject:[NSDecimalNumber one]];
+                    } else if (simplified.operation==OperationSubtract) {
+                        simplifiedFirst=NO;
+                        [mutatingOperands addObject:[NSDecimalNumber zero]];
+                    }
+                }
+            }
+            first=NO;
+        }
+        NumberValue *replacementValue = [replacement numberValue];
+        if (!simplifiedFirst&&self.operation==OperationSubtract) {
+            replacementValue=[replacementValue multiplyBy:[NumberValue value:-1]];
+        }
+        id <MathExpressionProtocol> niceValue = [Expression expressionForValue:replacementValue];
+        if (simplifiedFirst) {
+            simplified=[Expression expressionType:simplified.operation operands:[[NSArray arrayWithObject:niceValue] arrayByAddingObjectsFromArray:notNiceOperands]];
+        } else {
+            simplified=[Expression expressionType:simplified.operation operands:[notNiceOperands arrayByAddingObject:niceValue]];
+        }
+    }
+    
+    
     //find factors which cancel and remove them
     if (self.operation==OperationMultiply||self.operation==OperationDivide) {//factors multiply to 1
-        NSSet *factors = [simplified.factors copy];
+        NSSet *factors = [simplified.factors copy];//find factors which cancel
         for (id <MathExpressionProtocol> factor in factors) {
             for (id <MathExpressionProtocol> checkFactor in factors) {
                 NumberValue *multiplied = [[factor numberValue] multiplyBy:[checkFactor numberValue]];
@@ -188,22 +230,49 @@
         }
     } else if (self.operation==OperationSquareRoot) {
         id <MathExpressionProtocol> operand = [simplified.operands lastObject];
+        NSMutableArray *takenOut = [NSMutableArray array];
         for (id <MathExpressionProtocol> operandFactor in operand.factors) {
-            if ([operandFactor isKindOfClass:[NSNumber class]]) {
-                NSNumber *numberFactor = (NSNumber *)operandFactor;
+            if ([operandFactor isKindOfClass:[NSDecimalNumber class]]) {
+                NSDecimalNumber *numberFactor = (NSDecimalNumber *)operandFactor;
                 if ([numberFactor doubleValue]<0) {
-                    NSNumber *i = [NSNumber imaginaryNumberWithDouble:1];
-                    Expression *positiveSquareRoot = [Expression expressionType:OperationSquareRoot operands:[NSArray arrayWithObject:[operand factorOut:[NSNumber negativeOne]]]];
+                    NSNumber *i = [NSDecimalNumber imaginaryNumber:1];
+                    Expression *positiveSquareRoot = [Expression expressionType:OperationSquareRoot operands:[NSArray arrayWithObject:[operand factorOut:[NSDecimalNumber decimalNumberWithString:@"-1"]]]];
                     simplified=[[Expression expressionType:OperationMultiply operands:[NSArray arrayWithObjects:positiveSquareRoot, i, nil]] simplified];
                 }
             }
+            
             if ([operandFactor isSquare]) {
-                Expression *simplifiedSquareRoot = [simplified factorOut:[operandFactor squareRoot]];
-                id <MathExpressionProtocol> factoredOutNumber = [operandFactor squareRoot];
-                simplified=[Expression expressionType:OperationMultiply operands:[NSArray arrayWithObjects:factoredOutNumber, simplifiedSquareRoot, nil]];
+                id <MathExpressionProtocol> squareRoot = [operandFactor squareRoot];
+                Expression *simplifiedSquareRoot = [simplified factorOut:squareRoot];
+                BOOL factorOutSucceeded = ![simplifiedSquareRoot isEqualTo:simplified];
+                if (factorOutSucceeded) {
+                    id <MathExpressionProtocol> factoredOutNumber = squareRoot;
+                    [takenOut addObject:factoredOutNumber];
+                    simplified=simplifiedSquareRoot;
+                }
             }
         }
+        if (takenOut.count) {
+            simplified=[[Expression expressionType:OperationMultiply operands:[takenOut arrayByAddingObject:simplified]] simplified];
+        }
+    } else if (simplified.operation==OperationLog) {
+        id <MathExpressionProtocol> operand = [self.operands lastObject];
+        if ([operand isPowerOf10]) {
+            NSDecimalNumber *log10 = [(NSDecimalNumber *)operand logBase10];
+            simplified=(id <MathExpressionProtocol>) log10;
+        } else {
+            for (id <MathExpressionProtocol> factor in operand.factors) {
+                if ([factor isPowerOf10]) {
+                    ;
+                }
+            }
+        }
+        
     }
+    
+    
+    
+    
     return simplified;
 }
 
@@ -431,21 +500,21 @@
     if (self.operation==OperationMultiply||self.operation==OperationDivide) {
         if ([factor isEqualTo:[NSNumber negativeOne]]) {
             NSArray *operandsWithFactorNegativeOne=[self.operands filter:^(id <MathExpressionProtocol> operand) {
-                return [operand.factors containsExpression:[NSNumber negativeOne]];
+                return [operand.factors containsExpression:[NSDecimalNumber negativeOne]];
             }];
             if (operandsWithFactorNegativeOne.count<=1) {
                 return self;
             }
         }
         BOOL haveTakenOutFactor = NO;
-        int index=0;
+        int index=0;//need index to keep track of which operand you're canceling
+        id <MathExpressionProtocol> maybeReciprocalOfFactor = factor;//for division need reciprocal to cancel
         for (id <MathExpressionProtocol> operand in self.operands) {
-            id <MathExpressionProtocol> maybeReciprocalOfFactor = factor;
             if (!haveTakenOutFactor) {
-                if (index&&self.operation==OperationDivide) {
+                if (index&&self.operation==OperationDivide) {//if not the first one in division, reciprocal
                     maybeReciprocalOfFactor=[factor reciprocal];
                 }
-                NSSet *operandFactors = operand.factors;
+                NSSet *operandFactors = operand.factors;//find operand's factors
                 BOOL operandFactorsHasFactor= [operandFactors containsExpression:maybeReciprocalOfFactor];
                 if (operandFactorsHasFactor) {
                     haveTakenOutFactor=YES;
@@ -457,7 +526,7 @@
                         [newOperands removeObjectAtIndex:index];
                         if (newOperands.count<=1) {
                             if (!index&&self.operation==OperationDivide) {
-                                return [Expression expressionType:OperationDivide operands:[NSArray arrayWithObjects:[NSNumber one], [newOperands lastObject], nil]];
+                                return [Expression expressionType:OperationDivide operands:[NSArray arrayWithObjects:[NSDecimalNumber one], [newOperands lastObject], nil]];
                             }
                             return [newOperands lastObject];
                         } else {
@@ -471,6 +540,9 @@
                 }
             }
             index++;
+        }
+        if (!haveTakenOutFactor) {
+            NSLog(@"Factoring %@ from %@ Failed",factor,self);
         }
     } else if (self.operation==OperationAdd||self.operation==OperationSubtract) {
         NSMutableArray *newOperands = [[NSMutableArray alloc] initWithCapacity:self.operands.count];
@@ -574,7 +646,7 @@
         unaryOperationExpression.operation=OperationInt;
     } else if ([operation equals:NEGATIVE_FUNCTION]) {
         unaryOperationExpression.operation=OperationSubtract;
-        unaryOperationExpression.operands=[NSArray arrayWithObjects:[NSNumber zero], expressionForInParenthesis, nil];
+        unaryOperationExpression.operands=[NSArray arrayWithObjects:[NSDecimalNumber zero], expressionForInParenthesis, nil];
     } else {
         NSLog(@"Unrecognized operation");
         abort();
@@ -583,6 +655,12 @@
 }
 
 + (id <MathExpressionProtocol>)expressionForString:(NSString *)expressionString {
+    if (!expressionString.length) {
+        return [NSDecimalNumber zero];
+    }
+    if ([expressionString isEqualToString:@"()"]) {
+        return [NSDecimalNumber zero];
+    }
     NSString *functionString = [expressionString stringByReplacingOccurrencesOfString:@"x" withString:[NSString stringWithFormat:@"(%@)", @"x"]];
     functionString=[functionString stringByReplacingOccurrencesOfString:@"y" withString:[NSString stringWithFormat:@"(%@)", @"y"]];
     functionString = [functionString stringByReplacingOccurrencesOfString:@"√" withString:@"sqrt"];
@@ -590,6 +668,7 @@
     functionString = [functionString stringByReplacingOccurrencesOfString:@"÷" withString:@"/"];
     functionString = [functionString stringByReplacingOccurrencesOfString:@"²" withString:@"^2"];
     functionString = [functionString insideParenthesis];//strips of parenthesis on both ends which are redundant
+    functionString = [functionString stringByReplacingOccurrencesOfString:@"%" withString:@"/100"];
     Expression *expression = [[Expression alloc] init];
     expression.operands=[NSArray array];
     

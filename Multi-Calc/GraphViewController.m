@@ -222,7 +222,12 @@
 
 - (void)viewWillAppear:(BOOL)animated {
     if (!self.tabBarController) {
+        if (BETA_TESTING) {
+            [TestFlight passCheckpoint:@"Started graphing from program"];
+        }
         self.graphView.frame=self.view.frame;
+    } else if (BETA_TESTING) {
+        [TestFlight passCheckpoint:@"Started Graphing"];
     }
     [self storeOriginRelativePosition];
     [self reloadGraph];

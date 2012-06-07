@@ -18,6 +18,9 @@
 {
     self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
     if (self) {
+        if (BETA_TESTING) {
+            [TestFlight passCheckpoint:@"Opened app Help"];
+        }
         // Custom initialization
     }
     return self;

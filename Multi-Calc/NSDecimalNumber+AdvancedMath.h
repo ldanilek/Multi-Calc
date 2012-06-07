@@ -7,6 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
+@protocol MathExpressionProtocol;
 
 @interface NSDecimalNumber (AdvancedMath)
 
@@ -20,5 +21,6 @@
 - (NSDecimalNumber *)toIntegerPower:(long long int)integerPower;
 - (NSDecimalNumber *)factorial;
 - (NSDecimalNumber *)percent;
+- (BOOL)isEqualTo:(id <MathExpressionProtocol>)expression;
 
 @end

@@ -10,8 +10,13 @@
 #import <objc/runtime.h>
 #import "NSString+MathematicAnalyzation.m"
 #import "Expression.h"
+#import "NumberValue.h"
 
 @implementation NSNumber (ExpressionNumber)
+
+- (BOOL)isPowerOf10 {
+    return NO;
+}
 
 + (NSNumber *)one {
     return [NSNumber numberWithDouble:1];

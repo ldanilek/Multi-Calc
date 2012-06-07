@@ -11,7 +11,7 @@
 #import "MultiCalcProtocol.h"
 
 #define NIL_VALUE 12374218.75
-
+/*
 typedef enum {
     BlankInput,
     DivideByZero,
@@ -21,7 +21,7 @@ typedef enum {
     NoError,
     InvalidInput,
 } ErrorType;
-
+*/
 typedef enum {
     NumberTypePlain,
     NumberTypeAngle,
@@ -38,10 +38,10 @@ typedef enum {
 @property (nonatomic) double value;//setting these properties is bad because it removes precision of NSDecimalNumber
 @property (nonatomic) double imaginaryPart;
 
-@property (nonatomic) ErrorType error;
+@property (nonatomic, strong) NSString * error;//nil if no error, empty string if blank error
 
 + (NumberValue *)value:(double)value;
-+ (NumberValue *)error:(ErrorType)error;
++ (NumberValue *)error:(NSString *)error;
 + (NumberValue *)number:(NSDecimalNumber *)real;
 
 - (BOOL)goodNumber;
@@ -91,7 +91,7 @@ typedef enum {
 - (NSString *)display;
 
 + (NumberAngle *)value:(double)value;
-+ (NumberAngle *)error:(ErrorType)error;
++ (NumberAngle *)error:(NSString *)error;
    
 - (NumberValue *)sine;
 - (NumberValue *)cosine;

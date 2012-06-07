@@ -82,6 +82,9 @@ numberOfRowsInComponent:(NSInteger)component {
 
 - (void)viewWillAppear:(BOOL)animated
 {
+    if (BETA_TESTING) {
+        [TestFlight passCheckpoint:@"Opened Quick Calculator"];
+    }
     self.picker.delegate=self;
     self.picker.dataSource=self;
     [self.backButton setTitle:[NSString stringWithFormat:@"Back to %@", self.nameOfProgram] forState:UIControlStateNormal];

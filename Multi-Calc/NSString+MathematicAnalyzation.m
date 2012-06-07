@@ -108,17 +108,17 @@ static long long factorial(long long toFactorial) {
 
 - (NumberValue *)error {
     if ([self isEqualToString:DIVIDEBYZEROERROR]) {
-        return [NumberValue error:DivideByZero];
+        return [NumberValue error:DIVIDEBYZEROERROR];
     } else if ([self isEqualToString:BLANKINPUTERROR]) {
-        return [NumberValue error:BlankInput];
+        return [NumberValue error:BLANKINPUTERROR];
     } else if ([self isEqualToString:OVERFLOWERROR]) {
-        return [NumberValue error:Overflow];
+        return [NumberValue error:OVERFLOWERROR];
     } else if ([self isEqualToString:COMPLEXERROR]) {
-        return [NumberValue error:ComplexError];
+        return [NumberValue error:OVERFLOWERROR];
     } else if ([self isEqualToString:DOMAINERROR]) {
-        return [NumberValue error:DomainError];
+        return [NumberValue error:DOMAINERROR];
     } else if ([self isEqualToString:INVALIDINPUT]) {
-        return [NumberValue error:InvalidInput];
+        return [NumberValue error:INVALIDINPUT];
     } else {
         return [NumberValue value:0];
     }
@@ -136,25 +136,25 @@ static long long factorial(long long toFactorial) {
 
 - (NumberValue *)analyzeExpression {
     if (!self.length) {
-        return [NumberValue error:BlankInput];
+        return [NumberValue error:@""];
     }
     if ([self equals:DIVIDEBYZEROERROR]) {
-        return [NumberValue error:(DivideByZero)];
+        return [NumberValue error:@"Divide By Zero"];
     }
     if ([self equals:COMPLEXERROR]) {
-        return [NumberValue error:(ComplexError)];
+        return [NumberValue error:@"Complex Error"];
     }
     if ([self equals:OVERFLOWERROR]) {
-        return [NumberValue error:(Overflow)];
+        return [NumberValue error:@"Overflow"];
     }
     if ([self equals:BLANKINPUTERROR]) {
-        return [NumberValue error:(BlankInput)];
+        return [NumberValue error:@""];
     }
     if ([self equals:DOMAINERROR]) {
-        return [NumberValue error:(DomainError)];
+        return [NumberValue error:@"Domain Error"];
     }
     if ([self equals:INVALIDINPUT]) {
-        return [NumberValue error:(InvalidInput)];
+        return [NumberValue error:@"Invalid Input"];
     }
     NumberValue *analyzed=[[NumberValue alloc] init];
     NSString *toCutDown = [NSString stringWithString:self];
@@ -210,7 +210,7 @@ static long long factorial(long long toFactorial) {
     return analyzed;
 }
 
-- (NSDictionary *)analyze {
+- (NSMutableDictionary *)analyze {
     if ([self containsString:STORE]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[self copy],ANALYZEEXPRESSION,[self copy],ANALYZESIMPLIFIED, [self analyzeVariableSetter], ANALYZEANSWER, nil];
     }
@@ -221,17 +221,26 @@ static long long factorial(long long toFactorial) {
     NSLog(@"Analyze:%@", self);
     Expression *expression = [Expression expressionForString:[self preRenderForCalculation]];
     [analyzedData setObject:expression forKey:ANALYZEEXPRESSION];
-    NSLog(@"Expression:%@", expression);
-    if ([expression isKindOfClass:[Expression class]]||[expression isKindOfClass:[NSDecimalNumber class]]) {
-        Expression *simplified = [expression simplified];
+    NSLog(@"Expression:%@", [expression display]);
+    
+    NumberValue *answer = [expression numberValue];//find answer from expression
+    [analyzedData setObject:answer forKey:ANALYZEANSWER];
+    NSLog(@"Answer:%@", answer);
+    
+    NSOperationQueue *dispatchQueue = [[NSOperationQueue alloc] init];
+    NSBlockOperation *simplify = [NSBlockOperation blockOperationWithBlock:^ {
+        Expression *simplified;
+        if (answer.error) {
+            simplified = [expression copy];
+        } else {
+            simplified = [expression simplified];
+        }
         [analyzedData setObject:simplified forKey:ANALYZESIMPLIFIED];
         NSLog(@"Simplified:%@", simplified);
-        NumberValue *answer = [simplified numberValue];
-        [analyzedData setObject:answer forKey:ANALYZEANSWER];
-        NSLog(@"Answer:%@", answer);
-        [TestFlight passCheckpoint:@"Analyzed an expression"];
-    }
-    return [analyzedData copy];
+    }];
+    [dispatchQueue addOperation:simplify];
+    
+    return analyzedData;
 }
 
 - (NSString *)display {
@@ -267,17 +276,17 @@ static long long factorial(long long toFactorial) {
     if (partsInCoordinate>=1) {
         point.x = [[coordinateParts objectAtIndex:0] analyzeExpression];
     } else {
-        point.x=[NumberValue error:BlankInput];
+        point.x=[NumberValue error:@""];
     }
     if (partsInCoordinate>=2) {
         point.y=[[coordinateParts objectAtIndex:1] analyzeExpression];
     } else {
-        point.y=[NumberValue error:BlankInput];
+        point.y=[NumberValue error:@""];
     }
     if (partsInCoordinate>=3) {
         point.z=[[coordinateParts objectAtIndex:2] analyzeExpression];
     } else {
-        point.z=[NumberValue error:BlankInput];
+        point.z=[NumberValue error:@""];
     }
     return point;
 }
@@ -298,7 +307,7 @@ static long long factorial(long long toFactorial) {
 
 - (NumberAngle *)analyzeAngle {
     if (!self.length) {
-        return [NumberAngle error:BlankInput];
+        return [NumberAngle error:@""];
     }
     BOOL inDegrees = ![Setting valueForSettingTitle:@"Radians"];
     if ([self hasSuffix:@"degrees"]) inDegrees=YES;

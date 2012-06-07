@@ -10,6 +10,7 @@
 #import "MultiCalcProtocol.h"
 #import "NSArray+Convenience.h"
 #import "UIColor+Convenience.h"
+#import "NumberValue.h"
 
 @implementation Equation
 

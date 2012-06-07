@@ -72,13 +72,12 @@
     NumberValue *output = [[NumberValue alloc] init];
     output.imaginary=[NSDecimalNumber imaginaryNumber:0];
     output.real=[NSDecimalNumber number:value];
-    output.error=NoError;
     return output;
 }
 
-+ (NumberValue *)error:(ErrorType)error {
++ (NumberValue *)error:(NSString *)error {
     NumberValue *output = [NumberValue value:NIL_VALUE];
-    if (error==BlankInput) {
+    if (error==@"") {
         output.real=[NSDecimalNumber number:0];
     }
     output.error=error;
@@ -97,24 +96,17 @@
 }
 
 - (BOOL)goodNumber {
-    if (self.error==BlankInput) {
-        return YES;
-    }
-    if (self.value==NIL_VALUE) {
+    if (self.error.length) {
         return NO;
     }
-    if (self.error!=NoError) {
+    if (self.value==NIL_VALUE) {
         return NO;
     }
     return YES;
 }
 
 - (BOOL)goodAndNotBlank {
-    if (self.error==NoError) {
-        return YES;
-    } else {
-        return NO;
-    }
+    return !self.error;
 }
 
 - (NumberValue *)prepareForBasicOperationWith:(NumberValue *)other {
@@ -140,8 +132,8 @@
     complexConjugate.imaginary=[complexConjugate.imaginary decimalNumberByMultiplyingBy:[NSDecimalNumber number:-1]];
     NumberValue *numerator = [self multiplyBy:complexConjugate];
     NSDecimalNumber * denominator = [number multiplyBy:complexConjugate].real;
-    if (!denominator) {
-        return [NumberValue error:DivideByZero];
+    if (![denominator doubleValue]) {
+        return [NumberValue error:@"Divide By Zero"];
     }
     answer.real=[numerator.real decimalNumberByDividingBy:denominator];
     NSDecimalNumber *imaginary = [numerator.imaginary decimalNumberByDividingBy:denominator];
@@ -173,7 +165,7 @@
     answer.real=self.real;
     answer.imaginary=self.imaginary;
     if (exponent.imaginaryPart) {//actually not complex error, try and figure out
-        return [NumberValue error:ComplexError];
+        return [NumberValue error:@"Complex Error"];
     }
     if (exponent.value==floor(exponent.value)) {//whole number exponent
         if (exponent.value<0) {
@@ -208,7 +200,7 @@
 - (NumberValue *)squareRoot {
     NumberValue *answer = [self prepareForUnaryOperation];
     if (self.imaginaryPart) {
-        return [NumberValue error:ComplexError];//!deal with sqrt(i) here!
+        return [NumberValue error:@"Complex Error"];//!deal with sqrt(i) here!
     } else {
         if (self.value<0) {
             answer.imaginary=[[self.real decimalNumberByMultiplyingBy:[NSDecimalNumber number:-1]] squareRoot];
@@ -241,21 +233,21 @@
 - (NumberAngle *)arccosecant {
     NumberAngle *angle = [[NumberAngle alloc] initWithValue:asin(1/self.value)];
     if (!self.value) {
-        angle.numberValue.error=DivideByZero;
+        angle.numberValue.error=@"Divide By Zero";
     }
     return angle;
 }
 - (NumberAngle *)arcsecant {
     NumberAngle *angle = [[NumberAngle alloc] initWithValue:acos(1/self.value)];
     if (!self.value) {
-        angle.numberValue.error=DivideByZero;
+        angle.numberValue.error=@"Divide By Zero";
     }
     return angle;
 }
 - (NumberAngle *)arccotangent {
     NumberAngle *angle = [[NumberAngle alloc] initWithValue:atan(1/self.value)];
     if (!self.value) {
-        angle.numberValue.error=DivideByZero;
+        angle.numberValue.error=@"Divide By Zero";
     }
     return angle;
 }
@@ -285,25 +277,18 @@
     return [average subtract:difference];
 }
 
+#define FACTORIAL_OVERFLOW_CUTOFF 104
+
 - (NumberValue *)factorial {
+    if ([self.real intValue]>=FACTORIAL_OVERFLOW_CUTOFF) {
+        return [NumberValue error:OVERFLOWERROR];
+    }
     return [NumberValue number:[self.real factorial]];
 }
 
 - (NSString *)display {
-    if (self.error==Overflow) {
-        return OVERFLOWERROR;
-    }
-    if (self.error==BlankInput) {
-        return BLANKINPUTERROR;
-    }
-    if (self.error==DivideByZero) {
-        return DIVIDEBYZEROERROR;
-    }
-    if (self.error==ComplexError) {
-        return COMPLEXERROR;
-    }
-    if (self.error==DomainError) {
-        return DOMAINERROR;
+    if (self.error) {
+        return self.error;
     }
     BOOL(^substantialDouble)(double) = ^(double value) {
         double minimum=-1*pow(10,-50);
@@ -318,9 +303,10 @@
             BOOL imaginaryPartIsNegative = imag<0;
             if (imaginaryPartIsNegative) {
                 imagDecimal = [imagDecimal decimalNumberByMultiplyingBy:[NSDecimalNumber number:-1]];
+                imag*=-1;
             }
             NSString *imagDisplay=[NSNumberFormatter stringFromDecimal:imagDecimal];
-            if (imag==1) imagDisplay=@"";
+            if (imag==1) imagDisplay=@"i";
             if (substantialDouble(real)) {
                 NSString *realDisplay = [NSNumberFormatter stringFromDecimal:realDecimal];
                 if (imaginaryPartIsNegative) {
@@ -402,20 +388,8 @@
 }
 
 - (NSString *)display {
-    if (self.numberValue.error==Overflow) {
-        return OVERFLOWERROR;
-    }
-    if (self.numberValue.error==BlankInput) {
-        return BLANKINPUTERROR;
-    }
-    if (self.numberValue.error==DivideByZero) {
-        return DIVIDEBYZEROERROR;
-    }
-    if (self.numberValue.error==ComplexError) {
-        return COMPLEXERROR;
-    }
-    if (self.numberValue.error==DomainError) {
-        return DOMAINERROR;
+    if ([(id)self error]) {
+        return (NSString *)[(id)self error];
     }
     BOOL(^substantialDouble)(double) = ^(double value) {
         double minimum=-1*pow(10,-50);
@@ -479,21 +453,21 @@
 - (NumberValue *)cosecant {
     NumberValue *csc = [NumberValue value:1/sin(self.value)];
     if (!sin(self.value)) {
-        csc.error=DivideByZero;
+        csc.error=@"Divide By Zero";
     }
     return csc;
 }
 - (NumberValue *)secant {
     NumberValue *csc = [NumberValue value:1/cos(self.value)];
     if (!cos(self.value)) {
-        csc.error=DivideByZero;
+        csc.error=@"Divide By Zero";
     }
     return csc;
 }
 - (NumberValue *)cotangent {
     NumberValue *csc = [NumberValue value:1/tan(self.value)];
     if (!tan(self.value)) {
-        csc.error=DivideByZero;
+        csc.error=@"Divide By Zero";
     }
     return csc;
 }
@@ -502,13 +476,12 @@
     NumberAngle *output = [[NumberAngle alloc] init];
     output.numberValue.imaginary=[NSDecimalNumber imaginaryNumber:0];
     output.numberValue.real=[NSDecimalNumber number:value];
-    output.numberValue.error=NoError;
     return output;
 }
 
-+ (NumberAngle *)error:(ErrorType)error {
++ (NumberAngle *)error:(NSString *)error {
     NumberAngle *output = [NumberAngle value:NIL_VALUE];
-    if (error==BlankInput) {
+    if (!error.length) {
         output.numberValue.real=[NSDecimalNumber number:0];
     }
     output.numberValue.error=error;
@@ -523,7 +496,7 @@
 @synthesize x=_x,y=_y,z=_z;
 
 - (NumberCoordinate *)rotateRadians:(double)radians {//rotate around orgin counterclockwise
-    return [[NumberCoordinate alloc] initWithX:[NumberValue value:(self.x.value*cos(radians) + self.y.value*sin(radians))] y:[NumberValue value:(self.y.value*cos(radians) - self.x.value*sin(radians))] z:[NumberValue error:BlankInput]];
+    return [[NumberCoordinate alloc] initWithX:[NumberValue value:(self.x.value*cos(radians) + self.y.value*sin(radians))] y:[NumberValue value:(self.y.value*cos(radians) - self.x.value*sin(radians))] z:[NumberValue error:@""]];
 }
 
 - (NumberValue *)distanceToPoint:(NumberCoordinate *)point {
@@ -573,7 +546,7 @@
 }
 
 + (NumberCoordinate *)blankCoordinate {
-    return [[NumberCoordinate alloc] initWithX:[NumberValue error:BlankInput] y:[NumberValue error:BlankInput] z:[NumberValue error:BlankInput]];
+    return [[NumberCoordinate alloc] initWithX:[NumberValue error:@""] y:[NumberValue error:@""] z:[NumberValue error:@""]];
 }
 
 - (id)copy {
@@ -602,7 +575,7 @@
 }
 
 + (NumberVector *)blankVector {
-    return [[NumberVector alloc] initWithX:[NumberValue error:BlankInput] y:[NumberValue error:BlankInput] z:[NumberValue error:BlankInput]];
+    return [[NumberVector alloc] initWithX:[NumberValue error:@""] y:[NumberValue error:@""] z:[NumberValue error:@""]];
 }
 
 - (NumberVector *)sumWithVector:(NumberVector *)vector {
@@ -625,7 +598,7 @@
     NumberAngle * direction= [[NumberAngle alloc] init];
     direction.value = inversetan;
     if (self.y.imaginaryPart||self.x.imaginaryPart) {
-        direction.numberValue.error=ComplexError;
+        direction.numberValue.error=@"Complex Error";
     }
     return direction;
 }
@@ -661,7 +634,7 @@
 
 - (NumberValue *)dotProduct:(NumberVector *)other {
     NumberValue *answer =[[[self.x multiplyBy:other.x] add:[self.y multiplyBy:other.y]] add:[self.z multiplyBy:other.z]];
-    answer.error=NoError;
+    answer.error=nil;
     return answer;
 }
 

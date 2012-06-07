@@ -12,6 +12,7 @@
 #import "Setting.h"
 #import "UIColor+Convenience.h"
 #import "NSDecimalNumber+AdvancedMath.h"
+#import "Variables.h"
 
 @interface CalculatorBrain ()
 @property (strong, nonatomic) NSMutableArray * expressions;//nsdictionaries of info
@@ -142,6 +143,8 @@
     } else if ([operation equals:@"acot"]) {
         return [[self popOperandOffStack] arccotangent].numberValue;
     }
+    NSLog(@"RPN unrecognized operation:%@", operation);
+    abort();
 }
 
 - (void)operationPressed:(NSString *)operation atIndex:(int)index {
@@ -352,7 +355,8 @@
 - (void)computeExpression:(NSString *)expression
 {
     NSDictionary *expressionInfo = [expression analyze];
-    [[NSString stringWithFormat:@"%@→Ans", [[expressionInfo objectForKey:ANALYZEANSWER] display]] analyzeVariableSetter];
+    NumberValue *value = [expressionInfo objectForKey:ANALYZEANSWER];
+    [Variables setVariable:@"Ans" toValue:value];
     [self.expressions addObject:expressionInfo];
 }
 #define SHOULD_NOT_CHANGE_EQUATION_DICTIONARY @"Shouldn't change equations"

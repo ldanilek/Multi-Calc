@@ -54,7 +54,7 @@ typedef struct {
 
 - (NSArray *)equationsForGraphing {
     NumberCoordinate *(^coordinateFromCartesian)(Cartesian) = ^(Cartesian point) {
-        return [[NumberCoordinate alloc] initWithX:[NumberValue value:point.x] y:[NumberValue value:point.y] z:[NumberValue error:BlankInput]];
+        return [[NumberCoordinate alloc] initWithX:[NumberValue value:point.x] y:[NumberValue value:point.y] z:[NumberValue error:@""]];
     };
     Equation *aEquation = [Equation lineFromPointA:coordinateFromCartesian([self pointB]) toPointB:coordinateFromCartesian([self pointC])];
     aEquation.color=[UIColor blueColor];

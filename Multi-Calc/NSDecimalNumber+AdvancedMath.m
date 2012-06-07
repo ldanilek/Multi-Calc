@@ -9,8 +9,23 @@
 #import "NSDecimalNumber+AdvancedMath.h"
 #import "NSNumber+ExpressionNumber.h"
 #import "NSNumberFormatter+DecimalNumber.h"
+#import "NSString+MathematicAnalyzation.h"
 
-@implementation NSDecimalNumber (AdvancedMath)
+@implementation NSDecimalNumber (AdvancedMath) 
+
+- (BOOL)isPowerOf10 {
+    return [[self logBase10] intValue]==[[self logBase10] doubleValue];
+}
+
+- (BOOL)isEqualTo:(NSDecimalNumber *)expression {
+    NSComparisonResult result;
+    result=[self compare:expression];
+    return result==NSOrderedSame;
+}
+
+- (NSDecimalNumber *)square {
+    return [self decimalNumberByMultiplyingBy:self];
+}
 
 - (NSDecimalNumber *)percent {
     return [self decimalNumberByMultiplyingBy:[NSDecimalNumber decimalNumberWithMantissa:1 exponent:-2 isNegative:NO]];
@@ -24,7 +39,8 @@
     if ([self intValue]<1) {
         return [NSDecimalNumber one];
     } else {
-        return [self decimalNumberByMultiplyingBy:[[self decimalNumberBySubtracting:[NSDecimalNumber one]] factorial]];
+        NSDecimalNumber *factorialOfOneMinus = [[self decimalNumberBySubtracting:[NSDecimalNumber one]] factorial];//recursion
+        return [self decimalNumberByMultiplyingBy:factorialOfOneMinus];
     }
 }
 
@@ -66,12 +82,15 @@
     @try {
         NSDecimalNumber *toPower = [self toIntegerPower:[numerator longLongValue]];
         answer = [toPower integerRoot:denominator];
+        NSLog(@"Exponent worked %@^%@=%@",[self display], [power display], [answer display]);
     }
     @catch (NSException *exception) {
         NSLog(@"Exponent %@^%@ too erratic %@", [self display], [power display], exception);
     }
     @finally {
-        answer=[NSDecimalNumber number:pow([self doubleValue], [power doubleValue])];
+        NSDecimalNumber *nonPreciseAnswer = [NSDecimalNumber number:pow([self doubleValue], [power doubleValue])];
+        NSLog(@"Evaluate %@", [nonPreciseAnswer display]);
+        answer=nonPreciseAnswer;
     }
     
     return answer;
@@ -84,11 +103,8 @@
 - (NumberValue *)numberValue {
     NumberValue *numberValue;
     if (self.imaginary) {
-        NSDecimalNumber *imaginaryNumber = [self copyDecimal];
-        imaginaryNumber.imaginary=YES;
         numberValue=[NumberValue value:0];
-        numberValue.imaginary=imaginaryNumber;
-        numberValue.value=0;
+        numberValue.imaginary=[self copyDecimal];
     } else {
         numberValue = [NumberValue number:[self copyDecimal]];
     }
@@ -99,14 +115,21 @@
     return [NSDecimalNumber decimalNumberWithString:@"2.71828182845904523536028747135266249"];
 }
 
+#define HIGH_PRECISION_LOGARITHM YES
+
 - (NSDecimalNumber *)naturalLog {
     //g-1+n/e^g=x
-    NSDecimalNumber *guess = [self copyDecimal];
-    for (int n=0; n<=10; n++) {
+    NSDecimalNumber *lowerGuess = [NSDecimalNumber zero];
+    while (pow(M_E, [lowerGuess doubleValue])<[self doubleValue]) {
+        lowerGuess=[lowerGuess decimalNumberByAdding:[NSDecimalNumber one]];
+    }
+    NSDecimalNumber *guess = lowerGuess;
+    for (int n=0; n<=50; n++) {
         NSDecimalNumber *previousGuess = [guess copyDecimal];
         guess=[previousGuess decimalNumberBySubtracting:[NSDecimalNumber one]];
         guess=[guess decimalNumberByAdding:[self decimalNumberByDividingBy:[[NSDecimalNumber e] toPower:previousGuess]]];
     }
+    NSLog(@"ln(%@)=%@", [self display], [guess display]);
     return guess;
 }
 
@@ -114,13 +137,31 @@
     //x=g-1/ln(10)+n/(ln10*10^g)
     NSDecimalNumber *ten = [NSDecimalNumber decimalNumberWithMantissa:10 exponent:0 isNegative:NO];
     NSDecimalNumber *naturalLog10 = [ten naturalLog];
-    NSDecimalNumber *guess = [NSDecimalNumber one];
-    for (int n=0; n<=10; n++) {
+    NSDecimalNumber *lowerGuess = [NSDecimalNumber zero];
+    while (pow(10,[lowerGuess doubleValue])<[self doubleValue]) {
+        lowerGuess=[lowerGuess decimalNumberByAdding:[NSDecimalNumber one]];
+    }
+    NSDecimalNumber *guess = lowerGuess;
+    for (int n=0; n<=50; n++) {
         NSDecimalNumber *previousGuess = [guess copyDecimal];
         guess=[previousGuess decimalNumberBySubtracting:[[NSDecimalNumber one] decimalNumberByDividingBy:naturalLog10]];
-        guess=[guess decimalNumberByAdding:[self decimalNumberByDividingBy:[naturalLog10 decimalNumberByMultiplyingBy:[ten toPower:previousGuess]]]];
+        NSDecimalNumber *ln10TimesTenToPowerPreviousGuess = [naturalLog10 decimalNumberByMultiplyingBy:[ten toPower:previousGuess]];
+        guess=[guess decimalNumberByAdding:[self decimalNumberByDividingBy:ln10TimesTenToPowerPreviousGuess]];
     }
+    NSLog(@"log(%@)=%@", [self display], [guess display]);
     return guess;
+}
+
++ (NSDecimalNumber *)negativeOne {
+    return [self decimalNumberWithString:@"-1"];
+}
+
+- (NSDecimalNumber *)factorOut:(NSDecimalNumber *)factor {//factor constant out of number
+    NSDecimalNumber *factoredOut = [self decimalNumberByDividingBy:factor];//divide
+    if (self.imaginary&&factor.imaginary) {
+        factoredOut=[factoredOut decimalNumberByMultiplyingBy:(NSDecimalNumber *)[NSDecimalNumber negativeOne]];
+    }
+    return factoredOut;
 }
 
 - (NSSet *)factors {
@@ -131,7 +172,7 @@
         positiveSelf=[[NSDecimalNumber number:0] decimalNumberBySubtracting:positiveSelf];
     }
     NSDecimalNumber *possibleFactor = [NSDecimalNumber number:2];
-    NSDecimalNumber *increment = [NSDecimalNumber number:2];
+    NSDecimalNumber *increment = [NSDecimalNumber one];
     while ([possibleFactor doubleValue]<([positiveSelf doubleValue]/2+4)) {
         NSDecimalNumber *dividedBy = [positiveSelf decimalNumberByDividingBy:possibleFactor];
         if ([dividedBy intValue]==[dividedBy doubleValue]) {
@@ -145,7 +186,9 @@
 }
 
 - (id <MathExpressionProtocol>)reciprocal {
-    NSDecimalNumber *reciprocal = [[NSDecimalNumber one] decimalNumberByDividingBy:[self copyDecimal]];
+    NSDecimalNumber *reciprocal = [[NSDecimalNumber one] decimalNumberByDividingBy:self];
+    NSString *description = [reciprocal description];
+    if (description.length>35&&[description containsString:@"."]) reciprocal=[NSDecimalNumber decimalNumberWithString:[description substringToIndex:description.length-1]];//cut off last digit for rounding, to get x=1/y 1/x=y
     reciprocal.imaginary=self.imaginary;
     return reciprocal;
 }
@@ -195,7 +238,8 @@
 }
 
 + (NSDecimalNumber *)number:(double)value {
-    return [self decimalNumberWithString:[NSString stringWithFormat:@"%g", value]];
+    NSString *string = [[NSString displayOfDouble:value] roundDecimalPlaces:40];
+    return [self decimalNumberWithString:string];
 }
 
 //swizzle!

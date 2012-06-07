@@ -17,19 +17,19 @@
 
 - (void)onlyOneVector {
     NumberVector *(^emptyVector)() = ^ {
-        return [[NumberVector alloc] initWithX:[NumberValue error:BlankInput] y:[NumberValue error:BlankInput] z:[NumberValue error:BlankInput]];
+        return [[NumberVector alloc] initWithX:[NumberValue error:@""] y:[NumberValue error:@""] z:[NumberValue error:@""]];
     };
-    dot=[NumberValue error:BlankInput];
+    dot=[NumberValue error:@""];
     angleBetween=[[NumberAngle alloc] init];
-    angleBetween.numberValue=[NumberValue error:BlankInput];
+    angleBetween.numberValue=[NumberValue error:@""];
     cross=emptyVector();
 }
 
 - (void)computeFromAnswerVector {
     directionAnswer=[answerVector direction];
     magnitude=[answerVector magnitude];
-    directionAnswer.numberValue.error=NoError;
-    magnitude.error=NoError;
+    directionAnswer.numberValue.error=nil;
+    magnitude.error=nil;
     [self onlyOneVector];
 }
 

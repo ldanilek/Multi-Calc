@@ -7,7 +7,6 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "NumberValue.h"
 
 @class NumberValue;
 
@@ -27,6 +26,7 @@
 - (id <MathExpressionProtocol>)negative;
 - (id <MathExpressionProtocol>)simplified;
 - (NumberValue *)numberValue;
+- (BOOL)isPowerOf10;
 
 @end
 

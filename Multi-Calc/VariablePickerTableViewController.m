@@ -45,6 +45,9 @@
 
 - (void)viewDidUnload
 {
+    if (BETA_TESTING) {
+        [TestFlight passCheckpoint:@"Picked Variable from Picker"];
+    }
     [self setVariablesTableView:nil];
     [self setConstantsTableView:nil];
     [super viewDidUnload];

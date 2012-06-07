@@ -8,7 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import "NSString+FuntionAnalyzation.h"
-#import "MultiCalcProtocol.h"
+@class NumberCoordinate;
 
 #define DEFAULT_EQUATION_BOUNDS_VALUE NIL_VALUE
 

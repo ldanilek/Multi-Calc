@@ -100,6 +100,9 @@
             }
         } else if (self.password.count==1) {
             if (first==tappedOn) {
+                if (BETA_TESTING) {
+                    [TestFlight passCheckpoint:@"Found Secret Constants"];
+                }
                 [self performSegueWithIdentifier:@"Secrets" sender:[tableView cellForRowAtIndexPath:indexPath]];
             }
         }

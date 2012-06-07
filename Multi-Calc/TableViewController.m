@@ -152,6 +152,9 @@
 
 - (void)viewDidLoad
 {
+    if (BETA_TESTING) {
+        [TestFlight passCheckpoint:@"Opened Table"];
+    }
     self.min=[Setting valueForSettingTitle:@"Table Minimum"];
     self.max=[Setting valueForSettingTitle:@"Table Maximum"];
     self.increment=[Setting valueForSettingTitle:@"Table Increment"];
@@ -311,6 +314,9 @@
     self.customInput=textField.text;
     self.customIndependent = [textField.text analyzeExpression].value;
     [self.tableViews makeObjectsPerformSelector:@selector(reloadData)];
+    if (BETA_TESTING) {
+        [TestFlight passCheckpoint:@"Made Custom Independent Variable"];
+    }
     return YES;
 }
 
