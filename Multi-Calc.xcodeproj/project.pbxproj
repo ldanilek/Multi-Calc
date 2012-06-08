@@ -147,6 +147,8 @@
 		9BAF761414D8FF5B00AFD82D /* VectorBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BAF761314D8FF5A00AFD82D /* VectorBrain.m */; };
 		9BB057801501B4EA0036207D /* ConwayDrawView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BB0577F1501B4EA0036207D /* ConwayDrawView.m */; };
 		9BB057831501B5460036207D /* ConwayBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BB057821501B5460036207D /* ConwayBrain.m */; };
+		9BB0F9AD158164B20051374F /* NSObject+Convenience.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BB0F9AB158164B20051374F /* NSObject+Convenience.h */; };
+		9BB0F9AE158164B20051374F /* NSObject+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BB0F9AC158164B20051374F /* NSObject+Convenience.m */; };
 		9BD062A51509934300BFB8DB /* MonomialRootsBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD062A41509934300BFB8DB /* MonomialRootsBrain.m */; };
 		9BD3C5821516938F00FB603C /* NSArray+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD3C5811516938F00FB603C /* NSArray+Convenience.m */; };
 		9BD3C58515169FAF00FB603C /* EquationEditViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD3C58415169FAF00FB603C /* EquationEditViewController.m */; };
@@ -387,6 +389,8 @@
 		9BB0577F1501B4EA0036207D /* ConwayDrawView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ConwayDrawView.m; sourceTree = "<group>"; };
 		9BB057811501B5460036207D /* ConwayBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ConwayBrain.h; sourceTree = "<group>"; };
 		9BB057821501B5460036207D /* ConwayBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ConwayBrain.m; sourceTree = "<group>"; };
+		9BB0F9AB158164B20051374F /* NSObject+Convenience.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSObject+Convenience.h"; sourceTree = "<group>"; };
+		9BB0F9AC158164B20051374F /* NSObject+Convenience.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSObject+Convenience.m"; sourceTree = "<group>"; };
 		9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MultiCalcProtocol.h; sourceTree = "<group>"; };
 		9BD062A31509934300BFB8DB /* MonomialRootsBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MonomialRootsBrain.h; sourceTree = "<group>"; };
 		9BD062A41509934300BFB8DB /* MonomialRootsBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MonomialRootsBrain.m; sourceTree = "<group>"; };
@@ -446,6 +450,8 @@
 			children = (
 				9BE2314C14F97B98007B0465 /* NSString+ConvenienceString.h */,
 				9BE2314D14F97B98007B0465 /* NSString+ConvenienceString.m */,
+				9BB0F9AB158164B20051374F /* NSObject+Convenience.h */,
+				9BB0F9AC158164B20051374F /* NSObject+Convenience.m */,
 				9BD3C5801516938E00FB603C /* NSArray+Convenience.h */,
 				9BD3C5811516938F00FB603C /* NSArray+Convenience.m */,
 				9BE2314F14F9D658007B0465 /* NSString+MathematicAnalyzation.h */,
@@ -852,6 +858,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				9B3738AC157AB2800099F3DF /* Multi-Calc-Prefix.pch in Headers */,
+				9BB0F9AD158164B20051374F /* NSObject+Convenience.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1101,6 +1108,7 @@
 				9B89CDDE1561ECA900447497 /* NumberValue.m in Sources */,
 				9B9B2CF7156C2765005265BC /* NSDecimalNumber+AdvancedMath.m in Sources */,
 				9B9B2CFB156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m in Sources */,
+				9BB0F9AE158164B20051374F /* NSObject+Convenience.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

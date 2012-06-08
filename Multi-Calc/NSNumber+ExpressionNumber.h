@@ -27,6 +27,7 @@
 - (id <MathExpressionProtocol>)simplified;
 - (NumberValue *)numberValue;
 - (BOOL)isPowerOf10;
+- (id <MathExpressionProtocol>)derivative;
 
 @end
 

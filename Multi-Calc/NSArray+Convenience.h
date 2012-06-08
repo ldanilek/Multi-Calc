@@ -21,5 +21,6 @@
 - (NSArray *)mixUp;
 - (void)performOnObjects:(void(^)(id))action;
 - (BOOL)allObjectsConformToProtocol:(Protocol *)protocol;
+- (NSArray *)replaceObjectsWith:(id(^)(id))otherObjectSynthesizer;
 
 @end

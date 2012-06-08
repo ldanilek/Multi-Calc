@@ -18,6 +18,15 @@
     }];
 }
 
+- (NSArray *)replaceObjectsWith:(id (^)(id))otherObjectSynthesizer {
+    NSMutableArray *copy = [NSMutableArray arrayWithCapacity:self.count];
+    for (id object in self) {
+        id otherObject = otherObjectSynthesizer(object);
+        if (otherObject)[copy addObject:otherObject];
+    }
+    return [copy copy];
+}
+
 - (NSArray *)reverseArray {
     NSMutableArray *array = [NSMutableArray arrayWithCapacity:self.count];
     for (id object in [self reverseObjectEnumerator]) {

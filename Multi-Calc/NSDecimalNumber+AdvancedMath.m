@@ -44,6 +44,10 @@
     }
 }
 
+- (NSDecimalNumber *)negative {
+    return [self decimalNumberByMultiplyingBy:(NSDecimalNumber *)[NSDecimalNumber negativeOne]];
+}
+
 - (NSDecimalNumber *)toIntegerPower:(long long int)integerPower {
     BOOL negative = NO;
     if (integerPower<0) {

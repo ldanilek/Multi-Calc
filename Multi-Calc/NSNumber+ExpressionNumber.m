@@ -70,6 +70,10 @@
     return floor(sqrt(value))==sqrt(value)&&!self.imaginary;
 }
 
+- (NSDecimalNumber *)derivative {
+    return [NSDecimalNumber zero];
+}
+
 - (BOOL)isConstant {
     return YES;
 }
