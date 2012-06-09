@@ -190,11 +190,16 @@
 }
 
 - (id <MathExpressionProtocol>)reciprocal {
-    NSDecimalNumber *reciprocal = [[NSDecimalNumber one] decimalNumberByDividingBy:self];
-    NSString *description = [reciprocal description];
-    if (description.length>35&&[description containsString:@"."]) reciprocal=[NSDecimalNumber decimalNumberWithString:[description substringToIndex:description.length-1]];//cut off last digit for rounding, to get x=1/y 1/x=y
-    reciprocal.imaginary=self.imaginary;
-    return reciprocal;
+    if ([self doubleValue]) {
+        NSDecimalNumber *reciprocal = [[NSDecimalNumber one] decimalNumberByDividingBy:self];
+        NSString *description = [reciprocal description];
+        if (description.length>35&&[description containsString:@"."]) reciprocal=[NSDecimalNumber decimalNumberWithString:[description substringToIndex:description.length-1]];//cut off last digit for rounding, to get x=1/y 1/x=y
+        reciprocal.imaginary=self.imaginary;
+        return reciprocal;
+    } else {
+        return [self copyDecimal];
+    }
+    
 }
 
 - (id)copyDecimal {

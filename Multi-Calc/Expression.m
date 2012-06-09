@@ -41,6 +41,9 @@
 }
 
 - (NumberValue *)numberValue {
+    if (![self isConstant]) {//has variable, return equation
+        return [NumberValue error:@"Inconstant Expression"];
+    }
     NumberValue *numberValue=[NumberValue value:0];
     if (self.operation==OperationAdd) {
         for (id <MathExpressionProtocol> toAdd in self.operands) {
@@ -198,6 +201,8 @@
                         } else if (simplified.operation==OperationSubtract) {
                             simplifiedFirst=NO;
                             [mutatingOperands addObject:[NSDecimalNumber zero]];
+                        } else if (simplified.operation==OperationPower) {
+                            simplifiedFirst=NO;
                         }
                     }
                 }
@@ -215,6 +220,11 @@
         } else {
             simplified=[Expression expressionType:simplified.operation operands:[notNiceOperands arrayByAddingObject:niceValue]];
         }
+    }
+    
+    //check specific cases
+    if ([self.factors containsExpression:[NSDecimalNumber zero]]) {
+        return [NSDecimalNumber zero];
     }
     
     
@@ -274,6 +284,23 @@
             }
         }
         
+    } else if (simplified.operation==OperationPower) {
+        BOOL first = YES;
+        NSMutableArray *newOperands = [simplified.operands mutableCopy];
+        for (id <MathExpressionProtocol> operand in simplified.operands) {
+            if ([operand isEqualTo:[NSDecimalNumber one]]) {
+                if (first) {
+                    return (id <MathExpressionProtocol>)[NSDecimalNumber one];
+                }
+                [newOperands removeObject:operand];
+            }
+            first=NO;
+        }
+        if (newOperands.count>1) {
+            simplified = [Expression expressionType:OperationPower operands:[newOperands copy]];
+        } else {
+            simplified = [newOperands lastObject];
+        }
     }
     
     
@@ -318,7 +345,7 @@
 }
 
 - (BOOL)isConstant {
-    BOOL isConstantSoFar = !self.operation==OperationVariable;
+    BOOL isConstantSoFar = self.operation!=OperationVariable;
     for (id <MathExpressionProtocol> operand in self.operands) {
         isConstantSoFar=isConstantSoFar&&[operand isConstant];
     }
@@ -392,7 +419,7 @@
     } else {
         NSLog(@"Derivative not supported yet for this type");
     }
-    return derivative;
+    return [derivative simplified];
 }
 
 - (BOOL)needParenthesisAroundOperation:(Operation)operation insideOtherOperation:(Operation)otherOperation {
@@ -414,6 +441,7 @@
 
 - (NSString *)operandsCombinedBy:(NSString *)combiner {
     NSMutableString *string = [NSMutableString string];
+    BOOL first=YES;
     for (id <MathExpressionProtocol> operand in self.operands) {
         NSString *operandDisplay = operand.display;
         if ([operand isKindOfClass:[Expression class]]) {
@@ -423,8 +451,21 @@
                 operandDisplay=[NSString stringWithFormat:@"(%@)", operandDisplay];
             }
         }
+        if (!first && [@"^" equals:combiner]) {//replace with squared
+            if ([operandDisplay equals:@"2"]) {
+                [string deleteCharactersInRange:NSMakeRange(string.length-combiner.length, combiner.length)];
+                operandDisplay=@"²";
+            } else if ([operandDisplay equals:@"3"]) {
+                [string deleteCharactersInRange:NSMakeRange(string.length-combiner.length, combiner.length)];
+                operandDisplay = @"³";
+            } else if ([operandDisplay equals:@""]) {
+                [string deleteCharactersInRange:NSMakeRange(string.length-combiner.length, combiner.length)];
+                operandDisplay = @"";
+            }
+        }
         [string appendString:operandDisplay];
         [string appendString:combiner];
+        first=NO;
     }
     [string deleteCharactersInRange:NSMakeRange(string.length-combiner.length, combiner.length)];
     return [string copy];

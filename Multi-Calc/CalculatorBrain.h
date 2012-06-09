@@ -50,7 +50,11 @@ typedef struct {
 - (NSString *)expressionAtIndex:(int)index;
 - (NSString *)answerAtIndex:(int)index;
 - (NSString *)simplifiedAtIndex:(int)index;
+- (NSString *)derivativeAtIndex:(int)index;
 - (void)simplifyExpressionAtIndex:(int)index;
+
+- (BOOL)inconsistentExpressionAtIndex:(int)index;
+- (void)differentiateExpressionAtIndex:(int)index;
 
 - (NSString *)expressionToDisplay;
 

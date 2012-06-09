@@ -237,6 +237,15 @@ static long long factorial(long long toFactorial) {
         }
         [analyzedData setObject:simplified forKey:ANALYZESIMPLIFIED];
         NSLog(@"Simplified:%@", simplified);
+        
+        Expression *derivative;
+        if (![answer.error isEqualToString:@"Inconstant Expression"]) {
+            derivative=[expression copy];
+        } else {
+            derivative = [expression derivative];
+        }
+        [analyzedData setObject:derivative forKey:ANALYZEDERIVATIVE];
+        NSLog(@"Derivative:%@", derivative);
     }];
     [dispatchQueue addOperation:simplify];
     

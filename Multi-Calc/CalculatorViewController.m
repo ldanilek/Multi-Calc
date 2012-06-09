@@ -34,6 +34,17 @@
     }
 }
 
+- (void)tryToDifferentiate:(NSNumber *)expressionNumber {
+    int expressionIndex = [expressionNumber intValue];
+    if ([self.brain derivativeAtIndex:expressionIndex]) {//happens asynchronously so might not be done simplifying yet.
+        [self.brain differentiateExpressionAtIndex:expressionIndex];
+        [[self.view.subviews objectOfClass:[UIActivityIndicatorView class]] removeFromSuperview];
+        [self expressionsChanged];
+    } else {
+        [self performSelector:@selector(tryToDifferentiate:) withObject:expressionNumber afterDelay:.1];
+    }
+}
+
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
     NSString *titleOfButton = [actionSheet buttonTitleAtIndex:buttonIndex];
     int expressionIndex = [self.expressions indexPathForSelectedRow].row;
@@ -58,6 +69,14 @@
         [self.brain moveOperandDown:(int)expressionIndex];
     } else if ([titleOfButton containsString:@"Insert Operand"]) {
         [self.brain digitPressed:[self.brain answerAtIndex:expressionIndex] atIndex:self.cursorIndex]; self.cursorIndex+=[self.brain answerAtIndex:expressionIndex].length;
+    } else if ([titleOfButton containsString:@"Deriv"]||[titleOfButton containsString:@"Differen"]) {
+        if (![self.brain derivativeAtIndex:expressionIndex]) {
+            UIActivityIndicatorView *activityIndicator = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleWhiteLarge];
+            activityIndicator.center=[[self.view.subviews objectOfClass:[UINavigationBar class]] center];
+            [self.view addSubview:activityIndicator];
+            [activityIndicator startAnimating];
+        }
+        [self tryToDifferentiate:[NSNumber numberWithInt:expressionIndex]];
     }
     if (expressionIndex!=actionSheet.cancelButtonIndex) {
         [self expressionsChanged];
@@ -284,13 +303,19 @@
 
 - (void)presentExpressionOptions {
     UIActionSheet *actionSheet;
+    NSIndexPath *indexOfExpressionSelected = [self.expressions indexPathForSelectedRow];
     if (self.brain.rpn) {
         actionSheet = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Operand" otherButtonTitles:@"Insert Operand", @"Move Up", @"Move Down", nil];
     } else {
-        actionSheet = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Insert Answer", @"Insert Expression", @"Simplify", nil];
+        BOOL isInconsistentExpression = [self.brain inconsistentExpressionAtIndex:indexOfExpressionSelected.row];
+        if (isInconsistentExpression) {
+            actionSheet = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Differentiate", @"Insert Expression", @"Simplify", nil];
+        } else {
+            actionSheet = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Insert Answer", @"Insert Expression", @"Simplify", nil];
+        }
     }
     BOOL iPad = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM();
-    if (iPad)[actionSheet showFromRect:[self rectOfTableViewCellFrame:[self.expressions rectForRowAtIndexPath:[self.expressions indexPathForSelectedRow]]] inView:self.view animated:YES];
+    if (iPad)[actionSheet showFromRect:[self rectOfTableViewCellFrame:[self.expressions rectForRowAtIndexPath:indexOfExpressionSelected]] inView:self.view animated:YES];
     else [actionSheet showFromTabBar:self.tabBarController.tabBar];
 }
 

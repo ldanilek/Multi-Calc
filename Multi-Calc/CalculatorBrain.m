@@ -22,6 +22,10 @@
 
 @implementation CalculatorBrain
 
+- (BOOL)inconsistentExpressionAtIndex:(int)index {
+    return ![[[self.expressions objectAtIndex:index] objectForKey:ANALYZEEXPRESSION] isConstant];
+}
+
 - (void)moveOperandUp:(int)index {
     if (index>0) {
         id operandToMove = [self.operandStack objectAtIndex:index];
@@ -96,11 +100,7 @@
         return [[self popOperandOffStack] multiplyBy:[self popOperandOffStack]];
     } else if ([operation equals:@"/"]) {
         NumberValue *divisor = [self popOperandOffStack];
-        //if ([divisor doubleValue]) {
-            return [[self popOperandOffStack] divideBy:divisor];
-        //} else {
-        //    return nil;
-        //}
+        return [[self popOperandOffStack] divideBy:divisor];
     } else if ([operation equals:@"sqrt"]) {
         return [[self popOperandOffStack] squareRoot];
     } else if ([operation equals:@"!"]) {
@@ -188,7 +188,14 @@
     return [[[self.expressions objectAtIndex:index] objectForKey:ANALYZESIMPLIFIED] display];
 }
 
+- (NSString *)derivativeAtIndex:(int)index {
+    return [[[self.expressions objectAtIndex:index] objectForKey:ANALYZEDERIVATIVE] display];
+}
+
 - (void)simplifyExpressionAtIndex:(int)index {
+    if (BETA_TESTING) {
+        [TestFlight passCheckpoint:@"Simplified Expression"];
+    }
     id simplified = [[self.expressions objectAtIndex:index] objectForKey:ANALYZESIMPLIFIED];
     if (![[self answerAtIndex:index] equals:[simplified display]]) {
         NSMutableDictionary *mutableExpression = [[NSMutableDictionary alloc] initWithDictionary:[self.expressions objectAtIndex:index]];
@@ -196,6 +203,16 @@
         [mutableExpression setObject:simplified forKey:ANALYZEEXPRESSION];
         [self.expressions replaceObjectAtIndex:index withObject:[mutableExpression copy]];
     }
+}
+
+- (void)differentiateExpressionAtIndex:(int)index {
+    if (BETA_TESTING) {
+        [TestFlight passCheckpoint:@"Differentiated Expression"];
+    }
+    id differentiated = [[self.expressions objectAtIndex:index] objectForKey:ANALYZEDERIVATIVE];
+    NSMutableDictionary *mutableExpression = [[NSMutableDictionary alloc] initWithDictionary:[self.expressions objectAtIndex:index]];
+    [mutableExpression setObject:differentiated forKey:ANALYZEANSWER];
+    [self.expressions replaceObjectAtIndex:index withObject:[mutableExpression copy]];
 }
 
 @synthesize expressions=_expressions;
@@ -349,7 +366,9 @@
 
 - (void)deleteCharacterAtIndex:(int)index
 {
-    [self.expression replaceCharactersInRange:NSMakeRange(index, 1) withString:@""];
+    if (self.expression.length) {
+        [self.expression replaceCharactersInRange:NSMakeRange(index, 1) withString:@""];
+    }
 }
 
 - (void)computeExpression:(NSString *)expression

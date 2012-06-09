@@ -152,9 +152,6 @@
 
 - (void)viewDidLoad
 {
-    if (BETA_TESTING) {
-        [TestFlight passCheckpoint:@"Opened Table"];
-    }
     self.min=[Setting valueForSettingTitle:@"Table Minimum"];
     self.max=[Setting valueForSettingTitle:@"Table Maximum"];
     self.increment=[Setting valueForSettingTitle:@"Table Increment"];
@@ -172,6 +169,9 @@
 }
 
 - (void)viewWillAppear:(BOOL)animated {
+    if (BETA_TESTING) {
+        [TestFlight passCheckpoint:@"Opened Table"];
+    }
     [self reloadEquations];
     [super viewWillAppear:animated];
 }
