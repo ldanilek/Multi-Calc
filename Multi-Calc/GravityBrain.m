@@ -132,7 +132,7 @@
     
     //Y(x)=-gravity/2*(x-initialX)/velocityX + velocityY*(x-initialX)/velocityX + initialY
     
-    self.outputs=[NSArray arrayWithObjects:[NSString displayOfDouble:self.time1], [NSString stringWithFormat:@"(%g, %g)", self.distance1.x, self.distance1.y], [NSString displayOfDouble:self.time2], [NSString stringWithFormat:@"(%g, %g)", self.distance2.x, self.distance2.y], [NSString stringWithFormat:@"(%g, %g)", h,k], [NSString displayOfDouble:t], nil];
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfDouble:self.time1], self.distance1.display, [NSString displayOfDouble:self.time2], self.distance2.display, [NSString stringWithFormat:@"(%g, %g)", h,k], [NSString displayOfDouble:t], nil];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;

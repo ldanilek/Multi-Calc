@@ -8,6 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import "NSString+FuntionAnalyzation.h"
+#import "NSNumber+ExpressionNumber.h"
 @class NumberCoordinate;
 
 #define DEFAULT_EQUATION_BOUNDS_VALUE NIL_VALUE
@@ -22,7 +23,7 @@ typedef enum {
 @interface Equation : NSObject
 
 + (Equation *)lineFromPointA:(NumberCoordinate *)a toPointB:(NumberCoordinate *)b;//bounds to stop at these points
-
+- (BOOL)isEqualToEquation:(Equation *)equation;
 - (NSString *)functionDescription;
 + (NSString *)variableForType:(EquationType)type;
 + (NSString *)dependentVariableDisplayForType:(EquationType)type;
@@ -39,6 +40,7 @@ typedef enum {
 @property (nonatomic, strong) Function function;
 @property (nonatomic, strong) Function functionY;//only if parametric
 @property (nonatomic, strong) ImplicitFunction implicitFunction;//only if implicit
+@property (nonatomic, strong) RootImplicit implicitValues;
 @property (nonatomic, strong) UIColor *color;
 //for domain parameters, NIL_VALUE means default
 @property (nonatomic) double minDomain;//ignored in function

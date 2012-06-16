@@ -228,6 +228,21 @@
     squareRoot = guess;
     return squareRoot;
 }
+
++ (NSDecimalNumber *)two {
+    return [NSDecimalNumber decimalNumberWithMantissa:2 exponent:0 isNegative:NO];
+}
+
++ (NSDecimalNumber *)twoPi {
+    return [[NSDecimalNumber decimalNumberWithString:@"3.1415926535897932384626433832795"] decimalNumberByMultiplyingBy:[NSDecimalNumber two]];
+}
+
+- (NSDecimalNumber *)absoluteValue {
+    if ([self doubleValue]<0) {
+        return [self decimalNumberByMultiplyingBy:[NSDecimalNumber decimalNumberWithString:@"-1"]];
+    }
+    return [self copyDecimal];
+}
 #warning DOESN't work with NEGATIVES WELL
 - (NSDecimalNumber *)integerRoot:(NSDecimalNumber *)integerRoot {
     //x=g-g/m+n/(mg^(m-1))
@@ -247,7 +262,7 @@
 }
 
 + (NSDecimalNumber *)number:(double)value {
-    NSString *string = [[NSString displayOfDouble:value] roundDecimalPlaces:40];
+    NSString *string = [[NSString stringRepresentationOfDouble:value] roundDecimalPlaces:40];
     return [self decimalNumberWithString:string];
 }
 

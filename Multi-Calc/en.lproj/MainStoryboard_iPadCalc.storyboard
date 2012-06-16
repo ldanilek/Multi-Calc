@@ -2,14 +2,12 @@
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="1.1" toolsVersion="2182" systemVersion="11E53" targetRuntime="iOS.CocoaTouch.iPad" propertyAccessControl="none" initialViewController="2">
     <dependencies>
         <deployment defaultVersion="1296" identifier="iOS"/>
-        <development defaultVersion="4200" identifier="xcode"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="1179"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="1181"/>
     </dependencies>
     <scenes>
         <!--Calculator Menu-->
         <scene sceneID="4">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="3" sceneMemberID="firstResponder"/>
                 <viewController id="2" customClass="CalculatorMenu" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="5">
                         <rect key="frame" x="0.0" y="20" width="768" height="1004"/>
@@ -157,13 +155,13 @@
                         <outlet property="variablesButton" destination="OTd-AO-Kar" id="xH7-BO-reG"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="3" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1455" y="13"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="G6R-YL-8PI">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="Xg7-6b-8nd" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <navigationController definesPresentationContext="YES" id="pJk-Ef-qUj" sceneMemberID="viewController">
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" barStyle="blackTranslucent" prompted="NO"/>
                     <navigationBar key="navigationBar" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" barStyle="blackTranslucent" id="ENO-ri-9ir">
@@ -174,13 +172,13 @@
                         <segue destination="Buy-dB-XTT" kind="relationship" relationship="rootViewController" id="tx5-UC-I2Z"/>
                     </connections>
                 </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Xg7-6b-8nd" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="4299" y="-1004"/>
         </scene>
         <!--Variable Picker Table View Controller - Insert Value-->
         <scene sceneID="a99-2k-xjN">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="rgn-Ua-WNa" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="Buy-dB-XTT" customClass="VariablePickerTableViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="cju-cZ-hDJ">
                         <rect key="frame" x="0.0" y="20" width="768" height="1004"/>
@@ -241,13 +239,13 @@
                         <outlet property="variablesTableView" destination="1sr-FD-DWJ" id="FhL-D5-InC"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="rgn-Ua-WNa" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="5291" y="-1004"/>
         </scene>
         <!--Settings Table View Controller - Settings-->
         <scene sceneID="WZq-rX-ufr">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="cQ9-tO-uiA" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tableViewController id="k7n-Mx-KRX" customClass="SettingsTableViewController" sceneMemberID="viewController">
                     <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="static" style="grouped" separatorStyle="singleLineEtched" rowHeight="44" sectionHeaderHeight="10" sectionFooterHeight="10" id="ecs-iw-wJ6">
                         <rect key="frame" x="0.0" y="20" width="768" height="1004"/>
@@ -407,13 +405,13 @@
                     </navigationItem>
                     <simulatedToolbarMetrics key="simulatedBottomBarMetrics" barStyle="blackTranslucent"/>
                 </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="cQ9-tO-uiA" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="9189" y="253"/>
         </scene>
         <!--Settings Edit Table - Setting Group-->
         <scene sceneID="v8b-af-tTv">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="0gH-5x-m3q" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tableViewController hidesBottomBarWhenPushed="YES" id="T4C-5o-3ZP" customClass="SettingsEditTable" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="grouped" separatorStyle="singleLineEtched" rowHeight="44" sectionHeaderHeight="10" sectionFooterHeight="10" id="Dke-N2-t4f">
                         <rect key="frame" x="0.0" y="20" width="768" height="1004"/>
@@ -442,13 +440,13 @@
                     <navigationItem key="navigationItem" title="Setting Group" id="ltC-ZO-1d4"/>
                     <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
                 </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="0gH-5x-m3q" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="11042" y="237"/>
         </scene>
         <!--Edit Value Setting View-->
         <scene sceneID="twH-JE-zow">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="CYz-LL-hSa" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="CAb-7H-Seh" customClass="EditValueSettingView" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="jjb-CZ-Tk1">
                         <rect key="frame" x="0.0" y="20" width="768" height="1004"/>
@@ -480,13 +478,13 @@
                         <outlet property="label" destination="rrP-1K-9AX" id="V14-w5-99Z"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="CYz-LL-hSa" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="12063" y="237"/>
         </scene>
         <!--Math Table View Controller - Reference-->
         <scene sceneID="SPV-6a-tlt">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="hdX-ta-am3" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tableViewController hidesBottomBarWhenPushed="YES" id="55M-us-Jqk" customClass="MathTableViewController" sceneMemberID="viewController">
                     <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="static" style="grouped" separatorStyle="singleLineEtched" rowHeight="44" sectionHeaderHeight="10" sectionFooterHeight="10" id="Hzi-nv-jsJ">
                         <rect key="frame" x="0.0" y="20" width="768" height="1004"/>
@@ -693,13 +691,13 @@
                     </tableView>
                     <navigationItem key="navigationItem" title="Reference" id="jx2-HJ-4Gj"/>
                 </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="hdX-ta-am3" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="11027" y="-1101"/>
         </scene>
         <!--Scientific Calc Controller-->
         <scene sceneID="kLH-Fm-mxv">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="22V-l0-v4M" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="Xsr-wn-U7F" customClass="ScientificCalcController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="vWG-Bi-636">
                         <rect key="frame" x="0.0" y="20" width="768" height="1004"/>
@@ -1189,13 +1187,13 @@
                         <segue destination="9jf-l2-mMf" kind="modal" identifier="Settings" id="jBC-2X-TPX"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="22V-l0-v4M" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="3299" y="-853"/>
         </scene>
         <!--Variables Table View Controller - Variables-->
         <scene sceneID="E1R-lM-0MR">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="VIG-3Z-lVh" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tableViewController id="F7T-Ka-jzb" customClass="VariablesTableViewController" sceneMemberID="viewController">
                     <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="IZK-WJ-x46">
                         <rect key="frame" x="0.0" y="64" width="768" height="916"/>
@@ -1245,13 +1243,13 @@
                         <segue destination="9jf-l2-mMf" kind="modal" identifier="Settings" id="uxL-yc-NTF"/>
                     </connections>
                 </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="VIG-3Z-lVh" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="4273" y="1477"/>
         </scene>
         <!--Edit Variables Controller-->
         <scene sceneID="GiP-tW-xPE">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="gTS-Yp-crM" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="9Yf-TF-wLb" customClass="EditVariablesController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Jbt-N0-K4M">
                         <rect key="frame" x="0.0" y="20" width="768" height="1004"/>
@@ -1317,13 +1315,13 @@
                         <outlet property="variableValue" destination="ATT-iC-Otl" id="qNu-92-4mQ"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="gTS-Yp-crM" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="5419" y="1401"/>
         </scene>
         <!--Constants Table View Controller - Constants-->
         <scene sceneID="P5G-GN-7Nf">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="4gj-1P-EPS" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tableViewController id="jyr-nj-fXg" customClass="ConstantsTableViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="YsY-tO-Gzn">
                         <rect key="frame" x="0.0" y="64" width="768" height="916"/>
@@ -1351,13 +1349,13 @@
                     <navigationItem key="navigationItem" title="Constants" id="57A-RN-DbT"/>
                     <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
                 </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="4gj-1P-EPS" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="5429" y="2573"/>
         </scene>
         <!--Constants Table View Controller - Secrets-->
         <scene sceneID="0kZ-Ef-JlE">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="DZk-2P-Xcu" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tableViewController id="pdK-pK-gMD" customClass="ConstantsTableViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="cVM-Yq-FYz">
                         <rect key="frame" x="0.0" y="64" width="768" height="916"/>
@@ -1382,13 +1380,13 @@
                     <navigationItem key="navigationItem" title="Secrets" id="CIP-GD-Tww"/>
                     <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
                 </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="DZk-2P-Xcu" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="6323" y="2573"/>
         </scene>
         <!--Basic View Controller-->
         <scene sceneID="fDI-BI-msf">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="RJa-ff-srG" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="V6n-I9-gxU" customClass="BasicViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="hff-LO-H0C">
                         <rect key="frame" x="0.0" y="20" width="768" height="1004"/>
@@ -1730,13 +1728,13 @@
                         <segue destination="9jf-l2-mMf" kind="modal" identifier="Settings" id="IQG-63-kOO"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="RJa-ff-srG" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="3299" y="310"/>
         </scene>
         <!--Program List-->
         <scene sceneID="fXf-oZ-QCA">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="n6s-cA-Dui" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tableViewController id="m29-0n-VDn" customClass="ProgramList" sceneMemberID="viewController">
                     <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="ekc-ud-N2h">
                         <rect key="frame" x="0.0" y="64" width="768" height="960"/>
@@ -1770,13 +1768,13 @@
                         <segue destination="15u-2g-d6v" kind="push" identifier="Program" id="lAo-4d-e3m"/>
                     </connections>
                 </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="n6s-cA-Dui" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="6369" y="-2221"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="ohZ-Qj-Fa3">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="cNg-UH-Onf" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <navigationController toolbarHidden="NO" id="Ud8-BK-98k" sceneMemberID="viewController">
                     <toolbarItems/>
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" barStyle="blackOpaque" prompted="NO"/>
@@ -1794,13 +1792,13 @@
                         <segue destination="F7T-Ka-jzb" kind="relationship" relationship="rootViewController" id="rjs-Qw-O5b"/>
                     </connections>
                 </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="cNg-UH-Onf" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="3299" y="1477"/>
         </scene>
         <!--Tab Bar Controller-->
         <scene sceneID="Nc7-Gf-iSa">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="1Kq-a0-iP0" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tabBarController definesPresentationContext="YES" id="ags-0o-t6i" sceneMemberID="viewController">
                     <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
                     <nil key="simulatedBottomBarMetrics"/>
@@ -1816,13 +1814,13 @@
                         <segue destination="jfv-ym-fK4" kind="relationship" relationship="viewControllers" id="yum-WA-8KO"/>
                     </connections>
                 </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="1Kq-a0-iP0" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="2547" y="-3669"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="QHc-Xf-afZ">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="3k0-Jj-6Eb" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <navigationController id="wf9-77-Y8W" sceneMemberID="viewController">
                     <toolbarItems/>
                     <navigationBar key="navigationBar" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="bFz-YT-1Im">
@@ -1834,13 +1832,13 @@
                         <segue destination="m29-0n-VDn" kind="relationship" relationship="rootViewController" id="JEy-VU-9va"/>
                     </connections>
                 </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="3k0-Jj-6Eb" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="5379" y="-2205"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="XN9-NV-Vdx">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="Mik-b9-tgG" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <navigationController toolbarHidden="NO" id="9jf-l2-mMf" sceneMemberID="viewController">
                     <toolbarItems/>
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" barStyle="blackTranslucent" prompted="NO"/>
@@ -1858,13 +1856,13 @@
                         <segue destination="k7n-Mx-KRX" kind="relationship" relationship="rootViewController" id="UNV-vS-mUM"/>
                     </connections>
                 </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Mik-b9-tgG" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="8243" y="261"/>
         </scene>
         <!--Calculator View Controller - Expression-->
         <scene sceneID="rYw-5U-oqd">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="0Zw-Xo-LvZ" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="bdo-e1-cDj" customClass="CalculatorViewController" sceneMemberID="viewController">
                     <view key="view" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="GYc-8c-n7g">
                         <rect key="frame" x="0.0" y="20" width="768" height="955"/>
@@ -2108,23 +2106,33 @@
                         <segue destination="9jf-l2-mMf" kind="modal" identifier="Settings" modalPresentationStyle="fullScreen" modalTransitionStyle="coverVertical" id="LUZ-cB-YNS"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="0Zw-Xo-LvZ" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="3838" y="-2429"/>
         </scene>
         <!--Graph View Controller - Graph-->
         <scene sceneID="6fT-1e-FLc">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="3bo-1t-RKU" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="zoD-aq-bLN" customClass="GraphViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Gs8-ch-lQI">
                         <rect key="frame" x="0.0" y="20" width="768" height="955"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
-                            <view contentMode="redraw" id="iTJ-eE-y5g" customClass="GraphView">
+                            <view contentMode="redraw" id="iTJ-eE-y5g" customClass="AxesView">
                                 <rect key="frame" x="0.0" y="44" width="768" height="911"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" id="faF-af-yh0" customClass="GraphView">
+                                        <rect key="frame" x="0.0" y="0.0" width="768" height="911"/>
+                                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
+                                    </view>
+                                </subviews>
                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                                 <gestureRecognizers/>
+                                <connections>
+                                    <outlet property="graph" destination="faF-af-yh0" id="FqE-bW-QTy"/>
+                                </connections>
                             </view>
                             <navigationBar contentMode="scaleToFill" barStyle="blackOpaque" id="ZgY-0A-n0d">
                                 <rect key="frame" x="0.0" y="0.0" width="768" height="44"/>
@@ -2150,17 +2158,17 @@
                     <tabBarItem key="tabBarItem" title="Graph" id="a5h-vy-SrU"/>
                     <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
                     <connections>
-                        <outlet property="graphView" destination="iTJ-eE-y5g" id="7y7-kS-cTj"/>
+                        <outlet property="axesView" destination="iTJ-eE-y5g" id="Ras-nE-z8n"/>
                         <segue destination="9jf-l2-mMf" kind="modal" identifier="Settings" id="a8a-sb-tVr"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="3bo-1t-RKU" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="3838" y="-3549"/>
         </scene>
         <!--Table View Controller - Table-->
         <scene sceneID="Fnh-mW-vfD">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="4Gs-Gn-HNf" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="jfv-ym-fK4" customClass="TableViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Wj9-XG-mPu">
                         <rect key="frame" x="0.0" y="20" width="768" height="955"/>
@@ -2202,13 +2210,13 @@
                         <segue destination="9jf-l2-mMf" kind="modal" identifier="Settings" id="PRb-ce-Cv4"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="4Gs-Gn-HNf" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="4827" y="-3466"/>
         </scene>
         <!--Edit Equation Setting View Controller-->
         <scene sceneID="qzH-IH-vxp">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="LXu-EP-2Ji" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="gxp-Bj-oFW" customClass="EditEquationSettingViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="wTd-sG-bkI">
                         <rect key="frame" x="0.0" y="20" width="768" height="1004"/>
@@ -2276,13 +2284,13 @@
                         <outlet property="colorPicker" destination="fG6-55-stp" id="imd-yD-OXr"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="LXu-EP-2Ji" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="6139" y="-5483"/>
         </scene>
         <!--Equations Table View Controller - Equations-->
         <scene sceneID="Wvw-a7-2x2">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="z6W-BD-IVj" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tableViewController id="Qdl-NI-NoK" customClass="EquationsTableViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" directionalLockEnabled="YES" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="V9l-Xr-5lt">
                         <rect key="frame" x="0.0" y="64" width="768" height="911"/>
@@ -2342,13 +2350,13 @@
                         <segue destination="9jf-l2-mMf" kind="modal" identifier="Settings" id="Qvg-AU-KsG"/>
                     </connections>
                 </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="z6W-BD-IVj" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="4819" y="-4734"/>
         </scene>
         <!--Navigation Controller - Equations-->
         <scene sceneID="7aW-X4-sn9">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="f7k-uv-Mmj" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <navigationController definesPresentationContext="YES" id="Wf1-0U-S1I" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Equations" id="AJJ-Cp-ox1"/>
                     <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
@@ -2361,13 +2369,13 @@
                         <segue destination="Qdl-NI-NoK" kind="relationship" relationship="rootViewController" id="SIf-fa-pA5"/>
                     </connections>
                 </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="f7k-uv-Mmj" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="3822" y="-4734"/>
         </scene>
         <!--Equation Edit View Controller - Edit Equation-->
         <scene sceneID="am5-S4-NaV">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="aRr-V6-h3r" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="BOJ-2U-rgJ" customClass="EquationEditViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="sZU-hT-Ugf">
                         <rect key="frame" x="0.0" y="64" width="768" height="911"/>
@@ -2530,13 +2538,13 @@
                         <outlet property="variableButton" destination="7Sa-np-M84" id="o61-TY-bwu"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="aRr-V6-h3r" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="6313" y="-4179"/>
         </scene>
         <!--Program View Controller-->
         <scene sceneID="pkC-Ue-lsx">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="LAW-L2-4FU" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="15u-2g-d6v" customClass="ProgramViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Aoq-0B-tOB">
                         <rect key="frame" x="0.0" y="64" width="768" height="960"/>
@@ -2601,6 +2609,7 @@
                         <outlet property="viewToScroll" destination="am8-UV-H8r" id="9VM-UO-bIh"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="LAW-L2-4FU" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tapGestureRecognizer id="pfC-Ye-CGE">
                     <connections>
                         <action selector="saveToAns:" destination="15u-2g-d6v" id="oQy-As-pCN"/>
@@ -2613,7 +2622,6 @@
         <!--Program Quik Calc-->
         <scene sceneID="Btf-Qi-Wcc">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="vGN-18-Wun" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="XXf-H9-M3w" customClass="ProgramQuikCalc" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="3N2-tl-zPu">
                         <rect key="frame" x="0.0" y="20" width="540" height="600"/>
@@ -2689,10 +2697,204 @@
                         <outlet property="tapSensitiveView" destination="WgR-Hs-RiR" id="uKZ-yM-O1c"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="vGN-18-Wun" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="8193" y="-2221"/>
         </scene>
     </scenes>
+    <classes>
+        <class className="AxesView" superclassName="UIView">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/AxesView.h"/>
+            <relationships>
+                <relationship kind="action" name="doubleTap:" candidateClass="UITapGestureRecognizer"/>
+                <relationship kind="action" name="scroll:" candidateClass="UIPanGestureRecognizer"/>
+                <relationship kind="action" name="zoom:" candidateClass="UIPinchGestureRecognizer"/>
+                <relationship kind="outlet" name="graph" candidateClass="GraphView"/>
+            </relationships>
+        </class>
+        <class className="BasicViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/BasicViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="back"/>
+                <relationship kind="action" name="digitPressed:" candidateClass="UIButton"/>
+                <relationship kind="action" name="operationPressed:" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="display" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="spinner" candidateClass="UIActivityIndicatorView"/>
+            </relationships>
+        </class>
+        <class className="CalculatorMenu" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/CalculatorMenu.h"/>
+            <relationships>
+                <relationship kind="outlet" name="GrapherButton" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="advancedButton" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="basicCalcButton" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="basicProgramButton" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="convertButton" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="conwayLifeView" candidateClass="ConwayDrawView"/>
+                <relationship kind="outlet" name="scientificButton" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="settingsHelpButton" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="variablesButton" candidateClass="UIButton"/>
+            </relationships>
+        </class>
+        <class className="CalculatorViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/CalculatorViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="backToMenu:"/>
+                <relationship kind="action" name="digitPressed:" candidateClass="UIButton"/>
+                <relationship kind="action" name="longTapOnExpression:" candidateClass="UIGestureRecognizer"/>
+                <relationship kind="action" name="modePressed:" candidateClass="UIButton"/>
+                <relationship kind="action" name="operationPressed:" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="buttonScrollView" candidateClass="UIScrollView"/>
+                <relationship kind="outlet" name="expressionTextView" candidateClass="UITextView"/>
+                <relationship kind="outlet" name="expressions" candidateClass="UITableView"/>
+                <relationship kind="outlet" name="pageControl" candidateClass="UIPageControl"/>
+            </relationships>
+        </class>
+        <class className="ConstantsTableViewController" superclassName="UITableViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/ConstantsTableViewController.h"/>
+        </class>
+        <class className="ConwayDrawView" superclassName="UIView">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/ConwayDrawView.h"/>
+        </class>
+        <class className="EditEquationSettingViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/EditEquationSettingViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="cancel:"/>
+                <relationship kind="action" name="colorChanged:" candidateClass="UISegmentedControl"/>
+                <relationship kind="action" name="done:"/>
+                <relationship kind="outlet" name="colorPicker" candidateClass="UISegmentedControl"/>
+            </relationships>
+        </class>
+        <class className="EditValueSettingView" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/EditValueSettingView.h"/>
+            <relationships>
+                <relationship kind="outlet" name="field" candidateClass="UITextField"/>
+                <relationship kind="outlet" name="label" candidateClass="UILabel"/>
+            </relationships>
+        </class>
+        <class className="EditVariablesController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/EditVariablesController.h"/>
+            <relationships>
+                <relationship kind="action" name="cancel:"/>
+                <relationship kind="action" name="finished"/>
+                <relationship kind="outlet" name="variableName" candidateClass="UITextField"/>
+                <relationship kind="outlet" name="variableValue" candidateClass="UITextField"/>
+            </relationships>
+        </class>
+        <class className="EquationEditViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/EquationEditViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="digitPressed:" candidateClass="UIButton"/>
+                <relationship kind="action" name="implicitValueChanged:" candidateClass="UISegmentedControl"/>
+                <relationship kind="action" name="operationPressed:" candidateClass="UIButton"/>
+                <relationship kind="action" name="save:"/>
+                <relationship kind="action" name="typeChanged:" candidateClass="UISegmentedControl"/>
+                <relationship kind="outlet" name="buttonScrollView" candidateClass="UIScrollView"/>
+                <relationship kind="outlet" name="equationTextView" candidateClass="UITextView"/>
+                <relationship kind="outlet" name="implicitInputControl" candidateClass="UISegmentedControl"/>
+                <relationship kind="outlet" name="parametricInputControl" candidateClass="UISegmentedControl"/>
+                <relationship kind="outlet" name="typeControl" candidateClass="UISegmentedControl"/>
+                <relationship kind="outlet" name="variableButton" candidateClass="UIButton"/>
+            </relationships>
+        </class>
+        <class className="EquationsTableViewController" superclassName="UITableViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/EquationsTableViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="backToMenu:"/>
+            </relationships>
+        </class>
+        <class className="GraphView" superclassName="UIView">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/GraphView.h"/>
+        </class>
+        <class className="GraphViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/GraphViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="backToMenu:"/>
+                <relationship kind="action" name="refresh:"/>
+                <relationship kind="outlet" name="axesView" candidateClass="AxesView"/>
+            </relationships>
+        </class>
+        <class className="MathTableViewController" superclassName="UITableViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/MathTableViewController.h"/>
+        </class>
+        <class className="ProgramList" superclassName="UITableViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/ProgramList.h"/>
+            <relationships>
+                <relationship kind="action" name="menu"/>
+            </relationships>
+        </class>
+        <class className="ProgramQuikCalc" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/ProgramQuikCalc.h"/>
+            <relationships>
+                <relationship kind="action" name="backToProgram:"/>
+                <relationship kind="outlet" name="answerLabel" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="backButton" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="calculateExpression" candidateClass="UITextField"/>
+                <relationship kind="outlet" name="picker" candidateClass="UIPickerView"/>
+                <relationship kind="outlet" name="tapSensitiveView" candidateClass="UIView"/>
+            </relationships>
+        </class>
+        <class className="ProgramViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/ProgramViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="clearInputs:"/>
+                <relationship kind="action" name="compute"/>
+                <relationship kind="action" name="computeFromButton"/>
+                <relationship kind="outlet" name="formulaDisplay" candidateClass="UIWebView"/>
+                <relationship kind="outlet" name="leftBarButtonItem" candidateClass="UIBarButtonItem"/>
+                <relationship kind="outlet" name="progressBar" candidateClass="UIProgressView"/>
+                <relationship kind="outlet" name="scrollView" candidateClass="UIScrollView"/>
+                <relationship kind="outlet" name="viewToScroll" candidateClass="UIView"/>
+            </relationships>
+        </class>
+        <class className="ScientificCalcController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/ScientificCalcController.h"/>
+            <relationships>
+                <relationship kind="action" name="digitPressed:" candidateClass="UIButton"/>
+                <relationship kind="action" name="longTapOnExpression:" candidateClass="UIGestureRecognizer"/>
+                <relationship kind="action" name="modePressed:" candidateClass="UIButton"/>
+                <relationship kind="action" name="operationPressed:" candidateClass="UIButton"/>
+                <relationship kind="outlet" name="display1" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="display2" candidateClass="UILabel"/>
+                <relationship kind="outlet" name="spinner" candidateClass="UIActivityIndicatorView"/>
+            </relationships>
+        </class>
+        <class className="SettingsEditTable" superclassName="UITableViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/SettingsEditTable.h"/>
+            <relationships>
+                <relationship kind="action" name="done"/>
+            </relationships>
+        </class>
+        <class className="SettingsTableViewController" superclassName="UITableViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/SettingsTableViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="backToMenu:"/>
+                <relationship kind="action" name="help:"/>
+            </relationships>
+        </class>
+        <class className="TableViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/TableViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="menu:"/>
+                <relationship kind="action" name="refresh:"/>
+                <relationship kind="outlet" name="tablesScrollView" candidateClass="UIScrollView"/>
+            </relationships>
+        </class>
+        <class className="VariablePickerTableViewController" superclassName="UIViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/VariablePickerTableViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="cancel:"/>
+                <relationship kind="outlet" name="constantsTableView" candidateClass="UITableView"/>
+                <relationship kind="outlet" name="variablesTableView" candidateClass="UITableView"/>
+            </relationships>
+        </class>
+        <class className="VariablesTableViewController" superclassName="UITableViewController">
+            <source key="sourceIdentifier" type="project" relativePath="./Classes/VariablesTableViewController.h"/>
+            <relationships>
+                <relationship kind="action" name="backToMenu:"/>
+            </relationships>
+        </class>
+    </classes>
     <simulatedMetricsContainer key="defaultSimulatedMetrics">
         <simulatedStatusBarMetrics key="statusBar" statusBarStyle="blackTranslucent"/>
         <simulatedOrientationMetrics key="orientation"/>
@@ -2700,7 +2902,7 @@
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
         <segue reference="L7Z-QR-iig"/>
+        <segue reference="a8a-sb-tVr"/>
         <segue reference="Xmv-Of-BRt"/>
-        <segue reference="LUZ-cB-YNS"/>
     </inferredMetricsTieBreakers>
 </document>

@@ -42,7 +42,7 @@ typedef enum {
 
 
 
-#define NEGATIVE @"@%!"
+#define NEGATIVE @""
 /*
 @protocol SplitViewBarButtonItemPresenterProtocol <NSObject>
 

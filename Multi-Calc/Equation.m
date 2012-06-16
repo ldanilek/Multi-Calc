@@ -11,8 +11,39 @@
 #import "NSArray+Convenience.h"
 #import "UIColor+Convenience.h"
 #import "NumberValue.h"
+#import "Expression.h"
 
 @implementation Equation
+
+@synthesize implicitValues = _implicitValues;
+
+- (BOOL)isEqualToEquation:(Equation *)equation {
+    BOOL functionSame = [self.functionString equals:equation.functionString];
+    BOOL colorSame = [self.color equalToColor:equation.color];
+    BOOL variableSame = [self.variable equals:equation.variable];
+    BOOL functionYSame = [self.functionYString equals:equation.functionYString]||(!self.functionYString&&!equation.functionYString);
+    BOOL graphSame = self.graph==equation.graph;
+    BOOL tableSame = self.table==equation.table;
+    BOOL all = functionSame&&colorSame&&variableSame&&functionYSame&&graphSame&&tableSame;
+    return all;
+}
+
+- (Expression *)implicitExpression {
+    if (self.type==EquationTypeImplicit) {
+        NSString *relationship = [self.functionString relationshipString];
+        NSString *before = [self.functionString substringToIndex:[self.functionString rangeOfString:relationship].location];
+        NSString *after = [self.functionString substringFromIndex:[self.functionString rangeOfString:relationship].location+1];
+        return [Expression expressionForString:[NSString stringWithFormat:@"(%@)-(%@)", before, after]];
+    }
+    return [Expression expressionForString:self.functionString];
+}
+
+- (RootImplicit)implicitValues {
+    if (!_implicitValues) {
+        _implicitValues = [self implicitExpression].root;
+    }
+    return _implicitValues;
+}
 
 + (Equation *)lineThroughPointA:(NumberCoordinate *)a andPointB:(NumberCoordinate *)b {
     double slope = (b.y.value-a.y.value)/(b.x.value-a.x.value);

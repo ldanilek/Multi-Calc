@@ -27,6 +27,7 @@ typedef enum {
 
 typedef double(^Function)(double);
 typedef NumberRelationship(^ImplicitFunction)(double, double, double error);
+typedef double(^Function2Inputs)(double x, double y);
 
 @interface NSString (FuntionAnalyzation)
 

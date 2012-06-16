@@ -17,6 +17,8 @@
 		9B238C661554979E00AFDB8D /* ProgramBasicFormula.css in Resources */ = {isa = PBXBuildFile; fileRef = 9B238C651554979E00AFDB8D /* ProgramBasicFormula.css */; };
 		9B238C6A1554A00200AFDB8D /* UIColor+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B238C691554A00200AFDB8D /* UIColor+Convenience.m */; };
 		9B238C6D1554C74500AFDB8D /* SteveJobs.html in Resources */ = {isa = PBXBuildFile; fileRef = 9B238C6C1554C74400AFDB8D /* SteveJobs.html */; };
+		9B29E6BA158ACE2100170649 /* FunctionRootsBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B29E6B8158ACE2100170649 /* FunctionRootsBrain.h */; };
+		9B29E6BB158ACE2100170649 /* FunctionRootsBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B29E6B9158ACE2100170649 /* FunctionRootsBrain.m */; };
 		9B3738A6157AA66D0099F3DF /* libTestFlight.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B3738A2157AA66D0099F3DF /* libTestFlight.a */; };
 		9B3738A7157AA66D0099F3DF /* README.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9B3738A3157AA66D0099F3DF /* README.txt */; };
 		9B3738A8157AA66D0099F3DF /* release_notes.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9B3738A4157AA66D0099F3DF /* release_notes.txt */; };
@@ -128,6 +130,8 @@
 		9BA6B2BB14E0FA8C005C7B2F /* matrixDeterminant3x3.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA6B2BA14E0FA8C005C7B2F /* matrixDeterminant3x3.png */; };
 		9BA6B2BD14E1E202005C7B2F /* matrixDeterminant2x2.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA6B2BC14E1E202005C7B2F /* matrixDeterminant2x2.png */; };
 		9BA6B2BF14E20E50005C7B2F /* Todo.html in Resources */ = {isa = PBXBuildFile; fileRef = 9BA6B2BE14E20E50005C7B2F /* Todo.html */; };
+		9BA87599158BCFF600163AE1 /* AxesView.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BA87597158BCFF500163AE1 /* AxesView.h */; };
+		9BA8759A158BCFF600163AE1 /* AxesView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BA87598158BCFF500163AE1 /* AxesView.m */; };
 		9BAA1B9F151AB9F700AAB58E /* TableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BAA1B9E151AB9F600AAB58E /* TableViewController.m */; };
 		9BAA408A14F59F1C007F4308 /* SecondScientificIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA408914F59F1C007F4308 /* SecondScientificIcon.png */; };
 		9BAA408C14F59F2E007F4308 /* ScientificIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA408B14F59F2E007F4308 /* ScientificIcon.png */; };
@@ -192,6 +196,8 @@
 		9B238C681554A00000AFDB8D /* UIColor+Convenience.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIColor+Convenience.h"; sourceTree = "<group>"; };
 		9B238C691554A00200AFDB8D /* UIColor+Convenience.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIColor+Convenience.m"; sourceTree = "<group>"; };
 		9B238C6C1554C74400AFDB8D /* SteveJobs.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = SteveJobs.html; sourceTree = "<group>"; };
+		9B29E6B8158ACE2100170649 /* FunctionRootsBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FunctionRootsBrain.h; sourceTree = "<group>"; };
+		9B29E6B9158ACE2100170649 /* FunctionRootsBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FunctionRootsBrain.m; sourceTree = "<group>"; };
 		9B3738A2157AA66D0099F3DF /* libTestFlight.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libTestFlight.a; sourceTree = "<group>"; };
 		9B3738A3157AA66D0099F3DF /* README.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = README.txt; sourceTree = "<group>"; };
 		9B3738A4157AA66D0099F3DF /* release_notes.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = release_notes.txt; sourceTree = "<group>"; };
@@ -366,6 +372,8 @@
 		9BA6B2BA14E0FA8C005C7B2F /* matrixDeterminant3x3.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = matrixDeterminant3x3.png; sourceTree = "<group>"; };
 		9BA6B2BC14E1E202005C7B2F /* matrixDeterminant2x2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = matrixDeterminant2x2.png; sourceTree = "<group>"; };
 		9BA6B2BE14E20E50005C7B2F /* Todo.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = Todo.html; sourceTree = "<group>"; };
+		9BA87597158BCFF500163AE1 /* AxesView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AxesView.h; sourceTree = "<group>"; };
+		9BA87598158BCFF500163AE1 /* AxesView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AxesView.m; sourceTree = "<group>"; };
 		9BAA1B9D151AB9F600AAB58E /* TableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TableViewController.h; sourceTree = "<group>"; };
 		9BAA1B9E151AB9F600AAB58E /* TableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TableViewController.m; sourceTree = "<group>"; };
 		9BAA408914F59F1C007F4308 /* SecondScientificIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondScientificIcon.png; sourceTree = "<group>"; };
@@ -614,6 +622,8 @@
 				9BA66E8114DF48B100FF8122 /* PolygonAreaBrain.m */,
 				9BD062A31509934300BFB8DB /* MonomialRootsBrain.h */,
 				9BD062A41509934300BFB8DB /* MonomialRootsBrain.m */,
+				9B29E6B8158ACE2100170649 /* FunctionRootsBrain.h */,
+				9B29E6B9158ACE2100170649 /* FunctionRootsBrain.m */,
 			);
 			name = Brains;
 			sourceTree = "<group>";
@@ -647,6 +657,8 @@
 				9B7035A914CFE05B000D5F41 /* CalculatorBrain.m */,
 				9B7035AA14CFE05B000D5F41 /* CalculatorButtonsView.h */,
 				9B7035AB14CFE05B000D5F41 /* CalculatorButtonsView.m */,
+				9BA87597158BCFF500163AE1 /* AxesView.h */,
+				9BA87598158BCFF500163AE1 /* AxesView.m */,
 				9B7035C014CFE05C000D5F41 /* GraphView.h */,
 				9B7035C114CFE05C000D5F41 /* GraphView.m */,
 				9B06B1891515036F00C59726 /* GraphViewController.h */,
@@ -859,6 +871,8 @@
 			files = (
 				9B3738AC157AB2800099F3DF /* Multi-Calc-Prefix.pch in Headers */,
 				9BB0F9AD158164B20051374F /* NSObject+Convenience.h in Headers */,
+				9B29E6BA158ACE2100170649 /* FunctionRootsBrain.h in Headers */,
+				9BA87599158BCFF600163AE1 /* AxesView.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -908,7 +922,7 @@
 		9B70354214CFDE1D000D5F41 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 0430;
+				LastUpgradeCheck = 0450;
 				ORGANIZATIONNAME = "Ship Shape";
 			};
 			buildConfigurationList = 9B70354514CFDE1D000D5F41 /* Build configuration list for PBXProject "Multi-Calc" */;
@@ -1109,6 +1123,8 @@
 				9B9B2CF7156C2765005265BC /* NSDecimalNumber+AdvancedMath.m in Sources */,
 				9B9B2CFB156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m in Sources */,
 				9BB0F9AE158164B20051374F /* NSObject+Convenience.m in Sources */,
+				9B29E6BB158ACE2100170649 /* FunctionRootsBrain.m in Sources */,
+				9BA8759A158BCFF600163AE1 /* AxesView.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1189,8 +1205,8 @@
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 5.0;
-				PROVISIONING_PROFILE = "90AA9DF4-2A8B-467F-9A6F-7ADE39341E51";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "90AA9DF4-2A8B-467F-9A6F-7ADE39341E51";
+				PROVISIONING_PROFILE = "8130C694-6954-4D94-9772-C442EA29E0A6";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "8130C694-6954-4D94-9772-C442EA29E0A6";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -1212,8 +1228,8 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 5.0;
 				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
-				PROVISIONING_PROFILE = "90AA9DF4-2A8B-467F-9A6F-7ADE39341E51";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "90AA9DF4-2A8B-467F-9A6F-7ADE39341E51";
+				PROVISIONING_PROFILE = "8130C694-6954-4D94-9772-C442EA29E0A6";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "8130C694-6954-4D94-9772-C442EA29E0A6";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
@@ -1234,8 +1250,8 @@
 					"\"$(SRCROOT)/Multi-Calc/TestFlightSDK1\"",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "90AA9DF4-2A8B-467F-9A6F-7ADE39341E51";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "90AA9DF4-2A8B-467F-9A6F-7ADE39341E51";
+				PROVISIONING_PROFILE = "8130C694-6954-4D94-9772-C442EA29E0A6";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "8130C694-6954-4D94-9772-C442EA29E0A6";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
@@ -1255,8 +1271,8 @@
 					"\"$(SRCROOT)/Multi-Calc/TestFlightSDK1\"",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "90AA9DF4-2A8B-467F-9A6F-7ADE39341E51";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "90AA9DF4-2A8B-467F-9A6F-7ADE39341E51";
+				PROVISIONING_PROFILE = "8130C694-6954-4D94-9772-C442EA29E0A6";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "8130C694-6954-4D94-9772-C442EA29E0A6";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};

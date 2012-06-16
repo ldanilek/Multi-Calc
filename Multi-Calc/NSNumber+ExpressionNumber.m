@@ -14,6 +14,71 @@
 
 @implementation NSNumber (ExpressionNumber)
 
+- (id <MathExpressionProtocol>)derivativeWithXConstant {
+    return [self derivative];
+}
+
+- (id <MathExpressionProtocol>)derivativeWithXConstant:(BOOL)xConstant {
+    return [self derivativeWithXConstant];
+}
+
+- (Function2Inputs)slopeWithXConstant {
+    return [self slope];
+}
+
+- (Function2Inputs)function {
+    double myValue=[self doubleValue];
+    return ^(double x, double y) {
+        return myValue;
+    };
+}
+
+- (Function2Inputs)slope {
+    double mySlope=0;
+    return ^(double x, double y) {
+        return mySlope;
+    };
+}
+/*
+- (Function)root {
+    Function myFunction = [self.function copy];
+    Function mySlope = [self.slope copy];
+    int precision = 10;
+    Function root = ^ (double guess) {
+        for (int n=0; n<=precision; n++) {
+            guess=-1*myFunction(guess)/mySlope(guess) + guess;
+        }
+        return guess;
+    };
+    return root;
+}*/
+
+- (RootImplicit)root {
+    double myDoubleValue = [self doubleValue];
+    BOOL isARoot = !myDoubleValue;
+    RootImplicit root = ^(double x, double guess, int precision) {
+        double answer = NIL_VALUE;
+        if (isARoot) {
+            answer = guess;
+        }
+        return answer;
+    };
+    return root;
+}
+
+- (RootOneVariable)xRoot {
+    double myDoubleValue = [self doubleValue];
+    BOOL isARoot = !myDoubleValue;
+    RootOneVariable root = ^(double guess, int precision) {
+        double answer = NIL_VALUE;
+        if (isARoot) {
+            answer = guess;
+        }
+        return answer;
+    };
+    return root;
+}
+
 - (BOOL)isPowerOf10 {
     return NO;
 }

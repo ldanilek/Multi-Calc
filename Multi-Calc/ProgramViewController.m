@@ -37,7 +37,7 @@
         self.programBrain = [[CosinesBrain alloc] init];
     } else if ([programName isEqualToString:@"Logarithmic Base Change"]){
         self.programBrain = [[LogBaseChangeBrain alloc] init];
-    } else if ([programName isEqualToString:@"Function Roots"]){
+    } else if ([programName isEqualToString:@"Rational Roots"]){
         self.programBrain = [[RootsBrain alloc] init];
     } else if ([programName isEqualToString:@"Distance Formula"]){
         self.programBrain = [[DistanceBrain alloc] init];
@@ -83,6 +83,10 @@
         self.programBrain = [[PlaneBrain alloc] init];
     } else if ([programName isEqualToString:@"Conics"]) {
         self.programBrain = [[ConicBrain alloc] init];
+    } else if ([programName equals:@"Monomial Roots"]) {
+        self.programBrain = [[MonomialRootsBrain alloc] init];
+    } else if ([programName equals:@"Function Roots"]) {
+        self.programBrain = [[FunctionRootsBrain alloc] init];
     }
 }
 

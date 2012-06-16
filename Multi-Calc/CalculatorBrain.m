@@ -13,6 +13,7 @@
 #import "UIColor+Convenience.h"
 #import "NSDecimalNumber+AdvancedMath.h"
 #import "Variables.h"
+#import "Expression.h"
 
 @interface CalculatorBrain ()
 @property (strong, nonatomic) NSMutableArray * expressions;//nsdictionaries of info
@@ -21,6 +22,8 @@
 @end
 
 @implementation CalculatorBrain
+
+@synthesize equations=_equations;
 
 - (BOOL)inconsistentExpressionAtIndex:(int)index {
     return ![[[self.expressions objectAtIndex:index] objectForKey:ANALYZEEXPRESSION] isConstant];
@@ -170,7 +173,7 @@
 
 - (NSString *)expressionAtIndex:(int)index {
     if (!self.rpn) {
-        return [[[self.expressions objectAtIndex:index] objectForKey:ANALYZEEXPRESSION] display];
+        return [(id <MathExpressionProtocol>)[[self.expressions objectAtIndex:index] objectForKey:ANALYZEEXPRESSION] display];
     } else {
         return nil;
     }
@@ -178,25 +181,25 @@
 
 - (NSString *)answerAtIndex:(int)index {
     if (!self.rpn) {
-        return [[[self.expressions objectAtIndex:index] objectForKey:ANALYZEANSWER] display];
+        return [(id <MathExpressionProtocol>)[[self.expressions objectAtIndex:index] objectForKey:ANALYZEANSWER] display];
     } else {
-        return [[self.operandStack objectAtIndex:index] display];
+        return [(id <MathExpressionProtocol>)[self.operandStack objectAtIndex:index] display];
     }
 }
 
 - (NSString *)simplifiedAtIndex:(int)index {
-    return [[[self.expressions objectAtIndex:index] objectForKey:ANALYZESIMPLIFIED] display];
+    return [(id <MathExpressionProtocol>)[[self.expressions objectAtIndex:index] objectForKey:ANALYZESIMPLIFIED] display];
 }
 
 - (NSString *)derivativeAtIndex:(int)index {
-    return [[[self.expressions objectAtIndex:index] objectForKey:ANALYZEDERIVATIVE] display];
+    return [(id <MathExpressionProtocol>)[[self.expressions objectAtIndex:index] objectForKey:ANALYZEDERIVATIVE] display];
 }
 
 - (void)simplifyExpressionAtIndex:(int)index {
     if (BETA_TESTING) {
         [TestFlight passCheckpoint:@"Simplified Expression"];
     }
-    id simplified = [[self.expressions objectAtIndex:index] objectForKey:ANALYZESIMPLIFIED];
+    id <MathExpressionProtocol> simplified = [[self.expressions objectAtIndex:index] objectForKey:ANALYZESIMPLIFIED];
     if (![[self answerAtIndex:index] equals:[simplified display]]) {
         NSMutableDictionary *mutableExpression = [[NSMutableDictionary alloc] initWithDictionary:[self.expressions objectAtIndex:index]];
         [mutableExpression setObject:[[self.expressions objectAtIndex:index] objectForKey:ANALYZEEXPRESSION] forKey:ANALYZESIMPLIFIED];
@@ -263,14 +266,16 @@
 #define EQUATIONS_ARRAY_KEY @"Array of All Equations"
 
 - (NSArray *)equations {
-    return [[self allEquations] convertToEquations];
+    if (!_equations) {
+        _equations = [[self allEquations] convertToEquations];
+    }
+    return _equations;
 }
 
 - (NSArray *)equationsForType:(EquationType)equationType {
-    return [[[self allEquations] filter:^BOOL(NSDictionary *equationDict) {
-        Equation *equation = [Equation equationForDictionary:equationDict];
+    return [self.equations filter:^BOOL(Equation *equation) {
         return equation.type==equationType;
-    }] convertToEquations];
+    }];
 }
 
 + (NSArray *)defaultEquations {
@@ -302,7 +307,7 @@
 }
 
 - (void)replaceEquation:(Equation *)oldEquation withEquation:(Equation *)newEquation {
-    if (oldEquation.functionString.length||![[oldEquation.color name] equals:@"Black"]||oldEquation.type!=EquationTypeFunction) {
+    if (oldEquation.functionString.length||![[oldEquation.color name] equals:@"Black"]||oldEquation.type!=EquationTypeFunction) {//not new equation
         NSMutableArray *currentEquations = [NSMutableArray arrayWithArray:[self allEquations]];
         NSDictionary *hashableOldEquation = [oldEquation archiveCopy];
         NSDictionary *hashableNewEquation = [newEquation archiveCopy];
@@ -310,6 +315,13 @@
         [currentEquations replaceObjectAtIndex:indexOfOld withObject:hashableNewEquation];
         [[NSUserDefaults standardUserDefaults] setObject:[currentEquations copy] forKey:EQUATIONS_ARRAY_KEY];
         [[NSUserDefaults standardUserDefaults] synchronize];
+        
+        Equation *equationStored = [[self.equations filter:^BOOL(Equation *equationInMyEquations) {
+            return [equationInMyEquations isEqualToEquation:oldEquation];
+        }] lastObject];
+        NSMutableArray *mutableEquations = [self.equations mutableCopy];
+        [mutableEquations replaceObjectAtIndex:[mutableEquations indexOfObject:equationStored] withObject:newEquation];
+        self.equations=[mutableEquations copy];
     } else {
         [self storeEquation:newEquation];
     }
@@ -320,6 +332,7 @@
     [currentEquations addObject:[equation archiveCopy]];
     [[NSUserDefaults standardUserDefaults] setObject:[currentEquations copy] forKey:EQUATIONS_ARRAY_KEY];
     [[NSUserDefaults standardUserDefaults] synchronize];
+    self.equations = [self.equations arrayByAddingObject:equation];
 }
 
 - (void)removeEquationDictionary:(NSDictionary *)equationDictionary {
@@ -334,12 +347,17 @@
 
 - (void)removeEquation:(Equation *)equation {
     [self removeEquationDictionary:[equation archiveCopy]];
+    NSArray *allButEquation = [self.equations filter:^BOOL(Equation *equationInMyEquations) {
+        BOOL equal = [equationInMyEquations isEqualToEquation:equation];
+        return (BOOL)!equal;
+    }];
+    self.equations=allButEquation;
 }
 
 - (NSArray *)graphEquations {
-    return [[[self allEquations] filter:^BOOL(NSDictionary *dict) {
-        return [[dict objectForKey:@"Graph"] boolValue];
-    }] convertToEquations];
+    return [self.equations filter:^BOOL(Equation *equation) {
+        return equation.graph;
+    }];
 }
 
 - (NSArray *)functionsForParametric:(Equation *)equation {
@@ -353,12 +371,8 @@
 }
 
 - (NSArray *)tableEquations {
-    return [[[self allEquations] filter:^BOOL(NSDictionary *dict) {
-        Equation *equation = [Equation equationForDictionary:dict];
-        if (equation.type!=EquationTypeImplicit) {
-            return equation.table;
-        }
-        return NO;
+    return [[self.equations filter:^BOOL(Equation *equation) {
+        return equation.table;
     }] reverseArray];
 }
 

@@ -32,7 +32,7 @@
 
 - (void)operationName:(NSString *)operation;
 
-@property (strong, readonly) CalculatorBrain *brain;
+@property (strong, nonatomic) CalculatorBrain *brain;
 
 @property (weak, nonatomic) IBOutlet UITableView *expressions;
 @property (weak, nonatomic) IBOutlet UIScrollView *buttonScrollView;

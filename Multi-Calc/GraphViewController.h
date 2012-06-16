@@ -8,12 +8,14 @@
 
 #import <UIKit/UIKit.h>
 #import "MultiCalcProtocol.h"
-#import "GraphView.h"
+@class AxesView;
+@class CalculatorBrain;
 
 @interface GraphViewController : UIViewController
-@property (weak, nonatomic) IBOutlet GraphView *graphView;
+@property (weak, nonatomic) IBOutlet AxesView *axesView;
 - (IBAction)backToMenu:(id)sender;
 - (IBAction)refresh:(id)sender;
+@property (nonatomic, strong) CalculatorBrain *brain;
 
 @property (nonatomic) double fractionVertical;
 @property (nonatomic) double fractionHorizontal;

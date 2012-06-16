@@ -11,6 +11,7 @@
 
 @interface NSDecimalNumber (AdvancedMath)
 
+- (NSDecimalNumber *)absoluteValue;
 - (NSDecimalNumber *)squareRoot;
 + (NSDecimalNumber *)imaginaryNumber:(double)value;
 + (NSDecimalNumber *)number:(double)value;
@@ -22,5 +23,6 @@
 - (NSDecimalNumber *)factorial;
 - (NSDecimalNumber *)percent;
 - (BOOL)isEqualTo:(id <MathExpressionProtocol>)expression;
++ (NSDecimalNumber *)twoPi;
 
 @end

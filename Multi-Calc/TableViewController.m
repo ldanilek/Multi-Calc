@@ -53,7 +53,7 @@
 }
 
 - (void)reloadEquations {
-    self.equations=[[self.brain tableEquations] convertToEquations];
+    self.equations=[self.brain tableEquations];
     if (_tableViews) [self.tableViews makeObjectsPerformSelector:@selector(removeFromSuperview)];
     self.tableViews=nil;
     [self tableViews];
@@ -193,8 +193,7 @@
     } else if (equation.type==EquationTypePolar) {
         return [NSString stringWithFormat:@" r=%@ ",equation.functionString];
     } else if (equation.type==EquationTypeImplicit) {
-        NSLog(@"Tabling Implicit Equation Not Supported");
-        return @"Implicit";
+        return equation.functionString;
     } else {
         return [NSString stringWithFormat:@" Y=%@ ", equation.functionString];
     }
@@ -221,9 +220,13 @@
     NSNumberFormatter *numberformatter = [[NSNumberFormatter alloc] init];
     int decimalPlaces = [Setting valueForSettingTitle:@"Round Decimal Place"];
     numberformatter.maximumFractionDigits=decimalPlaces;
-    double value = equation.function([self xForIndex:index]);
+    double x= [self xForIndex:index];
+    double value = equation.function(x);
+    if (equation.type==EquationTypeImplicit) {
+        value = equation.implicitValues(x, 2, 25);//if guess zero, doesn't always work. Have to make precision large when root is zero multiplicity 2
+    }
     if (equation.type==EquationTypeParametric) {
-        double yValue = equation.functionY([self xForIndex:index]);
+        double yValue = equation.functionY(x);
         if (value==NIL_VALUE||yValue==NIL_VALUE) {
             return @"Invalid";
         } else {

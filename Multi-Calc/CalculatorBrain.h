@@ -29,12 +29,13 @@ typedef struct {
 
 @interface CalculatorBrain : NSObject 
 
+@property (strong, nonatomic) NSArray * equations;
+
 @property (nonatomic, readonly) BOOL rpn;
 
 - (void)replaceEquation:(Equation *)equation withEquation:(Equation *)equation;
 - (void)storeEquation:(Equation *)equation;
 - (void)removeEquation:(Equation *)equation;
-- (NSArray *)equations;//equations
 - (NSArray *)equationsForType:(EquationType)equationType;//equations
 - (NSArray *)allEquations;//equations of dictionaries
 - (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polarCoordinate;

@@ -32,4 +32,5 @@
 #import "PolygonAreaBrain.h"
 #import "PlaneBrain.h"
 #import "ConicBrain.h"
-
+#import "MonomialRootsBrain.h"
+#import "FunctionRootsBrain.h"

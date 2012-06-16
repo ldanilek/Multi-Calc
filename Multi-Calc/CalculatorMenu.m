@@ -82,8 +82,14 @@
         self.currentViewController=basicViewController;
     } else if ([segue.identifier isEqualToString:@"Graphing Calculator"]) {
         UITabBarController *grapherTabBar = segue.destinationViewController;
+        CalculatorBrain *brain = [[CalculatorBrain alloc] init];
         for (UIViewController *viewController in grapherTabBar.viewControllers) {
+            UIViewController *controller = viewController;
             self.currentViewController=viewController;
+            if ([viewController isKindOfClass:[UINavigationController class]]) {
+                controller = [[(UINavigationController *)viewController viewControllers] lastObject];
+            }
+            [(id)controller setBrain:(id)brain];
         }
     } else if ([segue.identifier isEqualToString:@"Scientific Calculator"]) {
         ScientificCalcController *scientific = segue.destinationViewController;

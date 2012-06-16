@@ -14,137 +14,26 @@
 
 @interface GraphViewController ()
 
-@property (nonatomic) double currentProgress;
-@property (weak, nonatomic) IBOutlet UILabel *explanationLabel;
-@property (weak, nonatomic) IBOutlet UIProgressView *operationProgressBar;
-@property (nonatomic) int totalProgress;
-
 @end
 
+#import "AxesView.h"
+
 @implementation GraphViewController
-@synthesize graphView = _graphView;
-
-#pragma mark - Progress
-@synthesize explanationLabel=_explanationLabel;
-@synthesize operationProgressBar=_operationProgressBar;
-@synthesize totalProgress=_totalProgress;
-@synthesize currentProgress=_currentProgress;
-#define PERCENTSERIOUS 90
-
-- (NSString *)randomFunnyExplanation {
-    int (^randomBetween)(int, int) = ^(int lower, int higher) {
-        int range = higher-lower+1;
-        int randomNumber = 0;
-        if (range>0) {
-            randomNumber = rand()%range+lower;
-        } else {
-            randomNumber = lower;
-        }
-        return randomNumber;
-    };
-    int random = randomBetween(0,10);
-    switch (random) {
-        case 0:
-            return @"Goofing Off";
-            break;
-            
-        case 1:
-            return @"Listening to Music";
-            break;
-            
-        case 2:
-            return @"Procrastinating";
-            break;
-            
-        case 3:
-            return @"Calculating π";
-            break;
-            
-        case 4:
-            return @"Referencing internet";
-            break;
-            
-        case 5:
-            return @"Taking a nap";
-            break;
-            
-        case 6:
-            return @"Crashing device";
-            break;
-            
-        case 7:
-            return @"Reading your mind";
-            break;
-            
-        case 8:
-            return @"Forgetting what to do";
-            break;
-            
-        case 9:
-            return @"Starting over";
-            break;
-            
-        case 10:
-            return @"Transferring files";
-            break;
-            
-        default:
-            return @"Playing angry birds";
-            break;
-    }
-}
-
-- (NSString *)explanationWord {
-    int (^randomBetween)(int, int) = ^(int lower, int higher) {
-        int range = higher-lower+1;
-        int randomNumber = 0;
-        if (range>0) {
-            randomNumber = rand()%range+lower;
-        } else {
-            randomNumber = lower;
-        }
-        return randomNumber;
-    };
-    NSString *serious = @"Computing Expression";
-    if (randomBetween(0,100)<=PERCENTSERIOUS) {
-        return serious;
-    } else {
-        return [self randomFunnyExplanation];
-    }
-}
-
-- (void)setProgress:(double)newProgress {
-    if (self.operationProgressBar.isHidden) self.operationProgressBar.hidden=NO;
-    [self.operationProgressBar setProgress:newProgress animated:NO];
-    self.explanationLabel.text=[self explanationWord];
-    if (newProgress==0||newProgress==1) {
-        self.operationProgressBar.hidden=YES;
-        self.explanationLabel.hidden=YES;
-    } else {
-        NSLog(@"Progress %g", newProgress);
-    }
-}
-
-- (void)processesAllDone {
-    NSLog(@"All Done!");
-    self.totalProgress=0;
-    self.currentProgress=0;
-    self.operationProgressBar.hidden = YES;
-    self.operationProgressBar.progress = 0;
-}
+@synthesize brain=_brain;
+@synthesize axesView = _axesView;
 
 - (void)setUpGestures {
-    UIPanGestureRecognizer *pangesture = [[UIPanGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(scroll:)];
-    UIPinchGestureRecognizer *pinchgesture = [[UIPinchGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(zoom:)];
-    UITapGestureRecognizer *tapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(doubleTap:)];
+    UIPanGestureRecognizer *pangesture = [[UIPanGestureRecognizer alloc] initWithTarget:self.axesView action:@selector(scroll:)];
+    UIPinchGestureRecognizer *pinchgesture = [[UIPinchGestureRecognizer alloc] initWithTarget:self.axesView action:@selector(zoom:)];
+    UITapGestureRecognizer *tapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self.axesView action:@selector(doubleTap:)];
     tapGesture.numberOfTapsRequired=2;
-    UITapGestureRecognizer *zoomOutTapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(doubleTap:)];
+    UITapGestureRecognizer *zoomOutTapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self.axesView action:@selector(doubleTap:)];
     zoomOutTapGesture.numberOfTapsRequired=2;
     zoomOutTapGesture.numberOfTouchesRequired=2;
-    [self.graphView addGestureRecognizer:zoomOutTapGesture];
-    [self.graphView addGestureRecognizer:tapGesture];
-    [self.graphView addGestureRecognizer:pangesture];
-    [self.graphView addGestureRecognizer:pinchgesture];
+    [self.axesView addGestureRecognizer:zoomOutTapGesture];
+    [self.axesView addGestureRecognizer:tapGesture];
+    [self.axesView addGestureRecognizer:pangesture];
+    [self.axesView addGestureRecognizer:pinchgesture];
 }
 
 - (IBAction)backToMenu:(id)sender {
@@ -152,12 +41,12 @@
 }
 
 - (void)setGraphSettings {
-    self.graphView.tStep= [Setting valueForSettingTitle:@"T Increment"];
-    self.graphView.tMin = [Setting valueForSettingTitle:@"T Min"];
-    self.graphView.tMax = [Setting valueForSettingTitle:@"T Max"];
-    self.graphView.thetaStep= [Setting valueForSettingTitle:@"θ Increment"];
-    self.graphView.thetaMin = [Setting valueForSettingTitle:@"Min θ"];
-    self.graphView.thetaMax = [Setting valueForSettingTitle:@"Max θ"];
+    self.axesView.tStep= [Setting valueForSettingTitle:@"T Increment"];
+    self.axesView.tMin = [Setting valueForSettingTitle:@"T Min"];
+    self.axesView.tMax = [Setting valueForSettingTitle:@"T Max"];
+    self.axesView.thetaStep= [Setting valueForSettingTitle:@"θ Increment"];
+    self.axesView.thetaMin = [Setting valueForSettingTitle:@"Min θ"];
+    self.axesView.thetaMax = [Setting valueForSettingTitle:@"Max θ"];
 }
 
 @synthesize fractionVertical=_fractionVertical;
@@ -165,16 +54,15 @@
 
 - (void)viewDidLoad
 {
-    if (!self.graphView) {
-        GraphView *graphView = [[GraphView alloc] initWithFrame:self.view.frame];
-        self.graphView=graphView;
-        self.graphView.autoresizingMask=UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight;
+    if (!self.axesView) {
+        AxesView *graphView = [[AxesView alloc] initWithFrame:self.view.frame];
+        self.axesView=graphView;
+        self.axesView.autoresizingMask=UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight;
         graphView.backgroundColor=[UIColor whiteColor];
         [self.view addSubview:graphView];
-        self.graphView.brain=[[[self navigationController] viewControllers] objectAtIndex:1];
+        [self.axesView setBrain:[[[self navigationController] viewControllers] objectAtIndex:1]];
     } else {
-        CalculatorBrain *brain = [[CalculatorBrain alloc] init];
-        self.graphView.brain=brain;
+        self.axesView.brain=self.brain;
     }
     [self setUpGestures];
     [self setGraphSettings];
@@ -184,30 +72,36 @@
 
 - (void)viewDidUnload
 {
-    [self setGraphView:nil];
+    [self setAxesView:nil];
     [super viewDidUnload];
     // Release any retained subviews of the main view.
 }
-
+/*
+- (void)refreshGraphLater {
+    [self.graphView performSelector:@selector(setNeedsDisplay) withObject:nil afterDelay:.1];
+}
+*/
 - (void)reloadGraph {
-    [self.graphView reloadEquations];
-    if (self.graphView.changedOrientation) {//reloads graph values
-        CGPoint newOrigin = CGPointMake(self.fractionHorizontal*self.graphView.bounds.size.width, self.fractionVertical*self.graphView.bounds.size.height);
-        self.graphView.graphOrigin=newOrigin;
+    [self.axesView refresh];
+    if ([self.axesView changedOrientation]) {//reloads graph values
+        CGPoint newOrigin = CGPointMake(self.fractionHorizontal*self.axesView.bounds.size.width, self.fractionVertical*self.axesView.bounds.size.height);
+        self.axesView.graphOrigin=newOrigin;
+        self.axesView.graph.graphOrigin=newOrigin;
         [self storeOriginRelativePosition];
     }
-    [self.graphView setNeedsDisplay];
+    [self.axesView setNeedsDisplay];
+    [self.axesView.graph setNeedsDisplay];
 }
 
 - (IBAction)refresh:(id)sender {
-    [self.graphView reloadEquations];
+    //[self.graphView reloadEquations];
     [self setGraphSettings];
     [self reloadGraph];
 }
 
 - (void)storeOriginRelativePosition {
-    self.fractionHorizontal = self.graphView.graphOrigin.x/self.graphView.bounds.size.width;
-    self.fractionVertical = self.graphView.graphOrigin.y/self.graphView.bounds.size.height;
+    self.fractionHorizontal = self.axesView.graphOrigin.x/self.axesView.bounds.size.width;
+    self.fractionVertical = self.axesView.graphOrigin.y/self.axesView.bounds.size.height;
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
@@ -225,7 +119,7 @@
         if (BETA_TESTING) {
             [TestFlight passCheckpoint:@"Started graphing from program"];
         }
-        self.graphView.frame=self.view.frame;
+        self.axesView.frame=self.view.frame;
     } else if (BETA_TESTING) {
         [TestFlight passCheckpoint:@"Started Graphing"];
     }

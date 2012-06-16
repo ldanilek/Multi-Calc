@@ -27,6 +27,9 @@
 #define ANALYZESIMPLIFIED @"Analyze simplified key"
 #define ANALYZEANSWER @"Analyze answer key"
 #define ANALYZEDERIVATIVE @"Analyze derivative key"
+#define ANALYZEFUNCTION @"Analyze function key"
+#define ANALYZEROOTS @"Analyze roots key"
+#define ANALYZESLOPE @"Analyze slope key"
 
 @interface NSString (MathematicAnalyzation)
 

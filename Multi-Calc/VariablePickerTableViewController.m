@@ -98,7 +98,7 @@
     NSString *displayValue = value;
     if ([value isKindOfClass:[NSDictionary class]]) {
         id variableValue = [Variables valueForStoredVariable:value];
-        displayValue=[variableValue display];
+        displayValue=[(id <NumberWrapper>)variableValue display];
     } else if ([value isKindOfClass:[NSNumber class]]) {
         double doubleValue = [value doubleValue];
         displayValue=[NSString displayOfDouble:doubleValue];

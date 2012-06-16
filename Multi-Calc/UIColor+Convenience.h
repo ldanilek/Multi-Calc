@@ -13,5 +13,6 @@
 + (UIColor *)anyColor;
 + (UIColor *)colorForName:(NSString *)colorName;
 - (NSString *)name;
+- (BOOL)equalToColor:(UIColor *)color;
 
 @end

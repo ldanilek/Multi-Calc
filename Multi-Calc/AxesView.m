@@ -1,0 +1,482 @@
+//
+//  AxesView.m
+//  Multi-Calc
+//
+//  Created by Lee Danilek on 6/15/12.
+//  Copyright (c) 2012 Ship Shape. All rights reserved.
+//
+
+#import "AxesView.h"
+#import <QuartzCore/QuartzCore.h>
+
+@implementation AxesView
+
+- (id)forwardingTargetForSelector:(SEL)aSelector {
+    return self.graph;
+}
+
+- (void)refresh {
+    [self.graph reloadEquations];
+}
+
+@dynamic tStep;
+@dynamic tMax;
+@dynamic tMin;
+@dynamic thetaMax;
+@dynamic thetaMin;
+@dynamic thetaStep;
+
+@synthesize xMin=_xMin;//in graph units
+@synthesize xMax=_xMax;
+@synthesize yMax=_yMax;
+@synthesize yMin=_yMin;
+@synthesize xStep=_xStep;
+@synthesize yStep=_yStep;
+
+@synthesize graphOrigin=_graphOrigin;
+@synthesize xScale=_xScale;
+@synthesize yScale=_yScale;
+
+@synthesize graph=_graph;
+
+- (IBAction)scroll:(UIPanGestureRecognizer *)pan
+{
+    if ((pan.state==UIGestureRecognizerStateChanged)||(pan.state==UIGestureRecognizerStateEnded)) {
+        CGPoint translation = [pan translationInView:self];
+        [self.graph moveTranslation:translation];
+        self.graph.transform=CGAffineTransformTranslate(self.graph.transform, translation.x, translation.y);
+        [self moveTranslation:translation];
+        [pan setTranslation:CGPointZero inView:self];
+    }
+if (pan.state==UIGestureRecognizerStateEnded) {
+    self.graph.transform=CGAffineTransformIdentity;
+    [self.graph setNeedsDisplay];
+}
+[self setNeedsDisplay];
+}
+
+- (IBAction)zoom:(UIPinchGestureRecognizer *)pinch
+{
+    CGSize mySize = self.bounds.size;
+    if ((pinch.state==UIGestureRecognizerStateChanged)||(pinch.state==UIGestureRecognizerStateEnded)) {
+        pointToScaleAround=[pinch locationInView:self];
+        [self.graph setPointToScaleAround:pointToScaleAround];
+        float scale = pinch.scale;
+        self.xScale*=scale;
+        self.yScale*=scale;
+        self.graph.xScale*=scale;
+        self.graph.yScale*=scale;
+        
+        CGAffineTransform moveToCenter = CGAffineTransformTranslate(self.graph.transform, pointToScaleAround.x, pointToScaleAround.y);//translate to center at pointToScaleAround. At this point top left is at point to scale
+        moveToCenter = CGAffineTransformTranslate(moveToCenter, -.5*mySize.width, -.5*mySize.height);
+        CGAffineTransform zoom = CGAffineTransformScale(moveToCenter, scale, scale);
+        CGAffineTransform moveBack = CGAffineTransformTranslate(zoom, .5*mySize.width, .5*mySize.height);
+        moveBack = CGAffineTransformTranslate(moveBack, -1*pointToScaleAround.x,-1*pointToScaleAround.y);
+        self.graph.transform=moveBack;
+        
+        
+        //CGRect screen = [[UIScreen mainScreen] bounds];
+        //self.graph.layer.anchorPoint=CGPointMake(pointToScaleAround.x/screen.size.width, pointToScaleAround.y/screen.size.height);
+        pinch.scale=1;
+    }
+    if (pinch.state==UIGestureRecognizerStateEnded) {
+        self.graph.transform = CGAffineTransformIdentity;
+        [self.graph setNeedsDisplay];
+    }
+    [self setNeedsDisplay];
+}
+
+- (IBAction)doubleTap:(UITapGestureRecognizer *)tap {
+    if (tap.state==UIGestureRecognizerStateEnded) {
+        pointToScaleAround=[tap locationInView:self];
+        if (tap.numberOfTouches<=1) {
+            self.xScale*=2;
+            self.yScale*=2;
+        } else {
+            self.xScale/=(float)tap.numberOfTouches;
+            self.yScale/=(float)tap.numberOfTouches;
+        }
+    [self.graph setNeedsDisplay];
+    }
+    [self setNeedsDisplay];
+}
+
+- (void)moveTranslation:(CGPoint)translation {
+    self.graphOrigin=CGPointMake(self.graphOrigin.x+translation.x, self.graphOrigin.y+translation.y);
+}
+
+- (void)setXScale:(double)scale
+{
+    if (scale==0) {
+        scale=1;
+    }
+    if (scale!=_xScale) {
+        [self scaleXAroundPointToScale:scale];
+        _xScale=scale;
+        [self recalcDrawingValues];
+    }
+    self.graph.xScale=scale;
+}
+
+- (void)setYScale:(double)scale
+{
+    if (scale==0) {
+        scale=1;
+    }
+    if (scale!=_xScale) {
+        [self scaleYAroundPointToScale:scale];
+        _yScale=scale;
+        [self recalcDrawingValues];
+    }
+    self.graph.yScale=scale;
+}
+
+- (void)setGraphOrigin:(CGPoint)graphOrigin
+{
+    if ((graphOrigin.x!=_graphOrigin.x)||(graphOrigin.y!=_graphOrigin.y)) {
+        _graphOrigin=graphOrigin;
+        self.graph.graphOrigin=graphOrigin;
+        [self recalcDrawingValues];
+        [self setNeedsDisplay];
+    }
+}
+
+- (void)recalcDrawingValues{
+    _conversionFactorGraphUnitsXPerBoundUnit= (10/_xScale) / self.bounds.size.width;
+    _conversionFactorGraphUnitsYPerBoundUnit= (10/_yScale) / self.bounds.size.height;
+    _conversionFactorBoundUnitsPerGraphUnitX = self.bounds.size.width/(10/_xScale);
+    _conversionFactorBoundUnitsPerGraphUnitY = self.bounds.size.height/(10/_yScale);
+    
+    float originXDistance = _graphOrigin.x;
+    _xMin= -1*originXDistance*_conversionFactorGraphUnitsXPerBoundUnit;
+    
+    float originXDistanceFromMaxBounds = self.bounds.size.width-originXDistance;
+    _xMax= originXDistanceFromMaxBounds*_conversionFactorGraphUnitsXPerBoundUnit;
+    
+    float originYDistanceFromMinBounds=_graphOrigin.y;
+    _yMax=originYDistanceFromMinBounds*_conversionFactorGraphUnitsYPerBoundUnit;
+    
+    float originYDistanceFromMaxBounds= self.bounds.size.height-originYDistanceFromMinBounds;
+    _yMin=-1*originYDistanceFromMaxBounds*_conversionFactorGraphUnitsYPerBoundUnit;
+    
+    double inverseContentScaleFactor = 1/self.contentScaleFactor;
+    _xStep=inverseContentScaleFactor*_conversionFactorGraphUnitsXPerBoundUnit;
+    _yStep=inverseContentScaleFactor*_conversionFactorGraphUnitsYPerBoundUnit;
+    //NSLog(@"XStep:%g", _xStep);
+}
+
+
+- (float)graphXFromXInBounds:(float)boundsX {//given origin and scale and boundsX in points
+    //float scaleFactor = self.contentScaleFactor;
+    float graphUnitsToXMin = boundsX*_conversionFactorGraphUnitsXPerBoundUnit;
+    float graphUnitsX = graphUnitsToXMin + _xMin;
+    return graphUnitsX;
+    //if scale is 1, returns 10/self.bounds.size.width
+}
+
+- (float)graphYFromYInBounds:(float)boundsY {
+    float graphUnitsToYMax = boundsY*_conversionFactorGraphUnitsYPerBoundUnit;
+    float graphUnitsY = _yMax-graphUnitsToYMax;
+    return graphUnitsY;
+}
+
+- (float)xInBoundsFromGraphX:(float)graphX
+{
+    float graphXFromMinGraphX = graphX - _xMin;
+    return _conversionFactorBoundUnitsPerGraphUnitX*graphXFromMinGraphX;
+}
+
+- (float)yInBoundsFromGraphY:(float)graphY
+{
+    float graphYFromMaxGraphY = _yMax - graphY;
+    return _conversionFactorBoundUnitsPerGraphUnitY*graphYFromMaxGraphY;
+}
+
+-  (void)setBrain:(id)brain {
+    if (!self.graph) {
+        GraphView *graph = [[GraphView alloc] initWithFrame:self.frame];
+        [self addSubview:graph];
+        self.graph=graph;
+    }
+    self.graph.brain=brain;
+}
+
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    if (self=[super initWithCoder:aDecoder]) {
+        _xScale=.5;
+        _yScale=.5;
+        _graphOrigin=CGPointMake(self.bounds.size.width/2, self.bounds.size.height/2);
+    }
+    return self;
+}
+
+- (id)initWithFrame:(CGRect)frame
+{
+    self = [super initWithFrame:frame];
+    if (self) {
+        _xScale=.5;
+        _yScale=.5;
+        _graphOrigin=CGPointMake(self.bounds.size.width/2, self.bounds.size.height/2);
+        // Initialization code
+    }
+    return self;
+}
+
+- (void)scaleXAroundPointToScale:(double)scale {
+    float difference = _graphOrigin.x - pointToScaleAround.x;
+    float timesScale = difference*(scale/_xScale);
+    float newX = pointToScaleAround.x + timesScale;
+    _graphOrigin.x = newX;
+}
+
+- (void)scaleYAroundPointToScale:(double)scale {
+    float difference = _graphOrigin.y - pointToScaleAround.y;
+    float timesScale = difference*(scale/_yScale);
+    float newY = pointToScaleAround.y + timesScale;
+    _graphOrigin.y = newY;
+}
+
+
+- (double)yTickScale {
+    double height = _yMax-_yMin;
+    double heightInWhich1TickMarkShouldBe=height/6;
+    double yincrement=0;
+    if (heightInWhich1TickMarkShouldBe<1) {
+        for (int exponent=0; pow(10, exponent)>heightInWhich1TickMarkShouldBe; exponent--) {
+            yincrement = pow(10, exponent);
+            double dividedByTwo = yincrement/2;
+            double dividedByFive = yincrement/5;
+            if (dividedByTwo>heightInWhich1TickMarkShouldBe) {
+                yincrement=dividedByTwo;
+            }
+            if (dividedByFive>heightInWhich1TickMarkShouldBe) {
+                yincrement=dividedByFive;
+            }
+        }
+    } else {
+        for (int exponent=0; pow(10, exponent)<heightInWhich1TickMarkShouldBe; exponent++) {
+            yincrement = pow(10, exponent);
+            double timesTwo = yincrement*2;
+            double timesFive = yincrement*5;
+            if (timesTwo<heightInWhich1TickMarkShouldBe) {
+                yincrement=timesTwo;
+            }
+            if (timesFive<heightInWhich1TickMarkShouldBe) {
+                yincrement=timesFive;
+            }
+        }
+    }
+    return yincrement;
+}
+
+- (double)xTickScale {
+    double width = _xMax-_xMin;
+    double widthInWhich1TickMarkShouldBe=width/6;
+    double xincrement=0;
+    if (widthInWhich1TickMarkShouldBe<1) {
+        for (int exponent=0; pow(10, exponent)>widthInWhich1TickMarkShouldBe; exponent--) {
+            xincrement = pow(10, exponent);
+            double dividedByTwo = xincrement/2;
+            double dividedByFive = xincrement/5;
+            if (dividedByTwo>widthInWhich1TickMarkShouldBe) {
+                xincrement=dividedByTwo;
+            }
+            if (dividedByFive>widthInWhich1TickMarkShouldBe) {
+                xincrement=dividedByFive;
+            }
+        }
+    } else {
+        for (int exponent=0; pow(10, exponent)<widthInWhich1TickMarkShouldBe; exponent++) {
+            xincrement = pow(10, exponent);
+            double timesTwo = xincrement*2;
+            double timesFive = xincrement*5;
+            if (timesTwo<widthInWhich1TickMarkShouldBe) {
+                xincrement=timesTwo;
+            }
+            if (timesFive<widthInWhich1TickMarkShouldBe) {
+                xincrement=timesFive;
+            }
+        }
+    }
+    return xincrement;
+}
+
+- (int)xPrecision {
+    double width = _xMax-_xMin;
+    double widthInWhich1TickMarkShouldBe=width/6;
+    double precision = 0;
+    if (widthInWhich1TickMarkShouldBe<1) {
+        for (int exponent=0; pow(10, exponent)>widthInWhich1TickMarkShouldBe; exponent--) {
+            precision=-1*exponent+1;
+        }
+    } else {
+        for (int exponent=0; pow(10, exponent)<widthInWhich1TickMarkShouldBe; exponent++) {
+            precision=exponent+1;
+        }
+    }
+    return precision;
+}
+
+- (double)yPrecision {
+    double height = _yMax-_yMin;
+    double heightInWhich1TickMarkShouldBe=height/6;
+    double precision = 0;
+    if (heightInWhich1TickMarkShouldBe<1) {
+        for (int exponent=0; pow(10, exponent)>heightInWhich1TickMarkShouldBe; exponent--) {
+            precision=-1*exponent+1;
+        }
+    } else {
+        for (int exponent=0; pow(10, exponent)<heightInWhich1TickMarkShouldBe; exponent++) {
+            precision=exponent+1;
+        }
+    }
+    return precision;
+}
+
+- (NSArray *)yTicks {
+    double yincrement = [self yTickScale];
+    NSMutableArray *yTicks = [NSMutableArray array];
+    for (double n=yincrement; n<=_yMax; n+=yincrement) {
+        if (n>=_yMin) {
+            [yTicks addObject:[NSNumber numberWithDouble:n]];
+        }
+    }
+    for (double n=-1*yincrement; n>=_yMin; n-=yincrement) {
+        if (n<=_yMax) {
+            [yTicks addObject:[NSNumber numberWithDouble:n]];
+        }
+    }
+    return [yTicks copy];
+}
+
+- (NSArray *)xTicks {
+    double xincrement = [self xTickScale];
+    NSMutableArray *xTicks = [NSMutableArray array];
+    for (double n=xincrement; n<=_xMax; n+=xincrement) {
+        if (n>=_xMin) {
+            [xTicks addObject:[NSNumber numberWithDouble:n]];
+        }
+    }
+    for (double n=-1*xincrement; n>=_xMin; n-=xincrement) {
+        if (n<=_xMax) {
+            [xTicks addObject:[NSNumber numberWithDouble:n]];
+        }
+    }
+    return [xTicks copy];
+}
+
+- (void)drawGridInContext:(CGContextRef)context {
+    [[UIColor colorWithWhite:.8 alpha:1] setStroke];
+    UIGraphicsPushContext(context);
+    CGContextBeginPath(context);
+    
+    double xMin = [self xInBoundsFromGraphX:_xMin];
+    double xMax = [self xInBoundsFromGraphX:_xMax];
+    double yMin = [self yInBoundsFromGraphY:_yMin];
+    double yMax = [self yInBoundsFromGraphY:_yMax];
+    
+    for (NSNumber *xTick in [self xTicks]) {
+        double x = [xTick doubleValue];
+        double xInBounds = [self xInBoundsFromGraphX:x];
+        CGContextMoveToPoint(context, xInBounds, yMin);
+        CGContextAddLineToPoint(context, xInBounds, yMax);
+    }
+    
+    for (NSNumber *yTick in [self yTicks]) {
+        double y = [yTick doubleValue];
+        double yInBounds = [self yInBoundsFromGraphY:y];
+        CGContextMoveToPoint(context, xMin, yInBounds);
+        CGContextAddLineToPoint(context, xMax, yInBounds);
+    }
+    
+    CGContextStrokePath(context);
+    UIGraphicsPopContext();
+}
+
+- (void)drawAxesInContext:(CGContextRef)context
+{
+    [self drawGridInContext:context];
+    [[UIColor blackColor] setStroke];
+    UIFont *font = [UIFont systemFontOfSize:10];
+    double tickPixels = 4;
+    double xPrecision = [self xPrecision];
+    double yPrecision = [self yPrecision];
+    NSNumberFormatter *xrounder = [[NSNumberFormatter alloc] init];
+    xrounder.maximumFractionDigits=xPrecision;
+    NSNumberFormatter *yrounder = [[NSNumberFormatter alloc] init];
+    yrounder.maximumFractionDigits=yPrecision;
+    
+    double xMin = [self xInBoundsFromGraphX:_xMin];
+    double xMax = [self xInBoundsFromGraphX:_xMax];
+    double yMin = [self yInBoundsFromGraphY:_yMin];
+    double yMax = [self yInBoundsFromGraphY:_yMax];
+    
+    UIGraphicsPushContext(context);
+    CGContextBeginPath(context);
+    
+    CGContextMoveToPoint(context, xMin, [self yInBoundsFromGraphY:0]);
+    CGContextAddLineToPoint(context, xMax, [self yInBoundsFromGraphY:0]);
+    CGContextMoveToPoint(context, [self xInBoundsFromGraphX:0], yMin);
+    CGContextAddLineToPoint(context, [self xInBoundsFromGraphX:0], yMax);
+    //want xincrement and yincrement to be like .00001, .0005, 5, 1000, or 50000
+    
+    double xinbounds = [self xInBoundsFromGraphX:0];
+    for (NSNumber *number in [self yTicks]) {//along y axis
+        double y=[number doubleValue];
+        double yinbounds = [self yInBoundsFromGraphY:y];
+        CGContextMoveToPoint(context, xinbounds-tickPixels, yinbounds);
+        CGContextAddLineToPoint(context, xinbounds+tickPixels, yinbounds);
+        NSString *tickTitle = [yrounder stringFromNumber:number];
+        CGSize sizeOfText = [tickTitle sizeWithFont:font];
+        CGPoint pointForTickTitle = CGPointMake(xinbounds-tickPixels-sizeOfText.width, yinbounds-sizeOfText.height/2);
+        double maximumX = self.bounds.size.width-sizeOfText.width;
+        if (pointForTickTitle.x<0) {
+            pointForTickTitle.x=0;
+        } else if (pointForTickTitle.x>maximumX) {
+            pointForTickTitle.x=maximumX;
+        }
+        [[yrounder stringFromNumber:number] drawAtPoint:pointForTickTitle withFont:font];
+    }
+    
+    double yinbounds = [self yInBoundsFromGraphY:0];
+    for (NSNumber *number in [self xTicks]) {
+        double x = [number doubleValue];
+        double xinbounds = [self xInBoundsFromGraphX:x];
+        CGContextMoveToPoint(context, xinbounds, yinbounds-tickPixels);
+        CGContextAddLineToPoint(context, xinbounds, yinbounds+tickPixels);
+        NSString *tickTitle = [xrounder stringFromNumber:number];
+        CGSize sizeOfText = [tickTitle sizeWithFont:font];
+        CGPoint pointForTickTitle = CGPointMake(xinbounds-sizeOfText.width/2, yinbounds+tickPixels);
+        double maximumY = self.bounds.size.height-sizeOfText.height;
+        if (pointForTickTitle.y<0) {
+            pointForTickTitle.y=0;
+        } else if (pointForTickTitle.y>maximumY) {
+            pointForTickTitle.y=maximumY;
+        }
+        [tickTitle drawAtPoint:pointForTickTitle withFont:font];
+    }
+    
+    CGContextStrokePath(context);
+    UIGraphicsPopContext();
+}
+
+
+
+// Only override drawRect: if you perform custom drawing.
+// An empty implementation adversely affects performance during animation.
+- (void)drawRect:(CGRect)rect
+{
+    [self recalcDrawingValues];
+    CGContextRef context = UIGraphicsGetCurrentContext();
+    [self drawAxesInContext:context];
+    // Drawing code
+}
+
+- (BOOL)changedOrientation {
+    double oldXStep = self.xStep;
+    [self recalcDrawingValues];
+    return oldXStep!=self.xStep;
+}
+
+
+@end

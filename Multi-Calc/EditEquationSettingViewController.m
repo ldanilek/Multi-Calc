@@ -52,9 +52,6 @@
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    if (self.changedEquation.type==EquationTypeImplicit) {
-        return 1;
-    }
     return 2;
 }
 

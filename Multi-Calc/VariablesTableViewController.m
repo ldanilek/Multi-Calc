@@ -58,7 +58,7 @@
         editVC.delegate = self;
         NSIndexPath *indexPath = [self.tableView indexPathForCell:sender];
         editVC.oldVariable=[[self variablesOrdered] objectAtIndex:indexPath.row];
-        editVC.oldValue=[[Variables valueForStoredVariable:[self.variableDictionary objectForKey:editVC.oldVariable]] display];
+        editVC.oldValue=[(id <NumberWrapper>)[Variables valueForStoredVariable:[self.variableDictionary objectForKey:editVC.oldVariable]] display];
     }
 }
 
@@ -107,12 +107,12 @@
         id value = [self.variableDictionary objectForKey:variable];
         NSString *valueText;
         if ([value isKindOfClass:[NSDictionary class]]) {
-            valueText = [[Variables valueForStoredVariable:value] display];
+            valueText = [(id <NumberWrapper>)[Variables valueForStoredVariable:value] display];
         } else {
             [Variables setStarterVariables];
             self.variableDictionary=[Variables variables];
             id value = [self.variableDictionary objectForKey:variable];
-            valueText=[[Variables valueForStoredVariable:value] display];
+            valueText=[(id <NumberWrapper>)[Variables valueForStoredVariable:value] display];
         }
         if (!valueText) {
             valueText=@"";

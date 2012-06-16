@@ -10,18 +10,14 @@
 #import <Foundation/Foundation.h>
 #import "MultiCalcProtocol.h"
 
+@protocol NumberWrapper <NSObject>
+
+@property (nonatomic, readonly) NSString *display;
+
+@end
+
 #define NIL_VALUE 12374218.75
 /*
-typedef enum {
-    BlankInput,
-    DivideByZero,
-    Overflow,
-    ComplexError,//squareroot of imaginary, trig function of imaginary
-    DomainError,
-    NoError,
-    InvalidInput,
-} ErrorType;
-*/
 typedef enum {
     NumberTypePlain,
     NumberTypeAngle,
@@ -29,8 +25,10 @@ typedef enum {
     NumberTypeVector,
     NumberTypeMatrix
 } NumberType;
+*/
+@interface NumberValue : NSObject <NumberWrapper>
 
-@interface NumberValue : NSObject
++ (NumberValue *)arithmeticMeanOfNumbers:(NumberValue *)numbersToAverage, ... NS_REQUIRES_NIL_TERMINATION;
 
 @property (nonatomic, strong) NSDecimalNumber *real;
 @property (nonatomic, strong) NSDecimalNumber *imaginary;
@@ -43,11 +41,13 @@ typedef enum {
 + (NumberValue *)value:(double)value;
 + (NumberValue *)error:(NSString *)error;
 + (NumberValue *)number:(NSDecimalNumber *)real;
+- (id)initWithRadius:(NSDecimalNumber *)radius angle:(NSDecimalNumber *)angle;
 
 - (BOOL)goodNumber;
 - (BOOL)goodAndNotBlank;
 
-@property (nonatomic,readonly) NSDecimalNumber *r;
+//for cis and re^thetai notation
+@property (nonatomic,readonly) NSDecimalNumber *radius;
 @property (nonatomic, readonly)NSDecimalNumber *theta;
 
 - (NumberValue *)multiplyBy:(NumberValue *)number;
@@ -72,13 +72,16 @@ typedef enum {
 
 - (NumberValue *)factorial;
 
-- (NSString *)display;
-
 - (NumberValue *)averageWithNumber:(NumberValue *)other;
+
+- (NumberValue *)principalRoot:(NSDecimalNumber *)root;
+- (NumberValue *)numberByRotatingAngle:(NSDecimalNumber *)angle;
 
 @end
 
-@interface NumberAngle : NSObject
+@interface NumberAngle : NSObject <NumberWrapper>
+
+- (void)moveToQuadrant:(int)quadrant;
 
 - (id)initWithNumberValue:(NumberValue *)value;
 - (id)initWithValue:(double)value;
@@ -88,7 +91,6 @@ typedef enum {
 @property (nonatomic) double value;
 - (NumberValue *)sine;
 - (NumberValue *)cosine;
-- (NSString *)display;
 
 + (NumberAngle *)value:(double)value;
 + (NumberAngle *)error:(NSString *)error;
@@ -104,7 +106,7 @@ typedef enum {
 
 @class NumberVector;
 
-@interface NumberCoordinate : NSObject
+@interface NumberCoordinate : NSObject <NumberWrapper>
 
 @property (nonatomic) int dimensions;
 @property (nonatomic, strong) NumberValue *x;
@@ -113,7 +115,6 @@ typedef enum {
 - (BOOL)good;
 - (BOOL)goodAndNotBlank;
 - (id)initWithX:(NumberValue *)x y:(NumberValue *)y z:(NumberValue *)z;
-- (NSString *)display;
 - (NumberVector *)vectorToPoint:(NumberCoordinate *)point;
 - (NumberValue *)distanceToPoint:(NumberCoordinate *)point;
 + (NumberCoordinate *)blankCoordinate;
@@ -123,14 +124,14 @@ typedef enum {
 
 @end
 
-@interface NumberPolarCoordinate : NSObject
+@interface NumberPolarCoordinate : NSObject <NumberWrapper>
 
 @property (nonatomic, strong) NumberValue *r;
 @property (nonatomic, strong) NumberAngle *theta;
 
 @end
 
-@interface NumberVector : NSObject//same storage as number coordinate
+@interface NumberVector : NSObject <NumberWrapper>//same storage as number coordinate
 
 @property (nonatomic) int dimensions;
 @property (nonatomic, strong) NumberValue *x;
@@ -138,7 +139,6 @@ typedef enum {
 @property (nonatomic, strong) NumberValue *z;
 - (id)initWithX:(NumberValue *)x y:(NumberValue *)y z:(NumberValue *)z;
 - (BOOL)good;
-- (NSString *)display;
 - (NumberAngle *)angleWithVector:(NumberVector *)vector;
 - (NumberVector *)sumWithVector:(NumberVector *)vector;
 - (NumberValue *)magnitude;

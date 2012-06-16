@@ -8,12 +8,16 @@
 
 #import <Foundation/Foundation.h>
 
-@class NumberValue;
+typedef double(^RootImplicit)(double x, double guess, int precision);
+typedef double(^RootOneVariable)(double guess, int precision);
 
-@protocol MathExpressionProtocol <NSObject>
+@class NumberValue;
+#import "NSString+FuntionAnalyzation.h"
+@protocol NumberWrapper;
+
+@protocol MathExpressionProtocol <NumberWrapper>
 
 @property (nonatomic, readonly) NSSet *factors;
-@property (nonatomic, readonly) NSString *display;
 - (id <MathExpressionProtocol>)reciprocal;
 - (id <MathExpressionProtocol>)copy;
 - (BOOL)isConstant;//varible not included
@@ -28,6 +32,13 @@
 - (NumberValue *)numberValue;
 - (BOOL)isPowerOf10;
 - (id <MathExpressionProtocol>)derivative;
+@property (readonly, nonatomic) Function2Inputs function;
+@property (readonly, nonatomic) RootImplicit root;//input guess
+@property (readonly, nonatomic) RootOneVariable xRoot;
+- (Function2Inputs)slopeWithXConstant;
+@property (readonly, nonatomic) Function2Inputs slope;
+- (id <MathExpressionProtocol>)derivativeWithXConstant;
+- (id <MathExpressionProtocol>)derivativeWithXConstant:(BOOL)xConstant;
 
 @end
 

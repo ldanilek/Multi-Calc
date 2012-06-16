@@ -7,6 +7,8 @@
 //
 
 #import "MonomialRootsBrain.h"
+#import "NSDecimalNumber+AdvancedMath.h"
+#import "NSArray+Convenience.h"
 
 @implementation MonomialRootsBrain
 
@@ -20,7 +22,7 @@
 
 - (void)loadInputs {
     self.constant = [[self.inputs objectAtIndex:0] analyzeExpression];
-    self.exponent = [[self.inputs objectAtIndex:1] analyzeExpression].value;
+    self.exponent = [[[self.inputs objectAtIndex:1] analyzeExpression].real intValue];
 }
 
 + (NumberValue *)r:(double)r cis:(double)theta {
@@ -41,17 +43,22 @@
         return;
     }
     //add programming stuff
-    double angleToProgress=(2*M_PI)/self.exponent;
-    NumberVector *vectorToConstantInArgandDiagram=[[NumberVector alloc] initWithX:[NumberValue value:self.constant.value] y:[NumberValue value:self.constant.imaginaryPart] z:[NumberValue value:0]];
-    double constantAngle=[vectorToConstantInArgandDiagram direction].value;
-    double constantRadius=[vectorToConstantInArgandDiagram magnitude].value;
-    double radius=pow(constantRadius, 1/self.exponent);
-    double seedAngle=constantAngle/self.exponent;
-    double angle=seedAngle;
-    for (int n=0; n<self.exponent; n++) {
-        self.roots=[self.roots arrayByAddingObject:[[self.class r:radius cis:angle] display]];
-        angle+=angleToProgress;
+    NSMutableArray *roots = [NSMutableArray array];
+    NSDecimalNumber *myExponent = [NSDecimalNumber decimalNumberWithMantissa:self.exponent exponent:0 isNegative:NO];
+    NumberValue *firstRoot = [self.constant principalRoot:myExponent];
+    NSLog(@"First root:%@", firstRoot);
+    [roots addObject:firstRoot];
+    NSDecimalNumber *angleChange = [[NSDecimalNumber twoPi] decimalNumberByDividingBy:myExponent];
+    //NSDecimalNumber *angle = [firstRoot theta];
+    NSLog(@"Rotate angle:%@", angleChange);
+    for (int n=1; n<self.exponent; n++) {
+        NumberValue *nextRoot = [firstRoot numberByRotatingAngle:angleChange];
+        NSLog(@"Next root:%@", nextRoot);
+        [roots addObject:nextRoot];
     }
+    self.roots = [roots replaceObjectsWith:^(NumberValue *root) {
+        return [root display];
+    }];
     
     self.outputs=[self.roots copy];
 }
@@ -60,16 +67,25 @@
 - (NSArray *)inputTitles
 {
     if (!_inputTitles){
-        _inputTitles = [NSArray arrayWithObjects:@"C", @"N", nil];
+        _inputTitles = [NSArray arrayWithObjects:@"C", @"n", nil];
     }
     return _inputTitles;
+}
+
+@synthesize outputs=_outputs;
+
+- (NSArray *)outputs {
+    if (!_outputs) {
+        _outputs = [NSArray arrayWithObject:@""];
+    }
+    return _outputs;
 }
 
 - (NSArray *)outputTitles
 {
     NSMutableArray *arrayOfRoot=[NSMutableArray arrayWithCapacity:self.outputs.count];
     for (int n=0; n<self.outputs.count; n++) {
-        [arrayOfRoot addObject:@"x ="];
+        [arrayOfRoot addObject:@"x"];
     }
     _outputTitles=[arrayOfRoot copy];
     return _outputTitles;
@@ -93,7 +109,7 @@
 - (NSString *)formula
 {
     if (!_formula){
-        _formula = @"x^N=C, solve for x. Constant can be any real, imaginary, or complex number.";
+        _formula = @"x^n=C, solves for x. Constant can be any real, imaginary, or complex number.";
     }
     return _formula;
 }

@@ -169,12 +169,12 @@ static long long factorial(long long toFactorial) {
         return value;
     }
     if (![toCutDown equals:self]) {
-        return [[@"@%!" stringByAppendingString:toCutDown] analyzeExpression];
+        return [[NEGATIVE stringByAppendingString:toCutDown] analyzeExpression];
     }
     BOOL noOperations=(![self containsString:@"+"] && ([self occurancesOfString:@"-"]==[self occurancesOfString:@"e-"]) && ![self containsString:@"*"] && ![self containsString:@"/"] && ![self containsString:@"^"] && ![self containsString:@"²"] && ![self containsString:@")"] && ![self containsString:@"("] && ![self containsString:DEGREE]);
     if (self.length>2) {
         NSString *first3Letters = [self substringToIndex:3];
-        if ([first3Letters isEqual:@"@%!"] && noOperations) {
+        if ([first3Letters isEqual:NEGATIVE] && noOperations) {
             NSString *positive = [self substringFromIndex:3];
             if ([positive isEqualToString:@""]) return [NumberValue value:-1];
             if ([positive hasSuffix:@"i"]) {
@@ -238,14 +238,23 @@ static long long factorial(long long toFactorial) {
         [analyzedData setObject:simplified forKey:ANALYZESIMPLIFIED];
         NSLog(@"Simplified:%@", simplified);
         
-        Expression *derivative;
+        id <MathExpressionProtocol> derivative;
         if (![answer.error isEqualToString:@"Inconstant Expression"]) {
-            derivative=[expression copy];
+            derivative=[NSDecimalNumber zero];
         } else {
             derivative = [expression derivative];
         }
         [analyzedData setObject:derivative forKey:ANALYZEDERIVATIVE];
         NSLog(@"Derivative:%@", derivative);
+        
+        Function2Inputs function = [expression function];
+        [analyzedData setObject:function forKey:ANALYZEFUNCTION];
+        
+        //Function2Inputs slope = [expression slope];
+        //[analyzedData setObject:slope forKey:ANALYZESLOPE];
+        
+        RootImplicit roots = [expression root];
+        [analyzedData setObject:roots forKey:ANALYZEROOTS];
     }];
     [dispatchQueue addOperation:simplify];
     
@@ -415,6 +424,8 @@ static long long factorial(long long toFactorial) {
 + (NSString *)displayOfDouble:(double)doubleNumber {
     if (doubleNumber==-1*0) {//get rid of -0?
         doubleNumber=0;
+    } else if (doubleNumber==NIL_VALUE) {
+        return @"Invalid";
     }
     NSString *display = [NSString stringRepresentationOfDouble:doubleNumber];
     NSString *rounded = [display roundDecimalPlaces:[Setting valueForSettingTitle:@"Decimal Place Value"]];

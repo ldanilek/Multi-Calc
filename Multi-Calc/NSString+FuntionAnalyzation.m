@@ -13,7 +13,7 @@
 //fornil value
 
 typedef double(^ImplicitFunctionDifference)(double x, double y);
-typedef double(^Function2Inputs)(double x, double y);
+
 
 @implementation NSString (FuntionAnalyzation)
 
@@ -46,7 +46,7 @@ typedef double(^Function2Inputs)(double x, double y);
 #define PLUS_IN_PARENTHESIS @"&"
 #define MINUS_IN_PARENTHESIS @"_"
 #define TIMES_IN_PARENTHESIS @"#"
-#define DIVIDE_IN_PARENTHESIS @"%"
+#define DIVIDE_IN_PARENTHESIS @"∆"
 #define POWER_IN_PARENTHESIS @"$"
 
 
