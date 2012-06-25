@@ -53,6 +53,9 @@
 }
 
 - (void)moveTranslation:(CGPoint)translation {
+    if (CGPointEqualToPoint(translation, CGPointZero)) {
+        NSLog(@"Not Moving");
+    }
     self.graphOrigin=CGPointMake(self.graphOrigin.x+translation.x, self.graphOrigin.y+translation.y);
 }
 
@@ -87,7 +90,7 @@
     if (scale==0) {
         scale=1;
     }
-    if (scale!=_xScale) {
+    if (scale!=_yScale) {
         [self scaleYAroundPointToScale:scale];
         _yScale=scale;
         [self recalcDrawingValues];

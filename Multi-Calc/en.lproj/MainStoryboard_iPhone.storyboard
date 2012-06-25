@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="2.0" toolsVersion="2182" systemVersion="11E53" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" initialViewController="2">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="2.0" toolsVersion="2541" systemVersion="11E53" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" initialViewController="2">
     <dependencies>
-        <deployment defaultVersion="1296" identifier="iOS"/>
-        <development version="4300" defaultVersion="4200" identifier="xcode"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="1181"/>
+        <development version="4300" identifier="xcode"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="1875"/>
     </dependencies>
     <scenes>
         <!--Calculator Menu-->
         <scene sceneID="5">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="4" sceneMemberID="firstResponder"/>
                 <viewController id="2" customClass="CalculatorMenu" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="3">
                         <rect key="frame" x="0.0" y="20" width="320" height="460"/>
@@ -166,13 +164,13 @@
                         <outlet property="variablesButton" destination="1z7-H2-UGN" id="948-MV-lml"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="4" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-818" y="-160"/>
         </scene>
         <!--Scientific Calc Controller-->
         <scene sceneID="YB7-HQ-Btg">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="gBH-09-HWn" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="ptG-Ph-Kcb" customClass="ScientificCalcController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Zw2-0l-Ua7">
                         <rect key="frame" x="0.0" y="20" width="320" height="460"/>
@@ -644,19 +642,19 @@
                                 <rect key="frame" x="7" y="13" width="307" height="77"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <subviews>
-                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="Answer Label" textAlignment="right" lineBreakMode="tailTruncation" minimumFontSize="10" id="omg-cZ-m2O">
+                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" lineBreakMode="tailTruncation" minimumFontSize="10" text="Answer Label" textAlignment="right" autoshrinkMode="minimumFontSize" id="omg-cZ-m2O">
                                         <rect key="frame" x="73" y="37" width="225" height="44"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <fontDescription key="fontDescription" name="Didot" family="Didot" pointSize="38"/>
-                                        <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                         <nil key="highlightedColor"/>
+                                        <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                        <fontDescription key="fontDescription" name="Didot" family="Didot" pointSize="38"/>
                                     </label>
-                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="Expression Label" lineBreakMode="tailTruncation" minimumFontSize="10" id="K4X-LV-bo5">
+                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" lineBreakMode="tailTruncation" minimumFontSize="10" text="Expression Label" autoshrinkMode="minimumFontSize" id="K4X-LV-bo5">
                                         <rect key="frame" x="5" y="0.0" width="282" height="44"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <fontDescription key="fontDescription" name="Didot-Bold" family="Didot" pointSize="43"/>
-                                        <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                         <nil key="highlightedColor"/>
+                                        <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                        <fontDescription key="fontDescription" name="Didot-Bold" family="Didot" pointSize="43"/>
                                     </label>
                                 </subviews>
                                 <color key="backgroundColor" red="0.0" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
@@ -679,6 +677,7 @@
                         <segue destination="BZl-vR-tZe" kind="modal" identifier="Settings" id="T1f-10-Oz9"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="gBH-09-HWn" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tapGestureRecognizer id="Plh-P8-gqW">
                     <connections>
                         <action selector="longTapOnExpression:" destination="ptG-Ph-Kcb" id="ZwH-Bx-8CJ"/>
@@ -691,7 +690,6 @@
         <!--Basic View Controller-->
         <scene sceneID="1na-Bn-kY6">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="Q5r-yd-aja" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="PIW-wa-CZC" customClass="BasicViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="fgm-GQ-dhq">
                         <rect key="frame" x="0.0" y="20" width="320" height="460"/>
@@ -998,12 +996,12 @@
                                     <action selector="digitPressed:" destination="PIW-wa-CZC" eventType="touchUpInside" id="l7j-nG-YD0"/>
                                 </connections>
                             </button>
-                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="0" textAlignment="right" lineBreakMode="tailTruncation" minimumFontSize="10" id="Y4l-6q-9EN">
+                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" lineBreakMode="tailTruncation" minimumFontSize="10" text="0" textAlignment="right" autoshrinkMode="minimumFontSize" id="Y4l-6q-9EN">
                                 <rect key="frame" x="51" y="-2" width="249" height="84"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="72"/>
-                                <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                 <nil key="highlightedColor"/>
+                                <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="72"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="LOV-pv-l2T">
                                 <rect key="frame" x="10" y="6" width="40" height="30"/>
@@ -1033,13 +1031,13 @@
                         <segue destination="BZl-vR-tZe" kind="modal" identifier="Settings" id="agX-Xm-NjQ"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Q5r-yd-aja" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-276" y="121"/>
         </scene>
         <!--Variables Table View Controller - Variables-->
         <scene sceneID="n6K-eK-7Oi">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="pfF-9c-AJs" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tableViewController id="hbE-Nb-4Jv" customClass="VariablesTableViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="nC4-Lx-j3a">
                         <rect key="frame" x="0.0" y="64" width="320" height="372"/>
@@ -1085,13 +1083,13 @@
                         <segue destination="BZl-vR-tZe" kind="modal" identifier="Settings" id="t3y-r0-blU"/>
                     </connections>
                 </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="pfF-9c-AJs" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="252" y="749"/>
         </scene>
         <!--Graph View Controller - Graph-->
         <scene sceneID="I9s-vw-1Bn">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="Yh8-RN-6nK" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="yuE-vC-AEU" customClass="GraphViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="TdH-Or-ivb">
                         <rect key="frame" x="0.0" y="20" width="320" height="411"/>
@@ -1140,13 +1138,13 @@
                         <segue destination="BZl-vR-tZe" kind="modal" identifier="Settings" id="1in-xi-t3Z"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Yh8-RN-6nK" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="262" y="-1014"/>
         </scene>
         <!--Tab Bar Controller-->
         <scene sceneID="cjK-eY-PlT">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="szj-QN-9uf" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tabBarController definesPresentationContext="YES" id="IYg-et-sY2" sceneMemberID="viewController">
                     <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
                     <nil key="simulatedBottomBarMetrics"/>
@@ -1162,13 +1160,13 @@
                         <segue destination="Xwj-S4-Ube" kind="relationship" relationship="viewControllers" id="DJY-R6-M3Y"/>
                     </connections>
                 </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="szj-QN-9uf" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-278" y="-1281"/>
         </scene>
         <!--Settings Table View Controller - Settings-->
         <scene sceneID="Hjf-Em-66B">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="mqy-wT-pNl" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tableViewController id="VRY-uY-KSX" customClass="SettingsTableViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="static" style="grouped" separatorStyle="singleLineEtched" rowHeight="44" sectionHeaderHeight="10" sectionFooterHeight="10" id="1gF-Ge-2vv">
                         <rect key="frame" x="0.0" y="20" width="320" height="460"/>
@@ -1185,12 +1183,12 @@
                                             <rect key="frame" x="10" y="1" width="280" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="System" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="MTq-2r-GSy">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="System" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="MTq-2r-GSy">
                                                     <rect key="frame" x="10" y="0.0" width="260" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                                     <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                 </label>
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -1206,12 +1204,12 @@
                                             <rect key="frame" x="10" y="0.0" width="280" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Life" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="xnd-dm-40D">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Life" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="xnd-dm-40D">
                                                     <rect key="frame" x="10" y="0.0" width="260" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                                     <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                 </label>
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -1224,12 +1222,12 @@
                                             <rect key="frame" x="10" y="0.0" width="280" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Units" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="7JS-4I-few">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Units" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="7JS-4I-few">
                                                     <rect key="frame" x="10" y="0.0" width="260" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                                     <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                 </label>
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -1246,12 +1244,12 @@
                                             <rect key="frame" x="10" y="1" width="280" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Graph" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="v8V-C3-FDs">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Graph" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="v8V-C3-FDs">
                                                     <rect key="frame" x="10" y="0.0" width="260" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                                     <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                 </label>
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -1264,12 +1262,12 @@
                                             <rect key="frame" x="10" y="0.0" width="280" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Table" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="8Qa-pK-Z9F">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Table" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="8Qa-pK-Z9F">
                                                     <rect key="frame" x="10" y="0.0" width="260" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                                     <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                 </label>
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -1282,12 +1280,12 @@
                                             <rect key="frame" x="10" y="0.0" width="280" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Calculator" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="7Cd-JI-mbP">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Calculator" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="7Cd-JI-mbP">
                                                     <rect key="frame" x="10" y="0.0" width="260" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                                     <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                 </label>
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -1319,13 +1317,13 @@
                     </navigationItem>
                     <simulatedToolbarMetrics key="simulatedBottomBarMetrics" barStyle="blackTranslucent"/>
                 </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="mqy-wT-pNl" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="3758" y="-367"/>
         </scene>
         <!--Settings Edit Table - Setting Group-->
         <scene sceneID="81p-sw-cAw">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="KKf-H6-ai9" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tableViewController hidesBottomBarWhenPushed="YES" id="Izm-z9-p1t" customClass="SettingsEditTable" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="grouped" separatorStyle="singleLineEtched" rowHeight="44" sectionHeaderHeight="10" sectionFooterHeight="10" id="HdA-Ub-een">
                         <rect key="frame" x="0.0" y="20" width="320" height="460"/>
@@ -1354,31 +1352,31 @@
                         <barButtonItem key="rightBarButtonItem" systemItem="done" id="DwT-Dw-KAP"/>
                     </navigationItem>
                 </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="KKf-H6-ai9" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="4660" y="-367"/>
         </scene>
         <!--Edit Value Setting View-->
         <scene sceneID="xoH-Ja-AGV">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="Qrb-5k-SUM" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="Kby-f8-K6k" customClass="EditValueSettingView" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="7VA-aN-1WI">
                         <rect key="frame" x="0.0" y="20" width="320" height="460"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
-                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="Editing Value Title" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="10" id="4Tg-7t-YcK">
+                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="10" text="Editing Value Title" autoshrinkMode="minimumFontSize" id="4Tg-7t-YcK">
                                 <rect key="frame" x="91" y="179" width="138" height="21"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                 <nil key="highlightedColor"/>
+                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                             </label>
                             <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="bezel" clearsOnBeginEditing="YES" minimumFontSize="17" clearButtonMode="always" id="bag-aS-DfE">
                                 <rect key="frame" x="20" y="208" width="280" height="31"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits" keyboardType="numbersAndPunctuation" returnKeyType="done"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <connections>
                                     <outlet property="delegate" destination="Kby-f8-K6k" id="4vI-Fq-aDc"/>
                                 </connections>
@@ -1391,13 +1389,13 @@
                         <outlet property="label" destination="4Tg-7t-YcK" id="ILW-Ax-oK1"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Qrb-5k-SUM" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="5027" y="-367"/>
         </scene>
         <!--Math Table View Controller - Math Reference-->
         <scene sceneID="ovd-Vv-9tY">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="xA7-dZ-gqJ" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tableViewController hidesBottomBarWhenPushed="YES" id="Ua6-qK-oLG" customClass="MathTableViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="static" style="grouped" separatorStyle="singleLineEtched" rowHeight="44" sectionHeaderHeight="10" sectionFooterHeight="10" id="FRd-6p-kYK">
                         <rect key="frame" x="0.0" y="20" width="320" height="460"/>
@@ -1413,12 +1411,12 @@
                                             <rect key="frame" x="10" y="1" width="280" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Functions" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="ams-BA-3KS">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Functions" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="ams-BA-3KS">
                                                     <rect key="frame" x="10" y="0.0" width="260" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                                     <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                 </label>
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -1431,12 +1429,12 @@
                                             <rect key="frame" x="10" y="0.0" width="280" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Systems" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="F3r-rS-uR1">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Systems" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="F3r-rS-uR1">
                                                     <rect key="frame" x="10" y="0.0" width="260" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                                     <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                 </label>
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -1449,12 +1447,12 @@
                                             <rect key="frame" x="10" y="0.0" width="280" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Matrices" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="E8B-sv-v5J">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Matrices" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="E8B-sv-v5J">
                                                     <rect key="frame" x="10" y="0.0" width="260" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                                     <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                 </label>
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -1471,12 +1469,12 @@
                                             <rect key="frame" x="10" y="1" width="280" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Vectors" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="e1j-nB-M4l">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Vectors" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="e1j-nB-M4l">
                                                     <rect key="frame" x="10" y="0.0" width="260" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                                     <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                 </label>
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -1489,12 +1487,12 @@
                                             <rect key="frame" x="10" y="0.0" width="280" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Proofs" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="2q5-8y-S7s">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Proofs" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="2q5-8y-S7s">
                                                     <rect key="frame" x="10" y="0.0" width="260" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                                     <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                 </label>
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -1507,12 +1505,12 @@
                                             <rect key="frame" x="10" y="0.0" width="280" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Relationships" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="tA2-MG-dc1">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Relationships" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="tA2-MG-dc1">
                                                     <rect key="frame" x="10" y="0.0" width="260" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                                     <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                 </label>
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -1525,12 +1523,12 @@
                                             <rect key="frame" x="10" y="0.0" width="280" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Area" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="Xvg-TZ-QWh">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Area" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="Xvg-TZ-QWh">
                                                     <rect key="frame" x="10" y="0.0" width="260" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                                     <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                 </label>
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -1547,12 +1545,12 @@
                                             <rect key="frame" x="10" y="1" width="280" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Ratios" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="cdq-z7-rwK">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Ratios" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="cdq-z7-rwK">
                                                     <rect key="frame" x="10" y="0.0" width="260" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                                     <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                 </label>
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -1565,12 +1563,12 @@
                                             <rect key="frame" x="10" y="0.0" width="280" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Identities" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="ZOd-RN-DMK">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Identities" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="ZOd-RN-DMK">
                                                     <rect key="frame" x="10" y="0.0" width="260" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                                     <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                 </label>
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -1583,12 +1581,12 @@
                                             <rect key="frame" x="10" y="0.0" width="280" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Formulas" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="k6R-iU-VNW">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Formulas" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="k6R-iU-VNW">
                                                     <rect key="frame" x="10" y="0.0" width="260" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                                     <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                 </label>
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -1604,13 +1602,13 @@
                     </tableView>
                     <navigationItem key="navigationItem" title="Math Reference" id="qve-co-elH"/>
                 </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="xA7-dZ-gqJ" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="4296" y="-725"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="2dO-CD-NWh">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="Kpi-bU-ACu" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <navigationController definesPresentationContext="YES" toolbarHidden="NO" id="BZl-vR-tZe" sceneMemberID="viewController">
                     <navigationItem key="navigationItem" id="x7X-Ft-Ifa"/>
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" barStyle="blackTranslucent" prompted="NO"/>
@@ -1627,13 +1625,13 @@
                         <segue destination="VRY-uY-KSX" kind="relationship" relationship="rootViewController" id="NAK-0Z-Vp4"/>
                     </connections>
                 </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Kpi-bU-ACu" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="3374" y="-367"/>
         </scene>
         <!--Program List - Program-->
         <scene sceneID="Jjg-n8-nw5">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="XtL-hz-4wv" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tableViewController id="bfu-vX-yL9" customClass="ProgramList" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="zX3-hV-2Ha">
                         <rect key="frame" x="0.0" y="64" width="320" height="416"/>
@@ -1663,13 +1661,13 @@
                         <segue destination="GCj-nN-mEb" kind="push" identifier="Program" id="Pn5-wI-R4V"/>
                     </connections>
                 </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="XtL-hz-4wv" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="497" y="160"/>
         </scene>
         <!--Program View Controller-->
         <scene sceneID="9jf-5U-6cu">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="drp-rB-pv3" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="GCj-nN-mEb" customClass="ProgramViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="t2g-hj-9O9">
                         <rect key="frame" x="0.0" y="64" width="320" height="416"/>
@@ -1732,6 +1730,7 @@
                         <outlet property="viewToScroll" destination="X9R-gG-0Oo" id="dgu-Dk-ALB"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="drp-rB-pv3" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tapGestureRecognizer id="NFk-EB-26r">
                     <connections>
                         <action selector="saveToAns:" destination="GCj-nN-mEb" id="LqM-tG-KmL"/>
@@ -1744,7 +1743,6 @@
         <!--Program Quik Calc-->
         <scene sceneID="w7C-iK-fXe">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="fiG-Hn-xu4" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="1lj-cK-cwl" customClass="ProgramQuikCalc" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="tK5-Cd-bzD">
                         <rect key="frame" x="0.0" y="20" width="320" height="460"/>
@@ -1789,12 +1787,12 @@
                                 <rect key="frame" x="13" y="96" width="295" height="70"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
                                 <subviews>
-                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="0" textAlignment="right" lineBreakMode="tailTruncation" minimumFontSize="10" id="1C2-K4-Dxa">
+                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" lineBreakMode="tailTruncation" minimumFontSize="10" text="0" textAlignment="right" autoshrinkMode="minimumFontSize" id="1C2-K4-Dxa">
                                         <rect key="frame" x="7" y="4" width="280" height="56"/>
                                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="70"/>
-                                        <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                         <color key="highlightedColor" red="0.57939191990000005" green="0.63840362149999996" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                        <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="70"/>
                                     </label>
                                 </subviews>
                                 <color key="backgroundColor" white="1" alpha="0.0" colorSpace="custom" customColorSpace="calibratedWhite"/>
@@ -1802,8 +1800,8 @@
                             <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" minimumFontSize="17" id="QWR-ch-Mr5">
                                 <rect key="frame" x="20" y="55" width="280" height="31"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <connections>
                                     <outlet property="delegate" destination="1lj-cK-cwl" id="pyj-Rb-UL7"/>
                                 </connections>
@@ -1821,13 +1819,13 @@
                         <outlet property="tapSensitiveView" destination="r5f-Q3-vTp" id="4t7-NU-mF9"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fiG-Hn-xu4" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1442" y="65"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="tsD-nC-x9Q">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="nd7-da-aEH" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <navigationController definesPresentationContext="YES" id="Rma-wi-rPN" sceneMemberID="viewController">
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" barStyle="blackOpaque" prompted="NO"/>
                     <navigationBar key="navigationBar" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" barStyle="blackOpaque" id="t1r-eZ-Jlr">
@@ -1838,13 +1836,13 @@
                         <segue destination="bfu-vX-yL9" kind="relationship" relationship="rootViewController" id="woG-dC-Swd"/>
                     </connections>
                 </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="nd7-da-aEH" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="128" y="160"/>
         </scene>
         <!--Edit Variables Controller-->
         <scene sceneID="jQO-Tm-IPE">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="Uf3-aw-hVO" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="p0w-2d-cYN" customClass="EditVariablesController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="omg-Tk-fha">
                         <rect key="frame" x="0.0" y="20" width="320" height="460"/>
@@ -1867,25 +1865,25 @@
                                     </barButtonItem>
                                 </items>
                             </toolbar>
-                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="Variable:" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="10" id="hAW-1x-bFB">
+                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="10" text="Variable:" autoshrinkMode="minimumFontSize" id="hAW-1x-bFB">
                                 <rect key="frame" x="20" y="169" width="68" height="21"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                 <nil key="highlightedColor"/>
+                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
                             </label>
-                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="Value:" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="10" id="KXZ-ll-PEd">
+                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="10" text="Value:" autoshrinkMode="minimumFontSize" id="KXZ-ll-PEd">
                                 <rect key="frame" x="39" y="201" width="49" height="21"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                 <nil key="highlightedColor"/>
+                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
                             </label>
                             <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Name" minimumFontSize="17" clearButtonMode="always" id="ujX-DX-wHx">
                                 <rect key="frame" x="96" y="164" width="204" height="31"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMinY="YES"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <connections>
                                     <outlet property="delegate" destination="p0w-2d-cYN" id="2Tq-S0-0M1"/>
                                 </connections>
@@ -1893,8 +1891,8 @@
                             <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Value" clearsOnBeginEditing="YES" minimumFontSize="17" clearButtonMode="always" id="kvb-1t-7iO">
                                 <rect key="frame" x="96" y="198" width="204" height="31"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMinY="YES"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <connections>
                                     <outlet property="delegate" destination="p0w-2d-cYN" id="XzU-CR-xr9"/>
                                 </connections>
@@ -1907,13 +1905,13 @@
                         <outlet property="variableValue" destination="kvb-1t-7iO" id="MNF-Zh-ouD"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Uf3-aw-hVO" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="888" y="631"/>
         </scene>
         <!--Constants Table View Controller - Constants-->
         <scene sceneID="bpg-nE-PlL">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="XFf-CB-a3b" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tableViewController id="Qgw-gh-fhl" customClass="ConstantsTableViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="tqz-Ce-eSt">
                         <rect key="frame" x="0.0" y="64" width="320" height="372"/>
@@ -1940,13 +1938,13 @@
                     </tableView>
                     <navigationItem key="navigationItem" title="Constants" id="sGq-An-OWl"/>
                 </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="XFf-CB-a3b" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="888" y="1209"/>
         </scene>
         <!--Constants Table View Controller - Secrets-->
         <scene sceneID="USX-Nc-BW6">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="ggl-9e-YtR" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tableViewController id="4PS-P2-uxa" customClass="ConstantsTableViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="oJz-9B-5Oz">
                         <rect key="frame" x="0.0" y="64" width="320" height="372"/>
@@ -1970,13 +1968,13 @@
                     </tableView>
                     <navigationItem key="navigationItem" title="Secrets" id="IHB-JZ-GAh"/>
                 </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="ggl-9e-YtR" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1341" y="1209"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="XpH-D3-7x4">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="nNh-8C-C4O" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <navigationController definesPresentationContext="YES" toolbarHidden="NO" id="jgO-KR-UFJ" sceneMemberID="viewController">
                     <toolbarItems/>
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" barStyle="blackOpaque" prompted="NO"/>
@@ -1993,19 +1991,19 @@
                         <segue destination="hbE-Nb-4Jv" kind="relationship" relationship="rootViewController" id="Y3z-90-ZSi"/>
                     </connections>
                 </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="nNh-8C-C4O" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-276" y="749"/>
         </scene>
         <!--Calculator View Controller - Expression-->
         <scene sceneID="epI-sl-3bd">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="iQA-vS-Hys" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="uft-zT-DbG" customClass="CalculatorViewController" sceneMemberID="viewController">
                     <view key="view" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="fS5-Gv-f4y">
                         <rect key="frame" x="0.0" y="20" width="320" height="411"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="cf7-Sr-t35">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="cf7-Sr-t35" customClass="CalculatorButton">
                                 <rect key="frame" x="283" y="235" width="30" height="58"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="42"/>
@@ -2020,7 +2018,7 @@
                                     <action selector="operationPressed:" destination="uft-zT-DbG" eventType="touchUpInside" id="NiP-lh-28B"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="zQm-2k-IMH">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="zQm-2k-IMH" customClass="CalculatorButton">
                                 <rect key="frame" x="249" y="235" width="30" height="58"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="42"/>
@@ -2035,7 +2033,7 @@
                                     <action selector="operationPressed:" destination="uft-zT-DbG" eventType="touchUpInside" id="5Ve-eU-utT"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="Y3X-Kx-uVw">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="Y3X-Kx-uVw" customClass="CalculatorButton">
                                 <rect key="frame" x="7" y="356" width="42" height="35"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <accessibility key="accessibilityConfiguration" label="sqrt"/>
@@ -2051,7 +2049,7 @@
                                     <action selector="operationPressed:" destination="uft-zT-DbG" eventType="touchUpInside" id="FJL-ZV-4ho"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" id="YIN-uw-suI">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" id="YIN-uw-suI" customClass="CalculatorButton">
                                 <rect key="frame" x="6" y="205" width="42" height="88"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <accessibility key="accessibilityConfiguration" label="sqrt"/>
@@ -2067,11 +2065,11 @@
                                     <action selector="operationPressed:" destination="uft-zT-DbG" eventType="touchUpInside" id="aVM-ws-3sm"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="tBx-za-btE">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="tBx-za-btE" customClass="CalculatorButton">
                                 <rect key="frame" x="249" y="346" width="64" height="45"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <accessibility key="accessibilityConfiguration" label="sqrt"/>
-                                <fontDescription key="fontDescription" name="Courier-Bold" family="Courier" pointSize="106"/>
+                                <fontDescription key="fontDescription" name="Courier-Bold" family="Courier" pointSize="104"/>
                                 <state key="normal" title="=">
                                     <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
@@ -2083,7 +2081,7 @@
                                     <action selector="operationPressed:" destination="uft-zT-DbG" eventType="touchUpInside" id="aUy-sV-JQ7"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" id="AWL-xM-Jqk">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" id="AWL-xM-Jqk" customClass="CalculatorButton">
                                 <rect key="frame" x="6" y="301" width="42" height="47"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <accessibility key="accessibilityConfiguration" label="sqrt"/>
@@ -2099,7 +2097,7 @@
                                     <action selector="operationPressed:" destination="uft-zT-DbG" eventType="touchUpInside" id="UKL-Gq-LDv"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="7BS-oE-Yt5">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="7BS-oE-Yt5" customClass="CalculatorButton">
                                 <rect key="frame" x="248" y="301" width="31" height="40"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="MarkerFelt-Thin" family="Marker Felt" pointSize="19"/>
@@ -2114,7 +2112,7 @@
                                     <action selector="digitPressed:" destination="uft-zT-DbG" eventType="touchUpInside" id="2ag-lL-qbz"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="faw-b6-SKi">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="faw-b6-SKi" customClass="CalculatorButton">
                                 <rect key="frame" x="282" y="301" width="31" height="40"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="Georgia" family="Georgia" pointSize="43"/>
@@ -2136,7 +2134,7 @@
                                     <outlet property="delegate" destination="uft-zT-DbG" id="3kt-mw-QIb"/>
                                 </connections>
                             </scrollView>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="odq-Gc-Gbb">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="odq-Gc-Gbb" customClass="CalculatorButton">
                                 <rect key="frame" x="249" y="206" width="31" height="26"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="25"/>
@@ -2151,7 +2149,7 @@
                                     <action selector="modePressed:" destination="uft-zT-DbG" eventType="touchUpInside" id="FDT-nn-jxy"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="MQC-UR-Yci">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="MQC-UR-Yci" customClass="CalculatorButton">
                                 <rect key="frame" x="282" y="206" width="31" height="26"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="25"/>
@@ -2188,8 +2186,8 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                 <gestureRecognizers/>
-                                <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                 <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                 <connections>
                                     <outlet property="delegate" destination="uft-zT-DbG" id="3Gv-yH-foP"/>
                                     <outletCollection property="gestureRecognizers" destination="ySf-NA-QEd" appends="YES" id="WoZ-oc-eCU"/>
@@ -2217,6 +2215,7 @@
                         <segue destination="BZl-vR-tZe" kind="modal" identifier="Settings" id="dKO-hV-BEj"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="iQA-vS-Hys" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tapGestureRecognizer id="ySf-NA-QEd">
                     <connections>
                         <action selector="longTapOnExpression:" destination="uft-zT-DbG" id="jzF-ML-vK2"/>
@@ -2229,7 +2228,6 @@
         <!--Edit Equation Setting View Controller-->
         <scene sceneID="VSD-yC-512">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="3d9-f8-pue" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="o80-fK-W1H" customClass="EditEquationSettingViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="ack-Th-Aqj">
                         <rect key="frame" x="0.0" y="20" width="320" height="460"/>
@@ -2263,12 +2261,12 @@
                                             <rect key="frame" x="10" y="1" width="280" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Graph" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="QJR-Ua-f8i">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Graph" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="QJR-Ua-f8i">
                                                     <rect key="frame" x="10" y="0.0" width="260" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                                     <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                 </label>
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -2281,12 +2279,12 @@
                                             <rect key="frame" x="10" y="0.0" width="280" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Table" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="m2a-wF-xlT">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Table" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="m2a-wF-xlT">
                                                     <rect key="frame" x="10" y="0.0" width="260" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                                     <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                 </label>
                                             </subviews>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -2323,13 +2321,13 @@
                         <outlet property="colorPicker" destination="TJj-Qv-jFt" id="lix-ZE-ngw"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="3d9-f8-pue" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1180" y="-1933"/>
         </scene>
         <!--Equations Table View Controller - Equations-->
         <scene sceneID="xgt-X0-JNs">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="UkE-Xp-iTJ" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tableViewController id="sZe-G7-tdl" customClass="EquationsTableViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" directionalLockEnabled="YES" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="lCP-cS-ZDu">
                         <rect key="frame" x="0.0" y="64" width="320" height="367"/>
@@ -2344,19 +2342,19 @@
                                     <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                     <subviews>
-                                        <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Title" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="QBI-QH-xf7">
+                                        <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Title" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="QBI-QH-xf7">
                                             <rect key="frame" x="10" y="2" width="38" height="22"/>
                                             <autoresizingMask key="autoresizingMask"/>
-                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
-                                            <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                             <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                            <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
                                         </label>
-                                        <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Detail" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="Id7-gq-GHV">
+                                        <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Detail" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="Id7-gq-GHV">
                                             <rect key="frame" x="10" y="24" width="36" height="18"/>
                                             <autoresizingMask key="autoresizingMask"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                            <color key="textColor" red="0.50196078431372548" green="0.50196078431372548" blue="0.50196078431372548" alpha="1" colorSpace="calibratedRGB"/>
                                             <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                            <color key="textColor" red="0.50196078431372548" green="0.50196078431372548" blue="0.50196078431372548" alpha="1" colorSpace="calibratedRGB"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                         </label>
                                     </subviews>
                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -2388,13 +2386,13 @@
                         <segue destination="BZl-vR-tZe" kind="modal" identifier="Settings" id="hrX-fq-wbL"/>
                     </connections>
                 </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="UkE-Xp-iTJ" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="643" y="-1570"/>
         </scene>
         <!--Navigation Controller - Equations-->
         <scene sceneID="1ro-HE-tZ0">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="iDK-B9-ZFp" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <navigationController definesPresentationContext="YES" id="6GD-ZL-2xM" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Equations" id="f08-C8-KPE"/>
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" barStyle="blackOpaque" prompted="NO"/>
@@ -2406,13 +2404,13 @@
                         <segue destination="sZe-G7-tdl" kind="relationship" relationship="rootViewController" id="QK6-Cs-CdQ"/>
                     </connections>
                 </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="iDK-B9-ZFp" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="262" y="-1570"/>
         </scene>
         <!--Equation Edit View Controller - Edit Equation-->
         <scene sceneID="os7-EV-uU5">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="F1p-tU-N6T" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="Wcq-SA-IF5" customClass="EquationEditViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="CeR-FS-uh7">
                         <rect key="frame" x="0.0" y="64" width="320" height="367"/>
@@ -2426,8 +2424,8 @@
                                 <rect key="frame" x="20" y="80" width="280" height="73"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
                             </textView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="LBB-Qz-9Ol">
                                 <rect key="frame" x="20" y="289" width="41" height="58"/>
@@ -2574,13 +2572,13 @@
                         <outlet property="variableButton" destination="c9l-7K-pNm" id="Zfd-1v-tpK"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="F1p-tU-N6T" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1185" y="-1347"/>
         </scene>
         <!--Table View Controller - Table-->
         <scene sceneID="k9A-jq-u4D">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="TTm-Qq-SEY" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="Xwj-S4-Ube" customClass="TableViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="GXD-Ur-pWE">
                         <rect key="frame" x="0.0" y="20" width="320" height="411"/>
@@ -2621,13 +2619,13 @@
                         <segue destination="BZl-vR-tZe" kind="modal" identifier="Settings" id="hPK-ww-erj"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="TTm-Qq-SEY" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="643" y="-999"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="Abr-Jz-lgj">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="VN1-37-wss" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <navigationController definesPresentationContext="YES" id="LTq-av-con" sceneMemberID="viewController">
                     <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" barStyle="blackTranslucent" prompted="NO"/>
@@ -2639,13 +2637,13 @@
                         <segue destination="5KF-sT-3dH" kind="relationship" relationship="rootViewController" id="vBy-5S-rti"/>
                     </connections>
                 </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="VN1-37-wss" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="178" y="-424"/>
         </scene>
         <!--Variable Picker Table View Controller - Insert Value-->
         <scene sceneID="LGc-i4-g4z">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="ED4-Kk-P88" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <viewController id="5KF-sT-3dH" customClass="VariablePickerTableViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="6kG-AW-QeI">
                         <rect key="frame" x="0.0" y="20" width="320" height="460"/>
@@ -2706,203 +2704,11 @@
                         <outlet property="variablesTableView" destination="76z-PC-R4n" id="GFv-AP-jim"/>
                     </connections>
                 </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="ED4-Kk-P88" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="542" y="-424"/>
         </scene>
     </scenes>
-    <classes>
-        <class className="AxesView" superclassName="UIView">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/AxesView.h"/>
-            <relationships>
-                <relationship kind="action" name="doubleTap:" candidateClass="UITapGestureRecognizer"/>
-                <relationship kind="action" name="scroll:" candidateClass="UIPanGestureRecognizer"/>
-                <relationship kind="action" name="zoom:" candidateClass="UIPinchGestureRecognizer"/>
-                <relationship kind="outlet" name="graph" candidateClass="GraphView"/>
-            </relationships>
-        </class>
-        <class className="BasicViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/BasicViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="back"/>
-                <relationship kind="action" name="digitPressed:" candidateClass="UIButton"/>
-                <relationship kind="action" name="operationPressed:" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="display" candidateClass="UILabel"/>
-                <relationship kind="outlet" name="spinner" candidateClass="UIActivityIndicatorView"/>
-            </relationships>
-        </class>
-        <class className="CalculatorMenu" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/CalculatorMenu.h"/>
-            <relationships>
-                <relationship kind="outlet" name="GrapherButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="advancedButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="basicCalcButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="basicProgramButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="convertButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="conwayLifeView" candidateClass="ConwayDrawView"/>
-                <relationship kind="outlet" name="scientificButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="settingsHelpButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="variablesButton" candidateClass="UIButton"/>
-            </relationships>
-        </class>
-        <class className="CalculatorViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/CalculatorViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="backToMenu:"/>
-                <relationship kind="action" name="digitPressed:" candidateClass="UIButton"/>
-                <relationship kind="action" name="longTapOnExpression:" candidateClass="UIGestureRecognizer"/>
-                <relationship kind="action" name="modePressed:" candidateClass="UIButton"/>
-                <relationship kind="action" name="operationPressed:" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="buttonScrollView" candidateClass="UIScrollView"/>
-                <relationship kind="outlet" name="expressionTextView" candidateClass="UITextView"/>
-                <relationship kind="outlet" name="expressions" candidateClass="UITableView"/>
-                <relationship kind="outlet" name="pageControl" candidateClass="UIPageControl"/>
-            </relationships>
-        </class>
-        <class className="ConstantsTableViewController" superclassName="UITableViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/ConstantsTableViewController.h"/>
-        </class>
-        <class className="ConwayDrawView" superclassName="UIView">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/ConwayDrawView.h"/>
-        </class>
-        <class className="EditEquationSettingViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/EditEquationSettingViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="cancel:"/>
-                <relationship kind="action" name="colorChanged:" candidateClass="UISegmentedControl"/>
-                <relationship kind="action" name="done:"/>
-                <relationship kind="outlet" name="colorPicker" candidateClass="UISegmentedControl"/>
-            </relationships>
-        </class>
-        <class className="EditValueSettingView" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/EditValueSettingView.h"/>
-            <relationships>
-                <relationship kind="outlet" name="field" candidateClass="UITextField"/>
-                <relationship kind="outlet" name="label" candidateClass="UILabel"/>
-            </relationships>
-        </class>
-        <class className="EditVariablesController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/EditVariablesController.h"/>
-            <relationships>
-                <relationship kind="action" name="cancel:"/>
-                <relationship kind="action" name="finished"/>
-                <relationship kind="outlet" name="variableName" candidateClass="UITextField"/>
-                <relationship kind="outlet" name="variableValue" candidateClass="UITextField"/>
-            </relationships>
-        </class>
-        <class className="EquationEditViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/EquationEditViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="digitPressed:" candidateClass="UIButton"/>
-                <relationship kind="action" name="implicitValueChanged:" candidateClass="UISegmentedControl"/>
-                <relationship kind="action" name="operationPressed:" candidateClass="UIButton"/>
-                <relationship kind="action" name="save:"/>
-                <relationship kind="action" name="typeChanged:" candidateClass="UISegmentedControl"/>
-                <relationship kind="outlet" name="buttonScrollView" candidateClass="UIScrollView"/>
-                <relationship kind="outlet" name="equationTextView" candidateClass="UITextView"/>
-                <relationship kind="outlet" name="implicitInputControl" candidateClass="UISegmentedControl"/>
-                <relationship kind="outlet" name="parametricInputControl" candidateClass="UISegmentedControl"/>
-                <relationship kind="outlet" name="typeControl" candidateClass="UISegmentedControl"/>
-                <relationship kind="outlet" name="variableButton" candidateClass="UIButton"/>
-            </relationships>
-        </class>
-        <class className="EquationsTableViewController" superclassName="UITableViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/EquationsTableViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="backToMenu:"/>
-            </relationships>
-        </class>
-        <class className="GraphView" superclassName="UIView">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/GraphView.h"/>
-        </class>
-        <class className="GraphViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/GraphViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="backToMenu:"/>
-                <relationship kind="action" name="refresh:"/>
-                <relationship kind="outlet" name="axesView" candidateClass="AxesView"/>
-            </relationships>
-        </class>
-        <class className="MathTableViewController" superclassName="UITableViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/MathTableViewController.h"/>
-        </class>
-        <class className="ProgramList" superclassName="UITableViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/ProgramList.h"/>
-            <relationships>
-                <relationship kind="action" name="menu"/>
-            </relationships>
-        </class>
-        <class className="ProgramQuikCalc" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/ProgramQuikCalc.h"/>
-            <relationships>
-                <relationship kind="action" name="backToProgram:"/>
-                <relationship kind="outlet" name="answerLabel" candidateClass="UILabel"/>
-                <relationship kind="outlet" name="backButton" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="calculateExpression" candidateClass="UITextField"/>
-                <relationship kind="outlet" name="picker" candidateClass="UIPickerView"/>
-                <relationship kind="outlet" name="tapSensitiveView" candidateClass="UIView"/>
-            </relationships>
-        </class>
-        <class className="ProgramViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/ProgramViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="clearInputs:"/>
-                <relationship kind="action" name="compute"/>
-                <relationship kind="action" name="computeFromButton"/>
-                <relationship kind="outlet" name="formulaDisplay" candidateClass="UIWebView"/>
-                <relationship kind="outlet" name="leftBarButtonItem" candidateClass="UIBarButtonItem"/>
-                <relationship kind="outlet" name="progressBar" candidateClass="UIProgressView"/>
-                <relationship kind="outlet" name="scrollView" candidateClass="UIScrollView"/>
-                <relationship kind="outlet" name="viewToScroll" candidateClass="UIView"/>
-            </relationships>
-        </class>
-        <class className="ScientificCalcController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/ScientificCalcController.h"/>
-            <relationships>
-                <relationship kind="action" name="digitPressed:" candidateClass="UIButton"/>
-                <relationship kind="action" name="longTapOnExpression:" candidateClass="UIGestureRecognizer"/>
-                <relationship kind="action" name="modePressed:" candidateClass="UIButton"/>
-                <relationship kind="action" name="operationPressed:" candidateClass="UIButton"/>
-                <relationship kind="outlet" name="display1" candidateClass="UILabel"/>
-                <relationship kind="outlet" name="display2" candidateClass="UILabel"/>
-                <relationship kind="outlet" name="spinner" candidateClass="UIActivityIndicatorView"/>
-            </relationships>
-        </class>
-        <class className="SettingsEditTable" superclassName="UITableViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/SettingsEditTable.h"/>
-            <relationships>
-                <relationship kind="action" name="done"/>
-            </relationships>
-        </class>
-        <class className="SettingsTableViewController" superclassName="UITableViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/SettingsTableViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="backToMenu:"/>
-                <relationship kind="action" name="help:"/>
-            </relationships>
-        </class>
-        <class className="TableViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/TableViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="menu:"/>
-                <relationship kind="action" name="refresh:"/>
-                <relationship kind="outlet" name="tablesScrollView" candidateClass="UIScrollView"/>
-            </relationships>
-        </class>
-        <class className="VariablePickerTableViewController" superclassName="UIViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/VariablePickerTableViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="cancel:"/>
-                <relationship kind="outlet" name="constantsTableView" candidateClass="UITableView"/>
-                <relationship kind="outlet" name="variablesTableView" candidateClass="UITableView"/>
-            </relationships>
-        </class>
-        <class className="VariablesTableViewController" superclassName="UITableViewController">
-            <source key="sourceIdentifier" type="project" relativePath="./Classes/VariablesTableViewController.h"/>
-            <relationships>
-                <relationship kind="action" name="backToMenu:"/>
-            </relationships>
-        </class>
-    </classes>
     <simulatedMetricsContainer key="defaultSimulatedMetrics">
         <simulatedStatusBarMetrics key="statusBar"/>
         <simulatedOrientationMetrics key="orientation"/>
@@ -2910,7 +2716,7 @@
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
         <segue reference="cUR-B8-9rD"/>
+        <segue reference="dKO-hV-BEj"/>
         <segue reference="LGp-AV-KoP"/>
-        <segue reference="1in-xi-t3Z"/>
     </inferredMetricsTieBreakers>
 </document>

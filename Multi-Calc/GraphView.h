@@ -21,7 +21,7 @@
     //float distanceX;
     //float distanceY;
 }
-
+- (void)recalcDrawingValues;
 - (void)moveTranslation:(CGPoint)translation;
 - (void)reloadEquations;
 @property (strong, nonatomic, readonly) NSArray *equations;

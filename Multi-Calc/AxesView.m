@@ -9,7 +9,46 @@
 #import "AxesView.h"
 #import <QuartzCore/QuartzCore.h>
 
+@interface MockPinchGestureRecognizer : NSObject
+
+@property UIGestureRecognizerState state;
+@property CGPoint location;
+- (CGPoint)locationInView:(UIView *)view;
+@property double scale;
+@property CGPoint translation;
+
+@end
+
+@implementation MockPinchGestureRecognizer
+
+@synthesize state;
+@synthesize location;
+- (CGPoint)locationInView:(UIView *)view {return self.location;}
+@synthesize scale;
+- (CGPoint)translationInView:(UIView *)view {return self.translation;}
+@synthesize translation;
+- (void)setTranslation:(CGPoint)translation inView:(UIView *)view {}
+
+@end
+
+@interface AxesView ()
+
+@property (strong, nonatomic) NSTimer *reloadTimer;
+
+@end
+
 @implementation AxesView
+
+@synthesize reloadTimer=_reloadTimer;
+
+- (void)setReloadTimer:(NSTimer *)reloadTimer {
+    if (!reloadTimer) {
+        [self.reloadTimer invalidate];
+    }
+    _reloadTimer=reloadTimer;
+}
+
+#define AUTO_UPDATE_WAIT 1
 
 - (id)forwardingTargetForSelector:(SEL)aSelector {
     return self.graph;
@@ -39,40 +78,64 @@
 
 @synthesize graph=_graph;
 
+- (void)update {//call automatically every other second panning and zooming
+    self.graph.transform=CGAffineTransformIdentity;
+    [self.graph recalcDrawingValues];
+    [self.graph setNeedsDisplay];
+}
+
+- (void)setUpTimer {
+    if (!self.reloadTimer) {
+        //self.reloadTimer=[NSTimer scheduledTimerWithTimeInterval:AUTO_UPDATE_WAIT target:self selector:@selector(update) userInfo:nil repeats:YES];
+    }
+}
+
+- (void)stopUpdating  {
+    [AxesView cancelPreviousPerformRequestsWithTarget:self];
+}
+
 - (IBAction)scroll:(UIPanGestureRecognizer *)pan
 {
+    [self setUpTimer];
     if ((pan.state==UIGestureRecognizerStateChanged)||(pan.state==UIGestureRecognizerStateEnded)) {
         CGPoint translation = [pan translationInView:self];
         [self.graph moveTranslation:translation];
+        self.transform = CGAffineTransformTranslate(self.transform, translation.x, translation.y);
         self.graph.transform=CGAffineTransformTranslate(self.graph.transform, translation.x, translation.y);
         [self moveTranslation:translation];
         [pan setTranslation:CGPointZero inView:self];
     }
-if (pan.state==UIGestureRecognizerStateEnded) {
-    self.graph.transform=CGAffineTransformIdentity;
-    [self.graph setNeedsDisplay];
-}
-[self setNeedsDisplay];
+    if (pan.state==UIGestureRecognizerStateEnded) {
+        self.graph.transform=CGAffineTransformIdentity;
+        [self.graph setNeedsDisplay];
+        self.reloadTimer=nil;
+    }
+    self.transform=CGAffineTransformIdentity;
+    [self setNeedsDisplay];
 }
 
 - (IBAction)zoom:(UIPinchGestureRecognizer *)pinch
 {
+    [self setUpTimer];
+    
     CGSize mySize = self.bounds.size;
+    double myWidth = mySize.width;
+    double myHeight = mySize.height;
     if ((pinch.state==UIGestureRecognizerStateChanged)||(pinch.state==UIGestureRecognizerStateEnded)) {
         pointToScaleAround=[pinch locationInView:self];
         [self.graph setPointToScaleAround:pointToScaleAround];
         float scale = pinch.scale;
         self.xScale*=scale;
         self.yScale*=scale;
-        self.graph.xScale*=scale;
-        self.graph.yScale*=scale;
         
         CGAffineTransform moveToCenter = CGAffineTransformTranslate(self.graph.transform, pointToScaleAround.x, pointToScaleAround.y);//translate to center at pointToScaleAround. At this point top left is at point to scale
-        moveToCenter = CGAffineTransformTranslate(moveToCenter, -.5*mySize.width, -.5*mySize.height);
-        CGAffineTransform zoom = CGAffineTransformScale(moveToCenter, scale, scale);
-        CGAffineTransform moveBack = CGAffineTransformTranslate(zoom, .5*mySize.width, .5*mySize.height);
+        moveToCenter = CGAffineTransformTranslate(moveToCenter, -.5*myWidth, -.5*myHeight);
+        CGAffineTransform zoom = CGAffineTransformScale(moveToCenter, scale, scale);//zoom here
+        CGAffineTransform moveBack = CGAffineTransformTranslate(zoom, .5*myWidth, .5*myHeight);
         moveBack = CGAffineTransformTranslate(moveBack, -1*pointToScaleAround.x,-1*pointToScaleAround.y);
         self.graph.transform=moveBack;
+        self.transform=moveBack;
+        
         
         
         //CGRect screen = [[UIScreen mainScreen] bounds];
@@ -81,24 +144,25 @@ if (pan.state==UIGestureRecognizerStateEnded) {
     }
     if (pinch.state==UIGestureRecognizerStateEnded) {
         self.graph.transform = CGAffineTransformIdentity;
+        [self.graph recalcDrawingValues];
         [self.graph setNeedsDisplay];
+        self.reloadTimer=nil;
     }
+    self.transform=CGAffineTransformIdentity;
+    [self.graph recalcDrawingValues];
     [self setNeedsDisplay];
 }
 
 - (IBAction)doubleTap:(UITapGestureRecognizer *)tap {
-    if (tap.state==UIGestureRecognizerStateEnded) {
-        pointToScaleAround=[tap locationInView:self];
-        if (tap.numberOfTouches<=1) {
-            self.xScale*=2;
-            self.yScale*=2;
-        } else {
-            self.xScale/=(float)tap.numberOfTouches;
-            self.yScale/=(float)tap.numberOfTouches;
-        }
-    [self.graph setNeedsDisplay];
+    MockPinchGestureRecognizer *pinch = [[MockPinchGestureRecognizer alloc] init];
+    pinch.state=tap.state;
+    pinch.location=[tap locationInView:self];
+    if (tap.numberOfTouches<=1) {
+        pinch.scale=2;
+    } else {
+        pinch.scale=1/(float)tap.numberOfTouches;
     }
-    [self setNeedsDisplay];
+    [self zoom:(UIPinchGestureRecognizer *)pinch];
 }
 
 - (void)moveTranslation:(CGPoint)translation {
@@ -194,7 +258,7 @@ if (pan.state==UIGestureRecognizerStateEnded) {
 
 -  (void)setBrain:(id)brain {
     if (!self.graph) {
-        GraphView *graph = [[GraphView alloc] initWithFrame:self.frame];
+        GraphView *graph = [[GraphView alloc] initWithFrame:self.bounds];
         [self addSubview:graph];
         self.graph=graph;
     }
@@ -460,7 +524,9 @@ if (pan.state==UIGestureRecognizerStateEnded) {
     UIGraphicsPopContext();
 }
 
-
+- (void)setNeedsDisplay {
+    [super setNeedsDisplay];
+}
 
 // Only override drawRect: if you perform custom drawing.
 // An empty implementation adversely affects performance during animation.
@@ -473,10 +539,14 @@ if (pan.state==UIGestureRecognizerStateEnded) {
 }
 
 - (BOOL)changedOrientation {
-    double oldXStep = self.xStep;
-    [self recalcDrawingValues];
-    return oldXStep!=self.xStep;
+    double oldXStep = self.graph.xStep;
+    [self.graph recalcDrawingValues];
+    return oldXStep!=self.graph.xStep;
 }
 
+- (void)setFrame:(CGRect)frame {
+    [super setFrame:frame];
+    [self.graph setFrame:self.bounds];
+}
 
 @end

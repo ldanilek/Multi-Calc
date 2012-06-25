@@ -66,6 +66,13 @@
     return root;
 }
 
+- (Function)xFunction {
+    double myValue = [self doubleValue];
+    return ^(double x) {
+        return myValue;
+    };
+}
+
 - (RootOneVariable)xRoot {
     double myDoubleValue = [self doubleValue];
     BOOL isARoot = !myDoubleValue;
@@ -119,10 +126,19 @@
         NSNumber *imaginaryNumber = [NSNumber numberWithDouble:imaginaryValue];
         Expression *expression = [[Expression alloc] init];
         expression.operation=OperationAdd;
-        expression.operands=[NSArray arrayWithObjects:realNumber, imaginaryNumber, nil];
+        expression.operand = realNumber;
+        expression.additionalOperands=[NSArray arrayWithObject:imaginaryNumber];
         return expression;
     }
     return number;
+}
+
+- (id <MathExpressionProtocol>)multiplyBy:(id<MathExpressionProtocol>)other {
+    return [Expression expressionForValue:[[self numberValue] multiplyBy:[other numberValue]]];
+}
+
+- (BOOL)niceNumber {
+    return [self doubleValue]==[self intValue];
 }
 
 - (id <MathExpressionProtocol>)square {

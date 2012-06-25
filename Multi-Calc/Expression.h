@@ -44,11 +44,14 @@ typedef enum {
 @interface Expression : NSObject <MathExpressionProtocol>
 
 @property Operation operation;
-@property (strong, nonatomic) NSArray *operands;
+@property (strong, nonatomic) id <MathExpressionProtocol> operand;
+@property (strong, nonatomic) NSArray *additionalOperands;
 @property (strong) NSString *variable;
 
 + (id <MathExpressionProtocol>)expressionForString:(NSString *)expressionString;
 
-+ (Expression *)expressionType:(Operation)operation operands:(NSArray *)operands;
++ (Expression *)expressionType:(Operation)operation operand:(id <MathExpressionProtocol>)operand additionalOperands:(NSArray *)additionalOperands;
+
++ (id <MathExpressionProtocol>)expressionForValue:(NumberValue *)number;
 
 @end

@@ -13,8 +13,7 @@
 
 #import "MultiCalcAppDelegate.h"
 
-int main(int argc, char *argv[])
-{
+static void swizzle(void) {
     //do this to save hours of debugging 6/3/12
     Method addDecimalSwizzled = class_getInstanceMethod([NSDecimalNumber class],@selector(addDecimal:));
     Method oldAddDecimal = class_getInstanceMethod([NSDecimalNumber class],@selector(decimalNumberByAdding:));
@@ -31,6 +30,11 @@ int main(int argc, char *argv[])
     Method newPower = class_getInstanceMethod([NSDecimalNumber class], @selector(powerDecimal:));
     Method oldPower = class_getInstanceMethod([NSDecimalNumber class], @selector(decimalNumberByRaisingToPower:));
     method_exchangeImplementations(newPower, oldPower);
+}
+
+int main(int argc, char *argv[])
+{
+    swizzle();
     @autoreleasepool {
         return UIApplicationMain(argc, argv, nil, NSStringFromClass([MultiCalcAppDelegate class]));
     }

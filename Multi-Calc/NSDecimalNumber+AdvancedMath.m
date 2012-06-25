@@ -18,8 +18,10 @@
 }
 
 - (BOOL)isEqualTo:(NSDecimalNumber *)expression {
-    NSComparisonResult result;
-    result=[self compare:expression];
+    NSComparisonResult result = NSOrderedAscending;
+    if ([expression isKindOfClass:self.class]) {
+        result=[self compare:expression];
+    }
     return result==NSOrderedSame;
 }
 
@@ -173,7 +175,7 @@
     NSDecimalNumber *positiveSelf = [self copyDecimal];
     if ([self doubleValue]<0) {
         [factors addObject:[NSDecimalNumber number:-1]];
-        positiveSelf=[[NSDecimalNumber number:0] decimalNumberBySubtracting:positiveSelf];
+        positiveSelf=[[NSDecimalNumber zero] decimalNumberBySubtracting:positiveSelf];
     }
     NSDecimalNumber *possibleFactor = [NSDecimalNumber number:2];
     NSDecimalNumber *increment = [NSDecimalNumber one];
@@ -193,7 +195,9 @@
     if ([self doubleValue]) {
         NSDecimalNumber *reciprocal = [[NSDecimalNumber one] decimalNumberByDividingBy:self];
         NSString *description = [reciprocal description];
-        if (description.length>35&&[description containsString:@"."]) reciprocal=[NSDecimalNumber decimalNumberWithString:[description substringToIndex:description.length-1]];//cut off last digit for rounding, to get x=1/y 1/x=y
+        if (description.length>35&&[description containsString:@"."]) {
+            reciprocal=[NSDecimalNumber decimalNumberWithString:[description substringToIndex:description.length-2]];//cut off last 2 digits for rounding, to get x=1/y 1/x=y
+        }
         reciprocal.imaginary=self.imaginary;
         return reciprocal;
     } else {
@@ -219,7 +223,7 @@
         guess.imaginary=YES;
         positiveRegularSelf=[self decimalNumberByMultiplyingBy:[NSDecimalNumber number:-1]];
     }
-    for (int n=0; n<10; n++) {
+    for (int n=0; n<20; n++) {
         NSDecimalNumber *previousGuess = [guess copyDecimal];
         guess = [positiveRegularSelf decimalNumberByDividingBy:previousGuess];
         guess = [guess decimalNumberByAdding:previousGuess];

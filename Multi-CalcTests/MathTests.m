@@ -19,6 +19,18 @@
 
 @implementation MathTests
 
+- (void)testExpressionWithVariable {
+    Expression *distribution = [Expression expressionForString:@"5(x+3)"];
+    double evaluateAt7 = distribution.xFunction(7);//should be 50
+    STAssertEquals(50.0, evaluateAt7,@"Evaluate");
+    Expression *derivative = distribution.derivative;
+    double derivativeAt7 = derivative.xFunction(7);//should be 5
+    STAssertEquals(5.0, derivativeAt7,@"Derivative");
+    Expression *simplified = distribution.simplified;
+    NSLog(@"%@ simplified is %@", distribution, simplified);
+    sleep(3);
+}
+
 - (void)testSingleVariableRoots {
     Expression *cubic = [Expression expressionForString:@"x^3+2x+5)"];
     double root = cubic.xRoot(-3, 20);
@@ -134,12 +146,14 @@
 - (void)testExpressionFactors {
     Expression *testAdditionExpression = [[Expression alloc] init];
     testAdditionExpression.operation=OperationAdd;
-    testAdditionExpression.operands=[NSArray arrayWithObjects:[NSNumber numberWithDouble:15], [NSNumber numberWithDouble:25], nil];
+    testAdditionExpression.operand=[NSNumber numberWithDouble:15];
+    testAdditionExpression.additionalOperands=[NSArray arrayWithObjects:[NSNumber numberWithDouble:25], nil];
     NSNumber *factor = [NSNumber numberWithDouble:5];
     Expression *factorFromAddition = [testAdditionExpression factorOut:factor];
     Expression *whatFactoredShouldBe=[[Expression alloc] init];
     whatFactoredShouldBe.operation=OperationAdd;
-    whatFactoredShouldBe.operands=[NSArray arrayWithObjects:[NSNumber numberWithDouble:3], [NSNumber numberWithDouble:5], nil];
+    whatFactoredShouldBe.operand=[NSNumber numberWithDouble:3];
+    whatFactoredShouldBe.additionalOperands=[NSArray arrayWithObjects:[NSNumber numberWithDouble:5], nil];
     STAssertTrue([whatFactoredShouldBe isEqualTo:factorFromAddition],@"Factor out of addition");
     STAssertTrue([testAdditionExpression.factors containsExpression:factor], @"Test Addition factoring");
     testAdditionExpression.operation=OperationMultiply;
@@ -147,7 +161,8 @@
     Expression *factoredOut5 = [testAdditionExpression factorOut:[NSNumber numberWithDouble:5]];
     NSLog(@"Factored a five to get %@", factoredOut5.display);
     whatFactoredShouldBe=[[Expression alloc] init];
-    whatFactoredShouldBe.operands=[NSArray arrayWithObjects:[NSNumber numberWithDouble:3], [NSNumber numberWithDouble:25], nil];
+    whatFactoredShouldBe.operand=[NSNumber numberWithDouble:3];
+    whatFactoredShouldBe.additionalOperands=[NSArray arrayWithObjects:[NSNumber numberWithDouble:25], nil];
     whatFactoredShouldBe.operation=OperationMultiply;
     STAssertTrue([whatFactoredShouldBe isEqualTo:factoredOut5],@"Test factoring");
     Expression *divisionCancel = [[Expression expressionForString:@"2*(3.4/6)"] simplified];
@@ -155,21 +170,21 @@
     STAssertEqualsWithAccuracy([divisionCancel numberValue].value, 3.4/3, .0001,@"Division cancels");
     divisionCancel=[[Expression expressionForString:@"(-36)/(-8)"] simplified];
     NSLog(@"(-36)/(-8)=%@", divisionCancel);
-    Expression *testDivisionCancel = [Expression expressionType:OperationDivide operands:[NSArray arrayWithObjects:[NSNumber numberWithDouble:9], [NSNumber numberWithDouble:2], nil]];
+    Expression *testDivisionCancel = [Expression expressionType:OperationDivide operand:[NSNumber numberWithDouble:9] additionalOperands:[NSArray arrayWithObject:[NSNumber numberWithDouble:2]]];
     //STAssertTrue([testDivisionCancel isEqualTo:divisionCancel],@"Multiple factors division cancel");
 }
 
 - (void)testExpressionAnalyzeFromString {
     Expression *additionExpression = [Expression expressionForString:@"5+3+2"];
-    NSArray *additionSet = [NSArray arrayWithObjects:[NSNumber numberWithDouble:5], [NSNumber numberWithDouble:3], [NSNumber numberWithDouble:2], nil];
-    STAssertEqualObjects(additionExpression.operands, additionSet, @"check operands");
+    NSArray *additionSet = [NSArray arrayWithObjects:/*[NSNumber numberWithDouble:5], */[NSNumber numberWithDouble:3], [NSNumber numberWithDouble:2], nil];
+    STAssertEqualObjects(additionExpression.additionalOperands, additionSet, @"check operands");
     Expression *subtractExpression = [Expression expressionForString:@"5-3-2"];
-    STAssertEqualObjects(subtractExpression.operands, additionSet, @"check subtract operands");
+    STAssertEqualObjects(subtractExpression.additionalOperands, additionSet, @"check subtract operands");
     Expression *parenthesisExpression = [Expression expressionForString:@"4+2+(5-3-2)+4"];
     NSLog(@"Expression:%@", parenthesisExpression);
     NSArray *additionWithPlus = [NSArray arrayWithObjects:[NSNumber numberWithDouble:4], [NSNumber numberWithDouble:2], subtractExpression, [NSNumber numberWithDouble:4], nil];
     Expression *additionWithPlusExpession=[[Expression alloc] init];
-    additionWithPlusExpession.operands=additionWithPlus;
+    additionWithPlusExpession.additionalOperands=additionWithPlus;
     additionWithPlusExpession.operation=OperationAdd;
     //STAssertTrue([additionWithPlusExpession isEqualTo:parenthesisExpression],@"Parenthesis, nested expressions");
 }

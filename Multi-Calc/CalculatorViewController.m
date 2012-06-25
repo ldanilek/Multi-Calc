@@ -45,14 +45,17 @@
     }
 }
 
+- (unsigned int)cursorIndex {
+    return [self.brain expressionCursorIndex];
+}
+
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
     NSString *titleOfButton = [actionSheet buttonTitleAtIndex:buttonIndex];
     int expressionIndex = [self.expressions indexPathForSelectedRow].row;
     if ([titleOfButton containsString:@"Insert Expression"]) {
-        [self.brain digitPressed:[NSString stringWithFormat:@"(%@)",[self.brain expressionAtIndex:expressionIndex]] atIndex:self.cursorIndex];
-        self.cursorIndex+=2+[self.brain expressionAtIndex:expressionIndex].length;
+        [self.brain digitPressed:[NSString stringWithFormat:@"(%@)",[self.brain expressionAtIndex:expressionIndex]]];
     } else if ([titleOfButton containsString:@"Insert Answer"]) {
-        [self.brain digitPressed:[self.brain answerAtIndex:expressionIndex] atIndex:self.cursorIndex]; self.cursorIndex+=[self.brain answerAtIndex:expressionIndex].length;
+        [self.brain digitPressed:[self.brain answerAtIndex:expressionIndex]];
     } else if ([titleOfButton containsString:@"Simplify"]) {
         if (![self.brain simplifiedAtIndex:expressionIndex]) {
             UIActivityIndicatorView *activityIndicator = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleWhiteLarge];
@@ -68,7 +71,7 @@
     } else if ([titleOfButton containsString:@"Down"]) {
         [self.brain moveOperandDown:(int)expressionIndex];
     } else if ([titleOfButton containsString:@"Insert Operand"]) {
-        [self.brain digitPressed:[self.brain answerAtIndex:expressionIndex] atIndex:self.cursorIndex]; self.cursorIndex+=[self.brain answerAtIndex:expressionIndex].length;
+        [self.brain digitPressed:[self.brain answerAtIndex:expressionIndex]];
     } else if ([titleOfButton containsString:@"Deriv"]||[titleOfButton containsString:@"Differen"]) {
         if (![self.brain derivativeAtIndex:expressionIndex]) {
             UIActivityIndicatorView *activityIndicator = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleWhiteLarge];
@@ -105,7 +108,6 @@
     NSString *operation = sender.currentTitle;
     [self operationName:operation];
     if (self.brain.rpn) {
-        self.cursorIndex=0;
     }
     [self expressionsChanged];
 }
@@ -122,17 +124,31 @@
 @synthesize cursorIndex=_cursorIndex;
 
 - (void)insertCursor {
-    NSString *newLineText = self.expressionTextView.text;
-    newLineText = [CalculatorViewController insertString:CURSOR intoString:newLineText atIndex:self.cursorIndex];
-    self.expressionTextView.text=newLineText;
+//#if __IPHONE_OS_VERSION_MAX_ALLOWED>=60000
+    if ([self.expressionTextView respondsToSelector:@selector(setAttributedText:)]) {
+        NSMutableAttributedString *newLineText = [[NSMutableAttributedString alloc] initWithAttributedString:self.expressionTextView.attributedText];
+        NSAttributedString *cursor = [[NSAttributedString alloc] initWithString:CURSOR];
+        if (self.cursorIndex) {
+            NSAttributedString *previousCharacter = [newLineText attributedSubstringFromRange:NSMakeRange(self.cursorIndex-1, 1)];
+            if ([previousCharacter attribute:NSBaselineOffsetAttributeName atIndex:0 effectiveRange:nil]) {
+                cursor = [[NSAttributedString alloc] initWithString:CURSOR attributes:[self.brain exponentAttributes]];
+            }
+        }
+        [newLineText insertAttributedString:cursor atIndex:self.cursorIndex];
+        self.expressionTextView.attributedText=newLineText;
+    } else {
+//#endif
+        NSString *newLineText = self.expressionTextView.text;
+        newLineText = [CalculatorViewController insertString:CURSOR intoString:newLineText atIndex:self.cursorIndex];
+        self.expressionTextView.text=newLineText;
+//#if __IPHONE_OS_VERSION_MAX_ALLOWED>=60000
+    }
+//#endif
     [self performSelector:@selector(removeCursor) withObject:nil afterDelay:CURSOR_BLINK_TIME];
 }
 
 - (void)blink {
     [self noBlinkingOrCursor];
-    if (self.cursorIndex>self.expressionTextView.text.length) {
-        self.cursorIndex=self.expressionTextView.text.length;
-    }
     [self insertCursor];
     NSRange cursorRange =[self.expressionTextView.text rangeOfString:CURSOR];
     [self.expressionTextView scrollRangeToVisible:cursorRange];
@@ -145,7 +161,20 @@
 }
 
 - (void)removeCursor {
-    self.expressionTextView.text=[self.expressionTextView.text deleteSubstring:CURSOR];
+//#if __IPHONE_OS_VERSION_MAX_ALLOWED>=60000
+    if ([self.expressionTextView respondsToSelector:@selector(setAttributedText:)]) {
+        NSMutableAttributedString *text = [[NSMutableAttributedString alloc] initWithAttributedString:self.expressionTextView.attributedText];
+        NSRange rangeOfCursor = [[text string] rangeOfString:CURSOR];
+        if (rangeOfCursor.length) {
+            [text replaceCharactersInRange:rangeOfCursor withAttributedString:[[NSAttributedString alloc] initWithString:@""]];
+        }
+        self.expressionTextView.attributedText=text;
+    } else {
+//#endif
+        self.expressionTextView.text=[self.expressionTextView.text deleteSubstring:CURSOR];
+//#if __IPHONE_OS_VERSION_MAX_ALLOWED>=60000
+    }
+//#endif
     [self performSelector:@selector(insertCursor) withObject:nil afterDelay:CURSOR_BLINK_TIME];
 }
 
@@ -163,11 +192,10 @@
 
 - (void)equals {
     if (!self.expressionTextView.text.length) {
-        [self.brain digitPressed:@"Ans" atIndex:self.cursorIndex];
+        [self.brain restorePreviousExpression];
     }
     NSOperationQueue * calculateQueue = [[NSOperationQueue alloc] init];
     void(^uiBlock)(void) = ^ {
-        self.cursorIndex=0;
         [self expressionsChanged];
     };
     void(^calculationBlock)(void) = ^(void) {
@@ -188,10 +216,7 @@
     } else if ([operation isEqualToString:@"="]) {//=
         [self equals];
     } else if ([operation isEqual:@"⬅"]) {
-        if (self.cursorIndex) {
-            self.cursorIndex--;
-        }
-        [self.brain deleteCharacterAtIndex:self.cursorIndex];
+        [self.brain deleteCharacter];
     } else {
         if (!self.brain.rpn) {
             if ([[CalculatorButtonsView operationsWithParenthesisValue] containsObject:operation]) {
@@ -201,8 +226,7 @@
             }
         }
         
-        [self.brain operationPressed:operation atIndex:self.cursorIndex];
-        self.cursorIndex+=[operation length];
+        [self.brain operationPressed:operation];
     }
 }
 
@@ -222,14 +246,12 @@
 - (IBAction)digitPressed:(UIButton *)sender
 {
     NSString *digit = sender.titleLabel.text;
-    [self.brain digitPressed:digit atIndex:self.cursorIndex];
-    self.cursorIndex+=digit.length;
+    [self.brain digitPressed:digit];
     [self reloadExpression];
 }
 
 - (void)clear {
     [self.brain clearPressed];
-    self.cursorIndex=0;
     [self expressionsChanged];
     [self blink];
 }
@@ -272,7 +294,15 @@
 }
 
 - (void)reloadExpression {
-    self.expressionTextView.text=[self.brain expressionToDisplay];
+    NSString *expression = [self.brain expressionToDisplay];
+    if ([expression isKindOfClass:[NSAttributedString class]]) {
+//#if __IPHONE_OS_VERSION_MAX_ALLOWED>=60000
+//for old compiler
+        self.expressionTextView.attributedText = (NSAttributedString *)expression;
+//#endif
+    } else {
+        self.expressionTextView.text=expression;
+    }
     [self blink];
 }
 
@@ -357,9 +387,9 @@
     if ([mode isEqualToString:@"Menu"]) {
         [[self presentingViewController] dismissModalViewControllerAnimated:YES];
     } else if ([mode isEqualToString:@"<"]) {
-        self.cursorIndex--;
+        [self.brain moveCursorLeft];
     } else if ([mode isEqualToString:@">"]) {
-        self.cursorIndex++;
+        [self.brain moveCursorRight];
     }
     [self blink];
 }
@@ -382,8 +412,7 @@
 
 - (IBAction)longTapOnExpression:(UIGestureRecognizer *)sender {
     UIPasteboard *pasteboard = [UIPasteboard pasteboardWithName:PASTEBOARD_NAME create:NO];
-    [self.brain digitPressed:[NSString stringWithFormat:@"(%@)", pasteboard.string] atIndex:self.cursorIndex];
-    self.cursorIndex+=2+pasteboard.string.length;
+    [self.brain digitPressed:[NSString stringWithFormat:@"(%@)", pasteboard.string]];
 }
 
 - (void)viewWillAppear:(BOOL)animated
@@ -416,7 +445,7 @@
 
  - (void)viewDidLoad
  {
-     self.cursorIndex=0;
+     [self loadEquations];
      [self.expressionTextView setText:@""];
      [super viewDidLoad];
  }
@@ -452,6 +481,50 @@
     }
     [self.buttonScrollView flashScrollIndicators];
     self.onScreen=YES;
+}
+
+
+- (void)stopSpinners {
+    [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+        for (UIActivityIndicatorView *spinner in [self.tabBarController.tabBar.subviews filter:^BOOL(UIView *subview){return [subview isKindOfClass:[UIActivityIndicatorView class]];}]) {
+            [spinner stopAnimating];
+        }
+    }];
+}
+
+- (void)reloadEquations {
+    for (Equation *equation in self.brain.equations) {
+        Function function = equation.function;
+        if (equation.type==EquationTypeImplicit) {
+            RootImplicit implicitRoot = equation.implicitValues;
+            double root2 = implicitRoot(2,4,1);
+            NSLog(@"%g", root2);
+        }
+        double function2 = function(2);
+        NSLog(@"%g", function2);
+    }
+}
+
+- (void)loadEquations {
+    void(^reload)(void) = ^ {
+        [self reloadEquations];
+        [self stopSpinners];
+    };
+    NSOperationQueue *queue = [[NSOperationQueue alloc] init];
+    [queue addOperationWithBlock:reload];
+    
+    UIActivityIndicatorView *activityIndicator = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleWhite];
+    activityIndicator.frame=CGRectMake(self.view.bounds.size.width-70, 10, 30, 30);
+    activityIndicator.hidesWhenStopped=YES;
+    UITabBar *generalTabBar = self.tabBarController.tabBar;
+    [generalTabBar addSubview:activityIndicator];
+    [activityIndicator startAnimating];
+    
+    UIActivityIndicatorView *activityIndicatorGraph = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleWhite];
+    activityIndicatorGraph.frame=CGRectMake(self.view.bounds.size.width-150, 10, 30, 30);
+    activityIndicatorGraph.hidesWhenStopped=YES;
+    [generalTabBar addSubview:activityIndicatorGraph];
+    [activityIndicatorGraph startAnimating];
 }
 
 @end

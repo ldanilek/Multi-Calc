@@ -230,7 +230,11 @@ static long long factorial(long long toFactorial) {
     NSOperationQueue *dispatchQueue = [[NSOperationQueue alloc] init];
     NSBlockOperation *simplify = [NSBlockOperation blockOperationWithBlock:^ {
         Expression *simplified;
-        if (answer.error) {
+        BOOL shouldSimplify = (BOOL)!answer.error;
+        if ([answer.error isEqualToString:@"Inconstant Expression"]) {
+            shouldSimplify=YES;
+        }
+        if (!shouldSimplify) {
             simplified = [expression copy];
         } else {
             simplified = [expression simplified];

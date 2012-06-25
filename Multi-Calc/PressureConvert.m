@@ -39,6 +39,9 @@
     NumberValue *value10 = valueString(@"10");
     NumberValue *value19 = valueString(@"19.921255");
     NumberValue *value1 = valueString(@"1.01325");
+    NumberValue *value1000=valueString(@"1000");
+    NumberValue *value14 = valueString(@"14.695949");
+    NumberValue *value2116 = valueString(@"2116.2166");
     for (int n=0; n<3; n++) {
         if (atmosphere.value||atmosphere.imaginaryPart) {
             pascals=[atmosphere multiplyBy:value101325];
@@ -46,12 +49,12 @@
             centimetersOfMercury=[atmosphere multiplyBy:value76];
             inchesOfMercury=[atmosphere multiplyBy:value19];
             bars=[atmosphere multiplyBy:value1];
-            poundpersquareinch=[atmosphere multiplyBy:[NumberValue value:14.695949]];
-            poundpersquarefoot=[atmosphere multiplyBy:[NumberValue value:2116.2166]];
+            poundpersquareinch=[atmosphere multiplyBy:value14];
+            poundpersquarefoot=[atmosphere multiplyBy:value2116];
         }
         if (pascals.value||pascals.imaginaryPart) {
             atmosphere=[pascals divideBy:value101325];
-            kiloPascals=[pascals divideBy:[NumberValue value:1000]];
+            kiloPascals=[pascals divideBy:value1000];
         }
         if (kilogramspersquaremeter.value||kilogramspersquaremeter.imaginaryPart) {
             atmosphere=[kilogramspersquaremeter divideBy:value10332];
@@ -64,7 +67,7 @@
             centimetersOfMercury=[milimetersOfMercury divideBy:value10];
         }
         if (kiloPascals.value||kiloPascals.imaginaryPart) {
-            pascals=[kiloPascals multiplyBy:[NumberValue value:1000]];
+            pascals=[kiloPascals multiplyBy:value1000];
         }
         if (inchesOfMercury.value||inchesOfMercury.imaginaryPart) {
             atmosphere=[inchesOfMercury divideBy:value19];
@@ -73,10 +76,10 @@
             atmosphere=[bars divideBy:value1];
         }
         if (poundpersquareinch.value||poundpersquareinch.imaginaryPart) {
-            atmosphere=[poundpersquareinch divideBy:[NumberValue value:14.695949]];
+            atmosphere=[poundpersquareinch divideBy:value14];
         }
         if (poundpersquarefoot.value||poundpersquarefoot.imaginaryPart) {
-            atmosphere=[poundpersquarefoot divideBy:[NumberValue value:2116.2166]];
+            atmosphere=[poundpersquarefoot divideBy:value2116];
         }
     }
     

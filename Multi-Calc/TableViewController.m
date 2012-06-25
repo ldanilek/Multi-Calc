@@ -13,6 +13,8 @@
 
 @interface TableViewController () <UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate, UIAlertViewDelegate>
 
+@property (nonatomic) BOOL onScreen;
+
 @end
 
 @implementation TableViewController
@@ -24,6 +26,8 @@
 @synthesize max=_max;
 @synthesize min=_min;
 @synthesize increment=_increment;
+
+@synthesize onScreen=_onScreen;
 
 - (int)length {
     int length = floor((self.max-self.min)/self.increment);
@@ -111,18 +115,26 @@
         double independentVariableWidth = self.tablesScrollView.frame.origin.x-2;
         NSMutableArray *tableViews = [[NSMutableArray alloc] initWithCapacity:self.equations.count];
         UITableView *xTableView = [[UITableView alloc] initWithFrame:CGRectMake(0, self.tablesScrollView.frame.origin.y, independentVariableWidth, self.tablesScrollView.bounds.size.height) style:UITableViewStylePlain];
-        xTableView.delegate=self;
-        xTableView.dataSource=self;
-        [self.view addSubview:xTableView];
+        
+        if (self.onScreen) {
+            xTableView.delegate=self;
+            xTableView.dataSource=self;
+            [self.view addSubview:xTableView];
+        }
+        
         [tableViews addObject:xTableView];
         double width = 0;
         for (Equation *equation in self.equations) {
             double equationWidth = [self widthOfEquation:equation];
             CGRect frame = CGRectMake(width, 0, equationWidth, self.tablesScrollView.bounds.size.height);
             UITableView *tableView = [[UITableView alloc] initWithFrame:frame style:UITableViewStylePlain];
-            tableView.delegate=self;
-            tableView.dataSource=self;
-            [self.tablesScrollView addSubview:tableView];
+            
+            if (self.onScreen) {
+                tableView.delegate=self;
+                tableView.dataSource=self;
+                [self.tablesScrollView addSubview:tableView];
+            }
+            
             [tableViews addObject:tableView];
             width+=equationWidth+1;
         }
@@ -130,6 +142,16 @@
         self.tablesScrollView.contentSize=CGSizeMake(width, 2);
     }
     return _tableViews;
+}
+
+- (void)viewDidAppear:(BOOL)animated {
+    self.onScreen=YES;
+    [super viewDidAppear:YES];
+}
+
+- (void)viewDidDisappear:(BOOL)animated {
+    self.onScreen=NO;
+    [super viewDidDisappear:animated];
 }
 
 - (void)scrollViewDidScrollToTop:(UIScrollView *)scrollView {
@@ -152,6 +174,7 @@
 
 - (void)viewDidLoad
 {
+    
     self.min=[Setting valueForSettingTitle:@"Table Minimum"];
     self.max=[Setting valueForSettingTitle:@"Table Maximum"];
     self.increment=[Setting valueForSettingTitle:@"Table Increment"];
@@ -174,6 +197,7 @@
     }
     [self reloadEquations];
     [super viewWillAppear:animated];
+    self.onScreen=YES;
 }
 
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView {
@@ -295,9 +319,24 @@
     }
 }
 
+- (void)setOnScreen:(BOOL)onScreen {
+    if (onScreen) {
+        [self reloadEquations];
+        _onScreen=YES;
+    } else {
+        _onScreen=NO;
+    }
+}
+
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
 {
-    [self reloadEquations];
+    void(^reload)(void) = ^ {
+        [self reloadEquations];
+    };
+    if (self.onScreen) {
+        reload();
+    }
+    
     return YES;
 }
 

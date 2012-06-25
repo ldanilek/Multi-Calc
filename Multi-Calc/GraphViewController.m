@@ -11,14 +11,16 @@
 #import "NSString+FuntionAnalyzation.h"
 #import "NSString+MathematicAnalyzation.h"
 #import "CalculatorBrain.h"
+#import "NSArray+Convenience.h"
 
 @interface GraphViewController ()
-
+@property BOOL fullScreen;
 @end
 
 #import "AxesView.h"
 
 @implementation GraphViewController
+@synthesize fullScreen=_fullScreen;
 @synthesize brain=_brain;
 @synthesize axesView = _axesView;
 
@@ -34,6 +36,25 @@
     [self.axesView addGestureRecognizer:tapGesture];
     [self.axesView addGestureRecognizer:pangesture];
     [self.axesView addGestureRecognizer:pinchgesture];
+    
+    UITapGestureRecognizer *toggleFullScreen = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(toggleFullScreen:)];
+    toggleFullScreen.numberOfTapsRequired=1;
+    toggleFullScreen.numberOfTouchesRequired=1;
+    [toggleFullScreen requireGestureRecognizerToFail:tapGesture];//only single tap when not double tap
+    [self.axesView addGestureRecognizer:toggleFullScreen];
+}
+
+- (void)toggleZoom {
+    self.fullScreen=!self.fullScreen;
+    if (self.fullScreen) {
+        [self fullScreenDuration:1];
+    } else {
+        [self notFullScreenDuration:1];
+    }
+}
+
+- (void)toggleFullScreen:(UITapGestureRecognizer *)tap {//only want to if tap once
+    [self toggleZoom];
 }
 
 - (IBAction)backToMenu:(id)sender {
@@ -52,10 +73,79 @@
 @synthesize fractionVertical=_fractionVertical;
 @synthesize fractionHorizontal=_fractionHorizontal;
 
+- (UINavigationBar *)navBar {
+    UINavigationBar *navBar = [self.view.subviews objectOfClass:[UINavigationBar class]];
+    if (!navBar) {
+        navBar=self.navigationController.navigationBar;
+    }
+    return navBar;
+}
+
+- (void)fullScreenDuration:(double)seconds {
+    if (self.tabBarController) {
+        self.fullScreen=YES;
+        //[[UIApplication sharedApplication] setStatusBarHidden:YES withAnimation:UIStatusBarAnimationSlide];
+        UINavigationBar *navBar = [self navBar];
+        [UIView animateWithDuration:seconds 
+                              delay:0 
+                            options:UIViewAnimationOptionBeginFromCurrentState|UIViewAnimationOptionAllowUserInteraction 
+                         animations:^{
+                             navBar.frame=CGRectMake(0, 0-navBar.bounds.size.height, navBar.bounds.size.width, navBar.bounds.size.height);
+                             self.axesView.frame=CGRectMake(0, 0, self.axesView.bounds.size.width, self.axesView.bounds.size.height+navBar.bounds.size.height);
+                             double fractionOrigin = self.axesView.bounds.size.height/self.axesView.graphOrigin.y;
+                             self.axesView.graphOrigin=CGPointMake(self.axesView.graphOrigin.x, self.axesView.graphOrigin.y+navBar.bounds.size.height/fractionOrigin);
+                         }
+                         completion:^(BOOL finished) {
+                             if (finished) {
+                                 [self.axesView.graph recalcDrawingValues];
+                                 [self.axesView.graph setNeedsDisplay];
+                             }
+                         }];
+    }
+}
+
+- (void)notFullScreenDuration:(double)seconds {
+    if (self.tabBarController) {
+        self.fullScreen=NO;
+        /*if (seconds)[[UIApplication sharedApplication] setStatusBarHidden:NO withAnimation:UIStatusBarAnimationSlide];
+        else {
+            [[UIApplication sharedApplication] setStatusBarHidden:NO];
+        }*/
+        UINavigationBar *navBar = [self navBar];
+        [UIView animateWithDuration:seconds 
+                              delay:0 
+                            options:UIViewAnimationOptionBeginFromCurrentState|UIViewAnimationOptionAllowUserInteraction 
+                         animations:^{
+                             navBar.frame=CGRectMake(0, 0, navBar.bounds.size.width, navBar.bounds.size.height);
+                             self.axesView.frame=CGRectMake(0, navBar.bounds.size.height, self.axesView.bounds.size.width, self.axesView.bounds.size.height-navBar.bounds.size.height);
+                             double fractionOrigin = self.axesView.bounds.size.height/self.axesView.graphOrigin.y;
+                             self.axesView.graphOrigin=CGPointMake(self.axesView.graphOrigin.x, self.axesView.graphOrigin.y-navBar.bounds.size.height/fractionOrigin);
+                         }
+                         completion:^(BOOL finished) {
+                             if (finished) {
+                                 [self.axesView.graph recalcDrawingValues];
+                                 [self.axesView.graph setNeedsDisplay];
+                             }
+                         }];
+    }
+}
+
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+}
+
+- (void)viewWillDisappear:(BOOL)animated {
+    [super viewWillDisappear:animated];
+    if (self.fullScreen) {
+        [self notFullScreenDuration:0];
+    }
+    
+}
+
 - (void)viewDidLoad
 {
     if (!self.axesView) {
-        AxesView *graphView = [[AxesView alloc] initWithFrame:self.view.frame];
+        AxesView *graphView = [[AxesView alloc] initWithFrame:self.view.bounds];
         self.axesView=graphView;
         self.axesView.autoresizingMask=UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight;
         graphView.backgroundColor=[UIColor whiteColor];
@@ -83,14 +173,23 @@
 */
 - (void)reloadGraph {
     [self.axesView refresh];
+    [self maybeRotateOrigin];
+    [self.axesView setNeedsDisplay];
+    [self.axesView.graph setNeedsDisplay];
+    self.axesView.graph.transform=CGAffineTransformIdentity;
+}
+
+- (void)maybeRotateOrigin {
     if ([self.axesView changedOrientation]) {//reloads graph values
         CGPoint newOrigin = CGPointMake(self.fractionHorizontal*self.axesView.bounds.size.width, self.fractionVertical*self.axesView.bounds.size.height);
         self.axesView.graphOrigin=newOrigin;
-        self.axesView.graph.graphOrigin=newOrigin;
         [self storeOriginRelativePosition];
     }
-    [self.axesView setNeedsDisplay];
-    [self.axesView.graph setNeedsDisplay];
+}
+
+- (void)viewDidLayoutSubviews {//called too often
+    [super viewDidLayoutSubviews];
+    [self maybeRotateOrigin];
 }
 
 - (IBAction)refresh:(id)sender {
@@ -107,11 +206,8 @@
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
 {
     [self storeOriginRelativePosition];
+    [self performSelector:@selector(reloadGraph) withObject:nil afterDelay:.1];
     return YES;
-}
-
-- (void)viewDidLayoutSubviews {
-    [self reloadGraph];
 }
 
 - (void)viewWillAppear:(BOOL)animated {
@@ -126,6 +222,10 @@
     [self storeOriginRelativePosition];
     [self reloadGraph];
     [super viewWillAppear:YES];
+    if (!self.fullScreen) {
+        [self fullScreenDuration:0];
+    }
+    
 }
 
 @end

@@ -17,6 +17,7 @@
     float _conversionFactorGraphUnitsYPerBoundUnit;
     CGPoint pointToScaleAround;
 }
+- (void)recalcDrawingValues;
 
 - (void)refresh;
 

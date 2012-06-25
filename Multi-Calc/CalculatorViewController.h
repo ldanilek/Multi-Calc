@@ -41,7 +41,7 @@
 - (IBAction)operationPressed:(UIButton *)sender;
 - (IBAction)modePressed:(UIButton *)sender;
 
-@property (nonatomic) unsigned int cursorIndex;
+@property (nonatomic, readonly) unsigned int cursorIndex;
 
 - (void)removeCursor;
 

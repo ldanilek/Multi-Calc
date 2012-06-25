@@ -105,6 +105,10 @@
 		9B70364C14CFE0FE000D5F41 /* VariablesTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363F14CFE0FD000D5F41 /* VariablesTableViewController.m */; };
 		9B70364D14CFE0FE000D5F41 /* WeightConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70364114CFE0FE000D5F41 /* WeightConvert.m */; };
 		9B89CDDE1561ECA900447497 /* NumberValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B89CDDD1561ECA900447497 /* NumberValue.m */; };
+		9B99DD4E1598071500AF3DBF /* CalculatorButton.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B99DD4C1598071500AF3DBF /* CalculatorButton.h */; };
+		9B99DD4F1598071500AF3DBF /* CalculatorButton.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B99DD4D1598071500AF3DBF /* CalculatorButton.m */; };
+		9B99DD531598087F00AF3DBF /* UIView+Drawing.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B99DD511598087F00AF3DBF /* UIView+Drawing.h */; };
+		9B99DD541598087F00AF3DBF /* UIView+Drawing.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B99DD521598087F00AF3DBF /* UIView+Drawing.m */; };
 		9B9B2CF7156C2765005265BC /* NSDecimalNumber+AdvancedMath.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B9B2CF6156C2765005265BC /* NSDecimalNumber+AdvancedMath.m */; };
 		9B9B2CFB156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B9B2CFA156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m */; };
 		9BA026E014E797570009E17C /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA026DF14E797570009E17C /* Default.png */; };
@@ -341,6 +345,10 @@
 		9B70364114CFE0FE000D5F41 /* WeightConvert.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WeightConvert.m; sourceTree = "<group>"; };
 		9B89CDDC1561ECA900447497 /* NumberValue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NumberValue.h; sourceTree = "<group>"; };
 		9B89CDDD1561ECA900447497 /* NumberValue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NumberValue.m; sourceTree = "<group>"; };
+		9B99DD4C1598071500AF3DBF /* CalculatorButton.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CalculatorButton.h; sourceTree = "<group>"; };
+		9B99DD4D1598071500AF3DBF /* CalculatorButton.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CalculatorButton.m; sourceTree = "<group>"; };
+		9B99DD511598087F00AF3DBF /* UIView+Drawing.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIView+Drawing.h"; sourceTree = "<group>"; };
+		9B99DD521598087F00AF3DBF /* UIView+Drawing.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIView+Drawing.m"; sourceTree = "<group>"; };
 		9B9B2CF5156C2765005265BC /* NSDecimalNumber+AdvancedMath.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSDecimalNumber+AdvancedMath.h"; sourceTree = "<group>"; };
 		9B9B2CF6156C2765005265BC /* NSDecimalNumber+AdvancedMath.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSDecimalNumber+AdvancedMath.m"; sourceTree = "<group>"; };
 		9B9B2CF9156C46A4005265BC /* NSNumberFormatter+DecimalNumber.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSNumberFormatter+DecimalNumber.h"; sourceTree = "<group>"; };
@@ -741,6 +749,10 @@
 				9B70356414CFDE1F000D5F41 /* MainStoryboard_iPadCalc.storyboard */,
 				9B70356714CFDE1F000D5F41 /* MultiCalcViewController.h */,
 				9B70356814CFDE1F000D5F41 /* MultiCalcViewController.m */,
+				9B99DD4C1598071500AF3DBF /* CalculatorButton.h */,
+				9B99DD4D1598071500AF3DBF /* CalculatorButton.m */,
+				9B99DD511598087F00AF3DBF /* UIView+Drawing.h */,
+				9B99DD521598087F00AF3DBF /* UIView+Drawing.m */,
 				9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */,
 				9B639C7A155DA3870001F45C /* NSSet+Expression.h */,
 				9B639C7B155DA3880001F45C /* NSSet+Expression.m */,
@@ -873,6 +885,8 @@
 				9BB0F9AD158164B20051374F /* NSObject+Convenience.h in Headers */,
 				9B29E6BA158ACE2100170649 /* FunctionRootsBrain.h in Headers */,
 				9BA87599158BCFF600163AE1 /* AxesView.h in Headers */,
+				9B99DD4E1598071500AF3DBF /* CalculatorButton.h in Headers */,
+				9B99DD531598087F00AF3DBF /* UIView+Drawing.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1125,6 +1139,8 @@
 				9BB0F9AE158164B20051374F /* NSObject+Convenience.m in Sources */,
 				9B29E6BB158ACE2100170649 /* FunctionRootsBrain.m in Sources */,
 				9BA8759A158BCFF600163AE1 /* AxesView.m in Sources */,
+				9B99DD4F1598071500AF3DBF /* CalculatorButton.m in Sources */,
+				9B99DD541598087F00AF3DBF /* UIView+Drawing.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

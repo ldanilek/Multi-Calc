@@ -151,7 +151,10 @@
 
 + (NumberValue *)number:(NSDecimalNumber *)real {
     if ([real isKindOfClass:[NSDecimalNumber class]]) {
-        NumberValue *output = [NumberValue value:0];
+        NumberValue *output = [[NumberValue alloc] init];
+        NSDecimalNumber *zeroImaginary = [NSDecimalNumber zero];
+        zeroImaginary.imaginary=YES;
+        output.imaginary=zeroImaginary;
         output.real=real;
         return output;
     } else {
@@ -187,14 +190,18 @@
 - (NumberValue *)multiplyBy:(NumberValue *)number {
     NumberValue *answer = [self prepareForBasicOperationWith:number];
     answer.real=[[self.real decimalNumberByMultiplyingBy:number.real] decimalNumberBySubtracting:[self.imaginary decimalNumberByMultiplyingBy:number.imaginary]];
-    answer.imaginary=[[self.real decimalNumberByMultiplyingBy:number.imaginary] decimalNumberByAdding:[self.imaginary decimalNumberByMultiplyingBy:number.real]];
+    NSDecimalNumber *imaginary  =[[self.real decimalNumberByMultiplyingBy:number.imaginary] decimalNumberByAdding:[self.imaginary decimalNumberByMultiplyingBy:number.real]];
+    imaginary.imaginary=YES;
+    answer.imaginary=imaginary;
     return answer;
 }
 
 - (NumberValue *)divideBy:(NumberValue *)number {
     NumberValue *answer = [self prepareForBasicOperationWith:number];
     NumberValue *complexConjugate=[number copy];
-    complexConjugate.imaginary=[complexConjugate.imaginary decimalNumberByMultiplyingBy:[NSDecimalNumber number:-1]];
+    NSDecimalNumber *imaginaryConjugate = [complexConjugate.imaginary decimalNumberByMultiplyingBy:[NSDecimalNumber decimalNumberWithMantissa:1 exponent:0 isNegative:YES]];
+    imaginaryConjugate.imaginary=YES;
+    complexConjugate.imaginary=imaginaryConjugate;
     NumberValue *numerator = [self multiplyBy:complexConjugate];
     NSDecimalNumber * denominator = [number multiplyBy:complexConjugate].real;
     if (![denominator doubleValue]) {
@@ -268,7 +275,7 @@
         return [NumberValue error:@"Complex Error"];//!deal with sqrt(i) here!
     } else {
         if (self.value<0) {
-            answer.imaginary=[[self.real decimalNumberByMultiplyingBy:[NSDecimalNumber number:-1]] squareRoot];
+            answer.imaginary=[self.real squareRoot];
         } else if (self.value>0) {
             answer.real=[self.real squareRoot];
         }
@@ -397,9 +404,6 @@
 
 - (void)setReal:(NSDecimalNumber *)real {
     if ([real isKindOfClass:[NSDecimalNumber class]]) {
-        if (real.imaginary) {
-            abort();
-        }
         real.imaginary=NO;
         _real=real;
     } else {

@@ -7,6 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "CalculatorButton.h"
 
 @interface CalculatorButtonsView : UIView
 

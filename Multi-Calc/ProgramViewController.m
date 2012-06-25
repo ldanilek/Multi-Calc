@@ -520,17 +520,22 @@
             [programInputs addObject:@""];
         }
     }
-    self.programBrain.inputs=[programInputs copy];
-    [self.programBrain compute];
-    if (self.firstResponding.text.length) {
-        for (int n=0; n<self.programBrain.inputs.count; n++) {
-            UITextField *input = [self.inputs objectAtIndex:n];
-            if (![self.firstResponding isEqual:input]) {
-                input.text=[self.programBrain.inputs objectAtIndex:n];
-            }
+    __weak ProgramViewController *weakSelf=self;
+    [self.computeQueue addOperationWithBlock:^{
+        weakSelf.programBrain.inputs=[programInputs copy];
+        [weakSelf.programBrain compute];
+        if (weakSelf.firstResponding.text.length) {
+            [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                for (int n=0; n<self.programBrain.inputs.count; n++) {
+                    UITextField *input = [self.inputs objectAtIndex:n];
+                    if (![self.firstResponding isEqual:input]) {
+                        input.text=[self.programBrain.inputs objectAtIndex:n];
+                    }
+                }
+                [weakSelf loadFromBrain];
+            }];
         }
-        [self loadFromBrain];
-    }
+    }];
 }
 
 @synthesize computeQueue=_computeQueue;

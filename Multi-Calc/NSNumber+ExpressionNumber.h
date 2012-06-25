@@ -33,12 +33,15 @@ typedef double(^RootOneVariable)(double guess, int precision);
 - (BOOL)isPowerOf10;
 - (id <MathExpressionProtocol>)derivative;
 @property (readonly, nonatomic) Function2Inputs function;
+@property (readonly, nonatomic) Function xFunction;
 @property (readonly, nonatomic) RootImplicit root;//input guess
 @property (readonly, nonatomic) RootOneVariable xRoot;
 - (Function2Inputs)slopeWithXConstant;
 @property (readonly, nonatomic) Function2Inputs slope;
 - (id <MathExpressionProtocol>)derivativeWithXConstant;
 - (id <MathExpressionProtocol>)derivativeWithXConstant:(BOOL)xConstant;
+
+- (id <MathExpressionProtocol>)multiplyBy:(id <MathExpressionProtocol>)other;
 
 @end
 

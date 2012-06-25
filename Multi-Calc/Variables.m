@@ -85,13 +85,15 @@
     int type = [[storedVariable valueForKey:VARIABLE_TYPE_KEY] intValue];
     id variableValue;
     if (type==VARIABLE_NUMBER) {
-        NumberValue *number=[NumberValue number:[NSDecimalNumber decimalNumberWithString:[storedVariable objectForKey:NUMBER_VARIABLE_VALUE_KEY]]];
-        number.imaginary=[NSDecimalNumber decimalNumberWithString:[storedVariable objectForKey:NUMBER_VARIABLE_IMAGINARY_KEY]];
+        NumberValue *number=[NumberValue number:[[storedVariable objectForKey:NUMBER_VARIABLE_VALUE_KEY] analyzeExpression].real];
+        NSDecimalNumber *imaginary = [[storedVariable objectForKey:NUMBER_VARIABLE_IMAGINARY_KEY] analyzeExpression].real;
+        imaginary.imaginary=YES;
+        number.imaginary=imaginary;
         number.error=[storedVariable objectForKey:NUMBER_VARIABLE_ERROR_KEY];
         variableValue=number;
     } else if (type==VARIABLE_ANGLE) {
-        NumberAngle *angle = [[NumberAngle alloc] initWithNumberValue:[NumberValue number:[NSDecimalNumber decimalNumberWithString:[storedVariable objectForKey:NUMBER_VARIABLE_VALUE_KEY]]]];
-        angle.numberValue.imaginary=[NSDecimalNumber decimalNumberWithString:[storedVariable objectForKey:NUMBER_VARIABLE_IMAGINARY_KEY]];
+        NumberAngle *angle = [[NumberAngle alloc] initWithNumberValue:[NumberValue number:[[storedVariable objectForKey:NUMBER_VARIABLE_VALUE_KEY] analyzeExpression].real]];
+        angle.numberValue.imaginary=[[storedVariable objectForKey:NUMBER_VARIABLE_IMAGINARY_KEY] analyzeExpression].real;
         angle.numberValue.error=[storedVariable objectForKey:NUMBER_VARIABLE_ERROR_KEY];
         variableValue=angle;
     } else if (type==VARIABLE_COORDINATE) {

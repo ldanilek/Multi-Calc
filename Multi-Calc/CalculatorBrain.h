@@ -44,7 +44,7 @@ typedef struct {
 - (NSArray *)functionsForParametric:(Equation *)equation;
 - (Function)functionForEquation:(NSString *)equation variable:(NSString *)variable;
 - (Function)functionForEquation:(Equation *)equation;
-- (void)deleteCharacterAtIndex:(int)index;
+- (void)deleteCharacter;
 
 - (void)deleteExpressionIndex:(int)index;
 - (int)expressionCount;
@@ -58,13 +58,20 @@ typedef struct {
 - (void)differentiateExpressionAtIndex:(int)index;
 
 - (NSString *)expressionToDisplay;
+- (int)expressionCursorIndex;
 
 - (void)equalsPressed;
 - (void)clearPressed;
-- (void)digitPressed:(NSString *)digit atIndex:(int)index;
-- (void)operationPressed:(NSString *)operation atIndex:(int)index;
+- (void)digitPressed:(NSString *)digit;
+- (void)operationPressed:(NSString *)operation;
 
 - (void)moveOperandUp:(int)index;
 - (void)moveOperandDown:(int)index;
+
+- (void)restorePreviousExpression;
+- (void)moveCursorLeft;
+- (void)moveCursorRight;
+
+- (NSDictionary *)exponentAttributes;
 
 @end

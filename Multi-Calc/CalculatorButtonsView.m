@@ -8,7 +8,22 @@
 
 #import "CalculatorButtonsView.h"
 
+@interface CalculatorButtonsView ()<UIActionSheetDelegate>
+
+
+
+@end
+
 @implementation CalculatorButtonsView
+
+- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
+    if (buttonIndex!=[actionSheet cancelButtonIndex]) {
+        NSString *title = [actionSheet buttonTitleAtIndex:buttonIndex];
+        UIButton *button = [[UIButton alloc] init];
+        [button setTitle:title forState:UIControlStateNormal];
+        [self.calculatorViewController performSelector:@selector(operationPressed:) withObject:button];
+    }
+}
 
 @synthesize calculatorViewController;
 
@@ -35,26 +50,41 @@
 }
 
 + (NSArray *)secondButtonPage {
-    return [NSArray arrayWithObjects:@"sqrt", @"sin", @"cos", @"tan", @"²", @"asin", @"acos", @"atan", @"π", @"csc", @"sec", @"cot", @"Φ", @"acsc", @"asec", @"acot", nil];
+    return [NSArray arrayWithObjects:@"sqrt", @"sin", @"cos", @"tan", @"²", @"log", @"ln", @"abs", @"π", @"10^", @"e^", @"int", @"Φ", @"!", @"%", @"°", nil];
 }
 
 + (NSArray *)thirdButtonPage {
-    return [NSArray arrayWithObjects:@"log", @"10^", @"ln", @"e^", @"a", @"b", @"c", @"d", @"e", @"f", @"g", @"h", @"i", @"j", @"k", @"l", nil];
+    return [NSArray arrayWithObjects:@"a", @"b", @"c", @"d", @"e", @"f", @"g", @"h", @"i", @"j", @"k", @"l", @"m", @"n", @"o", @"p", nil];
 }
 
 + (NSArray *)fourthButtonPage {
-    return [NSArray arrayWithObjects:@"m", @"n", @"o", @"p", @"q", @"r", @"s", @"t", @"u", @"v", @"w", @"x", @"y", @"z", @"abs", @"int", nil];
+    return [NSArray arrayWithObjects:@"q", @"r", @"s", @"t", @"u", @"v", @"w", @"x", @"y", @"z", @"A", @"B", @"C", @"D", @"E", @"F", nil];
 }
 
 + (NSArray *)fifthButtonPage {
-    return [NSArray arrayWithObjects:@"A", @"B", @"C", @"D", @"E", @"F", @"G", @"H", @"I", @"J", @"K", @"L", @"M", @"N", @"O", @"P", nil];
+    return [NSArray arrayWithObjects:@"G", @"H", @"I", @"J", @"K", @"L", @"M", @"N", @"O", @"P", @"Q", @"R", @"S", @"T", @"U", @"V", nil];
 }
 
 + (NSArray *)sixthButtonPage {
-    return [NSArray arrayWithObjects:@"Q", @"R", @"S", @"T", @"U", @"V", @"W", @"X", @"Y", @"Z", @"!", @"%", @"θ", @"μ", @"Ans", @"°", @"#", @"&", @"$", @"42", nil];
+    return [NSArray arrayWithObjects: @"W", @"X", @"Y", @"Z", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
 }
 
-- (UIButton *)buttonForPage:(unsigned int)buttonPage index:(unsigned int)index
+- (void)trigPressed:(UIButton *)sender {
+    NSString *function = sender.currentTitle;
+    NSString *inverseFunction = [@"a" stringByAppendingString:function];
+    NSString *recipocal = @"csc";
+    if ([function isEqualToString:@"cos"]) {
+        recipocal=@"sec";
+    } else if ([function isEqualToString:@"tan"]) {
+        recipocal=@"cot";
+    }
+    //add tanh when I figure out what it means
+    NSString *reciprocalInverse = [@"a" stringByAppendingString:recipocal];
+    UIActionSheet *choices = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:function otherButtonTitles:inverseFunction, recipocal, reciprocalInverse, nil];
+    [choices showInView:self];
+}
+
+- (CalculatorButton *)buttonForPage:(unsigned int)buttonPage index:(unsigned int)index
 {
     SEL toSend = @selector(digitPressed:);
     double xMultiplier = 1;
@@ -72,7 +102,7 @@
     }
     UIFont *buttonFont = [UIFont fontWithName:@"Marker Felt" size:36*fontMultiplier];
     UIColor *buttonColor = [self randomColor];
-    UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
+    
     int row = index/4;
     int column = index%4;
     CGPoint buttonPlace=CGPointMake(column*PLACE, row*PLACE);
@@ -116,6 +146,7 @@
         biggerFontMultiplier=2;
     }
     CGRect buttonRect = CGRectMake(buttonPlace.x*xMultiplier, buttonPlace.y*yMultiplier, 40*xMultiplier, 40*yMultiplier);
+    CalculatorButton *button = [[CalculatorButton alloc] initWithFrame:buttonRect];
     double bigSize = 45;
     if (iPad) {
         bigSize = 41*xMultiplier;
@@ -139,7 +170,12 @@
     button.frame = buttonRect;[button setTitleColor:buttonColor forState:UIControlStateNormal];
     [button setTitle:title forState:UIControlStateNormal];
     button.titleLabel.font=buttonFont;
-    [button addTarget:self.calculatorViewController action:toSend forControlEvents:UIControlEventTouchUpInside];
+    id target = self.calculatorViewController;
+    if ([title isEqualToString:@"sin"]||[title isEqualToString:@"cos"]||[title isEqualToString:@"tan"]) {
+        target=self;
+        toSend=@selector(trigPressed:);
+    }
+    [button addTarget:target action:toSend forControlEvents:UIControlEventTouchUpInside];
     return button;
 }
 
