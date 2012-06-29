@@ -17,7 +17,7 @@
 #import "TestFlight.h"
 #endif
 
-#define BETA_TESTING 1
+#define BETA_TESTING 0
 
 #if BETA_TESTING
 #define NSLog TFLog

@@ -38,6 +38,8 @@ typedef enum {
     OperationInt,
     
     OperationFactorial,
+    OperationPermutation,
+    OperationCombination,
     
 } Operation;
 

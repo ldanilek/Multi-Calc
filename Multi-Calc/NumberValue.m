@@ -15,8 +15,10 @@
 @implementation NumberValue
 
 - (id)forwardingTargetForSelector:(SEL)aSelector {
-    if ([[[NumberAngle alloc] initWithNumberValue:self] respondsToSelector:aSelector]) {
-        return [[NumberAngle alloc] initWithNumberValue:self];
+    NumberAngle *angle = [[NumberAngle alloc] init];
+    angle.numberValue=self;
+    if ([angle respondsToSelector:aSelector]) {
+        return angle;
     }
     return self.real;
 }
@@ -349,15 +351,6 @@
     return [average subtract:difference];
 }
 
-#define FACTORIAL_OVERFLOW_CUTOFF 104
-
-- (NumberValue *)factorial {
-    if ([self.real intValue]>=FACTORIAL_OVERFLOW_CUTOFF) {
-        return [NumberValue error:OVERFLOWERROR];
-    }
-    return [NumberValue number:[self.real factorial]];
-}
-
 - (NSString *)display {
     if (self.error) {
         return self.error;
@@ -449,8 +442,15 @@
     return nil;
 }
 
-- (id)initWithNumberValue:(NumberValue *)value {
+- (id)initWithNumberValue:(NumberValue *)value {//input default unit
     if (self=[super init]) {
+        if (![self settingRadians]) {//convert to radians from degrees
+            
+            NSDecimalNumber *pi = [NSDecimalNumber decimalNumberWithString:@"3.1415926535897932384626433832795"];
+            NSDecimalNumber *conversionDegreesToRadians = [pi decimalNumberByDividingBy:[NSDecimalNumber decimalNumberWithString:@"180"]];
+            
+            value=[value multiplyBy:[NumberValue number:conversionDegreesToRadians]];
+        }
         self.numberValue=value;
     }
     return self;
@@ -461,6 +461,10 @@
         self.numberValue=[NumberValue number:[NSDecimalNumber number:value]];
     }
     return self;
+}
+
+- (void)setNumberValue:(NumberValue *)numberValue {
+    _numberValue=numberValue;
 }
 
 @synthesize numberValue=_numberValue;
@@ -488,67 +492,34 @@
     if ([(id)self error]) {
         return (NSString *)[(id)self error];
     }
-    BOOL(^substantialDouble)(double) = ^(double value) {
-        double minimum=-1*pow(10,-50);
-        double maximum=pow(10, -50);
-        BOOL big = !((minimum<value)&&(value<maximum));
-        return big;
-    };
-    NSString *(^realimagDisplay)(NSDecimalNumber *, NSDecimalNumber *) = ^NSString *(NSDecimalNumber * real, NSDecimalNumber * imag) {
-        double imaginary = [imag doubleValue];
-        NSString *display;
-        double realNumber = [real doubleValue];
-        if (substantialDouble(imaginary)) {
-            BOOL imaginaryPartIsNegative = imaginary<0;
-            if (imaginaryPartIsNegative) {
-                imaginary*=-1;
-                imag=[imag decimalNumberByMultiplyingBy:[NSDecimalNumber number:-1]];
-            }
-            NSString *imagDisplay=[NSNumberFormatter stringFromDecimal:imag];
-            if (imaginary==1) imagDisplay=@"";
-            if (substantialDouble(realNumber)) {
-                NSString *realDisplay = [NSNumberFormatter stringFromDecimal:real];
-                if (imaginaryPartIsNegative) {
-                    display = [NSString stringWithFormat:@"%@-%@", realDisplay, imagDisplay];
-                } else {
-                    display = [NSString stringWithFormat:@"%@+%@", realDisplay, imagDisplay];
-                }
-            } else {
-                if (imaginaryPartIsNegative) {
-                    display = [NSString stringWithFormat:@"-%@", imagDisplay];
-                } else {
-                    display = [NSString stringWithFormat:@"%@", imagDisplay];
-                }
-            }
-        } else {
-            display = [NSNumberFormatter stringFromDecimal:real];
-        }
-        return display;
-    };
     if ([self settingRadians]) {
-        return realimagDisplay(self.numberValue.real, self.numberValue.imaginary);
+        return [self.numberValue display];
     } else {
-        if ([self.numberValue.real isKindOfClass:[NSDecimalNumber class]]) {
-            NSDecimalNumber * real = [self.numberValue.real decimalNumberByMultiplyingBy:[NSDecimalNumber decimalNumberWithString:@"180"]];
-            real = [real decimalNumberByDividingBy:[NSDecimalNumber decimalNumberWithString:@"3.1415926535897932384626433832795"]];
-            NSDecimalNumber * imaginary = [self.numberValue.imaginary decimalNumberByMultiplyingBy:[NSDecimalNumber decimalNumberWithString:@"180"]];
-            imaginary = [imaginary decimalNumberByDividingBy:[NSDecimalNumber decimalNumberWithString:@"3.1415926535897932384626433832795"]];
-            return [NSString stringWithFormat:@"%@°", realimagDisplay(self.numberValue.real,self.numberValue.imaginary)];
-        } else {
-            NSLog(@"%@", [self.numberValue.real class]);
-            abort();
-        }
+        NSDecimalNumber *pi = [NSDecimalNumber decimalNumberWithString:@"3.1415926535897932384626433832795"];
+        NSDecimalNumber *conversionRadiansToDegrees = [[NSDecimalNumber decimalNumberWithString:@"180"] decimalNumberByDividingBy:pi];
+        NSDecimalNumber *conversionDegreesToRadians = [pi decimalNumberByDividingBy:[NSDecimalNumber decimalNumberWithString:@"180"]];
+        
+        self.numberValue.real = [self.numberValue.real decimalNumberByMultiplyingBy:conversionRadiansToDegrees];
+        self.numberValue.imaginary = [self.numberValue.imaginary decimalNumberByMultiplyingBy:conversionRadiansToDegrees];
+        NSString *degreesDisplay = [self.numberValue display];
+        
+        //need to convert back
+        self.numberValue.real = [self.numberValue.real decimalNumberByMultiplyingBy:conversionDegreesToRadians];
+        self.numberValue.imaginary=[self.numberValue.imaginary decimalNumberByMultiplyingBy:conversionDegreesToRadians];
+        
+        return [NSString stringWithFormat:@"%@°", degreesDisplay];
     }
 }
 
 - (NumberValue *)sine {
-    double sine = sin(self.value);
+    return [NumberValue number:[[self numberValue].real sine]];
+    /*double sine = sin(self.value);
     if ((sine>pow(10, -14))||(sine<-1*pow(10, -14))) {
         
         return [NumberValue value:sine];
     } else {
         return [NumberValue value:0];
-    }
+    }*/
 }
 - (NumberValue *)cosine {
     return [NumberValue value:cos(self.value)];

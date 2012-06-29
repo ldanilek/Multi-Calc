@@ -17,4 +17,6 @@
 
 @interface VariablePickerTableViewController : UIViewController
 
+@property (weak) id <VariablePickerPresenterProtocol> delegate;
+
 @end

@@ -12,6 +12,7 @@
 
 @implementation NSString (ConvenienceString)
 
+#warning RoundUp
 - (NSString *)roundDecimalPlaces:(unsigned int)decimals {
     NSString *rounded = [NSString stringWithString:self];
     if ([rounded containsString:@"."]) {

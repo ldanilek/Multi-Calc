@@ -9,17 +9,17 @@
 #import <UIKit/UIKit.h>
 #import "NSString+MathematicAnalyzation.h"
 
-@interface ProgramQuikCalc : UIViewController <UIPickerViewDelegate, UIPickerViewDataSource, UITextFieldDelegate, UIAlertViewDelegate>
-@property (strong, nonatomic) IBOutlet UIButton *backButton;
-@property (strong, nonatomic) IBOutlet UITextField *calculateExpression;
-@property (strong, nonatomic) IBOutlet UILabel *answerLabel;
-@property (strong, nonatomic) IBOutlet UIView *tapSensitiveView;
+@interface ProgramQuikCalc : UIViewController <UITextFieldDelegate, UIAlertViewDelegate, UITableViewDataSource, UITableViewDelegate>
 
-@property (strong, nonatomic) NSString *nameOfProgram;
+@property (weak, nonatomic) IBOutlet UITextField *calculateExpression;
+@property (weak, nonatomic) IBOutlet UILabel *answerLabel;
+@property (weak, nonatomic) IBOutlet UIView *tapSensitiveView;
 
-@property (retain) NSArray *outputsAndInputsToUse;
+@property (retain) NSArray *variableTitles;
+@property (strong) NSArray *variableValues;//also strings
 
-@property (retain, nonatomic) IBOutlet UIPickerView *picker;
+@property (weak, nonatomic) IBOutlet UITableView *titleTableView;
+@property (weak, nonatomic) IBOutlet UITableView *valueTableView;
 
 - (IBAction)backToProgram:(id)sender;
 

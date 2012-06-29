@@ -19,9 +19,36 @@
 - (void)performScroll;
 @property (weak, nonatomic) IBOutlet UITextView *expressionTextView;
 - (void)noBlinkingOrCursor;
+@property (strong, nonatomic) NSAttributedString *attributedText;
 @end
 
 @implementation CalculatorViewController
+
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
+    if ([segue.identifier isEqualToString:@"Pick Variable"]) {
+        UINavigationController *destination = segue.destinationViewController;
+        VariablePickerTableViewController *picker = (VariablePickerTableViewController *)destination.visibleViewController;
+        picker.delegate=self;
+    }
+}
+
+- (void)variablePicker:(VariablePickerTableViewController *)variablePicker pickedVariableOrConstant:(NSString *)variableOrConstant withValue:(NSString *)variableValue {
+    UIButton *dumbButton = [[UIButton alloc]init];
+    [dumbButton setTitle:variableOrConstant forState:UIControlStateNormal];
+    [self digitPressed:dumbButton];
+    [self dismissModalViewControllerAnimated:YES];
+}
+
+- (NSDictionary *)unrepeatableAttributes {
+    return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont systemFontOfSize:2], NSFontAttributeName, nil];
+}
+
+- (void)setAttributedText:(NSAttributedString *)attributedText {
+    _attributedText=attributedText;
+    NSMutableAttributedString *plusSpace = [[NSMutableAttributedString alloc] initWithAttributedString:attributedText];
+    [plusSpace appendAttributedString:[[NSAttributedString alloc] initWithString:@" " attributes:[self unrepeatableAttributes]]];
+    self.expressionTextView.attributedText=plusSpace;
+}
 
 - (void)tryToSimplify:(NSNumber *)expressionNumber {
     int expressionIndex = [expressionNumber intValue];
@@ -52,10 +79,15 @@
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
     NSString *titleOfButton = [actionSheet buttonTitleAtIndex:buttonIndex];
     int expressionIndex = [self.expressions indexPathForSelectedRow].row;
+    if ([self.answersTable indexPathForSelectedRow]) {
+        expressionIndex = [self.answersTable indexPathForSelectedRow].row;
+    }
     if ([titleOfButton containsString:@"Insert Expression"]) {
         [self.brain digitPressed:[NSString stringWithFormat:@"(%@)",[self.brain expressionAtIndex:expressionIndex]]];
     } else if ([titleOfButton containsString:@"Insert Answer"]) {
         [self.brain digitPressed:[self.brain answerAtIndex:expressionIndex]];
+    } else if ([titleOfButton containsString:@"Store Answer"]) {
+        [self.brain storeAnswerInX:expressionIndex];
     } else if ([titleOfButton containsString:@"Simplify"]) {
         if (![self.brain simplifiedAtIndex:expressionIndex]) {
             UIActivityIndicatorView *activityIndicator = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleWhiteLarge];
@@ -106,10 +138,10 @@
 - (IBAction)operationPressed:(UIButton *)sender
 {
     NSString *operation = sender.currentTitle;
-    [self operationName:operation];
-    if (self.brain.rpn) {
+    if (!operation) {
+        operation=sender.currentAttributedTitle.string;
     }
-    [self expressionsChanged];
+    [self operationName:operation];
 }
 
 - (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView {
@@ -126,8 +158,8 @@
 - (void)insertCursor {
 //#if __IPHONE_OS_VERSION_MAX_ALLOWED>=60000
     if ([self.expressionTextView respondsToSelector:@selector(setAttributedText:)]) {
-        NSMutableAttributedString *newLineText = [[NSMutableAttributedString alloc] initWithAttributedString:self.expressionTextView.attributedText];
-        NSAttributedString *cursor = [[NSAttributedString alloc] initWithString:CURSOR];
+        NSMutableAttributedString *newLineText = [[NSMutableAttributedString alloc] initWithAttributedString:self.attributedText];
+        NSAttributedString *cursor = [[NSAttributedString alloc] initWithString:CURSOR attributes:[self.brain defaultAttributes]];
         if (self.cursorIndex) {
             NSAttributedString *previousCharacter = [newLineText attributedSubstringFromRange:NSMakeRange(self.cursorIndex-1, 1)];
             if ([previousCharacter attribute:NSBaselineOffsetAttributeName atIndex:0 effectiveRange:nil]) {
@@ -135,7 +167,7 @@
             }
         }
         [newLineText insertAttributedString:cursor atIndex:self.cursorIndex];
-        self.expressionTextView.attributedText=newLineText;
+        self.attributedText=newLineText;
     } else {
 //#endif
         NSString *newLineText = self.expressionTextView.text;
@@ -163,12 +195,12 @@
 - (void)removeCursor {
 //#if __IPHONE_OS_VERSION_MAX_ALLOWED>=60000
     if ([self.expressionTextView respondsToSelector:@selector(setAttributedText:)]) {
-        NSMutableAttributedString *text = [[NSMutableAttributedString alloc] initWithAttributedString:self.expressionTextView.attributedText];
+        NSMutableAttributedString *text = [[NSMutableAttributedString alloc] initWithAttributedString:self.attributedText];
         NSRange rangeOfCursor = [[text string] rangeOfString:CURSOR];
         if (rangeOfCursor.length) {
             [text replaceCharactersInRange:rangeOfCursor withAttributedString:[[NSAttributedString alloc] initWithString:@""]];
         }
-        self.expressionTextView.attributedText=text;
+        self.attributedText=text;
     } else {
 //#endif
         self.expressionTextView.text=[self.expressionTextView.text deleteSubstring:CURSOR];
@@ -191,7 +223,7 @@
 }
 
 - (void)equals {
-    if (!self.expressionTextView.text.length) {
+    if (!self.brain.expressionToDisplay.length) {
         [self.brain restorePreviousExpression];
     }
     NSOperationQueue * calculateQueue = [[NSOperationQueue alloc] init];
@@ -200,9 +232,7 @@
     };
     void(^calculationBlock)(void) = ^(void) {
         [self.brain equalsPressed];
-        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            uiBlock();
-        }];
+        [[NSOperationQueue mainQueue] addOperationWithBlock:uiBlock];
     };
     NSBlockOperation *calculation = [NSBlockOperation blockOperationWithBlock:calculationBlock];
     [calculateQueue addOperation:calculation];
@@ -211,9 +241,7 @@
 - (void)operationName:(NSString *)operation
 {
     [self noBlinkingOrCursor];
-    if ([operation isEqual:@"C"]) {
-        [self clear];
-    } else if ([operation isEqualToString:@"="]) {//=
+    if ([operation isEqualToString:@"="]) {//=
         [self equals];
     } else if ([operation isEqual:@"⬅"]) {
         [self.brain deleteCharacter];
@@ -227,6 +255,7 @@
         }
         
         [self.brain operationPressed:operation];
+        [self expressionsChanged];
     }
 }
 
@@ -240,12 +269,16 @@
     if ([self.brain expressionCount]) {
         NSIndexPath *lastIndexPath = [NSIndexPath indexPathForRow:[self.brain expressionCount]-1 inSection:0];
         [self.expressions scrollToRowAtIndexPath:lastIndexPath atScrollPosition:UITableViewScrollPositionBottom animated:YES];
+        [self.answersTable scrollToRowAtIndexPath:lastIndexPath atScrollPosition:UITableViewScrollPositionBottom animated:YES];
     }
 }
 
 - (IBAction)digitPressed:(UIButton *)sender
 {
-    NSString *digit = sender.titleLabel.text;
+    NSString *digit = sender.currentTitle;
+    if (!digit) {
+        digit=sender.currentAttributedTitle.string;
+    }
     [self.brain digitPressed:digit];
     [self reloadExpression];
 }
@@ -266,7 +299,7 @@
     if (!self.buttonViews) {
         CGRect newFrame = self.buttonScrollView.bounds;
         self.buttonViews=[NSArray array];
-        for (int n=0; n<6; n++) {
+        for (int n=0; n<3; n++) {
             CalculatorButtonsView *buttonView = [[CalculatorButtonsView alloc] initWithFrame:newFrame];
             buttonView.calculatorViewController=self;
             [self.buttonScrollView addSubview:buttonView];
@@ -298,7 +331,7 @@
     if ([expression isKindOfClass:[NSAttributedString class]]) {
 //#if __IPHONE_OS_VERSION_MAX_ALLOWED>=60000
 //for old compiler
-        self.expressionTextView.attributedText = (NSAttributedString *)expression;
+        self.attributedText=(NSAttributedString *)expression;
 //#endif
     } else {
         self.expressionTextView.text=expression;
@@ -309,6 +342,7 @@
 - (void)expressionsChanged {
     [self reloadExpression];
     [self.expressions reloadData];
+    [self.answersTable reloadData];
     [self scrollToLastExpression];
     if (BETA_TESTING) {
         if (self.brain.rpn) {
@@ -319,16 +353,33 @@
     }
 }
 
+- (void)scrollViewDidScroll:(UIScrollView *)scrollView {
+    if ([scrollView isKindOfClass:[UITableView class]]) {
+        self.expressions.contentOffset=scrollView.contentOffset;
+        self.answersTable.contentOffset=scrollView.contentOffset;
+    }
+}
+
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
     return 1;
+}
+
+- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
+    NSString *title;
+    if ([tableView isEqual:self.expressions]) {
+        title = @"Expression";
+    } else {
+        title = @"Answer";
+    }
+    return title;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     return [self.brain expressionCount];
 }
 
-- (CGRect)rectOfTableViewCellFrame:(CGRect)cellFrame {
-    return CGRectMake(self.expressions.frame.origin.x+cellFrame.origin.x,self.expressions.frame.origin.y+cellFrame.origin.y,cellFrame.size.width,cellFrame.size.height);
+- (CGRect)rectOfTableView:(UITableView *)tableView cellFrame:(CGRect)cellFrame {
+    return CGRectMake(tableView.frame.origin.x+cellFrame.origin.x,tableView.frame.origin.y+cellFrame.origin.y,cellFrame.size.width,cellFrame.size.height);
 }
 
 - (void)presentExpressionOptions {
@@ -341,16 +392,40 @@
         if (isInconsistentExpression) {
             actionSheet = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Differentiate", @"Insert Expression", @"Simplify", nil];
         } else {
-            actionSheet = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Insert Answer", @"Insert Expression", @"Simplify", nil];
+            actionSheet = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Insert Expression", @"Simplify", nil];
         }
     }
     BOOL iPad = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM();
-    if (iPad)[actionSheet showFromRect:[self rectOfTableViewCellFrame:[self.expressions rectForRowAtIndexPath:indexOfExpressionSelected]] inView:self.view animated:YES];
+    if (iPad) {
+        [actionSheet showFromRect:[self.expressions rectForRowAtIndexPath:indexOfExpressionSelected] inView:self.expressions animated:YES];
+    }
+    else [actionSheet showFromTabBar:self.tabBarController.tabBar];
+}
+
+- (void)presentAnswerOptions {
+    UIActionSheet *actionSheet;
+    NSIndexPath *indexOfExpressionSelected = [self.answersTable indexPathForSelectedRow];
+    if (self.brain.rpn) {
+        [self.answersTable deselectRowAtIndexPath:indexOfExpressionSelected animated:YES];
+    } else {
+        BOOL isInconsistentAnswer = [self.brain inconsistentExpressionAtIndex:indexOfExpressionSelected.row];
+        if (isInconsistentAnswer) {
+            actionSheet = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Differentiate", nil];
+        } else {
+            actionSheet = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Insert Answer", @"Store Answer in X", nil];
+        }
+    }
+    BOOL iPad = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM();
+    if (iPad)[actionSheet showFromRect:[self.answersTable rectForRowAtIndexPath:indexOfExpressionSelected] inView:self.answersTable animated:YES];
     else [actionSheet showFromTabBar:self.tabBarController.tabBar];
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
-    [self presentExpressionOptions];
+    if ([tableView isEqual:self.expressions]) {
+        [self presentExpressionOptions];
+    } else {
+        [self presentAnswerOptions];
+    }
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -362,19 +437,27 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    static NSString *CellIdentifier = @"ExpressionCell";
-    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
-    if (!cell) {
-        cell=[[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue2 reuseIdentifier:CellIdentifier];
+    UITableViewCell *cell;
+    if ([tableView isEqual:self.expressions]) {
+        static NSString *CellIdentifier = @"ExpressionCell";
+        cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+        if (!cell) {
+            cell=[[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:CellIdentifier];
+        }
+        NSString *title = [self.brain expressionAtIndex:indexPath.row];
+        cell.textLabel.text=title;
+        cell.textLabel.textAlignment=UITextAlignmentLeft;
+        cell.textLabel.textColor=[UIColor darkGrayColor];
+    } else {
+        static NSString *CellIdentifier = @"AnswerCell";
+        cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+        if (!cell) {
+            cell=[[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:CellIdentifier];
+        }
+        NSString *answer = [self.brain answerAtIndex:indexPath.row];
+        cell.textLabel.text=answer;
     }
-    NSString *title = [self.brain expressionAtIndex:indexPath.row];
-    NSString *answer = [self.brain answerAtIndex:indexPath.row];
-    cell.textLabel.text=title;
-    cell.detailTextLabel.text=answer;
-    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
-        cell.detailTextLabel.font=[UIFont systemFontOfSize:60];
-        //cell.textLabel.font=[UIFont systemFontOfSize:30];
-    }
+    
     return cell;
 }
 
@@ -390,6 +473,8 @@
         [self.brain moveCursorLeft];
     } else if ([mode isEqualToString:@">"]) {
         [self.brain moveCursorRight];
+    } else if ([mode equals:@"C"]) {
+        [self clear];
     }
     [self blink];
 }
@@ -425,9 +510,9 @@
     [super viewDidLayoutSubviews];
     if (self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown) {
         if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
-            self.expressions.frame=CGRectMake(6, 50, 755, 318);
+            self.expressions.frame=CGRectMake(6, 50, 338, 318);
         } else {
-            self.expressions.frame=CGRectMake(6, 50, 307, 115);
+            self.expressions.frame=CGRectMake(6, 50, 162, 115);
         }
     } else {
         CGRect screen = [[UIScreen mainScreen] bounds];

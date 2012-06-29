@@ -93,7 +93,9 @@
         variableValue=number;
     } else if (type==VARIABLE_ANGLE) {
         NumberAngle *angle = [[NumberAngle alloc] initWithNumberValue:[NumberValue number:[[storedVariable objectForKey:NUMBER_VARIABLE_VALUE_KEY] analyzeExpression].real]];
-        angle.numberValue.imaginary=[[storedVariable objectForKey:NUMBER_VARIABLE_IMAGINARY_KEY] analyzeExpression].real;
+        NSDecimalNumber *number = [[storedVariable objectForKey:NUMBER_VARIABLE_IMAGINARY_KEY] analyzeExpression].real;
+        number.imaginary=YES;
+        angle.numberValue.imaginary=number;
         angle.numberValue.error=[storedVariable objectForKey:NUMBER_VARIABLE_ERROR_KEY];
         variableValue=angle;
     } else if (type==VARIABLE_COORDINATE) {

@@ -9,8 +9,9 @@
 #import <UIKit/UIKit.h>
 #import "Equation.h"
 #import "MultiCalcProtocol.h"
+#import "VariablePickerTableViewController.h"
 
-@interface EquationEditViewController : UIViewController
+@interface EquationEditViewController : UIViewController <VariablePickerPresenterProtocol>
 
 - (IBAction)typeChanged:(UISegmentedControl *)sender;
 - (IBAction)implicitValueChanged:(UISegmentedControl *)sender;

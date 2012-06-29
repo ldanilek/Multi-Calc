@@ -7,15 +7,20 @@
 //
 
 #import "PermutComboBrain.h"
+#import "NSDecimalNumber+AdvancedMath.h"
+
+static unsigned long long factorialFunction(long long toFactorial) {
+    if (toFactorial<=1) {
+        return 1;
+    } else {
+        return factorialFunction(toFactorial-1)*toFactorial;
+    }
+}
 
 @implementation PermutComboBrain
 
 @synthesize comboAnswer=_comboAnswer, r=_r, n=_n, toFactorial=_toFactorial, factorialed=_factorialed, permutAnswer=_permutAnswer, permutN=_permutN, permutR=_permutR;
 
-static unsigned long long factorialFunction(int tofactorial) {
-    if (tofactorial<=1) return (unsigned long long)1;
-    return tofactorial*factorialFunction(tofactorial-1);
-};
 
 - (void)compute
 {
@@ -159,20 +164,75 @@ static unsigned long long factorialFunction(int tofactorial) {
     return formula;
 }
 
+- (NSArray *)quikComputingTitles {
+    return [NSArray arrayWithObjects:@"C answer", @"P answer", @"Cn", @"Cr", @"Pn", @"Pr", @"x!", @"x", nil];
+}
+
 - (NSArray *)quikComputingValues {
     NSString *(^longLongDisplay)(unsigned long long) = ^(unsigned long long longLong) {
         NSString *display = [NSString stringWithFormat:@"%lld", longLong];
         return display;
     };
-    NSString *(^displayOutput)(NSString *name, unsigned long long) = ^(NSString *name, unsigned long long value) {
-        NSString *display = [NSString stringWithFormat:@"%@: %@", name, longLongDisplay(value)];
-        return display;
+    NSString *(^displayOutput)(unsigned long long) = ^(unsigned long long value) {
+        return longLongDisplay(value);
     };
-    NSString *(^displayInput)(NSString *, NumberValue *) = ^(NSString *name, NumberValue *value) {
-        NSString *display = [NSString stringWithFormat:@"%@: %@", name, [value display]];
-        return display;
-    };
-    return [NSArray arrayWithObjects:displayOutput(@"C", self.comboAnswer), displayOutput(@"P", self.permutAnswer), displayInput(@"Cn", self.n), displayInput(@"Cr", self.r), displayInput(@"Pn", self.permutN), displayInput(@"Pr", self.permutR), displayOutput(@"x!", self.factorialed), displayInput(@"x", [NumberValue value:self.toFactorial]), nil];
+    return [NSArray arrayWithObjects:displayOutput(self.comboAnswer), displayOutput(self.permutAnswer), [self.n display], [self.r display], [self.permutN display], [self.permutR display], displayOutput(self.factorialed), [[NumberValue value:self.toFactorial] display], nil];
+}
+
+@end
+
+
+@implementation NumberValue (PermutationCombination)
+
+- (NumberValue *)permutation:(NumberValue *)second {
+    NumberValue *one = [NumberValue number:[NSDecimalNumber one]];
+    NumberValue *permutAnswer=one;
+    //k=n-r
+    //P = n!/(n-r)!
+    NumberValue *n = self;
+    NumberValue *r = second;
+    NumberValue * nMinusR = [n subtract:r];
+    for (NumberValue *num=[nMinusR add:one]; [[num real] unsignedLongLongValue]<=[[n real] unsignedLongLongValue]; num=[num add:one]) {
+        permutAnswer=[permutAnswer multiplyBy:num];
+    }
+    return permutAnswer;
+}
+
+- (NumberValue *)combination:(NumberValue *)second {
+    //k=n-r
+    //C = n!/(n-r)!r!
+    NumberValue *one = [NumberValue number:[NSDecimalNumber one]];
+    NumberValue *n = self;
+    NumberValue *r = second;
+    NumberValue *nMinusR = [n subtract:r];
+	NumberValue * comboAnswer;
+    if ([[nMinusR real] unsignedLongLongValue]>[[r real] unsignedLongLongValue]) {
+        NumberValue * numerator=one;
+        for (NumberValue * num=[nMinusR add:one]; [[num real] unsignedLongLongValue]<=[[n real] unsignedLongLongValue]; num=[num add:one]) {
+            numerator=[numerator multiplyBy:num];
+        }
+        NumberValue * rFactorial = [r factorial];
+        comboAnswer=[numerator divideBy:rFactorial];
+    } else if (n==r) {
+        comboAnswer=one;
+    } else {
+        NumberValue * numerator=one;
+        for (NumberValue *num=[r add:one]; [[num real] unsignedLongLongValue]<=[[n real] unsignedLongLongValue]; num=[num add:one]) {
+            numerator=[numerator multiplyBy:num];
+        }
+        NumberValue * kFactorial = [nMinusR factorial];
+        comboAnswer=[numerator divideBy:kFactorial];
+    }
+    return comboAnswer;
+}
+
+#define FACTORIAL_OVERFLOW_CUTOFF 104
+
+- (NumberValue *)factorial {
+    if ([self.real intValue]>=FACTORIAL_OVERFLOW_CUTOFF) {
+        return [NumberValue error:OVERFLOWERROR];
+    }
+    return [NumberValue number:[self.real factorial]];
 }
 
 @end

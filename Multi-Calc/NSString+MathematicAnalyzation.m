@@ -84,22 +84,39 @@
 
 - (NSString *)pad {
     NSString *padded = [NSString stringWithString:self];
+    int nestedParenthesis = 0;
+    int startingNestedParenthesis=0;
+    int endingNestedParenthesis=0;
+    for (int indexOfLetter=0; indexOfLetter<self.length; indexOfLetter++) {
+        NSRange rangeOfLetter = NSMakeRange(indexOfLetter, 1);
+        NSString *letter = [self substringWithRange:rangeOfLetter];
+        if ([letter equals:@"("]) {
+            nestedParenthesis++;
+        } else if ([letter equals:@")"]) {
+            nestedParenthesis--;
+            if (nestedParenthesis<0) {
+                startingNestedParenthesis--;
+            }
+        }
+    }
+    endingNestedParenthesis=nestedParenthesis-startingNestedParenthesis;
+    for (int n=0; n>startingNestedParenthesis; n--) {
+        padded = [@"(" stringByAppendingString:padded];
+    }
+    for (int n=0; n<endingNestedParenthesis; n++) {
+        padded=[padded stringByAppendingString:@")"];
+    }
     while ([padded occurancesOfString:@"("]>[padded occurancesOfString:@")"]) {
         padded=[padded stringByAppendingString:@")"];
     }
     while ([padded occurancesOfString:@")"]>[padded occurancesOfString:@"("]) {
         padded=[@"(" stringByAppendingString:padded];
     }
+    
     return padded;
 }
 
-static long long factorial(long long toFactorial) {
-    if (toFactorial<=1) {
-        return 1;
-    } else {
-        return factorial(toFactorial-1)*toFactorial;
-    }
-}
+
 
 #pragma mark Analyze Expression
 

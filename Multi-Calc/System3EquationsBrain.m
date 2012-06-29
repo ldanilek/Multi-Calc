@@ -138,11 +138,22 @@
 
 - (NSArray *)quikComputingValues {
     NSMutableArray *mutableComputingValues = [[NSMutableArray alloc] initWithCapacity:self.inputs.count+self.outputs.count/3];
-    [mutableComputingValues addObject:[NSString stringWithFormat:@"x: %@", [[[self.outputs objectAtIndex:0] deleteFirst:@"("] deleteFirst:@")"]]];
-    [mutableComputingValues addObject:[NSString stringWithFormat:@"y: %@", [[[self.outputs objectAtIndex:1] deleteFirst:@"("] deleteFirst:@")"]]];
-    [mutableComputingValues addObject:[NSString stringWithFormat:@"z: %@", [[[self.outputs objectAtIndex:2] deleteFirst:@"("] deleteFirst:@")"]]];
+    [mutableComputingValues addObject:[[[self.outputs objectAtIndex:0] deleteFirst:@"("] deleteFirst:@")"]];
+    [mutableComputingValues addObject:[[[self.outputs objectAtIndex:1] deleteFirst:@"("] deleteFirst:@")"]];
+    [mutableComputingValues addObject:[[[self.outputs objectAtIndex:2] deleteFirst:@"("] deleteFirst:@")"]];
     for (int inputIndex=0; inputIndex<self.inputs.count; inputIndex++) {
-        [mutableComputingValues addObject:[NSString stringWithFormat:@"%@: %@", [self.inputTitles objectAtIndex:inputIndex], [self.inputs objectAtIndex:inputIndex]]];
+        [mutableComputingValues addObject:[self.inputs objectAtIndex:inputIndex]];
+    }
+    return [mutableComputingValues copy];
+}
+
+- (NSArray *)quikComputingTitles {
+    NSMutableArray *mutableComputingValues = [[NSMutableArray alloc] initWithCapacity:self.inputs.count+self.outputs.count/3];
+    [mutableComputingValues addObject:@"x"];
+    [mutableComputingValues addObject:@"y"];
+    [mutableComputingValues addObject:@"z"];
+    for (int inputIndex=0; inputIndex<self.inputs.count; inputIndex++) {
+        [mutableComputingValues addObject:[self.inputTitles objectAtIndex:inputIndex]];
     }
     return [mutableComputingValues copy];
 }

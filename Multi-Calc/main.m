@@ -30,6 +30,9 @@ static void swizzle(void) {
     Method newPower = class_getInstanceMethod([NSDecimalNumber class], @selector(powerDecimal:));
     Method oldPower = class_getInstanceMethod([NSDecimalNumber class], @selector(decimalNumberByRaisingToPower:));
     method_exchangeImplementations(newPower, oldPower);
+    Method oldZero = class_getClassMethod([NSDecimalNumber class], @selector(zero));
+    Method newZero = class_getClassMethod([NSDecimalNumber class], @selector(zeroSwizzle));
+    method_exchangeImplementations(oldZero, newZero);
 }
 
 int main(int argc, char *argv[])

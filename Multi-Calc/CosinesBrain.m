@@ -26,8 +26,8 @@ typedef struct {
     double x = 0;
     double y = 0;
     Cartesian vertexA;
-    vertexA.x=x+1;
-    vertexA.y=y+1;
+    vertexA.x=x;
+    vertexA.y=y;
     return vertexA;
 }
 
@@ -35,15 +35,15 @@ typedef struct {
     double y = 0;
     double x = self.c;
     Cartesian vertexB;
-    vertexB.x=x+1;
-    vertexB.y=y+1;
+    vertexB.x=x;
+    vertexB.y=y;
     return vertexB;
 }
 
 + (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polarCoordinate {
     Cartesian cartesian;
-    cartesian.x=cos(polarCoordinate.theta)*polarCoordinate.r+1;
-    cartesian.y=sin(polarCoordinate.theta)*polarCoordinate.r+1;
+    cartesian.x=cos(polarCoordinate.theta)*polarCoordinate.r;
+    cartesian.y=sin(polarCoordinate.theta)*polarCoordinate.r;
     return cartesian;
 }
 
@@ -63,9 +63,12 @@ typedef struct {
     NumberCoordinate *(^coordinateFromCartesian)(Cartesian) = ^(Cartesian point) {
         return [[NumberCoordinate alloc] initWithX:[NumberValue value:point.x] y:[NumberValue value:point.y] z:[NumberValue error:@""]];
     };
-    Equation *lineA = [Equation lineFromPointA:coordinateFromCartesian([self vertexC]) toPointB:coordinateFromCartesian([self vertexB])];
-    Equation *lineB = [Equation lineFromPointA:coordinateFromCartesian([self vertexA]) toPointB:coordinateFromCartesian([self vertexC])];
-    Equation *lineC = [Equation lineFromPointA:coordinateFromCartesian([self vertexA]) toPointB:coordinateFromCartesian([self vertexB])];
+    NumberCoordinate *vertexA = coordinateFromCartesian([self vertexA]);
+    NumberCoordinate *vertexB = coordinateFromCartesian([self vertexB]);
+    NumberCoordinate *vertexC = coordinateFromCartesian([self vertexC]);
+    Equation *lineA = [Equation lineFromPointA:vertexC toPointB:vertexB];
+    Equation *lineB = [Equation lineFromPointA:vertexA toPointB:vertexC];
+    Equation *lineC = [Equation lineFromPointA:vertexA toPointB:vertexB];
     NSArray *lines = [NSArray arrayWithObjects:lineA, lineB, lineC, nil];
     [lines performOnObjects:^(Equation *line) {
         line.domainIncrement=.05;
@@ -91,7 +94,7 @@ typedef struct {
 - (NSString *)formula//a²=b²+c²-2bc*cos(A), sin(A)/a=sin(B)/b=sin(C)/c
 {
     if (!formula){
-        formula= @"Scroll for Area. To change output and input between degrees and radians, change radian setting in units menu. Law of Sines:sin(A)/a=sin(B)/b=sin(C)/c, Law of Cosines:a²=b²+c²-2bc*cos(A), Heron's formula: Area=√(s(s-a)(s-b)(s-c)). s is semiperimeter.";
+        formula= @"<p>To change output and input between degrees and radians, change radian setting in units menu. Scroll for area. In graph, vertex A is at the origin and vertex B is on the x-axis.</p><p>Law of Sines: sin(A)/a=sin(B)/b=sin(C)/c</p></p>Law of Cosines:a²=b²+c²-2bc*cos(A)</p><p>Heron's formula: Area=√(s(s-a)(s-b)(s-c)). s is semiperimeter.</p>";
     }
     return formula;
 }

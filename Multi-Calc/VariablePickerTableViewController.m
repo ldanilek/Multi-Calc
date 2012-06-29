@@ -125,7 +125,11 @@
     UITableViewCell *tappedCell = [tableView cellForRowAtIndexPath:indexPath];
     NSString *value = [tappedCell detailTextLabel].text;
     NSString *varorconst = [tappedCell textLabel].text;
-    [(UIViewController <VariablePickerPresenterProtocol>*)[self presentingViewController] variablePicker:self pickedVariableOrConstant:varorconst withValue:value];
+    if ([[self presentingViewController] respondsToSelector:@selector(variablePicker:pickedVariableOrConstant:withValue:)]) {
+        [(UIViewController <VariablePickerPresenterProtocol>*)[self presentingViewController] variablePicker:self pickedVariableOrConstant:varorconst withValue:value];
+    } else {
+        [self.delegate variablePicker:self pickedVariableOrConstant:varorconst withValue:value];
+    }
 }
 
 

@@ -8,13 +8,29 @@
 
 #import "CalculatorButtonsView.h"
 
-@interface CalculatorButtonsView ()<UIActionSheetDelegate>
+@interface CalculatorButtonsView ()<UIActionSheetDelegate, UIAlertViewDelegate>
 
 
 
 @end
 
+#import "VariablePickerTableViewController.h"
+
 @implementation CalculatorButtonsView
+
+- (BOOL)alertViewShouldEnableFirstOtherButton:(UIAlertView *)alertView {
+    NSString *input = [alertView textFieldAtIndex:0].text;
+    return input.length;
+}
+
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex  {
+    if (buttonIndex!=alertView.cancelButtonIndex) {
+        NSString *inputText = [alertView textFieldAtIndex:0].text;
+        UIButton *button = [[UIButton alloc] init];
+        [button setTitle:inputText forState:UIControlStateNormal];
+        [self.calculatorViewController performSelector:@selector(digitPressed:) withObject:button];
+    }
+}
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
     if (buttonIndex!=[actionSheet cancelButtonIndex]) {
@@ -54,23 +70,14 @@
 }
 
 + (NSArray *)thirdButtonPage {
-    return [NSArray arrayWithObjects:@"a", @"b", @"c", @"d", @"e", @"f", @"g", @"h", @"i", @"j", @"k", @"l", @"m", @"n", @"o", @"p", nil];
-}
-
-+ (NSArray *)fourthButtonPage {
-    return [NSArray arrayWithObjects:@"q", @"r", @"s", @"t", @"u", @"v", @"w", @"x", @"y", @"z", @"A", @"B", @"C", @"D", @"E", @"F", nil];
-}
-
-+ (NSArray *)fifthButtonPage {
-    return [NSArray arrayWithObjects:@"G", @"H", @"I", @"J", @"K", @"L", @"M", @"N", @"O", @"P", @"Q", @"R", @"S", @"T", @"U", @"V", nil];
-}
-
-+ (NSArray *)sixthButtonPage {
-    return [NSArray arrayWithObjects: @"W", @"X", @"Y", @"Z", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
+    return [NSArray arrayWithObjects:@"ABC", @"X", @"Y", @"Z", @"e", @"Vars", @"Ans", @"P", @"C", @"a", @"b", @"c", @"d", @"x", @"y", @"z", nil];
 }
 
 - (void)trigPressed:(UIButton *)sender {
     NSString *function = sender.currentTitle;
+    if (!function) {
+        function = sender.currentAttributedTitle.string;
+    }
     NSString *inverseFunction = [@"a" stringByAppendingString:function];
     NSString *recipocal = @"csc";
     if ([function isEqualToString:@"cos"]) {
@@ -81,7 +88,70 @@
     //add tanh when I figure out what it means
     NSString *reciprocalInverse = [@"a" stringByAppendingString:recipocal];
     UIActionSheet *choices = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:function otherButtonTitles:inverseFunction, recipocal, reciprocalInverse, nil];
-    [choices showInView:self];
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        [choices showFromRect:sender.frame inView:self animated:YES];
+    } else {
+        [choices showInView:self];
+    }
+}
+
+- (NSDictionary *)trigAttributes {
+    
+    UIColor *color = [UIColor colorWithRed:0 green:.5 blue:0 alpha:1];
+    
+    NSShadow *shadow = [[NSShadow alloc] init];
+    shadow.shadowBlurRadius=2;
+    shadow.shadowColor=color;
+    shadow.shadowOffset=CGSizeZero;
+    
+    
+    double fontSize = 30;
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM())fontSize*=2;
+    UIFont *font = [UIFont fontWithName:@"Marker Felt" size:fontSize];
+    return [NSDictionary dictionaryWithObjectsAndKeys:font, NSFontAttributeName, shadow, NSShadowAttributeName, color, NSForegroundColorAttributeName, nil];
+}
+
+- (UIFont *)defaultFont {
+    double fontSize = 36;
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        fontSize=36*2.5;
+    }
+    UIFont *buttonFont = [UIFont fontWithName:@"Marker Felt" size:fontSize];
+    return buttonFont;
+}
+
+- (void)textInputButtonPressed {
+    UIAlertView *input = [[UIAlertView alloc] initWithTitle:@"Enter custom text:" message:nil delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Done", nil];
+    input.alertViewStyle=UIAlertViewStylePlainTextInput;
+    [input show];
+}
+
+- (NSDictionary *)defaultAttributes {
+    UIColor *color = [self randomColor];
+    NSShadow *shadow = [[NSShadow alloc] init];
+    shadow.shadowBlurRadius=.5;
+    shadow.shadowColor=color;
+    shadow.shadowOffset=CGSizeZero;
+    return [NSDictionary dictionaryWithObjectsAndKeys:color, NSForegroundColorAttributeName, shadow, NSShadowAttributeName, nil];
+}
+
+- (NSDictionary *)customInputAttributes {
+    UIColor *color = [UIColor colorWithRed:.9 green:0 blue:0 alpha:1];
+    
+    NSShadow *shadow = [[NSShadow alloc] init];
+    shadow.shadowBlurRadius=2;
+    shadow.shadowColor=color;
+    shadow.shadowOffset=CGSizeZero;
+    
+    
+    double fontSize = 26;
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM())fontSize*=2;
+    UIFont *font = [UIFont fontWithName:@"Marker Felt" size:fontSize];
+    return [NSDictionary dictionaryWithObjectsAndKeys:font, NSFontAttributeName, shadow, NSShadowAttributeName, color, NSForegroundColorAttributeName, nil];
+}
+
+- (void)pickVariable {
+    [self.calculatorViewController performSegueWithIdentifier:@"Pick Variable" sender:self];
 }
 
 - (CalculatorButton *)buttonForPage:(unsigned int)buttonPage index:(unsigned int)index
@@ -96,11 +166,8 @@
     if (iPad) {
         yMultiplier=xMultiplier+.1;
     }
-    double fontMultiplier = 1;
-    if (iPad) {
-        fontMultiplier=2.5;
-    }
-    UIFont *buttonFont = [UIFont fontWithName:@"Marker Felt" size:36*fontMultiplier];
+    
+    UIFont *buttonFont = [self defaultFont];
     UIColor *buttonColor = [self randomColor];
     
     int row = index/4;
@@ -109,36 +176,24 @@
     NSArray *titles=nil;
     switch (buttonPage) {
         case 0:
-            titles = [self.class firstButtonPage];
+            titles = [self.class firstButtonPage];//digits and common operations
             break;
             
         case 1:
-            titles = [self.class secondButtonPage];
+            titles = [self.class secondButtonPage];//operations and functions
             break;
             
         case 2:
-            titles = [self.class thirdButtonPage];
-            break;
-            
-        case 3:
-            titles = [self.class fourthButtonPage];
-            break;
-            
-        case 4:
-            titles = [self.class fifthButtonPage];
-            break;
-            
-        case 5:
-            titles = [self.class sixthButtonPage];
+            titles = [self.class thirdButtonPage];//letters
             break;
     }
     NSString *title = [titles objectAtIndex:index];
     
-    if (buttonPage==1||buttonPage==2||buttonPage==3||buttonPage==5) toSend=@selector(operationPressed:);
-    if (title.length==1&&![title isEqualToString:@"%"]&&![title isEqualToString:@"!"]) {
+    if (buttonPage==1) toSend=@selector(operationPressed:);
+    if (title.length==1&&![title isEqualToString:@"%"]&&![title isEqualToString:@"!"]&&![title isEqualToString:@"²"]) {//digits
         toSend=@selector(digitPressed:);
     }
-    if (!buttonPage&&![title doubleValue]&&![title isEqualToString:@"."]&&![title isEqualToString:@"0"]) {
+    if (!buttonPage&&![title doubleValue]&&![title isEqualToString:@"."]&&![title isEqualToString:@"0"]) {//operations on first page
         toSend=@selector(operationPressed:);
     }
     double biggerFontMultiplier = 1;
@@ -166,15 +221,43 @@
             buttonFont = [UIFont fontWithName:@"Marker Felt" size:23*biggerFontMultiplier];
             break;
     }
+    button.frame = buttonRect;
     
-    button.frame = buttonRect;[button setTitleColor:buttonColor forState:UIControlStateNormal];
-    [button setTitle:title forState:UIControlStateNormal];
-    button.titleLabel.font=buttonFont;
+    NSDictionary *attributes = [self defaultAttributes];
+    
     id target = self.calculatorViewController;
+    
     if ([title isEqualToString:@"sin"]||[title isEqualToString:@"cos"]||[title isEqualToString:@"tan"]) {
         target=self;
+        attributes=[self trigAttributes];
         toSend=@selector(trigPressed:);
     }
+    if ([title isEqualToString:@"ABC"]) {
+        target=self;
+        attributes=[self customInputAttributes];
+        toSend=@selector(textInputButtonPressed);
+    }
+    if ([title isEqualToString:@"Vars"]) {
+        target=self;
+        attributes=[self customInputAttributes];
+        toSend=@selector(pickVariable);
+    }
+    if ([title isEqualToString:@"P"]||[title isEqualToString:@"C"]) {
+        toSend=@selector(operationPressed:);
+    }
+    
+    if ([button respondsToSelector:@selector(setAttributedTitle:forState:)]) {
+        NSAttributedString *attributedTitle = [[NSAttributedString alloc] initWithString:title attributes:attributes];
+        [button setAttributedTitle:attributedTitle forState:UIControlStateNormal];
+    } else {
+        [button setTitle:title forState:UIControlStateNormal];
+        [button setTitleColor:buttonColor forState:UIControlStateNormal];
+    }
+    button.titleLabel.font=buttonFont;
+    
+    
+    
+    
     [button addTarget:target action:toSend forControlEvents:UIControlEventTouchUpInside];
     return button;
 }

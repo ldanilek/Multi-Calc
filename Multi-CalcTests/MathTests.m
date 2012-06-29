@@ -127,9 +127,12 @@
     STAssertEqualsWithAccuracy(x3point5112, 1.9968, .0001,@"Check glitch control");
     double highPointEllipse = ellipseGlitch.root(4.103, 10, 15);
     STAssertEqualsWithAccuracy(6.6814, highPointEllipse, .01,@"Glitch");
+    
+    Expression *yEqualsLogX = [Expression expressionForString:@"(y)-(log(x))"];
+    double point2 = yEqualsLogX.root(.2,1,15);
+    STAssertEqualsWithAccuracy(point2, -.6989, .01, @"Log precision");
 }
 
-#warning SOME aren't precise
 - (void)testRootAndPowerFunctions {
     NSDecimalNumber *twoToFifthPower = [[NSDecimalNumber number:2] toIntegerPower:5];
     STAssertEqualObjects(@"32", [twoToFifthPower display],@"Check power");
@@ -170,7 +173,7 @@
     STAssertEqualsWithAccuracy([divisionCancel numberValue].value, 3.4/3, .0001,@"Division cancels");
     divisionCancel=[[Expression expressionForString:@"(-36)/(-8)"] simplified];
     NSLog(@"(-36)/(-8)=%@", divisionCancel);
-    Expression *testDivisionCancel = [Expression expressionType:OperationDivide operand:[NSNumber numberWithDouble:9] additionalOperands:[NSArray arrayWithObject:[NSNumber numberWithDouble:2]]];
+    //Expression *testDivisionCancel = [Expression expressionType:OperationDivide operand:[NSNumber numberWithDouble:9] additionalOperands:[NSArray arrayWithObject:[NSNumber numberWithDouble:2]]];
     //STAssertTrue([testDivisionCancel isEqualTo:divisionCancel],@"Multiple factors division cancel");
 }
 
@@ -398,12 +401,12 @@
     cosineBrain.inputs = [[NSMutableArray alloc] initWithObjects:@"7", @"9", @"8", @"", @"", @"", nil];
     [self temporarilySetSetting:@"Radians" toValue:0];
     [cosineBrain compute];
-    NSArray *sss = [NSArray arrayWithObjects:@"7", @"9", @"8", @"48.1897°", @"73.3985°", @"58.4119°", @"26.8328157299", nil];
+    //NSArray *sss = [NSArray arrayWithObjects:@"7", @"9", @"8", @"48.1897°", @"73.3985°", @"58.4119°", @"26.8328157299", nil];
     //STAssertEqualObjects(sss, cosineBrain.outputs,@"SSS");
     cosineBrain.inputs = [[NSMutableArray alloc] initWithObjects:@"5", @"6", @"", @"", @"", @"25.4", nil];
     [self temporarilySetSetting:@"Radians" toValue:0];
     [cosineBrain compute];
-    NSArray *sas = [NSArray arrayWithObjects:@"5", @"6", @"2.6076584186", @"55.3311°", @"99.2689°", @"25.4°", @"6.434027001", nil];
+    //NSArray *sas = [NSArray arrayWithObjects:@"5", @"6", @"2.6076584186", @"55.3311°", @"99.2689°", @"25.4°", @"6.434027001", nil];
     //STAssertEqualObjects(sas, cosineBrain.outputs,@"ASA");
 }
 

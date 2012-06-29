@@ -12,6 +12,8 @@
 #import "UIColor+Convenience.h"
 #import "NumberValue.h"
 #import "Expression.h"
+#import "NSString+ConvenienceString.h"
+#import "NSString+MathematicAnalyzation.h"
 
 @implementation Equation
 
@@ -58,8 +60,8 @@
     double changeInY = b.y.value-a.y.value;
     double initialX = a.x.value;
     double initialY = a.y.value;
-    NSString *xFunction = [NSString stringWithFormat:@"%gt+%g", changeInX, initialX];
-    NSString *yFunction = [NSString stringWithFormat:@"%gt+%g", changeInY, initialY];
+    NSString *xFunction = [NSString stringWithFormat:@"%@t+%@", [NSString displayOfDouble:changeInX], [NSString displayOfDouble:initialX]];
+    NSString *yFunction = [NSString stringWithFormat:@"%@t+%@", [NSString displayOfDouble:changeInY], [NSString displayOfDouble:initialY]];
     Equation *line = [[Equation alloc] initWithFunction:xFunction variable:@"t"];
     line.functionYString=yFunction;
     line.minDomain=0;

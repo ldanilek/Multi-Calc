@@ -10,8 +10,27 @@
 #import "NSNumber+ExpressionNumber.h"
 #import "NSNumberFormatter+DecimalNumber.h"
 #import "NSString+MathematicAnalyzation.h"
+#import "PermutComboBrain.h"
 
-@implementation NSDecimalNumber (AdvancedMath) 
+@implementation NSDecimalNumber (AdvancedMath)
+
+- (NSDecimalNumber *)sine {
+    //taylor series?
+    NSDecimalNumber * sum=[NSDecimalNumber zero];
+    BOOL negative = NO;
+    for (int n=1; n<=55; n+=2) {
+        NSDecimalNumber * power= [self toIntegerPower:n];
+        NSDecimalNumber *factorialNumber =[[NSDecimalNumber decimalNumberWithMantissa:n exponent:0 isNegative:NO] factorial];
+        NSDecimalNumber *divide = [power decimalNumberByDividingBy:factorialNumber];
+        if (negative) {
+            sum = [sum decimalNumberBySubtracting:divide];
+        } else {
+        sum = [sum decimalNumberByAdding:divide];
+        }
+        negative=!negative;
+    }
+    return sum;
+}
 
 - (BOOL)isPowerOf10 {
     return [[self logBase10] intValue]==[[self logBase10] doubleValue];
@@ -57,11 +76,15 @@
         integerPower*=-1;
     }
     NSDecimalNumber *final = [NSDecimalNumber one];
-    for (int n=0; n<integerPower; n++) {
-        final=[final decimalNumberByMultiplyingBy:self];
-    }
-    if (negative) {
-        final=[[NSDecimalNumber one] decimalNumberByDividingBy:final];
+    if ([self doubleValue]) {
+        for (int n=0; n<integerPower; n++) {
+            final=[final decimalNumberByMultiplyingBy:self];
+        }
+        if (negative) {
+            final=[[NSDecimalNumber one] decimalNumberByDividingBy:final];
+        }
+    } else{
+        final=[NSDecimalNumber zero];
     }
     return final;
 }
@@ -69,7 +92,7 @@
 - (NSDecimalNumber *)toPower:(NSDecimalNumber *)power {
     BOOL(^veryCloseToInt)(NSDecimalNumber *) = ^(NSDecimalNumber *number) {
         double difference = [number doubleValue]-[number intValue];
-        BOOL close = difference<.05 && difference>-.05;
+        BOOL close = difference<.005 && difference>-.005;
         return close;
     };
     if (veryCloseToInt(power)) {
@@ -84,19 +107,22 @@
             numerator=nil;
         }
     }
-    NSDecimalNumber *answer;
-    @try {
-        NSDecimalNumber *toPower = [self toIntegerPower:[numerator longLongValue]];
-        answer = [toPower integerRoot:denominator];
-        NSLog(@"Exponent worked %@^%@=%@",[self display], [power display], [answer display]);
-    }
-    @catch (NSException *exception) {
-        NSLog(@"Exponent %@^%@ too erratic %@", [self display], [power display], exception);
-    }
-    @finally {
-        NSDecimalNumber *nonPreciseAnswer = [NSDecimalNumber number:pow([self doubleValue], [power doubleValue])];
-        NSLog(@"Evaluate %@", [nonPreciseAnswer display]);
-        answer=nonPreciseAnswer;
+    NSDecimalNumber *answer=[NSDecimalNumber zero];
+    if ([self doubleValue]) {
+        @try {
+            NSDecimalNumber *toPower = [self toIntegerPower:[numerator longLongValue]];
+            answer = [toPower integerRoot:denominator];
+            NSLog(@"Exponent worked %@^%@=%@",[self display], [power display], [answer display]);
+        }
+        @catch (NSException *exception) {
+            NSLog(@"Exponent %@^%@ too erratic %@", [self display], [power display], exception);
+            NSDecimalNumber *nonPreciseAnswer = [NSDecimalNumber number:pow([self doubleValue], [power doubleValue])];
+            NSLog(@"Evaluate %@", [nonPreciseAnswer display]);
+            answer=nonPreciseAnswer;
+        }
+        @finally {
+            
+        }
     }
     
     return answer;
@@ -104,6 +130,12 @@
 
 - (NSString *)display {
     return [NSNumberFormatter stringFromDecimal:self];
+}
+
++ (NSDecimalNumber *)zeroSwizzle {
+    NSDecimalNumber *regular = [self zeroSwizzle];
+    regular.imaginary=NO;
+    return regular;
 }
 
 - (NumberValue *)numberValue {
@@ -133,7 +165,8 @@
     for (int n=0; n<=50; n++) {
         NSDecimalNumber *previousGuess = [guess copyDecimal];
         guess=[previousGuess decimalNumberBySubtracting:[NSDecimalNumber one]];
-        guess=[guess decimalNumberByAdding:[self decimalNumberByDividingBy:[[NSDecimalNumber e] toPower:previousGuess]]];
+        NSDecimalNumber *eToPower = [[NSDecimalNumber e] toPower:previousGuess];
+        guess=[guess decimalNumberByAdding:[self decimalNumberByDividingBy:eToPower]];
     }
     NSLog(@"ln(%@)=%@", [self display], [guess display]);
     return guess;

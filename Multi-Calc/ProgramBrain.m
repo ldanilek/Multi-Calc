@@ -228,27 +228,28 @@
     return NO;
 }
 
-- (NSArray *)quikComputingValues {
-    NSMutableArray *mutableComputingValues = [[NSMutableArray alloc] initWithCapacity:self.inputs.count+self.outputs.count];
-    NSArray *arrayOfOutputedValues = self.outputs;
-    if (self.onlyOneInput) {
-        arrayOfOutputedValues=self.inputs;
-    }
-    for (int outputIndex=0; outputIndex<arrayOfOutputedValues.count; outputIndex++) {
-        NSString *outputStringToAdd = [arrayOfOutputedValues objectAtIndex:outputIndex];
-        if (outputIndex<self.outputTitles.count) {
-            outputStringToAdd=[NSString stringWithFormat:@"%@: %@",[self.outputTitles objectAtIndex:outputIndex], outputStringToAdd];
-        }
-        [mutableComputingValues addObject:outputStringToAdd];
-    }
+- (NSArray *)quikComputingTitles {
+    NSMutableArray *mutableComputingValues = [[NSMutableArray alloc] initWithCapacity:self.inputTitles.count+self.outputTitles.count];
     if (!self.onlyOneInput) {
-        for (int inputIndex=0; inputIndex<self.inputs.count; inputIndex++) {
-            NSString *inputStringToAdd=[self.inputs objectAtIndex:inputIndex];
-            if (inputIndex<self.inputTitles.count) {
-                inputStringToAdd=[NSString stringWithFormat:@"%@: %@",[self.inputTitles objectAtIndex:inputIndex], inputStringToAdd];
-            }
-            [mutableComputingValues addObject:inputStringToAdd];
+        for (NSString *outputTitle in self.outputTitles) {
+            [mutableComputingValues addObject:outputTitle];
         }
+    }
+    for (NSString *inputTitle in self.inputTitles) {
+        [mutableComputingValues addObject:inputTitle];
+    }
+    return [mutableComputingValues copy];
+}
+
+- (NSArray *)quikComputingValues {
+    NSMutableArray *mutableComputingValues = [[NSMutableArray alloc] initWithCapacity:self.inputs.count+self.inputs.count];
+    if (!self.onlyOneInput) {
+        for (NSString *output in self.outputs) {
+            [mutableComputingValues addObject:output];
+        }
+    }
+    for (NSString *input in self.inputs) {
+        [mutableComputingValues addObject:input];
     }
     return [mutableComputingValues copy];
 }

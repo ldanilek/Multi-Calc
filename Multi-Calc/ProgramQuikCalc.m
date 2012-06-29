@@ -14,81 +14,45 @@
 @synthesize answerLabel = _answerLabel;
 @synthesize tapSensitiveView = _tapSensitiveView;
 
-@synthesize picker=_picker;
-
-- (NSArray *)values {
-    NSMutableArray *array = [[NSMutableArray alloc] init];
-    for (NSString *string in self.outputsAndInputsToUse) {
-        int index = [string rangeOfString:@": "].location;
-        
-        [array addObject:[string substringFromIndex:index+2]];
+- (void)addTitleToComputation:(int)indexOfTapped {
+    NSString *toAdd = [self.variableTitles objectAtIndex:indexOfTapped];
+    if (!self.calculateExpression.text) {
+        self.calculateExpression.text=toAdd;
+    } else {
+        self.calculateExpression.text=[self.calculateExpression.text stringByAppendingString:toAdd];
     }
-    return [array copy];
-}
-
-- (IBAction)addToComputation:(id)sender {
-    NSString *toAdd = [[self values] objectAtIndex:[_picker selectedRowInComponent:0]];
-    _calculateExpression.text=[_calculateExpression.text stringByAppendingString:toAdd];
     [_calculateExpression becomeFirstResponder];
 }
 
-@synthesize outputsAndInputsToUse=_outputsAndInputsToUse;
-
-- (NSInteger)numberOfComponentsInPickerView:(UIPickerView *)pickerView
-{
-    return 1;
-}
-
-- (NSInteger)pickerView:(UIPickerView *)pickerView
-numberOfRowsInComponent:(NSInteger)component {
-    if ([pickerView isEqual:_picker]&&component==0) {
-        return _outputsAndInputsToUse.count;
+- (void)addValueToComputation:(int)indexOfTapped {
+    NSString *toAdd = [NSString stringWithFormat:@"(%@)",[self.variableValues objectAtIndex:indexOfTapped]];
+    if (!self.calculateExpression.text) {
+        self.calculateExpression.text=toAdd;
     } else {
-        return 0;
+        self.calculateExpression.text=[self.calculateExpression.text stringByAppendingString:toAdd];
     }
+    [_calculateExpression becomeFirstResponder];
 }
-
-- (NSString *)pickerView:(UIPickerView *)pickerView 
-             titleForRow:(NSInteger)row 
-            forComponent:(NSInteger)component
-{
-    if ([pickerView isEqual:self.picker]&&component==0) {
-        return [self.outputsAndInputsToUse objectAtIndex:row];
-    } else {
-        return @"";
-    }
-}
-
-- (CGFloat)pickerView:(UIPickerView *)pickerView rowHeightForComponent:(NSInteger)component {
-    return 35;
-}
-
-@synthesize backButton = _backButton;
 
 #pragma mark - View lifecycle
 
-- (void)viewWillDisappear:(BOOL)animated {
-    self.view.backgroundColor=[UIColor colorWithRed:0 green:0 blue:0 alpha:.7];
-}
-
-@synthesize nameOfProgram=_nameOfProgram;
-
-- (NSString *)nameOfProgram {
-    if (!_nameOfProgram) {
-        return @"Program";
-    }
-    return _nameOfProgram;
-}
-
 - (void)viewWillAppear:(BOOL)animated
 {
+    self.calculateExpression.returnKeyType=UIReturnKeyGo;
+    self.calculateExpression.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
+    self.calculateExpression.clearButtonMode=UITextFieldViewModeWhileEditing;
+    self.titleTableView.backgroundColor=[UIColor blackColor];
+    self.valueTableView.backgroundColor=[UIColor blackColor];
+    [super viewWillAppear:animated];
     if (BETA_TESTING) {
         [TestFlight passCheckpoint:@"Opened Quick Calculator"];
     }
-    self.picker.delegate=self;
-    self.picker.dataSource=self;
-    [self.backButton setTitle:[NSString stringWithFormat:@"Back to %@", self.nameOfProgram] forState:UIControlStateNormal];
-    self.view.backgroundColor=[UIColor colorWithRed:0 green:0 blue:0 alpha:.7];
+    self.valueTableView.delegate=self;
+    self.valueTableView.dataSource=self;
+    self.titleTableView.delegate=self;
+    self.titleTableView.dataSource=self;
+    [self.calculateExpression becomeFirstResponder];
+    [self.valueTableView.layer setBorderColor:[UIColor whiteColor].CGColor];
 }
 
 - (BOOL)textFieldShouldClear:(UITextField *)textField
@@ -107,48 +71,32 @@ numberOfRowsInComponent:(NSInteger)component {
 }
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
-    if (!buttonIndex==[alertView cancelButtonIndex]) {
+    if (!buttonIndex==alertView.cancelButtonIndex) {
         [[alertView.message deleteFirst:@"?"] analyzeVariableSetter];
     }
 }
 
 - (void)viewDidAppear:(BOOL)animated
 {
-    self.view.backgroundColor=[UIColor colorWithRed:0 green:0 blue:.5 alpha:.7];
+    [super viewDidAppear:animated];
     UITapGestureRecognizer *gesture = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(maybeSaveAnswer:)];
-    [_tapSensitiveView addGestureRecognizer:gesture];
-    _calculateExpression.returnKeyType=UIReturnKeyGo;
-    _calculateExpression.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
-    _calculateExpression.clearButtonMode=UITextFieldViewModeWhileEditing;
+    [self.tapSensitiveView addGestureRecognizer:gesture];
 }
 
-- (void)viewDidLayoutSubviews {
-    if (UIUserInterfaceIdiomPhone==UI_USER_INTERFACE_IDIOM()) {
-        if (self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown) {
-            self.answerLabel.textColor=[UIColor whiteColor];
-        } else {
-            self.answerLabel.textColor=[UIColor blackColor];
-        }
+- (NSString *)toCompute:(NSString *)computation {
+    for (NSString *title in self.variableTitles) {
+        NSString *correspondingValue = [NSString stringWithFormat:@"(%@)",[self.variableValues objectAtIndex:[self.variableTitles indexOfObject:title]]];
+        computation=[computation stringByReplacingOccurrencesOfString:title withString:correspondingValue];
     }
+    return computation;
 }
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
-    [textField resignFirstResponder];
-    NumberValue *answer = [[textField.text pad] analyzeExpression];
+    [textField becomeFirstResponder];
+    NumberValue *answer = [[[self toCompute:textField.text] pad] analyzeExpression];
     NSString *answerString = [answer display];
-    _answerLabel.text=answerString;
-    return YES;
-}
-- (void)viewDidUnload
-{
-    [self setPicker:nil];
-    [self setBackButton:nil];
-    [self setCalculateExpression:nil];
-    [self setAnswerLabel:nil];
-    [self setTapSensitiveView:nil];
-    [super viewDidUnload];
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
+    self.answerLabel.text=answerString;
+    return NO;
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
@@ -159,6 +107,43 @@ numberOfRowsInComponent:(NSInteger)component {
 
 - (IBAction)backToProgram:(UIButton *)sender {
     [[self presentingViewController] dismissModalViewControllerAnimated:YES];
+}
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    int count = self.variableTitles.count;
+    if ([tableView isEqual:self.valueTableView]) {
+        count=self.variableValues.count;
+    }
+    return count;
+}
+
+- (void)scrollViewDidScroll:(UIScrollView *)scrollView {
+    self.valueTableView.contentOffset=scrollView.contentOffset;
+    self.titleTableView.contentOffset=scrollView.contentOffset;
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"Variable"];
+    if (!cell) {
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"Variable"];
+    }
+    if ([tableView isEqual:self.valueTableView]) {
+        cell.textLabel.text=[self.variableValues objectAtIndex:indexPath.row];
+    } else {
+        cell.textLabel.text=[self.variableTitles objectAtIndex:indexPath.row];
+        cell.textLabel.textAlignment=UITextAlignmentRight;
+    }
+    cell.textLabel.textColor=[UIColor whiteColor];
+    return cell;
+}
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+    if ([tableView isEqual:self.valueTableView]) {
+        [self addValueToComputation:indexPath.row];
+    } else {
+        [self addTitleToComputation:indexPath.row];
+    }
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
 }
 
 @end

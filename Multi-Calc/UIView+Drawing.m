@@ -36,24 +36,28 @@ static char const *colorBlockKey = "Color block storage key";
 
 - (void)drawRect:(CGRect)rect withColor:(PointColor)pointColor if:(ConditionalDraw)condition irrelevantX:(BOOL)irrelevantX {
     CGContextRef context= UIGraphicsGetCurrentContext();
-    CGContextSetLineWidth(context, .5);
+    double increment = 1/self.contentScaleFactor;
+    CGContextSetLineWidth(context, 1);
     
-    for (double y=0; y<=rect.size.height; y+=.5) {
+    
+    
+    for (double y=0; y<=rect.size.height; y+=increment) {
         UIColor *color = pointColor(self.bounds.size.width/2,y);
         UIGraphicsPushContext(context);
         CGContextBeginPath(context);
         [color setStroke];
         double startX = 0;
         double endX = 0;
-        for (double x=0; x<=rect.size.width; x+=.5) {
+        for (double x=0; x<=rect.size.width; x+=increment) {
             if (!startX) {//haven't started yet
                 if (condition(x,y)) {
                     startX=x;
+                    CGContextMoveToPoint(context, x+.5, y+.5);//move over to stop anti-aliasing
                 }
             } else if (!endX) {//hasn't ended yet
                 if (!condition(x,y)) {//end
                     endX=x;
-                    CGContextAddRect(context, CGRectMake(startX, y, endX-startX, .5));
+                    CGContextAddLineToPoint(context, x+.5, y+.5);
                 }
             }
         }

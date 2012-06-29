@@ -8,6 +8,12 @@
 
 #import "CalculatorButton.h"
 
+@interface CalculatorButton ()
+
+@property (strong) NSMutableDictionary *attributes;
+
+@end
+
 @implementation CalculatorButton
 
 - (void)setupTapping {
@@ -16,6 +22,7 @@
     [self addTarget:self action:@selector(touchUp) forControlEvents:UIControlEventTouchUpInside];
     [self addTarget:self action:@selector(touchUp) forControlEvents:UIControlEventTouchUpOutside];
     [self addTarget:self action:@selector(touchUp) forControlEvents:UIControlEventTouchDragOutside];
+    [self addTarget:self action:@selector(pressDown) forControlEvents:UIControlEventTouchDragInside];
     [self performSelector:@selector(storeColor) withObject:nil afterDelay:1];
 }
 
@@ -46,18 +53,33 @@
 
 - (void)storeColor {
     self.storedTitleColor=self.titleLabel.textColor;
+    if (self.currentAttributedTitle) {
+        self.attributes=[[self.currentAttributedTitle attributesAtIndex:0 effectiveRange:nil] mutableCopy];
+        self.storedTitleColor=[self.attributes objectForKey:NSForegroundColorAttributeName];
+    }
 }
 
 - (void)setPressed:(BOOL)pressed {
     _pressed=pressed;
-    if (pressed) {
-        [self setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+    if (self.currentTitle) {
+        if (pressed) {
+            [self setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+        } else {
+            [self setTitleColor:self.storedTitleColor forState:UIControlStateNormal];
+        }
     } else {
-        [self setTitleColor:self.storedTitleColor forState:UIControlStateNormal];
+        if (pressed) {
+            [self.attributes setObject:[UIColor whiteColor] forKey:NSForegroundColorAttributeName];
+        } else {
+            [self.attributes setObject:self.storedTitleColor forKey:NSForegroundColorAttributeName];
+        }
+        NSAttributedString *attributedString = [[NSAttributedString alloc] initWithString:self.currentAttributedTitle.string attributes:self.attributes];
+        [self setAttributedTitle:attributedString forState:UIControlStateNormal];
     }
+    
     [self setNeedsDisplay];
 }
-/*
+
 - (void)touchesBegan:(NSSet *)touches withEvent:(UIEvent *)event {
     self.pressed=YES;
     [super touchesBegan:touches withEvent:event];
@@ -76,7 +98,7 @@
 - (void)touchesMoved:(NSSet *)touches withEvent:(UIEvent *)event {
     [super touchesMoved:touches withEvent:event];
     //self.pressed=YES;
-}*/
+}
 
 // Only override drawRect: if you perform custom drawing.
 // An empty implementation adversely affects performance during animation.
@@ -102,7 +124,7 @@
     [self drawRect:rect withColor:^UIColor *(double x, double y) {
         UIColor *color;
         //at top, yellow, at bottom orange
-        double red = 1;
+        double red = 0;
         double blue= 5;
         //between .5 and 1 in range 0-rect.size.height
         double green = .5+((.5/rect.size.height)*y);

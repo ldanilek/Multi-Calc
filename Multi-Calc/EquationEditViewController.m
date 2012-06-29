@@ -17,6 +17,7 @@
 @property (strong, nonatomic) NSString *leftImplicit;
 @property (strong, nonatomic) NSString *rightImplicit;
 @property (strong, nonatomic) NSString *implicitRelationship;
+@property BOOL hasAppeared;
 
 @end
 
@@ -159,6 +160,14 @@
     }
 }
 
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
+    if ([segue.identifier isEqualToString:@"Pick Variable"]) {
+        UINavigationController *destination = segue.destinationViewController;
+        VariablePickerTableViewController *picker = (VariablePickerTableViewController *)destination.visibleViewController;
+        picker.delegate=self;
+    }
+}
+
 + (NSString *)insertString:(NSString *)inserted intoString:(NSString *)superstring atIndex:(unsigned int)index {
     NSString *before= [superstring substringToIndex:index];
     NSString *after = [superstring substringFromIndex:index];
@@ -194,7 +203,7 @@
     if (!self.buttonViews) {
         CGRect newFrame = self.buttonScrollView.bounds;
         self.buttonViews=[NSArray array];
-        for (int n=0; n<6; n++) {
+        for (int n=0; n<3; n++) {
             CalculatorButtonsView *buttonView = [[CalculatorButtonsView alloc] initWithFrame:newFrame];
             buttonView.calculatorViewController=self;
             [self.buttonScrollView addSubview:buttonView];
@@ -207,11 +216,17 @@
     }
 }
 
+- (void)variablePicker:(VariablePickerTableViewController *)variablePicker pickedVariableOrConstant:(NSString *)variableOrConstant withValue:(NSString *)variableValue {
+    [self addToDisplay:variableOrConstant];
+    [self dismissModalViewControllerAnimated:YES];
+}
+
 @synthesize delegate=_delegate;
 
 - (void)addToDisplay:(NSString *)text {
     if (self.implicitInputControl.selectedSegmentIndex!=1) {
-        self.equationTextView.text=[EquationEditViewController insertString:text intoString:self.equationTextView.text atIndex:self.cursorIndex];
+        NSString *newText = [EquationEditViewController insertString:text intoString:self.equationTextView.text atIndex:self.cursorIndex];
+        self.equationTextView.text=newText;
         self.cursorIndex+=text.length;
     }
 }
@@ -285,30 +300,34 @@
 }
 
 - (void)viewWillAppear:(BOOL)animated {
-    [self.variableButton setTitle:self.changedEquation.variable forState:UIControlStateNormal];
-    if (self.changedEquation.type==EquationTypeImplicit) {
-        NSString *relationship = [self.changedEquation.functionString relationshipString];
-        NSString *before = [self.changedEquation.functionString substringToIndex:[self.changedEquation.functionString rangeOfString:relationship].location];
-        NSString *after = [self.changedEquation.functionString substringFromIndex:[self.changedEquation.functionString rangeOfString:relationship].location+1];
-        self.leftImplicit=before;
-        self.rightImplicit=after;
-        self.implicitRelationship=relationship;
-        [self setText:self.leftImplicit];
-        [self makeVariableSmaller];
-    } else {
-        [self setText:self.changedEquation.functionString];
+    if (!self.hasAppeared) {
+        [self.variableButton setTitle:self.changedEquation.variable forState:UIControlStateNormal];
+        if (self.changedEquation.type==EquationTypeImplicit) {
+            NSString *relationship = [self.changedEquation.functionString relationshipString];
+            NSString *before = [self.changedEquation.functionString substringToIndex:[self.changedEquation.functionString rangeOfString:relationship].location];
+            NSString *after = [self.changedEquation.functionString substringFromIndex:[self.changedEquation.functionString rangeOfString:relationship].location+1];
+            self.leftImplicit=before;
+            self.rightImplicit=after;
+            self.implicitRelationship=relationship;
+            [self setText:self.leftImplicit];
+            [self makeVariableSmaller];
+        } else {
+            [self setText:self.changedEquation.functionString];
+        }
+        self.typeControl.selectedSegmentIndex=[self indexOfType:self.changedEquation.type];
+        self.parametricInputControl.hidden=self.changedEquation.type!=EquationTypeParametric;
+        self.implicitInputControl.hidden=self.changedEquation.type!=EquationTypeImplicit;
+        self.equationTextView.textColor=self.changedEquation.color;
+        self.cursorIndex=self.equationTextView.text.length;
+        [self blink];
     }
-    self.typeControl.selectedSegmentIndex=[self indexOfType:self.changedEquation.type];
-    self.parametricInputControl.hidden=self.changedEquation.type!=EquationTypeParametric;
-    self.implicitInputControl.hidden=self.changedEquation.type!=EquationTypeImplicit;
-    self.equationTextView.textColor=self.changedEquation.color;
-    self.cursorIndex=self.equationTextView.text.length;
-    [self blink];
+    self.hasAppeared=YES;
     [super viewWillAppear:animated];
 }
 
 - (void)viewDidLoad
 {
+    self.hasAppeared=NO;
     [self loadButtons];
     [super viewDidLoad];
 }

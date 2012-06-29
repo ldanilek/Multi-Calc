@@ -12,16 +12,6 @@
 #import "NSString+ConvenienceString.h"
 #import "NSString+MathematicAnalyzation.h"
 
-
-
-static int factorial(unsigned int n) 
-{
-    if (n <= 1) 
-        return 1;
-    else
-        return n * factorial(n-1);
-}
-
 typedef enum{
     ProgramViewTypeInput,
     ProgramViewTypeOutput,
@@ -51,6 +41,7 @@ typedef enum{
 @property (retain, nonatomic, readonly) NSString *formula;
 @property (retain, nonatomic, readonly) NSString *name;//Must be short (navigation controller)
 @property (retain, nonatomic, readonly) NSArray *quikComputingValues;
+@property (strong, nonatomic, readonly) NSArray *quikComputingTitles;
 @property (nonatomic, readonly) BOOL onlyOneInput;
 
 - (void)compute;

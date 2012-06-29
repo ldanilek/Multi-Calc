@@ -86,7 +86,7 @@
     self.inputs = [NSArray arrayWithObjects:[poundpersquarefoot display], [poundpersquareinch display], [atmosphere display], [bars display], [inchesOfMercury display], [centimetersOfMercury display], [milimetersOfMercury display], [kilogramspersquaremeter display], [pascals display], [kiloPascals display], nil];
 }
 
-@synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
+@synthesize inputTitles=_inputTitles;
 
 //²
 - (NSArray *)inputTitles
@@ -99,10 +99,7 @@
 
 - (NSArray *)outputTitles
 {
-    if (!_outputTitles){
-        _outputTitles = self.inputTitles;
-    }
-    return _outputTitles;
+    return _inputTitles;
 }
 
 - (BOOL)onlyOneInput {

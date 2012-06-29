@@ -53,6 +53,7 @@ typedef struct {
 - (NSString *)simplifiedAtIndex:(int)index;
 - (NSString *)derivativeAtIndex:(int)index;
 - (void)simplifyExpressionAtIndex:(int)index;
+- (void)storeAnswerInX:(int)index;
 
 - (BOOL)inconsistentExpressionAtIndex:(int)index;
 - (void)differentiateExpressionAtIndex:(int)index;
@@ -73,5 +74,6 @@ typedef struct {
 - (void)moveCursorRight;
 
 - (NSDictionary *)exponentAttributes;
+- (NSDictionary *)defaultAttributes;
 
 @end

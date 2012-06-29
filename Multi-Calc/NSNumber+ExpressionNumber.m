@@ -242,6 +242,10 @@
     return factors;
 }
 
+- (BOOL)isConstantWithXConstant:(BOOL)xConstant {
+    return YES;
+}
+
 - (NSString *)display {
     NumberValue *value = [self numberValue];
     return [value display];

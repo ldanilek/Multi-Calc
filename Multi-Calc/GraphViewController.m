@@ -104,6 +104,10 @@
     }
 }
 
+- (void)setTitle:(NSString *)title {
+    super.title=@"Graph";
+}
+
 - (void)notFullScreenDuration:(double)seconds {
     if (self.tabBarController) {
         self.fullScreen=NO;

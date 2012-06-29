@@ -40,6 +40,7 @@ typedef double(^RootOneVariable)(double guess, int precision);
 @property (readonly, nonatomic) Function2Inputs slope;
 - (id <MathExpressionProtocol>)derivativeWithXConstant;
 - (id <MathExpressionProtocol>)derivativeWithXConstant:(BOOL)xConstant;
+- (BOOL)isConstantWithXConstant:(BOOL)xConstant;
 
 - (id <MathExpressionProtocol>)multiplyBy:(id <MathExpressionProtocol>)other;
 

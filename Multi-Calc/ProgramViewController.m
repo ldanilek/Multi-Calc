@@ -14,7 +14,6 @@
 @interface ProgramViewController() <UIAlertViewDelegate, UITextFieldDelegate>
 
 - (void)resetFrames;
-- (CGRect)scrollViewFrameIPad:(BOOL)iPad keyboardUp:(BOOL)keyboard portrait:(BOOL)portrait navigationBarWhite:(BOOL)white;
 @property (weak, nonatomic) IBOutlet UIProgressView *progressBar;
 
 @end
@@ -118,48 +117,22 @@
 {
     CGRect final = self.formulaDisplay.frame;
     final.origin.x = 10;
-    if (portrait) {
-        final.size.width=[[UIScreen mainScreen] bounds].size.width-20;
-    } else {
-        final.size.width=[[UIScreen mainScreen] bounds].size.height-20;
+    double screenHeight = [[UIScreen mainScreen] bounds].size.height;
+    double screenWidth = [[UIScreen mainScreen] bounds].size.width;
+    if (!portrait) {
+        screenWidth = [[UIScreen mainScreen] bounds].size.height;
+        screenHeight = [[UIScreen mainScreen] bounds].size.width;
     }
-    if (iPad) {
-        if (portrait) {
-            final.size.height=400;
-            if (keyboard) {
-                final.origin.y=800;
-            } else {
-                final.origin.y=600;
-            }
-        } else {;
-            final.size.height=300;
-            if (keyboard) {
-                final.origin.y=600;
-            } else {
-                final.origin.y=500;
-            }
-        }
-    } else {//phone
-        if (portrait) {
-            final.size.height=160;
-            if (keyboard) {
-                final.origin.y = 300;
-            } else {
-                final.origin.y = 260;
-            }
-        } else {;
-            final.size.height=90;
-            if (keyboard) {
-                final.origin.y=200;
-            } else {
-                final.origin.y=185;
-            }
-        }
-    }
+    final.size.width=screenWidth-20;
+    CGRect scrollViewFrame = [self scrollViewFrameIPad:iPad keyboardUp:keyboard portrait:portrait];
+    final.origin.y=scrollViewFrame.size.height+scrollViewFrame.origin.y;
+    UIToolbar *toolbar = [self.view.subviews objectOfClass:[UIToolbar class]];
+    double toolbarHeight = toolbar.bounds.size.height;
+    final.size.height=self.view.bounds.size.height-final.origin.y-toolbarHeight;
     return final;
 }
 
-- (CGRect)scrollViewFrameIPad:(BOOL)iPad keyboardUp:(BOOL)keyboard portrait:(BOOL)portrait navigationBarWhite:(BOOL)white
+- (CGRect)scrollViewFrameIPad:(BOOL)iPad keyboardUp:(BOOL)keyboard portrait:(BOOL)portrait
 {
     CGRect final = self.scrollView.frame;
     final.origin.x = 0;
@@ -168,24 +141,7 @@
     } else {
         final.size.width=[[UIScreen mainScreen] bounds].size.height;
     }
-    if (white) {
-        final.origin.y=0;
-    } else {
-        if (portrait) {
-            if (iPad) {
-                final.origin.y=45;
-            } else {
-                final.origin.y=45;
-            }
-        } else {
-            if (iPad) {
-                final.origin.y=45;
-            } else {
-                final.origin.y=33;
-            }
-            
-        }
-    }
+    final.origin.y=0;
     if (iPad) {
         if (portrait) {
             if (keyboard) {
@@ -223,8 +179,8 @@
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
     if ([@"Quik Calc" equals:segue.identifier]) {
         ProgramQuikCalc *calc = segue.destinationViewController;
-        calc.outputsAndInputsToUse=[self.programBrain quikComputingValues];
-        calc.nameOfProgram=self.programName;
+        calc.variableTitles=[self.programBrain quikComputingTitles];
+        calc.variableValues = [self.programBrain quikComputingValues];
     }
 }
 
@@ -409,7 +365,7 @@
 }
 
 - (void)setScrollerFrame {//also sets progress bar
-    self.scrollView.frame=[self scrollViewFrameIPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad keyboardUp:self.keyboardOnScreen portrait:self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown navigationBarWhite:self.navigationController.navigationBar.barStyle==UIBarStyleDefault];
+    self.scrollView.frame=[self scrollViewFrameIPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad keyboardUp:self.keyboardOnScreen portrait:self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown];
     self.progressBar.frame=self.scrollView.frame;
 }
 
@@ -429,7 +385,7 @@
 {
     self.keyboardOnScreen=NO;
     self.firstResponding.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
-    self.firstResponding=nil;
+    [self performSelector:@selector(setFirstResponding:) withObject:nil afterDelay:1];
 }
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField

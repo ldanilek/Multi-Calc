@@ -14,6 +14,7 @@
 #import "NSDecimalNumber+AdvancedMath.h"
 #import "Variables.h"
 #import "Expression.h"
+#import "PermutComboBrain.h"
 
 @interface CalculatorBrain ()
 @property (strong, nonatomic) NSMutableArray * expressions;//nsdictionaries of info
@@ -35,7 +36,6 @@
     self.cursorIndexInArrayOfExpression++;
 }
 
-@synthesize previousOperandsAndOperations=_previousOperandsAndOperations;
 - (NSMutableArray *)enteredOperandsAndOperations {
     if (!_enteredOperandsAndOperations) {
         _enteredOperandsAndOperations=[NSMutableArray array];
@@ -110,10 +110,6 @@
     self.cursorIndexInArrayOfExpression=0;
 }
 
-- (NSDictionary *)defaultAttributes {
-    return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont systemFontOfSize:12], /*NSFontAttributeName,*/ nil];
-}
-
 - (NSArray *)onScreenExpression {
     NSMutableArray *expressionString = [NSMutableArray array];
     BOOL inExponent = NO;
@@ -153,59 +149,101 @@
     
     return [expressionString copy];
 }
+
+- (int)fontSize {
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        return 30;
+    } else {
+        return 20;
+    }
+}
+
+- (int)superscript {
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        return 10;
+    } else {
+        return 4;
+    }
+}
 //#if __IPHONE_OS_VERSION_MAX_ALLOWED >= 60000
 - (NSDictionary *)exponentAttributes {
-    return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont systemFontOfSize:8], NSFontAttributeName, [NSNumber numberWithFloat:4], NSBaselineOffsetAttributeName, nil];
+    return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont systemFontOfSize:[self fontSize]/2], NSFontAttributeName, [NSNumber numberWithFloat:[self superscript]], NSBaselineOffsetAttributeName, nil];
+}
+
+- (NSDictionary *)digitAttributes {
+    return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont boldSystemFontOfSize:[self fontSize]], NSFontAttributeName, nil];
+}
+
+- (NSDictionary *)functionAttributes {
+    return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont italicSystemFontOfSize:[self fontSize]], NSFontAttributeName, nil];
+}
+
+- (NSDictionary *)defaultAttributes {
+    return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont systemFontOfSize:[self fontSize]], NSFontAttributeName, nil];
 }
 //#endif
 - (NSAttributedString *)attributedExpression {
-    NSMutableString *expressionString = [[NSMutableString alloc] initWithString:@""];
+    NSDictionary *defaultAttributes = [self defaultAttributes];
+    NSMutableAttributedString *attributedExpression = [[NSMutableAttributedString alloc] initWithString:@"" attributes:defaultAttributes];
     BOOL inExponent = NO;
     int nestedParenthesis=0;
     int startOfExponentIndex = 0;
     NSMutableArray *exponentRanges = [NSMutableArray array];
     for (NSString *operandOrOperation in self.enteredOperandsAndOperations) {
+        NSAttributedString *operandOrOperationAttributed = [[NSAttributedString alloc] initWithString:operandOrOperation attributes:defaultAttributes];
         if ([operandOrOperation equals:@"^"]) {
             inExponent=YES;
-            startOfExponentIndex=expressionString.length;
+            startOfExponentIndex=attributedExpression.length;
         } else if (inExponent) {
             if ([operandOrOperation equals:@"("]) {
                 nestedParenthesis++;
-                if (startOfExponentIndex!=expressionString.length) {//not first parenthesis
-                    [expressionString appendString:operandOrOperation];
+                if (startOfExponentIndex!=attributedExpression.length) {//not first parenthesis
+                    [attributedExpression appendAttributedString:operandOrOperationAttributed];
                 }
             } else if ([operandOrOperation equals:@")"]) {
                 nestedParenthesis--;
                 if (nestedParenthesis) {
-                    [expressionString appendString:operandOrOperation];
+                    [attributedExpression appendAttributedString:operandOrOperationAttributed];
                 } else {//out of exponent
                     inExponent=NO;
-                    int lengthOfRange = expressionString.length-startOfExponentIndex;
+                    int lengthOfRange = attributedExpression.length-startOfExponentIndex;
                     [exponentRanges addObject:[NSArray arrayWithObjects:[NSNumber numberWithInt:startOfExponentIndex], [NSNumber numberWithInt:lengthOfRange], nil]];
                 }
             } else {
                 if (!nestedParenthesis) {
                     BOOL stillNumber = [operandOrOperation intValue]||[operandOrOperation equals:@"0"]||[operandOrOperation equals:@"."];
-                    BOOL negative = [operandOrOperation equals:@"-"]&&(startOfExponentIndex==expressionString.length);
+                    BOOL negative = [operandOrOperation equals:@"-"]&&(startOfExponentIndex==attributedExpression.length);
                     if (!stillNumber&&!negative) {
                         inExponent=NO;
-                        int lengthOfRange = expressionString.length-startOfExponentIndex;
+                        int lengthOfRange = attributedExpression.length-startOfExponentIndex;
                         [exponentRanges addObject:[NSArray arrayWithObjects:[NSNumber numberWithInt:startOfExponentIndex], [NSNumber numberWithInt:lengthOfRange], nil]];
                     }
                 }
-                [expressionString appendString:operandOrOperation];
+                [attributedExpression appendAttributedString:operandOrOperationAttributed];
             }
         } else {
-            [expressionString appendString:operandOrOperation];
+            BOOL operand = [operandOrOperation intValue]||[operandOrOperation equals:@"0"]||[operandOrOperation equals:@"."];
+            BOOL function = ([operandOrOperation length]>1)&&([operandOrOperation hasSuffix:@"("]);
+            NSDictionary *attributes=defaultAttributes;
+            if (operand) {
+                attributes=[self digitAttributes];
+            } else if (function) {
+                attributes=[self functionAttributes];
+            }
+            operandOrOperationAttributed = [[NSMutableAttributedString alloc] initWithString:operandOrOperation attributes:attributes];
+            if (function) {
+                [(NSMutableAttributedString *)operandOrOperationAttributed addAttributes:defaultAttributes range:NSMakeRange(operandOrOperation.length-1, 1)];
+            }
+            [attributedExpression appendAttributedString:operandOrOperationAttributed];
         }
     }
     if (inExponent) {
-        int length = expressionString.length-startOfExponentIndex;
+        int length = attributedExpression.length-startOfExponentIndex;
         [exponentRanges addObject:[NSArray arrayWithObjects:[NSNumber numberWithInt:startOfExponentIndex], [NSNumber numberWithInt:length], nil]];
     }
     
     
-    NSMutableAttributedString *attributedExpression = [[NSMutableAttributedString alloc] initWithString:[expressionString copy]];
+    
 //#if __IPHONE_OS_VERSION_MAX_ALLOWED >= 60000]
     NSDictionary *attributes = [self exponentAttributes];
     for (NSArray *rangeArray in exponentRanges) {
@@ -250,6 +288,12 @@
         return [[self popOperandOffStack] squareRoot];
     } else if ([operation equals:@"!"]) {
         return [[self popOperandOffStack] factorial];
+    } else if ([operation equals:@"P"]) {
+        NumberValue *r = [self popOperandOffStack];
+        return [[self popOperandOffStack] permutation:r];
+    } else if ([operation equals:@"C"]) {
+        NumberValue *r = [self popOperandOffStack];
+        return [[self popOperandOffStack] combination:r];
     } else if ([operation equals:@"sin"]) {
         return [(id)[self popOperandOffStack] sine];
     } else if ([operation equals:@"^"]) {
@@ -354,6 +398,14 @@
         return [(id <MathExpressionProtocol>)[[self.expressions objectAtIndex:index] objectForKey:ANALYZEANSWER] display];
     } else {
         return [(id <MathExpressionProtocol>)[self.operandStack objectAtIndex:index] display];
+    }
+}
+
+- (void)storeAnswerInX:(int)index {
+    if (!self.rpn) {
+        [Variables setVariable:@"X" toValue:[[self.expressions objectAtIndex:index] objectForKey:ANALYZEANSWER]];
+    } else {
+        [Variables setVariable:@"X" toValue:[[self.operandStack objectAtIndex:index] numberValue]];
     }
 }
 

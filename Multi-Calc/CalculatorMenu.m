@@ -104,7 +104,7 @@
         self.currentViewController=variables;
     } else if ([segue.identifier isEqualToString:@"Convert"]) {
         UINavigationController *nav = segue.destinationViewController;
-        nav.navigationBar.barStyle = UIBarStyleBlackTranslucent;
+        nav.navigationBar.barStyle = UIBarStyleBlackOpaque;
         ProgramList *list = [[nav viewControllers] lastObject];
         self.currentViewController=list;
         list.basic=YES;
@@ -112,7 +112,7 @@
     } else if ([segue.identifier isEqualToString:@"Advanced"]) {
         UINavigationController *navcon = segue.destinationViewController;
         ProgramList *list = [[navcon viewControllers] lastObject];
-        navcon.navigationBar.barStyle = UIBarStyleBlackTranslucent;
+        navcon.navigationBar.barStyle = UIBarStyleBlackOpaque;
         self.currentViewController=list;
         list.basic=NO;
         list.conversions=NO;
@@ -576,7 +576,7 @@
 
 - (void)setUp {
     [self resetRandom];
-    self.view.backgroundColor = [UIColor colorWithRed:0 green:0 blue:.9 alpha:1];
+    self.view.backgroundColor = [UIColor colorWithRed:0 green:0 blue:.5 alpha:1];
     [self backgroundViewAdd];
     if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
         [self iPadSetUpButtons];
@@ -599,7 +599,7 @@
         id randomVariableValue = [variables objectForKey:randomVariable];
         if ([randomVariableValue isKindOfClass:[NSString class]]) {
             [Variables setStarterVariables];
-        } else if ([randomVariableValue isKindOfClass:[NSDictionary class]]) {
+        } else {//should be nsdictionary
             NSDictionary *variableValue = randomVariableValue;
             @try {
                 id value = [Variables valueForStoredVariable:variableValue];
@@ -607,9 +607,10 @@
             }
             @catch (NSException *exception) {
                 NSLog(@"Exception %@", exception);
+                [Variables setStarterVariables];
             }
             @finally {
-                [Variables setStarterVariables];
+                //does this always get called?
             }
         }
     }

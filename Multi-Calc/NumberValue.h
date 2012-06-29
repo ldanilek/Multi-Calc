@@ -70,8 +70,6 @@ typedef enum {
 - (NumberValue *)logBase10;
 - (NumberValue *)logNatural;
 
-- (NumberValue *)factorial;
-
 - (NumberValue *)averageWithNumber:(NumberValue *)other;
 
 - (NumberValue *)principalRoot:(NSDecimalNumber *)root;
@@ -89,8 +87,6 @@ typedef enum {
 @property (nonatomic, strong) NumberValue *numberValue;
 - (BOOL)good;
 @property (nonatomic) double value;
-- (NumberValue *)sine;
-- (NumberValue *)cosine;
 
 + (NumberAngle *)value:(double)value;
 + (NumberAngle *)error:(NSString *)error;

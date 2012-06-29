@@ -24,5 +24,6 @@
 - (NSDecimalNumber *)percent;
 - (BOOL)isEqualTo:(id <MathExpressionProtocol>)expression;
 + (NSDecimalNumber *)twoPi;
+- (NSDecimalNumber *)sine;
 
 @end

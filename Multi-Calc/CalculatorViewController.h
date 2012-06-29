@@ -12,11 +12,12 @@
 #import "CalculatorMenu.h"
 #import "GraphView.h"
 #import "CalculatorButtonsView.h"
+#import "VariablePickerTableViewController.h"
 #import "MultiCalcProtocol.h"
 
 #define CURSOR @"|"
 
-@interface CalculatorViewController : UIViewController <UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate, UITextViewDelegate>
+@interface CalculatorViewController : UIViewController <UITableViewDelegate, UITableViewDataSource, UIScrollViewDelegate, UITextViewDelegate, VariablePickerPresenterProtocol>
 
 - (void)expressionsChanged;
 - (IBAction)backToMenu:(id)sender;
@@ -35,6 +36,7 @@
 @property (strong, nonatomic) CalculatorBrain *brain;
 
 @property (weak, nonatomic) IBOutlet UITableView *expressions;
+@property (weak, nonatomic) IBOutlet UITableView *answersTable;
 @property (weak, nonatomic) IBOutlet UIScrollView *buttonScrollView;
 
 - (IBAction)digitPressed:(UIButton *)sender;
