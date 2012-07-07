@@ -62,7 +62,7 @@
             secondPoint=[[self.points objectAtIndex:n+1] analyzePoint];
         }
         Equation *equationBetweenFirstAndSecond = [Equation lineFromPointA:firstPoint toPointB:secondPoint];
-        equationBetweenFirstAndSecond.color=[UIColor orangeColor];
+        equationBetweenFirstAndSecond.color.uiColor=[UIColor orangeColor];
         [self.equationsForGraphing addObject:equationBetweenFirstAndSecond];
         perimeter.value+= [firstPoint distanceToPoint:secondPoint].value;
         area.value+=[matrixFromPoints(firstPoint, secondPoint) determinant].value;

@@ -94,14 +94,14 @@
     NSMutableArray *conics = [NSMutableArray array];
     for (NSString *equationString in [self stringEquationsOfConic]) {
         Equation *equation = [[Equation alloc] initWithFunction:equationString variable:@"x"];
-        equation.color=conicColor;
+        equation.color.uiColor=conicColor;
         equation.domainIncrement=1.0/3.0;//one graph point every 1/3 pixel
         [conics addObject:equation];
     }
     NSString *implicitEquationString = [NSString stringWithFormat:@"%gx^2+%gxy+%gy^2+%gx+%gy+%g=0", self.A.value, self.B.value, self.C.value, self.D.value, self.E.value, self.F.value];
     Equation *equation = [[Equation alloc] initWithFunction:implicitEquationString variable:@"y"];
     equation.type=EquationTypeImplicit;
-    equation.color=conicColor;
+    equation.color.uiColor=conicColor;
     [conics addObject:equation];
     return [conics copy];
 }
@@ -385,8 +385,8 @@
             equation = [NSString stringWithFormat:@"%g(x-%g)+%g", self.slope, h, k];
             Equation *twoAsymptote = [[Equation alloc] initWithFunction:equation variable:@"x"];
             UIColor *asymptoteColor = [UIColor colorWithRed:.6 green:.6 blue:.6 alpha:.5];
-            oneAsymptote.color=asymptoteColor;
-            twoAsymptote.color=asymptoteColor;
+            oneAsymptote.color.uiColor=asymptoteColor;
+            twoAsymptote.color.uiColor=asymptoteColor;
             self.asymptote1=oneAsymptote;
             self.asymptote2=twoAsymptote;
         }
@@ -628,7 +628,7 @@
 }
 
 - (void)setDirectrix:(Equation *)directrix {
-    directrix.color=[UIColor colorWithRed:.6 green:.6 blue:.6 alpha:.8];
+    directrix.color.uiColor=[UIColor colorWithRed:.6 green:.6 blue:.6 alpha:.8];
     _directrix=directrix;
 }
 

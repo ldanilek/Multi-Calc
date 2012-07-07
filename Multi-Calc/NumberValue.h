@@ -79,6 +79,8 @@ typedef enum {
 
 @interface NumberAngle : NSObject <NumberWrapper>
 
+- (id)initWithRadians:(NumberValue *)radians;
+
 - (void)moveToQuadrant:(int)quadrant;
 
 - (id)initWithNumberValue:(NumberValue *)value;

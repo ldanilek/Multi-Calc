@@ -60,6 +60,9 @@
     for (NSString *variable in [Variables variables]) {
         if ([preRendered containsString:variable]) {
             NSString *value = [[Variables variable:variable] display];
+            if ([self containsString:@"!"]) {
+                preRendered=[preRendered stringByReplacingOccurrencesOfString:variable withString:value];
+            }
             preRendered=[preRendered replaceText:variable withValue:value];
         }
     }
@@ -405,18 +408,18 @@
     double startingPlaceValue = 1;
     NSString *mutatingSelf = [NSString stringWithString:self];
     if ([mutatingSelf containsString:@"."]) {
-        int decimalPlaces = [mutatingSelf substringFromIndex:[mutatingSelf rangeOfString:@"."].location+1].length;
+        int decimalPlaces = (int)[mutatingSelf substringFromIndex:(int)[mutatingSelf rangeOfString:@"."].location+1].length;
         startingPlaceValue = 1/pow(base, decimalPlaces);
         mutatingSelf = [mutatingSelf deleteSubstring:@"."];
     }
     double placeValue = startingPlaceValue;
     NSArray *values = [NSString numbersAndAlphabetValues];
-    for (int n=mutatingSelf.length-1; n>=0; n--) {
+    for (int n=(int)mutatingSelf.length-1; n>=0; n--) {
         NSString *letter = [mutatingSelf substringWithRange:NSMakeRange(n, 1)];
         if ([letter isEqual:@"-"]) {
             inDecimal*=-1;
         } else {
-            int valueOfLetter = [values indexOfObject:letter];
+            int valueOfLetter = (int)[values indexOfObject:letter];
             inDecimal += valueOfLetter*placeValue;
             placeValue *= base;
         }

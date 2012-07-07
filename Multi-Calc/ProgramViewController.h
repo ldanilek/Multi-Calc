@@ -30,7 +30,7 @@
 
 - (void)setScrollViewSize;
 
-@property (weak) UITextField *firstResponding;
+@property (weak, nonatomic) UITextField *firstResponding;
 
 @property (weak) IBOutlet UIWebView *formulaDisplay;
 

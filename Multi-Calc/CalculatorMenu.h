@@ -38,11 +38,11 @@ static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* curren
 @property(strong) UIAcceleration* lastAcceleration;
 
 @property (weak, nonatomic) IBOutlet UIButton *GrapherButton;
-@property (weak, nonatomic) IBOutlet UIButton *advancedButton;
+@property (weak, nonatomic) IBOutlet UIButton *advancedButton;//actually theoretical
 @property (weak, nonatomic) IBOutlet UIButton *scientificButton;
 @property (weak, nonatomic) IBOutlet UIButton *convertButton;
 @property (weak, nonatomic) IBOutlet UIButton *basicCalcButton;
-@property (weak, nonatomic) IBOutlet UIButton *basicProgramButton;
+@property (weak, nonatomic) IBOutlet UIButton *basicProgramButton;//actually practical
 @property (weak, nonatomic) IBOutlet UIButton *variablesButton;
 @property (weak, nonatomic) IBOutlet UIButton *settingsHelpButton;
 

@@ -14,7 +14,7 @@
 
 - (NSArray *)equationsForGraphing {
     Equation *equation = [Equation lineFromPointA:self.point1 toPointB:self.point2];
-    equation.color=[UIColor brownColor];
+    equation.color.uiColor=[UIColor brownColor];
     return [NSArray arrayWithObject:equation];
 }
 

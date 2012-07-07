@@ -1,0 +1,21 @@
+//
+// Prefix header for all source files of the 'Multi-Calc Mac' target in the 'Multi-Calc Mac' project
+//
+
+#ifdef __OBJC__
+    #import <Cocoa/Cocoa.h>
+#endif
+
+#define MULTICALC_MAC 2
+
+#ifdef __OBJC__
+#import "TestFlight.h"
+#endif
+
+#define BETA_TESTING 1
+
+#if BETA_TESTING
+#define NSLog TFLog
+#endif
+
+#define UIColor NSColor

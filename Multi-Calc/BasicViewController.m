@@ -14,6 +14,15 @@
 
 @implementation BasicViewController
 
+- (BOOL)shouldAutorotate {
+    return NO;
+}
+
+- (NSUInteger)supportedInterfaceOrientations {
+    return UIInterfaceOrientationMaskPortrait;
+}
+
+
 - (void)viewWillAppear:(BOOL)animated
 {
     [UIApplication sharedApplication].statusBarStyle=UIStatusBarStyleDefault;

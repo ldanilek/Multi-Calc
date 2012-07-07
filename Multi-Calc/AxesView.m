@@ -187,7 +187,7 @@
     if (scale==0) {
         scale=1;
     }
-    if (scale!=_xScale) {
+    if (scale!=_yScale) {
         [self scaleYAroundPointToScale:scale];
         _yScale=scale;
         [self recalcDrawingValues];

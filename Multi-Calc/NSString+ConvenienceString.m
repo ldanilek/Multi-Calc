@@ -7,14 +7,14 @@
 //
 
 #import "NSString+ConvenienceString.h"
-#import <UIKit/UIKit.h>
 #import "Setting.h"
 
 @implementation NSString (ConvenienceString)
 
-#warning RoundUp
 - (NSString *)roundDecimalPlaces:(unsigned int)decimals {
-    NSString *rounded = [NSString stringWithString:self];
+    NSString *rounded = [NSString stringWithString:self];//copy string
+    rounded = [@"0" stringByAppendingString:rounded];
+    //delete trailing zeros and decimals
     if ([rounded containsString:@"."]) {
         while ([[rounded lastCharacter] equals:@"0"]) {
             rounded=[rounded substringToIndex:rounded.length-1];//delete trailing zeros
@@ -23,11 +23,12 @@
             rounded=[rounded substringToIndex:rounded.length-1];
         }
     }
+    //now round
     if ([rounded containsString:@"."]) {
         NSRange rangeOfDecimal = [rounded rangeOfString:@"."];
-        int locationOfDecimal = rangeOfDecimal.location;
-        int cutOff = locationOfDecimal+1+decimals;
-        if (cutOff<rounded.length) {
+        int locationOfDecimal = (int)rangeOfDecimal.location;
+        int cutOff = locationOfDecimal+1+decimals;//index to cut
+        if (cutOff<rounded.length) {//don't want to cut if don't have to (would crash)
             NSString *toRightOfDecimalAfterDelete = [rounded substringToIndex:cutOff];
             BOOL isAllZeros = [[[toRightOfDecimalAfterDelete deleteSubstring:@"0"] deleteSubstring:@"."] equals:@""];
             if (isAllZeros) {//scientific notation
@@ -44,30 +45,70 @@
                 rounded = [rounded roundDecimalPlaces:decimals];
                 rounded=[rounded stringByAppendingFormat:@"×10^%d", placeValue];
                 
-            } else {
+            } else {//cut
+                if (cutOff+1<=rounded.length) {//bounds checking
+                    NSString *digitAfterCutoff = [rounded substringWithRange:NSMakeRange(cutOff, 1)];
+                    int intValue = [digitAfterCutoff intValue];
+                    if (intValue>=5) {//round up
+                        int lastDigitInt;
+                        cutOff++;
+                        double additionalPlaceValue=0;
+                        BOOL roundingWholeNumbers = NO;
+                        do {
+                            cutOff--;
+                            NSString *lastDigit = [rounded substringWithRange:NSMakeRange(cutOff-1, 1)];
+                            if (![lastDigit isEqualToString:@"."]) {
+                                lastDigitInt = [lastDigit intValue];
+                                lastDigitInt++;
+                            } else {
+                                roundingWholeNumbers=YES;
+                            }
+                            if (roundingWholeNumbers&&[lastDigit equals:@"9"]) {
+                                additionalPlaceValue++;
+                            }
+                            
+                        } while (lastDigitInt==10);//keep rounding up
+                        
+                        NSString *replacement = [NSString stringWithFormat:@"%d", lastDigitInt];
+                        for (int n=0; n<additionalPlaceValue; n++) {
+                            replacement=[replacement stringByAppendingString:@"0"];
+                        }
+                        rounded = [rounded stringByReplacingCharactersInRange:NSMakeRange(cutOff-1, 1) withString:replacement];
+                        if (roundingWholeNumbers) {
+                            cutOff=locationOfDecimal;
+                        }
+                    }
+                }
                 rounded=[rounded substringToIndex:cutOff];
             }
         }
         if (![rounded containsString:@"^"]) {
-            while ([[rounded lastCharacter] equals:@"0"]) {
-                rounded=[rounded substringToIndex:rounded.length-1];//delete trailing zeros
-            }
-            if ([[rounded lastCharacter] equals:@"."]) {
-                rounded=[rounded substringToIndex:rounded.length-1];
+            if ([rounded containsString:@"."]) {
+                //delete trailing zeros and decimals
+                while ([[rounded lastCharacter] equals:@"0"]) {
+                    rounded=[rounded substringToIndex:rounded.length-1];//delete trailing zeros
+                }
+                if ([[rounded lastCharacter] equals:@"."]) {
+                    rounded=[rounded substringToIndex:rounded.length-1];
+                }
             }
         }
-    } else {
+    } else {//no decimal place
+        //check if big number
         if (rounded.length>decimals+3) {//scientific notation
-            int indexOfDecimalPoint=rounded.length;
+            int indexOfDecimalPoint=(int)rounded.length-1;//subtract to account for leading 0
             int placeValue=0;
             while (indexOfDecimalPoint>1) {
                 indexOfDecimalPoint--;
                 placeValue++;
             }
-            rounded=[rounded stringByReplacingCharactersInRange:NSMakeRange(indexOfDecimalPoint, 0) withString:@"."];
+            rounded=[rounded stringByReplacingCharactersInRange:NSMakeRange(indexOfDecimalPoint+1, 0) withString:@"."];
             rounded=[rounded roundDecimalPlaces:decimals];
             rounded=[rounded stringByAppendingFormat:@"×10^%d", placeValue];
         }
+    }
+    if ([[rounded substringToIndex:1] isEqualToString:@"0"]) {
+        rounded = [rounded stringByReplacingCharactersInRange:NSMakeRange(0, 1) withString:@""];
     }
     return rounded;
 }
@@ -121,16 +162,6 @@
         return nil;
     }
     return [self substringWithRange:NSMakeRange(index, 1)];
-}
-
-- (NSString *)cutOffToWidth:(float)width withFont:(UIFont *)font {
-    double decimalPlaces = 20;
-    NSString *rounded = [NSString stringWithString:self];
-    while ([rounded sizeWithFont:font].width>width) {
-        decimalPlaces--;
-        rounded=[rounded roundDecimalPlaces:decimalPlaces];
-    }
-    return rounded;
 }
 
 - (NSString *)insertString:(NSString *)string atIndex:(int)index {
@@ -392,12 +423,12 @@
 + (NSString *)stringForDouble:(double)value {
     NSMutableString *string = [NSMutableString stringWithFormat:@"%g", value];
     if (![string containsString:@"e"]) return string;
-    int elocation = [string rangeOfString:@"e"].location;
+    int elocation = (int)[string rangeOfString:@"e"].location;
     NSString *exponentString = [string substringFromIndex:elocation+ 1];
     int exponent = [[exponentString stringByReplacingOccurrencesOfString:@"+" withString:@""] intValue];
     [string setString:[string substringToIndex:[string rangeOfString:@"e"].location]];
     if (![string containsString:@"."]) [string appendString:@"."];
-    int decimalPlace = [string rangeOfString:@"."].location;
+    int decimalPlace = (int)[string rangeOfString:@"."].location;
     int futureDecimalPlace = decimalPlace+exponent;
     if (futureDecimalPlace>0) {
         [string deleteCharactersInRange:[string rangeOfString:@"."]];
@@ -422,7 +453,7 @@
 
 - (unsigned int)occurancesOfString:(NSString *)substring {
     NSArray *array = [self componentsSeparatedByString:substring];
-    int count = array.count-1;
+    int count = (int)array.count-1;
     return count;
 }
 

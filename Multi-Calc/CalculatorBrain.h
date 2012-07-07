@@ -64,6 +64,7 @@ typedef struct {
 - (void)equalsPressed;
 - (void)clearPressed;
 - (void)digitPressed:(NSString *)digit;
+- (void)stringEntered:(NSString *)string;//editable letter by letter
 - (void)operationPressed:(NSString *)operation;
 
 - (void)moveOperandUp:(int)index;

@@ -15,6 +15,42 @@
 #import "NSString+ConvenienceString.h"
 #import "NSString+MathematicAnalyzation.h"
 
+@implementation Color
+
+#ifndef MULTICALC_MAC
+- (void)setUiColor:(UIColor *)uiColor {
+    self.red=[uiColor red];
+    self.green = [uiColor green];
+    self.blue=[uiColor blue];
+}
+
+- (id)uiColor {
+    return [UIColor colorWithRed:self.red green:self.green blue:self.blue alpha:1];
+}
+#else
+
+- (void)setNsColor:(NSColor *)nsColor {
+    self.red=[nsColor red];
+    self.blue=[nsColor blue];
+    self.green=[nsColor green];
+}
+
+#endif
+
+- (NSString *)name {
+    return [self.uiColor name];
+}
+
+- (void)setStroke {
+    [self.uiColor setStroke];
+}
+
+- (BOOL)equalToColor:(Color *)color {
+    return [self.uiColor equalToColor:color.uiColor];
+}
+
+@end
+
 @implementation Equation
 
 @synthesize implicitValues = _implicitValues;
@@ -137,7 +173,7 @@
     answer.graph=[[dict objectForKey:@"Graph"] boolValue];
     answer.table = [[dict objectForKey:@"Table"] boolValue];
     answer.type=[answer typeFromVariable];
-    answer.color=[UIColor colorForName:[dict objectForKey:@"Color"]];
+    answer.color.uiColor=[UIColor colorForName:[dict objectForKey:@"Color"]];
     if (answer.type==EquationTypeParametric) {
         answer.functionYString=[dict objectForKey:@"FunctionY"];
     }
@@ -218,7 +254,7 @@
         self.variable=variable;
         self.graph=YES;
         self.table=YES;
-        self.color=[UIColor blackColor];
+        self.color.uiColor=[UIColor blackColor];
         if (self.type==EquationTypeParametric) {
             self.functionYString = @"";
         }
@@ -254,9 +290,10 @@
     return _functionY;
 }
 
-- (UIColor *)color {
+- (id)color {
     if (!_color) {
-        _color=[UIColor blackColor];
+        _color = [[Color alloc] init];
+        _color.uiColor=[UIColor blackColor];
     }
     return _color;
 }

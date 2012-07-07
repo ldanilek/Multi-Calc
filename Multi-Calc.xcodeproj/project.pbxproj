@@ -17,6 +17,61 @@
 		9B238C661554979E00AFDB8D /* ProgramBasicFormula.css in Resources */ = {isa = PBXBuildFile; fileRef = 9B238C651554979E00AFDB8D /* ProgramBasicFormula.css */; };
 		9B238C6A1554A00200AFDB8D /* UIColor+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B238C691554A00200AFDB8D /* UIColor+Convenience.m */; };
 		9B238C6D1554C74500AFDB8D /* SteveJobs.html in Resources */ = {isa = PBXBuildFile; fileRef = 9B238C6C1554C74400AFDB8D /* SteveJobs.html */; };
+		9B26621915A1DE720000750F /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B26621815A1DE720000750F /* Cocoa.framework */; };
+		9B26622315A1DE720000750F /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9B26622115A1DE720000750F /* InfoPlist.strings */; };
+		9B26622515A1DE720000750F /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B26622415A1DE720000750F /* main.m */; };
+		9B26622915A1DE720000750F /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 9B26622715A1DE720000750F /* Credits.rtf */; };
+		9B26622C15A1DE720000750F /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B26622B15A1DE720000750F /* AppDelegate.m */; };
+		9B26622F15A1DE730000750F /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9B26622D15A1DE730000750F /* MainMenu.xib */; };
+		9B26623615A1DE730000750F /* SenTestingKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B70357014CFDE20000D5F41 /* SenTestingKit.framework */; };
+		9B26623715A1DE730000750F /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B26621815A1DE720000750F /* Cocoa.framework */; };
+		9B26623F15A1DE730000750F /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9B26623D15A1DE730000750F /* InfoPlist.strings */; };
+		9B26624215A1DE730000750F /* Multi_Calc_MacTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B26624115A1DE730000750F /* Multi_Calc_MacTests.m */; };
+		9B26624A15A1DF6C0000750F /* Expression.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B639C72155C8C4B0001F45C /* Expression.m */; };
+		9B26624B15A1DF730000750F /* NSSet+Expression.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B639C7B155DA3880001F45C /* NSSet+Expression.m */; };
+		9B26624C15A1DF8E0000750F /* NSDecimalNumber+AdvancedMath.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B9B2CF6156C2765005265BC /* NSDecimalNumber+AdvancedMath.m */; };
+		9B26624D15A1DF920000750F /* NSNumber+ExpressionNumber.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B639C78155C96C50001F45C /* NSNumber+ExpressionNumber.m */; };
+		9B26624E15A1DF960000750F /* NSNumberFormatter+DecimalNumber.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B9B2CFA156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m */; };
+		9B26624F15A1DF9C0000750F /* NSString+ConvenienceString.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BE2314D14F97B98007B0465 /* NSString+ConvenienceString.m */; };
+		9B26625015A1DFA00000750F /* NSObject+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BB0F9AC158164B20051374F /* NSObject+Convenience.m */; };
+		9B26625115A1DFA30000750F /* NSArray+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD3C5811516938F00FB603C /* NSArray+Convenience.m */; };
+		9B26625215A1DFAD0000750F /* NSString+MathematicAnalyzation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BE2315014F9D658007B0465 /* NSString+MathematicAnalyzation.m */; };
+		9B26625315A1DFB10000750F /* NSString+FuntionAnalyzation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5388AB1512A3D00063F2F6 /* NSString+FuntionAnalyzation.m */; };
+		9B26625615A1E2710000750F /* Equation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B06B190151506DD00C59726 /* Equation.m */; };
+		9B26625715A1E5E90000750F /* NumberValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B89CDDD1561ECA900447497 /* NumberValue.m */; };
+		9B26625815A1E92A0000750F /* Setting.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70362E14CFE0FD000D5F41 /* Setting.m */; };
+		9B26625915A1E9400000750F /* Variables.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BFAA6C31530ECAB00DB57F6 /* Variables.m */; };
+		9B26625A15A1ED880000750F /* PressureConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035FE14CFE0E3000D5F41 /* PressureConvert.m */; };
+		9B26625B15A1ED8F0000750F /* BaseConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035A214CFE05A000D5F41 /* BaseConvert.m */; };
+		9B26625C15A1ED920000750F /* LengthConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035D114CFE05E000D5F41 /* LengthConvert.m */; };
+		9B26625D15A1ED950000750F /* SpeedConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363414CFE0FD000D5F41 /* SpeedConvert.m */; };
+		9B26625E15A1ED980000750F /* TemperatureConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363A14CFE0FD000D5F41 /* TemperatureConvert.m */; };
+		9B26625F15A1ED9B0000750F /* TimeConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363D14CFE0FD000D5F41 /* TimeConvert.m */; };
+		9B26626015A1ED9E0000750F /* WeightConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70364114CFE0FE000D5F41 /* WeightConvert.m */; };
+		9B26626115A1EDA20000750F /* CosinesBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035B514CFE05B000D5F41 /* CosinesBrain.m */; };
+		9B26626215A1EDA50000750F /* ConicBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B0AC03A152D06EE00A6EB7E /* ConicBrain.m */; };
+		9B26626315A1EDA80000750F /* VectorBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BAF761314D8FF5A00AFD82D /* VectorBrain.m */; };
+		9B26626415A1EDAC0000750F /* PlaneBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BEF974814EB1CD300360B71 /* PlaneBrain.m */; };
+		9B26626515A1EDAF0000750F /* DistanceBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035B914CFE05C000D5F41 /* DistanceBrain.m */; };
+		9B26626615A1EDB40000750F /* FactorBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035BF14CFE05C000D5F41 /* FactorBrain.m */; };
+		9B26626715A1EDB70000750F /* GravityBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035C314CFE05D000D5F41 /* GravityBrain.m */; };
+		9B26626815A1EDB90000750F /* LogBaseChangeBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035D714CFE05E000D5F41 /* LogBaseChangeBrain.m */; };
+		9B26626915A1EDBC0000750F /* PermutComboBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035FC14CFE0E3000D5F41 /* PermutComboBrain.m */; };
+		9B26626A15A1EDBE0000750F /* PythagoreanBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70360A14CFE0E3000D5F41 /* PythagoreanBrain.m */; };
+		9B26626B15A1EDC20000750F /* QuadraticFormulaBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70360C14CFE0E3000D5F41 /* QuadraticFormulaBrain.m */; };
+		9B26626C15A1EDC50000750F /* RandomBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70360E14CFE0E4000D5F41 /* RandomBrain.m */; };
+		9B26626D15A1EDC90000750F /* CodeBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035B114CFE05B000D5F41 /* CodeBrain.m */; };
+		9B26626E15A1EDCB0000750F /* RateBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70361014CFE0E4000D5F41 /* RateBrain.m */; };
+		9B26626F15A1EDD00000750F /* RootsBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70361214CFE0E4000D5F41 /* RootsBrain.m */; };
+		9B26627015A1EDD40000750F /* RootsToFunctionBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70361414CFE0E4000D5F41 /* RootsToFunctionBrain.m */; };
+		9B26627115A1EDDC0000750F /* SetBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70362C14CFE0FD000D5F41 /* SetBrain.m */; };
+		9B26627215A1EDDE0000750F /* System2EquationsBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363614CFE0FD000D5F41 /* System2EquationsBrain.m */; };
+		9B26627315A1EDE10000750F /* System3EquationsBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363814CFE0FD000D5F41 /* System3EquationsBrain.m */; };
+		9B26627415A1EDE40000750F /* PolygonAreaBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BA66E8114DF48B100FF8122 /* PolygonAreaBrain.m */; };
+		9B26627515A1EDE70000750F /* MonomialRootsBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD062A41509934300BFB8DB /* MonomialRootsBrain.m */; };
+		9B26627615A1EDEA0000750F /* FunctionRootsBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B29E6B9158ACE2100170649 /* FunctionRootsBrain.m */; };
+		9B26627715A1EDED0000750F /* CalculatorBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B7035A914CFE05B000D5F41 /* CalculatorBrain.m */; };
+		9B26627815A1F08C0000750F /* ProgramBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70360014CFE0E3000D5F41 /* ProgramBrain.m */; };
 		9B29E6BA158ACE2100170649 /* FunctionRootsBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B29E6B8158ACE2100170649 /* FunctionRootsBrain.h */; };
 		9B29E6BB158ACE2100170649 /* FunctionRootsBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B29E6B9158ACE2100170649 /* FunctionRootsBrain.m */; };
 		9B3738A6157AA66D0099F3DF /* libTestFlight.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B3738A2157AA66D0099F3DF /* libTestFlight.a */; };
@@ -32,6 +87,10 @@
 		9B639C73155C8C4B0001F45C /* Expression.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B639C72155C8C4B0001F45C /* Expression.m */; };
 		9B639C79155C96C50001F45C /* NSNumber+ExpressionNumber.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B639C78155C96C50001F45C /* NSNumber+ExpressionNumber.m */; };
 		9B639C7C155DA3880001F45C /* NSSet+Expression.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B639C7B155DA3880001F45C /* NSSet+Expression.m */; };
+		9B6A6B3915A7B77700FA44BB /* UITabBarController+Rotation.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B6A6B3715A7B77700FA44BB /* UITabBarController+Rotation.h */; };
+		9B6A6B3A15A7B77700FA44BB /* UITabBarController+Rotation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B6A6B3815A7B77700FA44BB /* UITabBarController+Rotation.m */; };
+		9B6A6B3D15A865E800FA44BB /* UINavigationController+Rotation.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B6A6B3B15A865E800FA44BB /* UINavigationController+Rotation.h */; };
+		9B6A6B3E15A865E800FA44BB /* UINavigationController+Rotation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B6A6B3C15A865E800FA44BB /* UINavigationController+Rotation.m */; };
 		9B70355014CFDE1F000D5F41 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B70354F14CFDE1F000D5F41 /* UIKit.framework */; };
 		9B70355214CFDE1F000D5F41 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B70355114CFDE1F000D5F41 /* Foundation.framework */; };
 		9B70355414CFDE1F000D5F41 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B70355314CFDE1F000D5F41 /* CoreGraphics.framework */; };
@@ -157,6 +216,8 @@
 		9BB057831501B5460036207D /* ConwayBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BB057821501B5460036207D /* ConwayBrain.m */; };
 		9BB0F9AD158164B20051374F /* NSObject+Convenience.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BB0F9AB158164B20051374F /* NSObject+Convenience.h */; };
 		9BB0F9AE158164B20051374F /* NSObject+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BB0F9AC158164B20051374F /* NSObject+Convenience.m */; };
+		9BCFC78815A8DBF900A38881 /* InvestmentBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BCFC78615A8DBF800A38881 /* InvestmentBrain.h */; };
+		9BCFC78915A8DBF900A38881 /* InvestmentBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BCFC78715A8DBF900A38881 /* InvestmentBrain.m */; };
 		9BD062A51509934300BFB8DB /* MonomialRootsBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD062A41509934300BFB8DB /* MonomialRootsBrain.m */; };
 		9BD3C5821516938F00FB603C /* NSArray+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD3C5811516938F00FB603C /* NSArray+Convenience.m */; };
 		9BD3C58515169FAF00FB603C /* EquationEditViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD3C58415169FAF00FB603C /* EquationEditViewController.m */; };
@@ -174,6 +235,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		9B26623815A1DE730000750F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9B70354214CFDE1D000D5F41 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9B26621515A1DE720000750F;
+			remoteInfo = "Multi-Calc Mac";
+		};
 		9B70357414CFDE20000D5F41 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 9B70354214CFDE1D000D5F41 /* Project object */;
@@ -200,6 +268,24 @@
 		9B238C681554A00000AFDB8D /* UIColor+Convenience.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIColor+Convenience.h"; sourceTree = "<group>"; };
 		9B238C691554A00200AFDB8D /* UIColor+Convenience.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIColor+Convenience.m"; sourceTree = "<group>"; };
 		9B238C6C1554C74400AFDB8D /* SteveJobs.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = SteveJobs.html; sourceTree = "<group>"; };
+		9B26621615A1DE720000750F /* Multi-Calc Mac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Multi-Calc Mac.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		9B26621815A1DE720000750F /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
+		9B26621B15A1DE720000750F /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
+		9B26621C15A1DE720000750F /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
+		9B26621D15A1DE720000750F /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		9B26622015A1DE720000750F /* Multi-Calc Mac-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Multi-Calc Mac-Info.plist"; sourceTree = "<group>"; };
+		9B26622215A1DE720000750F /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		9B26622415A1DE720000750F /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		9B26622615A1DE720000750F /* Multi-Calc Mac-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Multi-Calc Mac-Prefix.pch"; sourceTree = "<group>"; };
+		9B26622815A1DE720000750F /* en */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = en; path = en.lproj/Credits.rtf; sourceTree = "<group>"; };
+		9B26622A15A1DE720000750F /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
+		9B26622B15A1DE720000750F /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+		9B26622E15A1DE730000750F /* en */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = en; path = en.lproj/MainMenu.xib; sourceTree = "<group>"; };
+		9B26623515A1DE730000750F /* Multi-Calc MacTests.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Multi-Calc MacTests.octest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		9B26623C15A1DE730000750F /* Multi-Calc MacTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Multi-Calc MacTests-Info.plist"; sourceTree = "<group>"; };
+		9B26623E15A1DE730000750F /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		9B26624015A1DE730000750F /* Multi_Calc_MacTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Multi_Calc_MacTests.h; sourceTree = "<group>"; };
+		9B26624115A1DE730000750F /* Multi_Calc_MacTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Multi_Calc_MacTests.m; sourceTree = "<group>"; };
 		9B29E6B8158ACE2100170649 /* FunctionRootsBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FunctionRootsBrain.h; sourceTree = "<group>"; };
 		9B29E6B9158ACE2100170649 /* FunctionRootsBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FunctionRootsBrain.m; sourceTree = "<group>"; };
 		9B3738A2157AA66D0099F3DF /* libTestFlight.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libTestFlight.a; sourceTree = "<group>"; };
@@ -222,6 +308,10 @@
 		9B639C78155C96C50001F45C /* NSNumber+ExpressionNumber.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSNumber+ExpressionNumber.m"; sourceTree = "<group>"; };
 		9B639C7A155DA3870001F45C /* NSSet+Expression.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSSet+Expression.h"; sourceTree = "<group>"; };
 		9B639C7B155DA3880001F45C /* NSSet+Expression.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSSet+Expression.m"; sourceTree = "<group>"; };
+		9B6A6B3715A7B77700FA44BB /* UITabBarController+Rotation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UITabBarController+Rotation.h"; sourceTree = "<group>"; };
+		9B6A6B3815A7B77700FA44BB /* UITabBarController+Rotation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UITabBarController+Rotation.m"; sourceTree = "<group>"; };
+		9B6A6B3B15A865E800FA44BB /* UINavigationController+Rotation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UINavigationController+Rotation.h"; sourceTree = "<group>"; };
+		9B6A6B3C15A865E800FA44BB /* UINavigationController+Rotation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UINavigationController+Rotation.m"; sourceTree = "<group>"; };
 		9B70354B14CFDE1F000D5F41 /* Multi-Calc.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Multi-Calc.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B70354F14CFDE1F000D5F41 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		9B70355114CFDE1F000D5F41 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
@@ -408,6 +498,8 @@
 		9BB0F9AB158164B20051374F /* NSObject+Convenience.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSObject+Convenience.h"; sourceTree = "<group>"; };
 		9BB0F9AC158164B20051374F /* NSObject+Convenience.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSObject+Convenience.m"; sourceTree = "<group>"; };
 		9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MultiCalcProtocol.h; sourceTree = "<group>"; };
+		9BCFC78615A8DBF800A38881 /* InvestmentBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = InvestmentBrain.h; sourceTree = "<group>"; };
+		9BCFC78715A8DBF900A38881 /* InvestmentBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = InvestmentBrain.m; sourceTree = "<group>"; };
 		9BD062A31509934300BFB8DB /* MonomialRootsBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MonomialRootsBrain.h; sourceTree = "<group>"; };
 		9BD062A41509934300BFB8DB /* MonomialRootsBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MonomialRootsBrain.m; sourceTree = "<group>"; };
 		9BD3C5801516938E00FB603C /* NSArray+Convenience.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSArray+Convenience.h"; sourceTree = "<group>"; };
@@ -434,6 +526,23 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		9B26621315A1DE720000750F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B26621915A1DE720000750F /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9B26623115A1DE730000750F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B26623615A1DE730000750F /* SenTestingKit.framework in Frameworks */,
+				9B26623715A1DE730000750F /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		9B70354814CFDE1F000D5F41 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -480,6 +589,58 @@
 				9BE891ED1559FEAA00A9C8DC /* UIViewController+Convenience.m */,
 			);
 			name = Categories;
+			sourceTree = "<group>";
+		};
+		9B26621A15A1DE720000750F /* Other Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				9B26621B15A1DE720000750F /* AppKit.framework */,
+				9B26621C15A1DE720000750F /* CoreData.framework */,
+				9B26621D15A1DE720000750F /* Foundation.framework */,
+			);
+			name = "Other Frameworks";
+			sourceTree = "<group>";
+		};
+		9B26621E15A1DE720000750F /* Multi-Calc Mac */ = {
+			isa = PBXGroup;
+			children = (
+				9B26622A15A1DE720000750F /* AppDelegate.h */,
+				9B26622B15A1DE720000750F /* AppDelegate.m */,
+				9B26622D15A1DE730000750F /* MainMenu.xib */,
+				9B26621F15A1DE720000750F /* Supporting Files */,
+			);
+			path = "Multi-Calc Mac";
+			sourceTree = "<group>";
+		};
+		9B26621F15A1DE720000750F /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				9B26622015A1DE720000750F /* Multi-Calc Mac-Info.plist */,
+				9B26622115A1DE720000750F /* InfoPlist.strings */,
+				9B26622415A1DE720000750F /* main.m */,
+				9B26622615A1DE720000750F /* Multi-Calc Mac-Prefix.pch */,
+				9B26622715A1DE720000750F /* Credits.rtf */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		9B26623A15A1DE730000750F /* Multi-Calc MacTests */ = {
+			isa = PBXGroup;
+			children = (
+				9B26624015A1DE730000750F /* Multi_Calc_MacTests.h */,
+				9B26624115A1DE730000750F /* Multi_Calc_MacTests.m */,
+				9B26623B15A1DE730000750F /* Supporting Files */,
+			);
+			path = "Multi-Calc MacTests";
+			sourceTree = "<group>";
+		};
+		9B26623B15A1DE730000750F /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				9B26623C15A1DE730000750F /* Multi-Calc MacTests-Info.plist */,
+				9B26623D15A1DE730000750F /* InfoPlist.strings */,
+			);
+			name = "Supporting Files";
 			sourceTree = "<group>";
 		};
 		9B2AA7CD14D0A7EC00AC5675 /* Variables */ = {
@@ -632,6 +793,8 @@
 				9BD062A41509934300BFB8DB /* MonomialRootsBrain.m */,
 				9B29E6B8158ACE2100170649 /* FunctionRootsBrain.h */,
 				9B29E6B9158ACE2100170649 /* FunctionRootsBrain.m */,
+				9BCFC78615A8DBF800A38881 /* InvestmentBrain.h */,
+				9BCFC78715A8DBF900A38881 /* InvestmentBrain.m */,
 			);
 			name = Brains;
 			sourceTree = "<group>";
@@ -715,6 +878,8 @@
 				9BA026DF14E797570009E17C /* Default.png */,
 				9B70355514CFDE1F000D5F41 /* Multi-Calc */,
 				9B70357614CFDE20000D5F41 /* Multi-CalcTests */,
+				9B26621E15A1DE720000750F /* Multi-Calc Mac */,
+				9B26623A15A1DE730000750F /* Multi-Calc MacTests */,
 				9B70354E14CFDE1F000D5F41 /* Frameworks */,
 				9B70354C14CFDE1F000D5F41 /* Products */,
 			);
@@ -725,6 +890,8 @@
 			children = (
 				9B70354B14CFDE1F000D5F41 /* Multi-Calc.app */,
 				9B70356F14CFDE20000D5F41 /* Multi-CalcTests.octest */,
+				9B26621615A1DE720000750F /* Multi-Calc Mac.app */,
+				9B26623515A1DE730000750F /* Multi-Calc MacTests.octest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -738,6 +905,8 @@
 				9B70355114CFDE1F000D5F41 /* Foundation.framework */,
 				9B70355314CFDE1F000D5F41 /* CoreGraphics.framework */,
 				9B70357014CFDE20000D5F41 /* SenTestingKit.framework */,
+				9B26621815A1DE720000750F /* Cocoa.framework */,
+				9B26621A15A1DE720000750F /* Other Frameworks */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -753,6 +922,10 @@
 				9B70356814CFDE1F000D5F41 /* MultiCalcViewController.m */,
 				9B99DD511598087F00AF3DBF /* UIView+Drawing.h */,
 				9B99DD521598087F00AF3DBF /* UIView+Drawing.m */,
+				9B6A6B3715A7B77700FA44BB /* UITabBarController+Rotation.h */,
+				9B6A6B3815A7B77700FA44BB /* UITabBarController+Rotation.m */,
+				9B6A6B3B15A865E800FA44BB /* UINavigationController+Rotation.h */,
+				9B6A6B3C15A865E800FA44BB /* UINavigationController+Rotation.m */,
 				9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */,
 				9B639C7A155DA3870001F45C /* NSSet+Expression.h */,
 				9B639C7B155DA3880001F45C /* NSSet+Expression.m */,
@@ -887,12 +1060,51 @@
 				9BA87599158BCFF600163AE1 /* AxesView.h in Headers */,
 				9B99DD4E1598071500AF3DBF /* CalculatorButton.h in Headers */,
 				9B99DD531598087F00AF3DBF /* UIView+Drawing.h in Headers */,
+				9B6A6B3915A7B77700FA44BB /* UITabBarController+Rotation.h in Headers */,
+				9B6A6B3D15A865E800FA44BB /* UINavigationController+Rotation.h in Headers */,
+				9BCFC78815A8DBF900A38881 /* InvestmentBrain.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXHeadersBuildPhase section */
 
 /* Begin PBXNativeTarget section */
+		9B26621515A1DE720000750F /* Multi-Calc Mac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9B26624715A1DE730000750F /* Build configuration list for PBXNativeTarget "Multi-Calc Mac" */;
+			buildPhases = (
+				9B26621215A1DE720000750F /* Sources */,
+				9B26621315A1DE720000750F /* Frameworks */,
+				9B26621415A1DE720000750F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Multi-Calc Mac";
+			productName = "Multi-Calc Mac";
+			productReference = 9B26621615A1DE720000750F /* Multi-Calc Mac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9B26623415A1DE730000750F /* Multi-Calc MacTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9B26624815A1DE730000750F /* Build configuration list for PBXNativeTarget "Multi-Calc MacTests" */;
+			buildPhases = (
+				9B26623015A1DE730000750F /* Sources */,
+				9B26623115A1DE730000750F /* Frameworks */,
+				9B26623215A1DE730000750F /* Resources */,
+				9B26623315A1DE730000750F /* ShellScript */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9B26623915A1DE730000750F /* PBXTargetDependency */,
+			);
+			name = "Multi-Calc MacTests";
+			productName = "Multi-Calc MacTests";
+			productReference = 9B26623515A1DE730000750F /* Multi-Calc MacTests.octest */;
+			productType = "com.apple.product-type.bundle";
+		};
 		9B70354A14CFDE1F000D5F41 /* Multi-Calc */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 9B70358114CFDE20000D5F41 /* Build configuration list for PBXNativeTarget "Multi-Calc" */;
@@ -953,11 +1165,31 @@
 			targets = (
 				9B70354A14CFDE1F000D5F41 /* Multi-Calc */,
 				9B70356E14CFDE20000D5F41 /* Multi-CalcTests */,
+				9B26621515A1DE720000750F /* Multi-Calc Mac */,
+				9B26623415A1DE730000750F /* Multi-Calc MacTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		9B26621415A1DE720000750F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B26622315A1DE720000750F /* InfoPlist.strings in Resources */,
+				9B26622915A1DE720000750F /* Credits.rtf in Resources */,
+				9B26622F15A1DE730000750F /* MainMenu.xib in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9B26623215A1DE730000750F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B26623F15A1DE730000750F /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		9B70354914CFDE1F000D5F41 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1039,6 +1271,19 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		9B26623315A1DE730000750F /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Run the unit tests in this test bundle.\n\"${SYSTEM_DEVELOPER_DIR}/Tools/RunUnitTests\"\n";
+		};
 		9B70356D14CFDE20000D5F41 /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -1055,6 +1300,68 @@
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		9B26621215A1DE720000750F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B26622515A1DE720000750F /* main.m in Sources */,
+				9B26622C15A1DE720000750F /* AppDelegate.m in Sources */,
+				9B26624A15A1DF6C0000750F /* Expression.m in Sources */,
+				9B26624B15A1DF730000750F /* NSSet+Expression.m in Sources */,
+				9B26624C15A1DF8E0000750F /* NSDecimalNumber+AdvancedMath.m in Sources */,
+				9B26624D15A1DF920000750F /* NSNumber+ExpressionNumber.m in Sources */,
+				9B26624E15A1DF960000750F /* NSNumberFormatter+DecimalNumber.m in Sources */,
+				9B26624F15A1DF9C0000750F /* NSString+ConvenienceString.m in Sources */,
+				9B26625015A1DFA00000750F /* NSObject+Convenience.m in Sources */,
+				9B26625115A1DFA30000750F /* NSArray+Convenience.m in Sources */,
+				9B26625215A1DFAD0000750F /* NSString+MathematicAnalyzation.m in Sources */,
+				9B26625315A1DFB10000750F /* NSString+FuntionAnalyzation.m in Sources */,
+				9B26625615A1E2710000750F /* Equation.m in Sources */,
+				9B26625715A1E5E90000750F /* NumberValue.m in Sources */,
+				9B26625815A1E92A0000750F /* Setting.m in Sources */,
+				9B26625915A1E9400000750F /* Variables.m in Sources */,
+				9B26625A15A1ED880000750F /* PressureConvert.m in Sources */,
+				9B26625B15A1ED8F0000750F /* BaseConvert.m in Sources */,
+				9B26625C15A1ED920000750F /* LengthConvert.m in Sources */,
+				9B26625D15A1ED950000750F /* SpeedConvert.m in Sources */,
+				9B26625E15A1ED980000750F /* TemperatureConvert.m in Sources */,
+				9B26625F15A1ED9B0000750F /* TimeConvert.m in Sources */,
+				9B26626015A1ED9E0000750F /* WeightConvert.m in Sources */,
+				9B26626115A1EDA20000750F /* CosinesBrain.m in Sources */,
+				9B26626215A1EDA50000750F /* ConicBrain.m in Sources */,
+				9B26626315A1EDA80000750F /* VectorBrain.m in Sources */,
+				9B26626415A1EDAC0000750F /* PlaneBrain.m in Sources */,
+				9B26626515A1EDAF0000750F /* DistanceBrain.m in Sources */,
+				9B26626615A1EDB40000750F /* FactorBrain.m in Sources */,
+				9B26626715A1EDB70000750F /* GravityBrain.m in Sources */,
+				9B26626815A1EDB90000750F /* LogBaseChangeBrain.m in Sources */,
+				9B26626915A1EDBC0000750F /* PermutComboBrain.m in Sources */,
+				9B26626A15A1EDBE0000750F /* PythagoreanBrain.m in Sources */,
+				9B26626B15A1EDC20000750F /* QuadraticFormulaBrain.m in Sources */,
+				9B26626C15A1EDC50000750F /* RandomBrain.m in Sources */,
+				9B26626D15A1EDC90000750F /* CodeBrain.m in Sources */,
+				9B26626E15A1EDCB0000750F /* RateBrain.m in Sources */,
+				9B26626F15A1EDD00000750F /* RootsBrain.m in Sources */,
+				9B26627015A1EDD40000750F /* RootsToFunctionBrain.m in Sources */,
+				9B26627115A1EDDC0000750F /* SetBrain.m in Sources */,
+				9B26627215A1EDDE0000750F /* System2EquationsBrain.m in Sources */,
+				9B26627315A1EDE10000750F /* System3EquationsBrain.m in Sources */,
+				9B26627415A1EDE40000750F /* PolygonAreaBrain.m in Sources */,
+				9B26627515A1EDE70000750F /* MonomialRootsBrain.m in Sources */,
+				9B26627615A1EDEA0000750F /* FunctionRootsBrain.m in Sources */,
+				9B26627715A1EDED0000750F /* CalculatorBrain.m in Sources */,
+				9B26627815A1F08C0000750F /* ProgramBrain.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9B26623015A1DE730000750F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B26624215A1DE730000750F /* Multi_Calc_MacTests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		9B70354714CFDE1F000D5F41 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1141,6 +1448,9 @@
 				9BA8759A158BCFF600163AE1 /* AxesView.m in Sources */,
 				9B99DD4F1598071500AF3DBF /* CalculatorButton.m in Sources */,
 				9B99DD541598087F00AF3DBF /* UIView+Drawing.m in Sources */,
+				9B6A6B3A15A7B77700FA44BB /* UITabBarController+Rotation.m in Sources */,
+				9B6A6B3E15A865E800FA44BB /* UINavigationController+Rotation.m in Sources */,
+				9BCFC78915A8DBF900A38881 /* InvestmentBrain.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1156,6 +1466,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		9B26623915A1DE730000750F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9B26621515A1DE720000750F /* Multi-Calc Mac */;
+			targetProxy = 9B26623815A1DE730000750F /* PBXContainerItemProxy */;
+		};
 		9B70357514CFDE20000D5F41 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 9B70354A14CFDE1F000D5F41 /* Multi-Calc */;
@@ -1164,6 +1479,38 @@
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
+		9B26622115A1DE720000750F /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9B26622215A1DE720000750F /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		9B26622715A1DE720000750F /* Credits.rtf */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9B26622815A1DE720000750F /* en */,
+			);
+			name = Credits.rtf;
+			sourceTree = "<group>";
+		};
+		9B26622D15A1DE730000750F /* MainMenu.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9B26622E15A1DE730000750F /* en */,
+			);
+			name = MainMenu.xib;
+			sourceTree = "<group>";
+		};
+		9B26623D15A1DE730000750F /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9B26623E15A1DE730000750F /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
 		9B70355814CFDE1F000D5F41 /* InfoPlist.strings */ = {
 			isa = PBXVariantGroup;
 			children = (
@@ -1199,6 +1546,102 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		9B26624315A1DE730000750F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COMBINE_HIDPI_IMAGES = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(DEVELOPER_FRAMEWORKS_DIR)\"",
+				);
+				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "Multi-Calc Mac/Multi-Calc Mac-Prefix.pch";
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				INFOPLIST_FILE = "Multi-Calc Mac/Multi-Calc Mac-Info.plist";
+				MACOSX_DEPLOYMENT_TARGET = 10.7;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				WRAPPER_EXTENSION = app;
+			};
+			name = Debug;
+		};
+		9B26624415A1DE730000750F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(DEVELOPER_FRAMEWORKS_DIR)\"",
+				);
+				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "Multi-Calc Mac/Multi-Calc Mac-Prefix.pch";
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				INFOPLIST_FILE = "Multi-Calc Mac/Multi-Calc Mac-Info.plist";
+				MACOSX_DEPLOYMENT_TARGET = 10.7;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				WRAPPER_EXTENSION = app;
+			};
+			name = Release;
+		};
+		9B26624515A1DE730000750F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/Multi-Calc Mac.app/Contents/MacOS/Multi-Calc Mac";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				FRAMEWORK_SEARCH_PATHS = "\"$(DEVELOPER_LIBRARY_DIR)/Frameworks\"";
+				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "Multi-Calc Mac/Multi-Calc Mac-Prefix.pch";
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				INFOPLIST_FILE = "Multi-Calc MacTests/Multi-Calc MacTests-Info.plist";
+				MACOSX_DEPLOYMENT_TARGET = 10.7;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUNDLE_LOADER)";
+				WRAPPER_EXTENSION = octest;
+			};
+			name = Debug;
+		};
+		9B26624615A1DE730000750F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/Multi-Calc Mac.app/Contents/MacOS/Multi-Calc Mac";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				FRAMEWORK_SEARCH_PATHS = "\"$(DEVELOPER_LIBRARY_DIR)/Frameworks\"";
+				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "Multi-Calc Mac/Multi-Calc Mac-Prefix.pch";
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				INFOPLIST_FILE = "Multi-Calc MacTests/Multi-Calc MacTests-Info.plist";
+				MACOSX_DEPLOYMENT_TARGET = 10.7;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUNDLE_LOADER)";
+				WRAPPER_EXTENSION = octest;
+			};
+			name = Release;
+		};
 		9B70357F14CFDE20000D5F41 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1331,6 +1774,24 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		9B26624715A1DE730000750F /* Build configuration list for PBXNativeTarget "Multi-Calc Mac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9B26624315A1DE730000750F /* Debug */,
+				9B26624415A1DE730000750F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9B26624815A1DE730000750F /* Build configuration list for PBXNativeTarget "Multi-Calc MacTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9B26624515A1DE730000750F /* Debug */,
+				9B26624615A1DE730000750F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		9B70354514CFDE1D000D5F41 /* Build configuration list for PBXProject "Multi-Calc" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

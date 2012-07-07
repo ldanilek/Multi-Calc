@@ -12,9 +12,10 @@
 
 @interface ProgramList : UITableViewController
 
-@property BOOL basic;
+@property BOOL practical;
 @property BOOL conversions;
 @property (retain, nonatomic) NSArray *programList;
+@property (strong, nonatomic) NSArray *sectionNames;
 - (IBAction)menu;
 
 @end

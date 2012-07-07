@@ -147,11 +147,7 @@ static unsigned long long factorialFunction(long long toFactorial) {
 - (NSString *)name
 {
     if (!_name){
-        if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
-            _name=@"Permutations and Combinations";
-        } else {
-            _name = @"Combinatorics";
-        }
+        _name = @"Combinatorics";
     }
     return _name;
 }

@@ -23,7 +23,7 @@
 - (NSString *)formula
 {
     if (!formula){
-        formula = @"<p>min&#8804x&#8804max.</p><p>For best results, keep maximum less than or equal to 1 billion and minimum greater than or equal to negative 1 billion.</p>";
+        formula = @"<p>min&#8804x&#8804max.</p><p>For best results, keep maximum less than 1 billion and minimum greater than negative 1 billion.</p>";
     }
     return formula;
 }

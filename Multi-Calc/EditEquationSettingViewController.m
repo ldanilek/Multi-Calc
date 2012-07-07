@@ -28,7 +28,7 @@
 
 - (IBAction)colorChanged:(UISegmentedControl *)sender {
     UIColor *newColor = [UIColor colorForName:[sender titleForSegmentAtIndex:sender.selectedSegmentIndex]];
-    self.changedEquation.color=newColor;
+    self.changedEquation.color.uiColor=newColor;
 }
 
 @synthesize equationToEdit=_equationToEdit;

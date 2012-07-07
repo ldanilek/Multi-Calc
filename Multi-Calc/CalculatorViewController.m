@@ -20,6 +20,8 @@
 @property (weak, nonatomic) IBOutlet UITextView *expressionTextView;
 - (void)noBlinkingOrCursor;
 @property (strong, nonatomic) NSAttributedString *attributedText;
+@property BOOL expressionsScrollingToLastRow;
+@property BOOL answersScrollingToLastRow;
 @end
 
 @implementation CalculatorViewController
@@ -83,7 +85,7 @@
         expressionIndex = [self.answersTable indexPathForSelectedRow].row;
     }
     if ([titleOfButton containsString:@"Insert Expression"]) {
-        [self.brain digitPressed:[NSString stringWithFormat:@"(%@)",[self.brain expressionAtIndex:expressionIndex]]];
+        [self.brain stringEntered:[NSString stringWithFormat:@"(%@)",[self.brain expressionAtIndex:expressionIndex]]];
     } else if ([titleOfButton containsString:@"Insert Answer"]) {
         [self.brain digitPressed:[self.brain answerAtIndex:expressionIndex]];
     } else if ([titleOfButton containsString:@"Store Answer"]) {
@@ -132,7 +134,8 @@
 @synthesize expressions=_expressions;
 
 - (IBAction)backToMenu:(id)sender {
-    [[self presentingViewController] dismissModalViewControllerAnimated:YES];
+    id menu = [self presentingViewController];
+    [menu dismissModalViewControllerAnimated:YES];
 }
 
 - (IBAction)operationPressed:(UIButton *)sender
@@ -245,6 +248,7 @@
         [self equals];
     } else if ([operation isEqual:@"⬅"]) {
         [self.brain deleteCharacter];
+        [self expressionsChanged];
     } else {
         if (!self.brain.rpn) {
             if ([[CalculatorButtonsView operationsWithParenthesisValue] containsObject:operation]) {
@@ -262,12 +266,15 @@
 #pragma mark - Display
 
 + (NSSet *)operationsWhichNeedArgumentBefore {
-    return [[NSSet alloc] initWithObjects:@"+", @"*", @"/", @"^", @"²", @"→", nil];
+    return [[NSSet alloc] initWithObjects:@"+", @"*", @"/", @"^", @"²", @"→", @"!", nil];
 }
 
 - (void)scrollToLastExpression {
     if ([self.brain expressionCount]) {
-        NSIndexPath *lastIndexPath = [NSIndexPath indexPathForRow:[self.brain expressionCount]-1 inSection:0];
+        self.expressionsScrollingToLastRow=YES;
+        self.answersScrollingToLastRow=YES;
+        int expressionCount = [self.brain expressionCount];
+        NSIndexPath *lastIndexPath = [NSIndexPath indexPathForRow:expressionCount-1 inSection:0];
         [self.expressions scrollToRowAtIndexPath:lastIndexPath atScrollPosition:UITableViewScrollPositionBottom animated:YES];
         [self.answersTable scrollToRowAtIndexPath:lastIndexPath atScrollPosition:UITableViewScrollPositionBottom animated:YES];
     }
@@ -308,7 +315,7 @@
             [buttonView setUpButtonPage:n];
         }
         self.buttonScrollView.pagingEnabled=YES;
-        self.buttonScrollView.contentSize = CGSizeMake(self.buttonScrollView.bounds.size.width*6, self.buttonScrollView.bounds.size.height);
+        self.buttonScrollView.contentSize = CGSizeMake(self.buttonScrollView.bounds.size.width*3, self.buttonScrollView.bounds.size.height);
     }
 }
 
@@ -353,10 +360,23 @@
     }
 }
 
+- (void)scrollViewWillEndDragging:(UIScrollView *)scrollView withVelocity:(CGPoint)velocity targetContentOffset:(inout CGPoint *)targetContentOffset {
+    NSLog(@"end dragging");
+}
+
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView {
-    if ([scrollView isKindOfClass:[UITableView class]]) {
-        self.expressions.contentOffset=scrollView.contentOffset;
-        self.answersTable.contentOffset=scrollView.contentOffset;
+    if ([scrollView isEqual:self.expressions]) {
+        if (!self.expressionsScrollingToLastRow) {
+            self.answersTable.contentOffset=scrollView.contentOffset;
+            self.answersScrollingToLastRow=YES;
+        }
+        self.expressionsScrollingToLastRow=NO;
+    } else if ([scrollView isEqual:self.answersTable]) {
+        if (!self.answersScrollingToLastRow) {
+            self.expressions.contentOffset=scrollView.contentOffset;
+            self.expressionsScrollingToLastRow=YES;
+        }
+        self.answersScrollingToLastRow=NO;
     }
 }
 
@@ -497,7 +517,9 @@
 
 - (IBAction)longTapOnExpression:(UIGestureRecognizer *)sender {
     UIPasteboard *pasteboard = [UIPasteboard pasteboardWithName:PASTEBOARD_NAME create:NO];
-    [self.brain digitPressed:[NSString stringWithFormat:@"(%@)", pasteboard.string]];
+    if (pasteboard.string) {
+        [self.brain digitPressed:[NSString stringWithFormat:@"(%@)", pasteboard.string]];
+    }
 }
 
 - (void)viewWillAppear:(BOOL)animated
@@ -546,6 +568,7 @@
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
 {
+    return YES;
     if (self.onScreen) {
         return YES;
     }
@@ -566,6 +589,7 @@
     }
     [self.buttonScrollView flashScrollIndicators];
     self.onScreen=YES;
+    [self.tabBarController.class attemptRotationToDeviceOrientation];
 }
 
 
@@ -573,6 +597,7 @@
     [[NSOperationQueue mainQueue] addOperationWithBlock:^{
         for (UIActivityIndicatorView *spinner in [self.tabBarController.tabBar.subviews filter:^BOOL(UIView *subview){return [subview isKindOfClass:[UIActivityIndicatorView class]];}]) {
             [spinner stopAnimating];
+            [spinner removeFromSuperview];
         }
     }];
 }
@@ -599,17 +624,38 @@
     [queue addOperationWithBlock:reload];
     
     UIActivityIndicatorView *activityIndicator = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleWhite];
-    activityIndicator.frame=CGRectMake(self.view.bounds.size.width-70, 10, 30, 30);
+    double diff= 56;
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        diff = 235;
+    }
+    activityIndicator.frame=CGRectMake(self.view.bounds.size.width-diff, 10, 30, 30);
     activityIndicator.hidesWhenStopped=YES;
     UITabBar *generalTabBar = self.tabBarController.tabBar;
     [generalTabBar addSubview:activityIndicator];
     [activityIndicator startAnimating];
     
+    double diff2 = 136;
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        diff2=345;
+    }
     UIActivityIndicatorView *activityIndicatorGraph = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleWhite];
-    activityIndicatorGraph.frame=CGRectMake(self.view.bounds.size.width-150, 10, 30, 30);
+    activityIndicatorGraph.frame=CGRectMake(self.view.bounds.size.width-diff2, 10, 30, 30);
     activityIndicatorGraph.hidesWhenStopped=YES;
     [generalTabBar addSubview:activityIndicatorGraph];
     [activityIndicatorGraph startAnimating];
+}
+
+- (BOOL)shouldAutorotate {
+    return YES;
+    return onScreen;
+}
+
+- (NSUInteger)supportedInterfaceOrientations {
+    return UIInterfaceOrientationMaskAll;
+    if (onScreen) {
+        return UIInterfaceOrientationMaskAll;
+    }
+    return UIInterfaceOrientationMaskPortrait;
 }
 
 @end

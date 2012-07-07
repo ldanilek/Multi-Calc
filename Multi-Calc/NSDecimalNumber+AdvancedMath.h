@@ -25,5 +25,6 @@
 - (BOOL)isEqualTo:(id <MathExpressionProtocol>)expression;
 + (NSDecimalNumber *)twoPi;
 - (NSDecimalNumber *)sine;
+- (NSDecimalNumber *)convertFromDegreesToRadians;
 
 @end

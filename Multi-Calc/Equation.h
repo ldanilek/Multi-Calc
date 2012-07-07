@@ -20,6 +20,20 @@ typedef enum {
     EquationTypeImplicit
 } EquationType;
 
+@interface Color : NSObject
+
+@property (nonatomic) id uiColor;
+@property (nonatomic) id nsColor;
+@property (nonatomic) double red;
+@property (nonatomic) double green;
+@property (nonatomic) double blue;
+
+- (NSString *)name;
+- (void)setStroke;
+- (BOOL)equalToColor:(Color *)color;
+
+@end
+
 @interface Equation : NSObject
 
 + (Equation *)lineFromPointA:(NumberCoordinate *)a toPointB:(NumberCoordinate *)b;//bounds to stop at these points
@@ -41,7 +55,9 @@ typedef enum {
 @property (nonatomic, strong) Function functionY;//only if parametric
 @property (nonatomic, strong) ImplicitFunction implicitFunction;//only if implicit
 @property (nonatomic, strong) RootImplicit implicitValues;
-@property (nonatomic, strong) UIColor *color;
+
+@property (strong, nonatomic) Color * color;
+
 //for domain parameters, NIL_VALUE means default
 @property (nonatomic) double minDomain;//ignored in function
 @property (nonatomic) double maxDomain;//ignored in function

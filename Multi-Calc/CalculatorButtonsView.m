@@ -97,7 +97,7 @@
 
 - (NSDictionary *)trigAttributes {
     
-    UIColor *color = [UIColor colorWithRed:0 green:.5 blue:0 alpha:1];
+    UIColor *color = [UIColor colorWithRed:.8 green:.4 blue:0 alpha:1];
     
     NSShadow *shadow = [[NSShadow alloc] init];
     shadow.shadowBlurRadius=2;

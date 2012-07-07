@@ -26,8 +26,12 @@
     [self performSelector:@selector(storeColor) withObject:nil afterDelay:1];
 }
 
-- (void)touchUp {
+- (void)touchUpReally {
     self.pressed=NO;
+}
+
+- (void)touchUp {
+    [self performSelector:@selector(touchUpReally) withObject:nil afterDelay:.08];
 }
 
 - (void)pressDown {
@@ -87,12 +91,12 @@
 
 - (void)touchesCancelled:(NSSet *)touches withEvent:(UIEvent *)event {
     [super touchesCancelled:touches withEvent:event];
-    self.pressed=NO;
+    [self touchUp];
 }
 
 - (void)touchesEnded:(NSSet *)touches withEvent:(UIEvent *)event {
     [super touchesEnded:touches withEvent:event];
-    self.pressed=NO;
+    [self touchUp];
 }
 
 - (void)touchesMoved:(NSSet *)touches withEvent:(UIEvent *)event {

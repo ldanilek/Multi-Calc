@@ -12,5 +12,6 @@
 
 + (NSString *)stringFromDecimal:(NSDecimalNumber *)number;
 + (NSNumberFormatter *)decimalNumberFormatter;
++ (NSString *)fullStringFromDecimal:(NSDecimalNumber *)number;
 
 @end

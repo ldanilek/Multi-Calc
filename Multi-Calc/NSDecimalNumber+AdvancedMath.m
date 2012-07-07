@@ -245,16 +245,25 @@
     return copy;
 }
 
+- (NSDecimalNumber *)positive {
+    NSDecimalNumber *positiveRegularSelf = self;
+    if ([self doubleValue]<0) {
+        positiveRegularSelf=[self decimalNumberByMultiplyingBy:[NSDecimalNumber number:-1]];
+        positiveRegularSelf.imaginary=self.imaginary;
+    }
+    return positiveRegularSelf;
+}
+
+#warning squareRootOfi
 - (NSDecimalNumber *)squareRoot {
     NSDecimalNumber *half = [NSDecimalNumber decimalNumberWithMantissa:5 exponent:-1 isNegative:NO];
-    NSDecimalNumber *guess = [[self decimalNumberByAdding:[NSDecimalNumber one]] decimalNumberByMultiplyingBy:half];
+    NSDecimalNumber *guess = [[[self positive] decimalNumberByAdding:[NSDecimalNumber one]] decimalNumberByMultiplyingBy:half];
     NSDecimalNumber *squareRoot = [guess copyDecimal];
-    NSDecimalNumber *positiveRegularSelf = [self copyDecimal];
+    NSDecimalNumber *positiveRegularSelf = [self positive];
     if (self.imaginary) {
         [NSException raise:@"Imaginary root" format:@"Hi"];
     } else if ([self doubleValue]<0) {
         guess.imaginary=YES;
-        positiveRegularSelf=[self decimalNumberByMultiplyingBy:[NSDecimalNumber number:-1]];
     }
     for (int n=0; n<20; n++) {
         NSDecimalNumber *previousGuess = [guess copyDecimal];
@@ -263,7 +272,7 @@
         guess = [guess decimalNumberByMultiplyingBy:half];
     }
     squareRoot = guess;
-    return squareRoot;
+    return [squareRoot positive];
 }
 
 + (NSDecimalNumber *)two {
@@ -332,6 +341,15 @@
     NSDecimalNumber *power = [self powerDecimal:decimalNumber];
     power.imaginary=self.imaginary;
     return power;
+}
+
++ (NSDecimalNumber *)pi {
+    return [NSDecimalNumber decimalNumberWithString:@"3.1415926535897932384626433832795"];
+}
+
+- (NSDecimalNumber *)convertFromDegreesToRadians {
+    NSDecimalNumber *conversion = [[NSDecimalNumber pi] decimalNumberByDividingBy:[NSDecimalNumber decimalNumberWithString:@"180"]];
+    return [self decimalNumberByMultiplyingBy:conversion];
 }
 
 @end

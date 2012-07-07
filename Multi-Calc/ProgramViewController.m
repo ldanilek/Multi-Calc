@@ -38,7 +38,7 @@
         self.programBrain = [[LogBaseChangeBrain alloc] init];
     } else if ([programName isEqualToString:@"Rational Roots"]){
         self.programBrain = [[RootsBrain alloc] init];
-    } else if ([programName isEqualToString:@"Distance Formula"]){
+    } else if ([programName isEqualToString:@"Distance"]){
         self.programBrain = [[DistanceBrain alloc] init];
     } else if ([programName isEqualToString:@"Common Factors"]) {
         self.programBrain = [[FactorBrain alloc] init];
@@ -66,7 +66,7 @@
         self.programBrain = [[BaseConvert alloc] init];
     } else if ([programName isEqualToString:@"Combinatorics"]) {
         self.programBrain = [[PermutComboBrain alloc] init];
-    } else if ([programName isEqualToString:@"Set Analyze"]) {
+    } else if ([programName isEqualToString:@"Statistics"]) {
         self.programBrain = [[SetBrain alloc] init];
     } else if ([programName isEqualToString:@"Code"]) {
         self.programBrain = [[CodeBrain alloc] init];
@@ -86,6 +86,9 @@
         self.programBrain = [[MonomialRootsBrain alloc] init];
     } else if ([programName equals:@"Function Roots"]) {
         self.programBrain = [[FunctionRootsBrain alloc] init];
+    } else {
+        NSLog(@"Unrecognized program name %@", programName);
+        abort();
     }
 }
 
@@ -204,8 +207,6 @@
     }
 }
 
-@synthesize firstResponding;
-
 @synthesize convert;
 
 - (IBAction)buttonClicked:(UIButton *)sender
@@ -296,7 +297,12 @@
         inputField.clearsOnBeginEditing = NO;
         inputField.autocapitalizationType=UITextAutocapitalizationTypeNone;
         inputField.autocorrectionType=UITextAutocorrectionTypeNo;
-        inputField.returnKeyType=UIReturnKeyDone;
+        if ((n==self.inputs.count-1)||self.programBrain.onlyOneInput) {
+            inputField.returnKeyType=UIReturnKeyDone;
+        } else {
+            inputField.returnKeyType=UIReturnKeyNext;
+        }
+        
         inputField.secureTextEntry=NO;
         
         if (self.programBrain.autoCalculate) {
@@ -383,9 +389,11 @@
 
 - (void)textFieldDidEndEditing:(UITextField *)textField
 {
-    self.keyboardOnScreen=NO;
-    self.firstResponding.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
-    [self performSelector:@selector(setFirstResponding:) withObject:nil afterDelay:1];
+    if (!self.programBrain.onlyOneInput) {
+        self.keyboardOnScreen=NO;
+        self.firstResponding.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
+        [self performSelector:@selector(setFirstResponding:) withObject:nil afterDelay:.1];
+    }
 }
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField
@@ -455,19 +463,6 @@
 }
 
 - (void)convertComputeDisplay {
-    BOOL inputsSameAsOutputs = YES;
-    for (int n=0; n<self.inputs.count; n++) {
-        if (self.outputs.count>n) {
-            BOOL sameN = [[[self.inputs objectAtIndex:n] text] equals:[self.programBrain.inputs objectAtIndex:n]];
-            inputsSameAsOutputs=(inputsSameAsOutputs&&sameN);
-        } else {
-            inputsSameAsOutputs=NO;
-        }
-    }
-    if (inputsSameAsOutputs) {
-        [self allComputingDone];
-        return;
-    }
     NSMutableArray *programInputs= [NSMutableArray arrayWithCapacity:self.inputs.count];
     for (UITextField *input in self.inputs) {
         if ([input isEqual:self.firstResponding]) {

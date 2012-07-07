@@ -12,6 +12,11 @@
 #import "NSString+ConvenienceString.h"
 #import "NSString+MathematicAnalyzation.h"
 
+#ifdef MULTICALC_MAC
+#define UIColor NSColor
+#define colorWithRed colorWithCalibratedRed
+#endif
+
 typedef enum{
     ProgramViewTypeInput,
     ProgramViewTypeOutput,
@@ -23,11 +28,8 @@ typedef enum{
 - (NSArray *)equationsForGraphing;
 - (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait;
 
-- (void)vibrate;
 - (void)playSound;
 
-+ (NSString *)decodeCode:(NSString *)code withCodeType:(CodeType)type variation:(int)variation;
-+ (NSString *)codeClearText:(NSString *)clearText withCodeType:(CodeType)type variation:(int)variation;
 + (BOOL)isOdd:(double)integer;
 //+ (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polar;
 + (double)round:(double)toRound toDecimals:(int)decimalPlaces;

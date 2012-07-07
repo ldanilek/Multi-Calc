@@ -26,7 +26,6 @@ typedef double(^RootOneVariable)(double guess, int precision);
 - (id <MathExpressionProtocol>)square;
 - (id <MathExpressionProtocol>)squareRoot;
 - (BOOL)isEqualTo:(id <MathExpressionProtocol>)expression;
-- (id <MathExpressionProtocol>)copy;
 - (id <MathExpressionProtocol>)negative;
 - (id <MathExpressionProtocol>)simplified;
 - (NumberValue *)numberValue;

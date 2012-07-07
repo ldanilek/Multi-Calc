@@ -118,7 +118,7 @@
     for (NSString *operandOrOperation in self.enteredOperandsAndOperations) {
         if ([operandOrOperation equals:@"^"]) {
             inExponent=YES;
-            startOfExponentIndex=expressionString.count;
+            startOfExponentIndex=(int)expressionString.count;
         } else if (inExponent) {
             if ([operandOrOperation equals:@"("]) {
                 nestedParenthesis++;
@@ -150,19 +150,31 @@
     return [expressionString copy];
 }
 
+#ifdef MULTICALC_MAC
+#define UIFont NSFont
+#define italicSystemFontOfSize boldSystemFontOfSize
+static BOOL iPad(void) {
+    return NO;
+}
+#else 
+static BOOL iPad(void) {
+    return UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM();
+}
+#endif
+
 - (int)fontSize {
-    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
-        return 30;
+    if (iPad()) {
+        return 50;
     } else {
         return 20;
     }
 }
 
 - (int)superscript {
-    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
-        return 10;
+    if (iPad()) {
+        return 20;
     } else {
-        return 4;
+        return 10;
     }
 }
 //#if __IPHONE_OS_VERSION_MAX_ALLOWED >= 60000
@@ -193,7 +205,7 @@
         NSAttributedString *operandOrOperationAttributed = [[NSAttributedString alloc] initWithString:operandOrOperation attributes:defaultAttributes];
         if ([operandOrOperation equals:@"^"]) {
             inExponent=YES;
-            startOfExponentIndex=attributedExpression.length;
+            startOfExponentIndex=(int)attributedExpression.length;
         } else if (inExponent) {
             if ([operandOrOperation equals:@"("]) {
                 nestedParenthesis++;
@@ -206,7 +218,7 @@
                     [attributedExpression appendAttributedString:operandOrOperationAttributed];
                 } else {//out of exponent
                     inExponent=NO;
-                    int lengthOfRange = attributedExpression.length-startOfExponentIndex;
+                    int lengthOfRange =(int) attributedExpression.length-startOfExponentIndex;
                     [exponentRanges addObject:[NSArray arrayWithObjects:[NSNumber numberWithInt:startOfExponentIndex], [NSNumber numberWithInt:lengthOfRange], nil]];
                 }
             } else {
@@ -215,7 +227,7 @@
                     BOOL negative = [operandOrOperation equals:@"-"]&&(startOfExponentIndex==attributedExpression.length);
                     if (!stillNumber&&!negative) {
                         inExponent=NO;
-                        int lengthOfRange = attributedExpression.length-startOfExponentIndex;
+                        int lengthOfRange = (int)attributedExpression.length-startOfExponentIndex;
                         [exponentRanges addObject:[NSArray arrayWithObjects:[NSNumber numberWithInt:startOfExponentIndex], [NSNumber numberWithInt:lengthOfRange], nil]];
                     }
                 }
@@ -238,7 +250,7 @@
         }
     }
     if (inExponent) {
-        int length = attributedExpression.length-startOfExponentIndex;
+        int length = (int)attributedExpression.length-startOfExponentIndex;
         [exponentRanges addObject:[NSArray arrayWithObjects:[NSNumber numberWithInt:startOfExponentIndex], [NSNumber numberWithInt:length], nil]];
     }
     
@@ -254,9 +266,15 @@
     return attributedExpression;
 }
 
+#ifndef MULTICALC_MAC
 - (BOOL)canUseAttributedStrings {
     return [[[UILabel alloc] init] respondsToSelector:@selector(setAttributedText:)];
 }
+#else
+- (BOOL)canUseAttributedStrings {
+    return YES;
+}
+#endif
 
 - (NSString *)expressionToDisplay {
     if ([self canUseAttributedStrings]) {
@@ -268,6 +286,13 @@
 - (void)digitPressed:(NSString *)digit {
     [self.enteredOperandsAndOperations insertObject:digit atIndex:self.cursorIndexInArrayOfExpression];
     self.cursorIndexInArrayOfExpression++;
+}
+
+- (void)stringEntered:(NSString *)string {
+    for (int index=0; index<string.length; index++) {
+        NSString *character = [string substringWithRange:NSMakeRange(index, 1)];
+        [self digitPressed:character];
+    }
 }
 
 - (NumberValue *)performOperation:(NSString *)operation {
@@ -353,10 +378,16 @@
 
 - (int)indexInOnScreenExpression {
     int leftOutObjects = 0;
+    int indexToLookForOperandOnScreen = 0;
     for (int index=0; index<self.cursorIndexInArrayOfExpression; index++) {
         NSString *operand = [self.enteredOperandsAndOperations objectAtIndex:index];
-        BOOL isShownOnScreen = [[self onScreenExpression] containsObject:operand];
-        if (!isShownOnScreen) leftOutObjects++;
+        BOOL isShownOnScreen = [self onScreenExpression].count>indexToLookForOperandOnScreen;
+        if (isShownOnScreen) isShownOnScreen = [[[self onScreenExpression] objectAtIndex:indexToLookForOperandOnScreen] isEqualToString:operand];
+        if (!isShownOnScreen) {
+            leftOutObjects++;
+        } else {
+            indexToLookForOperandOnScreen++;
+        }
     }
     return self.cursorIndexInArrayOfExpression-leftOutObjects;
 }
@@ -463,9 +494,9 @@
 
 - (int)expressionCount {
     if (self.rpn) {
-        return self.operandStack.count;
+        return (int)self.operandStack.count;
     } else {
-    return [self.expressions count];
+        return (int)[self.expressions count];
     }
 }
 
@@ -503,19 +534,19 @@
 + (NSArray *)defaultEquations {
     Equation *x = [[Equation alloc] initWithFunction:@"x" variable:@"x"];
     Equation *xcubed = [[Equation alloc] initWithFunction:@"x^3" variable:@"x"];
-    xcubed.color=[UIColor blueColor];
+    xcubed.color.uiColor=[UIColor blueColor];
     Equation *tangent = [[Equation alloc] initWithFunction:@"tan(x)" variable:@"x"];
-    tangent.color=[UIColor yellowColor];
+    tangent.color.uiColor=[UIColor yellowColor];
     Equation *sidewaysParabola = [[Equation alloc] initWithFunction:@"t²" variable:@"t"];
     sidewaysParabola.functionYString=@"t/3";
-    sidewaysParabola.color=[UIColor redColor];
+    sidewaysParabola.color.uiColor=[UIColor redColor];
     Equation *circle = [[Equation alloc] initWithFunction:@"sin(t)" variable:@"t"];
     circle.functionYString=@"cos(t)";
-    circle.color=[UIColor orangeColor];
+    circle.color.uiColor=[UIColor orangeColor];
     Equation *spiral = [[Equation alloc] initWithFunction:THETA variable:THETA];
-    spiral.color=[UIColor greenColor];
+    spiral.color.uiColor=[UIColor greenColor];
     Equation *ellipse = [[Equation alloc] initWithFunction:@"(x-5)^2/4+(y-4)^2/9=1" variable:@"y"];
-    ellipse.color=[UIColor blackColor];
+    ellipse.color.uiColor=[UIColor blackColor];
     
     return [NSArray arrayWithObjects:[x archiveCopy], [xcubed archiveCopy], [tangent archiveCopy], [sidewaysParabola archiveCopy], [circle archiveCopy], [spiral archiveCopy], [ellipse archiveCopy], nil];
 }
@@ -529,11 +560,11 @@
 }
 
 - (void)replaceEquation:(Equation *)oldEquation withEquation:(Equation *)newEquation {
-    if (oldEquation.functionString.length||![[oldEquation.color name] equals:@"Black"]||oldEquation.type!=EquationTypeFunction) {//not new equation
+    if (oldEquation.functionString.length||oldEquation.type!=EquationTypeFunction) {//not new equation
         NSMutableArray *currentEquations = [NSMutableArray arrayWithArray:[self allEquations]];
         NSDictionary *hashableOldEquation = [oldEquation archiveCopy];
         NSDictionary *hashableNewEquation = [newEquation archiveCopy];
-        int indexOfOld = [currentEquations indexOfObject:hashableOldEquation];
+        int indexOfOld = (int)[currentEquations indexOfObject:hashableOldEquation];
         [currentEquations replaceObjectAtIndex:indexOfOld withObject:hashableNewEquation];
         [[NSUserDefaults standardUserDefaults] setObject:[currentEquations copy] forKey:EQUATIONS_ARRAY_KEY];
         [[NSUserDefaults standardUserDefaults] synchronize];

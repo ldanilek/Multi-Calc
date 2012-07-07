@@ -69,10 +69,6 @@ typedef enum {
 @end
 
 #pragma mark - Utilities
-static void vibrate()
-{
-    AudioServicesPlaySystemSound (kSystemSoundID_Vibrate);
-}
 
 static void playSound()
 {

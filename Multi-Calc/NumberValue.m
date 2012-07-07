@@ -456,6 +456,13 @@
     return self;
 }
 
+- (id)initWithRadians:(NumberValue *)value {
+    if (self=[super init]) {
+        self.numberValue=value;
+    }
+    return self;
+}
+
 - (id)initWithValue:(double)value {
     if (self=[super init]) {
         self.numberValue=[NumberValue number:[NSDecimalNumber number:value]];
@@ -568,6 +575,10 @@
 @end
 
 @implementation NumberCoordinate
+
+- (id)forwardingTargetForSelector:(SEL)aSelector {
+    return self.x;
+}
 
 @synthesize dimensions=_dimensions;
 @synthesize x=_x,y=_y,z=_z;

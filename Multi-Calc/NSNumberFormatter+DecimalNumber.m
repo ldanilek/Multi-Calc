@@ -14,11 +14,19 @@
 
 + (NSString *)stringFromDecimal:(NSDecimalNumber *)number {
     NSString *descriptionUnrounded = [number descriptionWithLocale:[NSLocale systemLocale]];
-    NSString *descriptionRounded = [descriptionUnrounded roundDecimalPlaces:[self decimalNumberFormatter].maximumFractionDigits];
+    NSString *descriptionRounded = [descriptionUnrounded roundDecimalPlaces:(int)[self decimalNumberFormatter].maximumFractionDigits];
     if (number.imaginary) {
         descriptionRounded=[descriptionRounded stringByAppendingString:@"i"];
     }
     return descriptionRounded;
+}
+
++ (NSString *)fullStringFromDecimal:(NSDecimalNumber *)number {
+    NSString *descriptionUnrounded = [number descriptionWithLocale:[NSLocale systemLocale]];
+    if (number.imaginary) {
+        descriptionUnrounded=[descriptionUnrounded stringByAppendingString:@"i"];
+    }
+    return descriptionUnrounded;
 }
 
 + (NSNumberFormatter *)decimalNumberFormatter {

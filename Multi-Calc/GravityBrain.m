@@ -33,7 +33,7 @@
         equationForGraph.maxDomain=self.time2;
     }
     equationForGraph.domainIncrement=.01;
-    equationForGraph.color=[UIColor redColor];
+    equationForGraph.color.uiColor=[UIColor redColor];
     return equationForGraph;
 }
 
@@ -49,7 +49,7 @@
         equationForDesired=[[Equation alloc] initWithFunction:[NSString stringForDouble:self.desiredHeight] variable:@"x"];
         equationForDesired.domainIncrement=5;//3 pixels per graphed point
     }
-    equationForDesired.color=[UIColor colorWithRed:0 green:0 blue:1 alpha:.7];
+    equationForDesired.color.uiColor=[UIColor colorWithRed:0 green:0 blue:1 alpha:.7];
     if (equationForDesired) {
         return [NSArray arrayWithObjects:equationForDesired, [self equationGraph], nil];
     } else {

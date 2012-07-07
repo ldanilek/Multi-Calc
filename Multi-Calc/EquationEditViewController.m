@@ -317,7 +317,7 @@
         self.typeControl.selectedSegmentIndex=[self indexOfType:self.changedEquation.type];
         self.parametricInputControl.hidden=self.changedEquation.type!=EquationTypeParametric;
         self.implicitInputControl.hidden=self.changedEquation.type!=EquationTypeImplicit;
-        self.equationTextView.textColor=self.changedEquation.color;
+        self.equationTextView.textColor=self.changedEquation.color.uiColor;
         self.cursorIndex=self.equationTextView.text.length;
         [self blink];
     }

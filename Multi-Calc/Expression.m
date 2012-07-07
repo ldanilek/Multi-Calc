@@ -1262,7 +1262,7 @@
     if ([functionString containsString:@"("]) {
         int farthestToGo=4;
         if (functionString.length-3<farthestToGo) {
-            farthestToGo=functionString.length-3;
+            farthestToGo=(int)functionString.length-3;
         }
         for (int index=1; index<=farthestToGo; index++) {
             NSString *prefix = [functionString substringToIndex:index];
@@ -1413,6 +1413,12 @@
     }
     BOOL shouldBeImaginary = [functionString hasSuffix:@"i"];
     doubleNumber.imaginary=shouldBeImaginary;
+    
+    BOOL convertFromDegreesToRadians = [functionString hasSuffix:DEGREE];
+    if (![Setting valueForSettingTitle:@"Radians"]) {
+        convertFromDegreesToRadians=NO;
+    }
+    if (convertFromDegreesToRadians) doubleNumber=[doubleNumber convertFromDegreesToRadians];
     
     return doubleNumber;
 }

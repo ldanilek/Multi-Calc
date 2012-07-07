@@ -86,14 +86,14 @@
     id variableValue;
     if (type==VARIABLE_NUMBER) {
         NumberValue *number=[NumberValue number:[[storedVariable objectForKey:NUMBER_VARIABLE_VALUE_KEY] analyzeExpression].real];
-        NSDecimalNumber *imaginary = [[storedVariable objectForKey:NUMBER_VARIABLE_IMAGINARY_KEY] analyzeExpression].real;
+        NSDecimalNumber *imaginary = [[storedVariable objectForKey:NUMBER_VARIABLE_IMAGINARY_KEY] analyzeExpression].imaginary;
         imaginary.imaginary=YES;
         number.imaginary=imaginary;
         number.error=[storedVariable objectForKey:NUMBER_VARIABLE_ERROR_KEY];
         variableValue=number;
     } else if (type==VARIABLE_ANGLE) {
-        NumberAngle *angle = [[NumberAngle alloc] initWithNumberValue:[NumberValue number:[[storedVariable objectForKey:NUMBER_VARIABLE_VALUE_KEY] analyzeExpression].real]];
-        NSDecimalNumber *number = [[storedVariable objectForKey:NUMBER_VARIABLE_IMAGINARY_KEY] analyzeExpression].real;
+        NumberAngle *angle = [[NumberAngle alloc] initWithRadians:[[storedVariable objectForKey:NUMBER_VARIABLE_VALUE_KEY] analyzeExpression]];
+        NSDecimalNumber *number = [[storedVariable objectForKey:NUMBER_VARIABLE_IMAGINARY_KEY] analyzeExpression].imaginary;
         number.imaginary=YES;
         angle.numberValue.imaginary=number;
         angle.numberValue.error=[storedVariable objectForKey:NUMBER_VARIABLE_ERROR_KEY];
@@ -121,16 +121,16 @@
     if ([value isKindOfClass:[NumberValue class]]) {
         [store setObject:[NSNumber numberWithInt:VARIABLE_NUMBER] forKey:VARIABLE_TYPE_KEY];
         NumberValue *number = value;
-        [store setObject:[NSNumberFormatter stringFromDecimal:number.real] forKey:NUMBER_VARIABLE_VALUE_KEY];
-        [store setObject:[NSNumberFormatter stringFromDecimal:number.imaginary] forKey:NUMBER_VARIABLE_IMAGINARY_KEY];
+        [store setObject:[NSNumberFormatter fullStringFromDecimal:number.real] forKey:NUMBER_VARIABLE_VALUE_KEY];
+        [store setObject:[NSNumberFormatter fullStringFromDecimal:number.imaginary] forKey:NUMBER_VARIABLE_IMAGINARY_KEY];
         if (number.error) {
             [store setObject:number.error forKey:NUMBER_VARIABLE_ERROR_KEY];
         }
     } else if ([value isKindOfClass:[NumberAngle class]]) {
         [store setObject:[NSNumber numberWithInt:VARIABLE_ANGLE] forKey:VARIABLE_TYPE_KEY];
         NumberAngle *angle = value;
-        [store setObject:[NSNumberFormatter stringFromDecimal:angle.numberValue.real] forKey:NUMBER_VARIABLE_VALUE_KEY];
-        [store setObject:[NSNumberFormatter stringFromDecimal:angle.numberValue.imaginary] forKey:NUMBER_VARIABLE_IMAGINARY_KEY];
+        [store setObject:[NSNumberFormatter fullStringFromDecimal:angle.numberValue.real] forKey:NUMBER_VARIABLE_VALUE_KEY];
+        [store setObject:[NSNumberFormatter fullStringFromDecimal:angle.numberValue.imaginary] forKey:NUMBER_VARIABLE_IMAGINARY_KEY];
         if (angle.numberValue.error)[store setObject:angle.numberValue.error forKey:NUMBER_VARIABLE_ERROR_KEY];
     } else if ([value isKindOfClass:[NumberCoordinate class]]) {
         [store setObject:[NSNumber numberWithInt:VARIABLE_COORDINATE] forKey:VARIABLE_TYPE_KEY];
@@ -232,10 +232,10 @@
         }
         return randomNumber;
     };
-    int first = randomBetween(0, [[self constants] count]-1);
-    int second = randomBetween(0, [[self constants] count]-1);
+    int first = (int)randomBetween(0, (int)[[self constants] count]-1);
+    int second = (int)randomBetween(0, (int)[[self constants] count]-1);
     while (second==first) {
-        second=randomBetween(0,[[self constants] count]-1);
+        second=(int)randomBetween(0,(int)[[self constants] count]-1);
     }
     NSArray *password = [NSArray arrayWithObjects:[NSNumber numberWithInt:first], [NSNumber numberWithInt:second], nil];
     [[NSUserDefaults standardUserDefaults] setObject:password forKey:@"Password"];

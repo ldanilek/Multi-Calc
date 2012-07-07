@@ -40,35 +40,32 @@
     rankine = [[self.inputs objectAtIndex:3] analyzeExpression];
     //add programming stuff
     NumberValue *absoluteValue = [NumberValue value:ABSOLUTE_ZERO_CELSUIS];
-    if (!self.fahrenheit.error.length) {//if not blank
+    if ([[self.inputs objectAtIndex:0]length]) {//if not blank
         _celsius.value=((_fahrenheit.value-32)/(1.8));
         _kelvin=[_celsius add:absoluteValue];
         rankine=[_kelvin multiplyBy:[NumberValue value:1.8]];
-    } else if (!self.celsius.error.length) {
-        self.fahrenheit.error=nil;
+    } else if ([[self.inputs objectAtIndex:1]length]) {
         _fahrenheit.value=((_celsius.value*1.8)+32);
         _kelvin=[_celsius add:absoluteValue];
         rankine=[_kelvin multiplyBy:[NumberValue value:1.8]];
-    } else if (!self.kelvin.error.length) {
+    } else if ([[self.inputs objectAtIndex:2]length]) {
         _celsius=[_kelvin subtract:absoluteValue];
-        self.fahrenheit.error=nil;
         _fahrenheit.value=((_celsius.value*1.8)+32);
         rankine=[_kelvin multiplyBy:[NumberValue value:1.8]];
-    } else if (!rankine.error.length) {
+    } else if ([[self.inputs objectAtIndex:3]length]) {
         _kelvin=[rankine divideBy:[NumberValue value:1.8]];
         _celsius=[_kelvin subtract:absoluteValue];
-        _fahrenheit.error=nil;
         _fahrenheit.value=((_celsius.value*1.8)+32);
     } else {
         _kelvin=[NumberValue value:0];
         _celsius=[_kelvin subtract:absoluteValue];
-        self.fahrenheit.error=nil;
         _fahrenheit.value=((_celsius.value*1.8)+32);
         rankine=[NumberValue value:0];
     }
     _celsius.error=nil;
     _kelvin.error=nil;
     rankine.error=nil;
+    self.fahrenheit.error=nil;
     if (_kelvin.value<0) {
         self.outputs=[NSArray arrayWithObjects:@"Negative", @"Density", @"Retry", @"Please", nil];
     }

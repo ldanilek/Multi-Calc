@@ -107,21 +107,21 @@
         nav.navigationBar.barStyle = UIBarStyleBlackOpaque;
         ProgramList *list = [[nav viewControllers] lastObject];
         self.currentViewController=list;
-        list.basic=YES;
+        list.practical=YES;
         list.conversions=YES;
     } else if ([segue.identifier isEqualToString:@"Advanced"]) {
         UINavigationController *navcon = segue.destinationViewController;
         ProgramList *list = [[navcon viewControllers] lastObject];
         navcon.navigationBar.barStyle = UIBarStyleBlackOpaque;
         self.currentViewController=list;
-        list.basic=NO;
+        list.practical=NO;
         list.conversions=NO;
     } else if ([segue.identifier isEqualToString:@"BasicProgram"]) {
         UINavigationController *navcon = segue.destinationViewController;
         ProgramList *list = [[navcon viewControllers] lastObject];
         navcon.navigationBar.barStyle=UIBarStyleDefault;
         self.currentViewController=list;
-        list.basic = YES;
+        list.practical = YES;
         list.conversions=NO;
     } else if ([segue.identifier isEqualToString:@"Settings"]) {
         
@@ -392,7 +392,7 @@
     
     _advancedButton.frame = [self buttonFrameForColumn:1 Row:0];
     [self addPicture:@"AdvancedIcon.png" highlighted:@"SecondAdvancedIcon.png" toButton:_advancedButton];
-    [self labelWithTitle:@"Advanced Programs" button:_advancedButton];
+    [self labelWithTitle:@"Theoretical Programs" button:_advancedButton];
     
     _convertButton.frame = [self buttonFrameForColumn:1 Row:1];
     [self addPicture:@"ConvertIcon.png" highlighted:@"SecondConvertIcon.png" toButton:_convertButton];
@@ -400,7 +400,7 @@
     
     _basicProgramButton.frame = [self buttonFrameForColumn:1 Row:2];
     [self addPicture:@"BasicProgramIcon.png" highlighted:@"SecondBasicProgramIcon.png" toButton:_basicProgramButton];
-    [self labelWithTitle:@"Basic Programs" button:_basicProgramButton];
+    [self labelWithTitle:@"Practical Programs" button:_basicProgramButton];
     
     _variablesButton.frame = [self buttonFrameForColumn:0 Row:3];
     [self addPicture:@"VariableIcon.png" highlighted:@"SecondVariableIcon.png" toButton:_variablesButton];
@@ -656,6 +656,19 @@
     return portrait;
 }
 
+- (BOOL)shouldAutorotate {
+    return NO;//(BOOL)[self presentedViewController];
+}
+
+- (NSUInteger)supportedInterfaceOrientations {
+    return UIInterfaceOrientationMaskPortrait;
+}
+/*
+// Returns interface orientation masks.
+- (UIInterfaceOrientation)preferredInterfaceOrientationForPresentation {
+    return UIInterfaceOrientationPortrait;
+}
+*/
 - (void)deviceOrientationChanged:(NSNotification *)notification {
     UIDeviceOrientation new = [[UIDevice currentDevice] orientation];
     

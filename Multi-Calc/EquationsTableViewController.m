@@ -90,7 +90,7 @@
 
 - (void)editEquationViewController:(id)editViewController changedEquation:(Equation *)oldEquation toEquation:(Equation *)newEquation {
     if (!oldEquation.functionString.length) {
-        newEquation.color=[UIColor anyColor];
+        newEquation.color.uiColor=[UIColor anyColor];
     }
     [self.brain replaceEquation:oldEquation withEquation:newEquation];
     if ([self presentedViewController]) {
@@ -137,6 +137,14 @@
     [self performSegueWithIdentifier:@"Edit Equation Settings" sender:indexPath];
 }
 
+- (BOOL)shouldAutorotate {
+    return YES;
+}
+
+- (NSUInteger)supportedInterfaceOrientations {
+    return UIInterfaceOrientationMaskAll;
+}
+
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
     static NSString *CellIdentifier = @"EquationCell";
@@ -148,7 +156,7 @@
     NSArray *equations = [self.brain equationsForType:[Equation equationTypeForTitle:[self tableView:tableView titleForHeaderInSection:indexPath.section]]];
     Equation *equation = [equations objectAtIndex:indexPath.row];
     NSString *title = [equation functionDescription];
-    UIColor *color = equation.color;
+    UIColor *color = equation.color.uiColor;
     cell.textLabel.textColor=color;
     cell.textLabel.text=title;
     

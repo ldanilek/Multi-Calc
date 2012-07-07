@@ -117,7 +117,7 @@
 - (NSString *)name
 {
     if (!name){
-        name = @"Set";
+        name = @"Data Set";
     }
     return name;
 }

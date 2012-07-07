@@ -47,6 +47,10 @@ typedef struct {
     return cartesian;
 }
 
+- (BOOL)autoCalculate {
+    return YES;
+}
+
 - (Cartesian)vertexC {
     Polar polarCoordinate;
     polarCoordinate.r=self.b;
@@ -72,7 +76,7 @@ typedef struct {
     NSArray *lines = [NSArray arrayWithObjects:lineA, lineB, lineC, nil];
     [lines performOnObjects:^(Equation *line) {
         line.domainIncrement=.05;
-        line.color=[UIColor blueColor];
+        line.color.uiColor=[UIColor blueColor];
     }];
     return lines;
 }
@@ -85,10 +89,6 @@ typedef struct {
         name= @"Triangle Solver";
     }
     return name;
-}
-
-- (UIView *)customView {
-    return nil;
 }
 
 - (NSString *)formula//a²=b²+c²-2bc*cos(A), sin(A)/a=sin(B)/b=sin(C)/c
