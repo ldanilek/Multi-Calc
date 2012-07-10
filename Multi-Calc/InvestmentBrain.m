@@ -10,4 +10,136 @@
 
 @implementation InvestmentBrain
 
+@synthesize inputTitles=_inputTitles;
+@synthesize outputTitles=_outputTitles;
+
+- (void)loadInputs {
+    self.compoundedContinuously=NO;
+    self.principal = [self analyzeExpressionInput:0].real;
+    self.rate = [self analyzeExpressionInput:1].real;
+    self.time = [self analyzeExpressionInput:2].real;
+    self.compoundedTimesPerYear = [self analyzeExpressionInput:3].real;
+    if ([[self.inputs objectAtIndex:3] equals:@"∞"]) {
+        self.compoundedContinuously=YES;
+    }
+    self.total= [self analyzeExpressionInput:4].real;
+    self.interest = [self analyzeExpressionInput:5].real;
+}
+
+- (BOOL)autoCalculate {
+    return YES;
+}
+
+- (void)compute
+{
+	[self loadInputs];
+    NSString *compoundedDisplay = @"∞";
+    //add programming stuff
+    if (self.compoundedContinuously) {//A=Pe^rt
+        if ([self.principal doubleValue]) {
+            if ([self.total doubleValue]) {
+                if ([self.rate doubleValue]) {
+                    //solve for time
+                    self.time = [[[self.total decimalNumberByDividingBy:self.principal] naturalLog] decimalNumberByDividingBy:self.rate];
+                } else {//solve for rate
+                    self.rate=[[[self.total decimalNumberByDividingBy:self.principal] naturalLog] decimalNumberByDividingBy:self.time];
+                }
+            } else {//calculate total
+                self.total = [self.principal decimalNumberByMultiplyingBy:[NSDecimalNumber number:pow([[NSDecimalNumber e] doubleValue],[[self.rate decimalNumberByMultiplyingBy:self.time] doubleValue])]];
+            }
+        } else {//calculate principal
+            self.principal = [self.total decimalNumberByDividingBy:[NSDecimalNumber number:pow([[NSDecimalNumber e] doubleValue],[[self.rate decimalNumberByMultiplyingBy:self.time] doubleValue])]];
+        }
+    } else if ([self.compoundedTimesPerYear doubleValue]) {//A=P(1+r/n)^(nt)
+        if ([self.total doubleValue]) {
+            if ([self.principal doubleValue]) {
+                if ([self.total doubleValue]) {
+                    if ([self.rate doubleValue]) {
+                        //solve for time
+                        NSDecimalNumber *logBase = [[NSDecimalNumber one] decimalNumberByAdding:[self.rate decimalNumberByDividingBy:self.compoundedTimesPerYear]];
+                        NSDecimalNumber *log = [[[self.total decimalNumberByDividingBy:self.principal] naturalLog] decimalNumberByDividingBy:[logBase naturalLog]];
+                        self.time=[log decimalNumberByDividingBy:self.compoundedTimesPerYear];
+                    } else {//solve for rate
+                        self.rate = [[[[NSDecimalNumber number:pow([self.total doubleValue], [[[NSDecimalNumber one] decimalNumberByDividingBy:[self.compoundedTimesPerYear decimalNumberByMultiplyingBy:self.time]] doubleValue])] decimalNumberByDividingBy:self.principal] decimalNumberBySubtracting:[NSDecimalNumber one]] decimalNumberByMultiplyingBy:self.compoundedTimesPerYear];
+                    }
+                } else {//solve for total
+                    self.total = [self.principal decimalNumberByMultiplyingBy:[[[NSDecimalNumber one] decimalNumberByAdding:[self.rate decimalNumberByDividingBy:self.compoundedTimesPerYear]] toPower:[self.compoundedTimesPerYear decimalNumberByMultiplyingBy:self.time]]];
+                }
+            } else {//solve for principal
+                self.principal=[self.total decimalNumberByDividingBy:[[[NSDecimalNumber one] decimalNumberByAdding:[self.rate decimalNumberByDividingBy:self.compoundedTimesPerYear]] toPower:[self.compoundedTimesPerYear decimalNumberByMultiplyingBy:self.time]]];
+            }
+        } else {//solve for total
+            self.total = [self.principal decimalNumberByMultiplyingBy:[[[NSDecimalNumber one] decimalNumberByAdding:[self.rate decimalNumberByDividingBy:self.compoundedTimesPerYear]] toPower:[self.compoundedTimesPerYear decimalNumberByMultiplyingBy:self.time]]];
+        }
+    } else {//I=Prt
+        if ([self.total doubleValue]&&[self.principal doubleValue]) {
+            self.interest = [self.total decimalNumberBySubtracting:self.principal];
+        }
+        if ([self.interest doubleValue]) {
+            if ([self.principal doubleValue]) {
+                if ([self.rate doubleValue]) {
+                    //solve for time
+                    self.time = [[self.interest decimalNumberByDividingBy:self.principal] decimalNumberByDividingBy:self.rate];
+                } else {//solve for rate
+                    self.rate = [[self.interest decimalNumberByDividingBy:self.principal] decimalNumberByDividingBy:self.time];
+                }
+            } else {//solve for principal
+                self.principal=[[self.interest decimalNumberByDividingBy:self.rate] decimalNumberByDividingBy:self.time];
+            }
+        } else {//solve for interest
+            self.interest=[[self.principal decimalNumberByMultiplyingBy:self.rate] decimalNumberByMultiplyingBy:self.time];
+        }
+        self.total=[self.interest decimalNumberByAdding:self.principal];
+    }
+    
+    if (!self.compoundedContinuously) {
+        compoundedDisplay=[self.compoundedTimesPerYear display];
+    }
+    self.outputs=[NSArray arrayWithObjects:[self.principal display], [self.rate display], [self.time display], compoundedDisplay, [self.total display], [self.interest display], nil];
+}
+
+@synthesize inputs=_inputs;
+
+- (NSArray *)inputs {
+    if (!_inputs) {
+        _inputs = [NSArray arrayWithObjects:@"", @"", @"", @"∞", @"", @"", nil];
+    }
+    return _inputs;
+}
+
+- (NSArray *)inputTitles
+{
+    if (!_inputTitles){
+        _inputTitles = [NSArray arrayWithObjects:@"Principal", @"rate", @"time (years)", @"n (times/yr)", @"Total", @"Interest", nil];
+    }
+    return _inputTitles;
+}
+
+- (NSArray *)outputTitles
+{
+    if (!_outputTitles){
+        _outputTitles = self.inputTitles;
+    }
+    return _outputTitles;
+}
+
+@synthesize formula=_formula;
+@synthesize name=_name;
+
+- (NSString *)name
+{
+    if (!_name){
+        _name = @"Investment";
+    }
+    return _name;
+}
+
+- (NSString *)formula
+{
+    if (!_formula){
+        _formula = @"<p>Use any combination of Principal, rate, time, compounded times per year (n), total, and interest to find all other information.</p><p>n may be ∞ or 0 to signify continuously or never compounded interest.</p>";
+    }
+    return _formula;
+}
+
 @end

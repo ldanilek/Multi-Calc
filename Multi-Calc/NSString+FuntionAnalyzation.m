@@ -321,7 +321,7 @@ typedef double(^ImplicitFunctionDifference)(double x, double y);
     
     for (int index=1; index<phantomString.length; index++) {
         NSString *ending = [phantomString substringFromIndex:index];
-        if ([ending hasPrefix:@")"]) {
+        if ([ending hasPrefix:@")"]) {//end of parenthetical expression
             NSString *after = [phantomString substringFromIndex:index+1];
             if (after.length) {
                 BOOL hasOperationAfter = [[NSString operationsAfterParenthesis] containsObjectWhichPasses:^(NSString *string) {
@@ -333,13 +333,15 @@ typedef double(^ImplicitFunctionDifference)(double x, double y);
                 }
             }
         } else if ([[NSString parenthesisPrefixes] containsObjectWhichPasses:^(NSString *string) {return [ending hasPrefix:string];}]) {//looks funny!
+            
             NSString *before = [phantomString substringToIndex:index];
             BOOL hasOperationBefore = [[NSString operationsBeforeParenthesis] containsObjectWhichPasses:^(NSString *string){
                 return [before hasSuffix:string];
             }];
+            hasOperationBefore=hasOperationBefore||[before hasSuffix:@"a"];//for difference sin and asin
             if (!hasOperationBefore) {
                 NSString *after = [phantomString substringFromIndex:index];
-                phantomString=[NSString stringWithFormat:@"%@*%@", before, after];
+                phantomString=[NSString stringWithFormat:@"%@*%@", before, after];//insert *
             }
         }
     }

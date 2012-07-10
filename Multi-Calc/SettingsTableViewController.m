@@ -84,7 +84,7 @@
         editSettingGroup.title=[[sender textLabel] text];
         editSettingGroup.settingNames = [self settingNamesForGroup:editSettingGroup.title];
     } else {
-        NSLog(@"Unrecognized Identifier %@", segue.identifier);
+        //NSLog(@"Unrecognized Identifier %@", segue.identifier);
     }
 }
 

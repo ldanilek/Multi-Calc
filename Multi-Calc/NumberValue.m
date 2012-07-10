@@ -437,9 +437,21 @@
 
 - (id)forwardingTargetForSelector:(SEL)aSelector {
     if ([self.numberValue respondsToSelector:aSelector]) {
-        return self.numberValue;
+        return [self defaultSettingNumberValue];//for example 3*30° uses degrees not radians
     }
     return nil;
+}
+
+- (NumberValue *)defaultSettingNumberValue {
+    NumberValue *value = [self.numberValue copy];
+    if (![self settingRadians]) {
+        NSDecimalNumber *pi = [NSDecimalNumber decimalNumberWithString:@"3.1415926535897932384626433832795"];
+        NSDecimalNumber *conversionRadiansToDegrees = [[NSDecimalNumber decimalNumberWithString:@"180"] decimalNumberByDividingBy:pi];
+        
+        value.real = [self.numberValue.real decimalNumberByMultiplyingBy:conversionRadiansToDegrees];
+        value.imaginary = [self.numberValue.imaginary decimalNumberByMultiplyingBy:conversionRadiansToDegrees];
+    }
+    return value;
 }
 
 - (id)initWithNumberValue:(NumberValue *)value {//input default unit

@@ -21,7 +21,7 @@
             if (self.conversions) {
                 self.programList = [[NSArray alloc] initWithObjects:@"Temperature", @"Weight", @"Speed", @"Length", @"Pressure", @"Duration", @"Base", nil];
             } else {//practical
-                self.programList = [[NSArray alloc] initWithObjects:  @"Distance", @"Gravity",  @"Random Number", @"Work / Rate", @"Combinatorics", nil];
+                self.programList = [[NSArray alloc] initWithObjects:  @"Distance", @"Gravity",  @"Random Number", @"Work / Rate", @"Combinatorics", @"Investment", nil];
             }
         } else {//theoretical
             NSArray *preAlg = [NSArray arrayWithObjects:@"Common Factors", @"Logarithmic Base Change", nil];
@@ -143,10 +143,7 @@
 #pragma mark - Table view delegate
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
-    if (self.sectionNames) {
-        return [self.sectionNames objectAtIndex:section];
-    }
-    return nil;
+    return [self.sectionNames objectAtIndex:section];
 }
 
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {

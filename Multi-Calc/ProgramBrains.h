@@ -34,3 +34,4 @@
 #import "ConicBrain.h"
 #import "MonomialRootsBrain.h"
 #import "FunctionRootsBrain.h"
+#import "InvestmentBrain.h"

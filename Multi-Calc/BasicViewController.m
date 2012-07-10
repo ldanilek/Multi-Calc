@@ -85,23 +85,31 @@
 - (IBAction)operationPressed:(UIButton *)sender
 {
     NSString *operation = sender.titleLabel.text;
-    self.userIsInTheMiddleOfTypingANumber = NO;
-    [self.spinner startAnimating];
-    NSOperationQueue *calculateQueue = [[NSOperationQueue alloc] init];
-    NSBlockOperation *calculation = [NSBlockOperation blockOperationWithBlock:^{
-        self.brain.operand = [self.display.text analyzeExpression].real;
-        [self.brain performOperation:operation];
-        NSString *answerString = [NSNumberFormatter stringFromDecimal:self.brain.operand];
-        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-            self.display.text = answerString;
-            NSLog(@"4-Function calculator answer:%@", answerString);
-            NumberValue *newAnswer = [NumberValue value:0];
-            newAnswer.real=self.brain.operand;
-            [Variables setVariable:@"Ans" toValue:newAnswer];
-            [self.spinner stopAnimating];
+    if ([operation isEqualToString:@"C"]) {
+        if (self.userIsInTheMiddleOfTypingANumber) {
+            self.display.text=@"0";
+            self.userIsInTheMiddleOfTypingANumber = NO;
+        }
+    } else {
+        self.userIsInTheMiddleOfTypingANumber = NO;
+        [self.spinner startAnimating];
+        NSOperationQueue *calculateQueue = [[NSOperationQueue alloc] init];
+        NSBlockOperation *calculation = [NSBlockOperation blockOperationWithBlock:^{
+            self.brain.operand = [self.display.text analyzeExpression].real;
+            [self.brain performOperation:operation];
+            NSString *answerString = [NSNumberFormatter stringFromDecimal:self.brain.operand];
+            [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                self.display.text = answerString;
+                NSLog(@"4-Function calculator answer:%@", answerString);
+                NumberValue *newAnswer = [NumberValue value:0];
+                newAnswer.real=self.brain.operand;
+                [Variables setVariable:@"Ans" toValue:newAnswer];
+                [self.spinner stopAnimating];
+            }];
         }];
-    }];
-    [calculateQueue addOperation:calculation];
+        [calculateQueue addOperation:calculation];
+    }
+    
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation

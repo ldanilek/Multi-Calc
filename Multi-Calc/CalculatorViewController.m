@@ -608,10 +608,10 @@
         if (equation.type==EquationTypeImplicit) {
             RootImplicit implicitRoot = equation.implicitValues;
             double root2 = implicitRoot(2,4,1);
-            NSLog(@"%g", root2);
+            NSLog(@"Root : %g", root2);
         }
         double function2 = function(2);
-        NSLog(@"%g", function2);
+        NSLog(@"Function: %g", function2);
     }
 }
 

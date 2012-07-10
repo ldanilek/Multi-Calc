@@ -16,6 +16,7 @@
 
 - (NSDecimalNumber *)sine {
     //taylor series?
+    return [NSDecimalNumber number:sin([self doubleValue])];
     NSDecimalNumber * sum=[NSDecimalNumber zero];
     BOOL negative = NO;
     for (int n=1; n<=55; n+=2) {

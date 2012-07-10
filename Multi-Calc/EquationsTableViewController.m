@@ -176,9 +176,16 @@
 }
 #pragma mark - Table view delegate
 
+- (BOOL)shouldPerformSegueWithIdentifier:(NSString *)identifier sender:(id)sender {
+    if ([identifier equals:@"Edit Equation"]) {
+        return (self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown||self.interfaceOrientation==UIInterfaceOrientationPortrait);
+    }
+    return YES;
+}
+
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    if (self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown||self.interfaceOrientation==UIInterfaceOrientationPortrait) {
+    if (self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown||self.interfaceOrientation==UIInterfaceOrientationPortrait||[[[UILabel alloc] init] respondsToSelector:@selector(attributedText)]) {
         [self performSegueWithIdentifier:@"Edit Equation" sender:indexPath];
     } else {
         [self orientationNotSupportedAlertWithMessage:@"Please turn device upright or upside-down to edit equation"];

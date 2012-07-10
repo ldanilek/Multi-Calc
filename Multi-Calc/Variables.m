@@ -58,6 +58,7 @@
     addValueForHiddenConstant(@"12374218.75",@"calculator");
     addValueForHiddenConstant(@"13",@"bakersdozen");
     addValueForHiddenConstant(@"7",@"magic");
+    addValueForHiddenConstant(@"86", @"Smart");
     
     return [hiddenConstants copy];
 }

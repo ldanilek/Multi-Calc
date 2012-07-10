@@ -605,35 +605,33 @@
     if (self.additionalOperands.count) {
         NSMutableArray *mutatingOperands = [NSMutableArray array];
         Expression *replacement = [Expression expressionType:simplified.operation operand:[NSDecimalNumber zero] additionalOperands:mutatingOperands];
+        BOOL operandSet = NO;
         NSMutableArray *notNiceOperands = [NSMutableArray array];
         if ([(Expression *)self.operand niceNumber]) {
             replacement.operand = self.operand;
             simplifiedFirst=YES;
         } else {
-            if (simplified.operation==OperationDivide) {
-                simplifiedFirst=NO;
+            simplifiedFirst=NO;
+            if (simplified.operation==OperationDivide||simplified.operation==OperationMultiply) {
                 replacement.operand = [NSDecimalNumber one];
+                operandSet=YES;
             } else if (simplified.operation==OperationSubtract) {
-                simplifiedFirst=NO;
                 replacement.operand = [NSDecimalNumber zero];
+                operandSet=YES;
             } else if (simplified.operation==OperationPower) {
-                simplifiedFirst=NO;
+                replacement.operand=[simplified.additionalOperands objectAtIndex:0];
+                simplified.additionalOperands=[simplified.additionalOperands subarrayWithRange:NSMakeRange(1, simplified.additionalOperands.count-1)];
             }
-            if (!replacement.operand) {
-                replacement.operand=self.operand;
-            }
+            [notNiceOperands addObject:self.operand];
         }
         for (id <MathExpressionProtocol> operand in simplified.additionalOperands) {
-            //BOOL addOrSubtractZero = (self.operation==OperationAdd||self.operation==OperationSubtract)&&(![operand numberValue].value&&![operand numberValue].imaginaryPart);
-            //if (!addOrSubtractZero) {
-                [mutatingOperands addObject:operand];
-                if (![replacement niceNumber]) {
-                    [mutatingOperands removeLastObject];
-                    [notNiceOperands addObject:operand];
-                }
-            //}
+            [mutatingOperands addObject:operand];
+            if (![replacement niceNumber]) {
+                [mutatingOperands removeLastObject];
+                [notNiceOperands addObject:operand];
+            }
         }
-        if (replacement.additionalOperands.count>1) {
+        if (replacement.additionalOperands.count) {
             NumberValue *replacementValue = [replacement numberValue];
             if (!simplifiedFirst&&self.operation==OperationSubtract) {
                 replacementValue=[replacementValue multiplyBy:[NumberValue value:-1]];
@@ -913,10 +911,19 @@
     return [[NSArray arrayWithObject:self.operand] arrayByAddingObjectsFromArray:self.additionalOperands];
 }
 
+- (NSString *)superscriptOfString:(NSString *)digits {
+    if ([[[[[[[[[[[digits deleteSubstring:@"0"] deleteSubstring:@"1"] deleteSubstring:@"2"] deleteSubstring:@"3"] deleteSubstring:@"4"] deleteSubstring:@"5"] deleteSubstring:@"6"] deleteSubstring:@"7"] deleteSubstring:@"8"] deleteSubstring:@"9"] equals:@""]) {
+        return [[[[[[[[[[digits stringByReplacingOccurrencesOfString:@"0" withString:@"⁰"] stringByReplacingOccurrencesOfString:@"1" withString:@"¹"] stringByReplacingOccurrencesOfString:@"2" withString:@"²"] stringByReplacingOccurrencesOfString:@"3" withString:@"³"] stringByReplacingOccurrencesOfString:@"4" withString:@"⁴"] stringByReplacingOccurrencesOfString:@"5" withString:@"⁵"] stringByReplacingOccurrencesOfString:@"6" withString:@"⁶"] stringByReplacingOccurrencesOfString:@"7" withString:@"⁷"] stringByReplacingOccurrencesOfString:@"8" withString:@"⁸"] stringByReplacingOccurrencesOfString:@"9" withString:@"⁹"];
+    } else {
+        return nil;
+    }
+}
+
 - (NSString *)operandsCombinedBy:(NSString *)combiner {
     if (self.operand) {
         BOOL first=YES;
         NSMutableString *string = [NSMutableString string];
+        BOOL haveReplacedExponentWithSuperscript=NO;
         for (id <MathExpressionProtocol> operand in [self allOperands]) {
             NSString *operandDisplay = operand.display;
             if ([operand isKindOfClass:[Expression class]]) {
@@ -926,16 +933,12 @@
                     operandDisplay=[NSString stringWithFormat:@"(%@)", operandDisplay];
                 }
             }
-            if ([@"^" equals:combiner]&&!first) {//replace with squared or others
-                if ([operandDisplay equals:@"2"]) {
+            if ([@"^" equals:combiner]&&!first&&!haveReplacedExponentWithSuperscript) {//replace with squared or others
+                if ([self superscriptOfString:operandDisplay]) {
+                    NSString *superScript = [self superscriptOfString:operandDisplay];
                     [string deleteCharactersInRange:NSMakeRange(string.length-combiner.length, combiner.length)];
-                    operandDisplay=@"²";
-                } else if ([operandDisplay equals:@"3"]) {
-                    [string deleteCharactersInRange:NSMakeRange(string.length-combiner.length, combiner.length)];
-                    operandDisplay = @"³";
-                } else if ([operandDisplay equals:@""]) {
-                    [string deleteCharactersInRange:NSMakeRange(string.length-combiner.length, combiner.length)];
-                    operandDisplay = @"";
+                    operandDisplay=superScript;
+                    haveReplacedExponentWithSuperscript=YES;
                 }
             }
             [string appendString:operandDisplay];
@@ -1260,7 +1263,7 @@
     functionString=[functionString stringByReplacingOccurrencesOfString:@"²" withString:@"^2"];
     
     if ([functionString containsString:@"("]) {
-        int farthestToGo=4;
+        int farthestToGo=4;//farthest index to search
         if (functionString.length-3<farthestToGo) {
             farthestToGo=(int)functionString.length-3;
         }

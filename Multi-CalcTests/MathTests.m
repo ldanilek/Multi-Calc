@@ -239,6 +239,10 @@
     NSString *lotsOfPhantom = @"log(x)x^2-5/4cos(x)x";
     testPhantom=[lotsOfPhantom phantomMultiplication];
     STAssertEqualObjects(testPhantom, @"log(x)*x^2-5/4*cos(x)*x",@"many phantom things");
+    
+    NSString *complicated = @"3asin(.5)";
+    testPhantom=[complicated phantomMultiplication];
+    STAssertEqualObjects(testPhantom, @"3*asin(.5)", @"Difference between sin and asin");
 }
 
 - (void)testFunctionParenthesis {

@@ -26,5 +26,6 @@
 + (NSDecimalNumber *)twoPi;
 - (NSDecimalNumber *)sine;
 - (NSDecimalNumber *)convertFromDegreesToRadians;
++ (NSDecimalNumber *)e;
 
 @end

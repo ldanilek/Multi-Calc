@@ -115,10 +115,16 @@
     BOOL inExponent = NO;
     int nestedParenthesis=0;
     int startOfExponentIndex = 0;
-    for (NSString *operandOrOperation in self.enteredOperandsAndOperations) {
+    for (int index=0;index<self.enteredOperandsAndOperations.count;index++) {
+        NSString *operandOrOperation = [self.enteredOperandsAndOperations objectAtIndex:index];
         if ([operandOrOperation equals:@"^"]) {
+            if (inExponent) {
+                [expressionString addObject:operandOrOperation];
+            } else {
+                startOfExponentIndex=(int)expressionString.count;
+            }
             inExponent=YES;
-            startOfExponentIndex=(int)expressionString.count;
+            
         } else if (inExponent) {
             if ([operandOrOperation equals:@"("]) {
                 nestedParenthesis++;
@@ -134,7 +140,7 @@
                 }
             } else {
                 if (!nestedParenthesis) {
-                    BOOL stillNumber = ![operandOrOperation intValue]&&![operandOrOperation equals:@"0"]&&![operandOrOperation equals:@"."];
+                    BOOL stillNumber = [operandOrOperation intValue]||[operandOrOperation equals:@"0"]||[operandOrOperation equals:@"."];
                     BOOL negative = [operandOrOperation equals:@"-"]&&(startOfExponentIndex==expressionString.count);
                     if (!stillNumber&&!negative) {
                         inExponent=NO;
@@ -203,7 +209,7 @@ static BOOL iPad(void) {
     NSMutableArray *exponentRanges = [NSMutableArray array];
     for (NSString *operandOrOperation in self.enteredOperandsAndOperations) {
         NSAttributedString *operandOrOperationAttributed = [[NSAttributedString alloc] initWithString:operandOrOperation attributes:defaultAttributes];
-        if ([operandOrOperation equals:@"^"]) {
+        if ([operandOrOperation equals:@"^"]&&!inExponent) {
             inExponent=YES;
             startOfExponentIndex=(int)attributedExpression.length;
         } else if (inExponent) {
@@ -223,7 +229,7 @@ static BOOL iPad(void) {
                 }
             } else {
                 if (!nestedParenthesis) {
-                    BOOL stillNumber = [operandOrOperation intValue]||[operandOrOperation equals:@"0"]||[operandOrOperation equals:@"."];
+                    BOOL stillNumber = [operandOrOperation intValue]||[operandOrOperation equals:@"0"]||[operandOrOperation equals:@"."]||[operandOrOperation equals:@"^"];
                     BOOL negative = [operandOrOperation equals:@"-"]&&(startOfExponentIndex==attributedExpression.length);
                     if (!stillNumber&&!negative) {
                         inExponent=NO;

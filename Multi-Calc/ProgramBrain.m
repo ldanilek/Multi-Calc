@@ -60,12 +60,6 @@
 #define IPAD_PORTRAIT_OUTPUTTITLE_OFFSET 10
 #define IPAD_LANDSCAPE_OUTPUTTITLE_OFFSET 12
 
-#define IPAD_PORTRAIT_OUTPUTTITLE_WIDTH 70
-#define IPAD_LANDSCAPE_OUTPUTTITLE_WIDTH 70
-
-#define IPHONE_PORTRAIT_OUTPUTTITLE_WIDTH 70
-#define IPHONE_LANDSCAPE_OUTPUTTITLE_WIDTH 70
-
 #define IPAD_PORTRAIT_INPUT_WIDTH 300
 #define IPAD_LANDSCAPE_INPUT_WIDTH 300
 
@@ -143,7 +137,7 @@
             break;
             
         case ProgramViewTypeOutputTitle:
-            if (convert) {//won't appear
+            if (convert) {//appear on the right
                 if (iPad) {
                     if (portrait) {
                         final.origin.x=INPUT_X+IPAD_CONVERT_PORTRAIT_INPUT_WIDTH+CONVERT_TITLE_OFFSET;
@@ -151,7 +145,7 @@
                     } else {
                         final.origin.x=INPUT_X+IPAD_CONVERT_LANDSCAPE_INPUT_WIDTH + CONVERT_TITLE_OFFSET;
                     }
-                } else {
+                } else {//phone
                     if (portrait) {
                         final.origin.x=INPUT_X+IPHONE_CONVERT_PORTRAIT_INPUT_WIDTH+CONVERT_TITLE_OFFSET;
                     } else {
@@ -162,19 +156,19 @@
             } else {
                 if (iPad) {
                     if (portrait) {
-                        final.origin.x= screenWidth-IPAD_PORTRAIT_OUTPUT_WIDTH - IPAD_PORTRAIT_OUTPUTTITLE_OFFSET - IPAD_PORTRAIT_OUTPUTTITLE_WIDTH;
-                        final.size.width=IPAD_PORTRAIT_OUTPUTTITLE_WIDTH;
+                        final.origin.x=INPUT_X+IPAD_PORTRAIT_INPUT_WIDTH;
+                        final.size.width=screenWidth-final.origin.x-IPAD_PORTRAIT_OUTPUT_WIDTH-IPAD_PORTRAIT_OUTPUTTITLE_OFFSET;
                     } else {
-                        final.origin.x = screenWidth-IPAD_LANDSCAPE_OUTPUT_WIDTH - IPAD_LANDSCAPE_OUTPUTTITLE_OFFSET - IPAD_LANDSCAPE_OUTPUTTITLE_WIDTH;
-                        final.size.width=IPAD_LANDSCAPE_OUTPUTTITLE_WIDTH;
+                        final.origin.x = INPUT_X+IPAD_LANDSCAPE_INPUT_WIDTH;
+                        final.size.width=screenWidth-final.origin.x-IPAD_LANDSCAPE_OUTPUT_WIDTH-IPAD_LANDSCAPE_OUTPUTTITLE_OFFSET;
                     }
                 } else {
                     if (portrait) {
-                        final.origin.x= screenWidth-IPHONE_PORTRAIT_OUTPUT_WIDTH - IPHONE_PORTRAIT_OUTPUTTITLE_OFFSET - IPHONE_PORTRAIT_OUTPUTTITLE_WIDTH;
-                        final.size.width=IPHONE_PORTRAIT_OUTPUTTITLE_WIDTH;
+                        final.origin.x= IPHONE_PORTRAIT_INPUT_WIDTH+INPUT_X;
+                        final.size.width=screenWidth-final.origin.x-IPHONE_PORTRAIT_OUTPUT_WIDTH-IPHONE_PORTRAIT_OUTPUTTITLE_OFFSET;
                     } else {
-                        final.origin.x = screenWidth-IPHONE_LANDSCAPE_OUTPUT_WIDTH -IPHONE_LANDSCAPE_OUTPUTTITLE_OFFSET - IPHONE_LANDSCAPE_OUTPUTTITLE_WIDTH;
-                        final.size.width=IPHONE_LANDSCAPE_OUTPUTTITLE_WIDTH;
+                        final.origin.x = IPHONE_LANDSCAPE_INPUT_WIDTH+INPUT_X;
+                        final.size.width=screenWidth-final.origin.x-IPHONE_LANDSCAPE_OUTPUT_WIDTH-IPHONE_LANDSCAPE_OUTPUTTITLE_OFFSET;
                     }
                 }
             }
