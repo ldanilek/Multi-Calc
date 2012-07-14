@@ -28,7 +28,9 @@
     return formula;
 }
 
-@synthesize b, y, x;
+- (BOOL)autoCalculate {
+    return YES;
+}
 
 - (void)compute
 {
@@ -39,7 +41,7 @@
         return;
     }
     
-    self.x = [NumberValue value:(log(y.value)/log(b.value))];
+    self.x = [[self.y logNatural] divideBy:[self.b logNatural]];
     
     self.outputs=[NSArray arrayWithObject:[self.x display]];
 }

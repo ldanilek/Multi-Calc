@@ -36,6 +36,7 @@ typedef enum {
 
 @interface Equation : NSObject
 
+- (BOOL)fast;
 + (Equation *)lineFromPointA:(NumberCoordinate *)a toPointB:(NumberCoordinate *)b;//bounds to stop at these points
 - (BOOL)isEqualToEquation:(Equation *)equation;
 - (NSString *)functionDescription;

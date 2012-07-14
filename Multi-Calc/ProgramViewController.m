@@ -109,11 +109,6 @@
 
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
-    if ([self graphEquations]) {
-        self.leftBarButtonItem.target=self;
-        self.leftBarButtonItem.action=@selector(graphEquation);
-        self.leftBarButtonItem.title=@"Graph";
-    }
     [self resetFrames];
     [self.scrollView flashScrollIndicators];
 }
@@ -684,6 +679,11 @@
 
 - (void)viewWillAppear:(BOOL)animated
 {
+    if ([self graphEquations]) {
+        self.leftBarButtonItem.target=self;
+        self.leftBarButtonItem.action=@selector(graphEquation);
+        self.leftBarButtonItem.title=@"Graph";
+    }
     [self setUpInputsAndOutputs];
     [self setScrollViewSize];
     [self setFormulaText:self.programBrain.formula];

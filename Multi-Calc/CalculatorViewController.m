@@ -316,21 +316,17 @@
         }
         self.buttonScrollView.pagingEnabled=YES;
         self.buttonScrollView.contentSize = CGSizeMake(self.buttonScrollView.bounds.size.width*3, self.buttonScrollView.bounds.size.height);
+        [self scrollToButtonView:2 animated:NO];
     }
 }
 
-- (void)scrollToButtonView:(unsigned int)index {
+- (void)scrollToButtonView:(unsigned int)index animated:(BOOL)animated {
     CGRect rect = CGRectMake(self.buttonScrollView.bounds.size.width*(index-1), 0, self.buttonScrollView.bounds.size.width, self.buttonScrollView.bounds.size.height);
-    [self.buttonScrollView scrollRectToVisible:rect animated:YES];
-}
-
-- (void)scrollBack {
-    [self scrollToButtonView:1];
+    [self.buttonScrollView scrollRectToVisible:rect animated:animated];
 }
 
 - (void)performScroll {
-    [self scrollToButtonView:2];
-    [self performSelector:@selector(scrollBack) withObject:nil afterDelay:2];
+    [self scrollToButtonView:1 animated:YES];
 }
 
 - (void)reloadExpression {
@@ -528,6 +524,37 @@
     [super viewWillAppear:animated];
 }
 
+- (UIInterfaceOrientation)interfaceOrientation {
+    UIInterfaceOrientation interfaceOrientation = UIInterfaceOrientationPortrait;
+    UIDeviceOrientation orientation = [[UIDevice currentDevice] orientation];
+    switch (orientation) {
+        case UIDeviceOrientationUnknown:
+            interfaceOrientation=UIInterfaceOrientationPortrait;
+            break;
+            
+        case UIDeviceOrientationFaceDown:
+            interfaceOrientation=UIInterfaceOrientationPortrait;
+            break;
+            
+        case UIDeviceOrientationFaceUp:
+            interfaceOrientation=UIInterfaceOrientationPortrait;
+            break;
+            
+        case UIDeviceOrientationLandscapeLeft:
+            interfaceOrientation=UIInterfaceOrientationLandscapeLeft;
+            break;
+            
+        case UIDeviceOrientationLandscapeRight:
+            interfaceOrientation=UIInterfaceOrientationLandscapeRight;
+            break;
+            
+        default:
+            break;
+    }
+    return interfaceOrientation;
+}
+
+
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
     if (self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown) {
@@ -568,7 +595,6 @@
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
 {
-    return YES;
     if (self.onScreen) {
         return YES;
     }
@@ -581,12 +607,13 @@
 {
     [self blink];
     [super viewDidAppear:animated];
-    
+    /*
     if (![[NSUserDefaults standardUserDefaults] boolForKey:NOTFIRSTTIMEGRAPHER]) {
         [[NSUserDefaults standardUserDefaults] setBool:YES forKey:NOTFIRSTTIMEGRAPHER];
         [[NSUserDefaults standardUserDefaults] synchronize];
-        [self performScroll];
-    }
+        
+    }*/
+    [self performScroll];
     [self.buttonScrollView flashScrollIndicators];
     self.onScreen=YES;
     [self.tabBarController.class attemptRotationToDeviceOrientation];
@@ -647,15 +674,14 @@
 
 - (BOOL)shouldAutorotate {
     return YES;
-    return onScreen;
 }
 
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskAll;
-    if (onScreen) {
-        return UIInterfaceOrientationMaskAll;
-    }
-    return UIInterfaceOrientationMaskPortrait;
+}
+
+- (UIInterfaceOrientation)preferredInterfaceOrientationForPresentation {
+    return UIInterfaceOrientationPortrait;
 }
 
 @end

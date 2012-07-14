@@ -53,6 +53,10 @@
 
 @implementation Equation
 
+- (BOOL)fast {
+    return (self.type==EquationTypeFunction);
+}
+
 @synthesize implicitValues = _implicitValues;
 
 - (BOOL)isEqualToEquation:(Equation *)equation {

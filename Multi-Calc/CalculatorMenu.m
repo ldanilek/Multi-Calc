@@ -657,7 +657,7 @@
 }
 
 - (BOOL)shouldAutorotate {
-    return NO;//(BOOL)[self presentedViewController];
+    return YES;//(BOOL)[self presentedViewController];
 }
 
 - (NSUInteger)supportedInterfaceOrientations {
@@ -706,6 +706,7 @@
     }
     self.currentViewController=self;
     [super viewWillAppear:animated];
+    self.view.window.rootViewController=self;
 }
 
 - (void)viewWillDisappear:(BOOL)animated

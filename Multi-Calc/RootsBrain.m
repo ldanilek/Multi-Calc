@@ -221,6 +221,10 @@
     return [NSArray arrayWithObject:equation];
 }
 
+- (BOOL)autoCalculate {
+    return YES;
+}
+
 @synthesize roots=_roots;
 
 - (void)compute

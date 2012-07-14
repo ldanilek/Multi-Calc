@@ -47,4 +47,6 @@
 
 - (void)setPointToScaleAround:(CGPoint)point;
 
+@property BOOL updatesFast;
+
 @end

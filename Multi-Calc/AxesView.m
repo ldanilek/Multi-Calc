@@ -56,6 +56,7 @@
 
 - (void)refresh {
     [self.graph reloadEquations];
+    [self.functionGraph reloadEquations];
 }
 
 @dynamic tStep;
@@ -80,8 +81,11 @@
 
 - (void)update {//call automatically every other second panning and zooming
     self.graph.transform=CGAffineTransformIdentity;
+    self.functionGraph.transform=CGAffineTransformIdentity;
     [self.graph recalcDrawingValues];
+    [self.functionGraph recalcDrawingValues];
     [self.graph setNeedsDisplay];
+    [self.functionGraph setNeedsDisplay];
 }
 
 - (void)setUpTimer {
@@ -100,7 +104,8 @@
     if ((pan.state==UIGestureRecognizerStateChanged)||(pan.state==UIGestureRecognizerStateEnded)) {
         CGPoint translation = [pan translationInView:self];
         [self.graph moveTranslation:translation];
-        self.transform = CGAffineTransformTranslate(self.transform, translation.x, translation.y);
+        [self.functionGraph moveTranslation:translation];
+        [self.functionGraph setNeedsDisplay];
         self.graph.transform=CGAffineTransformTranslate(self.graph.transform, translation.x, translation.y);
         [self moveTranslation:translation];
         [pan setTranslation:CGPointZero inView:self];
@@ -124,6 +129,7 @@
     if ((pinch.state==UIGestureRecognizerStateChanged)||(pinch.state==UIGestureRecognizerStateEnded)) {
         pointToScaleAround=[pinch locationInView:self];
         [self.graph setPointToScaleAround:pointToScaleAround];
+        [self.functionGraph setPointToScaleAround:pointToScaleAround];
         float scale = pinch.scale;
         self.xScale*=scale;
         self.yScale*=scale;
@@ -134,8 +140,9 @@
         CGAffineTransform moveBack = CGAffineTransformTranslate(zoom, .5*myWidth, .5*myHeight);
         moveBack = CGAffineTransformTranslate(moveBack, -1*pointToScaleAround.x,-1*pointToScaleAround.y);
         self.graph.transform=moveBack;
-        self.transform=moveBack;
-        
+        //self.transform=moveBack;
+        [self.functionGraph recalcDrawingValues];
+        [self.functionGraph setNeedsDisplay];
         
         
         //CGRect screen = [[UIScreen mainScreen] bounds];
@@ -180,6 +187,7 @@
         [self recalcDrawingValues];
     }
     self.graph.xScale=scale;
+    self.functionGraph.xScale=scale;
 }
 
 - (void)setYScale:(double)scale
@@ -193,6 +201,7 @@
         [self recalcDrawingValues];
     }
     self.graph.yScale=scale;
+    self.functionGraph.yScale=scale;
 }
 
 - (void)setGraphOrigin:(CGPoint)graphOrigin
@@ -200,6 +209,7 @@
     if ((graphOrigin.x!=_graphOrigin.x)||(graphOrigin.y!=_graphOrigin.y)) {
         _graphOrigin=graphOrigin;
         self.graph.graphOrigin=graphOrigin;
+        self.functionGraph.graphOrigin=graphOrigin;
         [self recalcDrawingValues];
         [self setNeedsDisplay];
     }
@@ -261,8 +271,13 @@
         GraphView *graph = [[GraphView alloc] initWithFrame:self.bounds];
         [self addSubview:graph];
         self.graph=graph;
+        GraphView *functionGraph = [[GraphView alloc] initWithFrame:self.bounds];
+        [self addSubview:functionGraph];
+        self.functionGraph=functionGraph;
     }
+    self.functionGraph.updatesFast=YES;
     self.graph.brain=brain;
+    self.functionGraph.brain=brain;
 }
 
 - (id)initWithCoder:(NSCoder *)aDecoder {
@@ -541,12 +556,14 @@
 - (BOOL)changedOrientation {
     double oldXStep = self.graph.xStep;
     [self.graph recalcDrawingValues];
+    [self.functionGraph recalcDrawingValues];
     return oldXStep!=self.graph.xStep;
 }
 
 - (void)setFrame:(CGRect)frame {
     [super setFrame:frame];
     [self.graph setFrame:self.bounds];
+    [self.functionGraph setFrame:self.bounds];
 }
 
 @end

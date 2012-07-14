@@ -11,17 +11,14 @@
 @implementation UITabBarController (Rotation)
 
 - (BOOL)shouldAutorotate {
-    //return YES;
-    return NO;
+    return YES;
+    //return NO;
 }
 
 - (NSUInteger)supportedInterfaceOrientations {
     //return UIInterfaceOrientationMaskAll;
-    return UIInterfaceOrientationMaskPortrait;
+    return UIInterfaceOrientationMaskAll;
 }
-/*
-- (UIInterfaceOrientation)preferredInterfaceOrientationForPresentation {
-    return UIInterfaceOrientationPortrait;
-}
-*/
+
+
 @end

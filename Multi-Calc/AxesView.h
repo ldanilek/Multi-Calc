@@ -28,6 +28,7 @@
 - (IBAction)doubleTap:(UITapGestureRecognizer *)tap;
 
 @property (weak)IBOutlet GraphView *graph;
+@property (weak)IBOutlet GraphView *functionGraph;
 
 @property (nonatomic) CGPoint graphOrigin;//in bounds point coordinates
 //@property (nonatomic) double xScale;

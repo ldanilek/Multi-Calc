@@ -435,11 +435,15 @@
 
 @dynamic value;
 
-- (id)forwardingTargetForSelector:(SEL)aSelector {
+- forwardingTargetForSelector:(SEL)aSelector {
     if ([self.numberValue respondsToSelector:aSelector]) {
         return [self defaultSettingNumberValue];//for example 3*30° uses degrees not radians
     }
     return nil;
+}
+
+- (double)radianValue {
+    return self.numberValue.value;
 }
 
 - (NumberValue *)defaultSettingNumberValue {

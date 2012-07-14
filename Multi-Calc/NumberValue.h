@@ -89,6 +89,7 @@ typedef enum {
 @property (nonatomic, strong) NumberValue *numberValue;
 - (BOOL)good;
 @property (nonatomic) double value;
+@property (nonatomic, readonly) double radianValue;
 
 + (NumberAngle *)value:(double)value;
 + (NumberAngle *)error:(NSString *)error;

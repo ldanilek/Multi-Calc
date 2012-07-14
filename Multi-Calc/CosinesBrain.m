@@ -213,9 +213,9 @@ typedef struct {
     self.a=anumber.value;
     self.b=bnumber.value;
     self.c=cnumber.value;
-    self.angleA=angleAnumber.value;
-    self.angleB=angleBnumber.value;
-    self.angleC=angleCnumber.value;
+    self.angleA=angleAnumber.radianValue;
+    self.angleB=angleBnumber.radianValue;
+    self.angleC=angleCnumber.radianValue;
     
     while (angleA>M_PI) {
         angleA=2*M_PI-angleA;

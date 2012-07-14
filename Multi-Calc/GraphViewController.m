@@ -105,6 +105,8 @@
                          }
                          completion:^(BOOL finished) {
                              if (finished) {
+                                 [self.axesView.functionGraph recalcDrawingValues];
+                                 [self.axesView.functionGraph setNeedsDisplay];
                                  [self.axesView.graph recalcDrawingValues];
                                  [self.axesView.graph setNeedsDisplay];
                              }
@@ -135,6 +137,8 @@
                          }
                          completion:^(BOOL finished) {
                              if (finished) {
+                                 [self.axesView.functionGraph recalcDrawingValues];
+                                 [self.axesView.functionGraph setNeedsDisplay];
                                  [self.axesView.graph recalcDrawingValues];
                                  [self.axesView.graph setNeedsDisplay];
                              }
@@ -187,8 +191,10 @@
     [self.axesView refresh];
     [self maybeRotateOrigin];
     [self.axesView setNeedsDisplay];
+    [self.axesView.functionGraph setNeedsDisplay];
     [self.axesView.graph setNeedsDisplay];
     self.axesView.graph.transform=CGAffineTransformIdentity;
+    self.axesView.functionGraph.transform=CGAffineTransformIdentity;
 }
 
 - (void)maybeRotateOrigin {

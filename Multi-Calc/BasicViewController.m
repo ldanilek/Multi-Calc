@@ -22,7 +22,6 @@
     return UIInterfaceOrientationMaskPortrait;
 }
 
-
 - (void)viewWillAppear:(BOOL)animated
 {
     [UIApplication sharedApplication].statusBarStyle=UIStatusBarStyleDefault;
@@ -66,13 +65,14 @@
         self.display.text=digit;
     } else {
         if (self.userIsInTheMiddleOfTypingANumber) {
+            BOOL badDecimal = NO;
             if ([digit isEqualToString:@"."]) {
-                double aDouble = [self.display.text doubleValue];
-                int anInt = [self.display.text intValue];
-                if (aDouble == anInt) {
-                    self.display.text = [self.display.text stringByAppendingString:@"."];
+                if ([self.display.text containsString:@"."]) {
+                    badDecimal=YES;
                 }
-            } else {
+            }
+            
+            if (!badDecimal) {
                 self.display.text = [self.display.text stringByAppendingString:digit];
             }
         } else {

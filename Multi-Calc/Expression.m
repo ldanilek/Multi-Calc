@@ -1116,6 +1116,7 @@
     }
     Expression * factored=[self copy];
     if (self.operation==OperationMultiply||self.operation==OperationDivide) {
+        /*//used to make sure negative one was cancelled if present twice, now this is taken care of in -simplified
         if ([factor isEqualTo:[NSDecimalNumber decimalNumberWithString:@"-1"]]) {
             NSArray *operandsWithFactorNegativeOne=[self filterOperands:^(id <MathExpressionProtocol> operand) {
                 return [operand.factors containsExpression:[NSDecimalNumber negativeOne]];
@@ -1123,7 +1124,7 @@
             if (operandsWithFactorNegativeOne.count<=1) {
                 return self;
             }
-        }
+        }*/
         BOOL haveTakenOutFactor = NO;
         int index=0;//need index to keep track of which operand you're canceling
         id <MathExpressionProtocol> maybeReciprocalOfFactor = factor;//for division need reciprocal to cancel

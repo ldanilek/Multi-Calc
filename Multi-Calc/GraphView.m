@@ -8,6 +8,7 @@
 
 #import "GraphView.h"
 #import "ProgramBrain.h"
+#import "NSArray+Convenience.h"
 
 @interface GraphView()
 
@@ -25,7 +26,15 @@
 
 - (NSArray *)equations {
     if (!_equations) {
-        _equations=[self.brain graphEquations];
+        if (self.updatesFast) {
+            _equations=[[self.brain graphEquations] filter:^BOOL(Equation * equation){
+                return (BOOL)[equation fast];
+            }];
+        } else {
+            _equations=[[self.brain graphEquations] filter:^BOOL(Equation *equation) {
+                return (BOOL)![equation fast];
+            }];
+        }
     }
     return _equations;
 }
@@ -245,6 +254,21 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     UIGraphicsPopContext();
 }
 
+- (void)drawVerticalAsymptoteAtX:(CGFloat)x inContext:(CGContextRef)context {
+    //UIGraphicsPushContext(context);
+    CGContextSaveGState(context);
+    CGContextStrokePath(context);
+    CGContextBeginPath(context);
+    CGFloat dashArray[]={4,6};
+    CGContextSetLineDash(context, 3, dashArray, 2);
+    CGContextMoveToPoint(context, x, [self yInBoundsFromGraphY:_yMax]);
+    CGContextAddLineToPoint(context, x, [self yInBoundsFromGraphY:_yMin]);
+    CGContextStrokePath(context);
+    CGContextBeginPath(context);
+    CGContextRestoreGState(context);
+    //UIGraphicsPopContext();
+}
+
 - (void)drawFunction:(Function)function inContext:(CGContextRef)context increment:(double)domainIncrement {
     UIGraphicsPushContext(context);
     CGContextBeginPath(context);
@@ -282,9 +306,11 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
             if (tooFarToDraw) {
                 if (y>0) {//jumped from bottom to top
                     CGContextAddLineToPoint(context, point.x, [self yInBoundsFromGraphY:_yMin]);
+                    [self drawVerticalAsymptoteAtX:(CGFloat)point.x inContext:context];
                     CGContextMoveToPoint(context, point.x, [self yInBoundsFromGraphY:_yMax]);
                 } else {//jumped from top to bottom
                     CGContextAddLineToPoint(context, point.x, [self yInBoundsFromGraphY:_yMax]);
+                    [self drawVerticalAsymptoteAtX:(CGFloat)point.x inContext:context];
                     CGContextMoveToPoint(context, point.x, [self yInBoundsFromGraphY:_yMin]);
                 }
             }
