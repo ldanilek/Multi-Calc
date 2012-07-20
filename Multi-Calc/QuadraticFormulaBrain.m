@@ -32,7 +32,7 @@
 
 - (NSArray *)equationsForGraphing {
     Equation *parabola = [[Equation alloc] initWithFunction:[NSString stringWithFormat:@"%gx^2+%gx+%g", self.a.value, self.b.value, self.c.value] variable:@"x"];
-    parabola.color.uiColor=[UIColor colorWithRed:0 green:0 blue:.2 alpha:1];
+    parabola.color=[UIColor colorWithRed:0 green:0 blue:.2 alpha:1];
     return [NSArray arrayWithObject:parabola];
 }
 

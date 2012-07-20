@@ -57,11 +57,11 @@ typedef struct {
         return [[NumberCoordinate alloc] initWithX:[NumberValue value:point.x] y:[NumberValue value:point.y] z:[NumberValue error:@""]];
     };
     Equation *aEquation = [Equation lineFromPointA:coordinateFromCartesian([self pointB]) toPointB:coordinateFromCartesian([self pointC])];
-    aEquation.color.uiColor=[UIColor blueColor];
+    aEquation.color=[UIColor blueColor];
     Equation *bEquation = [Equation lineFromPointA:coordinateFromCartesian([self pointA]) toPointB:coordinateFromCartesian([self pointC])];
-    bEquation.color.uiColor=[UIColor blueColor];
+    bEquation.color=[UIColor blueColor];
     Equation *cEquation = [Equation lineFromPointA:coordinateFromCartesian([self pointA]) toPointB:coordinateFromCartesian([self pointB])];
-    cEquation.color.uiColor=[UIColor blueColor];
+    cEquation.color=[UIColor blueColor];
     return [NSArray arrayWithObjects:aEquation, bEquation, cEquation, nil];
 }
 

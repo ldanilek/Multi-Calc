@@ -76,7 +76,7 @@ typedef struct {
     NSArray *lines = [NSArray arrayWithObjects:lineA, lineB, lineC, nil];
     [lines performOnObjects:^(Equation *line) {
         line.domainIncrement=.05;
-        line.color.uiColor=[UIColor blueColor];
+        line.color=[UIColor blueColor];
     }];
     return lines;
 }

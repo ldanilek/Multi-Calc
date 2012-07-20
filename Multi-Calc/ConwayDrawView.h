@@ -22,4 +22,6 @@
 
 @property (nonatomic, strong) UIColor *liveColor;
 
+@property (nonatomic, strong) UIBezierPath *path;
+
 @end

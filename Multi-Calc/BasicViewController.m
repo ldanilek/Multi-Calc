@@ -85,11 +85,9 @@
 - (IBAction)operationPressed:(UIButton *)sender
 {
     NSString *operation = sender.titleLabel.text;
-    if ([operation isEqualToString:@"C"]) {
-        if (self.userIsInTheMiddleOfTypingANumber) {
-            self.display.text=@"0";
-            self.userIsInTheMiddleOfTypingANumber = NO;
-        }
+    if ([operation isEqualToString:@"C"]&&self.userIsInTheMiddleOfTypingANumber) {
+        self.display.text=@"0";
+        self.userIsInTheMiddleOfTypingANumber = NO;
     } else {
         self.userIsInTheMiddleOfTypingANumber = NO;
         [self.spinner startAnimating];

@@ -52,6 +52,15 @@
 }
 
 - (NSString *)preRenderForCalculation {
+    if ([self containsSwear]) {
+        return @"Shut up";
+    } else if ([self containsDrug]) {
+        return @"Forget it";
+    } else if ([self isBad]) {
+        return @"I hate U 2";
+    } else if ([self isGood]) {
+        return @"That's nice";
+    }
     if ([self containsString:STORE]) {
         return [self pad];
     }
@@ -176,7 +185,7 @@
     if ([self equals:INVALIDINPUT]) {
         return [NumberValue error:@"Invalid Input"];
     }
-    NumberValue *analyzed=[[NumberValue alloc] init];
+    NumberValue *analyzed;
     NSString *toCutDown = [NSString stringWithString:self];
     if ([self hasPrefix:@"-"]) {
         toCutDown=[self deleteFirst:@"-"];
@@ -259,7 +268,7 @@
         } else {
             simplified = [expression simplified];
         }
-        [analyzedData setObject:simplified forKey:ANALYZESIMPLIFIED];
+        if (simplified)[analyzedData setObject:simplified forKey:ANALYZESIMPLIFIED];
         NSLog(@"Simplified:%@", simplified);
         
         id <MathExpressionProtocol> derivative;
@@ -268,17 +277,17 @@
         } else {
             derivative = [expression derivative];
         }
-        [analyzedData setObject:derivative forKey:ANALYZEDERIVATIVE];
+        if (derivative)[analyzedData setObject:derivative forKey:ANALYZEDERIVATIVE];
         NSLog(@"Derivative:%@", derivative);
         
         Function2Inputs function = [expression function];
-        [analyzedData setObject:function forKey:ANALYZEFUNCTION];
+        if (function)[analyzedData setObject:function forKey:ANALYZEFUNCTION];
         
         //Function2Inputs slope = [expression slope];
         //[analyzedData setObject:slope forKey:ANALYZESLOPE];
         
         RootImplicit roots = [expression root];
-        [analyzedData setObject:roots forKey:ANALYZEROOTS];
+        if (roots)[analyzedData setObject:roots forKey:ANALYZEROOTS];
     }];
     [dispatchQueue addOperation:simplify];
     

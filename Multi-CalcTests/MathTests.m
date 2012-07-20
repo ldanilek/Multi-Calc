@@ -70,7 +70,22 @@
     NumberValue *negative5Rad2 = [fiverad2Cis135 numberByRotatingAngle:[[NSDecimalNumber twoPi] decimalNumberByDividingBy:[NSDecimalNumber decimalNumberWithString:@"8"]]];//rotate 45˚
     STAssertEqualsWithAccuracy([negative5Rad2.real doubleValue], -5.0*sqrt(2.0), .001,@"Check rotate");
     STAssertEqualsWithAccuracy([negative5Rad2.imaginary doubleValue], 0.0, .001,@"Check rotate");
-    
+    NumberValue *addAngle = [@"3*20°" analyzeExpression];
+    STAssertEquals([[addAngle real] intValue], 60, @"Add angle should use default");
+}
+
+- (void)testRoots {
+    NSDecimalNumber *negativeCubeRootOf27 = [[NSDecimalNumber decimalNumberWithMantissa:27 exponent:0 isNegative:NO] integerRoot:[NSDecimalNumber decimalNumberWithMantissa:3 exponent:0 isNegative:YES]];
+    STAssertEqualsWithAccuracy([negativeCubeRootOf27 doubleValue], .333333333, .001, @"Test negative roots");
+}
+
+- (void)testExplicitSequencesFunctions {
+    Expression *arithmetic = [Expression expressionForString:@"4+2(n-1)"];//4,6,8,10,12,14
+    int fifthTerm = arithmetic.xFunction(5);
+    STAssertEquals(fifthTerm, 12, @"Test arithmetic sequence");
+    Expression *geometric = [Expression expressionForString:@"3*2^(r-1)"];//3, 6, 12, 24, 48, 96
+    int fourthTerm = geometric.xFunction(4);
+    STAssertEquals(fourthTerm, 24, @"Test geometric sequence");
 }
 
 - (void)testFunctions {

@@ -27,5 +27,6 @@
 - (NSDecimalNumber *)sine;
 - (NSDecimalNumber *)convertFromDegreesToRadians;
 + (NSDecimalNumber *)e;
++ (NSDecimalNumber *)infinity;
 
 @end

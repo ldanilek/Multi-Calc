@@ -183,8 +183,6 @@
 
 - (NumberValue *)numberValue {
     NumberValue *numberValue;
-
-    //abort();
     NSLog(@"NSNUMBER WHERE SHOULD BE ONLY NSDECIMALNUMBER");
     numberValue = [NumberValue value:[self doubleValue]];
     if (self.imaginary) {
@@ -192,6 +190,19 @@
         numberValue.value=0;
     }
     return numberValue;
+}
+
+- (RootOneVariable)solveWhenEqualTo:(id<MathExpressionProtocol>)other {
+    if ([self isEqualTo:other]) {
+        double myNumber = [self doubleValue];
+        return ^double(double x, int precision) {
+            return myNumber;
+        };
+    } else {
+        return ^double(double x, int precision) {
+            return NIL_VALUE;
+        };
+    }
 }
 
 + (NSNumber *)imaginaryNumberWithDouble:(double)value {

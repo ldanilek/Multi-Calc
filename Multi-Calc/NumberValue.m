@@ -40,7 +40,7 @@
     } else if ([self.real doubleValue]<0) {
         [angle moveToQuadrant:2];
     }
-    return [(id)angle real];
+    return [[angle numberValue] real];
 }
 
 - (NSDecimalNumber *)radius {
@@ -250,9 +250,17 @@
         if (exponent.value==0) {
             return [NumberValue value:1];
         }
-        for (int n=2; n<=exponent.value; n++) {
-            answer=[answer multiplyBy:baseNumber];
+        @try {
+            for (int n=2; n<=exponent.value; n++) {
+                answer=[answer multiplyBy:baseNumber];
+            }
         }
+        @catch (NSException *exception) {
+            if ([NSDecimalNumberOverflowException isEqualToString:exception.name]) {
+                answer=[NumberValue error:OVERFLOWERROR];
+            }
+        }
+        
     } else {
         answer=[NumberValue number:[self.real toPower:exponent.real]];
     }
@@ -411,8 +419,8 @@
 - (void)moveToQuadrant:(int)quadrant {//only call on first-quadrant angle
     NSDecimalNumber *degrees180 = [NSDecimalNumber decimalNumberWithString:@"3.1415926535897932384626433832795"];
     //actually everything in radians
-    NSDecimalNumber *newDegrees = [(id)[(id)self real] copy];
-    NSDecimalNumber *currentDegrees = [(id)[(id)self real] copy];
+    NSDecimalNumber *newDegrees = [(id)[[self numberValue] real] copy];
+    NSDecimalNumber *currentDegrees = [(id)[[self numberValue] real] copy];
     switch (quadrant) {
         case 3:
             newDegrees = [currentDegrees decimalNumberByAdding:degrees180];
@@ -429,7 +437,7 @@
         default:
             break;
     }
-    [(id)self setReal:newDegrees];
+    [[self numberValue] setReal:newDegrees];
     NSLog(@"Moved to quadrant %d angle %@ changed to %@", quadrant, currentDegrees, newDegrees);
 }
 
@@ -544,6 +552,11 @@
         return [NumberValue value:0];
     }*/
 }
+
+- (double)value {
+    return [[self numberValue] value];
+}
+
 - (NumberValue *)cosine {
     return [NumberValue value:cos(self.value)];
 }

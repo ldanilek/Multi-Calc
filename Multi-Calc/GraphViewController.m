@@ -17,31 +17,30 @@
 @property BOOL fullScreen;
 @end
 
-#import "AxesView.h"
+#import "GraphView.h"
 
 @implementation GraphViewController
 @synthesize fullScreen=_fullScreen;
 @synthesize brain=_brain;
-@synthesize axesView = _axesView;
 
 - (void)setUpGestures {
-    UIPanGestureRecognizer *pangesture = [[UIPanGestureRecognizer alloc] initWithTarget:self.axesView action:@selector(scroll:)];
-    UIPinchGestureRecognizer *pinchgesture = [[UIPinchGestureRecognizer alloc] initWithTarget:self.axesView action:@selector(zoom:)];
-    UITapGestureRecognizer *tapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self.axesView action:@selector(doubleTap:)];
+    UIPanGestureRecognizer *pangesture = [[UIPanGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(scroll:)];
+    UIPinchGestureRecognizer *pinchgesture = [[UIPinchGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(zoom:)];
+    UITapGestureRecognizer *tapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(doubleTap:)];
     tapGesture.numberOfTapsRequired=2;
-    UITapGestureRecognizer *zoomOutTapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self.axesView action:@selector(doubleTap:)];
+    UITapGestureRecognizer *zoomOutTapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(doubleTap:)];
     zoomOutTapGesture.numberOfTapsRequired=2;
     zoomOutTapGesture.numberOfTouchesRequired=2;
-    [self.axesView addGestureRecognizer:zoomOutTapGesture];
-    [self.axesView addGestureRecognizer:tapGesture];
-    [self.axesView addGestureRecognizer:pangesture];
-    [self.axesView addGestureRecognizer:pinchgesture];
+    [self.graphView addGestureRecognizer:zoomOutTapGesture];
+    [self.graphView addGestureRecognizer:tapGesture];
+    [self.graphView addGestureRecognizer:pangesture];
+    [self.graphView addGestureRecognizer:pinchgesture];
     
     UITapGestureRecognizer *toggleFullScreen = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(toggleFullScreen:)];
     toggleFullScreen.numberOfTapsRequired=1;
     toggleFullScreen.numberOfTouchesRequired=1;
     [toggleFullScreen requireGestureRecognizerToFail:tapGesture];//only single tap when not double tap
-    [self.axesView addGestureRecognizer:toggleFullScreen];
+    [self.graphView addGestureRecognizer:toggleFullScreen];
 }
 
 - (void)toggleZoom {
@@ -70,12 +69,12 @@
 }
 
 - (void)setGraphSettings {
-    self.axesView.tStep= [Setting valueForSettingTitle:@"T Increment"];
-    self.axesView.tMin = [Setting valueForSettingTitle:@"T Min"];
-    self.axesView.tMax = [Setting valueForSettingTitle:@"T Max"];
-    self.axesView.thetaStep= [Setting valueForSettingTitle:@"θ Increment"];
-    self.axesView.thetaMin = [Setting valueForSettingTitle:@"Min θ"];
-    self.axesView.thetaMax = [Setting valueForSettingTitle:@"Max θ"];
+    self.graphView.tStep= [Setting valueForSettingTitle:@"T Increment"];
+    self.graphView.tMin = [Setting valueForSettingTitle:@"T Min"];
+    self.graphView.tMax = [Setting valueForSettingTitle:@"T Max"];
+    self.graphView.thetaStep= [Setting valueForSettingTitle:@"θ Increment"];
+    self.graphView.thetaMin = [Setting valueForSettingTitle:@"Min θ"];
+    self.graphView.thetaMax = [Setting valueForSettingTitle:@"Max θ"];
 }
 
 @synthesize fractionVertical=_fractionVertical;
@@ -99,16 +98,13 @@
                             options:UIViewAnimationOptionBeginFromCurrentState|UIViewAnimationOptionAllowUserInteraction 
                          animations:^{
                              navBar.frame=CGRectMake(0, 0-navBar.bounds.size.height, navBar.bounds.size.width, navBar.bounds.size.height);
-                             self.axesView.frame=CGRectMake(0, 0, self.axesView.bounds.size.width, self.axesView.bounds.size.height+navBar.bounds.size.height);
-                             double fractionOrigin = self.axesView.bounds.size.height/self.axesView.graphOrigin.y;
-                             self.axesView.graphOrigin=CGPointMake(self.axesView.graphOrigin.x, self.axesView.graphOrigin.y+navBar.bounds.size.height/fractionOrigin);
+                             self.graphView.frame=CGRectMake(0, 0, self.graphView.bounds.size.width, self.graphView.bounds.size.height+navBar.bounds.size.height);//taller
+                             double fractionOrigin = self.graphView.bounds.size.height/self.graphView.graphOrigin.y;
+                             self.graphView.graphOrigin=CGPointMake(self.graphView.graphOrigin.x, self.graphView.graphOrigin.y+navBar.bounds.size.height/fractionOrigin);
                          }
                          completion:^(BOOL finished) {
                              if (finished) {
-                                 [self.axesView.functionGraph recalcDrawingValues];
-                                 [self.axesView.functionGraph setNeedsDisplay];
-                                 [self.axesView.graph recalcDrawingValues];
-                                 [self.axesView.graph setNeedsDisplay];
+                                 [self.graphView refresh];
                              }
                          }];
     }
@@ -131,16 +127,13 @@
                             options:UIViewAnimationOptionBeginFromCurrentState|UIViewAnimationOptionAllowUserInteraction 
                          animations:^{
                              navBar.frame=CGRectMake(0, 0, navBar.bounds.size.width, navBar.bounds.size.height);
-                             self.axesView.frame=CGRectMake(0, navBar.bounds.size.height, self.axesView.bounds.size.width, self.axesView.bounds.size.height-navBar.bounds.size.height);
-                             double fractionOrigin = self.axesView.bounds.size.height/self.axesView.graphOrigin.y;
-                             self.axesView.graphOrigin=CGPointMake(self.axesView.graphOrigin.x, self.axesView.graphOrigin.y-navBar.bounds.size.height/fractionOrigin);
+                             self.graphView.frame=CGRectMake(0, navBar.bounds.size.height, self.graphView.bounds.size.width, self.graphView.bounds.size.height-navBar.bounds.size.height);
+                             double fractionOrigin = self.graphView.bounds.size.height/self.graphView.graphOrigin.y;
+                             self.graphView.graphOrigin=CGPointMake(self.graphView.graphOrigin.x, self.graphView.graphOrigin.y-navBar.bounds.size.height/fractionOrigin);
                          }
                          completion:^(BOOL finished) {
                              if (finished) {
-                                 [self.axesView.functionGraph recalcDrawingValues];
-                                 [self.axesView.functionGraph setNeedsDisplay];
-                                 [self.axesView.graph recalcDrawingValues];
-                                 [self.axesView.graph setNeedsDisplay];
+                                 [self.graphView refresh];
                              }
                          }];
     }
@@ -160,15 +153,15 @@
 
 - (void)viewDidLoad
 {
-    if (!self.axesView) {
-        AxesView *graphView = [[AxesView alloc] initWithFrame:self.view.bounds];
-        self.axesView=graphView;
-        self.axesView.autoresizingMask=UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight;
+    if (!self.graphView) {
+        GraphView *graphView = [[GraphView alloc] initWithFrame:self.view.bounds];
+        self.graphView=graphView;
+        self.graphView.autoresizingMask=UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight;
         graphView.backgroundColor=[UIColor whiteColor];
         [self.view addSubview:graphView];
-        [self.axesView setBrain:[[[self navigationController] viewControllers] objectAtIndex:1]];
+        [self.graphView setBrain:[[[self navigationController] viewControllers] objectAtIndex:1]];
     } else {
-        self.axesView.brain=self.brain;
+        self.graphView.brain=self.brain;
     }
     [self setUpGestures];
     [self setGraphSettings];
@@ -176,31 +169,15 @@
 	// Do any additional setup after loading the view.
 }
 
-- (void)viewDidUnload
-{
-    [self setAxesView:nil];
-    [super viewDidUnload];
-    // Release any retained subviews of the main view.
-}
-/*
-- (void)refreshGraphLater {
-    [self.graphView performSelector:@selector(setNeedsDisplay) withObject:nil afterDelay:.1];
-}
-*/
 - (void)reloadGraph {
-    [self.axesView refresh];
+    [self.graphView refresh];
     [self maybeRotateOrigin];
-    [self.axesView setNeedsDisplay];
-    [self.axesView.functionGraph setNeedsDisplay];
-    [self.axesView.graph setNeedsDisplay];
-    self.axesView.graph.transform=CGAffineTransformIdentity;
-    self.axesView.functionGraph.transform=CGAffineTransformIdentity;
 }
 
 - (void)maybeRotateOrigin {
-    if ([self.axesView changedOrientation]) {//reloads graph values
-        CGPoint newOrigin = CGPointMake(self.fractionHorizontal*self.axesView.bounds.size.width, self.fractionVertical*self.axesView.bounds.size.height);
-        self.axesView.graphOrigin=newOrigin;
+    if ([self.graphView changedOrientation]) {//reloads graph values
+        CGPoint newOrigin = CGPointMake(self.fractionHorizontal*self.graphView.bounds.size.width, self.fractionVertical*self.graphView.bounds.size.height);
+        self.graphView.graphOrigin=newOrigin;
         [self storeOriginRelativePosition];
     }
 }
@@ -217,8 +194,8 @@
 }
 
 - (void)storeOriginRelativePosition {
-    self.fractionHorizontal = self.axesView.graphOrigin.x/self.axesView.bounds.size.width;
-    self.fractionVertical = self.axesView.graphOrigin.y/self.axesView.bounds.size.height;
+    self.fractionHorizontal = self.graphView.graphOrigin.x/self.graphView.bounds.size.width;
+    self.fractionVertical = self.graphView.graphOrigin.y/self.graphView.bounds.size.height;
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
@@ -233,7 +210,7 @@
         if (BETA_TESTING) {
             [TestFlight passCheckpoint:@"Started graphing from program"];
         }
-        self.axesView.frame=self.view.frame;
+        self.graphView.bounds=self.view.frame;
     } else if (BETA_TESTING) {
         [TestFlight passCheckpoint:@"Started Graphing"];
     }

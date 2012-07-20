@@ -116,14 +116,17 @@ static unsigned long long factorialFunction(long long toFactorial) {
     } else {
         if (type==ProgramViewTypeOutputTitle) {
             if (index>=3) {//P or C
-                int indexOfInput = 1;
-                if (index==4) {
-                    indexOfInput=3;
+                int indexOfInput = 0;
+                if (index==4) {//c
+                    indexOfInput=2;
                 }
-                frame.origin=[self frameForType:ProgramViewTypeInput index:indexOfInput iPad:iPad orientationPortrait:portrait].origin;
+                int indexOfInputToRight = indexOfInput+1;
+                CGRect inputToLeft=[self frameForType:ProgramViewTypeInput index:indexOfInput iPad:iPad orientationPortrait:portrait];
+                CGRect inputToRight = [self frameForType:ProgramViewTypeInput index:indexOfInputToRight iPad:iPad orientationPortrait:portrait];
                 //frame.origin.y-=5;
-                frame.origin.x-=85;
-                frame.origin.y-=10;
+                frame.size.width=inputToRight.origin.x-inputToLeft.origin.x-inputToLeft.size.width;
+                frame.size.width-=10;
+                frame.origin=CGPointMake(inputToLeft.origin.x+inputToLeft.size.width, inputToLeft.origin.y-10);
             } else {
                 //CGRect frameOfInput=[self frameForType:ProgramViewTypeInput index:0 iPad:iPad orientationPortrait:portrait];
                 //frame.origin.x=frameOfInput.origin.x+frameOfInput.size.width;

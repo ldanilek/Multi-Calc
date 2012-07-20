@@ -193,8 +193,6 @@
 		9BA6B2BB14E0FA8C005C7B2F /* matrixDeterminant3x3.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA6B2BA14E0FA8C005C7B2F /* matrixDeterminant3x3.png */; };
 		9BA6B2BD14E1E202005C7B2F /* matrixDeterminant2x2.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA6B2BC14E1E202005C7B2F /* matrixDeterminant2x2.png */; };
 		9BA6B2BF14E20E50005C7B2F /* Todo.html in Resources */ = {isa = PBXBuildFile; fileRef = 9BA6B2BE14E20E50005C7B2F /* Todo.html */; };
-		9BA87599158BCFF600163AE1 /* AxesView.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BA87597158BCFF500163AE1 /* AxesView.h */; };
-		9BA8759A158BCFF600163AE1 /* AxesView.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BA87598158BCFF500163AE1 /* AxesView.m */; };
 		9BAA1B9F151AB9F700AAB58E /* TableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BAA1B9E151AB9F600AAB58E /* TableViewController.m */; };
 		9BAA408A14F59F1C007F4308 /* SecondScientificIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA408914F59F1C007F4308 /* SecondScientificIcon.png */; };
 		9BAA408C14F59F2E007F4308 /* ScientificIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA408B14F59F2E007F4308 /* ScientificIcon.png */; };
@@ -470,8 +468,6 @@
 		9BA6B2BA14E0FA8C005C7B2F /* matrixDeterminant3x3.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = matrixDeterminant3x3.png; sourceTree = "<group>"; };
 		9BA6B2BC14E1E202005C7B2F /* matrixDeterminant2x2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = matrixDeterminant2x2.png; sourceTree = "<group>"; };
 		9BA6B2BE14E20E50005C7B2F /* Todo.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = Todo.html; sourceTree = "<group>"; };
-		9BA87597158BCFF500163AE1 /* AxesView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AxesView.h; sourceTree = "<group>"; };
-		9BA87598158BCFF500163AE1 /* AxesView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AxesView.m; sourceTree = "<group>"; };
 		9BAA1B9D151AB9F600AAB58E /* TableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TableViewController.h; sourceTree = "<group>"; };
 		9BAA1B9E151AB9F600AAB58E /* TableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TableViewController.m; sourceTree = "<group>"; };
 		9BAA408914F59F1C007F4308 /* SecondScientificIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondScientificIcon.png; sourceTree = "<group>"; };
@@ -828,8 +824,6 @@
 				9B7035A914CFE05B000D5F41 /* CalculatorBrain.m */,
 				9B7035AA14CFE05B000D5F41 /* CalculatorButtonsView.h */,
 				9B7035AB14CFE05B000D5F41 /* CalculatorButtonsView.m */,
-				9BA87597158BCFF500163AE1 /* AxesView.h */,
-				9BA87598158BCFF500163AE1 /* AxesView.m */,
 				9B7035C014CFE05C000D5F41 /* GraphView.h */,
 				9B7035C114CFE05C000D5F41 /* GraphView.m */,
 				9B06B1891515036F00C59726 /* GraphViewController.h */,
@@ -1057,7 +1051,6 @@
 				9B3738AC157AB2800099F3DF /* Multi-Calc-Prefix.pch in Headers */,
 				9BB0F9AD158164B20051374F /* NSObject+Convenience.h in Headers */,
 				9B29E6BA158ACE2100170649 /* FunctionRootsBrain.h in Headers */,
-				9BA87599158BCFF600163AE1 /* AxesView.h in Headers */,
 				9B99DD4E1598071500AF3DBF /* CalculatorButton.h in Headers */,
 				9B99DD531598087F00AF3DBF /* UIView+Drawing.h in Headers */,
 				9B6A6B3915A7B77700FA44BB /* UITabBarController+Rotation.h in Headers */,
@@ -1445,7 +1438,6 @@
 				9B9B2CFB156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m in Sources */,
 				9BB0F9AE158164B20051374F /* NSObject+Convenience.m in Sources */,
 				9B29E6BB158ACE2100170649 /* FunctionRootsBrain.m in Sources */,
-				9BA8759A158BCFF600163AE1 /* AxesView.m in Sources */,
 				9B99DD4F1598071500AF3DBF /* CalculatorButton.m in Sources */,
 				9B99DD541598087F00AF3DBF /* UIView+Drawing.m in Sources */,
 				9B6A6B3A15A7B77700FA44BB /* UITabBarController+Rotation.m in Sources */,

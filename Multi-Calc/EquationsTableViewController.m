@@ -90,7 +90,7 @@
 
 - (void)editEquationViewController:(id)editViewController changedEquation:(Equation *)oldEquation toEquation:(Equation *)newEquation {
     if (!oldEquation.functionString.length) {
-        newEquation.color.uiColor=[UIColor anyColor];
+        newEquation.color=[UIColor anyColor];
     }
     [self.brain replaceEquation:oldEquation withEquation:newEquation];
     if ([self presentedViewController]) {
@@ -156,7 +156,7 @@
     NSArray *equations = [self.brain equationsForType:[Equation equationTypeForTitle:[self tableView:tableView titleForHeaderInSection:indexPath.section]]];
     Equation *equation = [equations objectAtIndex:indexPath.row];
     NSString *title = [equation functionDescription];
-    UIColor *color = equation.color.uiColor;
+    UIColor *color = equation.color;
     cell.textLabel.textColor=color;
     cell.textLabel.text=title;
     

@@ -8,6 +8,7 @@
 
 #import "FunctionRootsBrain.h"
 #import "Expression.h"
+#import "Equation.h"
 
 @implementation FunctionRootsBrain
 
@@ -17,6 +18,23 @@
 
 @synthesize inputTitles=_inputTitles;
 @synthesize outputTitles=_outputTitles;
+
+- (NSString *)variable {
+    for (NSString *variable in [NSArray arrayWithObjects:@"x", @"y", @"z", @"a", @"b", @"c", @"r", @"n", @"t", nil]) {
+        if ([self.function containsString:variable]) {
+            return variable;
+        }
+    }
+    return nil;
+}
+
+- (NSArray *)equationsForGraphing {
+    Equation *equation = [[Equation alloc] initWithFunction:self.function variable:[self variable]];
+    if ([[self variable] equals:@"x"]||![self variable]) {
+        return [NSArray arrayWithObject:equation];
+    }
+    return nil;
+}
 
 - (void)loadInputs {
     self.function = [self.inputs objectAtIndex:0];

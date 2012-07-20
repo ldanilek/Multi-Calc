@@ -25,7 +25,15 @@
         self.operand = [self.waitingOperand decimalNumberBySubtracting:self.operand];
     } else if ([@"×" isEqual:self.waitingOperation])
     {
-        self.operand = [self.waitingOperand decimalNumberByMultiplyingBy:self.operand];
+        @try {
+            self.operand = [self.waitingOperand decimalNumberByMultiplyingBy:self.operand];
+        }
+        @catch (NSException *exception) {
+            if ([exception.name isEqualToString:NSDecimalNumberOverflowException]) {
+                self.operand=[NSDecimalNumber infinity];
+            }
+        }
+        
     } else if ([self.waitingOperation isEqual:@"÷"])
     {
         if (self.operand) //prevents divide by 0 (only divides if operand is not 0)

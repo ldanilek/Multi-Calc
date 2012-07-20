@@ -12,8 +12,7 @@
 @implementation NSString (ConvenienceString)
 
 - (NSString *)roundDecimalPlaces:(unsigned int)decimals {
-    NSString *rounded = [NSString stringWithString:self];//copy string
-    rounded = [@"0" stringByAppendingString:rounded];
+    NSString *rounded = [@"0" stringByAppendingString:self];
     //delete trailing zeros and decimals
     if ([rounded containsString:@"."]) {
         while ([[rounded lastCharacter] equals:@"0"]) {
@@ -50,11 +49,11 @@
                     NSString *digitAfterCutoff = [rounded substringWithRange:NSMakeRange(cutOff, 1)];
                     int intValue = [digitAfterCutoff intValue];
                     if (intValue>=5) {//round up
-                        int lastDigitInt;
+                        int lastDigitInt=10;
                         cutOff++;
                         double additionalPlaceValue=0;
                         BOOL roundingWholeNumbers = NO;
-                        do {
+                        while (lastDigitInt==10) {//keep rounding up
                             cutOff--;
                             NSString *lastDigit = [rounded substringWithRange:NSMakeRange(cutOff-1, 1)];
                             if (![lastDigit isEqualToString:@"."]) {
@@ -67,7 +66,7 @@
                                 additionalPlaceValue++;
                             }
                             
-                        } while (lastDigitInt==10);//keep rounding up
+                        }
                         
                         NSString *replacement = [NSString stringWithFormat:@"%d", lastDigitInt];
                         for (int n=0; n<additionalPlaceValue; n++) {

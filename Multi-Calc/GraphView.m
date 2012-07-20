@@ -10,6 +10,17 @@
 #import "ProgramBrain.h"
 #import "NSArray+Convenience.h"
 
+
+@interface MockPinchGestureRecognizer : NSObject
+
+@property UIGestureRecognizerState state;
+@property CGPoint location;
+- (CGPoint)locationInView:(UIView *)view;
+@property double scale;
+@property CGPoint translation;
+
+@end
+
 @interface GraphView()
 
 - (void)recalcDrawingValues;
@@ -17,6 +28,87 @@
 @end
 
 @implementation GraphView
+
+- (IBAction)scroll:(UIPanGestureRecognizer *)pan
+{
+    if ((pan.state==UIGestureRecognizerStateChanged)||(pan.state==UIGestureRecognizerStateEnded)) {
+        CGPoint translation = [pan translationInView:self];
+        [self moveTranslation:translation];
+        self.axes=nil;
+        self.grid=nil;
+        self.fastGraphs=nil;
+        //don't set slow graphs to nil so they don't reload
+        for (NSArray *slowPaths in [self.slowGraphs allValues]) {
+            for (UIBezierPath *slowGraph in slowPaths) {
+                [slowGraph applyTransform:CGAffineTransformMakeTranslation(translation.x, translation.y)];
+            }
+        }
+        [pan setTranslation:CGPointZero inView:self];
+    }
+    
+    if (pan.state==UIGestureRecognizerStateEnded) {
+        self.slowGraphs=nil;
+    }
+    
+    [self setNeedsDisplay];
+}
+
+- (IBAction)zoom:(UIPinchGestureRecognizer *)pinch
+{
+    if ((pinch.state==UIGestureRecognizerStateChanged)||(pinch.state==UIGestureRecognizerStateEnded)) {
+        pointToScaleAround=[pinch locationInView:self];
+        float scale = pinch.scale;
+        self.xScale*=scale;
+        self.yScale*=scale;
+        
+        //scales around top left corner
+        CGAffineTransform moveToCenter = CGAffineTransformMakeTranslation(pointToScaleAround.x, pointToScaleAround.y);//translate to center at pointToScaleAround. At this point top left is at point to scale
+        CGAffineTransform zoom = CGAffineTransformScale(moveToCenter, scale, scale);//zoom here
+        CGAffineTransform moveBack = CGAffineTransformTranslate(zoom, -1*pointToScaleAround.x,-1*pointToScaleAround.y);
+        for (NSArray *slowPaths in [self.slowGraphs allValues]) {
+            for (UIBezierPath *path in slowPaths) {
+                [path applyTransform:moveBack];
+            }
+        }
+        self.axes=nil;
+        self.grid=nil;
+        self.fastGraphs=nil;
+        
+        pinch.scale=1;
+    }
+    if (pinch.state==UIGestureRecognizerStateEnded) {
+        self.slowGraphs=nil;
+    }
+    [self setNeedsDisplay];
+}
+
+- (IBAction)doubleTap:(UITapGestureRecognizer *)tap {
+    MockPinchGestureRecognizer *pinch = [[MockPinchGestureRecognizer alloc] init];
+    pinch.state=tap.state;
+    pinch.location=[tap locationInView:self];
+    if (tap.numberOfTouches<=1) {
+        pinch.scale=2;
+    } else {
+        pinch.scale=1/(float)tap.numberOfTouches;
+    }
+    [self zoom:(UIPinchGestureRecognizer *)pinch];
+}
+
+- (BOOL)changedOrientation {
+    double oldXStep = self.xStep;
+    [self recalcDrawingValues];
+    return oldXStep!=self.xStep;
+}
+
+- (void)refresh {
+    [self reloadEquations];
+    self.axes=nil;
+    self.grid=nil;
+    self.fastGraphs=nil;
+    self.slowGraphs=nil;
+    [self recalcDrawingValues];
+    [self setNeedsDisplay];
+}
 
 @synthesize equations=_equations;
 
@@ -26,15 +118,7 @@
 
 - (NSArray *)equations {
     if (!_equations) {
-        if (self.updatesFast) {
-            _equations=[[self.brain graphEquations] filter:^BOOL(Equation * equation){
-                return (BOOL)[equation fast];
-            }];
-        } else {
-            _equations=[[self.brain graphEquations] filter:^BOOL(Equation *equation) {
-                return (BOOL)![equation fast];
-            }];
-        }
+        _equations=[self.brain graphEquations];
     }
     return _equations;
 }
@@ -114,25 +198,25 @@
     }
 }
 
+- (void)setUp {
+    _xScale=.5;
+    _yScale=.5;
+    _graphOrigin=CGPointMake(self.bounds.size.width/2, self.bounds.size.height/2);
+    [self recalcDrawingValues];
+    self.backgroundColor=[UIColor whiteColor];
+}
+
 - (id)initWithFrame:(CGRect)frame {
     self=[super initWithFrame:frame];
     if (self) {
-        _xScale=.5;
-        _yScale=.5;
-        _graphOrigin=CGPointMake(self.bounds.size.width/2, self.bounds.size.height/2);
-        [self recalcDrawingValues];
-        self.backgroundColor=[UIColor clearColor];
+        [self setUp];
     }
     return self;
 }
 
 - (id)initWithCoder:(NSCoder *)aDecoder {
     self = [super initWithCoder:aDecoder];
-    _xScale=.5;
-    _yScale=.5;
-    _graphOrigin=CGPointMake(self.bounds.size.width/2, self.bounds.size.height/2);
-    [self recalcDrawingValues];
-    self.backgroundColor=[UIColor clearColor];
+    [self setUp];
     return self;
 }
 
@@ -209,9 +293,8 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     return CGRectMake(minX, minY, width, height);
 }
 
-- (void)drawPolar:(Function)polar inContext:(CGContextRef)context min:(double)minDomain max:(double)maxDomain increment:(double)domainIncrement {
-    UIGraphicsPushContext(context);
-    CGContextBeginPath(context);
+- (UIBezierPath *)polar:(Function)polar min:(double)minDomain max:(double)maxDomain increment:(double)domainIncrement {
+    UIBezierPath *polarPath = [UIBezierPath bezierPath];
     
     if (minDomain==DEFAULT_EQUATION_BOUNDS_VALUE) {
         minDomain=self.thetaMin;
@@ -228,7 +311,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     initialPolarCoordinate.r=previousR;
     initialPolarCoordinate.theta=minDomain;
     Cartesian initialCartesian = [self cartesianCoordinateFromPolarCoordinate:initialPolarCoordinate];
-    CGContextMoveToPoint(context, [self xInBoundsFromGraphX:initialCartesian.x], [self yInBoundsFromGraphY:initialCartesian.y]);
+    [polarPath moveToPoint:CGPointMake([self xInBoundsFromGraphX:initialCartesian.x], [self yInBoundsFromGraphY:initialCartesian.y])];
     CGPoint previousPoint = CGPointMake([self xInBoundsFromGraphX:initialCartesian.x], [self yInBoundsFromGraphY:initialCartesian.y]);
     CGRect myBounds = self.bounds;
     for (double theta=minDomain; theta<=maxDomain+domainIncrement; theta+=domainIncrement) {
@@ -242,36 +325,28 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
         CGRect betweenPoints = rectFromPoints(point, previousPoint);
         BOOL notInBounds = !CGRectIntersectsRect(betweenPoints, myBounds);
         if (badRadius||notInBounds) {
-            CGContextMoveToPoint(context, point.x, point.y);
+            [polarPath moveToPoint:point];
         } else {
-            CGContextAddLineToPoint(context, point.x, point.y);
+            [polarPath addLineToPoint:point];
         }
         previousPoint=point;
         previousR=r;
     }
-    
-    CGContextStrokePath(context);
-    UIGraphicsPopContext();
+    return polarPath;
 }
 
-- (void)drawVerticalAsymptoteAtX:(CGFloat)x inContext:(CGContextRef)context {
-    //UIGraphicsPushContext(context);
-    CGContextSaveGState(context);
-    CGContextStrokePath(context);
-    CGContextBeginPath(context);
+- (UIBezierPath *)verticalAsymptoteAtX:(CGFloat)x {
+    UIBezierPath *asymptote = [UIBezierPath bezierPath];
     CGFloat dashArray[]={4,6};
-    CGContextSetLineDash(context, 3, dashArray, 2);
-    CGContextMoveToPoint(context, x, [self yInBoundsFromGraphY:_yMax]);
-    CGContextAddLineToPoint(context, x, [self yInBoundsFromGraphY:_yMin]);
-    CGContextStrokePath(context);
-    CGContextBeginPath(context);
-    CGContextRestoreGState(context);
-    //UIGraphicsPopContext();
+    [asymptote setLineDash:dashArray count:2 phase:3];
+    [asymptote moveToPoint:CGPointMake(x, [self yInBoundsFromGraphY:_yMax])];
+    [asymptote addLineToPoint:CGPointMake(x, [self yInBoundsFromGraphY:_yMin])];;
+    return asymptote;
 }
 
-- (void)drawFunction:(Function)function inContext:(CGContextRef)context increment:(double)domainIncrement {
-    UIGraphicsPushContext(context);
-    CGContextBeginPath(context);
+- (NSArray *)function:(Function)function increment:(double)domainIncrement {
+    UIBezierPath *functionPath = [UIBezierPath bezierPath];
+    NSMutableArray *paths = [NSMutableArray arrayWithObject:functionPath];
     double minDomain = self.xMin;
     double maxDomain = self.xMax;
     if (domainIncrement==DEFAULT_EQUATION_BOUNDS_VALUE) {
@@ -292,7 +367,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     double previousY = function(minDomain);
     CGRect myBounds = self.bounds;
     CGPoint previousPoint = CGPointZero;
-    CGContextMoveToPoint(context, [self xInBoundsFromGraphX:minDomain], [self yInBoundsFromGraphY:previousY]);
+    [functionPath moveToPoint:CGPointMake([self xInBoundsFromGraphX:minDomain], [self yInBoundsFromGraphY:previousY])];
     for (double x=minDomain; x<=maxDomain+domainIncrement; x+=domainIncrement) {
         double y=function(x);
         BOOL badValue = previousY==NIL_VALUE||y==NIL_VALUE;
@@ -301,32 +376,29 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
         CGRect betweenPoints = rectFromPoints(point, previousPoint);
         BOOL notInBounds = !CGRectIntersectsRect(betweenPoints, myBounds);
         if (badValue||notInBounds) {
-            CGContextMoveToPoint(context, point.x, point.y);
+            [functionPath moveToPoint:point];
         } else {
             if (tooFarToDraw) {
                 if (y>0) {//jumped from bottom to top
-                    CGContextAddLineToPoint(context, point.x, [self yInBoundsFromGraphY:_yMin]);
-                    [self drawVerticalAsymptoteAtX:(CGFloat)point.x inContext:context];
-                    CGContextMoveToPoint(context, point.x, [self yInBoundsFromGraphY:_yMax]);
+                    [functionPath addLineToPoint:CGPointMake(point.x, [self yInBoundsFromGraphY:_yMin])];
+                    [functionPath moveToPoint:CGPointMake(point.x, [self yInBoundsFromGraphY:_yMax])];
                 } else {//jumped from top to bottom
-                    CGContextAddLineToPoint(context, point.x, [self yInBoundsFromGraphY:_yMax]);
-                    [self drawVerticalAsymptoteAtX:(CGFloat)point.x inContext:context];
-                    CGContextMoveToPoint(context, point.x, [self yInBoundsFromGraphY:_yMin]);
+                    [functionPath addLineToPoint:CGPointMake(point.x, [self yInBoundsFromGraphY:_yMax])];
+                    [functionPath moveToPoint:CGPointMake(point.x, [self yInBoundsFromGraphY:_yMin])];
                 }
+                UIBezierPath *asymptote = [self verticalAsymptoteAtX:point.x];
+                [paths addObject:asymptote];
             }
-            CGContextAddLineToPoint(context, point.x, point.y);
+            [functionPath addLineToPoint:point];
         }
         previousY=y;
         previousPoint=point;
     }
-    
-    CGContextStrokePath(context);
-    UIGraphicsPopContext();
+    return [paths copy];
 }
 
-- (void)drawParametricX:(Function)xFunction Y:(Function)yFunction inContext:(CGContextRef)context min:(double)minDomain max:(double)maxDomain increment:(double)domainIncrement {
-    UIGraphicsPushContext(context);
-    CGContextBeginPath(context);
+- (UIBezierPath *)parametricX:(Function)xFunction Y:(Function)yFunction min:(double)minDomain max:(double)maxDomain increment:(double)domainIncrement {
+    UIBezierPath *parametric = [UIBezierPath bezierPath];
     
     if (minDomain==DEFAULT_EQUATION_BOUNDS_VALUE) {
         minDomain=self.tMin;
@@ -340,7 +412,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     double previousX = xFunction(minDomain);
     double previousY = yFunction(minDomain);
     CGRect myBounds = self.bounds;
-    CGContextMoveToPoint(context, [self xInBoundsFromGraphX:previousX], [self yInBoundsFromGraphY:previousY]);
+    [parametric moveToPoint:CGPointMake([self xInBoundsFromGraphX:previousX], [self yInBoundsFromGraphY:previousY])];
     CGPoint previousPoint = CGPointZero;
     for (double t=minDomain; t<=maxDomain+domainIncrement; t+=domainIncrement) {
         double x=xFunction(t);
@@ -350,17 +422,15 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
         CGRect betweenPoints = rectFromPoints(point, previousPoint);
         BOOL notInBounds = !CGRectIntersectsRect(betweenPoints, myBounds);
         if (badPoint||notInBounds) {
-            CGContextMoveToPoint(context, point.x, point.y);
+            [parametric moveToPoint:point];
         } else {
-            CGContextAddLineToPoint(context, point.x, point.y);
+            [parametric addLineToPoint:point];
         }
         previousX=x;
         previousY=y;
         previousPoint=point;
     }
-    
-    CGContextStrokePath(context);
-    UIGraphicsPopContext();
+    return parametric;
 }
 
 - (BOOL)xValuesForY:(double)y function:(ImplicitFunction)function {
@@ -383,9 +453,9 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     return NO;
 }
 
-- (void)drawImplicit:(ImplicitFunction)function relationship:(Relationship)relationship inContext:(CGContextRef)context {
-    UIGraphicsPushContext(context);
-    CGContextBeginPath(context);
+- (UIBezierPath *)implicit:(ImplicitFunction)function relationship:(Relationship)relationship
+{
+    UIBezierPath *implicit = [UIBezierPath bezierPath];
     double xStep = _xStep;
     double pixel = 1/self.contentScaleFactor;
     double multiplier=1;
@@ -399,7 +469,8 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
         if (isEqualTo) {
             rectSize*=4;
         }
-        CGContextAddRect(context, CGRectMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y], rectSize, rectSize));
+        UIBezierPath *rectangle = [UIBezierPath bezierPathWithRect:CGRectMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y], rectSize, rectSize)];
+        [implicit appendPath:rectangle];
     };
     double error = xStep*10;
     for (double y=_yMin-xStep; y<=_yMax; y+=xStep) {
@@ -436,8 +507,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
             }
         }
     }
-    CGContextStrokePath(context);
-    UIGraphicsPopContext();
+    return implicit;
 }
 
 - (int)precision {//as high as possible to maintain accuracy
@@ -447,12 +517,12 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     return 6;
 }
 
-- (void)drawImplicitExact:(RootImplicit)implicit inContext:(CGContextRef)context {
-    UIGraphicsPushContext(context);
-    CGContextBeginPath(context);
+- (UIBezierPath *)implicitExact:(RootImplicit)implicit {
+    UIBezierPath *implicitPath = [UIBezierPath bezierPath];
     double pixel = 1/self.contentScaleFactor;
     void(^drawPixel)(double x, double y) = ^(double x, double y) {
-        CGContextAddRect(context, CGRectMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y], pixel, pixel));
+        UIBezierPath *pixelPath = [UIBezierPath bezierPathWithRect:CGRectMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y], pixel, pixel)];
+        [implicitPath appendPath:pixelPath];
     };
     double xMax = self.xMax;
     double xStep = self.xStep;
@@ -469,8 +539,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
             }
         }
     }
-    CGContextStrokePath(context);
-    UIGraphicsPopContext();
+    return implicitPath;
 }
 
 /*
@@ -494,36 +563,314 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
  if (y!=NIL_VALUE) {drawPixel(x,y);}
  }*/
 
-- (void)drawEquation:(Equation *)equation inContext:(CGContextRef)context
+- (NSDictionary *)fastGraphs {
+    if (!_fastGraphs) {
+        NSMutableDictionary *mutableGraphs = [NSMutableDictionary dictionaryWithCapacity:self.equations.count];
+        for (Equation *equation in [self equations]) {
+            if ([equation fast]) {
+                NSArray *pathsForEquation = [self pathsForEquation:equation];
+                [mutableGraphs setObject:pathsForEquation forKey:equation];
+            }
+        }
+        _fastGraphs=[mutableGraphs copy];
+    }
+    return _fastGraphs;
+}
+
+- (NSDictionary *)slowGraphs {
+    if (!_slowGraphs) {
+        NSMutableDictionary *mutableGraphs = [NSMutableDictionary dictionaryWithCapacity:self.equations.count];
+        for (Equation *equation in [self equations]) {
+            if (![equation fast]) {
+                NSArray *pathsForEquation = [self pathsForEquation:equation];
+                [mutableGraphs setObject:pathsForEquation forKey:equation];
+            }
+        }
+        _slowGraphs=[mutableGraphs copy];
+    }
+    return _slowGraphs;
+}
+
+- (NSArray *)pathsForEquation:(Equation *)equation//equation can have multiple paths (asymptote etc)
 {
-    [equation.color setStroke];
+    UIBezierPath *path;
+    NSMutableArray *paths = [NSMutableArray array];
     if (equation.type==EquationTypeFunction) {
-        [self drawFunction:(Function)equation.function inContext:context increment:equation.domainIncrement];
+        paths=[[self function:equation.function increment:equation.domainIncrement] mutableCopy];
     } else if (equation.type==EquationTypeParametric) {
-        [self drawParametricX:equation.function Y:equation.functionY inContext:context min:equation.minDomain max:equation.maxDomain increment:equation.domainIncrement];
+        path=[self parametricX:equation.function Y:equation.functionY min:equation.minDomain max:equation.maxDomain increment:equation.domainIncrement];
     } else if (equation.type==EquationTypePolar) {
-        [self drawPolar:equation.function inContext:context min:equation.minDomain max:equation.maxDomain increment:equation.domainIncrement];
+        path=[self polar:equation.function min:equation.minDomain max:equation.maxDomain increment:equation.domainIncrement];
     } else if (equation.type==EquationTypeImplicit) {
         if ([equation.functionString relationship]==isEqualTo) {
-            [self drawImplicitExact:equation.implicitValues inContext:context];
+            path=[self implicitExact:equation.implicitValues];
         } else {
-            [self drawImplicit:equation.implicitFunction relationship:[equation.functionString relationship] inContext:context];
+            path=[self implicit:equation.implicitFunction relationship:[equation.functionString relationship]];
         }
     }
+    if (path) {
+        [paths addObject:path];
+    }
+    return [paths copy];
 }
 
 // Only override drawRect: if you perform custom drawing.
 // An empty implementation adversely affects performance during animation.
 - (void)drawRect:(CGRect)rect
 {
-    CGContextRef context = UIGraphicsGetCurrentContext();
-    CGContextSetLineWidth(context, 1/self.contentScaleFactor);
+    [[UIColor colorWithWhite:.8 alpha:1] setStroke];
+    [self.grid stroke];
     [[UIColor blackColor] setStroke];
+    [self.axes stroke];
     
-    for (Equation *equation in self.equations) {
-        [self drawEquation:equation inContext:context];
+    for (Equation *equation in self.fastGraphs) {
+        NSArray *paths = [self.fastGraphs objectForKey:equation];
+        [equation.color setStroke];
+        for (UIBezierPath *path in paths) {
+            [path stroke];
+        }
+    }
+    for (Equation *equation in self.slowGraphs) {
+        NSArray *paths = [self.slowGraphs objectForKey:equation];
+        [equation.color setStroke];
+        for (UIBezierPath*path in paths) {
+            [path stroke];
+        }
     }
 }
 
+
+#pragma mark - Axes
+
+- (UIBezierPath *)axes {
+    if (!_axes) {
+        _axes=[UIBezierPath bezierPath];
+        [_axes setLineWidth:1/self.contentScaleFactor];
+        UIFont *font = [UIFont systemFontOfSize:10];
+        double tickPixels = 4;
+        double xPrecision = [self xPrecision];
+        double yPrecision = [self yPrecision];
+        NSNumberFormatter *xrounder = [[NSNumberFormatter alloc] init];
+        xrounder.maximumFractionDigits=xPrecision;
+        NSNumberFormatter *yrounder = [[NSNumberFormatter alloc] init];
+        yrounder.maximumFractionDigits=yPrecision;
+        
+        double xMin = [self xInBoundsFromGraphX:_xMin];
+        double xMax = [self xInBoundsFromGraphX:_xMax];
+        double yMin = [self yInBoundsFromGraphY:_yMin];
+        double yMax = [self yInBoundsFromGraphY:_yMax];
+        
+        [_axes moveToPoint:CGPointMake(xMin, [self yInBoundsFromGraphY:0])];
+        [_axes addLineToPoint:CGPointMake(xMax, [self yInBoundsFromGraphY:0])];
+        [_axes moveToPoint:CGPointMake([self xInBoundsFromGraphX:0], yMin)];
+        [_axes addLineToPoint:CGPointMake([self xInBoundsFromGraphX:0], yMax)];
+        //want xincrement and yincrement to be like .00001, .0005, 5, 1000, or 50000
+        
+        double xinbounds = [self xInBoundsFromGraphX:0];
+        for (NSNumber *number in [self yTicks]) {//along y axis
+            double y=[number doubleValue];
+            double yinbounds = [self yInBoundsFromGraphY:y];
+            [_axes moveToPoint:CGPointMake(xinbounds-tickPixels, yinbounds)];
+            [_axes addLineToPoint:CGPointMake(xinbounds+tickPixels, yinbounds)];
+            NSString *tickTitle = [yrounder stringFromNumber:number];
+            CGSize sizeOfText = [tickTitle sizeWithFont:font];
+            CGPoint pointForTickTitle = CGPointMake(xinbounds-tickPixels-sizeOfText.width, yinbounds-sizeOfText.height/2);
+            double maximumX = self.bounds.size.width-sizeOfText.width;
+            if (pointForTickTitle.x<0) {
+                pointForTickTitle.x=0;
+            } else if (pointForTickTitle.x>maximumX) {
+                pointForTickTitle.x=maximumX;
+            }
+            [[yrounder stringFromNumber:number] drawAtPoint:pointForTickTitle withFont:font];
+        }
+        
+        double yinbounds = [self yInBoundsFromGraphY:0];
+        for (NSNumber *number in [self xTicks]) {
+            double x = [number doubleValue];
+            double xinbounds = [self xInBoundsFromGraphX:x];
+            [_axes moveToPoint:CGPointMake(xinbounds, yinbounds-tickPixels)];
+            [_axes addLineToPoint:CGPointMake(xinbounds, yinbounds+tickPixels)];
+            NSString *tickTitle = [xrounder stringFromNumber:number];
+            CGSize sizeOfText = [tickTitle sizeWithFont:font];
+            CGPoint pointForTickTitle = CGPointMake(xinbounds-sizeOfText.width/2, yinbounds+tickPixels);
+            double maximumY = self.bounds.size.height-sizeOfText.height;
+            if (pointForTickTitle.y<0) {
+                pointForTickTitle.y=0;
+            } else if (pointForTickTitle.y>maximumY) {
+                pointForTickTitle.y=maximumY;
+            }
+            [tickTitle drawAtPoint:pointForTickTitle withFont:font];
+        }
+    }
+    return _axes;
+}
+
+- (double)yTickScale {
+    double height = _yMax-_yMin;
+    double heightInWhich1TickMarkShouldBe=height/6;
+    double yincrement=0;
+    if (heightInWhich1TickMarkShouldBe<1) {
+        for (int exponent=0; pow(10, exponent)>heightInWhich1TickMarkShouldBe; exponent--) {
+            yincrement = pow(10, exponent);
+            double dividedByTwo = yincrement/2;
+            double dividedByFive = yincrement/5;
+            if (dividedByTwo>heightInWhich1TickMarkShouldBe) {
+                yincrement=dividedByTwo;
+            }
+            if (dividedByFive>heightInWhich1TickMarkShouldBe) {
+                yincrement=dividedByFive;
+            }
+        }
+    } else {
+        for (int exponent=0; pow(10, exponent)<heightInWhich1TickMarkShouldBe; exponent++) {
+            yincrement = pow(10, exponent);
+            double timesTwo = yincrement*2;
+            double timesFive = yincrement*5;
+            if (timesTwo<heightInWhich1TickMarkShouldBe) {
+                yincrement=timesTwo;
+            }
+            if (timesFive<heightInWhich1TickMarkShouldBe) {
+                yincrement=timesFive;
+            }
+        }
+    }
+    return yincrement;
+}
+
+- (double)xTickScale {
+    double width = _xMax-_xMin;
+    double widthInWhich1TickMarkShouldBe=width/6;
+    double xincrement=0;
+    if (widthInWhich1TickMarkShouldBe<1) {
+        for (int exponent=0; pow(10, exponent)>widthInWhich1TickMarkShouldBe; exponent--) {
+            xincrement = pow(10, exponent);
+            double dividedByTwo = xincrement/2;
+            double dividedByFive = xincrement/5;
+            if (dividedByTwo>widthInWhich1TickMarkShouldBe) {
+                xincrement=dividedByTwo;
+            }
+            if (dividedByFive>widthInWhich1TickMarkShouldBe) {
+                xincrement=dividedByFive;
+            }
+        }
+    } else {
+        for (int exponent=0; pow(10, exponent)<widthInWhich1TickMarkShouldBe; exponent++) {
+            xincrement = pow(10, exponent);
+            double timesTwo = xincrement*2;
+            double timesFive = xincrement*5;
+            if (timesTwo<widthInWhich1TickMarkShouldBe) {
+                xincrement=timesTwo;
+            }
+            if (timesFive<widthInWhich1TickMarkShouldBe) {
+                xincrement=timesFive;
+            }
+        }
+    }
+    return xincrement;
+}
+
+- (int)xPrecision {
+    double width = _xMax-_xMin;
+    double widthInWhich1TickMarkShouldBe=width/6;
+    double precision = 0;
+    if (widthInWhich1TickMarkShouldBe<1) {
+        for (int exponent=0; pow(10, exponent)>widthInWhich1TickMarkShouldBe; exponent--) {
+            precision=-1*exponent+1;
+        }
+    } else {
+        for (int exponent=0; pow(10, exponent)<widthInWhich1TickMarkShouldBe; exponent++) {
+            precision=exponent+1;
+        }
+    }
+    return precision;
+}
+
+- (double)yPrecision {
+    double height = _yMax-_yMin;
+    double heightInWhich1TickMarkShouldBe=height/6;
+    double precision = 0;
+    if (heightInWhich1TickMarkShouldBe<1) {
+        for (int exponent=0; pow(10, exponent)>heightInWhich1TickMarkShouldBe; exponent--) {
+            precision=-1*exponent+1;
+        }
+    } else {
+        for (int exponent=0; pow(10, exponent)<heightInWhich1TickMarkShouldBe; exponent++) {
+            precision=exponent+1;
+        }
+    }
+    return precision;
+}
+
+- (NSArray *)yTicks {
+    double yincrement = [self yTickScale];
+    NSMutableArray *yTicks = [NSMutableArray array];
+    for (double n=yincrement; n<=_yMax; n+=yincrement) {
+        if (n>=_yMin) {
+            [yTicks addObject:[NSNumber numberWithDouble:n]];
+        }
+    }
+    for (double n=-1*yincrement; n>=_yMin; n-=yincrement) {
+        if (n<=_yMax) {
+            [yTicks addObject:[NSNumber numberWithDouble:n]];
+        }
+    }
+    return [yTicks copy];
+}
+
+- (NSArray *)xTicks {
+    double xincrement = [self xTickScale];
+    NSMutableArray *xTicks = [NSMutableArray array];
+    for (double n=xincrement; n<=_xMax; n+=xincrement) {
+        if (n>=_xMin) {
+            [xTicks addObject:[NSNumber numberWithDouble:n]];
+        }
+    }
+    for (double n=-1*xincrement; n>=_xMin; n-=xincrement) {
+        if (n<=_xMax) {
+            [xTicks addObject:[NSNumber numberWithDouble:n]];
+        }
+    }
+    return [xTicks copy];
+}
+
+- (UIBezierPath *)grid {
+    if (!_grid) {
+        _grid = [UIBezierPath bezierPath];
+        [_grid setLineWidth:1/self.contentScaleFactor];
+        
+        double xMin = [self xInBoundsFromGraphX:_xMin];
+        double xMax = [self xInBoundsFromGraphX:_xMax];
+        double yMin = [self yInBoundsFromGraphY:_yMin];
+        double yMax = [self yInBoundsFromGraphY:_yMax];
+        
+        for (NSNumber *xTick in [self xTicks]) {
+            double x = [xTick doubleValue];
+            double xInBounds = [self xInBoundsFromGraphX:x];
+            [_grid moveToPoint:CGPointMake(xInBounds, yMin)];
+            [_grid addLineToPoint:CGPointMake(xInBounds, yMax)];
+        }
+        
+        for (NSNumber *yTick in [self yTicks]) {
+            double y = [yTick doubleValue];
+            double yInBounds = [self yInBoundsFromGraphY:y];
+            [_grid moveToPoint:CGPointMake(xMin, yInBounds)];
+            [_grid addLineToPoint:CGPointMake(xMax, yInBounds)];
+        }
+    }
+    return _grid;
+}
+
+@end
+
+
+@implementation MockPinchGestureRecognizer
+
+@synthesize state;
+@synthesize location;
+- (CGPoint)locationInView:(UIView *)view {return self.location;}
+@synthesize scale;
+- (CGPoint)translationInView:(UIView *)view {return self.translation;}
+@synthesize translation;
+- (void)setTranslation:(CGPoint)translation inView:(UIView *)view {}
 
 @end

@@ -9,10 +9,14 @@
 #import "NSNumberFormatter+DecimalNumber.h"
 #import "NSString+ConvenienceString.h"
 #import "Setting.h"
+#import "NSDecimalNumber+AdvancedMath.h"
 
 @implementation NSNumberFormatter (DecimalNumber)
 
 + (NSString *)stringFromDecimal:(NSDecimalNumber *)number {
+    if ([number isEqualTo:[NSDecimalNumber infinity]]) {
+        return @"∞";
+    }
     NSString *descriptionUnrounded = [number descriptionWithLocale:[NSLocale systemLocale]];
     NSString *descriptionRounded = [descriptionUnrounded roundDecimalPlaces:(int)[self decimalNumberFormatter].maximumFractionDigits];
     if (number.imaginary) {

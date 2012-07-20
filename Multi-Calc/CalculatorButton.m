@@ -49,7 +49,7 @@
 }
 
 - (id)initWithCoder:(NSCoder *)aDecoder {
-    if ([super initWithCoder:aDecoder]) {
+    if (self=[super initWithCoder:aDecoder]) {
         [self setupTapping];
     }
     return self;
@@ -110,13 +110,18 @@
 {
     CGContextRef context = UIGraphicsGetCurrentContext();
     CGContextBeginPath(context);
+    
+    int min = 10;
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
+        min=20;
+    }
     // Drawing code
     BOOL(^large)(double) = ^(double number) {
         int difference = number-0;
         if (difference<0) {
             difference*=-1;
         }
-        return (BOOL)(difference>10);
+        return (BOOL)(difference>min);
     };
     BOOL(^inRoundedRect)(double,double) = ^(double x, double y) {
         BOOL farFromTopLeft = large(x*y);

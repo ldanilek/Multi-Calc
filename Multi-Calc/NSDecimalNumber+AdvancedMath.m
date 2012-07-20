@@ -14,6 +14,10 @@
 
 @implementation NSDecimalNumber (AdvancedMath)
 
++ (NSDecimalNumber *)infinity {
+    return [NSDecimalNumber decimalNumberWithString:@"4212342.9696"];
+}
+
 - (NSDecimalNumber *)sine {
     //taylor series?
     return [NSDecimalNumber number:sin([self doubleValue])];
@@ -158,6 +162,7 @@
 
 - (NSDecimalNumber *)naturalLog {
     //g-1+n/e^g=x
+    NSDecimalNumber *e = [NSDecimalNumber e];
     NSDecimalNumber *lowerGuess = [NSDecimalNumber zero];
     while (pow(M_E, [lowerGuess doubleValue])<[self doubleValue]) {
         lowerGuess=[lowerGuess decimalNumberByAdding:[NSDecimalNumber one]];
@@ -166,7 +171,7 @@
     for (int n=0; n<=50; n++) {
         NSDecimalNumber *previousGuess = [guess copyDecimal];
         guess=[previousGuess decimalNumberBySubtracting:[NSDecimalNumber one]];
-        NSDecimalNumber *eToPower = [[NSDecimalNumber e] toPower:previousGuess];
+        NSDecimalNumber *eToPower = [e toPower:previousGuess];
         guess=[guess decimalNumberByAdding:[self decimalNumberByDividingBy:eToPower]];
     }
     NSLog(@"ln(%@)=%@", [self display], [guess display]);
@@ -211,14 +216,21 @@
         [factors addObject:[NSDecimalNumber number:-1]];
         positiveSelf=[[NSDecimalNumber zero] decimalNumberBySubtracting:positiveSelf];
     }
-    NSDecimalNumber *possibleFactor = [NSDecimalNumber number:2];
-    NSDecimalNumber *increment = [NSDecimalNumber one];
-    while ([possibleFactor doubleValue]<([positiveSelf doubleValue]/2+4)) {
-        NSDecimalNumber *dividedBy = [positiveSelf decimalNumberByDividingBy:possibleFactor];
+    positiveSelf.imaginary=NO;
+    unsigned long long possibleFactor = 2;
+    NSDecimalNumber *mySqrt = [positiveSelf squareRoot];
+    double maxFactor = [mySqrt doubleValue];
+    while (possibleFactor<maxFactor) {
+        NSDecimalNumber *factorNumber = [NSDecimalNumber decimalNumberWithMantissa:possibleFactor exponent:0 isNegative:NO];
+        NSDecimalNumber *dividedBy = [positiveSelf decimalNumberByDividingBy:factorNumber];
         if ([dividedBy intValue]==[dividedBy doubleValue]) {
-            [factors addObject:[possibleFactor copyDecimal]];
+            [factors addObject:factorNumber];
+            [factors addObject:dividedBy];
         }
-        possibleFactor=[possibleFactor decimalNumberByAdding:increment];
+        possibleFactor++;
+    }
+    if ([mySqrt doubleValue]==[mySqrt intValue]) {
+        [factors addObject:mySqrt];
     }
     [factors addObject:[self copyDecimal]];
     if (self.imaginary) [factors addObject:[self.class i]];// to factor out i
@@ -259,7 +271,7 @@
 - (NSDecimalNumber *)squareRoot {
     NSDecimalNumber *half = [NSDecimalNumber decimalNumberWithMantissa:5 exponent:-1 isNegative:NO];
     NSDecimalNumber *guess = [[[self positive] decimalNumberByAdding:[NSDecimalNumber one]] decimalNumberByMultiplyingBy:half];
-    NSDecimalNumber *squareRoot = [guess copyDecimal];
+    NSDecimalNumber *squareRoot;
     NSDecimalNumber *positiveRegularSelf = [self positive];
     if (self.imaginary) {
         [NSException raise:@"Imaginary root" format:@"Hi"];
@@ -290,14 +302,22 @@
     }
     return [self copyDecimal];
 }
-#warning DOESN't work with NEGATIVES WELL
+
 - (NSDecimalNumber *)integerRoot:(NSDecimalNumber *)integerRoot {
     //x=g-g/m+n/(mg^(m-1))
+    BOOL negativeRoot = [integerRoot longLongValue]<0;
+    if (negativeRoot) {
+        integerRoot = (NSDecimalNumber *)[integerRoot negative];
+    }
+    long long mMinus1 = [integerRoot longLongValue]-1;
     NSDecimalNumber *guess = [[self decimalNumberByAdding:[NSDecimalNumber one]] decimalNumberByMultiplyingBy:[NSDecimalNumber decimalNumberWithMantissa:5 exponent:-1 isNegative:NO]];
     for (int n=0; n<=10; n++) {
-        NSDecimalNumber *previousGuess = [guess copyDecimal];
+        NSDecimalNumber *previousGuess = guess;
         guess = [previousGuess decimalNumberBySubtracting:[previousGuess decimalNumberByDividingBy:integerRoot]];
-        guess = [guess decimalNumberByAdding:[self decimalNumberByDividingBy:[integerRoot decimalNumberByMultiplyingBy:[previousGuess toIntegerPower:[integerRoot longLongValue]-1]]]];
+        guess = [guess decimalNumberByAdding:[self decimalNumberByDividingBy:[integerRoot decimalNumberByMultiplyingBy:[previousGuess toIntegerPower:mMinus1]]]];
+    }
+    if (negativeRoot) {
+        guess=[[NSDecimalNumber one] decimalNumberByDividingBy:guess];
     }
     return guess;
 }
@@ -328,13 +348,17 @@
 
 - (NSDecimalNumber *)multiplyDecimal:(NSDecimalNumber *)decimalNumber {
     NSDecimalNumber *multiply = [self multiplyDecimal:decimalNumber];
-    multiply.imaginary=(self.imaginary||decimalNumber.imaginary)&&!(self.imaginary&&decimalNumber.imaginary);//one imaginary not both
+    if ((self.imaginary||decimalNumber.imaginary)&&!(self.imaginary&&decimalNumber.imaginary)) {
+        multiply.imaginary=YES;
+    }
     return multiply;
 }
 
 - (NSDecimalNumber *)divideDecimal:(NSDecimalNumber *)decimalNumber { 
     NSDecimalNumber *divide = [self divideDecimal:decimalNumber];
-    divide.imaginary=(self.imaginary||decimalNumber.imaginary)&&!(self.imaginary&&decimalNumber.imaginary);
+    if ((self.imaginary||decimalNumber.imaginary)&&!(self.imaginary&&decimalNumber.imaginary)) {
+        divide.imaginary=YES;
+    }
     return divide;
 }
 

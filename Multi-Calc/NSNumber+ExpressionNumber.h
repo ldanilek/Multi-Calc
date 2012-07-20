@@ -42,6 +42,7 @@ typedef double(^RootOneVariable)(double guess, int precision);
 - (BOOL)isConstantWithXConstant:(BOOL)xConstant;
 
 - (id <MathExpressionProtocol>)multiplyBy:(id <MathExpressionProtocol>)other;
+- (RootOneVariable)solveWhenEqualTo:(id <MathExpressionProtocol>)other;
 
 @end
 

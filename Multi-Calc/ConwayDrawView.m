@@ -46,7 +46,7 @@
 {
     self = [super initWithFrame:frame];
     if (self) {
-        self.framesPerSecond=framesPerSecond;
+        self.framesPerSecond=framesPerSecond;//100
         self.width=width;
         self.height=height;
         self.unitWidth=frame.size.width/(double)width;
@@ -69,20 +69,6 @@
 
 @synthesize liveColor=_liveColor;
 
-- (void)elipseX:(double)x y:(double)y alive:(BOOL)currentlyAlive atContext:(CGContextRef)context {
-    if (currentlyAlive) {
-        UIGraphicsPushContext(context);
-        CGContextBeginPath(context);
-        [_liveColor setStroke];
-        
-        CGRect frameRect = CGRectMake(x*_unitWidth, y*_unitHeight, _unitWidth, _unitHeight);
-        CGContextAddRect(context, frameRect);
-        
-        CGContextStrokePath(context);
-        UIGraphicsPopContext();
-    }
-}
-
 @synthesize framesPerSecond=_framesPerSecond;
 
 - (void)stop {
@@ -94,22 +80,39 @@
 }
 
 - (void)go {
-    self.lifeTimer = [NSTimer scheduledTimerWithTimeInterval:1/_framesPerSecond target:self selector:@selector(life:) userInfo:nil repeats:YES];
+    self.lifeTimer = [NSTimer scheduledTimerWithTimeInterval:1/self.framesPerSecond target:self selector:@selector(life:) userInfo:nil repeats:YES];
+}
+
+- (UIBezierPath *)path {
+    if (!_path) {
+        _path=[UIBezierPath bezierPath];
+        _path.lineWidth=2;
+    }
+    return _path;
 }
 
 // Only override drawRect: if you perform custom drawing.
 // An empty implementation adversely affects performance during animation.
 - (void)drawRect:(CGRect)rect
 {
-    CGContextRef context = UIGraphicsGetCurrentContext();
-    CGContextSetLineWidth(context, 2);
+    double width = self.unitWidth;
+    double height = self.unitHeight;
+    [self.liveColor setStroke];
     for (unsigned int x=0; x<_width; x++) {
         for (unsigned int y=0; y<_height; y++) {
-            [self elipseX:x y:y alive:[self.brain displayAliveX:x Y:y] atContext:context];
+            if ([self.brain displayAliveX:x Y:y]) {
+                [self.path moveToPoint:CGPointMake(x*width, y*height)];
+                [self.path addLineToPoint:CGPointMake(x*width+width, y*height)];
+                [self.path addLineToPoint:CGPointMake(x*width+width, y*height+height)];
+                [self.path addLineToPoint:CGPointMake(x*width, y*height+height)];
+                [self.path closePath];
+            }
         }
     }
-    [self.brain update];
-    // Drawing code
+    [self.path stroke];
+    [self.path removeAllPoints];
+    
+    [self.brain update];//need to do it right after draw
 }
 
 

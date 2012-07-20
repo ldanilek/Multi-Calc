@@ -33,7 +33,7 @@
         equationForGraph.maxDomain=self.time2;
     }
     equationForGraph.domainIncrement=.01;
-    equationForGraph.color.uiColor=[UIColor redColor];
+    equationForGraph.color=[UIColor redColor];
     return equationForGraph;
 }
 
@@ -49,7 +49,7 @@
         equationForDesired=[[Equation alloc] initWithFunction:[NSString stringForDouble:self.desiredHeight] variable:@"x"];
         equationForDesired.domainIncrement=5;//3 pixels per graphed point
     }
-    equationForDesired.color.uiColor=[UIColor colorWithRed:0 green:0 blue:1 alpha:.7];
+    equationForDesired.color=[UIColor colorWithRed:0 green:0 blue:1 alpha:.7];
     if (equationForDesired) {
         return [NSArray arrayWithObjects:equationForDesired, [self equationGraph], nil];
     } else {
@@ -69,6 +69,9 @@
     self.initialX = [[self.inputs objectAtIndex:5] analyzePoint].x.value;
     self.initialY = [[self.inputs objectAtIndex:5] analyzePoint].y.value;
     self.gravity = [[self.inputs objectAtIndex:6] analyzeExpression].value;
+    
+    self.distance1=[NumberCoordinate blankCoordinate];
+    self.distance2=[NumberCoordinate blankCoordinate];
    
     if ((velocity==NIL_VALUE)||(angle==NIL_VALUE)||(desiredDistance==NIL_VALUE)||(desiredHeight==NIL_VALUE)||(gravity==NIL_VALUE)||(initialX==NIL_VALUE)||(initialY==NIL_VALUE)) {
         self.outputs=[NSArray arrayWithObjects:@"Bad", @"Input", @"Try", @"Again", @"", @"", @"", nil];
@@ -117,8 +120,22 @@
         distance2.x.value=velocityX*time2 + initialX;
         distance1.x.value = [ProgramBrain round:distance1.x.value toDecimals:6];
         distance2.x.value = [ProgramBrain round:distance2.x.value toDecimals:6];
+        BOOL(^insignificant)(double value) = ^(double value) {
+            BOOL insignificantNumber= value<.00001;
+            insignificantNumber=insignificantNumber||value>-.00001;
+            return insignificantNumber;
+        };
+        if (insignificant(distance1.x.value)) {
+            distance1.x=[NumberValue number:[NSDecimalNumber zero]];
+        } if (insignificant(distance2.x.value)) {
+            distance2.x=[NumberValue number:[NSDecimalNumber zero]];
+        }
         distance1.y.value=desiredHeight;
-        distance1.y.value=desiredHeight;
+        distance2.y.value=desiredHeight;
+        distance1.y.error=nil;
+        distance1.x.error=nil;
+        distance2.y.error=nil;
+        distance2.x.error=nil;
     }
     double (^average)(double, double) = ^(double first, double second) {
         return (first+second)/2;

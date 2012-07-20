@@ -117,11 +117,11 @@
 {
     CGRect final = self.formulaDisplay.frame;
     final.origin.x = 10;
-    double screenHeight = [[UIScreen mainScreen] bounds].size.height;
+    //double screenHeight = [[UIScreen mainScreen] bounds].size.height;
     double screenWidth = [[UIScreen mainScreen] bounds].size.width;
     if (!portrait) {
         screenWidth = [[UIScreen mainScreen] bounds].size.height;
-        screenHeight = [[UIScreen mainScreen] bounds].size.width;
+        //screenHeight = [[UIScreen mainScreen] bounds].size.width;
     }
     final.size.width=screenWidth-20;
     CGRect scrollViewFrame = [self scrollViewFrameIPad:iPad keyboardUp:keyboard portrait:portrait];

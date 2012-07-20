@@ -317,12 +317,18 @@
         self.typeControl.selectedSegmentIndex=[self indexOfType:self.changedEquation.type];
         self.parametricInputControl.hidden=self.changedEquation.type!=EquationTypeParametric;
         self.implicitInputControl.hidden=self.changedEquation.type!=EquationTypeImplicit;
-        self.equationTextView.textColor=self.changedEquation.color.uiColor;
+        self.equationTextView.textColor=self.changedEquation.color;
         self.cursorIndex=self.equationTextView.text.length;
         [self blink];
     }
     self.hasAppeared=YES;
     [super viewWillAppear:animated];
+    [self.buttonScrollView scrollRectToVisible:CGRectMake(self.buttonScrollView.bounds.size.width, 0, self.buttonScrollView.bounds.size.width, self.buttonScrollView.bounds.size.height) animated:NO];
+}
+
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+    [self.buttonScrollView scrollRectToVisible:CGRectMake(0, 0, self.buttonScrollView.bounds.size.width, self.buttonScrollView.bounds.size.height) animated:YES];
 }
 
 - (void)viewDidLoad

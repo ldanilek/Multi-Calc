@@ -58,6 +58,7 @@
         [self.brain simplifyExpressionAtIndex:expressionIndex];
         [[self.view.subviews objectOfClass:[UIActivityIndicatorView class]] removeFromSuperview];
         [self expressionsChanged];
+        [self performSelector:@selector(expressionsChanged) withObject:nil afterDelay:1.2];
     } else {
         [self performSelector:@selector(tryToSimplify:) withObject:expressionNumber afterDelay:.1];
     }
@@ -115,10 +116,11 @@
         }
         [self tryToDifferentiate:[NSNumber numberWithInt:expressionIndex]];
     }
-    if (expressionIndex!=actionSheet.cancelButtonIndex) {
+    if (buttonIndex!=actionSheet.cancelButtonIndex) {
         [self expressionsChanged];
     }
     [self.expressions deselectRowAtIndexPath:[self.expressions indexPathForSelectedRow] animated:YES];
+    [self.answersTable deselectRowAtIndexPath:[self.answersTable indexPathForSelectedRow] animated:YES];
 }
 
 #pragma mark - Typing
@@ -148,8 +150,7 @@
 }
 
 - (void)scrollViewDidEndDecelerating:(UIScrollView *)scrollView {
-    unsigned int buttonScroll = floor(scrollView.contentOffset.x/self.buttonScrollView.bounds.size.width);
-    self.pageControl.currentPage=buttonScroll;
+    
 }
 
 #pragma mark - Cursor
@@ -373,6 +374,17 @@
             self.expressionsScrollingToLastRow=YES;
         }
         self.answersScrollingToLastRow=NO;
+    } else if ([scrollView isEqual:self.buttonScrollView]) {//otherwise would activate for tables
+        int(^round)(double value) = ^(double value) {
+            int rounded = value;
+            double difference = value-rounded;
+            if (difference>=.5) {
+                rounded++;
+            }
+            return rounded;
+        };
+        unsigned int buttonScroll = round(scrollView.contentOffset.x/self.buttonScrollView.bounds.size.width);
+        self.pageControl.currentPage=buttonScroll;
     }
 }
 
@@ -401,14 +413,15 @@
 - (void)presentExpressionOptions {
     UIActionSheet *actionSheet;
     NSIndexPath *indexOfExpressionSelected = [self.expressions indexPathForSelectedRow];
+    NSString *title = [self.expressions cellForRowAtIndexPath:indexOfExpressionSelected].textLabel.text;
     if (self.brain.rpn) {
-        actionSheet = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Operand" otherButtonTitles:@"Insert Operand", @"Move Up", @"Move Down", nil];
+        actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Operand" otherButtonTitles:@"Insert Operand", @"Move Up", @"Move Down", nil];
     } else {
         BOOL isInconsistentExpression = [self.brain inconsistentExpressionAtIndex:indexOfExpressionSelected.row];
         if (isInconsistentExpression) {
-            actionSheet = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Differentiate", @"Insert Expression", @"Simplify", nil];
+            actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Differentiate", @"Insert Expression", @"Simplify", nil];
         } else {
-            actionSheet = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Insert Expression", @"Simplify", nil];
+            actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Insert Expression", @"Simplify", nil];
         }
     }
     BOOL iPad = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM();
@@ -421,14 +434,15 @@
 - (void)presentAnswerOptions {
     UIActionSheet *actionSheet;
     NSIndexPath *indexOfExpressionSelected = [self.answersTable indexPathForSelectedRow];
+    NSString *title = [self.answersTable cellForRowAtIndexPath:indexOfExpressionSelected].textLabel.text;
     if (self.brain.rpn) {
-        [self.answersTable deselectRowAtIndexPath:indexOfExpressionSelected animated:YES];
+        actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Operand" otherButtonTitles:@"Insert Operand", @"Move Up", @"Move Down", nil];
     } else {
         BOOL isInconsistentAnswer = [self.brain inconsistentExpressionAtIndex:indexOfExpressionSelected.row];
         if (isInconsistentAnswer) {
-            actionSheet = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Differentiate", nil];
+            actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Differentiate", nil];
         } else {
-            actionSheet = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Insert Answer", @"Store Answer in X", nil];
+            actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Insert Answer", @"Store Answer in X", nil];
         }
     }
     BOOL iPad = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM();
@@ -521,6 +535,15 @@
 - (void)viewWillAppear:(BOOL)animated
 {
     [self loadButtons];
+    UINavigationBar *navBar = [[self.view subviews] objectOfClass:[UINavigationBar class]];
+    navBar.tintColor=[UIColor colorWithRed:0 green:0 blue:.2 alpha:1];
+    navBar.translucent=YES;
+    if (self.brain.rpn) {
+        navBar.tintColor=self.view.backgroundColor;
+        self.title=@"RPN Calculation";
+    }
+    
+    navBar.topItem.title=self.tabBarItem.title;
     [super viewWillAppear:animated];
 }
 
@@ -579,6 +602,7 @@
 
  - (void)viewDidLoad
  {
+     self.pageControl.currentPage=1;
      [self loadEquations];
      [self.expressionTextView setText:@""];
      [super viewDidLoad];
@@ -613,7 +637,9 @@
         [[NSUserDefaults standardUserDefaults] synchronize];
         
     }*/
-    [self performScroll];
+    if (!self.onScreen) {
+        [self performScroll];
+    }
     [self.buttonScrollView flashScrollIndicators];
     self.onScreen=YES;
     [self.tabBarController.class attemptRotationToDeviceOrientation];

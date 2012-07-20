@@ -41,12 +41,16 @@
 
 @property (nonatomic) CGPoint graphOrigin;
 @property (nonatomic) double xScale;//scale of 1 means 10 graph coordinates high and wide for whole view. Scale decrease, capacity increase (scale of .5, 2 graph coordinates high and wide.
+- (BOOL)changedOrientation;
 @property (nonatomic) double yScale;
 
 @property (strong) id brain;
 
-- (void)setPointToScaleAround:(CGPoint)point;
+- (void)refresh;
 
-@property BOOL updatesFast;
+@property (strong, nonatomic) UIBezierPath *axes;
+@property (strong, nonatomic) NSDictionary *fastGraphs;//uicolor key uibezierpath object
+@property (strong, nonatomic) NSDictionary *slowGraphs;
+@property (strong, nonatomic) UIBezierPath *grid;
 
 @end

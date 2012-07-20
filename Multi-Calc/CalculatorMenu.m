@@ -431,7 +431,7 @@
     
     _advancedButton.frame = [self iPadButtonFrameForColumn:1 Row:0];
     [self addPicture:@"AdvancedIcon.png" highlighted:@"SecondAdvancedIcon.png" toButton:_advancedButton];
-    [self labelWithTitle:@"Advanced Programs" button:_advancedButton];
+    [self labelWithTitle:@"Theoretical Programs" button:_advancedButton];
     
     _convertButton.frame = [self iPadButtonFrameForColumn:1 Row:1];
     [self addPicture:@"ConvertIcon.png" highlighted:@"SecondConvertIcon.png" toButton:_convertButton];
@@ -439,7 +439,7 @@
     
     _basicProgramButton.frame = [self iPadButtonFrameForColumn:1 Row:2];
     [self addPicture:@"BasicProgramIcon.png" highlighted:@"SecondBasicProgramIcon.png" toButton:_basicProgramButton];
-    [self labelWithTitle:@"Basic Programs" button:_basicProgramButton];
+    [self labelWithTitle:@"Practical Programs" button:_basicProgramButton];
     
     _variablesButton.frame = [self iPadButtonFrameForColumn:0 Row:3];
     [self addPicture:@"VariableIcon.png" highlighted:@"SecondVariableIcon.png" toButton:_variablesButton];
@@ -516,6 +516,7 @@
 - (void)lifeSwipe:(UISwipeGestureRecognizer *)gesture {
     if (gesture.state==UIGestureRecognizerStateEnded) {
         self.easterEggSwipeCount++;
+        NSLog(@"Swipe %d", self.easterEggSwipeCount);
         if (self.easterEggSwipeCount>2) {
             NSLog(@"Swipe");
             [self randomInfo];

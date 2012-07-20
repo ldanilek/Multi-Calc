@@ -1095,27 +1095,10 @@
                         <rect key="frame" x="0.0" y="20" width="320" height="411"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
-                            <view contentMode="redraw" id="bxr-f6-sww" customClass="AxesView">
-                                <rect key="frame" x="0.0" y="44" width="320" height="367"/>
+                            <view contentMode="scaleToFill" id="5Ab-Tn-MR8" customClass="GraphView">
+                                <rect key="frame" x="0.0" y="22" width="320" height="367"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                <subviews>
-                                    <view contentMode="scaleToFill" id="5Ab-Tn-MR8" customClass="GraphView">
-                                        <rect key="frame" x="0.0" y="0.0" width="320" height="367"/>
-                                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
-                                    </view>
-                                    <view contentMode="scaleToFill" id="RVN-ox-qc4" customClass="GraphView">
-                                        <rect key="frame" x="0.0" y="0.0" width="320" height="367"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
-                                    </view>
-                                </subviews>
                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
-                                <gestureRecognizers/>
-                                <connections>
-                                    <outlet property="functionGraph" destination="RVN-ox-qc4" id="3ka-6w-IKf"/>
-                                    <outlet property="graph" destination="5Ab-Tn-MR8" id="1xl-2J-Lh3"/>
-                                </connections>
                             </view>
                             <navigationBar contentMode="scaleToFill" barStyle="blackOpaque" id="zVv-21-q3B">
                                 <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
@@ -1140,7 +1123,7 @@
                     </view>
                     <tabBarItem key="tabBarItem" title="Graph" id="x4D-KH-pNG"/>
                     <connections>
-                        <outlet property="axesView" destination="bxr-f6-sww" id="jtl-Rb-wRa"/>
+                        <outlet property="graphView" destination="5Ab-Tn-MR8" id="WjL-q2-B1s"/>
                         <segue destination="BZl-vR-tZe" kind="modal" identifier="Settings" id="1in-xi-t3Z"/>
                     </connections>
                 </viewController>
@@ -1377,7 +1360,7 @@
                                 <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                             </label>
-                            <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="bezel" clearsOnBeginEditing="YES" minimumFontSize="17" clearButtonMode="always" id="bag-aS-DfE">
+                            <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="bezel" minimumFontSize="17" clearButtonMode="always" id="bag-aS-DfE">
                                 <rect key="frame" x="20" y="208" width="280" height="31"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
@@ -1865,7 +1848,7 @@
                                     <outlet property="delegate" destination="p0w-2d-cYN" id="2Tq-S0-0M1"/>
                                 </connections>
                             </textField>
-                            <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Value" clearsOnBeginEditing="YES" minimumFontSize="17" clearButtonMode="always" id="kvb-1t-7iO">
+                            <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Value" minimumFontSize="17" clearButtonMode="always" id="kvb-1t-7iO">
                                 <rect key="frame" x="96" y="198" width="204" height="31"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMinY="YES"/>
                                 <textInputTraits key="textInputTraits"/>
@@ -2146,7 +2129,7 @@
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
                                 <items>
                                     <navigationItem title="Expressions" id="QB1-sk-YPI">
-                                        <barButtonItem key="leftBarButtonItem" title="Menu" style="done" id="fio-Hc-IxP">
+                                        <barButtonItem key="leftBarButtonItem" title="Menu" id="fio-Hc-IxP">
                                             <connections>
                                                 <action selector="backToMenu:" destination="uft-zT-DbG" id="WoB-R9-gOc"/>
                                             </connections>
@@ -2746,7 +2729,7 @@
     <inferredMetricsTieBreakers>
         <segue reference="cUR-B8-9rD"/>
         <segue reference="LGp-AV-KoP"/>
-        <segue reference="S5F-C6-SRl"/>
         <segue reference="1in-xi-t3Z"/>
+        <segue reference="S5F-C6-SRl"/>
     </inferredMetricsTieBreakers>
 </document>

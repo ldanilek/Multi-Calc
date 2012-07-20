@@ -90,7 +90,7 @@
     UILabel *label = [[UILabel alloc] initWithFrame:CGRectMake(TABLE_OFFSET, 0, [text sizeWithFont:font].width , [text sizeWithFont:font].width)];
     label.backgroundColor=[UIColor lightGrayColor];
     if (equation) {
-        label.textColor=equation.color.uiColor;
+        label.textColor=equation.color;
     }
     label.text=text;
     label.font=font;
@@ -280,7 +280,7 @@
         cell=[[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:equation.functionString];
     }
     cell.textLabel.text=[self valueStringForEquation:equation atIndex:indexPath.row-1];
-    cell.textLabel.textColor=equation.color.uiColor;
+    cell.textLabel.textColor=equation.color;
     if (!indexPath.row) {
         if (tableViewIndex>=0) {
             cell.textLabel.text=[self customEquationOutput:equation];
