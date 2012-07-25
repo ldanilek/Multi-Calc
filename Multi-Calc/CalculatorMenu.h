@@ -17,6 +17,8 @@
 #import "NSString+MathematicAnalyzation.h"
 #import "ConwayDrawView.h"
 
+#import <CoreMotion/CMMotionManager.h>
+
 static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* current, double threshold) {
     double
     deltaX = fabs(last.x - current.x),
@@ -51,5 +53,7 @@ static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* curren
 - (void)resetRandom;
 
 @property int easterEggSwipeCount;
+
+@property (strong, nonatomic) CMMotionManager *motionManager;
 
 @end

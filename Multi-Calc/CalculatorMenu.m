@@ -16,9 +16,36 @@
 
 #define NEW_APP @"Multi-Calc is a new App"
 
-@interface CalculatorMenu() {
-    CGAffineTransform transform;
+static double angleForXY(double x, double y) {
+    if (!x&&!y) {
+        x=1;
+    }
+    double positiveX=x;
+    double positiveY=y;
+    if (positiveX<0) {
+        positiveX*=-1;
+    }
+    if (positiveY<0) {
+        positiveY*=-1;
+    }
+    double referenceAngle = atan(positiveY/positiveX);
+    if (x<0) {
+        if (y<0) {//III
+            referenceAngle+=M_PI;
+        } else {//II
+            referenceAngle=M_PI-referenceAngle;
+        }
+    } else {
+        if (y<0) {//IV
+            referenceAngle=2*M_PI-referenceAngle;
+        }
+    }
+    referenceAngle+=M_PI/2;
+    referenceAngle*=-1;
+    return referenceAngle;
 }
+
+@interface CalculatorMenu()
 
 @property (weak, nonatomic) IBOutlet ConwayDrawView *conwayLifeView;
 
@@ -342,33 +369,23 @@
     return _buttons;
 }
 
-- (void)iPadChangeButtonsForRotationDuration:(NSTimeInterval)duration rotate:(double)angle{
-    for (id buttonOrLabel in self.buttons) {
-        UIView *button=buttonOrLabel;
-        [UIView animateWithDuration:duration 
-                              delay:0 
-                            options:UIViewAnimationOptionBeginFromCurrentState|UIViewAnimationOptionAllowUserInteraction 
-                         animations:^{
-                             button.transform=CGAffineTransformRotate(transform, angle);
-                                 //rotate button 90 degrees 
-                             }
-                         completion:nil];
-    }
-    
-}
-
 - (void)changeButtonsForRotationDuration:(NSTimeInterval)duration rotate:(double)angle {
+    CGAffineTransform rotated = CGAffineTransformMakeRotation(angle);
     for (id buttonOrLabel in self.buttons) {
         UIView *button=buttonOrLabel;
-        [UIView animateWithDuration:duration 
-                              delay:0 
-                            options:UIViewAnimationOptionBeginFromCurrentState|UIViewAnimationOptionAllowUserInteraction 
-                         animations:^{
-                             button.transform=CGAffineTransformRotate(transform, angle);
-                             //rotate button 90 degrees 
-                         }
-                         completion:nil];
+        if (duration) {
+            [UIView animateWithDuration:duration
+                                  delay:0
+                                options:UIViewAnimationOptionBeginFromCurrentState|UIViewAnimationOptionAllowUserInteraction
+                             animations:^{
+                                 button.transform=rotated;
+                             }
+                             completion:nil];
+        } else {
+            button.transform=rotated;
+        }
     }
+        
 }
 
 - (void)setUpButtons
@@ -379,8 +396,6 @@
    _GrapherButton.frame = [self buttonFrameForColumn:0 Row:0];
     [self addPicture:@"GrapherIcon.png" highlighted:@"SecondGrapherIcon.png" toButton:_GrapherButton];
     [self labelWithTitle:@"Graphing Calculator" button:_GrapherButton];
-    
-    transform=_GrapherButton.transform;
     
     _scientificButton.frame = [self buttonFrameForColumn:0 Row:1];
     [self addPicture:@"ScientificIcon.png" highlighted:@"SecondScientificIcon.png" toButton:_scientificButton];
@@ -419,7 +434,6 @@
     _GrapherButton.frame = [self iPadButtonFrameForColumn:0 Row:0];
     [self addPicture:@"GrapherIcon.png" highlighted:@"SecondGrapherIcon.png" toButton:_GrapherButton];
     [self labelWithTitle:@"Graphing Calculator" button:_GrapherButton];
-    transform=_GrapherButton.transform;
     
     _scientificButton.frame = [self iPadButtonFrameForColumn:0 Row:1];
     [self addPicture:@"ScientificIcon.png" highlighted:@"SecondScientificIcon.png" toButton:_scientificButton];
@@ -610,21 +624,19 @@
                 NSLog(@"Exception %@", exception);
                 [Variables setStarterVariables];
             }
-            @finally {
-                //does this always get called?
-            }
         }
     }
 }
 
 - (void)viewDidLoad
 {
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(deviceOrientationChanged:) name:UIDeviceOrientationDidChangeNotification object:[UIDevice currentDevice]];
+    
     if (![[NSUserDefaults standardUserDefaults] boolForKey:NEW_APP]) {
         [[NSUserDefaults standardUserDefaults] setBool:YES forKey:NEW_APP];
         [[NSUserDefaults standardUserDefaults] synchronize];
         [Variables setStarterVariables];
     }
+    
     [self loadVariables];
     [self setUp];
     [super viewDidLoad];
@@ -681,11 +693,7 @@
     } else if (new==UIDeviceOrientationPortraitUpsideDown) {
         angle=M_PI;
     }
-    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
-        [self iPadChangeButtonsForRotationDuration:1 rotate:angle];
-    } else {
-        [self changeButtonsForRotationDuration:1 rotate:angle];
-    }
+    [self changeButtonsForRotationDuration:1 rotate:angle];
 }
 
 
@@ -699,11 +707,46 @@
     // Release any cached data, images, etc that aren't in use.
 }
 
+- (void(^)(CMAccelerometerData *,NSError *))accelerometerHandler {
+    __weak CalculatorMenu *weakSelf = self;
+    return ^(CMAccelerometerData *accelerometerData, NSError *error) {
+        if (error) {
+            NSLog(@"Error: %@", error);
+        } else {
+            CMAcceleration acceleration = accelerometerData.acceleration;//from looking down at iphone
+            
+            double x=acceleration.x;
+            double y=acceleration.y;
+            double angle = angleForXY(x, y);
+            
+            [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                [weakSelf changeButtonsForRotationDuration:.1 rotate:angle];
+            }];
+            
+        }
+    };
+}
+
+
+- (CMMotionManager *)motionManager {
+    if (!_motionManager) {
+        _motionManager=[[CMMotionManager alloc] init];
+    }
+    return _motionManager;
+}
 
 - (void)viewWillAppear:(BOOL)animated
 {
     if ([Setting valueForSettingTitle:@"Shake for Settings"]){
         [UIAccelerometer sharedAccelerometer].delegate = self;
+    }
+    BOOL rotateWithDevice = NO;;//self.motionManager.accelerometerAvailable;
+    if (!rotateWithDevice)[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(deviceOrientationChanged:) name:UIDeviceOrientationDidChangeNotification object:[UIDevice currentDevice]];
+    if (rotateWithDevice) {
+        self.motionManager.accelerometerUpdateInterval=.1;
+        NSOperationQueue *operationQueue = [[NSOperationQueue alloc] init];
+        [self.motionManager startAccelerometerUpdatesToQueue:operationQueue withHandler:[self accelerometerHandler]];
+        
     }
     self.currentViewController=self;
     [super viewWillAppear:animated];
@@ -712,6 +755,7 @@
 
 - (void)viewWillDisappear:(BOOL)animated
 {
+    //[self.motionManager stopAccelerometerUpdates];
     [self.conwayLifeView stop];
     [[UIDevice currentDevice] endGeneratingDeviceOrientationNotifications];
     [super viewWillDisappear:animated];

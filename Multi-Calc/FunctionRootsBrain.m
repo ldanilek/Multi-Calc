@@ -31,7 +31,7 @@
 - (NSArray *)equationsForGraphing {
     Equation *equation = [[Equation alloc] initWithFunction:self.function variable:[self variable]];
     if ([[self variable] equals:@"x"]||![self variable]) {
-        return [NSArray arrayWithObject:equation];
+        return @[equation];
     }
     return nil;
 }

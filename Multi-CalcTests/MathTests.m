@@ -188,7 +188,7 @@
     STAssertEqualsWithAccuracy([divisionCancel numberValue].value, 3.4/3, .0001,@"Division cancels");
     divisionCancel=[[Expression expressionForString:@"(-36)/(-8)"] simplified];
     NSLog(@"(-36)/(-8)=%@", divisionCancel);
-    //Expression *testDivisionCancel = [Expression expressionType:OperationDivide operand:[NSNumber numberWithDouble:9] additionalOperands:[NSArray arrayWithObject:[NSNumber numberWithDouble:2]]];
+    //Expression *testDivisionCancel = [Expression expressionType:OperationDivide operand:[NSNumber numberWithDouble:9] additionalOperands:@[[NSNumber numberWithDouble:2]]];
     //STAssertTrue([testDivisionCancel isEqualTo:divisionCancel],@"Multiple factors division cancel");
 }
 

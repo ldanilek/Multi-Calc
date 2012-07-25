@@ -33,6 +33,14 @@ static void swizzle(void) {
     Method oldZero = class_getClassMethod([NSDecimalNumber class], @selector(zero));
     Method newZero = class_getClassMethod([NSDecimalNumber class], @selector(zeroSwizzle));
     method_exchangeImplementations(oldZero, newZero);
+    
+    Method strokeColor = class_getInstanceMethod([UIBezierPath class], @selector(colorStroke));
+    Method stroke = class_getInstanceMethod([UIBezierPath class], @selector(stroke));
+    method_exchangeImplementations(strokeColor, stroke);
+    
+    Method fillColor = class_getInstanceMethod([UIBezierPath class], @selector(colorFill));
+    Method fill = class_getInstanceMethod([UIBezierPath class], @selector(fill));
+    method_exchangeImplementations(fillColor, fill);
 }
 
 int main(int argc, char *argv[])

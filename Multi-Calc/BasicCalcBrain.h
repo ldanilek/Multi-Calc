@@ -10,10 +10,14 @@
 
 @interface BasicCalcBrain : NSObject
 
-@property NSDecimalNumber * operand;
+@property (strong, nonatomic) NSDecimalNumber * operand;
 - (void)performOperation:(NSString *)operation;
-@property (retain) NSString *waitingOperation;
-@property NSDecimalNumber * waitingOperand;
+@property (strong) NSString *waitingOperation;
+@property (strong, nonatomic) NSDecimalNumber * waitingOperand;
 - (void)performWaitingOperation;
+
+@property (nonatomic, strong) id rpnBrain;
+
+- (BOOL)rpn;
 
 @end

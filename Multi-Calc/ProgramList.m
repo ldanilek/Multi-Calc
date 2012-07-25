@@ -25,7 +25,7 @@
             }
         } else {//theoretical
             NSArray *preAlg = [NSArray arrayWithObjects:@"Common Factors", @"Logarithmic Base Change", nil];
-            NSArray *alg = [NSArray arrayWithObjects:@"Quadratic Formula", @"System of Two Equations", @"Rational Roots", @"Monomial Roots", @"Conics", @"System of Three Equations", @"Function from Roots", nil];
+            NSArray *alg = [NSArray arrayWithObjects:@"Quadratic Formula", @"System of Two Equations", @"Rational Roots", @"Monomial Roots", @"Conics", @"System of Three Equations", @"Function from Roots", @"Sequences", nil];
             NSArray *geo = [NSArray arrayWithObjects:@"Polygon Area", @"Plane", @"Vectors", nil];
             NSArray *trig = [NSArray arrayWithObjects:@"Solve Triangle", @"Pythagorean Theorem", nil];
             NSArray *stat = [NSArray arrayWithObjects:@"Statistics", nil];

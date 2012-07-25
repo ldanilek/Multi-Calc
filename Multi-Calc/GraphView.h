@@ -48,9 +48,9 @@
 
 - (void)refresh;
 
-@property (strong, nonatomic) UIBezierPath *axes;
-@property (strong, nonatomic) NSDictionary *fastGraphs;//uicolor key uibezierpath object
-@property (strong, nonatomic) NSDictionary *slowGraphs;
+@property (readonly, nonatomic) UIBezierPath *axes;
+@property (strong, nonatomic) NSSet *fastGraphs;//uicolor key uibezierpath object
+@property (strong, nonatomic) NSSet *slowGraphs;
 @property (strong, nonatomic) UIBezierPath *grid;
 
 @end

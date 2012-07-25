@@ -15,7 +15,7 @@
 - (NSArray *)equationsForGraphing {
     Equation *equation = [Equation lineFromPointA:self.point1 toPointB:self.point2];
     equation.color=[UIColor brownColor];
-    return [NSArray arrayWithObject:equation];
+    return @[equation];
 }
 
 @synthesize formula, name;
@@ -43,7 +43,7 @@
     self.point1 = [[self.inputs objectAtIndex:0] analyzePoint];
     self.point2 = [[self.inputs objectAtIndex:1] analyzePoint];
     if ((![self.point1 good])||(![self.point2 good])) {
-        self.outputs=[NSArray arrayWithObject:@"Bad Input"];
+        self.outputs=@[@"Bad Input"];
         return;
     }
     

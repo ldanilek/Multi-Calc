@@ -193,6 +193,18 @@
 		9BA6B2BB14E0FA8C005C7B2F /* matrixDeterminant3x3.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA6B2BA14E0FA8C005C7B2F /* matrixDeterminant3x3.png */; };
 		9BA6B2BD14E1E202005C7B2F /* matrixDeterminant2x2.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA6B2BC14E1E202005C7B2F /* matrixDeterminant2x2.png */; };
 		9BA6B2BF14E20E50005C7B2F /* Todo.html in Resources */ = {isa = PBXBuildFile; fileRef = 9BA6B2BE14E20E50005C7B2F /* Todo.html */; };
+		9BA7ED5415BA4F0C00FC4809 /* SequencesBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BA7ED5215BA4F0B00FC4809 /* SequencesBrain.h */; };
+		9BA7ED5515BA4F0C00FC4809 /* SequencesBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BA7ED5315BA4F0C00FC4809 /* SequencesBrain.m */; };
+		9BA7ED5815BADB3000FC4809 /* UIBezierPath+ColorPath.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BA7ED5615BADB2700FC4809 /* UIBezierPath+ColorPath.h */; };
+		9BA7ED5915BADB3000FC4809 /* UIBezierPath+ColorPath.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BA7ED5715BADB2B00FC4809 /* UIBezierPath+ColorPath.m */; };
+		9BA7ED5A15BC2DEE00FC4809 /* libTestFlight.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B3738A2157AA66D0099F3DF /* libTestFlight.a */; };
+		9BA7ED5B15BC2DFB00FC4809 /* TestFlight.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B3738A5157AA66D0099F3DF /* TestFlight.h */; };
+		9BA7ED5D15BC2E4B00FC4809 /* libz.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 9BA7ED5C15BC2E4700FC4809 /* libz.dylib */; };
+		9BA7ED6315BDE38E00FC4809 /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9BA7ED6215BDE38A00FC4809 /* CoreMotion.framework */; };
+		9BA7ED7415BF6E5300FC4809 /* GraphTab.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA7ED7315BF6E4900FC4809 /* GraphTab.png */; };
+		9BA7ED7615BF70AB00FC4809 /* TableTab.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA7ED7515BF70A700FC4809 /* TableTab.png */; };
+		9BA7ED7815BF723900FC4809 /* EquationTab.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA7ED7715BF723600FC4809 /* EquationTab.png */; };
+		9BA7ED7A15BF734700FC4809 /* ExpressionTab.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA7ED7915BF734300FC4809 /* ExpressionTab.png */; };
 		9BAA1B9F151AB9F700AAB58E /* TableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BAA1B9E151AB9F600AAB58E /* TableViewController.m */; };
 		9BAA408A14F59F1C007F4308 /* SecondScientificIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA408914F59F1C007F4308 /* SecondScientificIcon.png */; };
 		9BAA408C14F59F2E007F4308 /* ScientificIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA408B14F59F2E007F4308 /* ScientificIcon.png */; };
@@ -468,6 +480,16 @@
 		9BA6B2BA14E0FA8C005C7B2F /* matrixDeterminant3x3.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = matrixDeterminant3x3.png; sourceTree = "<group>"; };
 		9BA6B2BC14E1E202005C7B2F /* matrixDeterminant2x2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = matrixDeterminant2x2.png; sourceTree = "<group>"; };
 		9BA6B2BE14E20E50005C7B2F /* Todo.html */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.html; path = Todo.html; sourceTree = "<group>"; };
+		9BA7ED5215BA4F0B00FC4809 /* SequencesBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SequencesBrain.h; sourceTree = "<group>"; };
+		9BA7ED5315BA4F0C00FC4809 /* SequencesBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SequencesBrain.m; sourceTree = "<group>"; };
+		9BA7ED5615BADB2700FC4809 /* UIBezierPath+ColorPath.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIBezierPath+ColorPath.h"; sourceTree = "<group>"; };
+		9BA7ED5715BADB2B00FC4809 /* UIBezierPath+ColorPath.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIBezierPath+ColorPath.m"; sourceTree = "<group>"; };
+		9BA7ED5C15BC2E4700FC4809 /* libz.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libz.dylib; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/usr/lib/libz.dylib; sourceTree = DEVELOPER_DIR; };
+		9BA7ED6215BDE38A00FC4809 /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
+		9BA7ED7315BF6E4900FC4809 /* GraphTab.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = GraphTab.png; sourceTree = "<group>"; };
+		9BA7ED7515BF70A700FC4809 /* TableTab.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = TableTab.png; sourceTree = "<group>"; };
+		9BA7ED7715BF723600FC4809 /* EquationTab.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = EquationTab.png; sourceTree = "<group>"; };
+		9BA7ED7915BF734300FC4809 /* ExpressionTab.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ExpressionTab.png; sourceTree = "<group>"; };
 		9BAA1B9D151AB9F600AAB58E /* TableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TableViewController.h; sourceTree = "<group>"; };
 		9BAA1B9E151AB9F600AAB58E /* TableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TableViewController.m; sourceTree = "<group>"; };
 		9BAA408914F59F1C007F4308 /* SecondScientificIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondScientificIcon.png; sourceTree = "<group>"; };
@@ -526,7 +548,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9BA7ED5D15BC2E4B00FC4809 /* libz.dylib in Frameworks */,
 				9B26621915A1DE720000750F /* Cocoa.framework in Frameworks */,
+				9BA7ED5A15BC2DEE00FC4809 /* libTestFlight.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -543,6 +567,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9BA7ED6315BDE38E00FC4809 /* CoreMotion.framework in Frameworks */,
 				9B3738AA157AA80A0099F3DF /* libz.dylib in Frameworks */,
 				9B44A9CF14D09FE100FFBE6A /* CoreData.framework in Frameworks */,
 				9B44A9CC14D09FC600FFBE6A /* AudioToolbox.framework in Frameworks */,
@@ -791,6 +816,8 @@
 				9B29E6B9158ACE2100170649 /* FunctionRootsBrain.m */,
 				9BCFC78615A8DBF800A38881 /* InvestmentBrain.h */,
 				9BCFC78715A8DBF900A38881 /* InvestmentBrain.m */,
+				9BA7ED5215BA4F0B00FC4809 /* SequencesBrain.h */,
+				9BA7ED5315BA4F0C00FC4809 /* SequencesBrain.m */,
 			);
 			name = Brains;
 			sourceTree = "<group>";
@@ -862,6 +889,7 @@
 		9B70354014CFDE1D000D5F41 = {
 			isa = PBXGroup;
 			children = (
+				9BA7ED5C15BC2E4700FC4809 /* libz.dylib */,
 				9BEB5EAE157D75EC00238CC5 /* multiCalcIconiPadRetina.png */,
 				9BEB5EAC157D759500238CC5 /* multiCalcIconiPadReg.png */,
 				9BEB5EAA157D755900238CC5 /* multiCalcIconiPhoneRetina.png */,
@@ -870,6 +898,10 @@
 				9BA026EE14E79F470009E17C /* Default@2x.png */,
 				9BA026EC14E799840009E17C /* Default-Portrait~ipad.png */,
 				9BA026DF14E797570009E17C /* Default.png */,
+				9BA7ED7315BF6E4900FC4809 /* GraphTab.png */,
+				9BA7ED7515BF70A700FC4809 /* TableTab.png */,
+				9BA7ED7715BF723600FC4809 /* EquationTab.png */,
+				9BA7ED7915BF734300FC4809 /* ExpressionTab.png */,
 				9B70355514CFDE1F000D5F41 /* Multi-Calc */,
 				9B70357614CFDE20000D5F41 /* Multi-CalcTests */,
 				9B26621E15A1DE720000750F /* Multi-Calc Mac */,
@@ -893,6 +925,7 @@
 		9B70354E14CFDE1F000D5F41 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				9BA7ED6215BDE38A00FC4809 /* CoreMotion.framework */,
 				9B44A9CE14D09FE100FFBE6A /* CoreData.framework */,
 				9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */,
 				9B70354F14CFDE1F000D5F41 /* UIKit.framework */,
@@ -916,6 +949,8 @@
 				9B70356814CFDE1F000D5F41 /* MultiCalcViewController.m */,
 				9B99DD511598087F00AF3DBF /* UIView+Drawing.h */,
 				9B99DD521598087F00AF3DBF /* UIView+Drawing.m */,
+				9BA7ED5615BADB2700FC4809 /* UIBezierPath+ColorPath.h */,
+				9BA7ED5715BADB2B00FC4809 /* UIBezierPath+ColorPath.m */,
 				9B6A6B3715A7B77700FA44BB /* UITabBarController+Rotation.h */,
 				9B6A6B3815A7B77700FA44BB /* UITabBarController+Rotation.m */,
 				9B6A6B3B15A865E800FA44BB /* UINavigationController+Rotation.h */,
@@ -1056,6 +1091,9 @@
 				9B6A6B3915A7B77700FA44BB /* UITabBarController+Rotation.h in Headers */,
 				9B6A6B3D15A865E800FA44BB /* UINavigationController+Rotation.h in Headers */,
 				9BCFC78815A8DBF900A38881 /* InvestmentBrain.h in Headers */,
+				9BA7ED5415BA4F0C00FC4809 /* SequencesBrain.h in Headers */,
+				9BA7ED5815BADB3000FC4809 /* UIBezierPath+ColorPath.h in Headers */,
+				9BA7ED5B15BC2DFB00FC4809 /* TestFlight.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1250,6 +1288,10 @@
 				9BEB5EAB157D755900238CC5 /* multiCalcIconiPhoneRetina.png in Resources */,
 				9BEB5EAD157D759500238CC5 /* multiCalcIconiPadReg.png in Resources */,
 				9BEB5EAF157D75EC00238CC5 /* multiCalcIconiPadRetina.png in Resources */,
+				9BA7ED7415BF6E5300FC4809 /* GraphTab.png in Resources */,
+				9BA7ED7615BF70AB00FC4809 /* TableTab.png in Resources */,
+				9BA7ED7815BF723900FC4809 /* EquationTab.png in Resources */,
+				9BA7ED7A15BF734700FC4809 /* ExpressionTab.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1443,6 +1485,8 @@
 				9B6A6B3A15A7B77700FA44BB /* UITabBarController+Rotation.m in Sources */,
 				9B6A6B3E15A865E800FA44BB /* UINavigationController+Rotation.m in Sources */,
 				9BCFC78915A8DBF900A38881 /* InvestmentBrain.m in Sources */,
+				9BA7ED5515BA4F0C00FC4809 /* SequencesBrain.m in Sources */,
+				9BA7ED5915BADB3000FC4809 /* UIBezierPath+ColorPath.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1555,6 +1599,10 @@
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				INFOPLIST_FILE = "Multi-Calc Mac/Multi-Calc Mac-Info.plist";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(SRCROOT)/Multi-Calc/TestFlightSDK1\"",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 10.7;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1581,6 +1629,10 @@
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				INFOPLIST_FILE = "Multi-Calc Mac/Multi-Calc Mac-Info.plist";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(SRCROOT)/Multi-Calc/TestFlightSDK1\"",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 10.7;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;

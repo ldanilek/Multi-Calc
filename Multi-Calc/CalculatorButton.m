@@ -108,50 +108,100 @@
 // An empty implementation adversely affects performance during animation.
 - (void)drawRect:(CGRect)rect
 {
-    CGContextRef context = UIGraphicsGetCurrentContext();
-    CGContextBeginPath(context);
-    
-    int min = 10;
-    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
-        min=20;
+    if (self.pressed) {
+        for (UIBezierPath *line in self.pathsPressed) {
+            [line stroke];
+        }
+    } else {
+        for (UIBezierPath *line in self.pathsNotPressed) {
+            [line stroke];
+        }
     }
-    // Drawing code
-    BOOL(^large)(double) = ^(double number) {
-        int difference = number-0;
-        if (difference<0) {
-            difference*=-1;
-        }
-        return (BOOL)(difference>min);
-    };
-    BOOL(^inRoundedRect)(double,double) = ^(double x, double y) {
-        BOOL farFromTopLeft = large(x*y);
-        BOOL farFromTopRight = large((rect.size.width-x)*y);
-        BOOL farFromBottomLeft = large((rect.size.height-y)*x);
-        BOOL farFromBottomRight = large((rect.size.height-y)*(rect.size.width-x));
-        return (BOOL)(farFromTopLeft&&farFromBottomLeft&&farFromBottomRight&&farFromTopRight);
-    };
-    [self drawRect:rect withColor:^UIColor *(double x, double y) {
-        UIColor *color;
-        //at top, yellow, at bottom orange
-        double red = 0;
-        double blue= 5;
-        //between .5 and 1 in range 0-rect.size.height
-        double green = .5+((.5/rect.size.height)*y);
-        if (self.pressed) {//center brightest
-            green = -4/(rect.size.height*rect.size.height)*(y-rect.size.height/2)*(y-rect.size.height/2)+1;
-        }
-        color=[UIColor colorWithRed:red green:green blue:blue alpha:1];
-        
-        return color;
-    } if:^BOOL(double x, double y) {
-        BOOL draw = inRoundedRect(x,y);
-        return draw;
-    } irrelevantX:YES];
-    
-    CGContextFillPath(context);
-    CGContextStrokePath(context);
 }
 
+- (NSSet *)pathsNotPressed {
+    if (!_pathsNotPressed) {
+        
+        CGRect rect=self.bounds;
+        int min = 10;
+        if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
+            min=20;
+        }
+        BOOL(^large)(double) = ^(double number) {
+            int difference = number-0;
+            if (difference<0) {
+                difference*=-1;
+            }
+            return (BOOL)(difference>min);
+        };
+        BOOL(^inRoundedRect)(double,double) = ^(double x, double y) {
+            BOOL farFromTopLeft = large(x*y);
+            BOOL farFromTopRight = large((rect.size.width-x)*y);
+            BOOL farFromBottomLeft = large((rect.size.height-y)*x);
+            BOOL farFromBottomRight = large((rect.size.height-y)*(rect.size.width-x));
+            return (BOOL)(farFromTopLeft&&farFromBottomLeft&&farFromBottomRight&&farFromTopRight);
+        };
+        
+        _pathsNotPressed=[self rect:rect
+                          withColor:^UIColor *(double x, double y) {
+            UIColor *color;
+            //at top, yellow, at bottom orange
+            double red = 0;
+            double blue= 5;
+            //between .5 and 1 in range 0-rect.size.height
+            double green = .5+((.5/rect.size.height)*y);
+            color=[UIColor colorWithRed:red green:green blue:blue alpha:1];
+            
+            return color;}
+                                 if:(^BOOL(double x, double y) {
+                BOOL draw = inRoundedRect(x,y);
+                return draw;
+            })];
+    }
+    return _pathsNotPressed;
+}
 
+- (NSSet *)pathsPressed {
+    if (!_pathsPressed) {
+        
+        CGRect rect=self.bounds;
+        int min = 10;
+        if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
+            min=20;
+        }
+        BOOL(^large)(double) = ^(double number) {
+            int difference = number-0;
+            if (difference<0) {
+                difference*=-1;
+            }
+            return (BOOL)(difference>min);
+        };
+        BOOL(^inRoundedRect)(double,double) = ^(double x, double y) {
+            BOOL farFromTopLeft = large(x*y);
+            BOOL farFromTopRight = large((rect.size.width-x)*y);
+            BOOL farFromBottomLeft = large((rect.size.height-y)*x);
+            BOOL farFromBottomRight = large((rect.size.height-y)*(rect.size.width-x));
+            return (BOOL)(farFromTopLeft&&farFromBottomLeft&&farFromBottomRight&&farFromTopRight);
+        };
+        
+        _pathsPressed=[self rect:rect
+                       withColor:^UIColor *(double x, double y) {
+                           UIColor *color;
+                           //at top, yellow, at bottom orange
+                           double red = 0;
+                           double blue= 5;
+                           //between .5 and 1 in range 0-rect.size.height
+                           double green = -4/(rect.size.height*rect.size.height)*(y-rect.size.height/2)*(y-rect.size.height/2)+1;
+                           color=[UIColor colorWithRed:red green:green blue:blue alpha:1];
+                           
+                           return color;
+                       }
+                              if:(^BOOL(double x, double y) {
+            BOOL draw = inRoundedRect(x,y);
+            return draw;
+        })];
+    }
+    return _pathsPressed;
+}
 
 @end

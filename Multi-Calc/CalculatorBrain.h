@@ -77,4 +77,8 @@ typedef struct {
 - (NSDictionary *)exponentAttributes;
 - (NSDictionary *)defaultAttributes;
 
+- (NumberValue *)lastOperand;
+
+- (void)pushOperand:(NumberValue *)operand;
+
 @end

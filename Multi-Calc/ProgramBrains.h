@@ -35,3 +35,4 @@
 #import "MonomialRootsBrain.h"
 #import "FunctionRootsBrain.h"
 #import "InvestmentBrain.h"
+#import "SequencesBrain.h"

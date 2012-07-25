@@ -145,7 +145,7 @@
     if (!variance) variance=2;
     BOOL inputClearText = ![clearText isEqualToString:@""];
 	if ((type==NIL_VALUE)||(variance==NIL_VALUE)) {
-        self.outputs=[NSArray arrayWithObject:@"Invalid"];
+        self.outputs=@[@"Invalid"];
         return;
     }
     NSString *final = @"";
@@ -164,7 +164,7 @@
     }
     
     _formula = final;
-    self.outputs=[NSArray arrayWithObject:final];
+    self.outputs=@[final];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;

@@ -85,7 +85,7 @@
         NSString *numerator = [NSString stringWithFormat:@"%gx^2+%gx+%g", -1*self.A.value, -1*self.D.value, -1*self.F.value];//negative because subtracting over
         NSString *denominator = [NSString stringWithFormat:@"%gx+%g", self.B.value, self.E.value];//positive because dividing over
         NSString *equationString = [NSString stringWithFormat:@"(%@)/(%@)", numerator, denominator];
-        return [NSArray arrayWithObject:equationString];
+        return @[equationString];
     }
 }
 

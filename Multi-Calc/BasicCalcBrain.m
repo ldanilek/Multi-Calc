@@ -9,11 +9,34 @@
 #import "BasicCalcBrain.h"
 #import "NSDecimalNumber+AdvancedMath.h"
 
+#import "CalculatorBrain.h"
+
 @implementation BasicCalcBrain
 
 @synthesize operand=_operand;
 @synthesize waitingOperand=_waitingOperand;
 @synthesize waitingOperation=_waitingOperation;
+
+- (BOOL)rpn {
+    return [self.rpnBrain rpn];
+}
+
+- (id)rpnBrain {
+    if (!_rpnBrain) {
+        CalculatorBrain *brain = [[CalculatorBrain alloc] init];
+        _rpnBrain=brain;
+    }
+    return _rpnBrain;
+}
+
+- (void)setOperand:(NSDecimalNumber *)operand {
+    if ([_operand doubleValue]!=[operand doubleValue]) {
+        //[self.rpnBrain digitPressed:[operand display]];
+    }
+    _operand=operand;
+    
+    
+}
 
 - (void)performWaitingOperation
 {
@@ -45,34 +68,53 @@
 
 - (void)performOperation:(NSString *)operation
 {
-    if ([operation isEqualToString:(@"√")]) 
-    {
-        if ([self.operand doubleValue] >= 0)
-        {self.operand = [self.operand squareRoot];
+    if ([self rpn]) {
+        
+        if ([operation isEqualToString:@"C"]) {
+            self.operand=[NSDecimalNumber zero];
+            [self.rpnBrain clearPressed];
+        } else if ([operation isEqualToString:@"="]) {
+            [self.rpnBrain pushOperand:[NumberValue number:self.operand]];
+        } else {
+            if ([operation equals:@"÷"]) {
+                operation=@"/";
+            } else if ([operation equals:@"×"]) operation=@"*";
+            else if ([operation equals:@"√"]) operation=@"sqrt";
+            
+            [self.rpnBrain operationPressed:operation];
+            self.operand=[self.rpnBrain lastOperand].real;
         }
-        self.waitingOperand = 0;
-        self.waitingOperation = @"";
-    } else if ([operation isEqual:@"⅟x"])
-    {
-        if ([self.operand doubleValue])
-        {
-            self.operand = [[NSDecimalNumber one] decimalNumberByDividingBy:self.operand];
-        }
-        self.waitingOperand = [NSDecimalNumber number:0];
-        self.waitingOperation = @"";
-    } else if ([operation isEqualToString:@"C"])
-    {
-        self.operand = [NSDecimalNumber number:0];
-        self.waitingOperand = [NSDecimalNumber number:0];
-        self.waitingOperation = @"";
-    } else if ([operation isEqual:@"±"])
-    {
-        self.operand = [self.operand decimalNumberByMultiplyingBy:[NSDecimalNumber number:-1]];
     } else {
-        [self performWaitingOperation];
-        self.waitingOperation = operation;
-        self.waitingOperand = self.operand;
+        if ([operation isEqualToString:(@"√")])
+        {
+            if ([self.operand doubleValue] >= 0)
+            {self.operand = [self.operand squareRoot];
+            }
+            self.waitingOperand = 0;
+            self.waitingOperation = @"";
+        } else if ([operation isEqual:@"⅟x"])
+        {
+            if ([self.operand doubleValue])
+            {
+                self.operand = [[NSDecimalNumber one] decimalNumberByDividingBy:self.operand];
+            }
+            self.waitingOperand = [NSDecimalNumber number:0];
+            self.waitingOperation = @"";
+        } else if ([operation isEqualToString:@"C"])
+        {
+            self.operand = [NSDecimalNumber zero];
+            self.waitingOperand = [NSDecimalNumber zero];
+            self.waitingOperation = @"";
+        } else if ([operation isEqual:@"±"])
+        {
+            self.operand = [self.operand decimalNumberByMultiplyingBy:[NSDecimalNumber number:-1]];
+        } else {
+            [self performWaitingOperation];
+            self.waitingOperation = operation;
+            self.waitingOperand = self.operand;
+        }
     }
+    
 
 }
 

@@ -11,6 +11,7 @@
 #import "NSNumber+ExpressionNumber.h"
 #import "NSString+MathematicAnalyzation.h"
 #import "NSNumberFormatter+DecimalNumber.h"
+#import "NSArray+Convenience.h"
 
 @implementation BasicViewController
 
@@ -21,10 +22,30 @@
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskPortrait;
 }
-
+/*//why does this crash?
+- (UIInterfaceOrientation)preferredInterfaceOrientationForPresentation {
+    return UIInterfaceOrientationPortrait;
+}
+*/
 - (void)viewWillAppear:(BOOL)animated
 {
     [UIApplication sharedApplication].statusBarStyle=UIStatusBarStyleDefault;
+    if ([self.brain rpn]) {
+        UILabel *indication = [[UILabel alloc]initWithFrame:CGRectMake(10, 35, 40, 40)];
+        indication.backgroundColor=[UIColor clearColor];
+        indication.text=@"RPN";
+        indication.textColor=[UIColor lightGrayColor];
+        [self.view addSubview:indication];
+    } else {
+        UILabel *indication = [[self.view.subviews filter:^BOOL(UIView *subview) {
+            BOOL isIndication=NO;
+            if ([subview respondsToSelector:@selector(text)]) {
+                isIndication=[[(UILabel *)subview text] isEqualToString:@"RPN"];
+            }
+            return isIndication;
+        }] lastObject];
+        [indication removeFromSuperview];
+    }
     [super viewWillAppear:animated];
 }
 
@@ -87,13 +108,15 @@
     NSString *operation = sender.titleLabel.text;
     if ([operation isEqualToString:@"C"]&&self.userIsInTheMiddleOfTypingANumber) {
         self.display.text=@"0";
-        self.userIsInTheMiddleOfTypingANumber = NO;
     } else {
-        self.userIsInTheMiddleOfTypingANumber = NO;
         [self.spinner startAnimating];
+        BOOL hitEnterAutomatically = self.userIsInTheMiddleOfTypingANumber&&[self.brain rpn];
         NSOperationQueue *calculateQueue = [[NSOperationQueue alloc] init];
         NSBlockOperation *calculation = [NSBlockOperation blockOperationWithBlock:^{
             self.brain.operand = [self.display.text analyzeExpression].real;
+            if (hitEnterAutomatically) {
+                [self.brain performOperation:@"="];
+            }
             [self.brain performOperation:operation];
             NSString *answerString = [NSNumberFormatter stringFromDecimal:self.brain.operand];
             [[NSOperationQueue mainQueue] addOperationWithBlock:^{
@@ -107,6 +130,7 @@
         }];
         [calculateQueue addOperation:calculation];
     }
+    self.userIsInTheMiddleOfTypingANumber = NO;
     
 }
 

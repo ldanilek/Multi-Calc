@@ -76,7 +76,7 @@
 
 - (NSArray *)outputs {
     if (!_outputs) {
-        _outputs = [NSArray arrayWithObject:@""];
+        _outputs = @[@""];
     }
     return _outputs;
 }

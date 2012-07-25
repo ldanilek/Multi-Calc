@@ -146,7 +146,7 @@
             pager.delegate=self;
             pager.dataSource=self;
             AppHelpViewController *firstHelpViewController = [self.class viewControllerForHelpPage:0];
-            NSArray *firstViewControllers= [NSArray arrayWithObject:firstHelpViewController];
+            NSArray *firstViewControllers= @[firstHelpViewController];
             [pager setViewControllers:firstViewControllers direction:UIPageViewControllerNavigationDirectionForward animated:NO completion:nil];
             [pager.view addSubview:self.helpPageIdentifier];
             pager.hidesBottomBarWhenPushed=YES;

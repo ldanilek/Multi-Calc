@@ -12,9 +12,9 @@ typedef BOOL(^ConditionalDraw)(double,double);
 
 @interface UIView (Drawing)
 
-- (void)drawRect:(CGRect)rect withColor:(PointColor)color;
+- (NSArray *)rect:(CGRect)rect withColor:(PointColor)color;
 
 @property (strong, nonatomic) PointColor colorBlock;
-- (void)drawRect:(CGRect)rect withColor:(PointColor)pointColor if:(ConditionalDraw)condition irrelevantX:(BOOL)irrelevantX;
+- (NSSet *)rect:(CGRect)rect withColor:(PointColor)pointColor if:(ConditionalDraw)condition;//x irrelevant, vertical gradient. paths as keys, colors as objects
 
 @end

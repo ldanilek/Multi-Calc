@@ -18,7 +18,7 @@
 
 @interface CalculatorBrain ()
 @property (strong, nonatomic) NSMutableArray * expressions;//nsdictionaries of info
-@property (strong, nonatomic) NSMutableArray *operandStack;
+@property (strong, nonatomic) NSMutableArray *operandStack;//rpn only
 @property (strong, nonatomic) NSMutableArray *enteredOperandsAndOperations;
 @property (strong, nonatomic) NSArray *onScreenExpression;
 @property (nonatomic)int cursorIndexInArrayOfExpression;
@@ -28,6 +28,10 @@
 @end
 
 @implementation CalculatorBrain
+
+- (NumberValue *)lastOperand {
+    return [self.operandStack lastObject];
+}
 
 - (void)moveCursorLeft {
     self.cursorIndexInArrayOfExpression--;
@@ -48,7 +52,7 @@
     self.enteredOperandsAndOperations=self.previousOperandsAndOperations;
     self.onScreenExpression=nil;
     if (!self.previousOperandsAndOperations) {
-        self.enteredOperandsAndOperations=[NSArray arrayWithObject:@"Ans"];
+        self.enteredOperandsAndOperations=[NSMutableArray arrayWithObject:@"Ans"];
         self.onScreenExpression=nil;
     }
 }
@@ -387,6 +391,8 @@ static BOOL iPad(void) {
         return [[self popOperandOffStack] arccotangent].numberValue;
     } else if ([operation equals:@"²"]) {//squared
         return [[self popOperandOffStack] square];
+    } else if ([operation equals:@"±"]) {
+        return [[self popOperandOffStack] multiplyBy:[NumberValue value:-1]];
     }
     NSLog(@"RPN unrecognized operation:%@", operation);
     abort();
@@ -662,7 +668,7 @@ static BOOL iPad(void) {
         Function second = [self functionForEquation:equation.functionYString variable:equation.variable];
         return [NSArray arrayWithObjects:first, second, nil];
     } else {
-        return [NSArray arrayWithObject:[self functionForEquation:equation]];
+        return @[[self functionForEquation:equation]];
     }
 }
 

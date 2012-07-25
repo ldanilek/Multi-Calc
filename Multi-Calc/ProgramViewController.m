@@ -88,6 +88,8 @@
         self.programBrain = [[FunctionRootsBrain alloc] init];
     } else if ([programName equals:@"Investment"]) {
         self.programBrain = [[InvestmentBrain alloc] init];
+    } else if ([programName equals:@"Sequences"]) {
+        self.programBrain = [[SequencesBrain alloc] init];
     } else {
         NSLog(@"Unrecognized program name %@", programName);
         abort();

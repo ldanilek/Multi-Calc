@@ -30,7 +30,7 @@ static unsigned long long factorialFunction(long long toFactorial) {
     self.permutN=[self analyzeExpressionInput:2];
     self.permutR=[self analyzeExpressionInput:3];
     if ((![self.n goodNumber])||(![self.r goodNumber])||![self.permutN goodNumber]||![self.permutR goodNumber]) {
-        self.outputs=[NSArray arrayWithObject:@"0"];
+        self.outputs=@[@"0"];
         return;
     }
     int n=self.n.value;

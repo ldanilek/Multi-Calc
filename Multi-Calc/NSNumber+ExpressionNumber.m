@@ -14,6 +14,14 @@
 
 @implementation NSNumber (ExpressionNumber)
 
+- (id <MathExpressionProtocol>)derivativeWithXConstant:(BOOL)xConstant withRespectTo:(NSString *)variable {
+    return [self derivative];
+}
+
+- (id <MathExpressionProtocol>)derivativeWithRespectTo:(NSString *)variable {
+    return [self derivative];
+}
+
 - (id <MathExpressionProtocol>)derivativeWithXConstant {
     return [self derivative];
 }
@@ -127,7 +135,7 @@
         Expression *expression = [[Expression alloc] init];
         expression.operation=OperationAdd;
         expression.operand = realNumber;
-        expression.additionalOperands=[NSArray arrayWithObject:imaginaryNumber];
+        expression.additionalOperands=@[imaginaryNumber];
         return expression;
     }
     return number;

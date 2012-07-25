@@ -66,7 +66,7 @@
     self.year = [[self.inputs objectAtIndex:6] analyzeExpression].value;
     
     if ((second==NIL_VALUE)||(minute==NIL_VALUE)||(hour==NIL_VALUE)||(day==NIL_VALUE)||(week==NIL_VALUE)||(month==NIL_VALUE)||(year==NIL_VALUE)) {
-        self.outputs=[NSArray arrayWithObject:@"Invalid"];
+        self.outputs=@[@"Invalid"];
         return;
     }
     month+=year*12;

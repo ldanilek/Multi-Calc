@@ -9,7 +9,7 @@
 #import "GraphView.h"
 #import "ProgramBrain.h"
 #import "NSArray+Convenience.h"
-
+#import "UIBezierPath+ColorPath.h"
 
 @interface MockPinchGestureRecognizer : NSObject
 
@@ -34,14 +34,11 @@
     if ((pan.state==UIGestureRecognizerStateChanged)||(pan.state==UIGestureRecognizerStateEnded)) {
         CGPoint translation = [pan translationInView:self];
         [self moveTranslation:translation];
-        self.axes=nil;
         self.grid=nil;
         self.fastGraphs=nil;
         //don't set slow graphs to nil so they don't reload
-        for (NSArray *slowPaths in [self.slowGraphs allValues]) {
-            for (UIBezierPath *slowGraph in slowPaths) {
-                [slowGraph applyTransform:CGAffineTransformMakeTranslation(translation.x, translation.y)];
-            }
+        for (UIBezierPath *slowPath in self.slowGraphs) {
+            [slowPath applyTransform:CGAffineTransformMakeTranslation(translation.x, translation.y)];
         }
         [pan setTranslation:CGPointZero inView:self];
     }
@@ -65,12 +62,9 @@
         CGAffineTransform moveToCenter = CGAffineTransformMakeTranslation(pointToScaleAround.x, pointToScaleAround.y);//translate to center at pointToScaleAround. At this point top left is at point to scale
         CGAffineTransform zoom = CGAffineTransformScale(moveToCenter, scale, scale);//zoom here
         CGAffineTransform moveBack = CGAffineTransformTranslate(zoom, -1*pointToScaleAround.x,-1*pointToScaleAround.y);
-        for (NSArray *slowPaths in [self.slowGraphs allValues]) {
-            for (UIBezierPath *path in slowPaths) {
-                [path applyTransform:moveBack];
-            }
+        for (UIBezierPath *slowPath in self.slowGraphs) {
+            [slowPath applyTransform:moveBack];
         }
-        self.axes=nil;
         self.grid=nil;
         self.fastGraphs=nil;
         
@@ -102,7 +96,6 @@
 
 - (void)refresh {
     [self reloadEquations];
-    self.axes=nil;
     self.grid=nil;
     self.fastGraphs=nil;
     self.slowGraphs=nil;
@@ -521,8 +514,13 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     UIBezierPath *implicitPath = [UIBezierPath bezierPath];
     double pixel = 1/self.contentScaleFactor;
     void(^drawPixel)(double x, double y) = ^(double x, double y) {
-        UIBezierPath *pixelPath = [UIBezierPath bezierPathWithRect:CGRectMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y], pixel, pixel)];
-        [implicitPath appendPath:pixelPath];
+        //UIBezierPath *pixelPath = [UIBezierPath bezierPathWithRect:CGRectMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y], pixel, pixel)];
+        //[implicitPath appendPath:pixelPath];
+        CGPoint point = CGPointMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y]);
+        [implicitPath moveToPoint:point];
+        CGPoint nextPoint=point;
+        nextPoint.x+=pixel;//much faster, doesn't look as nice
+        [implicitPath addLineToPoint:nextPoint];
     };
     double xMax = self.xMax;
     double xStep = self.xStep;
@@ -563,13 +561,16 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
  if (y!=NIL_VALUE) {drawPixel(x,y);}
  }*/
 
-- (NSDictionary *)fastGraphs {
+- (NSSet *)fastGraphs {
     if (!_fastGraphs) {
-        NSMutableDictionary *mutableGraphs = [NSMutableDictionary dictionaryWithCapacity:self.equations.count];
+        NSMutableSet *mutableGraphs = [NSMutableSet set];
         for (Equation *equation in [self equations]) {
             if ([equation fast]) {
                 NSArray *pathsForEquation = [self pathsForEquation:equation];
-                [mutableGraphs setObject:pathsForEquation forKey:equation];
+                for (UIBezierPath *path in pathsForEquation) {
+                    path.color=equation.color;
+                    [mutableGraphs addObject:path];
+                }
             }
         }
         _fastGraphs=[mutableGraphs copy];
@@ -577,13 +578,16 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     return _fastGraphs;
 }
 
-- (NSDictionary *)slowGraphs {
+- (NSSet *)slowGraphs {
     if (!_slowGraphs) {
-        NSMutableDictionary *mutableGraphs = [NSMutableDictionary dictionaryWithCapacity:self.equations.count];
+        NSMutableSet *mutableGraphs = [NSMutableSet set];
         for (Equation *equation in [self equations]) {
             if (![equation fast]) {
                 NSArray *pathsForEquation = [self pathsForEquation:equation];
-                [mutableGraphs setObject:pathsForEquation forKey:equation];
+                for (UIBezierPath *path in pathsForEquation) {
+                    path.color=equation.color;
+                    [mutableGraphs addObject:path];
+                }
             }
         }
         _slowGraphs=[mutableGraphs copy];
@@ -618,24 +622,14 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
 // An empty implementation adversely affects performance during animation.
 - (void)drawRect:(CGRect)rect
 {
-    [[UIColor colorWithWhite:.8 alpha:1] setStroke];
     [self.grid stroke];
-    [[UIColor blackColor] setStroke];
     [self.axes stroke];
     
-    for (Equation *equation in self.fastGraphs) {
-        NSArray *paths = [self.fastGraphs objectForKey:equation];
-        [equation.color setStroke];
-        for (UIBezierPath *path in paths) {
-            [path stroke];
-        }
+    for (UIBezierPath *path in self.fastGraphs) {
+        [path stroke];
     }
-    for (Equation *equation in self.slowGraphs) {
-        NSArray *paths = [self.slowGraphs objectForKey:equation];
-        [equation.color setStroke];
-        for (UIBezierPath*path in paths) {
-            [path stroke];
-        }
+    for (UIBezierPath *path in self.slowGraphs) {
+        [path stroke];
     }
 }
 
@@ -643,66 +637,66 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
 #pragma mark - Axes
 
 - (UIBezierPath *)axes {
-    if (!_axes) {
-        _axes=[UIBezierPath bezierPath];
-        [_axes setLineWidth:1/self.contentScaleFactor];
-        UIFont *font = [UIFont systemFontOfSize:10];
-        double tickPixels = 4;
-        double xPrecision = [self xPrecision];
-        double yPrecision = [self yPrecision];
-        NSNumberFormatter *xrounder = [[NSNumberFormatter alloc] init];
-        xrounder.maximumFractionDigits=xPrecision;
-        NSNumberFormatter *yrounder = [[NSNumberFormatter alloc] init];
-        yrounder.maximumFractionDigits=yPrecision;
-        
-        double xMin = [self xInBoundsFromGraphX:_xMin];
-        double xMax = [self xInBoundsFromGraphX:_xMax];
-        double yMin = [self yInBoundsFromGraphY:_yMin];
-        double yMax = [self yInBoundsFromGraphY:_yMax];
-        
-        [_axes moveToPoint:CGPointMake(xMin, [self yInBoundsFromGraphY:0])];
-        [_axes addLineToPoint:CGPointMake(xMax, [self yInBoundsFromGraphY:0])];
-        [_axes moveToPoint:CGPointMake([self xInBoundsFromGraphX:0], yMin)];
-        [_axes addLineToPoint:CGPointMake([self xInBoundsFromGraphX:0], yMax)];
-        //want xincrement and yincrement to be like .00001, .0005, 5, 1000, or 50000
-        
-        double xinbounds = [self xInBoundsFromGraphX:0];
-        for (NSNumber *number in [self yTicks]) {//along y axis
-            double y=[number doubleValue];
-            double yinbounds = [self yInBoundsFromGraphY:y];
-            [_axes moveToPoint:CGPointMake(xinbounds-tickPixels, yinbounds)];
-            [_axes addLineToPoint:CGPointMake(xinbounds+tickPixels, yinbounds)];
-            NSString *tickTitle = [yrounder stringFromNumber:number];
-            CGSize sizeOfText = [tickTitle sizeWithFont:font];
-            CGPoint pointForTickTitle = CGPointMake(xinbounds-tickPixels-sizeOfText.width, yinbounds-sizeOfText.height/2);
-            double maximumX = self.bounds.size.width-sizeOfText.width;
-            if (pointForTickTitle.x<0) {
-                pointForTickTitle.x=0;
-            } else if (pointForTickTitle.x>maximumX) {
-                pointForTickTitle.x=maximumX;
-            }
-            [[yrounder stringFromNumber:number] drawAtPoint:pointForTickTitle withFont:font];
+    UIBezierPath *axes=[UIBezierPath bezierPath];
+    axes.color=[UIColor blackColor];
+    [axes setLineWidth:1/self.contentScaleFactor];
+    UIFont *font = [UIFont systemFontOfSize:10];
+    double tickPixels = 4;
+    double xPrecision = [self xPrecision];
+    double yPrecision = [self yPrecision];
+    NSNumberFormatter *xrounder = [[NSNumberFormatter alloc] init];
+    xrounder.maximumFractionDigits=xPrecision;
+    NSNumberFormatter *yrounder = [[NSNumberFormatter alloc] init];
+    yrounder.maximumFractionDigits=yPrecision;
+    
+    double xMin = [self xInBoundsFromGraphX:_xMin];
+    double xMax = [self xInBoundsFromGraphX:_xMax];
+    double yMin = [self yInBoundsFromGraphY:_yMin];
+    double yMax = [self yInBoundsFromGraphY:_yMax];
+    
+    [axes moveToPoint:CGPointMake(xMin, [self yInBoundsFromGraphY:0])];
+    [axes addLineToPoint:CGPointMake(xMax, [self yInBoundsFromGraphY:0])];
+    [axes moveToPoint:CGPointMake([self xInBoundsFromGraphX:0], yMin)];
+    [axes addLineToPoint:CGPointMake([self xInBoundsFromGraphX:0], yMax)];
+    //want xincrement and yincrement to be like .00001, .0005, 5, 1000, or 50000
+    
+    double xinbounds = [self xInBoundsFromGraphX:0];
+    for (NSNumber *number in [self yTicks]) {//along y axis
+        double y=[number doubleValue];
+        double yinbounds = [self yInBoundsFromGraphY:y];
+        [axes moveToPoint:CGPointMake(xinbounds-tickPixels, yinbounds)];
+        [axes addLineToPoint:CGPointMake(xinbounds+tickPixels, yinbounds)];
+        NSString *tickTitle = [yrounder stringFromNumber:number];
+        CGSize sizeOfText = [tickTitle sizeWithFont:font];
+        CGPoint pointForTickTitle = CGPointMake(xinbounds-tickPixels-sizeOfText.width, yinbounds-sizeOfText.height/2);
+        double maximumX = self.bounds.size.width-sizeOfText.width;
+        if (pointForTickTitle.x<0) {
+            pointForTickTitle.x=0;
+        } else if (pointForTickTitle.x>maximumX) {
+            pointForTickTitle.x=maximumX;
         }
-        
-        double yinbounds = [self yInBoundsFromGraphY:0];
-        for (NSNumber *number in [self xTicks]) {
-            double x = [number doubleValue];
-            double xinbounds = [self xInBoundsFromGraphX:x];
-            [_axes moveToPoint:CGPointMake(xinbounds, yinbounds-tickPixels)];
-            [_axes addLineToPoint:CGPointMake(xinbounds, yinbounds+tickPixels)];
-            NSString *tickTitle = [xrounder stringFromNumber:number];
-            CGSize sizeOfText = [tickTitle sizeWithFont:font];
-            CGPoint pointForTickTitle = CGPointMake(xinbounds-sizeOfText.width/2, yinbounds+tickPixels);
-            double maximumY = self.bounds.size.height-sizeOfText.height;
-            if (pointForTickTitle.y<0) {
-                pointForTickTitle.y=0;
-            } else if (pointForTickTitle.y>maximumY) {
-                pointForTickTitle.y=maximumY;
-            }
-            [tickTitle drawAtPoint:pointForTickTitle withFont:font];
-        }
+        [[yrounder stringFromNumber:number] drawAtPoint:pointForTickTitle withFont:font];
     }
-    return _axes;
+    
+    double yinbounds = [self yInBoundsFromGraphY:0];
+    for (NSNumber *number in [self xTicks]) {
+        double x = [number doubleValue];
+        double xinbounds = [self xInBoundsFromGraphX:x];
+        [axes moveToPoint:CGPointMake(xinbounds, yinbounds-tickPixels)];
+        [axes addLineToPoint:CGPointMake(xinbounds, yinbounds+tickPixels)];
+        NSString *tickTitle = [xrounder stringFromNumber:number];
+        CGSize sizeOfText = [tickTitle sizeWithFont:font];
+        CGPoint pointForTickTitle = CGPointMake(xinbounds-sizeOfText.width/2, yinbounds+tickPixels);
+        double maximumY = self.bounds.size.height-sizeOfText.height;
+        if (pointForTickTitle.y<0) {
+            pointForTickTitle.y=0;
+        } else if (pointForTickTitle.y>maximumY) {
+            pointForTickTitle.y=maximumY;
+        }
+        [tickTitle drawAtPoint:pointForTickTitle withFont:font];//have to do this when drawing, can't store
+    }
+    
+    return axes;
 }
 
 - (double)yTickScale {
@@ -837,6 +831,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     if (!_grid) {
         _grid = [UIBezierPath bezierPath];
         [_grid setLineWidth:1/self.contentScaleFactor];
+        _grid.color = [UIColor colorWithWhite:.8 alpha:1];
         
         double xMin = [self xInBoundsFromGraphX:_xMin];
         double xMax = [self xInBoundsFromGraphX:_xMax];

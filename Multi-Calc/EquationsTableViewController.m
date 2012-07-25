@@ -171,7 +171,7 @@
         Equation *toDelete = equation;
         [self.brain removeEquation:toDelete];
         // Delete the row from the data source
-        [tableView deleteRowsAtIndexPaths:[NSArray arrayWithObject:indexPath] withRowAnimation:UITableViewRowAnimationFade];
+        [tableView deleteRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationFade];
     }
 }
 #pragma mark - Table view delegate

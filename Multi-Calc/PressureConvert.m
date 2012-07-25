@@ -24,7 +24,7 @@
     kiloPascals=[[self.inputs objectAtIndex:9] analyzeExpression];
     
 	if ((![poundpersquarefoot goodNumber])||(![poundpersquareinch goodNumber])||(![atmosphere goodNumber])||(![bars goodNumber])||(![inchesOfMercury goodNumber])||(![centimetersOfMercury goodNumber])||(![kilogramspersquaremeter goodNumber])||(![pascals goodNumber])) {
-        self.outputs=[NSArray arrayWithObject:@"Invalid"];
+        self.outputs=@[@"Invalid"];
         return;
     }
     //add programming stuff

@@ -43,7 +43,7 @@
     
     self.x = [[self.y logNatural] divideBy:[self.b logNatural]];
     
-    self.outputs=[NSArray arrayWithObject:[self.x display]];
+    self.outputs=@[[self.x display]];
 }
 @synthesize inputTitles=_inputTitles;
 @synthesize outputTitles=_outputTitles;

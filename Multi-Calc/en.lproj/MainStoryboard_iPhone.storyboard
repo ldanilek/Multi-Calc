@@ -1121,7 +1121,7 @@
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     </view>
-                    <tabBarItem key="tabBarItem" title="Graph" id="x4D-KH-pNG"/>
+                    <tabBarItem key="tabBarItem" title="Graph" image="GraphTab.png" id="x4D-KH-pNG"/>
                     <connections>
                         <outlet property="graphView" destination="5Ab-Tn-MR8" id="WjL-q2-B1s"/>
                         <segue destination="BZl-vR-tZe" kind="modal" identifier="Settings" id="1in-xi-t3Z"/>
@@ -2215,7 +2215,7 @@
                         <color key="backgroundColor" red="0.0" green="0.0071431887350000001" blue="0.68030532529999999" alpha="1" colorSpace="calibratedRGB"/>
                         <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
                     </view>
-                    <tabBarItem key="tabBarItem" title="Expression" id="S8n-Cx-ZhT"/>
+                    <tabBarItem key="tabBarItem" title="Expression" image="ExpressionTab.png" id="S8n-Cx-ZhT"/>
                     <connections>
                         <outlet property="answersTable" destination="uXd-cD-7Ld" id="zab-vM-sMr"/>
                         <outlet property="buttonScrollView" destination="wBg-YB-Vx7" id="Yv8-mp-qm9"/>
@@ -2380,7 +2380,7 @@
                             <outlet property="delegate" destination="sZe-G7-tdl" id="bmp-JI-vSq"/>
                         </connections>
                     </tableView>
-                    <tabBarItem key="tabBarItem" title="Equation" id="Fsi-0u-PYX"/>
+                    <tabBarItem key="tabBarItem" title="Equation" image="EquationTab.png" id="Fsi-0u-PYX"/>
                     <navigationItem key="navigationItem" title="Equations" id="AkH-bu-hY0">
                         <barButtonItem key="leftBarButtonItem" title="Menu" style="done" id="9Sb-Bq-BQg">
                             <connections>
@@ -2405,7 +2405,7 @@
         <scene sceneID="1ro-HE-tZ0">
             <objects>
                 <navigationController definesPresentationContext="YES" id="6GD-ZL-2xM" sceneMemberID="viewController">
-                    <tabBarItem key="tabBarItem" title="Equations" id="f08-C8-KPE"/>
+                    <tabBarItem key="tabBarItem" title="Equations" image="EquationTab.png" id="f08-C8-KPE"/>
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" barStyle="blackOpaque" prompted="NO"/>
                     <navigationBar key="navigationBar" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" barStyle="blackOpaque" id="FR6-BC-7Hp">
                         <rect key="frame" x="0.0" y="-44" width="0.0" height="44"/>
@@ -2625,7 +2625,7 @@
                         </subviews>
                         <color key="backgroundColor" cocoaTouchSystemColor="scrollViewTexturedBackgroundColor"/>
                     </view>
-                    <tabBarItem key="tabBarItem" title="Table" id="Hfr-7t-KsF"/>
+                    <tabBarItem key="tabBarItem" title="Table" image="TableTab.png" id="Hfr-7t-KsF"/>
                     <connections>
                         <outlet property="tablesScrollView" destination="iKD-JI-hLT" id="GOj-Lr-D5f"/>
                         <segue destination="BZl-vR-tZe" kind="modal" identifier="Settings" id="hPK-ww-erj"/>
@@ -2721,6 +2721,12 @@
             <point key="canvasLocation" x="542" y="-424"/>
         </scene>
     </scenes>
+    <resources>
+        <image name="EquationTab.png" width="30" height="30"/>
+        <image name="ExpressionTab.png" width="40" height="16"/>
+        <image name="GraphTab.png" width="30" height="30"/>
+        <image name="TableTab.png" width="30" height="30"/>
+    </resources>
     <simulatedMetricsContainer key="defaultSimulatedMetrics">
         <simulatedStatusBarMetrics key="statusBar"/>
         <simulatedOrientationMetrics key="orientation"/>
@@ -2729,7 +2735,7 @@
     <inferredMetricsTieBreakers>
         <segue reference="cUR-B8-9rD"/>
         <segue reference="LGp-AV-KoP"/>
-        <segue reference="1in-xi-t3Z"/>
         <segue reference="S5F-C6-SRl"/>
+        <segue reference="dKO-hV-BEj"/>
     </inferredMetricsTieBreakers>
 </document>

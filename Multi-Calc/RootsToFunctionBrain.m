@@ -40,7 +40,7 @@
     NSString *string = [NSString stringWithFormat:@"%gx^4+%gx^3+%gx^2+%gx+%g", self.a, self.b, self.c, self.d, self.e];
     Equation *equation = [[Equation alloc] initWithFunction:string variable:@"x"];
     equation.color=[UIColor redColor];
-    return [NSArray arrayWithObject:equation];
+    return @[equation];
 }
 
 - (void)compute

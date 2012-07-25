@@ -13,5 +13,7 @@
 
 @property (nonatomic) BOOL pressed;
 @property UIColor *storedTitleColor;
+@property (nonatomic, strong) NSSet *pathsNotPressed;//for lazy instantiation
+@property (nonatomic, strong) NSSet *pathsPressed;//key path object color
 
 @end

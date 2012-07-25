@@ -53,7 +53,7 @@
     if (equationForDesired) {
         return [NSArray arrayWithObjects:equationForDesired, [self equationGraph], nil];
     } else {
-        return [NSArray arrayWithObject:[self equationGraph]];
+        return @[[self equationGraph]];
     }
 }
 

@@ -52,14 +52,6 @@ typedef enum {
  */
 #pragma mark - Protocols -
 
-
-@protocol MenuProtocol <NSObject>
-
-- (void)playSound;
-- (void)playGoodSound;
-
-@end
-
 @class Equation;
 
 @protocol EditEquationDelegate <NSObject>

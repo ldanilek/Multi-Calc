@@ -8,6 +8,7 @@
 
 #import "ConwayDrawView.h"
 #import "ConwayBrain.h"
+#import "UIBezierPath+ColorPath.h"
 
 @interface ConwayDrawView()
 
@@ -86,6 +87,7 @@
 - (UIBezierPath *)path {
     if (!_path) {
         _path=[UIBezierPath bezierPath];
+        _path.color=self.liveColor;
         _path.lineWidth=2;
     }
     return _path;
@@ -97,7 +99,6 @@
 {
     double width = self.unitWidth;
     double height = self.unitHeight;
-    [self.liveColor setStroke];
     for (unsigned int x=0; x<_width; x++) {
         for (unsigned int y=0; y<_height; y++) {
             if ([self.brain displayAliveX:x Y:y]) {
@@ -109,7 +110,8 @@
             }
         }
     }
-    [self.path stroke];
+    
+    [self.path fill];
     [self.path removeAllPoints];
     
     [self.brain update];//need to do it right after draw

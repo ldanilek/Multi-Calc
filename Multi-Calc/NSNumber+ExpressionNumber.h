@@ -37,12 +37,15 @@ typedef double(^RootOneVariable)(double guess, int precision);
 @property (readonly, nonatomic) RootOneVariable xRoot;
 - (Function2Inputs)slopeWithXConstant;
 @property (readonly, nonatomic) Function2Inputs slope;
-- (id <MathExpressionProtocol>)derivativeWithXConstant;
-- (id <MathExpressionProtocol>)derivativeWithXConstant:(BOOL)xConstant;
 - (BOOL)isConstantWithXConstant:(BOOL)xConstant;
 
 - (id <MathExpressionProtocol>)multiplyBy:(id <MathExpressionProtocol>)other;
 - (RootOneVariable)solveWhenEqualTo:(id <MathExpressionProtocol>)other;
+
+- (id <MathExpressionProtocol>)derivativeWithRespectTo:(NSString *)variable;
+- (id <MathExpressionProtocol>)derivativeWithXConstant:(BOOL)xConstant withRespectTo:(NSString *)variable;
+- (id <MathExpressionProtocol>)derivativeWithXConstant;
+- (id <MathExpressionProtocol>)derivativeWithXConstant:(BOOL)xConstant;
 
 @end
 

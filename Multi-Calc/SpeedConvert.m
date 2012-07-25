@@ -49,7 +49,7 @@
     light = [[self.inputs objectAtIndex:8] analyzeExpression].value;
     
     if ((miperhour==NIL_VALUE)||(kmperhour==NIL_VALUE)||(ftpersecond==NIL_VALUE)||(mpersecond==NIL_VALUE)||(knots==NIL_VALUE)||(mileperminute==NIL_VALUE)||(mach==NIL_VALUE)||(milepersecond==NIL_VALUE)||(light==NIL_VALUE)) {
-        self.outputs=[NSArray arrayWithObject:@"Invalid"];
+        self.outputs=@[@"Invalid"];
         return;
     }
     //add programming stuff
