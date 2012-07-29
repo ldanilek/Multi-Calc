@@ -10,8 +10,8 @@
 #import "MultiCalcProtocol.h"
 
 #define LIFEBACKGROUNDACTIVATED @"Background Present"
-#define LIFEWIDTH @"Life Horizontal Density"
-#define LIFEHEIGHT @"Life Vertical Density"
+#define LIFEWIDTH 60
+#define LIFEHEIGHT 80
 #define CONWAYWRAPS @"Wraps Over Edges"
 
 @interface Setting : NSObject

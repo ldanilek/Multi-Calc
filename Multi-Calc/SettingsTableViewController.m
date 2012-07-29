@@ -28,7 +28,7 @@
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Table Minimum", @"Table Maximum", @"Table Increment", nil], @"Display", [NSArray arrayWithObjects:@"Round Decimal Place", nil], @"Values", nil];
         
     } else if ([group isEqualToString:@"Life"]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:LIFEBACKGROUNDACTIVATED, nil], @"General", [NSArray arrayWithObjects:LIFEWIDTH, LIFEHEIGHT, CONWAYWRAPS, nil], @"Dimensions", nil];
+        return [NSDictionary dictionaryWithObjectsAndKeys:@[LIFEBACKGROUNDACTIVATED], @"General", @[CONWAYWRAPS], @"Dimensions", nil];
     } else if ([group equals:@"Calculator"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Reverse Polish Notation", nil], @"Type", nil];
     } else {

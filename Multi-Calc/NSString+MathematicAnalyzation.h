@@ -49,4 +49,6 @@
 
 - (NSString *)convertBase:(int)base toBase:(int)base;
 
+- (NSString *)variable;
+
 @end

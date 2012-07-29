@@ -65,7 +65,7 @@
         setting.value=1;
         setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:@"Table Minimum"]) {
-        setting.value=-10;
+        setting.value=0;
         setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:@"Table Maximum"]) {
         setting.value=100;
@@ -89,7 +89,7 @@
         setting.value=0;
         setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:@"Max θ"]) {
-        setting.value=M_PI*4;
+        setting.value=M_PI*2;
         setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:@"θ Increment"]) {
         setting.value=.01;
@@ -103,12 +103,6 @@
     } else if ([title isEqualToString:LIFEBACKGROUNDACTIVATED]) {
         setting.value=1;
         setting.type=SettingTypeBoolean;
-    } else if ([title isEqualToString:LIFEWIDTH]) {
-        setting.value=60;
-        setting.type=SettingTypeNumber;
-    } else if ([title isEqualToString:LIFEHEIGHT]) {
-        setting.value=80;
-        setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:CONWAYWRAPS]) {
         setting.value=1;
         setting.type=SettingTypeBoolean;

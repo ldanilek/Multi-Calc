@@ -33,6 +33,8 @@
 
 - (void)operationName:(NSString *)operation;
 
+- (IBAction)pageControlChanged:(UIPageControl *)sender;
+
 @property (strong, nonatomic) CalculatorBrain *brain;
 
 @property (weak, nonatomic) IBOutlet UITableView *expressions;
@@ -46,6 +48,8 @@
 @property (nonatomic, readonly) unsigned int cursorIndex;
 
 - (void)removeCursor;
+
+@property BOOL landscape;
 
 @end
 

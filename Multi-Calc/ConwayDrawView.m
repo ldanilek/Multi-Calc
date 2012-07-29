@@ -50,8 +50,8 @@
         self.framesPerSecond=framesPerSecond;//100
         self.width=width;
         self.height=height;
-        self.unitWidth=frame.size.width/(double)width;
-        self.unitHeight=frame.size.height/(double)height;
+        self.unitWidth=frame.size.width/width;
+        self.unitHeight=frame.size.height/height;
         // Initialization code
     }
     return self;

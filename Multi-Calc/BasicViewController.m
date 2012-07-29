@@ -31,7 +31,12 @@
 {
     [UIApplication sharedApplication].statusBarStyle=UIStatusBarStyleDefault;
     if ([self.brain rpn]) {
-        UILabel *indication = [[UILabel alloc]initWithFrame:CGRectMake(10, 35, 40, 40)];
+        CGRect frame = CGRectMake(10, 35, 40, 40);
+        if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+            frame.origin.y*=2;
+            frame.origin.x*=2;
+        }
+        UILabel *indication = [[UILabel alloc]initWithFrame:frame];
         indication.backgroundColor=[UIColor clearColor];
         indication.text=@"RPN";
         indication.textColor=[UIColor lightGrayColor];

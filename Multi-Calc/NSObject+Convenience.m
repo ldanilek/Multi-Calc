@@ -9,9 +9,9 @@
 #import "NSObject+Convenience.h"
 
 @implementation NSObject (Convenience)
-
+/*
 - (NSArray *)arrayWithObject:(id)otherObject {
     return [NSArray arrayWithObjects:self,otherObject, nil];
 }
-
+*/
 @end

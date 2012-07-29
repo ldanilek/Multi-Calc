@@ -74,7 +74,9 @@
 
 + (UIColor *)anyColor {
     NSSet *allColors = [self colors];
-    UIColor *color = [allColors anyObject];
+    NSArray *arrayOfColors = [allColors allObjects];
+    int randomIndex = rand()%arrayOfColors.count;
+    UIColor *color = [arrayOfColors objectAtIndex:randomIndex];
     return color;
 }
 

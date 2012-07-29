@@ -239,11 +239,21 @@
     return analyzed;
 }
 
+- (NSString *)variable {
+    NSString *variable;
+    for (NSString *possibleVariable in @[@"a", @"b", @"c", @"d", @"z", @"r", @"n", THETA, @"t", @"y", @"x"]) {
+        if ([self containsString:possibleVariable]) {
+            variable=possibleVariable;
+        }
+    }
+    return variable;
+}
+
 - (NSMutableDictionary *)analyze {
     if ([self containsString:STORE]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[self copy],ANALYZEEXPRESSION,[self copy],ANALYZESIMPLIFIED, [self analyzeVariableSetter], ANALYZEANSWER, nil];
     }
-    if ([self hasSuffix:DEGREE]) {
+    if ([[self pad] hasSuffix:DEGREE]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[self copy],ANALYZEEXPRESSION,[self copy], ANALYZESIMPLIFIED, [self analyzeAngle], ANALYZEANSWER, nil];
     }
     NSMutableDictionary *analyzedData = [[NSMutableDictionary alloc] init];
@@ -271,22 +281,24 @@
         if (simplified)[analyzedData setObject:simplified forKey:ANALYZESIMPLIFIED];
         NSLog(@"Simplified:%@", simplified);
         
+        NSString *variable = [self variable];
+        
         id <MathExpressionProtocol> derivative;
         if (![answer.error isEqualToString:@"Inconstant Expression"]) {
             derivative=[NSDecimalNumber zero];
         } else {
-            derivative = [expression derivative];
+            derivative = [expression derivativeWithRespectTo:variable];
         }
         if (derivative)[analyzedData setObject:derivative forKey:ANALYZEDERIVATIVE];
         NSLog(@"Derivative:%@", derivative);
         
-        Function2Inputs function = [expression function];
+        Function2Inputs function = [expression functionWithVariables:@"x" :@"y"];
         if (function)[analyzedData setObject:function forKey:ANALYZEFUNCTION];
         
         //Function2Inputs slope = [expression slope];
         //[analyzedData setObject:slope forKey:ANALYZESLOPE];
         
-        RootImplicit roots = [expression root];
+        RootImplicit roots = [expression rootWithInput:@"x" andGuess:@"y"];
         if (roots)[analyzedData setObject:roots forKey:ANALYZEROOTS];
     }];
     [dispatchQueue addOperation:simplify];
@@ -366,7 +378,7 @@
     NumberAngle *angle = [[NumberAngle alloc] initWithNumberValue:[NumberValue number:[NSDecimalNumber one]]];
     if (inDegrees) {
         NumberValue *angleInDegrees = [[self deleteSubstring:DEGREE] analyzeExpression];
-        angle.numberValue=[[angleInDegrees divideBy:[NumberValue number:[NSDecimalNumber number:180]]] multiplyBy:[NumberValue number:[NSDecimalNumber decimalNumberWithString:@"3.1415926535897932384626433832795"]]];
+        angle.numberValue=[[angleInDegrees divideBy:[NumberValue number:[NSDecimalNumber number:180]]] multiplyBy:[NumberValue number:[NSDecimalNumber pi]]];
     } else {
         angle.numberValue = [self analyzeExpression];
     }

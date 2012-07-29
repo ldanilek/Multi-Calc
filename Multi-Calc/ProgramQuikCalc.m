@@ -15,7 +15,7 @@
 @synthesize tapSensitiveView = _tapSensitiveView;
 
 - (void)addTitleToComputation:(int)indexOfTapped {
-    NSString *toAdd = [self.variableTitles objectAtIndex:indexOfTapped];
+    NSString *toAdd = [NSString stringWithFormat:@"(%@)",[self.variableTitles objectAtIndex:indexOfTapped]];
     if (!self.calculateExpression.text) {
         self.calculateExpression.text=toAdd;
     } else {

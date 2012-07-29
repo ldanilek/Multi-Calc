@@ -417,7 +417,7 @@
 @implementation NumberAngle//angle stored in radians
 
 - (void)moveToQuadrant:(int)quadrant {//only call on first-quadrant angle
-    NSDecimalNumber *degrees180 = [NSDecimalNumber decimalNumberWithString:@"3.1415926535897932384626433832795"];
+    NSDecimalNumber *degrees180 = [NSDecimalNumber pi];
     //actually everything in radians
     NSDecimalNumber *newDegrees = [(id)[[self numberValue] real] copy];
     NSDecimalNumber *currentDegrees = [(id)[[self numberValue] real] copy];
@@ -457,7 +457,7 @@
 - (NumberValue *)defaultSettingNumberValue {
     NumberValue *value = [self.numberValue copy];
     if (![self settingRadians]) {
-        NSDecimalNumber *pi = [NSDecimalNumber decimalNumberWithString:@"3.1415926535897932384626433832795"];
+        NSDecimalNumber *pi = [NSDecimalNumber pi];
         NSDecimalNumber *conversionRadiansToDegrees = [[NSDecimalNumber decimalNumberWithString:@"180"] decimalNumberByDividingBy:pi];
         
         value.real = [self.numberValue.real decimalNumberByMultiplyingBy:conversionRadiansToDegrees];
@@ -470,7 +470,7 @@
     if (self=[super init]) {
         if (![self settingRadians]) {//convert to radians from degrees
             
-            NSDecimalNumber *pi = [NSDecimalNumber decimalNumberWithString:@"3.1415926535897932384626433832795"];
+            NSDecimalNumber *pi = [NSDecimalNumber pi];
             NSDecimalNumber *conversionDegreesToRadians = [pi decimalNumberByDividingBy:[NSDecimalNumber decimalNumberWithString:@"180"]];
             
             value=[value multiplyBy:[NumberValue number:conversionDegreesToRadians]];
@@ -526,7 +526,7 @@
     if ([self settingRadians]) {
         return [self.numberValue display];
     } else {
-        NSDecimalNumber *pi = [NSDecimalNumber decimalNumberWithString:@"3.1415926535897932384626433832795"];
+        NSDecimalNumber *pi = [NSDecimalNumber pi];
         NSDecimalNumber *conversionRadiansToDegrees = [[NSDecimalNumber decimalNumberWithString:@"180"] decimalNumberByDividingBy:pi];
         NSDecimalNumber *conversionDegreesToRadians = [pi decimalNumberByDividingBy:[NSDecimalNumber decimalNumberWithString:@"180"]];
         

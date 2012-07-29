@@ -26,11 +26,21 @@
 
 @implementation CalculatorViewController
 
+- (IBAction)pageControlChanged:(UIPageControl *)sender {
+    int page = sender.currentPage;
+    [self scrollToButtonView:page+1 animated:YES];
+}
+
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
     if ([segue.identifier isEqualToString:@"Pick Variable"]) {
         UINavigationController *destination = segue.destinationViewController;
         VariablePickerTableViewController *picker = (VariablePickerTableViewController *)destination.visibleViewController;
         picker.delegate=self;
+    } else if ([segue.identifier isEqualToString:@"Landscape"]) {
+        CalculatorViewController *calculator = segue.destinationViewController;
+        calculator.brain=self.brain;
+        calculator.landscape=YES;
+        [self.navigationController pushViewController:calculator animated:NO];
     }
 }
 
@@ -56,7 +66,7 @@
     int expressionIndex = [expressionNumber intValue];
     if ([self.brain simplifiedAtIndex:expressionIndex]) {//happens asynchronously so might not be done simplifying yet.
         [self.brain simplifyExpressionAtIndex:expressionIndex];
-        [[self.view.subviews objectOfClass:[UIActivityIndicatorView class]] removeFromSuperview];
+        [[self.navigationController.navigationBar.subviews objectOfClass:[UIActivityIndicatorView class]] removeFromSuperview];
         [self expressionsChanged];
         [self performSelector:@selector(expressionsChanged) withObject:nil afterDelay:1.2];
     } else {
@@ -68,7 +78,7 @@
     int expressionIndex = [expressionNumber intValue];
     if ([self.brain derivativeAtIndex:expressionIndex]) {//happens asynchronously so might not be done simplifying yet.
         [self.brain differentiateExpressionAtIndex:expressionIndex];
-        [[self.view.subviews objectOfClass:[UIActivityIndicatorView class]] removeFromSuperview];
+        [[self.navigationController.navigationBar.subviews objectOfClass:[UIActivityIndicatorView class]] removeFromSuperview];
         [self expressionsChanged];
     } else {
         [self performSelector:@selector(tryToDifferentiate:) withObject:expressionNumber afterDelay:.1];
@@ -94,8 +104,8 @@
     } else if ([titleOfButton containsString:@"Simplify"]) {
         if (![self.brain simplifiedAtIndex:expressionIndex]) {
             UIActivityIndicatorView *activityIndicator = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleWhiteLarge];
-            activityIndicator.center=[[self.view.subviews objectOfClass:[UINavigationBar class]] center];
-            [self.view addSubview:activityIndicator];
+            activityIndicator.center=[self.navigationController.navigationBar center];
+            [self.navigationController.navigationBar addSubview:activityIndicator];
             [activityIndicator startAnimating];
         }
         [self tryToSimplify:[NSNumber numberWithInt:expressionIndex]];
@@ -110,8 +120,8 @@
     } else if ([titleOfButton containsString:@"Deriv"]||[titleOfButton containsString:@"Differen"]) {
         if (![self.brain derivativeAtIndex:expressionIndex]) {
             UIActivityIndicatorView *activityIndicator = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleWhiteLarge];
-            activityIndicator.center=[[self.view.subviews objectOfClass:[UINavigationBar class]] center];
-            [self.view addSubview:activityIndicator];
+            activityIndicator.center=[self.navigationController.navigationBar center];
+            [self.navigationController.navigationBar addSubview:activityIndicator];
             [activityIndicator startAnimating];
         }
         [self tryToDifferentiate:[NSNumber numberWithInt:expressionIndex]];
@@ -443,6 +453,7 @@
             actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Differentiate", nil];
         } else {
             actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Insert Answer", @"Store Answer in X", nil];
+#warning STORE_ANSWER_IN_PASTEBOARD
         }
     }
     BOOL iPad = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM();
@@ -532,19 +543,58 @@
     }
 }
 
+#define GRAPH_OFFSET 105
+#define TABLE_OFFSET 140
+
 - (void)viewWillAppear:(BOOL)animated
 {
     [self loadButtons];
-    UINavigationBar *navBar = [[self.view subviews] objectOfClass:[UINavigationBar class]];
+    UINavigationBar *navBar = self.navigationController.navigationBar;
     navBar.tintColor=[UIColor colorWithRed:0 green:0 blue:.2 alpha:1];
-    navBar.translucent=YES;
+    navBar.translucent = NO;
     if (self.brain.rpn) {
         navBar.tintColor=self.view.backgroundColor;
         self.title=@"RPN Calculation";
+    } else {
+        self.title = @"Expressions";
     }
     
     navBar.topItem.title=self.tabBarItem.title;
+    
+    if (self.landscape) {
+        BOOL first=YES;
+        for (UIActivityIndicatorView *spinner in [self.tabBarController.tabBar.subviews filter:^BOOL(UIView *subview){return [subview isKindOfClass:[UIActivityIndicatorView class]];}]) {
+            double change = GRAPH_OFFSET;
+            if (first) {
+                change = TABLE_OFFSET;
+            }
+            first=NO;
+            CGRect currentFrame = spinner.frame;
+            CGRect finalFrame=currentFrame;
+            finalFrame.origin.x+=change;
+            spinner.frame=finalFrame;
+        }
+    }
+    
     [super viewWillAppear:animated];
+}
+
+- (void)viewWillDisappear:(BOOL)animated {
+    [super viewWillDisappear:animated];
+    if (self.landscape) {
+        BOOL first=YES;
+        for (UIActivityIndicatorView *spinner in [self.tabBarController.tabBar.subviews filter:^BOOL(UIView *subview){return [subview isKindOfClass:[UIActivityIndicatorView class]];}]) {
+            double change = -1*GRAPH_OFFSET;
+            if (first) {
+                change=-1*TABLE_OFFSET;
+            }
+            first=NO;
+            CGRect currentFrame = spinner.frame;
+            CGRect finalFrame=currentFrame;
+            finalFrame.origin.x+=change;
+            spinner.frame=finalFrame;
+        }
+    }
 }
 
 - (UIInterfaceOrientation)interfaceOrientation {
@@ -577,33 +627,75 @@
     return interfaceOrientation;
 }
 
+static BOOL orientationsOpposite(UIInterfaceOrientation first, UIInterfaceOrientation second) {
+    BOOL landscape = UIInterfaceOrientationIsLandscape(first)&&UIInterfaceOrientationIsLandscape(second);
+    BOOL portrait = UIInterfaceOrientationIsPortrait(first)&&UIInterfaceOrientationIsPortrait(second);
+    return portrait||landscape;
+}
+
+- (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
+    [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
+    
+    if (!orientationsOpposite(fromInterfaceOrientation, self.interfaceOrientation)) {
+        if (UIInterfaceOrientationIsLandscape(self.interfaceOrientation)) {
+            @try {
+                [self performSegueWithIdentifier:@"Landscape" sender:nil];
+            }
+            @catch (NSException *exception) {
+                
+            }
+        } else {
+            [self.navigationController popToRootViewControllerAnimated:NO];
+            
+        }
+    }
+    
+}
+/*
+- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
+    if (toInterfaceOrientation==UIInterfaceOrientationLandscapeLeft||toInterfaceOrientation==UIInterfaceOrientationLandscapeRight) {
+        [self performSegueWithIdentifier:@"Landscape" sender:nil];
+    } else {
+        [self.navigationController popToRootViewControllerAnimated:NO];
+    }
+    [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
+}
 
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
+    
     if (self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown) {
         if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
-            self.expressions.frame=CGRectMake(6, 50, 338, 318);
+            self.expressions.frame=CGRectMake(20, 20, 324, 314);
         } else {
-            self.expressions.frame=CGRectMake(6, 50, 162, 115);
+            self.expressions.frame=CGRectMake(7, 10, 160, 118);
         }
     } else {
-        CGRect screen = [[UIScreen mainScreen] bounds];
-        /*UINavigationBar *navigationBar = [[[self.view subviews] filter:^(UIView *view){
-            return [view isKindOfClass:[UINavigationBar class]];
-        }] lastObject];*/
-        UINavigationBar *navigationBar = [self.view.subviews objectOfClass:[UINavigationBar class]];
-        double topBarHeight = navigationBar.bounds.size.height;
-        double bottomBarHeight = self.tabBarController.tabBar.bounds.size.height;
-        double statusBar = 20;
-        CGRect newRect = CGRectMake(0, topBarHeight, screen.size.height, screen.size.width-statusBar-topBarHeight-bottomBarHeight);
+        //[self performSegueWithIdentifier:@"Landscape" sender:nil];
+        //CGRect screen = [[UIScreen mainScreen] bounds];
+        //UINavigationBar *navigationBar = self.navigationController.navigationBar;
+        //double topBarHeight = 44;
+        //double bottomBarHeight = self.tabBarController.tabBar.bounds.size.height;
+        //double statusBar = 20;
+        CGRect newRect = CGRectMake(0, 0, self.view.bounds.size.width, self.view.bounds.size.height);
         self.expressions.frame=newRect;
     }
-}
+     
+}*/
 
  - (void)viewDidLoad
  {
      self.pageControl.currentPage=1;
-     [self loadEquations];
+     if ([[[self.navigationController viewControllers] objectAtIndex:0] isEqual:self]) {
+         
+         [self loadEquations];
+     } else {
+         [self loadButtons];
+         [self.buttonViews performOnObjects:^(CalculatorButtonsView *buttonView) {
+             buttonView.landscape=YES;
+         }];
+     }
+     self.buttonScrollView.delegate=self;
      [self.expressionTextView setText:@""];
      [super viewDidLoad];
  }
@@ -643,6 +735,23 @@
     [self.buttonScrollView flashScrollIndicators];
     self.onScreen=YES;
     [self.tabBarController.class attemptRotationToDeviceOrientation];
+    
+    if (self.landscape) {
+        if (self.interfaceOrientation==UIInterfaceOrientationLandscapeLeft||self.interfaceOrientation==UIInterfaceOrientationLandscapeRight) {
+            //ok, no change
+        } else {
+            [self.navigationController popToRootViewControllerAnimated:NO];
+        }
+    } else {
+        if (self.interfaceOrientation==UIInterfaceOrientationLandscapeLeft||self.interfaceOrientation==UIInterfaceOrientationLandscapeRight) {
+            @try {
+                [self performSegueWithIdentifier:@"Landscape" sender:nil];
+            }
+            @catch (NSException *exception) {
+                NSLog(@"Didn't work: %@", exception);
+            }
+        }
+    }
 }
 
 

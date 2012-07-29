@@ -20,7 +20,10 @@
     NSString *descriptionUnrounded = [number descriptionWithLocale:[NSLocale systemLocale]];
     NSString *descriptionRounded = [descriptionUnrounded roundDecimalPlaces:(int)[self decimalNumberFormatter].maximumFractionDigits];
     if (number.imaginary) {
-        descriptionRounded=[descriptionRounded stringByAppendingString:@"i"];
+        if (![descriptionRounded isEqualToString:@"0"]) {
+            descriptionRounded=[descriptionRounded stringByAppendingString:@"i"];
+        }
+        
     }
     return descriptionRounded;
 }
@@ -38,6 +41,14 @@
     formatter.maximumFractionDigits=[Setting valueForSettingTitle:@"Decimal Place Value"];
     formatter.generatesDecimalNumbers=YES;
     return formatter;
+}
+
+- (NSString *)filteredStringFromNumber:(NSNumber *)number {
+    NSString *oldString = [self filteredStringFromNumber:number];
+    if ([number doubleValue]==[[NSDecimalNumber infinity] doubleValue]) {
+        return @"∞";
+    }
+    return oldString;
 }
 
 @end

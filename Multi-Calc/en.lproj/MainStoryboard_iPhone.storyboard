@@ -1121,7 +1121,7 @@
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     </view>
-                    <tabBarItem key="tabBarItem" title="Graph" image="GraphTab.png" id="x4D-KH-pNG"/>
+                    <tabBarItem key="tabBarItem" title="Graph" image="GraphTabSmall.png" id="x4D-KH-pNG"/>
                     <connections>
                         <outlet property="graphView" destination="5Ab-Tn-MR8" id="WjL-q2-B1s"/>
                         <segue destination="BZl-vR-tZe" kind="modal" identifier="Settings" id="1in-xi-t3Z"/>
@@ -1143,7 +1143,7 @@
                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                     </tabBar>
                     <connections>
-                        <segue destination="uft-zT-DbG" kind="relationship" relationship="viewControllers" id="5Sb-Ys-ilz"/>
+                        <segue destination="Vij-gE-qIm" kind="relationship" relationship="viewControllers" id="5Sb-Ys-ilz"/>
                         <segue destination="6GD-ZL-2xM" kind="relationship" relationship="viewControllers" id="LKf-2o-9g5"/>
                         <segue destination="yuE-vC-AEU" kind="relationship" relationship="viewControllers" id="HAN-7O-exu"/>
                         <segue destination="Xwj-S4-Ube" kind="relationship" relationship="viewControllers" id="DJY-R6-M3Y"/>
@@ -1958,13 +1958,13 @@
         <!--Calculator View Controller - Expression-->
         <scene sceneID="epI-sl-3bd">
             <objects>
-                <viewController id="uft-zT-DbG" customClass="CalculatorViewController" sceneMemberID="viewController">
+                <viewController title="Expression" id="uft-zT-DbG" customClass="CalculatorViewController" sceneMemberID="viewController">
                     <view key="view" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="fS5-Gv-f4y">
-                        <rect key="frame" x="0.0" y="20" width="320" height="411"/>
+                        <rect key="frame" x="0.0" y="64" width="320" height="367"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="cf7-Sr-t35" customClass="CalculatorButton">
-                                <rect key="frame" x="283" y="235" width="30" height="58"/>
+                                <rect key="frame" x="283" y="201" width="30" height="58"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="42"/>
                                 <state key="normal" title=")">
@@ -1979,7 +1979,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="zQm-2k-IMH" customClass="CalculatorButton">
-                                <rect key="frame" x="249" y="235" width="30" height="58"/>
+                                <rect key="frame" x="249" y="201" width="30" height="58"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="42"/>
                                 <state key="normal" title="(">
@@ -1994,7 +1994,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="Y3X-Kx-uVw" customClass="CalculatorButton">
-                                <rect key="frame" x="7" y="356" width="42" height="35"/>
+                                <rect key="frame" x="7" y="322" width="42" height="35"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <accessibility key="accessibilityConfiguration" label="sqrt"/>
                                 <fontDescription key="fontDescription" name="MarkerFelt-Thin" family="Marker Felt" pointSize="36"/>
@@ -2010,7 +2010,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" id="YIN-uw-suI" customClass="CalculatorButton">
-                                <rect key="frame" x="6" y="205" width="42" height="88"/>
+                                <rect key="frame" x="6" y="173" width="42" height="88"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <accessibility key="accessibilityConfiguration" label="sqrt"/>
                                 <fontDescription key="fontDescription" name="MarkerFelt-Thin" family="Marker Felt" pointSize="74"/>
@@ -2026,7 +2026,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" hasAttributedTitle="NO" lineBreakMode="middleTruncation" id="tBx-za-btE" customClass="CalculatorButton">
-                                <rect key="frame" x="249" y="346" width="64" height="45"/>
+                                <rect key="frame" x="249" y="312" width="64" height="45"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <accessibility key="accessibilityConfiguration" label="sqrt"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="104"/>
@@ -2042,7 +2042,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" id="AWL-xM-Jqk" customClass="CalculatorButton">
-                                <rect key="frame" x="6" y="301" width="42" height="47"/>
+                                <rect key="frame" x="6" y="269" width="42" height="47"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <accessibility key="accessibilityConfiguration" label="sqrt"/>
                                 <fontDescription key="fontDescription" name="HiraKakuProN-W6" family="Hiragino Kaku Gothic ProN" pointSize="24"/>
@@ -2058,7 +2058,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="7BS-oE-Yt5" customClass="CalculatorButton">
-                                <rect key="frame" x="248" y="301" width="31" height="40"/>
+                                <rect key="frame" x="248" y="267" width="31" height="40"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="MarkerFelt-Thin" family="Marker Felt" pointSize="19"/>
                                 <state key="normal" title="Ans">
@@ -2073,7 +2073,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="faw-b6-SKi" customClass="CalculatorButton">
-                                <rect key="frame" x="282" y="301" width="31" height="40"/>
+                                <rect key="frame" x="282" y="267" width="31" height="40"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="Georgia" family="Georgia" pointSize="43"/>
                                 <state key="normal" title="i">
@@ -2088,14 +2088,14 @@
                                 </connections>
                             </button>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="wBg-YB-Vx7">
-                                <rect key="frame" x="57" y="205" width="188" height="186"/>
+                                <rect key="frame" x="57" y="171" width="188" height="186"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <connections>
                                     <outlet property="delegate" destination="uft-zT-DbG" id="3kt-mw-QIb"/>
                                 </connections>
                             </scrollView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="odq-Gc-Gbb" customClass="CalculatorButton">
-                                <rect key="frame" x="249" y="206" width="31" height="26"/>
+                                <rect key="frame" x="249" y="172" width="31" height="26"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="25"/>
                                 <state key="normal" title="&lt;">
@@ -2110,7 +2110,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="MQC-UR-Yci" customClass="CalculatorButton">
-                                <rect key="frame" x="282" y="206" width="31" height="26"/>
+                                <rect key="frame" x="282" y="172" width="31" height="26"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="25"/>
                                 <state key="normal" title=">">
@@ -2124,25 +2124,15 @@
                                     <action selector="modePressed:" destination="uft-zT-DbG" eventType="touchUpInside" id="2Lh-Eh-IR2"/>
                                 </connections>
                             </button>
-                            <navigationBar contentMode="scaleToFill" barStyle="blackOpaque" id="cul-oG-egE">
-                                <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
-                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
-                                <items>
-                                    <navigationItem title="Expressions" id="QB1-sk-YPI">
-                                        <barButtonItem key="leftBarButtonItem" title="Menu" id="fio-Hc-IxP">
-                                            <connections>
-                                                <action selector="backToMenu:" destination="uft-zT-DbG" id="WoB-R9-gOc"/>
-                                            </connections>
-                                        </barButtonItem>
-                                    </navigationItem>
-                                </items>
-                            </navigationBar>
-                            <pageControl opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" id="B0K-b9-B9E">
-                                <rect key="frame" x="56" y="384" width="189" height="36"/>
+                            <pageControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" id="B0K-b9-B9E">
+                                <rect key="frame" x="56" y="344" width="189" height="36"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <connections>
+                                    <action selector="pageControlChanged:" destination="uft-zT-DbG" eventType="valueChanged" id="bo4-F3-6Gq"/>
+                                </connections>
                             </pageControl>
                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" editable="NO" text="Expression Goes Here  " id="dvy-aX-jp7">
-                                <rect key="frame" x="6" y="168" width="307" height="34"/>
+                                <rect key="frame" x="7" y="131" width="306" height="34"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                 <gestureRecognizers/>
@@ -2154,7 +2144,7 @@
                                 </connections>
                             </textView>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="uXd-cD-7Ld">
-                                <rect key="frame" x="167" y="50" width="146" height="115"/>
+                                <rect key="frame" x="167" y="10" width="146" height="118"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                 <prototypes>
@@ -2183,8 +2173,8 @@
                                 </connections>
                             </tableView>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="Hca-8d-m5G">
-                                <rect key="frame" x="7" y="50" width="160" height="115"/>
-                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <rect key="frame" x="7" y="10" width="160" height="118"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                 <prototypes>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="Expression" textLabel="GIU-Pp-bYp" style="IBUITableViewCellStyleDefault" id="DFk-NX-dB8">
@@ -2215,7 +2205,13 @@
                         <color key="backgroundColor" red="0.0" green="0.0071431887350000001" blue="0.68030532529999999" alpha="1" colorSpace="calibratedRGB"/>
                         <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
                     </view>
-                    <tabBarItem key="tabBarItem" title="Expression" image="ExpressionTab.png" id="S8n-Cx-ZhT"/>
+                    <navigationItem key="navigationItem" title="Expressions" id="dAi-dG-xn0">
+                        <barButtonItem key="leftBarButtonItem" title="Menu" id="d0W-lc-hrt">
+                            <connections>
+                                <action selector="backToMenu:" destination="uft-zT-DbG" id="bhH-xN-5aG"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
                     <connections>
                         <outlet property="answersTable" destination="uXd-cD-7Ld" id="zab-vM-sMr"/>
                         <outlet property="buttonScrollView" destination="wBg-YB-Vx7" id="Yv8-mp-qm9"/>
@@ -2224,6 +2220,7 @@
                         <outlet property="pageControl" destination="B0K-b9-B9E" id="CMH-ch-f1I"/>
                         <segue destination="BZl-vR-tZe" kind="modal" identifier="Settings" id="dKO-hV-BEj"/>
                         <segue destination="LTq-av-con" kind="modal" identifier="Pick Variable" id="S5F-C6-SRl"/>
+                        <segue destination="LsB-XJ-6A9" kind="push" identifier="Landscape" id="sJf-ZV-Ecf"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="iQA-vS-Hys" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -2234,7 +2231,274 @@
                     </connections>
                 </tapGestureRecognizer>
             </objects>
-            <point key="canvasLocation" x="262" y="-2131"/>
+            <point key="canvasLocation" x="788" y="-2131"/>
+        </scene>
+        <!--Calculator View Controller - Expressions-->
+        <scene sceneID="uGm-Sd-LY4">
+            <objects>
+                <viewController title="Expressions" id="LsB-XJ-6A9" customClass="CalculatorViewController" sceneMemberID="viewController">
+                    <view key="view" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="s7a-Bj-ghy">
+                        <rect key="frame" x="0.0" y="64" width="480" height="207"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="2SZ-56-fck" customClass="CalculatorButton">
+                                <rect key="frame" x="446" y="38" width="30" height="66"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="42"/>
+                                <state key="normal" title=")">
+                                    <color key="titleColor" red="0.52156865600000002" green="0.055738424469999999" blue="0.016075289829999999" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="operationPressed:" destination="LsB-XJ-6A9" eventType="touchUpInside" id="hBl-ly-grK"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="kQa-6R-4ig" customClass="CalculatorButton">
+                                <rect key="frame" x="412" y="37" width="30" height="67"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                <fontDescription key="fontDescription" name="Helvetica" family="Helvetica" pointSize="42"/>
+                                <state key="normal" title="(">
+                                    <color key="titleColor" red="0.52156865600000002" green="0.068891513929999995" blue="0.040574637839999997" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="operationPressed:" destination="LsB-XJ-6A9" eventType="touchUpInside" id="hmE-jX-ilx"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="5XT-3i-ZbI" customClass="CalculatorButton">
+                                <rect key="frame" x="6" y="166" width="42" height="35"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                <accessibility key="accessibilityConfiguration" label="sqrt"/>
+                                <fontDescription key="fontDescription" name="MarkerFelt-Thin" family="Marker Felt" pointSize="36"/>
+                                <state key="normal" title="→">
+                                    <color key="titleColor" red="0.52005121139999999" green="0.49506267939999998" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="operationPressed:" destination="LsB-XJ-6A9" eventType="touchUpInside" id="BaL-nl-FMH"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" id="AY2-ym-EbZ" customClass="CalculatorButton">
+                                <rect key="frame" x="6" y="-2" width="42" height="106"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                <accessibility key="accessibilityConfiguration" label="sqrt"/>
+                                <fontDescription key="fontDescription" name="MarkerFelt-Thin" family="Marker Felt" pointSize="74"/>
+                                <state key="normal" title="C">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
+                                    <color key="titleShadowColor" red="1" green="0.044167940320000001" blue="0.022463037839999998" alpha="1" colorSpace="calibratedRGB"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="modePressed:" destination="LsB-XJ-6A9" eventType="touchUpInside" id="5x1-di-LMO"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" hasAttributedTitle="NO" lineBreakMode="middleTruncation" id="RLq-Wm-e6j" customClass="CalculatorButton">
+                                <rect key="frame" x="411" y="157" width="64" height="45"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                <accessibility key="accessibilityConfiguration" label="sqrt"/>
+                                <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="104"/>
+                                <state key="normal" title="=">
+                                    <color key="titleColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="operationPressed:" destination="LsB-XJ-6A9" eventType="touchUpInside" id="8fc-Mk-aWH"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" reversesTitleShadowWhenHighlighted="YES" lineBreakMode="middleTruncation" id="8YH-ZN-kjc" customClass="CalculatorButton">
+                                <rect key="frame" x="6" y="114" width="42" height="47"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                <accessibility key="accessibilityConfiguration" label="sqrt"/>
+                                <fontDescription key="fontDescription" name="HiraKakuProN-W6" family="Hiragino Kaku Gothic ProN" pointSize="24"/>
+                                <state key="normal" title="⬅">
+                                    <color key="titleColor" red="0.48632897479999998" green="0.44301690440000002" blue="0.50749362239999996" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" red="1" green="0.1136061989" blue="0.0048542405030000003" alpha="1" colorSpace="calibratedRGB"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="operationPressed:" destination="LsB-XJ-6A9" eventType="touchUpInside" id="e86-Ns-bXF"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="ws1-Wl-Heb" customClass="CalculatorButton">
+                                <rect key="frame" x="411" y="114" width="31" height="38"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                <fontDescription key="fontDescription" name="MarkerFelt-Thin" family="Marker Felt" pointSize="19"/>
+                                <state key="normal" title="Ans">
+                                    <color key="titleColor" red="0.26647530229999999" green="0.42421951629999999" blue="0.72028459820000001" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="digitPressed:" destination="LsB-XJ-6A9" eventType="touchUpInside" id="NLS-cP-858"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="bfS-7d-Lwi" customClass="CalculatorButton">
+                                <rect key="frame" x="445" y="114" width="31" height="38"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                <fontDescription key="fontDescription" name="Georgia" family="Georgia" pointSize="43"/>
+                                <state key="normal" title="i">
+                                    <color key="titleColor" red="0.44485560699999999" green="0.067859419970000001" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="digitPressed:" destination="LsB-XJ-6A9" eventType="touchUpInside" id="G59-Ic-Hi5"/>
+                                </connections>
+                            </button>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="NPj-f6-acz">
+                                <rect key="frame" x="53" y="105" width="356" height="85"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            </scrollView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="Xjz-Fa-Ndg" customClass="CalculatorButton">
+                                <rect key="frame" x="412" y="3" width="31" height="26"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="25"/>
+                                <state key="normal" title="&lt;">
+                                    <color key="titleColor" red="0.071452420330000002" green="0.52156865600000002" blue="0.017258057560000001" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="modePressed:" destination="LsB-XJ-6A9" eventType="touchUpInside" id="K9f-AL-yG8"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="e8j-3N-iBs" customClass="CalculatorButton">
+                                <rect key="frame" x="446" y="3" width="31" height="26"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="25"/>
+                                <state key="normal" title=">">
+                                    <color key="titleColor" red="0.061740545450000003" green="0.52156865600000002" blue="0.036502042470000003" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="modePressed:" destination="LsB-XJ-6A9" eventType="touchUpInside" id="HMK-iT-awI"/>
+                                </connections>
+                            </button>
+                            <pageControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" id="101-yR-wmO">
+                                <rect key="frame" x="53" y="180" width="341" height="36"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                <connections>
+                                    <action selector="pageControlChanged:" destination="LsB-XJ-6A9" eventType="valueChanged" id="gtW-0W-H5z"/>
+                                </connections>
+                            </pageControl>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" editable="NO" text="Expression Goes Here  " id="EXj-uP-TUw">
+                                <rect key="frame" x="53" y="70" width="356" height="34"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                <gestureRecognizers/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="18"/>
+                                <connections>
+                                    <outlet property="delegate" destination="LsB-XJ-6A9" id="TQa-lC-Ukl"/>
+                                </connections>
+                            </textView>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="6ys-vr-YIn">
+                                <rect key="frame" x="244" y="-2" width="165" height="74"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                <prototypes>
+                                    <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="AnswerCell" textLabel="oCq-lF-fcf" style="IBUITableViewCellStyleDefault" id="wkm-ri-coO">
+                                        <rect key="frame" x="0.0" y="22" width="165" height="44"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                                            <rect key="frame" x="0.0" y="0.0" width="165" height="43"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Answer" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="oCq-lF-fcf">
+                                                    <rect key="frame" x="10" y="0.0" width="145" height="43"/>
+                                                    <autoresizingMask key="autoresizingMask"/>
+                                                    <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                                </label>
+                                            </subviews>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                        </view>
+                                    </tableViewCell>
+                                </prototypes>
+                                <connections>
+                                    <outlet property="dataSource" destination="LsB-XJ-6A9" id="yam-aA-bQO"/>
+                                    <outlet property="delegate" destination="LsB-XJ-6A9" id="NEz-BP-xI3"/>
+                                </connections>
+                            </tableView>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="m9v-uO-3ub">
+                                <rect key="frame" x="53" y="-2" width="191" height="74"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                <prototypes>
+                                    <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="Expression" textLabel="6wx-df-lML" style="IBUITableViewCellStyleDefault" id="xIa-SK-5ez">
+                                        <rect key="frame" x="0.0" y="22" width="191" height="44"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                                            <rect key="frame" x="0.0" y="0.0" width="191" height="43"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Expression" textAlignment="right" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="6wx-df-lML">
+                                                    <rect key="frame" x="10" y="0.0" width="171" height="43"/>
+                                                    <autoresizingMask key="autoresizingMask"/>
+                                                    <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
+                                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                                </label>
+                                            </subviews>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                        </view>
+                                    </tableViewCell>
+                                </prototypes>
+                                <connections>
+                                    <outlet property="dataSource" destination="LsB-XJ-6A9" id="ytd-fd-3UU"/>
+                                    <outlet property="delegate" destination="LsB-XJ-6A9" id="hu9-RU-yRK"/>
+                                </connections>
+                            </tableView>
+                        </subviews>
+                        <color key="backgroundColor" red="0.0" green="0.0071431887350000001" blue="0.68030532529999999" alpha="1" colorSpace="calibratedRGB"/>
+                        <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
+                        <simulatedOrientationMetrics key="simulatedOrientationMetrics" orientation="landscapeRight"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="EL9-tK-MWb">
+                        <barButtonItem key="leftBarButtonItem" title="Menu" id="fio-Hc-IxP">
+                            <connections>
+                                <action selector="backToMenu:" destination="LsB-XJ-6A9" id="U4f-Yh-0Rg"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <simulatedOrientationMetrics key="simulatedOrientationMetrics" orientation="landscapeRight"/>
+                    <connections>
+                        <outlet property="answersTable" destination="6ys-vr-YIn" id="t6O-ht-JDf"/>
+                        <outlet property="buttonScrollView" destination="NPj-f6-acz" id="tdd-v9-7pm"/>
+                        <outlet property="expressionTextView" destination="EXj-uP-TUw" id="1vU-CT-J9c"/>
+                        <outlet property="expressions" destination="m9v-uO-3ub" id="VWY-kx-UlU"/>
+                        <outlet property="pageControl" destination="101-yR-wmO" id="hdg-FG-WEq"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="0VH-2S-m56" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1326" y="-2490"/>
         </scene>
         <!--Edit Equation Setting View Controller-->
         <scene sceneID="VSD-yC-512">
@@ -2334,7 +2598,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="3d9-f8-pue" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1180" y="-1933"/>
+            <point key="canvasLocation" x="1706" y="-1933"/>
         </scene>
         <!--Equations Table View Controller - Equations-->
         <scene sceneID="xgt-X0-JNs">
@@ -2720,11 +2984,31 @@
             </objects>
             <point key="canvasLocation" x="542" y="-424"/>
         </scene>
+        <!--Navigation Controller - Expression-->
+        <scene sceneID="86s-WN-f09">
+            <objects>
+                <navigationController id="Vij-gE-qIm" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Expression" image="ExpressionTab.png" id="S8n-Cx-ZhT"/>
+                    <toolbarItems/>
+                    <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" barStyle="blackOpaque" prompted="NO"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" barStyle="blackOpaque" id="uyz-wJ-8UH">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="uft-zT-DbG" kind="relationship" relationship="rootViewController" id="Gd6-hD-qsV"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="tLf-C7-qSV" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="262" y="-2131"/>
+        </scene>
     </scenes>
     <resources>
         <image name="EquationTab.png" width="30" height="30"/>
         <image name="ExpressionTab.png" width="40" height="16"/>
-        <image name="GraphTab.png" width="30" height="30"/>
+        <image name="GraphTabSmall.png" width="30" height="30"/>
         <image name="TableTab.png" width="30" height="30"/>
     </resources>
     <simulatedMetricsContainer key="defaultSimulatedMetrics">
@@ -2733,9 +3017,9 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
+        <segue reference="S5F-C6-SRl"/>
+        <segue reference="Xj8-yM-BV9"/>
         <segue reference="cUR-B8-9rD"/>
         <segue reference="LGp-AV-KoP"/>
-        <segue reference="S5F-C6-SRl"/>
-        <segue reference="dKO-hV-BEj"/>
     </inferredMetricsTieBreakers>
 </document>

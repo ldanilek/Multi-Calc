@@ -41,6 +41,10 @@ static void swizzle(void) {
     Method fillColor = class_getInstanceMethod([UIBezierPath class], @selector(colorFill));
     Method fill = class_getInstanceMethod([UIBezierPath class], @selector(fill));
     method_exchangeImplementations(fillColor, fill);
+    
+    Method oldStringFromNumber = class_getInstanceMethod([NSNumberFormatter class], @selector(stringFromNumber:));
+    Method newStringFromNumber = class_getInstanceMethod([NSNumberFormatter class], @selector(filteredStringFromNumber:));
+    method_exchangeImplementations(oldStringFromNumber, newStringFromNumber);
 }
 
 int main(int argc, char *argv[])

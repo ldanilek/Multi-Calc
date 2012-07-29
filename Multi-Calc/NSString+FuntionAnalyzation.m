@@ -320,7 +320,7 @@ typedef double(^ImplicitFunctionDifference)(double x, double y);
     NSString *phantomString = [NSString stringWithString:self];
     
     for (int index=1; index<phantomString.length; index++) {
-        NSString *ending = [phantomString substringFromIndex:index];
+        NSString *ending = [phantomString substringFromIndex:index];//go through all possible endings
         if ([ending hasPrefix:@")"]) {//end of parenthetical expression
             NSString *after = [phantomString substringFromIndex:index+1];
             if (after.length) {
@@ -332,7 +332,20 @@ typedef double(^ImplicitFunctionDifference)(double x, double y);
                     phantomString=[NSString stringWithFormat:@"%@*%@", before, after];
                 }
             }
-        } else if ([[NSString parenthesisPrefixes] containsObjectWhichPasses:^(NSString *string) {return [ending hasPrefix:string];}]) {//looks funny!
+        } else if ([[NSString parenthesisPrefixes] containsObjectWhichPasses:^(NSString *prefix) {
+            BOOL isPrefix = [ending hasPrefix:prefix];
+            BOOL parenthesisAfter = NO;
+            if (prefix.length<ending.length) {
+                NSRange rangeOfParenthesis = NSMakeRange(prefix.length, 1);
+                NSString *maybeParenthesis = [ending substringWithRange:rangeOfParenthesis];
+                parenthesisAfter=[maybeParenthesis isEqualToString:@"("];
+            }
+            BOOL isFunction = isPrefix&&parenthesisAfter;
+            if ([prefix isEqualToString:@"("]) {
+                isFunction = isPrefix;
+            }
+            return isFunction;
+        }]) {//looks funny!
             
             NSString *before = [phantomString substringToIndex:index];
             BOOL hasOperationBefore = [[NSString operationsBeforeParenthesis] containsObjectWhichPasses:^(NSString *string){

@@ -28,7 +28,7 @@
     void(^addValueForConstant)(NSString *, NSString *) = ^(NSString *number, NSString *constant) {
         [constantDictionary setValue:number forKey:constant];
     };
-    addValueForConstant(@"3.1415926535897932384626433832795", @"pi");
+    addValueForConstant(@"3.141592653589793238462643383279503", @"pi");
     addValueForConstant(@"2.71828182845904523536028747135266249", @"e");
     addValueForConstant(@"6.02214129*10^23", @"Avagadro");
     addValueForConstant(@"4.184", @"specific");

@@ -14,7 +14,7 @@
 
 @implementation NSNumber (ExpressionNumber)
 
-- (id <MathExpressionProtocol>)derivativeWithXConstant:(BOOL)xConstant withRespectTo:(NSString *)variable {
+- (id <MathExpressionProtocol>)derivativeWithConstant:(NSString *)constantVariable withRespectTo:(NSString *)variable {
     return [self derivative];
 }
 
@@ -22,15 +22,11 @@
     return [self derivative];
 }
 
-- (id <MathExpressionProtocol>)derivativeWithXConstant {
-    return [self derivative];
+- (Function)slopeWithConstant:(NSString *)constantVariable withRespectTo:(NSString *)variable {
+    return [self slope];
 }
 
-- (id <MathExpressionProtocol>)derivativeWithXConstant:(BOOL)xConstant {
-    return [self derivativeWithXConstant];
-}
-
-- (Function2Inputs)slopeWithXConstant {
+- (Function)slopeWithRespectTo:(NSString *)variable {
     return [self slope];
 }
 
@@ -41,42 +37,55 @@
     };
 }
 
-- (Function2Inputs)slope {
+- (Function)slope {
     double mySlope=0;
-    return ^(double x, double y) {
+    return ^(double x) {
         return mySlope;
     };
 }
-/*
-- (Function)root {
-    Function myFunction = [self.function copy];
-    Function mySlope = [self.slope copy];
-    int precision = 10;
-    Function root = ^ (double guess) {
-        for (int n=0; n<=precision; n++) {
-            guess=-1*myFunction(guess)/mySlope(guess) + guess;
-        }
-        return guess;
-    };
-    return root;
-}*/
 
-- (RootImplicit)root {
+- (RootImplicit)rootWithInput:(NSString *)inputVariable andGuess:(NSString *)guessVariable {
     double myDoubleValue = [self doubleValue];
     BOOL isARoot = !myDoubleValue;
-    RootImplicit root = ^(double x, double guess, int precision) {
-        double answer = NIL_VALUE;
-        if (isARoot) {
-            answer = guess;
-        }
-        return answer;
-    };
+    RootImplicit root;
+    if (isARoot) {
+        root = ^(double x, double guess, int precision) {
+            return guess;
+        };
+    } else {
+        root = ^(double x, double guess, int precision) {
+            return NIL_VALUE;
+        };
+    }
     return root;
 }
 
-- (Function)xFunction {
+- (RootOneVariable)rootWithVariable:(NSString *)variable {
+    double myDoubleValue = [self doubleValue];
+    BOOL isARoot = !myDoubleValue;
+    RootOneVariable root;
+    if (isARoot) {
+        root = ^(double guess, int precision) {
+            return guess;
+        };
+    } else {
+        root = ^(double guess, int precision) {
+            return NIL_VALUE;
+        };
+    }
+    return root;
+}
+
+- (Function)functionWithVariable:(NSString *)variable {
     double myValue = [self doubleValue];
     return ^(double x) {
+        return myValue;
+    };
+}
+
+- (Function2Inputs)functionWithVariables:(NSString *)var1 :(NSString *)var2 {
+    double myValue = [self doubleValue];
+    return ^(double x, double y) {
         return myValue;
     };
 }
@@ -167,6 +176,10 @@
     return YES;
 }
 
+- (BOOL)isConstantWithConstant:(NSString *)constantVariable {
+    return YES;
+}
+
 - (NSNumber *)factorOut:(NSNumber *)factor {
     double value = [self doubleValue]/[factor doubleValue];
     if (factor.imaginary) {
@@ -253,6 +266,14 @@
         return ([number doubleValue]==[self doubleValue]&&number.imaginary==self.imaginary);
     }
     return NO;
+}
+
+- (id <MathExpressionProtocol>)antiderivativeWithRespectTo:(NSString *)variable {
+    Expression *x = [[Expression alloc] init];
+    x.operation=OperationVariable;
+    x.variable=variable;
+    Expression *multiplyByX = [Expression expressionType:OperationMultiply operand:self additionalOperands:@[variable]];
+    return multiplyByX;
 }
 
 - (NSSet *)factors {

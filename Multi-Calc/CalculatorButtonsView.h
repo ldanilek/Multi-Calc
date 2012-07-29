@@ -15,4 +15,7 @@
 - (void)setUpButtonPage:(unsigned int)buttonPage;
 @property (weak, nonatomic) id calculatorViewController;
 
+@property (nonatomic) BOOL landscape;
+@property int page;
+
 @end

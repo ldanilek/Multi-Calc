@@ -14,8 +14,16 @@
 
 @implementation NSDecimalNumber (AdvancedMath)
 
+#define DECIMAL_INFINITY 102938485
+
+- (BOOL)isInfinity {
+    unsigned long long myValue = [self unsignedLongLongValue];
+    
+    return myValue==DECIMAL_INFINITY;
+}
+
 + (NSDecimalNumber *)infinity {
-    return [NSDecimalNumber decimalNumberWithString:@"4212342.9696"];
+    return [NSDecimalNumber decimalNumberWithMantissa:DECIMAL_INFINITY exponent:0 isNegative:NO];
 }
 
 - (NSDecimalNumber *)sine {
@@ -162,20 +170,27 @@
 
 - (NSDecimalNumber *)naturalLog {
     //g-1+n/e^g=x
-    NSDecimalNumber *e = [NSDecimalNumber e];
-    NSDecimalNumber *lowerGuess = [NSDecimalNumber zero];
-    while (pow(M_E, [lowerGuess doubleValue])<[self doubleValue]) {
-        lowerGuess=[lowerGuess decimalNumberByAdding:[NSDecimalNumber one]];
+    if ([self doubleValue]||[self longLongValue]) {
+        NSDecimalNumber *e = [NSDecimalNumber e];
+        NSDecimalNumber *lowerGuess = [NSDecimalNumber zero];
+        while (pow(M_E, [lowerGuess doubleValue])<[self doubleValue]) {
+            lowerGuess=[lowerGuess decimalNumberByAdding:[NSDecimalNumber one]];
+        }
+        NSDecimalNumber *guess = lowerGuess;
+        for (int n=0; n<=50; n++) {
+            if (![guess isInfinity]) {
+                NSDecimalNumber *previousGuess = [guess copyDecimal];
+                guess=[previousGuess decimalNumberBySubtracting:[NSDecimalNumber one]];
+                NSDecimalNumber *eToPower = [e toPower:previousGuess];
+                guess=[guess decimalNumberByAdding:[self decimalNumberByDividingBy:eToPower]];
+            }
+            
+        }
+        NSLog(@"ln(%@)=%@", [self display], [guess display]);
+        return guess;
+    } else {
+        return [NSDecimalNumber infinity];
     }
-    NSDecimalNumber *guess = lowerGuess;
-    for (int n=0; n<=50; n++) {
-        NSDecimalNumber *previousGuess = [guess copyDecimal];
-        guess=[previousGuess decimalNumberBySubtracting:[NSDecimalNumber one]];
-        NSDecimalNumber *eToPower = [e toPower:previousGuess];
-        guess=[guess decimalNumberByAdding:[self decimalNumberByDividingBy:eToPower]];
-    }
-    NSLog(@"ln(%@)=%@", [self display], [guess display]);
-    return guess;
 }
 
 - (NSDecimalNumber *)logBase10 {
@@ -293,7 +308,7 @@
 }
 
 + (NSDecimalNumber *)twoPi {
-    return [[NSDecimalNumber decimalNumberWithString:@"3.1415926535897932384626433832795"] decimalNumberByMultiplyingBy:[NSDecimalNumber two]];
+    return [[NSDecimalNumber pi] decimalNumberByMultiplyingBy:[NSDecimalNumber two]];
 }
 
 - (NSDecimalNumber *)absoluteValue {
@@ -335,28 +350,62 @@
 
 //swizzle!
 - (NSDecimalNumber *)addDecimal:(NSDecimalNumber *)decimalNumber {
+    if ([self isInfinity]||[decimalNumber isInfinity]) {
+        return [NSDecimalNumber infinity];
+    }
     NSDecimalNumber *oldImplementation = [self addDecimal:decimalNumber];
-    oldImplementation.imaginary=self.imaginary;
+    if (self.imaginary) {
+        oldImplementation.imaginary=YES;
+    }
     return oldImplementation;
 }
 
 - (NSDecimalNumber *)subtractDecimal:(NSDecimalNumber *)decimalNumber {
+    if ([self isInfinity]||[decimalNumber isInfinity]) {
+        return [NSDecimalNumber infinity];
+    }
     NSDecimalNumber *subtract = [self subtractDecimal:decimalNumber];
-    subtract.imaginary=self.imaginary;
+    if (self.imaginary) {
+        subtract.imaginary=YES;
+    }
+    
     return subtract;
 }
 
 - (NSDecimalNumber *)multiplyDecimal:(NSDecimalNumber *)decimalNumber {
+    if ([self isInfinity]||[decimalNumber isInfinity]) {
+        return [NSDecimalNumber infinity];
+    }
     NSDecimalNumber *multiply = [self multiplyDecimal:decimalNumber];
-    if ((self.imaginary||decimalNumber.imaginary)&&!(self.imaginary&&decimalNumber.imaginary)) {
+    BOOL imaginary = self.imaginary;
+    BOOL otherImaginary = decimalNumber.imaginary;
+    if ((imaginary||otherImaginary)&&!(imaginary&&otherImaginary)) {
         multiply.imaginary=YES;
     }
     return multiply;
 }
 
-- (NSDecimalNumber *)divideDecimal:(NSDecimalNumber *)decimalNumber { 
-    NSDecimalNumber *divide = [self divideDecimal:decimalNumber];
-    if ((self.imaginary||decimalNumber.imaginary)&&!(self.imaginary&&decimalNumber.imaginary)) {
+- (NSDecimalNumber *)divideDecimal:(NSDecimalNumber *)decimalNumber {
+    if ([self isInfinity]) {
+        return [NSDecimalNumber infinity];
+    }
+    if ([decimalNumber isInfinity]) {
+        return [NSDecimalNumber zero];
+    }
+    NSDecimalNumber *divide;
+    @try {
+        divide = [self divideDecimal:decimalNumber];
+    }
+    @catch (NSException *exception) {
+        NSLog(@"Divide Not Work %@", exception);
+        if ([exception.name isEqualToString:NSDecimalNumberDivideByZeroException]) {
+            divide = [NSDecimalNumber infinity];
+        }
+        
+    }
+    BOOL imaginary = self.imaginary;
+    BOOL otherImaginary = decimalNumber.imaginary;
+    if ((imaginary||otherImaginary)&&!(imaginary&&otherImaginary)) {
         divide.imaginary=YES;
     }
     return divide;
@@ -369,7 +418,7 @@
 }
 
 + (NSDecimalNumber *)pi {
-    return [NSDecimalNumber decimalNumberWithString:@"3.1415926535897932384626433832795"];
+    return [NSDecimalNumber decimalNumberWithString:@"3.14159265358979323846264338327950288"];
 }
 
 - (NSDecimalNumber *)convertFromDegreesToRadians {

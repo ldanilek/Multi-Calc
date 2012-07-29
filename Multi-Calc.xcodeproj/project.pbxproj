@@ -81,6 +81,7 @@
 		9B3738AC157AB2800099F3DF /* Multi-Calc-Prefix.pch in Headers */ = {isa = PBXBuildFile; fileRef = 9B70355D14CFDE1F000D5F41 /* Multi-Calc-Prefix.pch */; };
 		9B44A9CC14D09FC600FFBE6A /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */; };
 		9B44A9CF14D09FE100FFBE6A /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B44A9CE14D09FE100FFBE6A /* CoreData.framework */; };
+		9B49F4AF15C38DB100079B3F /* GraphTabSmall.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B49F4AE15C38DB100079B3F /* GraphTabSmall.png */; };
 		9B52FC6D155B0CF2005A378C /* AppHelpViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B52FC6C155B0CF1005A378C /* AppHelpViewController.m */; };
 		9B5388AC1512A3D10063F2F6 /* NSString+FuntionAnalyzation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5388AB1512A3D00063F2F6 /* NSString+FuntionAnalyzation.m */; };
 		9B58415A14F1E255004A487A /* VariablePickerTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B58415914F1E254004A487A /* VariablePickerTableViewController.m */; };
@@ -201,7 +202,6 @@
 		9BA7ED5B15BC2DFB00FC4809 /* TestFlight.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B3738A5157AA66D0099F3DF /* TestFlight.h */; };
 		9BA7ED5D15BC2E4B00FC4809 /* libz.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 9BA7ED5C15BC2E4700FC4809 /* libz.dylib */; };
 		9BA7ED6315BDE38E00FC4809 /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9BA7ED6215BDE38A00FC4809 /* CoreMotion.framework */; };
-		9BA7ED7415BF6E5300FC4809 /* GraphTab.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA7ED7315BF6E4900FC4809 /* GraphTab.png */; };
 		9BA7ED7615BF70AB00FC4809 /* TableTab.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA7ED7515BF70A700FC4809 /* TableTab.png */; };
 		9BA7ED7815BF723900FC4809 /* EquationTab.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA7ED7715BF723600FC4809 /* EquationTab.png */; };
 		9BA7ED7A15BF734700FC4809 /* ExpressionTab.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA7ED7915BF734300FC4809 /* ExpressionTab.png */; };
@@ -306,6 +306,7 @@
 		9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
 		9B44A9CE14D09FE100FFBE6A /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
 		9B48171F14DC812B0083770F /* ProgramBrains.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProgramBrains.h; sourceTree = "<group>"; };
+		9B49F4AE15C38DB100079B3F /* GraphTabSmall.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = GraphTabSmall.png; sourceTree = "<group>"; };
 		9B52FC6B155B0CF1005A378C /* AppHelpViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AppHelpViewController.h; sourceTree = "<group>"; };
 		9B52FC6C155B0CF1005A378C /* AppHelpViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AppHelpViewController.m; sourceTree = "<group>"; };
 		9B5388AA1512A3D00063F2F6 /* NSString+FuntionAnalyzation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSString+FuntionAnalyzation.h"; sourceTree = "<group>"; };
@@ -453,9 +454,9 @@
 		9B9B2CF6156C2765005265BC /* NSDecimalNumber+AdvancedMath.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSDecimalNumber+AdvancedMath.m"; sourceTree = "<group>"; };
 		9B9B2CF9156C46A4005265BC /* NSNumberFormatter+DecimalNumber.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSNumberFormatter+DecimalNumber.h"; sourceTree = "<group>"; };
 		9B9B2CFA156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSNumberFormatter+DecimalNumber.m"; sourceTree = "<group>"; };
-		9BA026DF14E797570009E17C /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = "<group>"; };
-		9BA026EC14E799840009E17C /* Default-Portrait~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-Portrait~ipad.png"; sourceTree = "<group>"; };
-		9BA026EE14E79F470009E17C /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x.png"; sourceTree = "<group>"; };
+		9BA026DF14E797570009E17C /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = Default.png; path = ../Default.png; sourceTree = "<group>"; };
+		9BA026EC14E799840009E17C /* Default-Portrait~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Default-Portrait~ipad.png"; path = "../Default-Portrait~ipad.png"; sourceTree = "<group>"; };
+		9BA026EE14E79F470009E17C /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Default@2x.png"; path = "../Default@2x.png"; sourceTree = "<group>"; };
 		9BA66E6014DF331900FF8122 /* MathTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MathTableViewController.h; sourceTree = "<group>"; };
 		9BA66E6114DF331A00FF8122 /* MathTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MathTableViewController.m; sourceTree = "<group>"; };
 		9BA66E6714DF3C0D00FF8122 /* RotatableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RotatableViewController.h; sourceTree = "<group>"; };
@@ -486,10 +487,9 @@
 		9BA7ED5715BADB2B00FC4809 /* UIBezierPath+ColorPath.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIBezierPath+ColorPath.m"; sourceTree = "<group>"; };
 		9BA7ED5C15BC2E4700FC4809 /* libz.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libz.dylib; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/usr/lib/libz.dylib; sourceTree = DEVELOPER_DIR; };
 		9BA7ED6215BDE38A00FC4809 /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
-		9BA7ED7315BF6E4900FC4809 /* GraphTab.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = GraphTab.png; sourceTree = "<group>"; };
-		9BA7ED7515BF70A700FC4809 /* TableTab.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = TableTab.png; sourceTree = "<group>"; };
-		9BA7ED7715BF723600FC4809 /* EquationTab.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = EquationTab.png; sourceTree = "<group>"; };
-		9BA7ED7915BF734300FC4809 /* ExpressionTab.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ExpressionTab.png; sourceTree = "<group>"; };
+		9BA7ED7515BF70A700FC4809 /* TableTab.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = TableTab.png; path = ../TableTab.png; sourceTree = "<group>"; };
+		9BA7ED7715BF723600FC4809 /* EquationTab.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = EquationTab.png; path = ../EquationTab.png; sourceTree = "<group>"; };
+		9BA7ED7915BF734300FC4809 /* ExpressionTab.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = ExpressionTab.png; path = ../ExpressionTab.png; sourceTree = "<group>"; };
 		9BAA1B9D151AB9F600AAB58E /* TableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TableViewController.h; sourceTree = "<group>"; };
 		9BAA1B9E151AB9F600AAB58E /* TableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TableViewController.m; sourceTree = "<group>"; };
 		9BAA408914F59F1C007F4308 /* SecondScientificIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondScientificIcon.png; sourceTree = "<group>"; };
@@ -532,10 +532,10 @@
 		9BE2315014F9D658007B0465 /* NSString+MathematicAnalyzation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSString+MathematicAnalyzation.m"; sourceTree = "<group>"; };
 		9BE891EC1559FEAA00A9C8DC /* UIViewController+Convenience.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIViewController+Convenience.h"; sourceTree = "<group>"; };
 		9BE891ED1559FEAA00A9C8DC /* UIViewController+Convenience.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIViewController+Convenience.m"; sourceTree = "<group>"; };
-		9BEB5EA7157D751400238CC5 /* multiCalcIconiPhoneReg.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = multiCalcIconiPhoneReg.png; sourceTree = "<group>"; };
-		9BEB5EAA157D755900238CC5 /* multiCalcIconiPhoneRetina.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = multiCalcIconiPhoneRetina.png; sourceTree = "<group>"; };
-		9BEB5EAC157D759500238CC5 /* multiCalcIconiPadReg.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = multiCalcIconiPadReg.png; sourceTree = "<group>"; };
-		9BEB5EAE157D75EC00238CC5 /* multiCalcIconiPadRetina.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = multiCalcIconiPadRetina.png; sourceTree = "<group>"; };
+		9BEB5EA7157D751400238CC5 /* multiCalcIconiPhoneReg.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = multiCalcIconiPhoneReg.png; path = ../multiCalcIconiPhoneReg.png; sourceTree = "<group>"; };
+		9BEB5EAA157D755900238CC5 /* multiCalcIconiPhoneRetina.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = multiCalcIconiPhoneRetina.png; path = ../multiCalcIconiPhoneRetina.png; sourceTree = "<group>"; };
+		9BEB5EAC157D759500238CC5 /* multiCalcIconiPadReg.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = multiCalcIconiPadReg.png; path = ../multiCalcIconiPadReg.png; sourceTree = "<group>"; };
+		9BEB5EAE157D75EC00238CC5 /* multiCalcIconiPadRetina.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = multiCalcIconiPadRetina.png; path = ../multiCalcIconiPadRetina.png; sourceTree = "<group>"; };
 		9BEF974714EB1CD300360B71 /* PlaneBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PlaneBrain.h; sourceTree = "<group>"; };
 		9BEF974814EB1CD300360B71 /* PlaneBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PlaneBrain.m; sourceTree = "<group>"; };
 		9BF7680914F69D1000BBE242 /* SecondGrapherIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondGrapherIcon.png; sourceTree = "<group>"; };
@@ -594,16 +594,22 @@
 		9B238C6B1554A00B00AFDB8D /* Categories */ = {
 			isa = PBXGroup;
 			children = (
+				9B99DD511598087F00AF3DBF /* UIView+Drawing.h */,
+				9B99DD521598087F00AF3DBF /* UIView+Drawing.m */,
+				9BA7ED5615BADB2700FC4809 /* UIBezierPath+ColorPath.h */,
+				9BA7ED5715BADB2B00FC4809 /* UIBezierPath+ColorPath.m */,
+				9B6A6B3715A7B77700FA44BB /* UITabBarController+Rotation.h */,
+				9B6A6B3815A7B77700FA44BB /* UITabBarController+Rotation.m */,
+				9B6A6B3B15A865E800FA44BB /* UINavigationController+Rotation.h */,
+				9B6A6B3C15A865E800FA44BB /* UINavigationController+Rotation.m */,
 				9BE2314C14F97B98007B0465 /* NSString+ConvenienceString.h */,
 				9BE2314D14F97B98007B0465 /* NSString+ConvenienceString.m */,
+				9B639C7A155DA3870001F45C /* NSSet+Expression.h */,
+				9B639C7B155DA3880001F45C /* NSSet+Expression.m */,
 				9BB0F9AB158164B20051374F /* NSObject+Convenience.h */,
 				9BB0F9AC158164B20051374F /* NSObject+Convenience.m */,
 				9BD3C5801516938E00FB603C /* NSArray+Convenience.h */,
 				9BD3C5811516938F00FB603C /* NSArray+Convenience.m */,
-				9BE2314F14F9D658007B0465 /* NSString+MathematicAnalyzation.h */,
-				9BE2315014F9D658007B0465 /* NSString+MathematicAnalyzation.m */,
-				9B5388AA1512A3D00063F2F6 /* NSString+FuntionAnalyzation.h */,
-				9B5388AB1512A3D00063F2F6 /* NSString+FuntionAnalyzation.m */,
 				9B238C681554A00000AFDB8D /* UIColor+Convenience.h */,
 				9B238C691554A00200AFDB8D /* UIColor+Convenience.m */,
 				9BE891EC1559FEAA00A9C8DC /* UIViewController+Convenience.h */,
@@ -758,7 +764,6 @@
 				9B70360414CFE0E3000D5F41 /* ProgramQuikCalc.m */,
 				9B0D94D41506D92300E423C5 /* ProgramFormula.css */,
 				9B238C651554979E00AFDB8D /* ProgramBasicFormula.css */,
-				9B238C6C1554C74400AFDB8D /* SteveJobs.html */,
 				9B70360614CFE0E3000D5F41 /* ProgramViewController.h */,
 				9B70360714CFE0E3000D5F41 /* ProgramViewController.m */,
 				9B2AA7CF14D0A9FE00AC5675 /* Convert */,
@@ -826,6 +831,8 @@
 			isa = PBXGroup;
 			children = (
 				9B3738A2157AA66D0099F3DF /* libTestFlight.a */,
+				9BA7ED5C15BC2E4700FC4809 /* libz.dylib */,
+				9B3738A9157AA80A0099F3DF /* libz.dylib */,
 				9B3738A3157AA66D0099F3DF /* README.txt */,
 				9B3738A4157AA66D0099F3DF /* release_notes.txt */,
 				9B3738A5157AA66D0099F3DF /* TestFlight.h */,
@@ -889,19 +896,6 @@
 		9B70354014CFDE1D000D5F41 = {
 			isa = PBXGroup;
 			children = (
-				9BA7ED5C15BC2E4700FC4809 /* libz.dylib */,
-				9BEB5EAE157D75EC00238CC5 /* multiCalcIconiPadRetina.png */,
-				9BEB5EAC157D759500238CC5 /* multiCalcIconiPadReg.png */,
-				9BEB5EAA157D755900238CC5 /* multiCalcIconiPhoneRetina.png */,
-				9BEB5EA7157D751400238CC5 /* multiCalcIconiPhoneReg.png */,
-				9B3738A9157AA80A0099F3DF /* libz.dylib */,
-				9BA026EE14E79F470009E17C /* Default@2x.png */,
-				9BA026EC14E799840009E17C /* Default-Portrait~ipad.png */,
-				9BA026DF14E797570009E17C /* Default.png */,
-				9BA7ED7315BF6E4900FC4809 /* GraphTab.png */,
-				9BA7ED7515BF70A700FC4809 /* TableTab.png */,
-				9BA7ED7715BF723600FC4809 /* EquationTab.png */,
-				9BA7ED7915BF734300FC4809 /* ExpressionTab.png */,
 				9B70355514CFDE1F000D5F41 /* Multi-Calc */,
 				9B70357614CFDE20000D5F41 /* Multi-CalcTests */,
 				9B26621E15A1DE720000750F /* Multi-Calc Mac */,
@@ -947,27 +941,8 @@
 				9B70356414CFDE1F000D5F41 /* MainStoryboard_iPadCalc.storyboard */,
 				9B70356714CFDE1F000D5F41 /* MultiCalcViewController.h */,
 				9B70356814CFDE1F000D5F41 /* MultiCalcViewController.m */,
-				9B99DD511598087F00AF3DBF /* UIView+Drawing.h */,
-				9B99DD521598087F00AF3DBF /* UIView+Drawing.m */,
-				9BA7ED5615BADB2700FC4809 /* UIBezierPath+ColorPath.h */,
-				9BA7ED5715BADB2B00FC4809 /* UIBezierPath+ColorPath.m */,
-				9B6A6B3715A7B77700FA44BB /* UITabBarController+Rotation.h */,
-				9B6A6B3815A7B77700FA44BB /* UITabBarController+Rotation.m */,
-				9B6A6B3B15A865E800FA44BB /* UINavigationController+Rotation.h */,
-				9B6A6B3C15A865E800FA44BB /* UINavigationController+Rotation.m */,
 				9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */,
-				9B639C7A155DA3870001F45C /* NSSet+Expression.h */,
-				9B639C7B155DA3880001F45C /* NSSet+Expression.m */,
-				9B639C71155C8C4B0001F45C /* Expression.h */,
-				9B639C72155C8C4B0001F45C /* Expression.m */,
-				9B89CDDC1561ECA900447497 /* NumberValue.h */,
-				9B89CDDD1561ECA900447497 /* NumberValue.m */,
-				9B639C77155C96C50001F45C /* NSNumber+ExpressionNumber.h */,
-				9B639C78155C96C50001F45C /* NSNumber+ExpressionNumber.m */,
-				9B9B2CF5156C2765005265BC /* NSDecimalNumber+AdvancedMath.h */,
-				9B9B2CF6156C2765005265BC /* NSDecimalNumber+AdvancedMath.m */,
-				9B9B2CF9156C46A4005265BC /* NSNumberFormatter+DecimalNumber.h */,
-				9B9B2CFA156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m */,
+				9BA3FE5515C3898E000B2572 /* Computation */,
 				9B3738A1157AA66D0099F3DF /* TestFlightSDK1 */,
 				9BA6B2BE14E20E50005C7B2F /* Todo.html */,
 				9B238C6B1554A00B00AFDB8D /* Categories */,
@@ -1021,6 +996,17 @@
 		9B70359F14CFDEBA000D5F41 /* Media */ = {
 			isa = PBXGroup;
 			children = (
+				9BA026EE14E79F470009E17C /* Default@2x.png */,
+				9BA026EC14E799840009E17C /* Default-Portrait~ipad.png */,
+				9BA026DF14E797570009E17C /* Default.png */,
+				9BA7ED7515BF70A700FC4809 /* TableTab.png */,
+				9BA7ED7715BF723600FC4809 /* EquationTab.png */,
+				9B49F4AE15C38DB100079B3F /* GraphTabSmall.png */,
+				9BA7ED7915BF734300FC4809 /* ExpressionTab.png */,
+				9BEB5EAE157D75EC00238CC5 /* multiCalcIconiPadRetina.png */,
+				9BEB5EAC157D759500238CC5 /* multiCalcIconiPadReg.png */,
+				9BEB5EAA157D755900238CC5 /* multiCalcIconiPhoneRetina.png */,
+				9BEB5EA7157D751400238CC5 /* multiCalcIconiPhoneReg.png */,
 				9B70358814CFDEAB000D5F41 /* Basso.aiff */,
 				9B70358914CFDEAB000D5F41 /* Blow.aiff */,
 				9B70358C14CFDEAB000D5F41 /* default Icon1.png */,
@@ -1047,8 +1033,30 @@
 				9BA6B2BA14E0FA8C005C7B2F /* matrixDeterminant3x3.png */,
 				9B7035B714CFE05C000D5F41 /* Description.rtf */,
 				9B70363B14CFE0FD000D5F41 /* Template.rtf */,
+				9B238C6C1554C74400AFDB8D /* SteveJobs.html */,
 			);
 			name = Media;
+			sourceTree = "<group>";
+		};
+		9BA3FE5515C3898E000B2572 /* Computation */ = {
+			isa = PBXGroup;
+			children = (
+				9B639C71155C8C4B0001F45C /* Expression.h */,
+				9B639C72155C8C4B0001F45C /* Expression.m */,
+				9B89CDDC1561ECA900447497 /* NumberValue.h */,
+				9B89CDDD1561ECA900447497 /* NumberValue.m */,
+				9B639C77155C96C50001F45C /* NSNumber+ExpressionNumber.h */,
+				9B639C78155C96C50001F45C /* NSNumber+ExpressionNumber.m */,
+				9B9B2CF5156C2765005265BC /* NSDecimalNumber+AdvancedMath.h */,
+				9B9B2CF6156C2765005265BC /* NSDecimalNumber+AdvancedMath.m */,
+				9B9B2CF9156C46A4005265BC /* NSNumberFormatter+DecimalNumber.h */,
+				9B9B2CFA156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m */,
+				9BE2314F14F9D658007B0465 /* NSString+MathematicAnalyzation.h */,
+				9BE2315014F9D658007B0465 /* NSString+MathematicAnalyzation.m */,
+				9B5388AA1512A3D00063F2F6 /* NSString+FuntionAnalyzation.h */,
+				9B5388AB1512A3D00063F2F6 /* NSString+FuntionAnalyzation.m */,
+			);
+			name = Computation;
 			sourceTree = "<group>";
 		};
 		9BA66E6614DF332A00FF8122 /* Reference */ = {
@@ -1288,10 +1296,10 @@
 				9BEB5EAB157D755900238CC5 /* multiCalcIconiPhoneRetina.png in Resources */,
 				9BEB5EAD157D759500238CC5 /* multiCalcIconiPadReg.png in Resources */,
 				9BEB5EAF157D75EC00238CC5 /* multiCalcIconiPadRetina.png in Resources */,
-				9BA7ED7415BF6E5300FC4809 /* GraphTab.png in Resources */,
 				9BA7ED7615BF70AB00FC4809 /* TableTab.png in Resources */,
 				9BA7ED7815BF723900FC4809 /* EquationTab.png in Resources */,
 				9BA7ED7A15BF734700FC4809 /* ExpressionTab.png in Resources */,
+				9B49F4AF15C38DB100079B3F /* GraphTabSmall.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

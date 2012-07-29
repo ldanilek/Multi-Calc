@@ -10,6 +10,6 @@
 
 @interface NSObject (Convenience)
 
-- (NSArray *)arrayWithObject:(id)otherObject;
+//- (NSArray *)arrayWithObject:(id)otherObject;
 
 @end

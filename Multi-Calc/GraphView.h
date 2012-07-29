@@ -16,11 +16,13 @@
     float _conversionFactorBoundUnitsPerGraphUnitX;
     float _conversionFactorBoundUnitsPerGraphUnitY;
     float _conversionFactorGraphUnitsYPerBoundUnit;
-    CGPoint pointToScaleAround;
+    
     //for zooming
     //float distanceX;
     //float distanceY;
 }
+
+@property (nonatomic) CGPoint pointToScaleAround;
 - (void)recalcDrawingValues;
 - (void)moveTranslation:(CGPoint)translation;
 - (void)reloadEquations;

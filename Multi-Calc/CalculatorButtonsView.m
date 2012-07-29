@@ -60,16 +60,26 @@
 }
 
 #define PLACE 48
+#define LANDSCAPE_PLACE 44
 
-+ (NSArray *)firstButtonPage {
+- (NSArray *)firstButtonPage {
+    if (self.landscape) {
+        return [NSArray arrayWithObjects:@"1", @"2", @"3", @"4", @"5", @"*", @"/", @"^", @"6", @"7", @"8", @"9", @"0", @".", @"-", @"+", nil];
+    }
     return [NSArray arrayWithObjects:@"7", @"8", @"9", @"*", @"4", @"5", @"6", @"/", @"1", @"2", @"3", @"-", @".", @"0", @"^", @"+", nil];
 }
 
-+ (NSArray *)secondButtonPage {
+- (NSArray *)secondButtonPage {
+    if (self.landscape) {
+        return [NSArray arrayWithObjects:@"sqrt", @"sin", @"cos", @"tan", @"π", @"10^", @"e^", @"int", @"²", @"log", @"ln", @"abs", @"Φ", @"!", @"%", @"°", nil];
+    }
     return [NSArray arrayWithObjects:@"sqrt", @"sin", @"cos", @"tan", @"²", @"log", @"ln", @"abs", @"π", @"10^", @"e^", @"int", @"Φ", @"!", @"%", @"°", nil];
 }
 
-+ (NSArray *)thirdButtonPage {
+- (NSArray *)thirdButtonPage {
+    if (self.landscape) {
+        return [NSArray arrayWithObjects:@"ABC", @"X", @"Y", @"Z", @"Vars", @"Ans", @"P", @"C", @"a", @"b", @"c", @"d", @"e", @"x", @"y", @"z", nil];
+    }
     return [NSArray arrayWithObjects:@"ABC", @"X", @"Y", @"Z", @"e", @"Vars", @"Ans", @"P", @"C", @"a", @"b", @"c", @"d", @"x", @"y", @"z", nil];
 }
 
@@ -172,19 +182,26 @@
     
     int row = index/4;
     int column = index%4;
+    if (self.landscape) {
+        row = index/8;
+        column = index%8;
+    }
     CGPoint buttonPlace=CGPointMake(column*PLACE, row*PLACE);
+    if (self.landscape) {
+        buttonPlace=CGPointMake(column*LANDSCAPE_PLACE, row*LANDSCAPE_PLACE);
+    }
     NSArray *titles=nil;
     switch (buttonPage) {
         case 0:
-            titles = [self.class firstButtonPage];//digits and common operations
+            titles = [self firstButtonPage];//digits and common operations
             break;
             
         case 1:
-            titles = [self.class secondButtonPage];//operations and functions
+            titles = [self secondButtonPage];//operations and functions
             break;
             
         case 2:
-            titles = [self.class thirdButtonPage];//letters
+            titles = [self thirdButtonPage];//letters
             break;
     }
     NSString *title = [titles objectAtIndex:index];
@@ -202,7 +219,7 @@
     }
     CGRect buttonRect = CGRectMake(buttonPlace.x*xMultiplier, buttonPlace.y*yMultiplier, 40*xMultiplier, 40*yMultiplier);
     CalculatorButton *button = [[CalculatorButton alloc] initWithFrame:buttonRect];
-    double bigSize = 45;
+    double bigSize = 44;
     if (iPad) {
         bigSize = 41*xMultiplier;
     }
@@ -255,15 +272,18 @@
     }
     button.titleLabel.font=buttonFont;
     
-    
-    
-    
     [button addTarget:target action:toSend forControlEvents:UIControlEventTouchUpInside];
     return button;
 }
 
-- (void)setUpButtonPage:(unsigned int)buttonPage 
+- (void)setLandscape:(BOOL)landscape {
+    _landscape=landscape;
+    [self setUpButtonPage:self.page];
+}
+
+- (void)setUpButtonPage:(unsigned int)buttonPage
 {
+    self.page=buttonPage;
     [self.subviews makeObjectsPerformSelector:@selector(removeFromSuperview)];
     for (int n=0; n<16; n++) {
         [self addSubview:[self buttonForPage:buttonPage index:n]];

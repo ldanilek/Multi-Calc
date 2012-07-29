@@ -30,22 +30,21 @@ typedef double(^RootOneVariable)(double guess, int precision);
 - (id <MathExpressionProtocol>)simplified;
 - (NumberValue *)numberValue;
 - (BOOL)isPowerOf10;
-- (id <MathExpressionProtocol>)derivative;
-@property (readonly, nonatomic) Function2Inputs function;
-@property (readonly, nonatomic) Function xFunction;
-@property (readonly, nonatomic) RootImplicit root;//input guess
-@property (readonly, nonatomic) RootOneVariable xRoot;
-- (Function2Inputs)slopeWithXConstant;
-@property (readonly, nonatomic) Function2Inputs slope;
-- (BOOL)isConstantWithXConstant:(BOOL)xConstant;
+- (Function2Inputs)functionWithVariables:(NSString *)var1 :(NSString *)var2;//just colon okay, like x+y
+- (Function)functionWithVariable:(NSString *)variable;//like x+5
+- (RootImplicit)rootWithInput:(NSString *)inputVariable andGuess:(NSString *)guessVariable;//like x+y=5 input x, guess at y
+- (RootOneVariable)rootWithVariable:(NSString *)variable;//like y=x^2-5
+- (Function)slopeWithRespectTo:(NSString *)variable;
+- (Function)slopeWithConstant:(NSString *)constantVariable withRespectTo:(NSString *)variable;
+- (BOOL)isConstantWithConstant:(NSString *)constantVariable;
 
 - (id <MathExpressionProtocol>)multiplyBy:(id <MathExpressionProtocol>)other;
 - (RootOneVariable)solveWhenEqualTo:(id <MathExpressionProtocol>)other;
 
 - (id <MathExpressionProtocol>)derivativeWithRespectTo:(NSString *)variable;
-- (id <MathExpressionProtocol>)derivativeWithXConstant:(BOOL)xConstant withRespectTo:(NSString *)variable;
-- (id <MathExpressionProtocol>)derivativeWithXConstant;
-- (id <MathExpressionProtocol>)derivativeWithXConstant:(BOOL)xConstant;
+- (id <MathExpressionProtocol>)derivativeWithConstant:(NSString *)constantVariable withRespectTo:(NSString *)variable;
+
+- (id <MathExpressionProtocol>)antiderivativeWithRespectTo:(NSString *)variable;
 
 @end
 

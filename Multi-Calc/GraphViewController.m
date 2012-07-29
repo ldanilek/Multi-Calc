@@ -169,6 +169,24 @@
 	// Do any additional setup after loading the view.
 }
 
+#define SCALE_CHANGE_ON_ROTATE 2.5
+
+- (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
+    [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
+    self.graphView.pointToScaleAround=self.graphView.graphOrigin;
+    if (UIInterfaceOrientationIsLandscape(self.interfaceOrientation)) {
+        self.graphView.yScale*=SCALE_CHANGE_ON_ROTATE;
+    } else {
+        self.graphView.yScale/=SCALE_CHANGE_ON_ROTATE;
+    }
+    [self reloadGraph];
+}
+
+- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
+    
+    [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
+}
+
 - (void)reloadGraph {
     [self.graphView refresh];
     [self maybeRotateOrigin];

@@ -29,6 +29,8 @@
 
 @implementation GraphView
 
+@synthesize pointToScaleAround=pointToScaleAround;
+
 - (IBAction)scroll:(UIPanGestureRecognizer *)pan
 {
     if ((pan.state==UIGestureRecognizerStateChanged)||(pan.state==UIGestureRecognizerStateEnded)) {
@@ -220,21 +222,22 @@
 @synthesize brain=_brain;
 
 - (void)recalcDrawingValues{
+    CGSize size = self.bounds.size;
     _conversionFactorGraphUnitsXPerBoundUnit= (10/_xScale) / self.bounds.size.width;
     _conversionFactorGraphUnitsYPerBoundUnit= (10/_yScale) / self.bounds.size.height;
-    _conversionFactorBoundUnitsPerGraphUnitX = self.bounds.size.width/(10/_xScale);
-    _conversionFactorBoundUnitsPerGraphUnitY = self.bounds.size.height/(10/_yScale);
+    _conversionFactorBoundUnitsPerGraphUnitX = size.width/(10/_xScale);
+    _conversionFactorBoundUnitsPerGraphUnitY = size.height/(10/_yScale);
     
     float originXDistance = _graphOrigin.x;
     _xMin= -1*originXDistance*_conversionFactorGraphUnitsXPerBoundUnit;
     
-    float originXDistanceFromMaxBounds = self.bounds.size.width-originXDistance;
+    float originXDistanceFromMaxBounds = size.width-originXDistance;
     _xMax= originXDistanceFromMaxBounds*_conversionFactorGraphUnitsXPerBoundUnit;
     
     float originYDistanceFromMinBounds=_graphOrigin.y;
     _yMax=originYDistanceFromMinBounds*_conversionFactorGraphUnitsYPerBoundUnit;
     
-    float originYDistanceFromMaxBounds= self.bounds.size.height-originYDistanceFromMinBounds;
+    float originYDistanceFromMaxBounds= size.height-originYDistanceFromMinBounds;
     _yMin=-1*originYDistanceFromMaxBounds*_conversionFactorGraphUnitsYPerBoundUnit;
     
     double inverseContentScaleFactor = 1/self.contentScaleFactor;
@@ -507,7 +510,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     //if ten, good to nearest .00001
     //double xStep = self.xStep;
     //NSLog(@"X Step %g", xStep);
-    return 6;
+    return 10;
 }
 
 - (UIBezierPath *)implicitExact:(RootImplicit)implicit {
@@ -525,7 +528,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     double xMax = self.xMax;
     double xStep = self.xStep;
     //960 vertical pixels
-    double yStep = self.yStep*95;//only need 10 per xStep
+    double yStep = self.yStep*50;//only need 10 per xStep
     int precision = [self precision];
     double maxY = (_yMax+yStep);//don't want to cut off at top
     double yMin = _yMin;

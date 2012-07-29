@@ -52,7 +52,8 @@
 	if (![self inputsGood]) return;
     //add programming stuff
     self.expression = [Expression expressionForString:self.function];
-    RootOneVariable rootsBlock = self.expression.xRoot;
+    NSString *variable = [self.function variable];
+    RootOneVariable rootsBlock = [self.expression rootWithVariable:variable];
     
     double root = rootsBlock(self.guess, 100);
     

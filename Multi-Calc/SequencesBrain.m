@@ -31,7 +31,8 @@
     
 	if (![self inputsGood]) return;
     //add programming stuff
-    self.tn = self.explicitFormula.xFunction(self.n);
+    Function sequenceFunction = [self.explicitFormula functionWithVariable:[[self.inputs objectAtIndex:0] variable]];
+    self.tn = sequenceFunction(self.n);
     
     self.outputs=[NSArray arrayWithObjects:[self.explicitFormula description], [NSString displayOfDouble:self.tn], nil];
 }

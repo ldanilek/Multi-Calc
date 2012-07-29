@@ -46,7 +46,7 @@
 
 - (RootImplicit)implicitValues {
     if (!_implicitValues) {
-        _implicitValues = [self implicitExpression].root;
+        _implicitValues = [[self implicitExpression] rootWithInput:@"x" andGuess:@"y"];
     }
     return _implicitValues;
 }

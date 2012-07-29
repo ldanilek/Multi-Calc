@@ -28,5 +28,6 @@
 - (NSDecimalNumber *)convertFromDegreesToRadians;
 + (NSDecimalNumber *)e;
 + (NSDecimalNumber *)infinity;
++ (NSDecimalNumber *)pi;
 
 @end

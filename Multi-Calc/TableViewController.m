@@ -244,6 +244,7 @@
     NSNumberFormatter *numberformatter = [[NSNumberFormatter alloc] init];
     int decimalPlaces = [Setting valueForSettingTitle:@"Round Decimal Place"];
     numberformatter.maximumFractionDigits=decimalPlaces;
+    [numberformatter setNotANumberSymbol:@"Invalid"];
     double x= [self xForIndex:index];
     double value = equation.function(x);
     if (equation.type==EquationTypeImplicit) {
@@ -254,7 +255,7 @@
         if (value==NIL_VALUE||yValue==NIL_VALUE) {
             return @"Invalid";
         } else {
-            return [NSString stringWithFormat:@"%@, %@", [numberformatter stringFromNumber:[NSNumber numberWithDouble:value]], [numberformatter stringFromNumber:[NSNumber numberWithDouble:yValue]]];
+            return [NSString stringWithFormat:@"(%@, %@)", [numberformatter stringFromNumber:[NSNumber numberWithDouble:value]], [numberformatter stringFromNumber:[NSNumber numberWithDouble:yValue]]];
         }
     } else {
         if (value==NIL_VALUE) {
