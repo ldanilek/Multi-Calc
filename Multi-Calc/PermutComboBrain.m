@@ -229,7 +229,7 @@ static unsigned long long factorialFunction(long long toFactorial) {
 
 - (NumberValue *)factorial {
     if ([self.real intValue]>=FACTORIAL_OVERFLOW_CUTOFF) {
-        return [NumberValue error:OVERFLOWERROR];
+        return [NumberValue error:ERROR_OVERFLOW];
     }
     return [NumberValue number:[self.real factorial]];
 }

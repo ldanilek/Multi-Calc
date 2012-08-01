@@ -121,18 +121,18 @@
 }
 
 - (void)setImaginaryPart:(double)imaginaryPart {
-    NSDecimalNumber *number = [NSDecimalNumber decimalNumberWithString:[NSString stringWithFormat:@"%g", imaginaryPart]];
+    NSDecimalNumber *number = [[NSDecimalNumber alloc] initWithDouble:imaginaryPart];
     number.imaginary=YES;
     self.imaginary=number;
 }
 
 - (void)setImaginary:(NSDecimalNumber *)imaginary {
-    if (!imaginary.imaginary) {
+    BOOL isImaginary = imaginary.imaginary;
+    if (!isImaginary) {
         NSLog(@"Setting imaginary to real number");
+        imaginary.imaginary=YES;
     }
-    imaginary.imaginary=YES;
     _imaginary=imaginary;
-    _imaginary.imaginary=YES;
 }
 
 + (NumberValue *)value:(double)value {
@@ -207,7 +207,7 @@
     NumberValue *numerator = [self multiplyBy:complexConjugate];
     NSDecimalNumber * denominator = [number multiplyBy:complexConjugate].real;
     if (![denominator doubleValue]) {
-        return [NumberValue error:@"Divide By Zero"];
+        return [NumberValue error:ERROR_DIVIDEBYZERO];
     }
     answer.real=[numerator.real decimalNumberByDividingBy:denominator];
     NSDecimalNumber *imaginary = [numerator.imaginary decimalNumberByDividingBy:denominator];
@@ -239,7 +239,7 @@
     answer.real=self.real;
     answer.imaginary=self.imaginary;
     if (exponent.imaginaryPart) {//actually not complex error, try and figure out
-        return [NumberValue error:@"Complex Error"];
+        return [NumberValue error:ERROR_COMPLEX];
     }
     if (exponent.value==floor(exponent.value)) {//whole number exponent
         if (exponent.value<0) {
@@ -257,7 +257,7 @@
         }
         @catch (NSException *exception) {
             if ([NSDecimalNumberOverflowException isEqualToString:exception.name]) {
-                answer=[NumberValue error:OVERFLOWERROR];
+                answer=[NumberValue error:ERROR_OVERFLOW];
             }
         }
         
@@ -282,7 +282,7 @@
 - (NumberValue *)squareRoot {
     NumberValue *answer = [self prepareForUnaryOperation];
     if (self.imaginaryPart) {
-        return [NumberValue error:@"Complex Error"];//!deal with sqrt(i) here!
+        return [NumberValue error:ERROR_COMPLEX];//!deal with sqrt(i) here!
     } else {
         if (self.value<0) {
             answer.imaginary=[self.real squareRoot];
@@ -613,7 +613,7 @@
 @synthesize x=_x,y=_y,z=_z;
 
 - (NumberCoordinate *)rotateRadians:(double)radians {//rotate around orgin counterclockwise
-    return [[NumberCoordinate alloc] initWithX:[NumberValue value:(self.x.value*cos(radians) + self.y.value*sin(radians))] y:[NumberValue value:(self.y.value*cos(radians) - self.x.value*sin(radians))] z:[NumberValue error:@""]];
+    return [[NumberCoordinate alloc] initWithX:[NumberValue value:(self.x.value*cos(radians) + self.y.value*sin(radians))] y:[NumberValue value:(self.y.value*cos(radians) - self.x.value*sin(radians))] z:[NumberValue error:ERROR_BLANKINPUT]];
 }
 
 - (NumberValue *)distanceToPoint:(NumberCoordinate *)point {
@@ -663,7 +663,7 @@
 }
 
 + (NumberCoordinate *)blankCoordinate {
-    return [[NumberCoordinate alloc] initWithX:[NumberValue error:@""] y:[NumberValue error:@""] z:[NumberValue error:@""]];
+    return [[NumberCoordinate alloc] initWithX:[NumberValue error:ERROR_BLANKINPUT] y:[NumberValue error:ERROR_BLANKINPUT] z:[NumberValue error:ERROR_BLANKINPUT]];
 }
 
 - (id)copy {
@@ -692,7 +692,7 @@
 }
 
 + (NumberVector *)blankVector {
-    return [[NumberVector alloc] initWithX:[NumberValue error:@""] y:[NumberValue error:@""] z:[NumberValue error:@""]];
+    return [[NumberVector alloc] initWithX:[NumberValue error:ERROR_BLANKINPUT] y:[NumberValue error:ERROR_BLANKINPUT] z:[NumberValue error:ERROR_BLANKINPUT]];
 }
 
 - (NumberVector *)sumWithVector:(NumberVector *)vector {
@@ -715,7 +715,7 @@
     NumberAngle * direction= [[NumberAngle alloc] init];
     direction.value = inversetan;
     if (self.y.imaginaryPart||self.x.imaginaryPart) {
-        direction.numberValue.error=@"Complex Error";
+        direction.numberValue.error=ERROR_COMPLEX;
     }
     return direction;
 }

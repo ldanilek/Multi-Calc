@@ -351,8 +351,12 @@ typedef double(^ImplicitFunctionDifference)(double x, double y);
             BOOL hasOperationBefore = [[NSString operationsBeforeParenthesis] containsObjectWhichPasses:^(NSString *string){
                 return [before hasSuffix:string];
             }];
-            hasOperationBefore=hasOperationBefore||[before hasSuffix:@"a"];//for difference sin and asin
-            if (!hasOperationBefore) {
+            BOOL endingHasTrigFunction = [@[@"sin", @"cos", @"tan", @"csc", @"sec", @"cot"] containsObjectWhichPasses:^BOOL(NSString *trig) {
+                return [ending hasPrefix:trig];
+            }];
+            BOOL falseAlarmBecauseOfInverseTrig = [before hasSuffix:@"a"]&&endingHasTrigFunction;
+            BOOL phantomMultiply = !(hasOperationBefore || falseAlarmBecauseOfInverseTrig);//for difference sin and asin
+            if (phantomMultiply) {
                 NSString *after = [phantomString substringFromIndex:index];
                 phantomString=[NSString stringWithFormat:@"%@*%@", before, after];//insert *
             }
@@ -416,6 +420,7 @@ typedef double(^ImplicitFunctionDifference)(double x, double y);
     };
     
     functionString=[functionString stringByReplacingOccurrencesOfString:@"²" withString:@"^2"];
+    functionString = [functionString stringByReplacingOccurrencesOfString:@"³" withString:@"^3"];
     
     BOOL(^veryLow)(double) = ^(double number) {
         if (number<0) {

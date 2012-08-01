@@ -65,7 +65,7 @@ typedef struct {
 
 - (NSArray *)equationsForGraphing {
     NumberCoordinate *(^coordinateFromCartesian)(Cartesian) = ^(Cartesian point) {
-        return [[NumberCoordinate alloc] initWithX:[NumberValue value:point.x] y:[NumberValue value:point.y] z:[NumberValue error:@""]];
+        return [[NumberCoordinate alloc] initWithX:[NumberValue value:point.x] y:[NumberValue value:point.y] z:[NumberValue error:ERROR_BLANKINPUT]];
     };
     NumberCoordinate *vertexA = coordinateFromCartesian([self vertexA]);
     NumberCoordinate *vertexB = coordinateFromCartesian([self vertexB]);

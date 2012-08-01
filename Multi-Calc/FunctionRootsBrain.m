@@ -20,20 +20,14 @@
 @synthesize outputTitles=_outputTitles;
 
 - (NSString *)variable {
-    for (NSString *variable in [NSArray arrayWithObjects:@"x", @"y", @"z", @"a", @"b", @"c", @"r", @"n", @"t", nil]) {
-        if ([self.function containsString:variable]) {
-            return variable;
-        }
-    }
-    return nil;
+    NSString *variable;
+    if ([self.expression respondsToSelector:@selector(independentVariable)]) variable=[self.expression independentVariable];
+    return variable;
 }
 
 - (NSArray *)equationsForGraphing {
     Equation *equation = [[Equation alloc] initWithFunction:self.function variable:[self variable]];
-    if ([[self variable] equals:@"x"]||![self variable]) {
-        return @[equation];
-    }
-    return nil;
+    return @[equation];
 }
 
 - (void)loadInputs {
@@ -52,7 +46,7 @@
 	if (![self inputsGood]) return;
     //add programming stuff
     self.expression = [Expression expressionForString:self.function];
-    NSString *variable = [self.function variable];
+    NSString *variable = [self variable];
     RootOneVariable rootsBlock = [self.expression rootWithVariable:variable];
     
     double root = rootsBlock(self.guess, 100);

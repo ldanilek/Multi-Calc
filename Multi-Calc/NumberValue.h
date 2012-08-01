@@ -10,6 +10,14 @@
 #import <Foundation/Foundation.h>
 #import "MultiCalcProtocol.h"
 
+#define ERROR_INCONSTANT @"Inconstant"
+#define ERROR_DIVIDEBYZERO @"Divide By Zero"
+#define ERROR_BLANKINPUT @"No Input"
+#define ERROR_OVERFLOW @"Overflow"
+#define ERROR_COMPLEX @"Complex Error"
+#define ERROR_DOMAIN @"Domain Error"
+#define ERROR_INVALIDINPUT @"Invalid Input"
+
 @protocol NumberWrapper <NSObject>
 
 @property (nonatomic, readonly) NSString *display;

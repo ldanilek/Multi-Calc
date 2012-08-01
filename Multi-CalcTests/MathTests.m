@@ -43,11 +43,25 @@
     STAssertTrue([arcCosecant isEqualTo:shouldBe], @"analze arccsc");
     Expression *stan = [Expression expressionForString:@"stan"];
     STAssertTrue(stan.operation==OperationVariable, @"Random Variable");
+    
+    Expression *ax = [Expression expressionForString:@"ax"];
+    STAssertEquals(ax.operation, OperationMultiply, @"Interpret");
 }
 
 - (void)testPhantomMultiplyGlitch {
     NSString *stan = [@"stan" phantomMultiplication];
     STAssertEqualObjects(stan, @"stan", @"Tan");
+    NSString *ax = [@"a(x)" phantomMultiplication];
+    STAssertEqualObjects(ax, @"a*(x)", @"Test phantom multiply");
+}
+
+- (void)testDerivative {
+    Expression *fivexx = [Expression expressionForString:@"5*x*x"];
+    NSString *variable = [fivexx independentVariable];
+    STAssertEqualObjects(variable, @"x", @"search for variable");
+    Expression *derivative = [fivexx derivativeWithRespectTo:variable];
+    Expression *shouldBe = [Expression expressionForString:@"5*(x+x)"];
+    STAssertTrue([derivative isEqualTo:shouldBe], @"Correct derivative");
 }
 
 - (void)testExpressionWithVariable {

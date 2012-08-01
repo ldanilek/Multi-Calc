@@ -13,11 +13,11 @@
 \pard\tx560\pardeftab560\pardirnatural
 \cf4 @interface\cf0  <#Brain Name#> : \cf5 ProgramBrain\
 \
-\cf4 @property NumberValue\cf0  <#input variable#>;\cf5 \
-\cf4 @property NumberValue\cf0  <#input variable#>;\cf5 \
-\cf4 @property NumberValue\cf0  <#output variable#>;\cf5 \
+\cf4 @property NumberValue\cf0  *<#input variable#>;\cf5 \
+\cf4 @property NumberValue\cf0  *<#input variable#>;\cf5 \
+\cf4 @property NumberValue\cf0  *<#output variable#>;\cf5 \
 \pard\tx560\pardeftab560\pardirnatural
-\cf0 @property NumberValue <#output variable#>;\
+\cf0 @property NumberValue *<#output variable#>;\
 \
 \pard\tx560\pardeftab560\pardirnatural
 \cf4 @end\
@@ -54,7 +54,7 @@
 	if (![self inputsGood]) return;\
     //add programming stuff\
     \
-    self.outputs=[NSArray arrayWithObjects:[NSString displayForValue:<#value#>], [NSString displayForValue:<#value#>], [NSString displayForValue:<#value#>], nil];\
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfDouble:<#value#>], [NSString displayOfDouble:<#value#>], [NSString displayOfDouble:<#value#>], nil];\
 \}\
 \
 \
@@ -99,6 +99,10 @@
 \
 - (\cf4 BOOL\cf0 )autoCalculate \{\
     \cf4 return\cf0  \cf4 YES\cf0 ;\
+\}\
+\
+- (\cf5 NSArray\cf0  *)equationsForGraphing \{\
+    \cf4 return\cf0  \cf4 nil\cf0 ;\
 \}\
 \
 \cf4 @end\cf0 \

@@ -294,13 +294,16 @@
 static char const *imaginaryNumberKey = "NSNumber is imaginary key";
 
 - (BOOL)imaginary {
-    NSNumber *boolValue = objc_getAssociatedObject(self, imaginaryNumberKey);
-    return [boolValue boolValue];
+    id value = objc_getAssociatedObject(self, imaginaryNumberKey);
+    return (BOOL)value;
 }
 
 - (void)setImaginary:(BOOL)imaginary {
-    NSNumber *boolValue = [NSNumber numberWithBool:imaginary];
-    objc_setAssociatedObject(self, imaginaryNumberKey, boolValue, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    NSString *value;
+    if (imaginary) {
+        value = @"";
+    }
+    objc_setAssociatedObject(self, imaginaryNumberKey, value, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
 }
 
 @end

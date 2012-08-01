@@ -2881,6 +2881,10 @@
                                     </barButtonItem>
                                 </items>
                             </toolbar>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" hidesWhenStopped="YES" style="whiteLarge" id="Vwb-l2-ioO">
+                                <rect key="frame" x="366" y="461" width="37" height="37"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            </activityIndicatorView>
                         </subviews>
                         <color key="backgroundColor" red="0.098039217289999994" green="0.098039217289999994" blue="0.43921568989999998" alpha="1" colorSpace="calibratedRGB"/>
                         <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
@@ -2888,6 +2892,7 @@
                     <navigationItem key="navigationItem" id="5wU-8Z-RKn"/>
                     <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
                     <connections>
+                        <outlet property="activityIndicator" destination="Vwb-l2-ioO" id="n82-DM-bJF"/>
                         <outlet property="formulaDisplay" destination="Nbb-ql-fGy" id="8nb-id-wd5"/>
                         <outlet property="leftBarButtonItem" destination="GaW-eK-Hbw" id="tTf-JI-dtz"/>
                         <outlet property="progressBar" destination="qks-cu-xkL" id="IXT-cv-DcH"/>

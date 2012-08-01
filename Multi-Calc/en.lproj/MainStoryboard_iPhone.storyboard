@@ -1703,12 +1703,17 @@
                                     </barButtonItem>
                                 </items>
                             </toolbar>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" hidesWhenStopped="YES" style="whiteLarge" id="mQA-dz-bcm">
+                                <rect key="frame" x="142" y="190" width="37" height="37"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            </activityIndicatorView>
                         </subviews>
                         <color key="backgroundColor" red="0.098039217289999994" green="0.098039217289999994" blue="0.43921568989999998" alpha="1" colorSpace="calibratedRGB"/>
                         <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
                     </view>
                     <navigationItem key="navigationItem" id="i2R-FU-Qpo"/>
                     <connections>
+                        <outlet property="activityIndicator" destination="mQA-dz-bcm" id="hQy-Wv-pVk"/>
                         <outlet property="formulaDisplay" destination="mMq-4v-SQh" id="tkj-5V-a5d"/>
                         <outlet property="leftBarButtonItem" destination="N5a-H6-R5C" id="vH5-Yl-fpb"/>
                         <outlet property="progressBar" destination="MaN-s1-nxf" id="ZGj-uj-Mff"/>

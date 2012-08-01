@@ -13,11 +13,9 @@
 
 @interface MockPinchGestureRecognizer : NSObject
 
-@property UIGestureRecognizerState state;
 @property CGPoint location;
 - (CGPoint)locationInView:(UIView *)view;
-@property double scale;
-@property CGPoint translation;
+@property float scale;
 
 @end
 
@@ -80,7 +78,6 @@
 
 - (IBAction)doubleTap:(UITapGestureRecognizer *)tap {
     MockPinchGestureRecognizer *pinch = [[MockPinchGestureRecognizer alloc] init];
-    pinch.state=tap.state;
     pinch.location=[tap locationInView:self];
     if (tap.numberOfTouches<=1) {
         pinch.scale=2;
@@ -179,6 +176,7 @@
     }
     if (scale!=_yScale) {
         [self scaleYAroundPointToScale:scale];
+        
         _yScale=scale;
         [self recalcDrawingValues];
     }
@@ -863,12 +861,9 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
 
 @implementation MockPinchGestureRecognizer
 
-@synthesize state;
+- (UIGestureRecognizerState)state {return UIGestureRecognizerStateEnded;}
 @synthesize location;
 - (CGPoint)locationInView:(UIView *)view {return self.location;}
-@synthesize scale;
-- (CGPoint)translationInView:(UIView *)view {return self.translation;}
-@synthesize translation;
-- (void)setTranslation:(CGPoint)translation inView:(UIView *)view {}
+@synthesize scale=_scale;
 
 @end

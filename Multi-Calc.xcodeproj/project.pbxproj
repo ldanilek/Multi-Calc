@@ -164,6 +164,10 @@
 		9B70364B14CFE0FE000D5F41 /* TimeConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363D14CFE0FD000D5F41 /* TimeConvert.m */; };
 		9B70364C14CFE0FE000D5F41 /* VariablesTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363F14CFE0FD000D5F41 /* VariablesTableViewController.m */; };
 		9B70364D14CFE0FE000D5F41 /* WeightConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70364114CFE0FE000D5F41 /* WeightConvert.m */; };
+		9B883A7415C8C1370070C846 /* PolynomialBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B883A7215C8C1370070C846 /* PolynomialBrain.h */; };
+		9B883A7515C8C1370070C846 /* PolynomialBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B883A7315C8C1370070C846 /* PolynomialBrain.m */; };
+		9B883A7915C9687B0070C846 /* VolumeBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B883A7715C9687B0070C846 /* VolumeBrain.h */; };
+		9B883A7A15C9687B0070C846 /* VolumeBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B883A7815C9687B0070C846 /* VolumeBrain.m */; };
 		9B89CDDE1561ECA900447497 /* NumberValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B89CDDD1561ECA900447497 /* NumberValue.m */; };
 		9B99DD4E1598071500AF3DBF /* CalculatorButton.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B99DD4C1598071500AF3DBF /* CalculatorButton.h */; };
 		9B99DD4F1598071500AF3DBF /* CalculatorButton.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B99DD4D1598071500AF3DBF /* CalculatorButton.m */; };
@@ -444,6 +448,10 @@
 		9B70363F14CFE0FD000D5F41 /* VariablesTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VariablesTableViewController.m; sourceTree = "<group>"; };
 		9B70364014CFE0FE000D5F41 /* WeightConvert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WeightConvert.h; sourceTree = "<group>"; };
 		9B70364114CFE0FE000D5F41 /* WeightConvert.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WeightConvert.m; sourceTree = "<group>"; };
+		9B883A7215C8C1370070C846 /* PolynomialBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PolynomialBrain.h; sourceTree = "<group>"; };
+		9B883A7315C8C1370070C846 /* PolynomialBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PolynomialBrain.m; sourceTree = "<group>"; };
+		9B883A7715C9687B0070C846 /* VolumeBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VolumeBrain.h; sourceTree = "<group>"; };
+		9B883A7815C9687B0070C846 /* VolumeBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VolumeBrain.m; sourceTree = "<group>"; };
 		9B89CDDC1561ECA900447497 /* NumberValue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NumberValue.h; sourceTree = "<group>"; };
 		9B89CDDD1561ECA900447497 /* NumberValue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NumberValue.m; sourceTree = "<group>"; };
 		9B99DD4C1598071500AF3DBF /* CalculatorButton.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CalculatorButton.h; sourceTree = "<group>"; };
@@ -702,6 +710,8 @@
 				9B70363D14CFE0FD000D5F41 /* TimeConvert.m */,
 				9B70364014CFE0FE000D5F41 /* WeightConvert.h */,
 				9B70364114CFE0FE000D5F41 /* WeightConvert.m */,
+				9B883A7715C9687B0070C846 /* VolumeBrain.h */,
+				9B883A7815C9687B0070C846 /* VolumeBrain.m */,
 			);
 			name = Convert;
 			sourceTree = "<group>";
@@ -823,6 +833,8 @@
 				9BCFC78715A8DBF900A38881 /* InvestmentBrain.m */,
 				9BA7ED5215BA4F0B00FC4809 /* SequencesBrain.h */,
 				9BA7ED5315BA4F0C00FC4809 /* SequencesBrain.m */,
+				9B883A7215C8C1370070C846 /* PolynomialBrain.h */,
+				9B883A7315C8C1370070C846 /* PolynomialBrain.m */,
 			);
 			name = Brains;
 			sourceTree = "<group>";
@@ -1102,6 +1114,8 @@
 				9BA7ED5415BA4F0C00FC4809 /* SequencesBrain.h in Headers */,
 				9BA7ED5815BADB3000FC4809 /* UIBezierPath+ColorPath.h in Headers */,
 				9BA7ED5B15BC2DFB00FC4809 /* TestFlight.h in Headers */,
+				9B883A7415C8C1370070C846 /* PolynomialBrain.h in Headers */,
+				9B883A7915C9687B0070C846 /* VolumeBrain.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1495,6 +1509,8 @@
 				9BCFC78915A8DBF900A38881 /* InvestmentBrain.m in Sources */,
 				9BA7ED5515BA4F0C00FC4809 /* SequencesBrain.m in Sources */,
 				9BA7ED5915BADB3000FC4809 /* UIBezierPath+ColorPath.m in Sources */,
+				9B883A7515C8C1370070C846 /* PolynomialBrain.m in Sources */,
+				9B883A7A15C9687B0070C846 /* VolumeBrain.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

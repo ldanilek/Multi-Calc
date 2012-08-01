@@ -549,6 +549,7 @@
 - (void)viewWillAppear:(BOOL)animated
 {
     [self loadButtons];
+    [self.tabBarController.class attemptRotationToDeviceOrientation];
     UINavigationBar *navBar = self.navigationController.navigationBar;
     navBar.tintColor=[UIColor colorWithRed:0 green:0 blue:.2 alpha:1];
     navBar.translucent = NO;
@@ -752,6 +753,10 @@ static BOOL orientationsOpposite(UIInterfaceOrientation first, UIInterfaceOrient
             }
         }
     }
+    
+    [self.answersTable reloadData];
+    [self.expressions reloadData];
+    [self scrollToLastExpression];
 }
 
 

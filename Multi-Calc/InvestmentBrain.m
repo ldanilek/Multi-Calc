@@ -16,14 +16,20 @@
 - (void)loadInputs {
     self.compoundedContinuously=NO;
     self.principal = [self analyzeExpressionInput:0].real;
+    if (![[self.inputs objectAtIndex:0] length]) self.principal=[NSDecimalNumber zero];
     self.rate = [self analyzeExpressionInput:1].real;
+    if (![[self.inputs objectAtIndex:1] length]) self.rate=[NSDecimalNumber zero];
     self.time = [self analyzeExpressionInput:2].real;
+    if (![[self.inputs objectAtIndex:2] length]) self.time=[NSDecimalNumber zero];
     self.compoundedTimesPerYear = [self analyzeExpressionInput:3].real;
+    if (![[self.inputs objectAtIndex:3] length]) self.compoundedTimesPerYear=[NSDecimalNumber zero];
     if ([[self.inputs objectAtIndex:3] equals:@"∞"]) {
         self.compoundedContinuously=YES;
     }
     self.total= [self analyzeExpressionInput:4].real;
+    if (![[self.inputs objectAtIndex:4] length]) self.total=[NSDecimalNumber zero];
     self.interest = [self analyzeExpressionInput:5].real;
+    if (![[self.inputs objectAtIndex:5] length]) self.interest=[NSDecimalNumber zero];
 }
 
 - (BOOL)autoCalculate {

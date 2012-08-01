@@ -90,6 +90,8 @@
         self.programBrain = [[InvestmentBrain alloc] init];
     } else if ([programName equals:@"Sequences"]) {
         self.programBrain = [[SequencesBrain alloc] init];
+    } else if ([programName equals:@"Polynomial Estimate"]) {
+        self.programBrain = [[PolynomialBrain alloc] init];
     } else {
         NSLog(@"Unrecognized program name %@", programName);
         abort();
@@ -444,6 +446,7 @@
     [self.formulaDisplay.scrollView flashScrollIndicators];
     self.progressBar.hidden=YES;
     self.progressBar.progress=0;
+    [self.activityIndicator stopAnimating];
 }
 
 - (void)steveJobs {
@@ -542,6 +545,7 @@
     operation.threadPriority=1;
     [self.computeQueue cancelAllOperations];
     [self.computeQueue addOperation:operation];
+    [self.activityIndicator startAnimating];
 }
 
 @synthesize inputs=_inputs;

@@ -46,4 +46,6 @@
 
 @property (strong, nonatomic) ProgramBrain  *programBrain;
 
+@property (weak, nonatomic) IBOutlet UIActivityIndicatorView *activityIndicator;
+
 @end

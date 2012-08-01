@@ -29,7 +29,7 @@
             NSArray *geo = [NSArray arrayWithObjects:@"Polygon Area", @"Plane", @"Vectors", nil];
             NSArray *trig = [NSArray arrayWithObjects:@"Solve Triangle", @"Pythagorean Theorem", nil];
             NSArray *stat = [NSArray arrayWithObjects:@"Statistics", nil];
-            NSArray *calc = [NSArray arrayWithObjects:@"Function Roots", nil];
+            NSArray *calc = [NSArray arrayWithObjects:@"Function Roots", @"Polynomial Estimate", nil];
             self.programList = [[NSArray alloc] initWithObjects:preAlg, alg, geo, trig, calc, stat, nil];
             self.sectionNames=[NSArray arrayWithObjects:@"Pre Algebra", @"Algebra", @"Geometry", @"Trigonometry", @"Calculus", @"Statistics", nil];
         }

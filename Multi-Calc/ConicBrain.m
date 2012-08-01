@@ -412,27 +412,27 @@
                 double h = self.vertex1.x.value;//h-p=directrixValue
                 double p = h-directrixValue;
                 self.distanceToFocus=p;
-                self.focus1=[[NumberCoordinate alloc] initWithX:[NumberValue value:h+p] y:[NumberValue value:self.vertex1.y.value] z:[NumberValue error:@""]];
+                self.focus1=[[NumberCoordinate alloc] initWithX:[NumberValue value:h+p] y:[NumberValue value:self.vertex1.y.value] z:[NumberValue error:ERROR_BLANKINPUT]];
             } else {
                 self.orientation=OrientationUpDown;
                 double directrixValue = self.directrix.function(2);
                 double k = self.vertex1.y.value;//k-p=directrixvalue
                 double p = k-directrixValue;
                 self.distanceToFocus=p;
-                self.focus1=[[NumberCoordinate alloc] initWithX:[NumberValue value:self.vertex1.x.value] y:[NumberValue value:k+p] z:[NumberValue error:@""]];
+                self.focus1=[[NumberCoordinate alloc] initWithX:[NumberValue value:self.vertex1.x.value] y:[NumberValue value:k+p] z:[NumberValue error:ERROR_BLANKINPUT]];
             }
         }
         if (self.conicType==ConicParabola&&[self.focus1 goodAndNotBlank]&&self.directrix) {
             double directrixValue = self.directrix.function(2);
             if (self.directrix.type==EquationTypeParametric) {//left or right parabola
                 self.orientation=OrientationLeftRight;
-                NumberCoordinate * pointOnDirectrix=[[NumberCoordinate alloc] initWithX:[NumberValue value:directrixValue] y:[NumberValue value:self.focus1.y.value] z:[NumberValue error:@""]];
+                NumberCoordinate * pointOnDirectrix=[[NumberCoordinate alloc] initWithX:[NumberValue value:directrixValue] y:[NumberValue value:self.focus1.y.value] z:[NumberValue error:ERROR_BLANKINPUT]];
                 self.vertex1=[pointOnDirectrix midpointWithPoint:self.focus1];
                 self.distanceToFocus=[self.focus1 distanceToPoint:self.vertex1].value;
             } else {
                 self.orientation=OrientationUpDown;
                 double directrixValue = self.directrix.function(2);
-                NumberCoordinate *pointOnDirectrix = [[NumberCoordinate alloc] initWithX:[NumberValue value:self.focus1.x.value] y:[NumberValue value:directrixValue] z:[NumberValue error:@""]];
+                NumberCoordinate *pointOnDirectrix = [[NumberCoordinate alloc] initWithX:[NumberValue value:self.focus1.x.value] y:[NumberValue value:directrixValue] z:[NumberValue error:ERROR_BLANKINPUT]];
                 self.vertex1=[pointOnDirectrix midpointWithPoint:self.focus1];
                 self.distanceToFocus=[self.vertex1 distanceToPoint:self.focus1].value;
             }
@@ -700,7 +700,7 @@
         double ySquaredCoefficient = self.C.value;
         double xConstant = self.D.value/xSquaredCoefficient;
         double yConstant = self.E.value/ySquaredCoefficient;
-        self.center=[[NumberCoordinate alloc] initWithX:[NumberValue value:(xConstant/-2)] y:[NumberValue value:(yConstant/-2)] z:[NumberValue error:@""]];
+        self.center=[[NumberCoordinate alloc] initWithX:[NumberValue value:(xConstant/-2)] y:[NumberValue value:(yConstant/-2)] z:[NumberValue error:ERROR_BLANKINPUT]];
         double otherSideOfEquation = -1*self.F.value;
         double xCompleteSquare = pow(xConstant/2, 2);
         otherSideOfEquation+=xCompleteSquare*xSquaredCoefficient;
@@ -733,15 +733,15 @@
         }
         
         if (self.orientation==OrientationUpDown) {
-            self.vertex1=[[NumberCoordinate alloc] initWithX:self.center.x y:[NumberValue value:(self.center.y.value+self.distanceToVertex)] z:[NumberValue error:@""]];
-            self.vertex2=[[NumberCoordinate alloc] initWithX:self.center.x y:[NumberValue value:(self.center.y.value-self.distanceToVertex)] z:[NumberValue error:@""]];
-            self.coVertex1=[[NumberCoordinate alloc] initWithX:[NumberValue value:(self.center.x.value+self.distanceToCovertex)] y:self.center.y z:[NumberValue error:@""]];
-            self.coVertex2=[[NumberCoordinate alloc] initWithX:[NumberValue value:(self.center.x.value-self.distanceToCovertex)] y:self.center.y z:[NumberValue error:@""]];
+            self.vertex1=[[NumberCoordinate alloc] initWithX:self.center.x y:[NumberValue value:(self.center.y.value+self.distanceToVertex)] z:[NumberValue error:ERROR_BLANKINPUT]];
+            self.vertex2=[[NumberCoordinate alloc] initWithX:self.center.x y:[NumberValue value:(self.center.y.value-self.distanceToVertex)] z:[NumberValue error:ERROR_BLANKINPUT]];
+            self.coVertex1=[[NumberCoordinate alloc] initWithX:[NumberValue value:(self.center.x.value+self.distanceToCovertex)] y:self.center.y z:[NumberValue error:ERROR_BLANKINPUT]];
+            self.coVertex2=[[NumberCoordinate alloc] initWithX:[NumberValue value:(self.center.x.value-self.distanceToCovertex)] y:self.center.y z:[NumberValue error:ERROR_BLANKINPUT]];
         } else {//leftright
-            self.vertex1=[[NumberCoordinate alloc] initWithX:[NumberValue value:(self.center.x.value+self.distanceToVertex)] y:self.center.y z:[NumberValue error:@""]];
-            self.vertex2=[[NumberCoordinate alloc] initWithX:[NumberValue value:(self.center.x.value-self.distanceToVertex)] y:self.center.y z:[NumberValue error:@""]];
-            self.coVertex1=[[NumberCoordinate alloc] initWithX:self.center.x y:[NumberValue value:(self.center.y.value+self.distanceToCovertex)] z:[NumberValue error:@""]];
-            self.coVertex2=[[NumberCoordinate alloc] initWithX:self.center.x y:[NumberValue value:(self.center.y.value-self.distanceToCovertex)] z:[NumberValue error:@""]];
+            self.vertex1=[[NumberCoordinate alloc] initWithX:[NumberValue value:(self.center.x.value+self.distanceToVertex)] y:self.center.y z:[NumberValue error:ERROR_BLANKINPUT]];
+            self.vertex2=[[NumberCoordinate alloc] initWithX:[NumberValue value:(self.center.x.value-self.distanceToVertex)] y:self.center.y z:[NumberValue error:ERROR_BLANKINPUT]];
+            self.coVertex1=[[NumberCoordinate alloc] initWithX:self.center.x y:[NumberValue value:(self.center.y.value+self.distanceToCovertex)] z:[NumberValue error:ERROR_BLANKINPUT]];
+            self.coVertex2=[[NumberCoordinate alloc] initWithX:self.center.x y:[NumberValue value:(self.center.y.value-self.distanceToCovertex)] z:[NumberValue error:ERROR_BLANKINPUT]];
         }
         if (self.conicType==ConicEllipse) {//a^2=b^2+c^2
             self.distanceToFocus=sqrt(self.distanceToVertex*self.distanceToVertex-self.distanceToCovertex*self.distanceToCovertex);
@@ -751,11 +751,11 @@
             self.eccentricity=self.distanceToFocus/self.distanceToVertex;
         }
         if (self.orientation==OrientationUpDown) {
-            self.focus1=[[NumberCoordinate alloc] initWithX:self.center.x y:[NumberValue value:(self.center.y.value+self.distanceToFocus)] z:[NumberValue error:@""]];
-            self.focus2=[[NumberCoordinate alloc] initWithX:self.center.x y:[NumberValue value:(self.center.y.value-self.distanceToFocus)] z:[NumberValue error:@""]];
+            self.focus1=[[NumberCoordinate alloc] initWithX:self.center.x y:[NumberValue value:(self.center.y.value+self.distanceToFocus)] z:[NumberValue error:ERROR_BLANKINPUT]];
+            self.focus2=[[NumberCoordinate alloc] initWithX:self.center.x y:[NumberValue value:(self.center.y.value-self.distanceToFocus)] z:[NumberValue error:ERROR_BLANKINPUT]];
         } else {//leftright
-            self.focus1=[[NumberCoordinate alloc] initWithX:[NumberValue value:(self.center.x.value+self.distanceToFocus)] y:self.center.y z:[NumberValue error:@""]];
-            self.focus2=[[NumberCoordinate alloc] initWithX:[NumberValue value:(self.center.x.value-self.distanceToFocus)] y:self.center.y z:[NumberValue error:@""]];
+            self.focus1=[[NumberCoordinate alloc] initWithX:[NumberValue value:(self.center.x.value+self.distanceToFocus)] y:self.center.y z:[NumberValue error:ERROR_BLANKINPUT]];
+            self.focus2=[[NumberCoordinate alloc] initWithX:[NumberValue value:(self.center.x.value-self.distanceToFocus)] y:self.center.y z:[NumberValue error:ERROR_BLANKINPUT]];
         }
         //otherSideOfEquation=1;
         
@@ -771,11 +771,11 @@
             otherSideOfEquation+=xCompleteSquare*xSquaredCoefficent;
             double yCoefficient = -1*self.E.value;
             double k = -1*otherSideOfEquation/yCoefficient;//xSquaredCoefficient(x-h)^2=yCoefficent(y-k)
-            self.vertex1=[[NumberCoordinate alloc] initWithX:[NumberValue value:h] y:[NumberValue value:k] z:[NumberValue error:@""]];
+            self.vertex1=[[NumberCoordinate alloc] initWithX:[NumberValue value:h] y:[NumberValue value:k] z:[NumberValue error:ERROR_BLANKINPUT]];
             double dividedOver=yCoefficient/xSquaredCoefficent;
             //xSquaredCoefficent=1;
             double p=dividedOver/4;
-            self.focus1=[[NumberCoordinate alloc] initWithX:[NumberValue value:h] y:[NumberValue value:k+p] z:[NumberValue error:@""]];
+            self.focus1=[[NumberCoordinate alloc] initWithX:[NumberValue value:h] y:[NumberValue value:k+p] z:[NumberValue error:ERROR_BLANKINPUT]];
             [self setHorizontalDirectrix:k-p];
         } else if (self.C.value) {
             self.orientation=OrientationLeftRight;
@@ -787,11 +787,11 @@
             otherSideOfEquation+=yCompleteSquare*ySquaredCoefficient;
             double xCoefficient = -1*self.D.value;
             double h = -1*otherSideOfEquation/xCoefficient;//ySquaredCoefficient(y-k)^2=xCoefficient(x-h)
-            self.vertex1=[[NumberCoordinate alloc] initWithX:[NumberValue value:h] y:[NumberValue value:k] z:[NumberValue error:@""]];
+            self.vertex1=[[NumberCoordinate alloc] initWithX:[NumberValue value:h] y:[NumberValue value:k] z:[NumberValue error:ERROR_BLANKINPUT]];
             double dividedOver = xCoefficient/ySquaredCoefficient;
             //ySquaredCoefficient=1;
             double p = dividedOver/4;
-            self.focus1=[[NumberCoordinate alloc] initWithX:[NumberValue value:h+p] y:[NumberValue value:k] z:[NumberValue error:@""]];
+            self.focus1=[[NumberCoordinate alloc] initWithX:[NumberValue value:h+p] y:[NumberValue value:k] z:[NumberValue error:ERROR_BLANKINPUT]];
             [self setVerticalDirectrix:h-p];
         } else {
             self.conicType=ConicLine;

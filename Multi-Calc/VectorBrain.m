@@ -17,11 +17,11 @@
 
 - (void)onlyOneVector {
     NumberVector *(^emptyVector)() = ^ {
-        return [[NumberVector alloc] initWithX:[NumberValue error:@""] y:[NumberValue error:@""] z:[NumberValue error:@""]];
+        return [[NumberVector alloc] initWithX:[NumberValue error:ERROR_BLANKINPUT] y:[NumberValue error:ERROR_BLANKINPUT] z:[NumberValue error:ERROR_BLANKINPUT]];
     };
-    dot=[NumberValue error:@""];
+    dot=[NumberValue error:ERROR_BLANKINPUT];
     angleBetween=[[NumberAngle alloc] init];
-    angleBetween.numberValue=[NumberValue error:@""];
+    angleBetween.numberValue=[NumberValue error:ERROR_BLANKINPUT];
     cross=emptyVector();
 }
 

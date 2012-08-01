@@ -11,13 +11,6 @@
 
 #pragma mark Utility methods
 
-#define DIVIDEBYZEROERROR @"Divide By Zero"
-#define BLANKINPUTERROR @"No Input"
-#define OVERFLOWERROR @"Overflow"
-#define COMPLEXERROR @"Complex Error"
-#define DOMAINERROR @"Domain Error"
-#define INVALIDINPUT @"Invalid Input"
-
 #define PASTEBOARD_NAME @"Multi-Calc Pasteboard"
 
 #import <AudioToolbox/AudioToolbox.h>

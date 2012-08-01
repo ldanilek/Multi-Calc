@@ -36,3 +36,4 @@
 #import "FunctionRootsBrain.h"
 #import "InvestmentBrain.h"
 #import "SequencesBrain.h"
+#import "PolynomialBrain.h"

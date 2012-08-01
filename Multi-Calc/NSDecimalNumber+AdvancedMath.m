@@ -46,7 +46,8 @@
 }
 
 - (BOOL)isPowerOf10 {
-    return [[self logBase10] intValue]==[[self logBase10] doubleValue];
+    NSDecimalNumber *log = [self logBase10];
+    return [log intValue]==[log doubleValue];
 }
 
 - (BOOL)isEqualTo:(NSDecimalNumber *)expression {
@@ -194,6 +195,7 @@
 }
 
 - (NSDecimalNumber *)logBase10 {
+    return [[NSDecimalNumber alloc] initWithDouble:log10([self doubleValue])];
     //x=g-1/ln(10)+n/(ln10*10^g)
     NSDecimalNumber *ten = [NSDecimalNumber decimalNumberWithMantissa:10 exponent:0 isNegative:NO];
     NSDecimalNumber *naturalLog10 = [ten naturalLog];
@@ -344,8 +346,7 @@
 }
 
 + (NSDecimalNumber *)number:(double)value {
-    NSString *string = [[NSString stringRepresentationOfDouble:value] roundDecimalPlaces:40];
-    return [self decimalNumberWithString:string];
+    return [[self alloc] initWithDouble:value];
 }
 
 //swizzle!

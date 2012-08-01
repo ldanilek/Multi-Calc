@@ -18,7 +18,11 @@
     if (![[self.inputs objectAtIndex:0] length]) {
         self.explicitFormula=nil;
     }
-    self.n = [[self analyzeExpressionInput:1].real intValue];
+    NumberValue *n = [self analyzeExpressionInput:1];
+    self.n = [n.real intValue];
+    if (n.error) {
+        self.n=0;
+    }
 }
 
 - (BOOL)inputsGood {
@@ -31,7 +35,11 @@
     
 	if (![self inputsGood]) return;
     //add programming stuff
-    Function sequenceFunction = [self.explicitFormula functionWithVariable:[[self.inputs objectAtIndex:0] variable]];
+    NSString *variable;
+    if ([self.explicitFormula respondsToSelector:@selector(independentVariable)]) {
+        variable=self.explicitFormula.independentVariable;
+    }
+    Function sequenceFunction = [self.explicitFormula functionWithVariable:variable];
     self.tn = sequenceFunction(self.n);
     
     self.outputs=[NSArray arrayWithObjects:[self.explicitFormula description], [NSString displayOfDouble:self.tn], nil];

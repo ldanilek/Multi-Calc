@@ -136,18 +136,18 @@
 #define MINUS @":::::"
 
 - (NumberValue *)error {
-    if ([self isEqualToString:DIVIDEBYZEROERROR]) {
-        return [NumberValue error:DIVIDEBYZEROERROR];
-    } else if ([self isEqualToString:BLANKINPUTERROR]) {
-        return [NumberValue error:BLANKINPUTERROR];
-    } else if ([self isEqualToString:OVERFLOWERROR]) {
-        return [NumberValue error:OVERFLOWERROR];
-    } else if ([self isEqualToString:COMPLEXERROR]) {
-        return [NumberValue error:OVERFLOWERROR];
-    } else if ([self isEqualToString:DOMAINERROR]) {
-        return [NumberValue error:DOMAINERROR];
-    } else if ([self isEqualToString:INVALIDINPUT]) {
-        return [NumberValue error:INVALIDINPUT];
+    if ([self isEqualToString:ERROR_DIVIDEBYZERO]) {
+        return [NumberValue error:ERROR_DIVIDEBYZERO];
+    } else if ([self isEqualToString:ERROR_BLANKINPUT]) {
+        return [NumberValue error:ERROR_BLANKINPUT];
+    } else if ([self isEqualToString:ERROR_OVERFLOW]) {
+        return [NumberValue error:ERROR_OVERFLOW];
+    } else if ([self isEqualToString:ERROR_COMPLEX]) {
+        return [NumberValue error:ERROR_COMPLEX];
+    } else if ([self isEqualToString:ERROR_DOMAIN]) {
+        return [NumberValue error:ERROR_DOMAIN];
+    } else if ([self isEqualToString:ERROR_INVALIDINPUT]) {
+        return [NumberValue error:ERROR_INVALIDINPUT];
     } else {
         return [NumberValue value:0];
     }
@@ -165,25 +165,25 @@
 
 - (NumberValue *)analyzeExpression {
     if (!self.length) {
-        return [NumberValue error:@""];
+        return [NumberValue error:ERROR_BLANKINPUT];
     }
-    if ([self equals:DIVIDEBYZEROERROR]) {
-        return [NumberValue error:@"Divide By Zero"];
+    if ([self equals:ERROR_DIVIDEBYZERO]) {
+        return [NumberValue error:ERROR_DIVIDEBYZERO];
     }
-    if ([self equals:COMPLEXERROR]) {
-        return [NumberValue error:@"Complex Error"];
+    if ([self equals:ERROR_COMPLEX]) {
+        return [NumberValue error:ERROR_COMPLEX];
     }
-    if ([self equals:OVERFLOWERROR]) {
-        return [NumberValue error:@"Overflow"];
+    if ([self equals:ERROR_OVERFLOW]) {
+        return [NumberValue error:ERROR_OVERFLOW];
     }
-    if ([self equals:BLANKINPUTERROR]) {
-        return [NumberValue error:@""];
+    if ([self equals:ERROR_BLANKINPUT]) {
+        return [NumberValue error:ERROR_BLANKINPUT];
     }
-    if ([self equals:DOMAINERROR]) {
-        return [NumberValue error:@"Domain Error"];
+    if ([self equals:ERROR_DOMAIN]) {
+        return [NumberValue error:ERROR_DOMAIN];
     }
-    if ([self equals:INVALIDINPUT]) {
-        return [NumberValue error:@"Invalid Input"];
+    if ([self equals:ERROR_INVALIDINPUT]) {
+        return [NumberValue error:ERROR_INVALIDINPUT];
     }
     NumberValue *analyzed;
     NSString *toCutDown = [NSString stringWithString:self];
@@ -270,7 +270,7 @@
     NSBlockOperation *simplify = [NSBlockOperation blockOperationWithBlock:^ {
         Expression *simplified;
         BOOL shouldSimplify = (BOOL)!answer.error;
-        if ([answer.error isEqualToString:@"Inconstant Expression"]) {
+        if ([answer.error isEqualToString:ERROR_INCONSTANT]) {
             shouldSimplify=YES;
         }
         if (!shouldSimplify) {
@@ -281,24 +281,29 @@
         if (simplified)[analyzedData setObject:simplified forKey:ANALYZESIMPLIFIED];
         NSLog(@"Simplified:%@", simplified);
         
-        NSString *variable = [self variable];
+        NSSet *variables;
+        if ([expression respondsToSelector:@selector(variables)]) variables=[expression variables];
+        NSString *independentVariable;
+        if ([expression respondsToSelector:@selector(independentVariable)])independentVariable=[expression independentVariable];
+        NSString *dependentVariable;
+        if ([expression respondsToSelector:@selector(dependentVariable)])dependentVariable=[expression dependentVariable];
         
         id <MathExpressionProtocol> derivative;
-        if (![answer.error isEqualToString:@"Inconstant Expression"]) {
+        if (![answer.error isEqualToString:ERROR_INCONSTANT]) {
             derivative=[NSDecimalNumber zero];
         } else {
-            derivative = [expression derivativeWithRespectTo:variable];
+            derivative = [expression derivativeWithRespectTo:independentVariable];
         }
         if (derivative)[analyzedData setObject:derivative forKey:ANALYZEDERIVATIVE];
         NSLog(@"Derivative:%@", derivative);
         
-        Function2Inputs function = [expression functionWithVariables:@"x" :@"y"];
+        Function2Inputs function = [expression functionWithVariables:independentVariable :dependentVariable];
         if (function)[analyzedData setObject:function forKey:ANALYZEFUNCTION];
         
         //Function2Inputs slope = [expression slope];
         //[analyzedData setObject:slope forKey:ANALYZESLOPE];
         
-        RootImplicit roots = [expression rootWithInput:@"x" andGuess:@"y"];
+        RootImplicit roots = [expression rootWithInput:independentVariable andGuess:dependentVariable];
         if (roots)[analyzedData setObject:roots forKey:ANALYZEROOTS];
     }];
     [dispatchQueue addOperation:simplify];
@@ -339,17 +344,17 @@
     if (partsInCoordinate>=1) {
         point.x = [[coordinateParts objectAtIndex:0] analyzeExpression];
     } else {
-        point.x=[NumberValue error:@""];
+        point.x=[NumberValue error:ERROR_BLANKINPUT];
     }
     if (partsInCoordinate>=2) {
         point.y=[[coordinateParts objectAtIndex:1] analyzeExpression];
     } else {
-        point.y=[NumberValue error:@""];
+        point.y=[NumberValue error:ERROR_BLANKINPUT];
     }
     if (partsInCoordinate>=3) {
         point.z=[[coordinateParts objectAtIndex:2] analyzeExpression];
     } else {
-        point.z=[NumberValue error:@""];
+        point.z=[NumberValue error:ERROR_BLANKINPUT];
     }
     return point;
 }
@@ -370,7 +375,7 @@
 
 - (NumberAngle *)analyzeAngle {
     if (!self.length) {
-        return [NumberAngle error:@""];
+        return [NumberAngle error:ERROR_BLANKINPUT];
     }
     BOOL inDegrees = ![Setting valueForSettingTitle:@"Radians"];
     if ([self hasSuffix:@"degrees"]) inDegrees=YES;
