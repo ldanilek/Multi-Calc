@@ -264,11 +264,16 @@
     return _inputs;
 }
 
-- (NSArray *)outputs {
-    BOOL converting=NO;
-    if ([self respondsToSelector:@selector(onlyOneInput)]) {
-        converting=self.onlyOneInput;
+- (void)setOutputs:(NSArray *)outputs {
+    if (self.onlyOneInput) {
+        self.inputs=outputs;
+    } else {
+        _outputs=outputs;
     }
+}
+
+- (NSArray *)outputs {
+    BOOL converting=self.onlyOneInput;
     if (!_outputs||converting) {
         NSString *outputLabel=@"0";
         if (converting) {

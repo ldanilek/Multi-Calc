@@ -92,6 +92,10 @@
         self.programBrain = [[SequencesBrain alloc] init];
     } else if ([programName equals:@"Polynomial Estimate"]) {
         self.programBrain = [[PolynomialBrain alloc] init];
+    } else if ([programName equals:@"Volume"]) {
+        self.programBrain = [[VolumeBrain alloc] init];
+    } else if ([programName equals:@"Slope"]) {
+        self.programBrain = [[SlopeBrain alloc] init];
     } else {
         NSLog(@"Unrecognized program name %@", programName);
         abort();

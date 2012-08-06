@@ -26,10 +26,20 @@
     return self;
 }
 
+- (void)viewWillAppear:(BOOL)animated {
+    self.helpView.frame=self.view.bounds;
+    [super viewWillAppear:animated];
+}
+
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+}
+
 - (void)viewDidLoad
 {
     self.helpView.frame=self.view.bounds;
     [self.view addSubview:self.helpView];
+    
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
 }
@@ -38,6 +48,22 @@
 {
     [super viewDidUnload];
     // Release any retained subviews of the main view.
+}
+
+- (NSUInteger)supportedInterfaceOrientations {
+    return UIInterfaceOrientationMaskPortrait;
+}
+
+- (BOOL)shouldAutorotate {
+    return NO;
+}
+
+- (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
+    self.helpView.frame=self.view.bounds;
+}
+
+- (UIInterfaceOrientation)preferredInterfaceOrientationForPresentation {
+    return UIInterfaceOrientationPortrait;
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation

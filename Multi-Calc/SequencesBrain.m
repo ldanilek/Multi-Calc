@@ -35,10 +35,7 @@
     
 	if (![self inputsGood]) return;
     //add programming stuff
-    NSString *variable;
-    if ([self.explicitFormula respondsToSelector:@selector(independentVariable)]) {
-        variable=self.explicitFormula.independentVariable;
-    }
+    NSString *variable=self.explicitFormula.independentVariable;
     Function sequenceFunction = [self.explicitFormula functionWithVariable:variable];
     self.tn = sequenceFunction(self.n);
     

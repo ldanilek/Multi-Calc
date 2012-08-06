@@ -157,6 +157,7 @@
             }
             [self.navigationController pushViewController:pager animated:YES];
             self.transitioning=NO;
+            self.navigationController.navigationBar.barStyle=UIBarStyleBlackOpaque;
         }];
     }];
 }

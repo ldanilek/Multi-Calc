@@ -50,10 +50,6 @@ typedef enum {
 @property (strong, nonatomic) NSArray *additionalOperands;
 @property (strong) NSString *variable;
 
-- (NSSet *)variables;
-- (NSString *)independentVariable;
-- (NSString *)dependentVariable;
-
 + (id <MathExpressionProtocol>)expressionForString:(NSString *)expressionString;
 
 + (Expression *)expressionType:(Operation)operation operand:(id <MathExpressionProtocol>)operand additionalOperands:(NSArray *)additionalOperands;
@@ -61,5 +57,7 @@ typedef enum {
 + (id <MathExpressionProtocol>)expressionForValue:(NumberValue *)number;
 
 - (void)reverseAllOperands;
+
++ (Expression *)variable:(NSString *)variable;
 
 @end

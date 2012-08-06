@@ -16,6 +16,7 @@
 @property double ounce;
 @property double teaspoon;
 @property double tablespoon;
+@property double quart;
 @property double pint;
 @property double cubicCentimeter;
 

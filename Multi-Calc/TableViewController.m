@@ -270,6 +270,13 @@
     return [self valueStringForEquation:equation atIndex:(int)NIL_VALUE];
 }
 
+- (NSString *)customInput {
+    if (!_customInput) {
+        _customInput=[NSString string];
+    }
+    return _customInput;
+}
+
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     int tableViewIndex = [self.tableViews indexOfObject:tableView]-1;
     Equation *equation = [[Equation alloc] initWithFunction:@"x" variable:@"x"];
@@ -289,9 +296,6 @@
             double height = 30;
             cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"Custom Input Cell"];
             UITextField *field = [[UITextField alloc] initWithFrame:CGRectMake(2, 7, self.tablesScrollView.frame.origin.x-6, height)];
-            if (!self.customInput) {
-                self.customInput=@"";
-            }
             field.text=self.customInput;
             field.returnKeyType=UIReturnKeyGo;
             field.keyboardType=UIKeyboardTypeNumbersAndPunctuation;

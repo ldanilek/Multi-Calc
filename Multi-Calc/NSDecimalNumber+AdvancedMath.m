@@ -340,7 +340,7 @@
 }
 
 + (NSDecimalNumber *)imaginaryNumber:(double)value {
-    NSDecimalNumber *imag = [self decimalNumberWithString:[NSString stringWithFormat:@"%g", value]];
+    NSDecimalNumber *imag = [[NSDecimalNumber alloc] initWithDouble:value];
     imag.imaginary=YES;
     return imag;
 }

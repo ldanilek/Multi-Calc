@@ -2036,7 +2036,7 @@
                                     <action selector="modePressed:" destination="bdo-e1-cDj" eventType="touchUpInside" id="m6D-GA-lyQ"/>
                                 </connections>
                             </button>
-                            <pageControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" id="LRe-1F-Q0i">
+                            <pageControl opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" id="LRe-1F-Q0i">
                                 <rect key="frame" x="275" y="884" width="189" height="36"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <connections>
@@ -2400,7 +2400,7 @@
                                     <action selector="modePressed:" destination="Ci6-Vm-p8T" eventType="touchUpInside" id="H8i-j1-KYL"/>
                                 </connections>
                             </button>
-                            <pageControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" id="dsY-LN-tTO">
+                            <pageControl opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" id="dsY-LN-tTO">
                                 <rect key="frame" x="393" y="628" width="189" height="36"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <connections>
@@ -3026,9 +3026,9 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="PzA-Fr-upb"/>
         <segue reference="QcB-I6-GeV"/>
         <segue reference="xLw-oM-Edn"/>
+        <segue reference="LUZ-cB-YNS"/>
         <segue reference="Xmv-Of-BRt"/>
     </inferredMetricsTieBreakers>
 </document>

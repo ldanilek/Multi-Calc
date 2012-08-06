@@ -72,7 +72,7 @@
     
     self.distance1=[NumberCoordinate blankCoordinate];
     self.distance2=[NumberCoordinate blankCoordinate];
-   
+    
     if ((velocity==NIL_VALUE)||(angle==NIL_VALUE)||(desiredDistance==NIL_VALUE)||(desiredHeight==NIL_VALUE)||(gravity==NIL_VALUE)||(initialX==NIL_VALUE)||(initialY==NIL_VALUE)) {
         self.outputs=[NSArray arrayWithObjects:@"Bad", @"Input", @"Try", @"Again", @"", @"", @"", nil];
         return;

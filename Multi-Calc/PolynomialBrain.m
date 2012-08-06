@@ -47,13 +47,7 @@
 	if (![self inputsGood]) return;
     //add programming stuff
     
-    self.variable=nil;
-    if ([self.inputExpression respondsToSelector:@selector(independentVariable)]) {
-        self.variable = [(Expression *)self.inputExpression independentVariable];
-    }
-    if (!self.variable) {
-        self.variable=@"x";
-    }
+    self.variable=[self.inputExpression independentVariable];
     NSMutableArray *additionalOperands = [NSMutableArray arrayWithCapacity:self.degree];
     self.polynomial=[Expression expressionType:OperationAdd operand:[[Expression alloc] init] additionalOperands:additionalOperands];
     id <MathExpressionProtocol> currentDerivative = self.inputExpression;

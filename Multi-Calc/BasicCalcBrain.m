@@ -91,7 +91,7 @@
             {self.operand = [self.operand squareRoot];
             }
             self.waitingOperand = 0;
-            self.waitingOperation = @"";
+            self.waitingOperation = nil;
         } else if ([operation isEqual:@"⅟x"])
         {
             if ([self.operand doubleValue])
@@ -99,12 +99,12 @@
                 self.operand = [[NSDecimalNumber one] decimalNumberByDividingBy:self.operand];
             }
             self.waitingOperand = [NSDecimalNumber number:0];
-            self.waitingOperation = @"";
+            self.waitingOperation = nil;
         } else if ([operation isEqualToString:@"C"])
         {
             self.operand = [NSDecimalNumber zero];
             self.waitingOperand = [NSDecimalNumber zero];
-            self.waitingOperation = @"";
+            self.waitingOperation = nil;
         } else if ([operation isEqual:@"±"])
         {
             self.operand = [self.operand decimalNumberByMultiplyingBy:[NSDecimalNumber number:-1]];

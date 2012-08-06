@@ -12,6 +12,15 @@
 
 @implementation SetBrain
 
+#define INITIAL_DATA_SET_SIZE 50
+
+- (unsigned int)dataSetSize {
+    if (!_dataSetSize) {
+        _dataSetSize=50;//don't want to reload because gets glitchy, make this number big
+    }
+    return _dataSetSize;
+}
+
 - (void)compute
 {
     mean=0;
@@ -32,7 +41,10 @@
     }
     NSArray *set = [mutableset sortedArrayUsingSelector:@selector(compare:)];//sort
     double amount = [set count];
-    if (amount<2) return;
+    while (amount>=self.dataSetSize) {
+        //not enough inputs, must make more
+        self.dataSetSize++;
+    }
 	
     //add programming stuff
     if ([ProgramBrain isOdd:amount]) {
@@ -88,14 +100,26 @@
     self.outputs=[NSArray arrayWithObjects:[NSString displayOfDouble:mean], [NSString displayOfDouble:range], [NSString displayOfDouble:mode], [NSString displayOfDouble:median], [NSString displayOfDouble:geometricmean], [NSString displayOfDouble:standardDeviation], [NSString displayOfDouble:sample], nil];
 }
 
-@synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
+@synthesize outputTitles=_outputTitles;
+@synthesize inputs=_inputs;
 
-- (NSArray *)inputTitles
+- (NSMutableArray *)inputTitles
 {
-    if (!_inputTitles){
-        _inputTitles = [[NSMutableArray alloc] initWithObjects:@"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", @"n", nil];
+    NSMutableArray *inputTitles = [[NSMutableArray alloc] init];
+    for (int n=0; n<self.dataSetSize; n++) {
+        [inputTitles addObject:@"n"];
     }
-    return _inputTitles;
+    return inputTitles;
+}
+
+- (NSArray *)inputs {
+    if (!_inputs) {
+        _inputs=[[NSMutableArray alloc] initWithArray:@[[NSString string]]];
+    }
+    while (_inputs.count<self.inputTitles.count) {
+        _inputs=[_inputs arrayByAddingObject:@""];
+    }
+    return _inputs;
 }
 
 - (NSArray *)outputTitles
@@ -128,6 +152,10 @@
         formula = @"<p>Input values in set, output set statistics: mean, range, mode, median, geometric mean, population standard of deviation, and sample standard of deviation.</p><p>Mode calculates to be the lowest value of the highest frequency.</p><p>Calculations:<p><ul><li>Mean = sum/amount</li><li>Range = Highest-Lowest</li><li>Mode is the lowest value which has the highest frequency</li><li>Median is the middle or average of middles</li><li>Geometric Mean is multiplied and taken the (amount) root</li><li>Population standard of deviation is range of normalcy in entire population</li><li>Sample sandard of deviation is range of normalcy in sample of a population</li>";
     }
     return formula;
+}
+
+- (BOOL)autoCalculate {
+    return YES;
 }
 
 @end

@@ -37,3 +37,5 @@
 #import "InvestmentBrain.h"
 #import "SequencesBrain.h"
 #import "PolynomialBrain.h"
+#import "VolumeBrain.h"
+#import "SlopeBrain.h"

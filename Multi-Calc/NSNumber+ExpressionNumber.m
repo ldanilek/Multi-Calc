@@ -14,6 +14,20 @@
 
 @implementation NSNumber (ExpressionNumber)
 
+
+- (NSSet *)variables {//strings
+    return nil;
+}
+
+- (NSString *)independentVariable {
+    return @"x";//just to avoid crashes
+}
+
+- (NSString *)dependentVariable {
+    return @"y";
+}
+
+
 - (id <MathExpressionProtocol>)derivativeWithConstant:(NSString *)constantVariable withRespectTo:(NSString *)variable {
     return [self derivative];
 }
@@ -268,11 +282,9 @@
     return NO;
 }
 
-- (id <MathExpressionProtocol>)antiderivativeWithRespectTo:(NSString *)variable {
-    Expression *x = [[Expression alloc] init];
-    x.operation=OperationVariable;
-    x.variable=variable;
-    Expression *multiplyByX = [Expression expressionType:OperationMultiply operand:self additionalOperands:@[variable]];
+- (id <MathExpressionProtocol>)antiderivativeWithRespectTo:(NSString *)variable {//∫(c)dx = cx
+    Expression *x = [Expression variable:variable];
+    Expression *multiplyByX = [Expression expressionType:OperationMultiply operand:self additionalOperands:@[x]];
     return multiplyByX;
 }
 

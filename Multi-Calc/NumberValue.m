@@ -144,7 +144,7 @@
 
 + (NumberValue *)error:(NSString *)error {
     NumberValue *output = [NumberValue value:NIL_VALUE];
-    if (error==@"") {
+    if ([error isEqual:ERROR_BLANKINPUT]) {
         output.real=[NSDecimalNumber number:0];
     }
     output.error=error;
@@ -166,8 +166,10 @@
 }
 
 - (BOOL)goodNumber {
-    if (self.error.length) {
-        return NO;
+    if (self.error) {
+        if (![self.error isEqualToString:ERROR_BLANKINPUT]) {//if not blank, not good
+            return NO;
+        }
     }
     if (self.value==NIL_VALUE) {
         return NO;
@@ -594,7 +596,7 @@
 
 + (NumberAngle *)error:(NSString *)error {
     NumberAngle *output = [NumberAngle value:NIL_VALUE];
-    if (!error.length) {
+    if ([error isEqualToString:ERROR_BLANKINPUT]) {
         output.numberValue.real=[NSDecimalNumber number:0];
     }
     output.numberValue.error=error;

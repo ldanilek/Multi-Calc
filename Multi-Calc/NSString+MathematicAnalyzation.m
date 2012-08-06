@@ -154,8 +154,8 @@
 }
 
 - (NumberValue *)maybeAnalyzeExpression {
-    NSDictionary *analyzed = [self analyze];
-    return [analyzed objectForKey:ANALYZEANSWER];
+    NumberValue *answer = [[Expression expressionForString:[self preRenderForCalculation]] numberValue];
+    return answer;
 }
 
 
@@ -281,12 +281,9 @@
         if (simplified)[analyzedData setObject:simplified forKey:ANALYZESIMPLIFIED];
         NSLog(@"Simplified:%@", simplified);
         
-        NSSet *variables;
-        if ([expression respondsToSelector:@selector(variables)]) variables=[expression variables];
-        NSString *independentVariable;
-        if ([expression respondsToSelector:@selector(independentVariable)])independentVariable=[expression independentVariable];
-        NSString *dependentVariable;
-        if ([expression respondsToSelector:@selector(dependentVariable)])dependentVariable=[expression dependentVariable];
+        //NSSet *variables=[expression variables];
+        NSString *independentVariable=[expression independentVariable];
+        NSString *dependentVariable=[expression dependentVariable];
         
         id <MathExpressionProtocol> derivative;
         if (![answer.error isEqualToString:ERROR_INCONSTANT]) {

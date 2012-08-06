@@ -167,7 +167,7 @@
 
 - (void)deleteCursor
 {
-    self.display1.text = [self.display1.text stringByReplacingOccurrencesOfString:@"|" withString:@""];
+    self.display1.text = [self.display1.text deleteSubstring:@"|"];
 }
 
 - (NSString *)deleteLastCharacter//returns character deleted

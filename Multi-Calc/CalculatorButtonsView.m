@@ -77,10 +77,7 @@
 }
 
 - (NSArray *)thirdButtonPage {
-    if (self.landscape) {
-        return [NSArray arrayWithObjects:@"ABC", @"X", @"Y", @"Z", @"Vars", @"Ans", @"P", @"C", @"a", @"b", @"c", @"d", @"e", @"x", @"y", @"z", nil];
-    }
-    return [NSArray arrayWithObjects:@"ABC", @"X", @"Y", @"Z", @"e", @"Vars", @"Ans", @"P", @"C", @"a", @"b", @"c", @"d", @"x", @"y", @"z", nil];
+    return [NSArray arrayWithObjects:@"ABC", @"X", @"Y", @"Z", @"Vars", @"Ans", @"P", @"C", @"a", @"b", @"c", @"d", @"e", @"x", @"y", @"z", nil];
 }
 
 - (void)trigPressed:(UIButton *)sender {
@@ -130,12 +127,64 @@
     return buttonFont;
 }
 
+- (UIFont *)operationFont {
+    double fontSize = 36;
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        fontSize=36*2.5;
+    }
+    NSArray *fontFamilies = [UIFont familyNames];
+    NSLog(@"Fonts %@", fontFamilies);
+    UIFont *font = [UIFont fontWithName:@"Helvetica" size:fontSize];
+    return font;
+}
+
+- (UIFont *)greekFont {
+    double fontSize = 36;
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        fontSize=36*2.5;
+    }
+    NSArray *fontFamilies = [UIFont familyNames];
+    NSLog(@"Fonts %@", fontFamilies);
+    UIFont *font = [UIFont fontWithName:@"Times New Roman" size:fontSize];
+    return font;
+}
+
 - (void)textInputButtonPressed {
     UIAlertView *input = [[UIAlertView alloc] initWithTitle:@"Enter custom text:" message:nil delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Done", nil];
     input.alertViewStyle=UIAlertViewStylePlainTextInput;
     [input show];
 }
 
+- (NSDictionary *)digitAttributes {
+    UIColor *color = [self randomColor];
+    NSShadow *shadow = [[NSShadow alloc] init];
+    shadow.shadowBlurRadius=.5;
+    shadow.shadowColor=color;
+    shadow.shadowOffset=CGSizeZero;
+    //UIFont *font = [self defaultFont];
+    return @{ NSForegroundColorAttributeName : color, NSShadowAttributeName : shadow};
+}
+
+- (NSDictionary *)operationAttributes {
+    UIColor *color = [self randomColor];
+    NSShadow *shadow = [[NSShadow alloc] init];
+    shadow.shadowBlurRadius=.5;
+    shadow.shadowColor=color;
+    shadow.shadowOffset=CGSizeZero;
+    UIFont *font = [self operationFont];
+    return @{ NSForegroundColorAttributeName : color, NSShadowAttributeName : shadow, NSFontAttributeName : font};
+}
+
+- (NSDictionary *)greekAttributes {
+    UIColor *color = [self randomColor];
+    NSShadow *shadow = [[NSShadow alloc] init];
+    shadow.shadowBlurRadius=.5;
+    shadow.shadowColor=color;
+    shadow.shadowOffset=CGSizeZero;
+    UIFont *font = [self greekFont];
+    return @{ NSForegroundColorAttributeName : color, NSShadowAttributeName : shadow, NSFontAttributeName : font};
+}
+/*
 - (NSDictionary *)defaultAttributes {
     UIColor *color = [self randomColor];
     NSShadow *shadow = [[NSShadow alloc] init];
@@ -143,7 +192,7 @@
     shadow.shadowColor=color;
     shadow.shadowOffset=CGSizeZero;
     return [NSDictionary dictionaryWithObjectsAndKeys:color, NSForegroundColorAttributeName, shadow, NSShadowAttributeName, nil];
-}
+}*/
 
 - (NSDictionary *)customInputAttributes {
     UIColor *color = [UIColor colorWithRed:.9 green:0 blue:0 alpha:1];
@@ -240,7 +289,7 @@
     }
     button.frame = buttonRect;
     
-    NSDictionary *attributes = [self defaultAttributes];
+    NSDictionary *attributes = [self digitAttributes];
     
     id target = self.calculatorViewController;
     
@@ -248,19 +297,20 @@
         target=self;
         attributes=[self trigAttributes];
         toSend=@selector(trigPressed:);
-    }
-    if ([title isEqualToString:@"ABC"]) {
+    } else if ([title isEqualToString:@"ABC"]) {
         target=self;
         attributes=[self customInputAttributes];
         toSend=@selector(textInputButtonPressed);
-    }
-    if ([title isEqualToString:@"Vars"]) {
+    } else if ([title isEqualToString:@"Vars"]) {
         target=self;
         attributes=[self customInputAttributes];
         toSend=@selector(pickVariable);
-    }
-    if ([title isEqualToString:@"P"]||[title isEqualToString:@"C"]) {
+    } else if ([title isEqualToString:@"P"]||[title isEqualToString:@"C"]) {
         toSend=@selector(operationPressed:);
+    } else if ([title isEqualToString:@"+"]||[title isEqualToString:@"-"]||[title isEqualToString:@"/"]||[title isEqualToString:@"*"]||[title isEqualToString:@"^"]||[title isEqualToString:@"°"]) {
+        attributes=[self operationAttributes];
+    } else if ([title isEqualToString:@"π"]||[title isEqualToString:@"Φ"]||[title isEqualToString:@"!"]||[title isEqualToString:@"%"]||[title isEqualToString:@"²"]) {
+        attributes = [self greekAttributes];
     }
     
     if ([button respondsToSelector:@selector(setAttributedTitle:forState:)]) {

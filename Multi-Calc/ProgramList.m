@@ -19,7 +19,7 @@
     if (!_programList){
         if (self.practical) {
             if (self.conversions) {
-                self.programList = [[NSArray alloc] initWithObjects:@"Temperature", @"Weight", @"Speed", @"Length", @"Pressure", @"Duration", @"Base", nil];
+                self.programList = [[NSArray alloc] initWithObjects:@"Temperature", @"Weight", @"Speed", @"Length", @"Volume", @"Pressure", @"Duration", @"Base", nil];
             } else {//practical
                 self.programList = [[NSArray alloc] initWithObjects:  @"Distance", @"Gravity",  @"Random Number", @"Work / Rate", @"Combinatorics", @"Investment", nil];
             }
@@ -29,7 +29,7 @@
             NSArray *geo = [NSArray arrayWithObjects:@"Polygon Area", @"Plane", @"Vectors", nil];
             NSArray *trig = [NSArray arrayWithObjects:@"Solve Triangle", @"Pythagorean Theorem", nil];
             NSArray *stat = [NSArray arrayWithObjects:@"Statistics", nil];
-            NSArray *calc = [NSArray arrayWithObjects:@"Function Roots", @"Polynomial Estimate", nil];
+            NSArray *calc = [NSArray arrayWithObjects:@"Function Roots", @"Polynomial Estimate", @"Slope", nil];
             self.programList = [[NSArray alloc] initWithObjects:preAlg, alg, geo, trig, calc, stat, nil];
             self.sectionNames=[NSArray arrayWithObjects:@"Pre Algebra", @"Algebra", @"Geometry", @"Trigonometry", @"Calculus", @"Statistics", nil];
         }
@@ -78,9 +78,6 @@
 - (void)viewWillDisappear:(BOOL)animated
 {
     [UIApplication sharedApplication].statusBarStyle=UIStatusBarStyleBlackOpaque;
-    if (!_conversions) {
-        self.title = @"Programs";
-    }
     [super viewWillDisappear:animated];
 }
 

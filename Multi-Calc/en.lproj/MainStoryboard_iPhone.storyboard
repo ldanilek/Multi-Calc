@@ -2129,7 +2129,7 @@
                                     <action selector="modePressed:" destination="uft-zT-DbG" eventType="touchUpInside" id="2Lh-Eh-IR2"/>
                                 </connections>
                             </button>
-                            <pageControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" id="B0K-b9-B9E">
+                            <pageControl opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" id="B0K-b9-B9E">
                                 <rect key="frame" x="56" y="344" width="189" height="36"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <connections>
@@ -2404,7 +2404,7 @@
                                     <action selector="modePressed:" destination="LsB-XJ-6A9" eventType="touchUpInside" id="HMK-iT-awI"/>
                                 </connections>
                             </button>
-                            <pageControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" id="101-yR-wmO">
+                            <pageControl opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" id="101-yR-wmO">
                                 <rect key="frame" x="53" y="180" width="341" height="36"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
                                 <connections>
@@ -3022,9 +3022,9 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="S5F-C6-SRl"/>
-        <segue reference="Xj8-yM-BV9"/>
         <segue reference="cUR-B8-9rD"/>
         <segue reference="LGp-AV-KoP"/>
+        <segue reference="dKO-hV-BEj"/>
+        <segue reference="S5F-C6-SRl"/>
     </inferredMetricsTieBreakers>
 </document>

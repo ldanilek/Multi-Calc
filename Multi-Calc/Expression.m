@@ -24,6 +24,13 @@
 
 @implementation Expression
 
++ (Expression *)variable:(NSString *)variable {
+    Expression *toReturn = [[Expression alloc] init];
+    toReturn.variable=variable;
+    toReturn.operation=OperationVariable;
+    return toReturn;
+}
+
 - (void)setOperand:(id<MathExpressionProtocol>)operand {
     _operand=operand;
     if (!operand) {
@@ -317,6 +324,9 @@
     if (!independent) {
         independent=[[self variables] anyObject];
     }
+    if (!independent) {
+        independent=@"x";
+    }
     return independent;
 }
 
@@ -333,6 +343,9 @@
     }
     if (!dependent) {
         dependent=[allowedVariables anyObject];
+    }
+    if (!dependent) {
+        dependent=@"y";
     }
     return dependent;
 }

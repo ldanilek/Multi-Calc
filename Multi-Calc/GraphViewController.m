@@ -151,6 +151,8 @@
     
 }
 
+#define SCALE_CHANGE_ON_ROTATE 2.5
+
 - (void)viewDidLoad
 {
     if (!self.graphView) {
@@ -163,13 +165,15 @@
     } else {
         self.graphView.brain=self.brain;
     }
+    if (UIInterfaceOrientationIsLandscape(self.interfaceOrientation)) {
+        self.graphView.yScale*=SCALE_CHANGE_ON_ROTATE;
+        [self.graphView moveTranslation:CGPointMake(70, -340)];
+    }
     [self setUpGestures];
     [self setGraphSettings];
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
 }
-
-#define SCALE_CHANGE_ON_ROTATE 2.5
 
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
     [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
@@ -183,7 +187,7 @@
 }
 
 - (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
-    
+    [self storeOriginRelativePosition];
     [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
 }
 

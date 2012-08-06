@@ -46,6 +46,11 @@ typedef double(^RootOneVariable)(double guess, int precision);
 
 - (id <MathExpressionProtocol>)antiderivativeWithRespectTo:(NSString *)variable;
 
+//for getting variables
+- (NSSet *)variables;
+- (NSString *)independentVariable;
+- (NSString *)dependentVariable;
+
 @end
 
 @interface NSNumber (ExpressionNumber) <MathExpressionProtocol>

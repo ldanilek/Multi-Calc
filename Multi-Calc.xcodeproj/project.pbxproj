@@ -168,6 +168,10 @@
 		9B883A7515C8C1370070C846 /* PolynomialBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B883A7315C8C1370070C846 /* PolynomialBrain.m */; };
 		9B883A7915C9687B0070C846 /* VolumeBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B883A7715C9687B0070C846 /* VolumeBrain.h */; };
 		9B883A7A15C9687B0070C846 /* VolumeBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B883A7815C9687B0070C846 /* VolumeBrain.m */; };
+		9B883A7D15CE89BA0070C846 /* SlopeBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B883A7B15CE89B60070C846 /* SlopeBrain.h */; };
+		9B883A7E15CE89BA0070C846 /* SlopeBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B883A7C15CE89B80070C846 /* SlopeBrain.m */; };
+		9B883A8115D06BB00070C846 /* CurveAreaBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B883A7F15D06BAA0070C846 /* CurveAreaBrain.h */; };
+		9B883A8215D06BB00070C846 /* CurveAreaBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B883A8015D06BAD0070C846 /* CurveAreaBrain.m */; };
 		9B89CDDE1561ECA900447497 /* NumberValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B89CDDD1561ECA900447497 /* NumberValue.m */; };
 		9B99DD4E1598071500AF3DBF /* CalculatorButton.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B99DD4C1598071500AF3DBF /* CalculatorButton.h */; };
 		9B99DD4F1598071500AF3DBF /* CalculatorButton.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B99DD4D1598071500AF3DBF /* CalculatorButton.m */; };
@@ -452,6 +456,10 @@
 		9B883A7315C8C1370070C846 /* PolynomialBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PolynomialBrain.m; sourceTree = "<group>"; };
 		9B883A7715C9687B0070C846 /* VolumeBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VolumeBrain.h; sourceTree = "<group>"; };
 		9B883A7815C9687B0070C846 /* VolumeBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VolumeBrain.m; sourceTree = "<group>"; };
+		9B883A7B15CE89B60070C846 /* SlopeBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SlopeBrain.h; sourceTree = "<group>"; };
+		9B883A7C15CE89B80070C846 /* SlopeBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SlopeBrain.m; sourceTree = "<group>"; };
+		9B883A7F15D06BAA0070C846 /* CurveAreaBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CurveAreaBrain.h; sourceTree = "<group>"; };
+		9B883A8015D06BAD0070C846 /* CurveAreaBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CurveAreaBrain.m; sourceTree = "<group>"; };
 		9B89CDDC1561ECA900447497 /* NumberValue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NumberValue.h; sourceTree = "<group>"; };
 		9B89CDDD1561ECA900447497 /* NumberValue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NumberValue.m; sourceTree = "<group>"; };
 		9B99DD4C1598071500AF3DBF /* CalculatorButton.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CalculatorButton.h; sourceTree = "<group>"; };
@@ -835,6 +843,10 @@
 				9BA7ED5315BA4F0C00FC4809 /* SequencesBrain.m */,
 				9B883A7215C8C1370070C846 /* PolynomialBrain.h */,
 				9B883A7315C8C1370070C846 /* PolynomialBrain.m */,
+				9B883A7B15CE89B60070C846 /* SlopeBrain.h */,
+				9B883A7C15CE89B80070C846 /* SlopeBrain.m */,
+				9B883A7F15D06BAA0070C846 /* CurveAreaBrain.h */,
+				9B883A8015D06BAD0070C846 /* CurveAreaBrain.m */,
 			);
 			name = Brains;
 			sourceTree = "<group>";
@@ -1116,6 +1128,8 @@
 				9BA7ED5B15BC2DFB00FC4809 /* TestFlight.h in Headers */,
 				9B883A7415C8C1370070C846 /* PolynomialBrain.h in Headers */,
 				9B883A7915C9687B0070C846 /* VolumeBrain.h in Headers */,
+				9B883A7D15CE89BA0070C846 /* SlopeBrain.h in Headers */,
+				9B883A8115D06BB00070C846 /* CurveAreaBrain.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1511,6 +1525,8 @@
 				9BA7ED5915BADB3000FC4809 /* UIBezierPath+ColorPath.m in Sources */,
 				9B883A7515C8C1370070C846 /* PolynomialBrain.m in Sources */,
 				9B883A7A15C9687B0070C846 /* VolumeBrain.m in Sources */,
+				9B883A7E15CE89BA0070C846 /* SlopeBrain.m in Sources */,
+				9B883A8215D06BB00070C846 /* CurveAreaBrain.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

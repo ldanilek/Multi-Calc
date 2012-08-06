@@ -51,8 +51,6 @@ static double combination(double n, double r) {
     return comboAnswer;
 }
 
-
-
 @interface PermutComboBrain : ProgramBrain
 
 @property (nonatomic) NumberValue *n;

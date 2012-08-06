@@ -20,8 +20,7 @@
 @synthesize outputTitles=_outputTitles;
 
 - (NSString *)variable {
-    NSString *variable;
-    if ([self.expression respondsToSelector:@selector(independentVariable)]) variable=[self.expression independentVariable];
+    NSString *variable=[self.expression independentVariable];
     return variable;
 }
 
