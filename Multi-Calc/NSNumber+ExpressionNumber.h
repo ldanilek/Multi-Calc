@@ -11,6 +11,13 @@
 typedef double(^RootImplicit)(double x, double guess, int precision);
 typedef double(^RootOneVariable)(double guess, int precision);
 
+typedef enum {
+    TypeNone,
+    TypeMinumum,
+    TypeMaximum,
+    TypeInflection,
+} MaxMinType;
+
 @class NumberValue;
 #import "NSString+FuntionAnalyzation.h"
 @protocol NumberWrapper;
@@ -43,6 +50,10 @@ typedef double(^RootOneVariable)(double guess, int precision);
 
 - (id <MathExpressionProtocol>)derivativeWithRespectTo:(NSString *)variable;
 - (id <MathExpressionProtocol>)derivativeWithConstant:(NSString *)constantVariable withRespectTo:(NSString *)variable;
+- (id <MathExpressionProtocol>)secondDerivativeWithRespectTo:(NSString *)variable;
+
+- (RootOneVariable)maximaAndMinimaWithIndependentVariable:(NSString *)variable;//returns values of independent variable which make math expression a local minimum or maximum
+- (MaxMinType)typeOfPoint:(double)x forVariable:(NSString *)variable;//find out whether it's a max, min, or inflection
 
 - (id <MathExpressionProtocol>)antiderivativeWithRespectTo:(NSString *)variable;
 
@@ -50,6 +61,10 @@ typedef double(^RootOneVariable)(double guess, int precision);
 - (NSSet *)variables;
 - (NSString *)independentVariable;
 - (NSString *)dependentVariable;
+
+//storage
+- (id)archiveCopy;
++ (id <MathExpressionProtocol>)objectForArchive:(id)archive;
 
 @end
 

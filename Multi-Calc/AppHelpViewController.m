@@ -27,17 +27,20 @@
 }
 
 - (void)viewWillAppear:(BOOL)animated {
-    self.helpView.frame=self.view.bounds;
+    self.view.backgroundColor=[UIColor clearColor];
+    [self resetFrame];
     [super viewWillAppear:animated];
 }
 
 - (void)viewDidAppear:(BOOL)animated {
+    [self resetFrame];
     [super viewDidAppear:animated];
+    [self performSelector:@selector(resetFrame) withObject:nil afterDelay:0];//ha ha
 }
 
 - (void)viewDidLoad
 {
-    self.helpView.frame=self.view.bounds;
+    [self resetFrame];
     [self.view addSubview:self.helpView];
     
     [super viewDidLoad];
@@ -55,20 +58,21 @@
 }
 
 - (BOOL)shouldAutorotate {
-    return NO;
+    return YES;
 }
 
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
-    self.helpView.frame=self.view.bounds;
-}
-
-- (UIInterfaceOrientation)preferredInterfaceOrientationForPresentation {
-    return UIInterfaceOrientationPortrait;
+    [self resetFrame];
+    [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
 {
     return (interfaceOrientation == UIInterfaceOrientationPortrait)||(interfaceOrientation == UIInterfaceOrientationPortraitUpsideDown);
+}
+
+- (void)resetFrame {
+    self.helpView.frame=self.view.bounds;
 }
 
 @synthesize helpView=_helpView;
@@ -81,7 +85,7 @@
 
 - (UIWebView *)helpView {
     if (!_helpView) {
-        UIWebView *help = [[UIWebView alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
+        UIWebView *help = [[UIWebView alloc] initWithFrame:self.view.bounds];
         [self.view addSubview:help];
         _helpView=help;
     }

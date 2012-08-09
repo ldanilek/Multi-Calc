@@ -45,6 +45,7 @@
         //not enough inputs, must make more
         self.dataSetSize++;
     }
+    if (!amount)return;
 	
     //add programming stuff
     if ([ProgramBrain isOdd:amount]) {
@@ -125,12 +126,10 @@
 - (NSArray *)outputTitles
 {
     if (!_outputTitles){
-        _outputTitles = [[NSMutableArray alloc] initWithObjects:@"Mean", @"Range", @"Mode", @"Med", @"GeoMean", @"PSD", @"SSD", nil];
+        _outputTitles = [[NSMutableArray alloc] initWithObjects:@"Mean", @"Range", @"Mode", @"Median", @"GeoMean", @"Pop SD", @"Sample SD", nil];
     }
     return _outputTitles;
 }
-
-@synthesize onlyOneInput;
 
 - (BOOL)onlyOneInput {
     return NO;

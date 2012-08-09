@@ -56,4 +56,6 @@ static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* curren
 
 @property (strong, nonatomic) CMMotionManager *motionManager;
 
+@property (weak, nonatomic) NSTimer *popularityTimer;
+
 @end

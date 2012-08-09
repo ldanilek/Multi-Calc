@@ -37,6 +37,7 @@
 @synthesize x1, x2, x3, x4, h, k, a, b, c, d, e;
 
 - (NSArray *)equationsForGraphing {
+    [self compute];
     NSString *string = [NSString stringWithFormat:@"%gx^4+%gx^3+%gx^2+%gx+%g", self.a, self.b, self.c, self.d, self.e];
     Equation *equation = [[Equation alloc] initWithFunction:string variable:@"x"];
     equation.color=[UIColor redColor];

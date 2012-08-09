@@ -22,7 +22,7 @@
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Radians", @"Metric", nil], @"Input type", [NSArray arrayWithObjects:@"Decimal Place Value", nil], @"Rounding", nil];
         
     } else if ([group isEqualToString:@"System"]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Shake for Settings", nil], @"Shortcuts",[NSArray arrayWithObjects:@"Shake Sensitivity", nil], @"Sensitivity", nil];
+        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Shake for Settings", GO_TO_POPULAR_OPTION, nil], @"Shortcuts",[NSArray arrayWithObjects:@"Shake Sensitivity", DISABLE_AUTO_SLEEP, nil], @"Device", nil];
         
     } else if ([group isEqualToString:@"Table"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Table Minimum", @"Table Maximum", @"Table Increment", nil], @"Display", [NSArray arrayWithObjects:@"Round Decimal Place", nil], @"Values", nil];
@@ -50,6 +50,11 @@
 }
 
 #pragma mark - View lifecycle
+
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+    [[UIApplication sharedApplication] setIdleTimerDisabled:[Setting valueForSettingTitle:DISABLE_AUTO_SLEEP]];
+}
 
 @synthesize transitioning;
 

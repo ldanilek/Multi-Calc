@@ -12,8 +12,6 @@
 
 @synthesize formula, name;
 
-@synthesize onlyOneInput;
-
 - (BOOL)onlyOneInput {
     return YES;
 }

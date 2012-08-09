@@ -182,7 +182,6 @@
     }
 }
 
-
 - (void)setGraphOrigin:(CGPoint)graphOrigin
 {
     if ((graphOrigin.x!=_graphOrigin.x)||(graphOrigin.y!=_graphOrigin.y)) {
@@ -289,6 +288,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
 
 - (UIBezierPath *)polar:(Function)polar min:(double)minDomain max:(double)maxDomain increment:(double)domainIncrement {
     UIBezierPath *polarPath = [UIBezierPath bezierPath];
+    [polarPath setLineWidth:1/self.contentScaleFactor];
     
     if (minDomain==DEFAULT_EQUATION_BOUNDS_VALUE) {
         minDomain=self.thetaMin;
@@ -331,6 +331,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
 
 - (UIBezierPath *)verticalAsymptoteAtX:(CGFloat)x {
     UIBezierPath *asymptote = [UIBezierPath bezierPath];
+    [asymptote setLineWidth:1/self.contentScaleFactor];
     CGFloat dashArray[]={4,6};
     [asymptote setLineDash:dashArray count:2 phase:3];
     [asymptote moveToPoint:CGPointMake(x, [self yInBoundsFromGraphY:_yMax])];
@@ -340,6 +341,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
 
 - (NSArray *)function:(Function)function increment:(double)domainIncrement {
     UIBezierPath *functionPath = [UIBezierPath bezierPath];
+    [functionPath setLineWidth:1/self.contentScaleFactor];
     NSMutableArray *paths = [NSMutableArray arrayWithObject:functionPath];
     double minDomain = self.xMin;
     double maxDomain = self.xMax;
@@ -393,6 +395,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
 
 - (UIBezierPath *)parametricX:(Function)xFunction Y:(Function)yFunction min:(double)minDomain max:(double)maxDomain increment:(double)domainIncrement {
     UIBezierPath *parametric = [UIBezierPath bezierPath];
+    [parametric setLineWidth:1/self.contentScaleFactor];
     
     if (minDomain==DEFAULT_EQUATION_BOUNDS_VALUE) {
         minDomain=self.tMin;
@@ -501,6 +504,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
             }
         }
     }
+    [implicit setLineWidth:1/self.contentScaleFactor];
     return implicit;
 }
 
@@ -513,6 +517,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
 
 - (UIBezierPath *)implicitExact:(RootImplicit)implicit {
     UIBezierPath *implicitPath = [UIBezierPath bezierPath];
+    [implicitPath setLineWidth:1/self.contentScaleFactor];
     double pixel = 1/self.contentScaleFactor;
     void(^drawPixel)(double x, double y) = ^(double x, double y) {
         //UIBezierPath *pixelPath = [UIBezierPath bezierPathWithRect:CGRectMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y], pixel, pixel)];
@@ -534,7 +539,11 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
         for (double guess=yMin; guess<=maxY; guess+=yStep) {
             double y = implicit(x, guess, precision);
             if (y!=NIL_VALUE) {
-                drawPixel(x,y);
+                if (y>=_yMin) {
+                    if (y<=_yMax) {
+                        drawPixel(x,y);
+                    }
+                }
             }
         }
     }

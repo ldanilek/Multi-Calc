@@ -38,6 +38,7 @@
 }
 
 - (NSArray *)equationsForGraphing {
+    [self compute];
     Equation *equationForDesired;
     if (self.desiredDistance) {
         equationForDesired=[[Equation alloc] initWithFunction:[NSString stringForDouble:self.desiredDistance] variable:@"t"];

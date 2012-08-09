@@ -24,8 +24,6 @@
     return name;
 }
 
-@synthesize onlyOneInput;
-
 - (BOOL)onlyOneInput {
     return NO;
 }

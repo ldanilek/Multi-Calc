@@ -41,6 +41,9 @@ typedef enum {
     OperationPermutation,
     OperationCombination,
     
+    OperationDerivative,
+    OperationIntegral,
+    
 } Operation;
 
 @interface Expression : NSObject <MathExpressionProtocol>
@@ -51,6 +54,7 @@ typedef enum {
 @property (strong) NSString *variable;
 
 + (id <MathExpressionProtocol>)expressionForString:(NSString *)expressionString;
++ (id <MathExpressionProtocol>)expressionForString:(NSString *)expressionString withVariables:(NSArray *)variables;
 
 + (Expression *)expressionType:(Operation)operation operand:(id <MathExpressionProtocol>)operand additionalOperands:(NSArray *)additionalOperands;
 

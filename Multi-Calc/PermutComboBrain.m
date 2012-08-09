@@ -139,8 +139,6 @@ static unsigned long long factorialFunction(long long toFactorial) {
     return frame;
 }
 
-@synthesize onlyOneInput;
-
 - (BOOL)onlyOneInput {
     return NO;
 }

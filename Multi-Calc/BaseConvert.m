@@ -10,8 +10,6 @@
 
 @implementation BaseConvert
 
-@synthesize onlyOneInput;
-
 - (BOOL)onlyOneInput {
     return NO;
 }

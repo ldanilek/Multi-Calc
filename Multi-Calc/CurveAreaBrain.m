@@ -21,14 +21,28 @@
 }
 
 - (void)calculateArea {
-    Function antiderivative = [self.antidifferentiated functionWithVariable:[self.curve independentVariable]];
-    self.area = antiderivative(self.end)-antiderivative(self.start);
+    if (self.antidifferentiated) {
+        Function antiderivative = [self.antidifferentiated functionWithVariable:[self.curve independentVariable]];
+        self.area = antiderivative(self.end)-antiderivative(self.start);
+    } else {
+        self.area=0;
+    }
 }
 
 - (void)loadInputs {
-    self.curve = [Expression expressionForString:[[self.inputs objectAtIndex:0] pad]];
-    self.start = [self analyzeExpressionInput:1].value;
-    self.end = [self analyzeExpressionInput:1].value;
+    self.curve = [Expression expressionForString:[self.inputs objectAtIndex:0]];
+    NSString *startString = [self.inputs objectAtIndex:1];//need to manipulate if x=3
+    NSString *endString = [self.inputs objectAtIndex:2];
+    if ([startString containsString:@"="]) {
+        int locationOfEquals = [startString rangeOfString:@"="].location;
+        startString = [startString substringFromIndex:locationOfEquals+1];
+    }
+    if ([endString containsString:@"="]) {
+        int locationOfEquals = [endString rangeOfString:@"="].location;
+        endString = [endString substringFromIndex:locationOfEquals+1];
+    }
+    self.start = [startString analyzeExpression].value;
+    self.end = [endString analyzeExpression].value;
     [self calculateArea];
 }
 
@@ -42,8 +56,11 @@
     
 	if (![self inputsGood]) return;
     //add programming stuff
-    
-    self.outputs=[NSArray arrayWithObjects:[NSString displayOfDouble:self.area], [self.antidifferentiated display], nil];
+    NSString *antiderivativeDisplay = [[self.antidifferentiated display] stringByAppendingString:@"+c"];
+    if (!antiderivativeDisplay) {
+        antiderivativeDisplay=@"c";
+    }
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfDouble:self.area], antiderivativeDisplay, nil];
 }
 
 
@@ -62,10 +79,6 @@
     }
     return _outputTitles;
 }
-/*//uncomment to be like a conversion
- - (BOOL)onlyOneInput {
- return YES;
- }*/
 
 @synthesize formula=_formula;
 @synthesize name=_name;
@@ -81,7 +94,7 @@
 - (NSString *)formula
 {
     if (!_formula){
-        _formula = @"Area under a curve!";
+        _formula = @"Area under a curve! Input curve expression like x^2+5 and find the area beneath it from x=2 to x=4. Not all curves will work, mostly because the developer has not taken Calculus yet (full coverage coming soon).";
     }
     return _formula;
 }
@@ -90,12 +103,42 @@
     return YES;
 }
 
+#define DENSITY 20.0
+
 - (NSArray *)equationsForGraphing {
+    [self compute];
+    NSMutableArray *equations = [NSMutableArray arrayWithCapacity:DENSITY+5];
+    
     Equation *curve = [[Equation alloc] initWithFunction:[[self.inputs objectAtIndex:0] pad] variable:[self.curve independentVariable]];
     curve.color=[UIColor blackColor];
+    [equations addObject:curve];
     Equation *antiderivative = [[Equation alloc] initWithFunction:[self.outputs objectAtIndex:1] variable:[self.curve independentVariable]];
     antiderivative.color=[UIColor yellowColor];
-    return @[curve, antiderivative];
+    [equations addObject:antiderivative];
+    
+    Function function = [self.curve functionWithVariable:[self.curve independentVariable]];
+    double increment = (self.end-self.start)/DENSITY;
+    //double increment = INCREMENT;
+    if (increment) {//otherwise increment is 0 and leads to infinite loop
+        for (double x=self.start; x<=(self.end+increment); x+=increment) {//draw lines
+            double y=0;
+            if (function) {
+                y = function(x);
+            }
+            
+            NumberCoordinate *topCoord =[[NumberCoordinate alloc] initWithX:[NumberValue value:x] y:[NumberValue value:y] z:[NumberValue error:ERROR_BLANKINPUT]];
+            NumberCoordinate *bottomCoord = [[NumberCoordinate alloc] initWithX:[NumberValue value:x] y:[NumberValue value:0] z:[NumberValue error:ERROR_BLANKINPUT]];
+            Equation *line = [Equation lineFromPointA:topCoord toPointB:bottomCoord];
+            line.color=[UIColor orangeColor];
+            if (x==self.start||x>=self.end) {//endpoints
+                line.color=[UIColor blackColor];
+            }
+            [equations addObject:line];
+        }
+    }
+    
+    
+    return [equations copy];
 }
 
 @end

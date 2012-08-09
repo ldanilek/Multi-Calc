@@ -14,6 +14,28 @@
 
 @implementation NSNumber (ExpressionNumber)
 
+- (id)archiveCopy {
+    return [NSNumber numberWithDouble:[self doubleValue]];
+}
+
+- (id <MathExpressionProtocol>)secondDerivativeWithRespectTo:(NSString *)variable {
+    return [NSDecimalNumber zero];
+}
+
+- (RootOneVariable)maximaAndMinimaWithIndependentVariable:(NSString *)variable {//none
+    RootOneVariable maxMin = ^double(double guess, int precision) {
+        return NIL_VALUE;//nil
+    };
+    return maxMin;
+}
+
+- (MaxMinType)typeOfPoint:(double)x forVariable:(NSString *)variable {
+    return TypeNone;
+}
+
++ (id <MathExpressionProtocol>)objectForArchive:(id)archive {
+    return archive;//archive is number
+}
 
 - (NSSet *)variables {//strings
     return nil;

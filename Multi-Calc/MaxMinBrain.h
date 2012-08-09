@@ -1,0 +1,20 @@
+//
+//  MaxMinBrain.h
+//  Multi-Calc
+//
+//  Created by Lee Danilek on 8/8/12.
+//  Copyright (c) 2012 Ship Shape. All rights reserved.
+//
+
+#import "ProgramBrain.h"
+
+@interface MaxMinBrain : ProgramBrain
+
+@property (nonatomic, strong) id <MathExpressionProtocol> expression;
+@property (nonatomic) double guess;
+
+@property (nonatomic, strong) RootOneVariable minMaxFinder;
+@property (nonatomic) double minMaxValue;
+@property (nonatomic) MaxMinType minMaxType;
+
+@end

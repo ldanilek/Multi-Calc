@@ -123,6 +123,8 @@
     self.cursorIndexInArrayOfExpression=0;
 }
 
+@synthesize onScreenExpression=_onScreenExpression;
+
 - (NSArray *)onScreenExpression {
     if (!_onScreenExpression) {
         
@@ -206,6 +208,7 @@ static BOOL iPad(void) {
     }
 }
 //#if __IPHONE_OS_VERSION_MAX_ALLOWED >= 60000
+
 - (NSDictionary *)exponentAttributes {
     return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont systemFontOfSize:[self fontSize]/2], NSFontAttributeName, [NSNumber numberWithFloat:[self superscript]], NSBaselineOffsetAttributeName, nil];
 }

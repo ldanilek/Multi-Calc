@@ -72,8 +72,6 @@
     self.inputs=[NSArray arrayWithObjects:[self.fahrenheit display], [self.celsius display], [self.kelvin display], [rankine display], nil];
 }
 
-@synthesize onlyOneInput;
-
 - (BOOL)onlyOneInput {
     return YES;
 }

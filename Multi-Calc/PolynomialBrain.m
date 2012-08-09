@@ -17,6 +17,7 @@
 @synthesize outputTitles=_outputTitles;
 
 - (NSArray *)equationsForGraphing {
+    [self compute];
     Equation *input = [[Equation alloc] initWithFunction:[[self.inputs objectAtIndex:0] pad] variable:self.variable];
     Equation *output = [[Equation alloc] initWithFunction:[self.outputs objectAtIndex:0] variable:self.variable];
     output.color=[UIColor blueColor];
@@ -24,7 +25,7 @@
 }
 
 - (void)loadInputs {
-    self.inputExpression = [Expression expressionForString:[[self.inputs objectAtIndex:0] pad]];
+    self.inputExpression = [Expression expressionForString:[self.inputs objectAtIndex:0]];
     NumberValue *degree = [self analyzeExpressionInput:1];
     self.degree = [[degree real] unsignedIntValue];
     if (degree.error) {

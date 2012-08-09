@@ -49,6 +49,8 @@ static double angleForXY(double x, double y) {
 
 @property (weak, nonatomic) IBOutlet ConwayDrawView *conwayLifeView;
 
+@property (strong, nonatomic) NSString *currentOption;
+
 - (CGRect)buttonFrameForColumn:(unsigned int)column Row:(unsigned int)row;//column 0-1, row 0-3
 @property (strong, nonatomic) NSArray *buttons;
 
@@ -56,10 +58,38 @@ static double angleForXY(double x, double y) {
 
 @implementation CalculatorMenu
 
+@synthesize popularityTimer=_popularityTimer;
+@synthesize currentOption=_currentOption;
+
++ (unsigned long long)timeSpentInOption:(NSString *)optionName {
+    NSString *defaultKey = optionName;
+    NSNumber *timeValue = [[NSUserDefaults standardUserDefaults] objectForKey:defaultKey];
+    unsigned long long time = [timeValue unsignedLongLongValue];
+    return time;
+}
+
++ (void)setTime:(unsigned long long)time spentInOption:(NSString *)optionName {
+    NSString *defaultKey = optionName;
+    NSNumber *timeValue = [NSNumber numberWithUnsignedLongLong:time];
+    [[NSUserDefaults standardUserDefaults] setObject:timeValue forKey:defaultKey];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+}
+
++ (NSSet *)options {
+    return [NSSet setWithObjects:@"Scientific Calculator", @"Graphing Calculator", @"Advanced", @"BasicProgram", @"Convert", @"Basic Calculator from Menu", nil];//identifiers of segues
+}
+
++ (void)addTime:(NSTimeInterval)time toOption:(NSString *)option {
+    unsigned long long oldTime = [self timeSpentInOption:option];
+    unsigned long long newTime = oldTime + (unsigned long long)time;
+    [self setTime:newTime spentInOption:option];
+}
+
 @synthesize easterEggSwipeCount=_easterEggSwipeCount;
 
-@synthesize currentViewController=_currentViewController;
+
 #pragma mark - Shake
+@synthesize currentViewController=_currentViewController;
 
 @synthesize histeresisExcited=_histeresisExcited;
 
@@ -102,6 +132,19 @@ static double angleForXY(double x, double y) {
 @synthesize basicProgramButton=_basicProgramButton;
 @synthesize variablesButton=_variablesButton;
 @synthesize settingsHelpButton=_settingsHelpButton;
+
+#define OPTION_KEY @"option"
+#define START_DATE_KEY @"start date"
+
+- (void)updatePopularity:(NSTimer *)timer {
+    NSMutableDictionary *info = timer.userInfo;
+    NSDate *startDate = [info objectForKey:START_DATE_KEY];
+    NSString *option = [info objectForKey:OPTION_KEY];
+    NSDate *dateNow = [NSDate date];
+    NSTimeInterval time = [dateNow timeIntervalSinceDate:startDate];
+    [info setObject:dateNow forKey:START_DATE_KEY];
+    [self.class addTime:(NSTimeInterval)time toOption:(NSString *)option];
+}
 
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
     if ([segue.identifier isEqualToString:@"Basic Calculator from Menu"]) {
@@ -153,8 +196,18 @@ static double angleForXY(double x, double y) {
     } else if ([segue.identifier isEqualToString:@"Settings"]) {
         
     } else {
-        NSLog(@"Segue Identifier Unrecognized %@", segue.identifier);
+        NSLog(@"Segue Identifier from Menu Unrecognized %@", segue.identifier);
     }
+    if ([Setting valueForSettingTitle:GO_TO_POPULAR_OPTION]) {
+        if ([[self.class options] containsObject:segue.identifier]) {
+            NSDate *currentTime = [NSDate date];
+            NSMutableDictionary *info = [NSMutableDictionary dictionaryWithObjectsAndKeys:segue.identifier, OPTION_KEY, currentTime, START_DATE_KEY, nil];
+            NSTimer *popTimer = [NSTimer scheduledTimerWithTimeInterval:10 target:self selector:@selector(updatePopularity:) userInfo:info repeats:YES];
+            self.popularityTimer=popTimer;
+            [popTimer fire];
+        }
+    }
+    
 }
 
 #define BUTTONSIDE 80.0
@@ -406,7 +459,7 @@ static double angleForXY(double x, double y) {
     [self labelWithTitle:@"4-Function Calculator" button:_basicCalcButton];
     
     _advancedButton.frame = [self buttonFrameForColumn:1 Row:0];
-    [self addPicture:@"AdvancedIcon.png" highlighted:@"SecondAdvancedIcon.png" toButton:_advancedButton];
+    [self addPicture:@"AdvancedIcon.png" highlighted:@"SecondTheoreticalIcon.png" toButton:_advancedButton];
     [self labelWithTitle:@"Theoretical Programs" button:_advancedButton];
     
     _convertButton.frame = [self buttonFrameForColumn:1 Row:1];
@@ -414,7 +467,7 @@ static double angleForXY(double x, double y) {
     [self labelWithTitle:@"Conversions" button:_convertButton];
     
     _basicProgramButton.frame = [self buttonFrameForColumn:1 Row:2];
-    [self addPicture:@"BasicProgramIcon.png" highlighted:@"SecondBasicProgramIcon.png" toButton:_basicProgramButton];
+    [self addPicture:@"BasicProgramIcon.png" highlighted:@"SecondPracticalIcon.png" toButton:_basicProgramButton];
     [self labelWithTitle:@"Practical Programs" button:_basicProgramButton];
     
     _variablesButton.frame = [self buttonFrameForColumn:0 Row:3];
@@ -444,7 +497,7 @@ static double angleForXY(double x, double y) {
     [self labelWithTitle:@"4-Function Calculator" button:_basicCalcButton];
     
     _advancedButton.frame = [self iPadButtonFrameForColumn:1 Row:0];
-    [self addPicture:@"AdvancedIcon.png" highlighted:@"SecondAdvancedIcon.png" toButton:_advancedButton];
+    [self addPicture:@"AdvancedIcon.png" highlighted:@"SecondTheoreticalIcon.png" toButton:_advancedButton];
     [self labelWithTitle:@"Theoretical Programs" button:_advancedButton];
     
     _convertButton.frame = [self iPadButtonFrameForColumn:1 Row:1];
@@ -452,7 +505,7 @@ static double angleForXY(double x, double y) {
     [self labelWithTitle:@"Conversions" button:_convertButton];
     
     _basicProgramButton.frame = [self iPadButtonFrameForColumn:1 Row:2];
-    [self addPicture:@"BasicProgramIcon.png" highlighted:@"SecondBasicProgramIcon.png" toButton:_basicProgramButton];
+    [self addPicture:@"BasicProgramIcon.png" highlighted:@"SecondPracticalIcon.png" toButton:_basicProgramButton];
     [self labelWithTitle:@"Practical Programs" button:_basicProgramButton];
     
     _variablesButton.frame = [self iPadButtonFrameForColumn:0 Row:3];
@@ -466,6 +519,11 @@ static double angleForXY(double x, double y) {
 #pragma mark - Life
 
 @synthesize conwayLifeView = _conwayLifeView;
+
+- (void)dismissModalViewControllerAnimated:(BOOL)animated {
+    [super dismissModalViewControllerAnimated:animated];
+    [self.popularityTimer invalidate];
+}
 /*
 - (BOOL)coveredByButtonRect:(CGRect)lifeUnitViewFrame
 {
@@ -504,7 +562,7 @@ static double angleForXY(double x, double y) {
             break;
             
         case 3:
-            fileName=@"Template.rtf";
+            fileName=@"SteveJobs.html";
             break;
         
         case 4:
@@ -579,11 +637,10 @@ static double angleForXY(double x, double y) {
 - (void)resetRandom {
     NSTimeInterval veryRandomInterval = [[NSDate date] timeIntervalSince1970];
     int randint = veryRandomInterval;
-    int veryRandom = randint%1000;
-    int myInt = 100;
+    int veryRandom = randint%500;
     for (int n=0; n<veryRandom; n++) {
         int uselessRandom = rand();
-        myInt/=uselessRandom;
+        uselessRandom/=5;//do something so no warning
     }
 }
 
@@ -600,9 +657,27 @@ static double angleForXY(double x, double y) {
     }
 }
 
+#define MIN_POPULAR_TIME 20
+
+- (void)goToPopularOption {
+    unsigned long long topTime=0;
+    NSString *topString = nil;
+    for (NSString *option in [self.class options]) {
+        unsigned long long timeForOption = [self.class timeSpentInOption:option];
+        if (timeForOption>topTime) {
+            topTime=timeForOption;
+            topString=option;
+        }
+    }
+    if (topTime>MIN_POPULAR_TIME) {
+        [self performSegueWithIdentifier:topString sender:self];
+    }
+}
+
 - (void)viewDidAppear:(BOOL)animated {
     [self.conwayLifeView go];
     [[UIDevice currentDevice] beginGeneratingDeviceOrientationNotifications];
+    
 }
 
 - (void)loadVariables {
@@ -628,18 +703,46 @@ static double angleForXY(double x, double y) {
     }
 }
 
+- (void)removeAllPopularStats {
+    for (NSString *option in [self.class options]) {
+        [self.class setTime:0 spentInOption:option];
+    }
+}
+
 - (void)viewDidLoad
 {
-    
+    [[UIApplication sharedApplication] setIdleTimerDisabled:[Setting valueForSettingTitle:DISABLE_AUTO_SLEEP]];
     if (![[NSUserDefaults standardUserDefaults] boolForKey:NEW_APP]) {
         [[NSUserDefaults standardUserDefaults] setBool:YES forKey:NEW_APP];
         [[NSUserDefaults standardUserDefaults] synchronize];
         [Variables setStarterVariables];
     }
+    NSOperationQueue *queue = [[NSOperationQueue alloc] init];
+    [[NSNotificationCenter defaultCenter] addObserverForName:@"Pause" object:nil queue:queue usingBlock:^(NSNotification *note) {
+        self.currentOption=[self.popularityTimer.userInfo objectForKey:OPTION_KEY];
+        [self.popularityTimer invalidate];
+    }];
+    [[NSNotificationCenter defaultCenter] addObserverForName:@"Resume" object:nil queue:queue usingBlock:^(NSNotification *note) {
+        if (self.currentOption) {
+            NSDate *currentTime = [NSDate date];
+            NSMutableDictionary *info = [NSMutableDictionary dictionaryWithObjectsAndKeys:self.currentOption, OPTION_KEY, currentTime, START_DATE_KEY, nil];
+            NSTimer *popTimer = [NSTimer scheduledTimerWithTimeInterval:10 target:self selector:@selector(updatePopularity:) userInfo:info repeats:YES];
+            self.popularityTimer=popTimer;
+            [popTimer fire];
+            self.currentOption=nil;
+        }
+    }];
     
     [self loadVariables];
     [self setUp];
     [super viewDidLoad];
+    
+    if ([Setting valueForSettingTitle:GO_TO_POPULAR_OPTION]) {
+        [self performSelector:@selector(goToPopularOption) withObject:nil afterDelay:.5];
+    } else {
+        [self removeAllPopularStats];
+    }
+    
 }
 
 - (void)viewDidUnload
@@ -673,9 +776,11 @@ static double angleForXY(double x, double y) {
     return YES;//(BOOL)[self presentedViewController];
 }
 
+
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskPortrait;
 }
+ 
 /*
 // Returns interface orientation masks.
 - (UIInterfaceOrientation)preferredInterfaceOrientationForPresentation {
@@ -727,6 +832,7 @@ static double angleForXY(double x, double y) {
     };
 }
 
+@synthesize motionManager=_motionManager;
 
 - (CMMotionManager *)motionManager {
     if (!_motionManager) {

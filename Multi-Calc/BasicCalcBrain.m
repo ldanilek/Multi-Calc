@@ -21,6 +21,8 @@
     return [self.rpnBrain rpn];
 }
 
+@synthesize rpnBrain=_rpnBrain;
+
 - (id)rpnBrain {
     if (!_rpnBrain) {
         CalculatorBrain *brain = [[CalculatorBrain alloc] init];

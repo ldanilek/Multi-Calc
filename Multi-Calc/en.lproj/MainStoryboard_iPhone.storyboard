@@ -1763,12 +1763,12 @@
                             </textField>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="jJ2-cD-WJR">
                                 <rect key="frame" x="0.0" y="82" width="168" height="122"/>
-                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxX="YES" heightSizable="YES" flexibleMaxY="YES"/>
                                 <color key="backgroundColor" cocoaTouchSystemColor="darkTextColor"/>
                             </tableView>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="nxf-Lw-Pt7">
                                 <rect key="frame" x="168" y="82" width="152" height="122"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMaxY="YES"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" heightSizable="YES" flexibleMaxY="YES"/>
                                 <color key="backgroundColor" cocoaTouchSystemColor="darkTextColor"/>
                             </tableView>
                         </subviews>
@@ -2145,7 +2145,6 @@
                                 <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                 <connections>
                                     <outlet property="delegate" destination="uft-zT-DbG" id="3Gv-yH-foP"/>
-                                    <outletCollection property="gestureRecognizers" destination="ySf-NA-QEd" appends="YES" id="WoZ-oc-eCU"/>
                                 </connections>
                             </textView>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="uXd-cD-7Ld">
@@ -3022,7 +3021,7 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="cUR-B8-9rD"/>
+        <segue reference="iyZ-fg-5io"/>
         <segue reference="LGp-AV-KoP"/>
         <segue reference="dKO-hV-BEj"/>
         <segue reference="S5F-C6-SRl"/>

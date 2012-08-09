@@ -219,8 +219,8 @@
 		9BAA408E14F59F42007F4308 /* BasicProgramIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA408D14F59F42007F4308 /* BasicProgramIcon.png */; };
 		9BAA409014F59F5C007F4308 /* ConvertIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA408F14F59F5C007F4308 /* ConvertIcon.png */; };
 		9BAA409214F59F71007F4308 /* SecondConvertIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA409114F59F71007F4308 /* SecondConvertIcon.png */; };
-		9BAA409414F59FB1007F4308 /* SecondBasicProgramIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA409314F59FB1007F4308 /* SecondBasicProgramIcon.png */; };
-		9BAA409614F59FC6007F4308 /* SecondAdvancedIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA409514F59FC6007F4308 /* SecondAdvancedIcon.png */; };
+		9BAA409414F59FB1007F4308 /* SecondTheoreticalIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA409314F59FB1007F4308 /* SecondTheoreticalIcon.png */; };
+		9BAA409614F59FC6007F4308 /* SecondPracticalIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA409514F59FC6007F4308 /* SecondPracticalIcon.png */; };
 		9BAA409814F59FDB007F4308 /* GrapherIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA409714F59FDB007F4308 /* GrapherIcon.png */; };
 		9BAA409E14F5A0E5007F4308 /* VariableIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA409D14F5A0E5007F4308 /* VariableIcon.png */; };
 		9BAA40A014F5A0F9007F4308 /* SecondVariableIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BAA409F14F5A0F9007F4308 /* SecondVariableIcon.png */; };
@@ -242,6 +242,8 @@
 		9BD3C5881516A2EA00FB603C /* EditEquationSettingViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD3C5871516A2EA00FB603C /* EditEquationSettingViewController.m */; };
 		9BE2314E14F97B98007B0465 /* NSString+ConvenienceString.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BE2314D14F97B98007B0465 /* NSString+ConvenienceString.m */; };
 		9BE2315114F9D658007B0465 /* NSString+MathematicAnalyzation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BE2315014F9D658007B0465 /* NSString+MathematicAnalyzation.m */; };
+		9BE345CB15D35E050083B07E /* MaxMinBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BE345C915D35E050083B07E /* MaxMinBrain.h */; };
+		9BE345CC15D35E050083B07E /* MaxMinBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BE345CA15D35E050083B07E /* MaxMinBrain.m */; };
 		9BE891EE1559FEAA00A9C8DC /* UIViewController+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BE891ED1559FEAA00A9C8DC /* UIViewController+Convenience.m */; };
 		9BEB5EA8157D751400238CC5 /* multiCalcIconiPhoneReg.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BEB5EA7157D751400238CC5 /* multiCalcIconiPhoneReg.png */; };
 		9BEB5EAB157D755900238CC5 /* multiCalcIconiPhoneRetina.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BEB5EAA157D755900238CC5 /* multiCalcIconiPhoneRetina.png */; };
@@ -513,8 +515,8 @@
 		9BAA408D14F59F42007F4308 /* BasicProgramIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BasicProgramIcon.png; sourceTree = "<group>"; };
 		9BAA408F14F59F5C007F4308 /* ConvertIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ConvertIcon.png; sourceTree = "<group>"; };
 		9BAA409114F59F71007F4308 /* SecondConvertIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondConvertIcon.png; sourceTree = "<group>"; };
-		9BAA409314F59FB1007F4308 /* SecondBasicProgramIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondBasicProgramIcon.png; sourceTree = "<group>"; };
-		9BAA409514F59FC6007F4308 /* SecondAdvancedIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondAdvancedIcon.png; sourceTree = "<group>"; };
+		9BAA409314F59FB1007F4308 /* SecondTheoreticalIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondTheoreticalIcon.png; sourceTree = "<group>"; };
+		9BAA409514F59FC6007F4308 /* SecondPracticalIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondPracticalIcon.png; sourceTree = "<group>"; };
 		9BAA409714F59FDB007F4308 /* GrapherIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = GrapherIcon.png; sourceTree = "<group>"; };
 		9BAA409D14F5A0E5007F4308 /* VariableIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = VariableIcon.png; sourceTree = "<group>"; };
 		9BAA409F14F5A0F9007F4308 /* SecondVariableIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondVariableIcon.png; sourceTree = "<group>"; };
@@ -546,6 +548,8 @@
 		9BE2314D14F97B98007B0465 /* NSString+ConvenienceString.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSString+ConvenienceString.m"; sourceTree = "<group>"; };
 		9BE2314F14F9D658007B0465 /* NSString+MathematicAnalyzation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSString+MathematicAnalyzation.h"; sourceTree = "<group>"; };
 		9BE2315014F9D658007B0465 /* NSString+MathematicAnalyzation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSString+MathematicAnalyzation.m"; sourceTree = "<group>"; };
+		9BE345C915D35E050083B07E /* MaxMinBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MaxMinBrain.h; sourceTree = "<group>"; };
+		9BE345CA15D35E050083B07E /* MaxMinBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MaxMinBrain.m; sourceTree = "<group>"; };
 		9BE891EC1559FEAA00A9C8DC /* UIViewController+Convenience.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIViewController+Convenience.h"; sourceTree = "<group>"; };
 		9BE891ED1559FEAA00A9C8DC /* UIViewController+Convenience.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIViewController+Convenience.m"; sourceTree = "<group>"; };
 		9BEB5EA7157D751400238CC5 /* multiCalcIconiPhoneReg.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = multiCalcIconiPhoneReg.png; path = ../multiCalcIconiPhoneReg.png; sourceTree = "<group>"; };
@@ -847,6 +851,8 @@
 				9B883A7C15CE89B80070C846 /* SlopeBrain.m */,
 				9B883A7F15D06BAA0070C846 /* CurveAreaBrain.h */,
 				9B883A8015D06BAD0070C846 /* CurveAreaBrain.m */,
+				9BE345C915D35E050083B07E /* MaxMinBrain.h */,
+				9BE345CA15D35E050083B07E /* MaxMinBrain.m */,
 			);
 			name = Brains;
 			sourceTree = "<group>";
@@ -1041,9 +1047,9 @@
 				9BAA408914F59F1C007F4308 /* SecondScientificIcon.png */,
 				9BAA408B14F59F2E007F4308 /* ScientificIcon.png */,
 				9BAA408D14F59F42007F4308 /* BasicProgramIcon.png */,
-				9BAA409314F59FB1007F4308 /* SecondBasicProgramIcon.png */,
+				9BAA409314F59FB1007F4308 /* SecondTheoreticalIcon.png */,
 				9B70359014CFDEAC000D5F41 /* photo-13.png */,
-				9BAA409514F59FC6007F4308 /* SecondAdvancedIcon.png */,
+				9BAA409514F59FC6007F4308 /* SecondPracticalIcon.png */,
 				9BAA40A914F5A308007F4308 /* AdvancedIcon.png */,
 				9BAA409714F59FDB007F4308 /* GrapherIcon.png */,
 				9BF7680914F69D1000BBE242 /* SecondGrapherIcon.png */,
@@ -1130,6 +1136,7 @@
 				9B883A7915C9687B0070C846 /* VolumeBrain.h in Headers */,
 				9B883A7D15CE89BA0070C846 /* SlopeBrain.h in Headers */,
 				9B883A8115D06BB00070C846 /* CurveAreaBrain.h in Headers */,
+				9BE345CB15D35E050083B07E /* MaxMinBrain.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1304,8 +1311,8 @@
 				9BAA408E14F59F42007F4308 /* BasicProgramIcon.png in Resources */,
 				9BAA409014F59F5C007F4308 /* ConvertIcon.png in Resources */,
 				9BAA409214F59F71007F4308 /* SecondConvertIcon.png in Resources */,
-				9BAA409414F59FB1007F4308 /* SecondBasicProgramIcon.png in Resources */,
-				9BAA409614F59FC6007F4308 /* SecondAdvancedIcon.png in Resources */,
+				9BAA409414F59FB1007F4308 /* SecondTheoreticalIcon.png in Resources */,
+				9BAA409614F59FC6007F4308 /* SecondPracticalIcon.png in Resources */,
 				9BAA409814F59FDB007F4308 /* GrapherIcon.png in Resources */,
 				9BAA409E14F5A0E5007F4308 /* VariableIcon.png in Resources */,
 				9BAA40A014F5A0F9007F4308 /* SecondVariableIcon.png in Resources */,
@@ -1527,6 +1534,7 @@
 				9B883A7A15C9687B0070C846 /* VolumeBrain.m in Sources */,
 				9B883A7E15CE89BA0070C846 /* SlopeBrain.m in Sources */,
 				9B883A8215D06BB00070C846 /* CurveAreaBrain.m in Sources */,
+				9BE345CC15D35E050083B07E /* MaxMinBrain.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

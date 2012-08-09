@@ -94,8 +94,6 @@
     return _outputTitles;
 }
 
-@synthesize onlyOneInput;
-
 - (BOOL)onlyOneInput {
     return NO;
 }

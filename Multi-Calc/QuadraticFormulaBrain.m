@@ -31,6 +31,7 @@
 }
 
 - (NSArray *)equationsForGraphing {
+    [self compute];
     Equation *parabola = [[Equation alloc] initWithFunction:[NSString stringWithFormat:@"%gx^2+%gx+%g", self.a.value, self.b.value, self.c.value] variable:@"x"];
     parabola.color=[UIColor colorWithRed:0 green:0 blue:.2 alpha:1];
     return @[parabola];
@@ -54,6 +55,15 @@
     if ((![a goodNumber])||(![b goodNumber])||(![c goodNumber])) {
         self.outputs=[NSArray arrayWithObjects:@"Invalid", @"Inputs", @"Check", @"Again", @"Retry", nil];
         return;
+    }
+    if (self.a.error) {
+        self.a=[NumberValue value:0];
+    }
+    if (self.b.error) {
+        self.b=[NumberValue value:0];
+    }
+    if (self.c.error) {
+        self.c=[NumberValue value:0];
     }
     NumberValue *(^square)(NumberValue *) = ^(NumberValue *toSquare) {
         return [toSquare multiplyBy:toSquare];

@@ -39,3 +39,7 @@
 #import "PolynomialBrain.h"
 #import "VolumeBrain.h"
 #import "SlopeBrain.h"
+#import "CurveAreaBrain.h"
+#import "MaxMinBrain.h"
+
+

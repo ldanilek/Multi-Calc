@@ -22,6 +22,7 @@
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskPortrait;
 }
+
 /*//why does this crash?
 - (UIInterfaceOrientation)preferredInterfaceOrientationForPresentation {
     return UIInterfaceOrientationPortrait;
@@ -115,7 +116,7 @@
         self.display.text=@"0";
     } else {
         [self.spinner startAnimating];
-        BOOL hitEnterAutomatically = self.userIsInTheMiddleOfTypingANumber&&[self.brain rpn];
+        BOOL hitEnterAutomatically = self.userIsInTheMiddleOfTypingANumber&&[self.brain rpn]&&![operation isEqualToString:@"="];
         NSOperationQueue *calculateQueue = [[NSOperationQueue alloc] init];
         NSBlockOperation *calculation = [NSBlockOperation blockOperationWithBlock:^{
             self.brain.operand = [self.display.text analyzeExpression].real;

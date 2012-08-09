@@ -34,19 +34,25 @@
     return all;
 }
 
-- (Expression *)implicitExpression {
-    if (self.type==EquationTypeImplicit) {
-        NSString *relationship = [self.functionString relationshipString];
-        NSString *before = [self.functionString substringToIndex:[self.functionString rangeOfString:relationship].location];
-        NSString *after = [self.functionString substringFromIndex:[self.functionString rangeOfString:relationship].location+1];
-        return [Expression expressionForString:[NSString stringWithFormat:@"(%@)-(%@)", before, after]];
+@synthesize expression=_expression;
+
+- (id <MathExpressionProtocol>)expression {
+    if (!_expression) {
+        if (self.type==EquationTypeImplicit) {
+            NSString *relationship = [self.functionString relationshipString];
+            NSString *before = [self.functionString substringToIndex:[self.functionString rangeOfString:relationship].location];
+            NSString *after = [self.functionString substringFromIndex:[self.functionString rangeOfString:relationship].location+1];
+            _expression = [Expression expressionForString:[NSString stringWithFormat:@"(%@)-(%@)", before, after] withVariables:@[@"x", self.variable]];
+        } else {
+            _expression = [Expression expressionForString:self.functionString withVariables:@[self.variable]];
+        }
     }
-    return [Expression expressionForString:self.functionString];
+    return _expression;
 }
 
 - (RootImplicit)implicitValues {
     if (!_implicitValues) {
-        _implicitValues = [[self implicitExpression] rootWithInput:@"x" andGuess:@"y"];
+        _implicitValues = [[self expression] rootWithInput:@"x" andGuess:@"y"];
     }
     return _implicitValues;
 }
@@ -157,6 +163,8 @@
         answer.maxDomain=DEFAULT_EQUATION_BOUNDS_VALUE;
         answer.domainIncrement=DEFAULT_EQUATION_BOUNDS_VALUE;
     }
+    id <MathExpressionProtocol> expression = [Expression objectForArchive:[dict objectForKey:@"Expression"]];
+    answer.expression=expression;
     return answer;
 }
 
@@ -173,6 +181,7 @@
     [archive setObject:[NSNumber numberWithDouble:self.minDomain] forKey:@"Min Domain"];
     [archive setObject:[NSNumber numberWithDouble:self.maxDomain] forKey:@"Max Domain"];
     [archive setObject:[NSNumber numberWithDouble:self.domainIncrement] forKey:@"Domain Increment"];
+    [archive setObject:[self.expression archiveCopy] forKey:@"Expression"];
     return [archive copy];
 }
 

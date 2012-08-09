@@ -15,6 +15,7 @@
 
 - (void)resetFrames;
 @property (weak, nonatomic) IBOutlet UIProgressView *progressBar;
+@property (nonatomic) int firstRespondingIndex;
 
 @end
 
@@ -66,7 +67,7 @@
         self.programBrain = [[BaseConvert alloc] init];
     } else if ([programName isEqualToString:@"Combinatorics"]) {
         self.programBrain = [[PermutComboBrain alloc] init];
-    } else if ([programName isEqualToString:@"Statistics"]) {
+    } else if ([programName isEqualToString:PROGRAM_NAME_DATA_SET]) {
         self.programBrain = [[SetBrain alloc] init];
     } else if ([programName isEqualToString:@"Code"]) {
         self.programBrain = [[CodeBrain alloc] init];
@@ -96,6 +97,10 @@
         self.programBrain = [[VolumeBrain alloc] init];
     } else if ([programName equals:@"Slope"]) {
         self.programBrain = [[SlopeBrain alloc] init];
+    } else if ([programName equals:PROGRAM_NAME_AREA_UNDER_CURVE]) {
+        self.programBrain = [[CurveAreaBrain alloc] init];
+    } else if ([programName equals:PROGRAM_NAME_MIN_MAX]) {
+        self.programBrain = [[MaxMinBrain alloc] init];
     } else {
         NSLog(@"Unrecognized program name %@", programName);
         abort();
@@ -273,9 +278,11 @@
 
 - (void)loadInputs {
     [[NSNotificationCenter defaultCenter] removeObserver:self name:UITextFieldTextDidChangeNotification object:nil];
-    if (self.inputs.count!=self.programBrain.inputs.count) {
-        [self.inputs makeObjectsPerformSelector:@selector(removeFromSuperview)];
-        self.inputs=nil;
+    while (self.inputs.count<self.programBrain.inputs.count) {//need more
+        self.inputs=[self.inputs arrayByAddingObject:[self newInput]];
+    }
+    while (self.inputs.count<self.programBrain.inputs.count) {
+        self.inputs=[self.inputs subarrayWithRange:NSMakeRange(0, self.inputs.count-1)];
     }
     UIFont *font = [[self.outputTitles lastObject] font];
     if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
@@ -289,26 +296,27 @@
                 inputField.frame=newFrame;
             }completion:nil];
         }
-        inputField.text=[self.programBrain.inputs objectAtIndex:n];
-        inputField.placeholder=[self.programBrain.inputTitles objectAtIndex:n];
-        inputField.font=font;
-        inputField.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
-        inputField.textColor=[UIColor blackColor];
-        inputField.backgroundColor=[UIColor whiteColor];
+        if (![inputField isEqual:self.firstResponding]) {
+            inputField.text=[self.programBrain.inputs objectAtIndex:n];
+            inputField.placeholder=[self.programBrain.inputTitles objectAtIndex:n];
+            inputField.font=font;
+            inputField.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
+            inputField.textColor=[UIColor blackColor];
+            inputField.backgroundColor=[UIColor whiteColor];
+            inputField.secureTextEntry=NO;
+            inputField.clearButtonMode=UITextFieldViewModeWhileEditing;
+            inputField.clearsOnBeginEditing = NO;
+            inputField.autocapitalizationType=UITextAutocapitalizationTypeNone;
+            inputField.autocorrectionType=UITextAutocorrectionTypeNo;
+            inputField.borderStyle=UITextBorderStyleRoundedRect;
+        }
         inputField.delegate=self;
-        inputField.borderStyle=UITextBorderStyleRoundedRect;
         
-        inputField.clearButtonMode=UITextFieldViewModeWhileEditing;
-        inputField.clearsOnBeginEditing = NO;
-        inputField.autocapitalizationType=UITextAutocapitalizationTypeNone;
-        inputField.autocorrectionType=UITextAutocorrectionTypeNo;
         if ((n==self.inputs.count-1)||self.programBrain.onlyOneInput) {
             inputField.returnKeyType=UIReturnKeyDone;
         } else {
             inputField.returnKeyType=UIReturnKeyNext;
         }
-        
-        inputField.secureTextEntry=NO;
         
         if (self.programBrain.autoCalculate) {
             [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(compute) name:UITextFieldTextDidChangeNotification object:inputField];
@@ -560,12 +568,7 @@
 {
     self.keyboardOnScreen=YES;
     [self resetFrames];
-    
-    for (UILabel *input in self.inputs) {
-        if (input.isFirstResponder) {
-            [self.scrollView scrollRectToVisible:input.frame animated:YES];
-        }
-    }
+    [self scrollToLastInput];
 }
 
 - (void)theKeyboardDisappeared:(NSNotification *)notification
@@ -642,19 +645,29 @@
     return _outputTitles;
 }
 
+- (void)scrollToLastInput {
+    for (UILabel *input in self.inputs) {
+        if (input.isFirstResponder) {
+            [self.scrollView scrollRectToVisible:input.frame animated:NO];//if animated, will jump to top and scroll down, now just jump down
+            [self.scrollView flashScrollIndicators];
+        }
+    }
+}
+
+- (UITextField *)newInput {
+    UITextField *input = [[UITextField alloc] init];
+    input.delegate=self;
+    [self.scrollView addSubview:input];
+    return input;
+}
+
 - (NSArray *)inputs {
     if (!_inputs) {
         NSMutableArray *array = [NSMutableArray arrayWithCapacity:self.programBrain.inputs.count];
         for (int n=0; n<self.programBrain.inputs.count; n++) {
-            UITextField *input = [[UITextField alloc] init];
-            [array addObject:input];
+            [array addObject:[self newInput]];
         }
-        _inputs=[NSArray arrayWithArray:array];
-        for (UITextField *field in _inputs) {
-            [self.scrollView addSubview:field];
-            field.delegate=self;
-            //set style?
-        }
+        _inputs=[array copy];
     }
     return _inputs;
 }

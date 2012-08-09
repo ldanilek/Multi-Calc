@@ -41,6 +41,7 @@
     self.calculateExpression.returnKeyType=UIReturnKeyGo;
     self.calculateExpression.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
     self.calculateExpression.clearButtonMode=UITextFieldViewModeWhileEditing;
+    self.calculateExpression.delegate=self;
     self.titleTableView.backgroundColor=[UIColor blackColor];
     self.valueTableView.backgroundColor=[UIColor blackColor];
     [super viewWillAppear:animated];
@@ -53,6 +54,12 @@
     self.titleTableView.dataSource=self;
     [self.calculateExpression becomeFirstResponder];
     [self.valueTableView.layer setBorderColor:[UIColor whiteColor].CGColor];
+    
+    [[NSNotificationCenter defaultCenter] addObserverForName:UITextFieldTextDidChangeNotification object:self.calculateExpression queue:[[NSOperationQueue alloc] init] usingBlock:^(NSNotification *note) {
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            [self analyze];
+        }];
+    }];
 }
 
 - (BOOL)textFieldShouldClear:(UITextField *)textField
@@ -93,10 +100,14 @@
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
     [textField becomeFirstResponder];
-    NumberValue *answer = [[[self toCompute:textField.text] pad] analyzeExpression];
+    [self analyze];
+    return NO;
+}
+
+- (void)analyze {
+    NumberValue *answer = [[[self toCompute:self.calculateExpression.text] pad] analyzeExpression];
     NSString *answerString = [answer display];
     self.answerLabel.text=answerString;
-    return NO;
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation

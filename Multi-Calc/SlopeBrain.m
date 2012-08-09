@@ -16,7 +16,7 @@
 @synthesize outputTitles=_outputTitles;
 
 - (void)loadInputs {
-    self.equation = [Expression expressionForString:[[self.inputs objectAtIndex:0] pad]];
+    self.equation = [Expression expressionForString:[self.inputs objectAtIndex:0]];
     self.x = [[self analyzeExpressionInput:1].real doubleValue];
 }
 
@@ -104,13 +104,23 @@
 }
 
 - (NSArray *)equationsForGraphing {
+    [self compute];
     Equation *input = [[Equation alloc] initWithFunction:[[self.inputs objectAtIndex:0] pad] variable:self.variable];
     input.color=[UIColor blackColor];
     Equation *derivative = [[Equation alloc] initWithFunction:[[self.outputs objectAtIndex:2] pad] variable:self.variable];
     derivative.color=[UIColor yellowColor];
     Equation *tangent = [[Equation alloc] initWithFunction:[[self.outputs objectAtIndex:1] pad] variable:self.variable];
     tangent.color=[UIColor orangeColor];
-    return @[input, derivative, tangent];
+    
+    Function function = [self.equation functionWithVariable:[self.equation independentVariable]];
+    double y=0;
+    if (function)y=function(self.x);
+    NumberCoordinate *onXAxis = [[NumberCoordinate alloc] initWithX:[NumberValue value:self.x] y:[NumberValue value:0] z:[NumberValue error:ERROR_BLANKINPUT]];
+    NumberCoordinate *onLine = [[NumberCoordinate alloc] initWithX:[NumberValue value:self.x] y:[NumberValue value:y] z:[NumberValue error:ERROR_BLANKINPUT]];
+    Equation *xLine = [Equation lineFromPointA:onXAxis toPointB:onLine];
+    xLine.color=[UIColor greenColor];
+    
+    return @[input, derivative, tangent, xLine];
 }
 
 @end

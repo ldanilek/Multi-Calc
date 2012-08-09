@@ -22,6 +22,8 @@
 @property (strong, nonatomic) NSAttributedString *attributedText;
 @property BOOL expressionsScrollingToLastRow;
 @property BOOL answersScrollingToLastRow;
+
+@property (strong) NSNumber *didPressDown;
 @end
 
 @implementation CalculatorViewController
@@ -89,11 +91,20 @@
     return [self.brain expressionCursorIndex];
 }
 
+- (void)copyString:(NSString *)string {
+    UIPasteboard *pasteboard = [UIPasteboard pasteboardWithName:PASTEBOARD_NAME create:NO];
+    pasteboard.string=string;
+}
+
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
     NSString *titleOfButton = [actionSheet buttonTitleAtIndex:buttonIndex];
     int expressionIndex = [self.expressions indexPathForSelectedRow].row;
+    NSString *title;
     if ([self.answersTable indexPathForSelectedRow]) {
         expressionIndex = [self.answersTable indexPathForSelectedRow].row;
+        title = [self.answersTable cellForRowAtIndexPath:[self.answersTable indexPathForSelectedRow]].textLabel.text;
+    } else {
+        title = [self.expressions cellForRowAtIndexPath:[self.expressions indexPathForSelectedRow]].textLabel.text;
     }
     if ([titleOfButton containsString:@"Insert Expression"]) {
         [self.brain stringEntered:[NSString stringWithFormat:@"(%@)",[self.brain expressionAtIndex:expressionIndex]]];
@@ -125,6 +136,8 @@
             [activityIndicator startAnimating];
         }
         [self tryToDifferentiate:[NSNumber numberWithInt:expressionIndex]];
+    } else if ([titleOfButton containsString:@"Copy"]) {
+        [self copyString:title];
     }
     if (buttonIndex!=actionSheet.cancelButtonIndex) {
         [self expressionsChanged];
@@ -174,14 +187,17 @@
     if ([self.expressionTextView respondsToSelector:@selector(setAttributedText:)]) {
         NSMutableAttributedString *newLineText = [[NSMutableAttributedString alloc] initWithAttributedString:self.attributedText];
         NSAttributedString *cursor = [[NSAttributedString alloc] initWithString:CURSOR attributes:[self.brain defaultAttributes]];
-        if (self.cursorIndex) {
-            NSAttributedString *previousCharacter = [newLineText attributedSubstringFromRange:NSMakeRange(self.cursorIndex-1, 1)];
-            if ([previousCharacter attribute:NSBaselineOffsetAttributeName atIndex:0 effectiveRange:nil]) {
-                cursor = [[NSAttributedString alloc] initWithString:CURSOR attributes:[self.brain exponentAttributes]];
+        if (self.cursorIndex<=newLineText.length) {
+            if (self.cursorIndex) {
+            
+                NSAttributedString *previousCharacter = [newLineText attributedSubstringFromRange:NSMakeRange(self.cursorIndex-1, 1)];
+                if ([previousCharacter attribute:NSBaselineOffsetAttributeName atIndex:0 effectiveRange:nil]) {
+                    cursor = [[NSAttributedString alloc] initWithString:CURSOR attributes:[self.brain exponentAttributes]];
+                }
             }
+            [newLineText insertAttributedString:cursor atIndex:self.cursorIndex];
+            self.attributedText=newLineText;
         }
-        [newLineText insertAttributedString:cursor atIndex:self.cursorIndex];
-        self.attributedText=newLineText;
     } else {
 //#endif
         NSString *newLineText = self.expressionTextView.text;
@@ -425,13 +441,13 @@
     NSIndexPath *indexOfExpressionSelected = [self.expressions indexPathForSelectedRow];
     NSString *title = [self.expressions cellForRowAtIndexPath:indexOfExpressionSelected].textLabel.text;
     if (self.brain.rpn) {
-        actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Operand" otherButtonTitles:@"Insert Operand", @"Move Up", @"Move Down", nil];
+        actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Operand" otherButtonTitles:@"Insert Operand", @"Move Up", @"Move Down", @"Copy", nil];
     } else {
         BOOL isInconsistentExpression = [self.brain inconsistentExpressionAtIndex:indexOfExpressionSelected.row];
         if (isInconsistentExpression) {
-            actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Differentiate", @"Insert Expression", @"Simplify", nil];
+            actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Differentiate", @"Insert Expression", @"Simplify", @"Copy", nil];
         } else {
-            actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Insert Expression", @"Simplify", nil];
+            actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Insert Expression", @"Simplify", @"Copy", nil];
         }
     }
     BOOL iPad = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM();
@@ -446,14 +462,13 @@
     NSIndexPath *indexOfExpressionSelected = [self.answersTable indexPathForSelectedRow];
     NSString *title = [self.answersTable cellForRowAtIndexPath:indexOfExpressionSelected].textLabel.text;
     if (self.brain.rpn) {
-        actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Operand" otherButtonTitles:@"Insert Operand", @"Move Up", @"Move Down", nil];
+        actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Operand" otherButtonTitles:@"Insert Operand", @"Move Up", @"Move Down", @"Copy", nil];
     } else {
         BOOL isInconsistentAnswer = [self.brain inconsistentExpressionAtIndex:indexOfExpressionSelected.row];
         if (isInconsistentAnswer) {
-            actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Differentiate", nil];
+            actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Differentiate", @"Copy", nil];
         } else {
-            actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Insert Answer", @"Store Answer in X", nil];
-#warning STORE_ANSWER_IN_PASTEBOARD
+            actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Insert Answer", @"Store Answer in X", @"Copy", nil];
         }
     }
     BOOL iPad = UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM();
@@ -537,9 +552,14 @@
 }
 
 - (IBAction)longTapOnExpression:(UIGestureRecognizer *)sender {
-    UIPasteboard *pasteboard = [UIPasteboard pasteboardWithName:PASTEBOARD_NAME create:NO];
-    if (pasteboard.string) {
-        [self.brain digitPressed:[NSString stringWithFormat:@"(%@)", pasteboard.string]];
+    if (!self.didPressDown) {
+        UIPasteboard *pasteboard = [UIPasteboard pasteboardWithName:PASTEBOARD_NAME create:YES];
+        if (pasteboard.string) {
+            [self.brain stringEntered:[NSString stringWithFormat:@"(%@)", pasteboard.string]];
+            [self expressionsChanged];
+        }
+        self.didPressDown=[NSNumber numberWithBool:YES];
+        [self performSelector:@selector(setDidPressDown:) withObject:nil afterDelay:2];
     }
 }
 
@@ -699,6 +719,9 @@ static BOOL orientationsOpposite(UIInterfaceOrientation first, UIInterfaceOrient
      self.buttonScrollView.delegate=self;
      [self.expressionTextView setText:@""];
      [super viewDidLoad];
+     
+     UILongPressGestureRecognizer *longPress = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(longTapOnExpression:)];
+     [self.expressionTextView addGestureRecognizer:longPress];
  }
 
 - (void)viewDidUnload

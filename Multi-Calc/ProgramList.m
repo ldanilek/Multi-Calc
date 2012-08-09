@@ -28,8 +28,8 @@
             NSArray *alg = [NSArray arrayWithObjects:@"Quadratic Formula", @"System of Two Equations", @"Rational Roots", @"Monomial Roots", @"Conics", @"System of Three Equations", @"Function from Roots", @"Sequences", nil];
             NSArray *geo = [NSArray arrayWithObjects:@"Polygon Area", @"Plane", @"Vectors", nil];
             NSArray *trig = [NSArray arrayWithObjects:@"Solve Triangle", @"Pythagorean Theorem", nil];
-            NSArray *stat = [NSArray arrayWithObjects:@"Statistics", nil];
-            NSArray *calc = [NSArray arrayWithObjects:@"Function Roots", @"Polynomial Estimate", @"Slope", nil];
+            NSArray *stat = [NSArray arrayWithObjects:PROGRAM_NAME_DATA_SET, nil];
+            NSArray *calc = [NSArray arrayWithObjects:@"Function Roots", @"Polynomial Estimate", @"Slope", PROGRAM_NAME_AREA_UNDER_CURVE, PROGRAM_NAME_MIN_MAX, nil];
             self.programList = [[NSArray alloc] initWithObjects:preAlg, alg, geo, trig, calc, stat, nil];
             self.sectionNames=[NSArray arrayWithObjects:@"Pre Algebra", @"Algebra", @"Geometry", @"Trigonometry", @"Calculus", @"Statistics", nil];
         }

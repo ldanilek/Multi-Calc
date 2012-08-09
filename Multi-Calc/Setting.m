@@ -109,6 +109,12 @@
     } else if ([title equals:@"Reverse Polish Notation"]) {
         setting.value=0;
         setting.type=SettingTypeBoolean;
+    } else if ([title isEqualToString:GO_TO_POPULAR_OPTION]) {
+        setting.value=1;
+        setting.type=SettingTypeBoolean;
+    } else if ([title isEqualToString:DISABLE_AUTO_SLEEP]) {
+        setting.value=0;
+        setting.type=SettingTypeBoolean;
     } else {
         abort();
     }
@@ -118,7 +124,7 @@
 
 + (NSArray *)settingTitles
 {
-    return [NSArray arrayWithObjects:@"Radians", @"Metric", @"Table Increment", @"Table Maximum", @"Table Minimum", @"Round Decimal Place", @"Decimal Place Value", @"T Min", @"T Max", @"T Increment", @"Min θ", @"Max θ", @"θ Increment", @"Shake for Settings", nil];
+    return [NSArray arrayWithObjects:@"Radians", @"Metric", @"Table Increment", @"Table Maximum", @"Table Minimum", @"Round Decimal Place", @"Decimal Place Value", @"T Min", @"T Max", @"T Increment", @"Min θ", @"Max θ", @"θ Increment", @"Shake for Settings", LIFEBACKGROUNDACTIVATED, CONWAYWRAPS, @"Reverse Polish Notation", GO_TO_POPULAR_OPTION, DISABLE_AUTO_SLEEP, nil];
 }
 
 + (Setting *)settingForTitle:(NSString *)title

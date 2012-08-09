@@ -14,7 +14,7 @@
 @synthesize outputTitles=_outputTitles;
 
 - (void)loadInputs {
-    self.explicitFormula=[Expression expressionForString:[[self.inputs objectAtIndex:0] pad]];
+    self.explicitFormula=[Expression expressionForString:[self.inputs objectAtIndex:0]];
     if (![[self.inputs objectAtIndex:0] length]) {
         self.explicitFormula=nil;
     }

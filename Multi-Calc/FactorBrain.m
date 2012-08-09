@@ -41,6 +41,10 @@
     _outputTitles=[mutableOutputTitles copy];
 }
 
+- (BOOL)autoCalculate {
+    return YES;
+}
+
 - (void)compute
 {
     self.multiple = (int)[self analyzeExpressionInput:0].value;

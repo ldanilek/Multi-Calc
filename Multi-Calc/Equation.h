@@ -50,4 +50,6 @@ typedef enum {
 @property (nonatomic) double maxDomain;//ignored in function
 @property (nonatomic) double domainIncrement;//for functions, this is in pixels per point graphed
 
+@property (nonatomic, strong) id <MathExpressionProtocol> expression;
+
 @end

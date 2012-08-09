@@ -123,8 +123,4 @@
     return YES;
 }
 
-- (NSArray *)equationsForGraphing {
-    return nil;
-}
-
 @end

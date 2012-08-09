@@ -64,6 +64,22 @@
     STAssertTrue([derivative isEqualTo:shouldBe], @"Correct derivative");
 }
 
+- (void)testImplicitDerivative {
+    Expression *naturalLogY = [Expression expressionForString:@"ln(y)"];
+    STAssertNoThrow([naturalLogY derivativeWithRespectTo:@"x"], @"should not crash");
+    
+    Expression *derivativeY = [[Expression alloc] init];
+    derivativeY.operation=OperationDerivative;
+    derivativeY.operand=[Expression variable:@"y"];
+    derivativeY.variable=@"x";
+    Expression *simplified = [derivativeY simplified];
+    STAssertNotNil(simplified.operand, @"Can't be nil");
+    
+    Expression *dividedByY =[Expression expressionType:OperationDivide operand:derivativeY additionalOperands:@[[Expression variable:@"y"]]];
+    simplified=[dividedByY simplified];
+    STAssertNotNil([(Expression *)simplified.operand operand], @"Not nil");
+}
+
 - (void)testExpressionWithVariable {
     Expression *distribution = [Expression expressionForString:@"5(x+3)"];
     double evaluateAt7 = [distribution functionWithVariable:@"x"](7);//should be 50
@@ -136,11 +152,11 @@
 - (void)testFunctions {
     Expression *parabola = [Expression expressionForString:@"y-x^2+4"];//y=x^2-4
     Function2Inputs parabolaFunction = [parabola functionWithVariables:@"x" :@"y"];
-    Function parabolaSlope = [parabola slopeWithRespectTo:@"x"];
+    Function parabolaSlope = [parabola slopeWithConstant:@"y" withRespectTo:@"x"];
     double functionx1y2 = parabolaFunction(1,2);
     double slopex1 = parabolaSlope(1);
     STAssertEquals(functionx1y2, 5.0,@"Function of Expression");
-    STAssertEquals(slopex1, -1.0, @"Slope of expression");
+    STAssertEquals(slopex1, -2.0, @"Slope of expression");
     RootImplicit parabolaRoot = [parabola rootWithInput:@"x" andGuess:@"y"];
     double rootx1yclose2 = parabolaRoot(1,2,10);
     STAssertEquals(rootx1yclose2, -3.0,@"Root of expression");
@@ -490,6 +506,11 @@
     NumberValue *answer=[@"5log(100)^sqrt(5^2-4^2)" analyzeExpression];
     NSString *stringForAnswer=[answer display];
     STAssertEqualObjects(stringForAnswer, @"40", @"Expression should be displayed correctly");
+}
+
+- (void)testExpressionDisplay {
+    Expression *six = [Expression expressionForString:@"5-(9-8)"];
+    STAssertEqualObjects([six display], @"5-(9-8)", @"Subtraction not commutative");
 }
 
 - (void)testTriangleSolver {

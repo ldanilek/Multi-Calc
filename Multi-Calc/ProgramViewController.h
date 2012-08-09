@@ -12,6 +12,10 @@
 #import "ProgramBrains.h"
 #import "GraphView.h"
 
+#define PROGRAM_NAME_AREA_UNDER_CURVE @"Area Under a Curve"
+#define PROGRAM_NAME_DATA_SET @"Data Set Stats"
+#define PROGRAM_NAME_MIN_MAX @"Maxima and Minima"
+
 @interface ProgramViewController : UIViewController <UIScrollViewDelegate>
 
 @property (readwrite, nonatomic) NSString *programName;

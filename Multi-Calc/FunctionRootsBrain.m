@@ -25,6 +25,7 @@
 }
 
 - (NSArray *)equationsForGraphing {
+    [self compute];
     Equation *equation = [[Equation alloc] initWithFunction:self.function variable:[self variable]];
     return @[equation];
 }
