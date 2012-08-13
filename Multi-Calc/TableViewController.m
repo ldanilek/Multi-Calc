@@ -287,7 +287,7 @@
     if (!cell) {
         cell=[[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:equation.functionString];
     }
-    cell.textLabel.text=[self valueStringForEquation:equation atIndex:indexPath.row-1];
+    
     cell.textLabel.textColor=equation.color;
     if (!indexPath.row) {
         if (tableViewIndex>=0) {
@@ -306,6 +306,8 @@
             field.delegate=self;
             [cell addSubview:field];
         }
+    } else {
+        cell.textLabel.text=[self valueStringForEquation:equation atIndex:indexPath.row-1];
     }
     return cell;
 }

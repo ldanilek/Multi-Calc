@@ -38,6 +38,8 @@
 
 - (void)viewWillAppear:(BOOL)animated
 {
+    
+    
     self.calculateExpression.returnKeyType=UIReturnKeyGo;
     self.calculateExpression.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
     self.calculateExpression.clearButtonMode=UITextFieldViewModeWhileEditing;
@@ -146,6 +148,54 @@
     }
     cell.textLabel.textColor=[UIColor whiteColor];
     return cell;
+}
+
+#define LANDSCAPE_FACTOR 3.7
+#define IPAD_LANDSCAPE_FACTOR 1.65
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    CGRect bounds = self.valueTableView.frame;
+    CGRect bounds2 = self.titleTableView.frame;
+    double factor = IPAD_LANDSCAPE_FACTOR;
+    if (self.navigationController) {
+        factor=LANDSCAPE_FACTOR;
+    }
+    if (UIInterfaceOrientationIsLandscape(self.interfaceOrientation)) {
+        bounds.size.height/=factor;
+        bounds2.size.height/=factor;
+    }
+    
+    self.valueTableView.frame=bounds;
+    self.titleTableView.frame=bounds2;
+}
+
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+}
+
+- (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
+    [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
+    CGRect bounds = self.valueTableView.frame;
+    CGRect bounds2 = self.titleTableView.frame;
+    
+    double factor = IPAD_LANDSCAPE_FACTOR;
+    if (self.navigationController) {
+        factor=LANDSCAPE_FACTOR;
+    }
+    if (UIInterfaceOrientationIsLandscape(fromInterfaceOrientation)&&UIInterfaceOrientationIsPortrait(self.interfaceOrientation)) {
+        bounds.size.height*=factor;
+        bounds2.size.height*=factor;
+    } else if (UIInterfaceOrientationIsLandscape(self.interfaceOrientation)&&UIInterfaceOrientationIsPortrait(fromInterfaceOrientation)) {
+        bounds.size.height/=factor;
+        bounds2.size.height/=factor;
+    }
+    
+    
+    
+    self.valueTableView.frame=bounds;
+    self.titleTableView.frame=bounds2;
+    
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {

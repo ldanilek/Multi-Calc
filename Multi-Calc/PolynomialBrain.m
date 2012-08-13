@@ -17,14 +17,19 @@
 @synthesize outputTitles=_outputTitles;
 
 - (NSArray *)equationsForGraphing {
-    [self compute];
-    Equation *input = [[Equation alloc] initWithFunction:[[self.inputs objectAtIndex:0] pad] variable:self.variable];
-    Equation *output = [[Equation alloc] initWithFunction:[self.outputs objectAtIndex:0] variable:self.variable];
+    if (!self.polynomial) {
+        [self compute];
+    }
+    
+    Equation *input = [[Equation alloc] initWithExpression:self.inputExpression];
+    input.color=[UIColor blackColor];
+    Equation *output = [[Equation alloc] initWithExpression:self.polynomial];
     output.color=[UIColor blueColor];
     return [NSArray arrayWithObjects:input, output, nil];
 }
 
 - (void)loadInputs {
+    self.variable=[self.inputs objectAtIndex:2];
     self.inputExpression = [Expression expressionForString:[self.inputs objectAtIndex:0]];
     NumberValue *degree = [self analyzeExpressionInput:1];
     self.degree = [[degree real] unsignedIntValue];
@@ -41,14 +46,23 @@
 	return YES;
 }
 
+#define MAX_TIME_SIMPLIFYING 10.0 //seconds
+
+- (NSString *)variable {
+    if (!_variable.length) {
+        return [self.inputExpression independentVariable];
+    }
+    return _variable;
+}
+
 - (void)compute
 {
 	[self loadInputs];
+    NSDate *startTime = [NSDate date];
     
 	if (![self inputsGood]) return;
     //add programming stuff
     
-    self.variable=[self.inputExpression independentVariable];
     NSMutableArray *additionalOperands = [NSMutableArray arrayWithCapacity:self.degree];
     self.polynomial=[Expression expressionType:OperationAdd operand:[[Expression alloc] init] additionalOperands:additionalOperands];
     id <MathExpressionProtocol> currentDerivative = self.inputExpression;
@@ -60,11 +74,21 @@
         double valueAtZero = derivativeFunction(0);
         NSDecimalNumber *coefficient = [[NSDecimalNumber alloc] initWithDouble:valueAtZero];
         if (valueAtZero && power) {//don't do it if 0
-            NSDecimalNumber *exponent = [NSDecimalNumber decimalNumberWithMantissa:power exponent:0 isNegative:NO];
-            NSDecimalNumber *divide = [exponent factorial];
-            Expression *variableToPower = [Expression expressionType:OperationDivide operand:[Expression expressionType:OperationPower operand:variable additionalOperands:@[exponent]] additionalOperands:@[divide]];
+            Expression *variableToPower;
+            if (power==1) {
+                variableToPower = variable;
+            } else {
+                NSDecimalNumber *exponent = [NSDecimalNumber decimalNumberWithMantissa:power exponent:0 isNegative:NO];
+                NSDecimalNumber *divide = [exponent factorial];
+                variableToPower = [Expression expressionType:OperationDivide operand:[Expression expressionType:OperationPower operand:variable additionalOperands:@[exponent]] additionalOperands:@[divide]];
+            }
             Expression *multipliedByCoefficient =[Expression expressionType:OperationMultiply operand:coefficient additionalOperands:@[variableToPower]];
+            
+            if (valueAtZero==1) {
+                multipliedByCoefficient=variableToPower;
+            }
             [additionalOperands addObject:multipliedByCoefficient];
+            
         }
         
         if (!power) {
@@ -72,18 +96,31 @@
         }
         currentDerivative = [currentDerivative derivativeWithRespectTo:self.variable];
     }
-    /*
-    id newOperand = [additionalOperands lastObject];
-    [additionalOperands removeLastObject];
-    id newLastOperand = self.polynomial.operand;
-    self.polynomial.operand=newOperand;
-     
-    
-    [additionalOperands addObject:newLastOperand];*/
     [self.polynomial reverseAllOperands];
     
-    self.polynomial=[self.polynomial simplified];
-    self.outputs=[NSArray arrayWithObjects:[self.polynomial display], nil];
+    NSOperationQueue *queue = [[NSOperationQueue alloc] init];
+    NSBlockOperation *simplifyOperation = [NSBlockOperation blockOperationWithBlock:^{
+        @autoreleasepool {
+            self.polynomial=[self.polynomial simplified];
+        }
+    }];
+    [queue addOperation:simplifyOperation];
+    
+    BOOL(^shortTime)(void) = ^(void) {
+        NSDate *now = [NSDate date];
+        NSTimeInterval interval = [now timeIntervalSinceDate:startTime];
+        return (BOOL)(interval<MAX_TIME_SIMPLIFYING);
+    };
+    while (shortTime()&&queue.operationCount) {//it hasn't been too long and simplifying isn't finished
+        sleep(.2);
+        //do nothing
+    }
+    if (queue.operationCount) {
+        [simplifyOperation cancel];//how to get this to work?
+        if (queue.operationCount)[queue cancelAllOperations];//does this do everything to cancel it?
+    }
+    
+    self.outputs=[NSArray arrayWithObject:[self.polynomial display]];
 }
 
 @synthesize inputs=_inputs;
@@ -91,14 +128,14 @@
 - (NSArray *)inputTitles
 {
     if (!_inputTitles){
-        _inputTitles = [NSArray arrayWithObjects:@"Equation", @"Degree", nil];
+        _inputTitles = [NSArray arrayWithObjects:@"Expression", @"Degree", @"Variable", nil];
     }
     return _inputTitles;
 }
 
 - (NSArray *)inputs {
     if (!_inputs) {
-        _inputs=[NSArray arrayWithObjects:@"", @"5", nil];
+        _inputs=[NSArray arrayWithObjects:@"", @"5", @"", nil];
     }
     return _inputs;
 }
@@ -128,7 +165,7 @@
 
 - (NSString *)formula
 {
-    return [NSString stringWithFormat:@"<p>Polynomial estimate of %@ is %@.</p><p>Input any expression, like (x+3)^2, and it will be simplified (in this case to x^2+6x+9). Sometimes the answer can't be exact, so it makes a good approximation. For example, check out the graph when you type cos(x). The second input is for the max degree. This must be small for performance reasons (probably under 20).<p>", [[self.inputs objectAtIndex:0] pad], [self.outputs objectAtIndex:0]];
+    return [NSString stringWithFormat:@"<p>Polynomial estimate of %@ is %@.</p><p>Input any expression, like (x+3)^2, and it will be simplified (in this case to x^2+6x+9). Sometimes the answer can't be exact, so it makes a good approximation. For example, check out the graph when you type cos(x). The second input is for the max degree. This must be small for performance reasons (probably under 30). The maximum computation time is 10 seconds.<p>", [[self.inputs objectAtIndex:0] pad], [[self.outputs objectAtIndex:0] stringByReplacingOccurrencesOfString:@"+" withString:@" + "]];
 }
 
 - (BOOL)autoCalculate {

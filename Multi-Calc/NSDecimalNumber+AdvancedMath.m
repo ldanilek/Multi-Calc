@@ -11,6 +11,7 @@
 #import "NSNumberFormatter+DecimalNumber.h"
 #import "NSString+MathematicAnalyzation.h"
 #import "PermutComboBrain.h"
+#import "Expression.h"
 
 @implementation NSDecimalNumber (AdvancedMath)
 
@@ -51,6 +52,7 @@
 }
 
 - (BOOL)isEqualTo:(NSDecimalNumber *)expression {
+    return [self.display isEqualToString:expression.display];
     NSComparisonResult result = NSOrderedAscending;
     if ([expression isKindOfClass:self.class]) {
         result=[self compare:expression];
@@ -79,8 +81,8 @@
     }
 }
 
-- (NSDecimalNumber *)negative {
-    return [self decimalNumberByMultiplyingBy:(NSDecimalNumber *)[NSDecimalNumber negativeOne]];
+- (id <MathExpressionProtocol>)negative {
+    return [Expression expressionType:OperationNegative operand:self additionalOperands:nil];
 }
 
 - (NSDecimalNumber *)toIntegerPower:(long long int)integerPower {
@@ -227,46 +229,47 @@
 }
 
 - (NSSet *)factors {
+    
     NSMutableSet *factors = [NSMutableSet set];
-    NSDecimalNumber *positiveSelf = [self copyDecimal];
-    if ([self doubleValue]<0) {
-        [factors addObject:[NSDecimalNumber number:-1]];
-        positiveSelf=[[NSDecimalNumber zero] decimalNumberBySubtracting:positiveSelf];
-    }
-    positiveSelf.imaginary=NO;
-    unsigned long long possibleFactor = 2;
-    NSDecimalNumber *mySqrt = [positiveSelf squareRoot];
-    double maxFactor = [mySqrt doubleValue];
-    while (possibleFactor<maxFactor) {
-        NSDecimalNumber *factorNumber = [NSDecimalNumber decimalNumberWithMantissa:possibleFactor exponent:0 isNegative:NO];
-        NSDecimalNumber *dividedBy = [positiveSelf decimalNumberByDividingBy:factorNumber];
-        if ([dividedBy intValue]==[dividedBy doubleValue]) {
-            [factors addObject:factorNumber];
-            [factors addObject:dividedBy];
+    
+    @autoreleasepool {
+        NSDecimalNumber *positiveSelf = [self copyDecimal];
+        if ([self doubleValue]<0) {
+            [factors addObject:[NSDecimalNumber number:-1]];
+            positiveSelf=[[NSDecimalNumber zero] decimalNumberBySubtracting:positiveSelf];
         }
-        possibleFactor++;
+        positiveSelf.imaginary=NO;
+        unsigned long long possibleFactor = 2;
+        NSDecimalNumber *mySqrt = [positiveSelf squareRoot];
+        double maxFactor = [mySqrt doubleValue];
+        while (possibleFactor<maxFactor) {
+            void(^checkFactor)(void) = ^(void) {
+                NSDecimalNumber *factorNumber = [NSDecimalNumber decimalNumberWithMantissa:possibleFactor exponent:0 isNegative:NO];
+                NSDecimalNumber *dividedBy = [positiveSelf decimalNumberByDividingBy:factorNumber];
+                if ([dividedBy intValue]==[dividedBy doubleValue]) {
+                    [factors addObject:factorNumber];
+                    [factors addObject:dividedBy];
+                }
+            };
+            
+            @autoreleasepool {
+                checkFactor();
+            }
+            
+            possibleFactor++;
+        }
+        if ([mySqrt doubleValue]==[mySqrt intValue]) {
+            [factors addObject:mySqrt];
+        }
+        [factors addObject:[self copyDecimal]];
+        if (self.imaginary) [factors addObject:[self.class i]];// to factor out i
     }
-    if ([mySqrt doubleValue]==[mySqrt intValue]) {
-        [factors addObject:mySqrt];
-    }
-    [factors addObject:[self copyDecimal]];
-    if (self.imaginary) [factors addObject:[self.class i]];// to factor out i
+    
     return [factors copy];
 }
 
 - (id <MathExpressionProtocol>)reciprocal {
-    if ([self doubleValue]) {
-        NSDecimalNumber *reciprocal = [[NSDecimalNumber one] decimalNumberByDividingBy:self];
-        NSString *description = [reciprocal description];
-        if (description.length>35&&[description containsString:@"."]) {
-            reciprocal=[NSDecimalNumber decimalNumberWithString:[description substringToIndex:description.length-2]];//cut off last 2 digits for rounding, to get x=1/y 1/x=y
-        }
-        reciprocal.imaginary=self.imaginary;
-        return reciprocal;
-    } else {
-        return [self copyDecimal];
-    }
-    
+    return [Expression expressionType:OperationReciprocal operand:self additionalOperands:nil];
 }
 
 - (id)copyDecimal {
@@ -324,7 +327,7 @@
     //x=g-g/m+n/(mg^(m-1))
     BOOL negativeRoot = [integerRoot longLongValue]<0;
     if (negativeRoot) {
-        integerRoot = (NSDecimalNumber *)[integerRoot negative];
+        integerRoot = [integerRoot decimalNumberByMultiplyingBy:[NSDecimalNumber decimalNumberWithMantissa:1 exponent:0 isNegative:YES]];
     }
     long long mMinus1 = [integerRoot longLongValue]-1;
     NSDecimalNumber *guess = [[self decimalNumberByAdding:[NSDecimalNumber one]] decimalNumberByMultiplyingBy:[NSDecimalNumber decimalNumberWithMantissa:5 exponent:-1 isNegative:NO]];

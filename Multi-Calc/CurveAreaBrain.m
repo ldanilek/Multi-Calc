@@ -17,19 +17,20 @@
 
 - (void)setCurve:(id<MathExpressionProtocol>)curve {
     _curve=curve;
-    self.antidifferentiated=[curve antiderivativeWithRespectTo:[curve independentVariable]];
+    self.antidifferentiated=[curve antiderivativeWithRespectTo:self.variable];
 }
 
 - (void)calculateArea {
     if (self.antidifferentiated) {
-        Function antiderivative = [self.antidifferentiated functionWithVariable:[self.curve independentVariable]];
+        Function antiderivative = [self.antidifferentiated functionWithVariable:self.variable];
         self.area = antiderivative(self.end)-antiderivative(self.start);
     } else {
-        self.area=0;
+        self.inputsGood=NO;
     }
 }
 
 - (void)loadInputs {
+    self.variable=[self.inputs objectAtIndex:3];
     self.curve = [Expression expressionForString:[self.inputs objectAtIndex:0]];
     NSString *startString = [self.inputs objectAtIndex:1];//need to manipulate if x=3
     NSString *endString = [self.inputs objectAtIndex:2];
@@ -43,19 +44,29 @@
     }
     self.start = [startString analyzeExpression].value;
     self.end = [endString analyzeExpression].value;
-    [self calculateArea];
 }
 
 - (BOOL)inputsGood {
-	return YES;
+    if (!_inputsGood) {
+        //bad
+        self.outputs=[NSArray arrayWithObjects:@"Coming", @"Soon", nil];
+    }
+    return _inputsGood;
 }
 
 - (void)compute
 {
+    self.inputsGood=YES;
 	[self loadInputs];
     
 	if (![self inputsGood]) return;
     //add programming stuff
+    
+    
+    [self calculateArea];
+    
+    if (![self inputsGood]) return;
+    
     NSString *antiderivativeDisplay = [[self.antidifferentiated display] stringByAppendingString:@"+c"];
     if (!antiderivativeDisplay) {
         antiderivativeDisplay=@"c";
@@ -67,7 +78,7 @@
 - (NSArray *)inputTitles
 {
     if (!_inputTitles){
-        _inputTitles = [NSArray arrayWithObjects:@"Curve", @"start", @"end", nil];
+        _inputTitles = [NSArray arrayWithObjects:@"Curve", @"start", @"end", @"variable", nil];
     }
     return _inputTitles;
 }
@@ -103,18 +114,25 @@
     return YES;
 }
 
+- (NSString *)variable {
+    if (!_variable.length) {
+        return [self.curve independentVariable];
+    }
+    return _variable;
+}
+
 #define DENSITY 20.0
 
 - (NSArray *)equationsForGraphing {
     [self compute];
     NSMutableArray *equations = [NSMutableArray arrayWithCapacity:DENSITY+5];
     
-    Equation *curve = [[Equation alloc] initWithFunction:[[self.inputs objectAtIndex:0] pad] variable:[self.curve independentVariable]];
+    Equation *curve = [[Equation alloc] initWithExpression:self.curve];
     curve.color=[UIColor blackColor];
     [equations addObject:curve];
-    Equation *antiderivative = [[Equation alloc] initWithFunction:[self.outputs objectAtIndex:1] variable:[self.curve independentVariable]];
+    Equation *antiderivative = [[Equation alloc] initWithExpression:self.antidifferentiated];
     antiderivative.color=[UIColor yellowColor];
-    [equations addObject:antiderivative];
+    if (antiderivative) [equations addObject:antiderivative];
     
     Function function = [self.curve functionWithVariable:[self.curve independentVariable]];
     double increment = (self.end-self.start)/DENSITY;

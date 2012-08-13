@@ -51,5 +51,8 @@ typedef enum {
 @property (nonatomic) double domainIncrement;//for functions, this is in pixels per point graphed
 
 @property (nonatomic, strong) id <MathExpressionProtocol> expression;
+@property (nonatomic, strong) id <MathExpressionProtocol> expressionY;
+
+- initWithExpression:(id <MathExpressionProtocol>)expression;
 
 @end

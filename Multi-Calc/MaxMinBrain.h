@@ -15,6 +15,9 @@
 
 @property (nonatomic, strong) RootOneVariable minMaxFinder;
 @property (nonatomic) double minMaxValue;
+@property (nonatomic) double y;
 @property (nonatomic) MaxMinType minMaxType;
+
+@property (nonatomic, strong) NSString *variable;
 
 @end

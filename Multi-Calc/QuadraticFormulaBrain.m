@@ -26,23 +26,30 @@
 
 - (NSString *)formula
 {
-    formula= [NSString stringWithFormat:@"<p>Generic equation:ax²+bx+c=y</p><p>Points passed through:(x,0), Vertex, (x,0)<br />x=%@<br />x=%@</p><p>D=b²-4ac</p><p>x=(-b±√(D))/(2a)</p>", self.expressionX1, self.expressionX2];
+    formula= [NSString stringWithFormat:@"<p>Generic equation:ax²+bx+c=0</p><p> Y=ax²+bx+c passes through the points: (x,0), Vertex, (x,0)<br />x=%@<br />x=%@</p><p>D=b²-4ac</p><p>x=(-b±√(D))/(2a)</p>", self.expressionX1, self.expressionX2];
     return formula;
 }
 
 - (NSArray *)equationsForGraphing {
-    [self compute];
+    //[self compute];
     Equation *parabola = [[Equation alloc] initWithFunction:[NSString stringWithFormat:@"%gx^2+%gx+%g", self.a.value, self.b.value, self.c.value] variable:@"x"];
     parabola.color=[UIColor colorWithRed:0 green:0 blue:.2 alpha:1];
     return @[parabola];
 }
 
-- (Expression *)expressionX1 {
+- (id)expressionX1 {
     if (!_expressionX1) {
-        _expressionX1=(Expression *)@"0 (enter values)";
-        _expressionX2=(Expression *)@"0 (enter values)";
+        _expressionX1=@"0 (enter values)";
+        
     }
     return _expressionX1;
+}
+
+- (id)expressionX2 {
+    if (!_expressionX2) {
+        _expressionX2=@"0 (enter values)";
+    }
+    return _expressionX2;
 }
 
 @synthesize a, b, c, x1, x2, h, k;
@@ -85,8 +92,8 @@
         self.k=c;
         self.h=[NumberValue value:0];
     }
-    Expression *x1Expression = [[Expression expressionForString:[NSString stringWithFormat:@"(%g+sqrt(%@^2-4*%@*%@))/(2*%@)", -1*self.b.value, self.b, self.a, self.c, self.a]] simplified];
-    Expression *x2Expression = [[Expression expressionForString:[NSString stringWithFormat:@"(%g-sqrt(%@^2-4*%@*%@))/(2*%@)", -1*self.b.value, self.b, self.a, self.c, self.a]] simplified];
+    id x1Expression = [[Expression expressionForString:[NSString stringWithFormat:@"(%g+sqrt(%@^2-4*%@*%@))/(2*%@)", -1*self.b.value, self.b, self.a, self.c, self.a]] simplified];
+    id x2Expression = [[Expression expressionForString:[NSString stringWithFormat:@"(%g-sqrt(%@^2-4*%@*%@))/(2*%@)", -1*self.b.value, self.b, self.a, self.c, self.a]] simplified];
     NSLog(@"X1 is %@", x1Expression);
     NSLog(@"X2 is %@", x2Expression);
     self.expressionX1=x1Expression;
@@ -108,7 +115,7 @@
 - (NSArray *)outputTitles
 {
     if (!_outputTitles){
-        _outputTitles = [NSArray arrayWithObjects:@"x", @"x", @"V", @"D", nil];
+        _outputTitles = [NSArray arrayWithObjects:@"x", @"x", @"Vertex", @"Determinant", nil];
     }
     return _outputTitles;
 }

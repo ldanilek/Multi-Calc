@@ -13,11 +13,14 @@
 @implementation FunctionRootsBrain
 
 @synthesize guess=_guess;
-@synthesize function=_function;
 @synthesize expression=_expression;
 
 @synthesize inputTitles=_inputTitles;
 @synthesize outputTitles=_outputTitles;
+
+- (BOOL)autoCalculate {
+    return YES;
+}
 
 - (NSString *)variable {
     NSString *variable=[self.expression independentVariable];
@@ -26,17 +29,29 @@
 
 - (NSArray *)equationsForGraphing {
     [self compute];
-    Equation *equation = [[Equation alloc] initWithFunction:self.function variable:[self variable]];
+    Equation *equation = [[Equation alloc] initWithExpression:self.expression];
     return @[equation];
 }
 
 - (void)loadInputs {
-    self.function = [self.inputs objectAtIndex:0];
+    self.expression = [Expression expressionForString:[self.inputs objectAtIndex:0]];
     self.guess = [self analyzeExpressionInput:1].value;
 }
 
 - (BOOL)inputsGood {
 	return YES;
+}
+
+#define PRECISION 100
+
+- (void)setExpression:(id<MathExpressionProtocol>)expression {
+    _expression=expression;
+    self.rootFinder=[expression rootWithVariable:self.variable];
+}
+
+- (void)setGuess:(double)guess {
+    _guess=guess;
+    self.root=self.rootFinder(guess, PRECISION);
 }
 
 - (void)compute
@@ -45,13 +60,8 @@
     
 	if (![self inputsGood]) return;
     //add programming stuff
-    self.expression = [Expression expressionForString:self.function];
-    NSString *variable = [self variable];
-    RootOneVariable rootsBlock = [self.expression rootWithVariable:variable];
     
-    double root = rootsBlock(self.guess, 100);
-    
-    self.outputs=[NSArray arrayWithObjects:[NSString displayOfDouble:root], nil];
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfDouble:self.root], nil];
 }
 
 

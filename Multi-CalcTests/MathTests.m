@@ -62,6 +62,11 @@
     Expression *derivative = [fivexx derivativeWithRespectTo:variable];
     Expression *shouldBe = [Expression expressionForString:@"5*(x+x)"];
     STAssertTrue([derivative isEqualTo:shouldBe], @"Correct derivative");
+    
+    Expression *divideByConstant = [Expression expressionForString:@"x/2"];
+    derivative = [divideByConstant derivativeWithRespectTo:@"x"];
+    shouldBe = [Expression expressionForString:@"1/2"];
+    STAssertTrue([derivative isEqualTo:shouldBe], @"divide");
 }
 
 - (void)testImplicitDerivative {
@@ -98,7 +103,7 @@
     STAssertEqualsWithAccuracy(root, -1.33, .01,@"Single variable roots");
     
     Expression *log = [Expression expressionForString:@"log(x+4)"];
-    root = [log rootWithVariable:@"x"](0, 20);
+    root = [log rootWithVariable:@"x"](-3.5, 20);
     STAssertEqualsWithAccuracy(root, -3.0, .000001,@"Check log");
     
     Expression *squareRoot = [Expression expressionForString:@"x+sqrt(x+4)"];
@@ -404,6 +409,28 @@
     STAssertEquals(testNegative2, NIL_VALUE, @"Test negative convoluted");
 }
 
+- (void)testEuler {//e
+    Expression *eToTheX = [Expression expressionForString:@"e^x" withVariables:@[@"x"]];
+    Expression *derivativeEToTheX = [eToTheX derivativeWithRespectTo:@"x"];
+    STAssertTrue([eToTheX isEqualTo:derivativeEToTheX], @"Same thing!");
+    NSDecimalNumber *e = (NSDecimalNumber *)[eToTheX operand];
+    STAssertTrue([e isEqualTo:[NSDecimalNumber e]], @"Analyze e");
+    STAssertEqualObjects(@"e^x", [eToTheX display], @"Display as e");
+}
+
+- (void)testInflectionRoots {
+    Expression *first = [Expression expressionForString:@"(x-3)^2"];
+    double root = [first rootWithVariable:@"x"](0, 100);
+    STAssertEqualsWithAccuracy(root, 3.0, .0001, @"Root at inflection");
+}
+
+- (void)testPowers {
+    Expression *tenToX = [Expression expressionForString:@"10^x" withVariables:@[@"x"]];
+    Function tenToXFunction = [tenToX functionWithVariable:@"x"];
+    double atZero = tenToXFunction(0);
+    STAssertEquals(1.0, atZero, @"Zero Exponent");
+}
+
 - (void)testBasicFunctionAnalyzer {
     Function function9 = [@"9" analyzeFunctionForVariable:@"x"];
     double test3 = function9(3);
@@ -448,6 +475,12 @@
     STAssertEquals(testNegative2, 64.0, @"Constants power");
     
     Function functionOperations = [@"3+2*4-24/6" analyzeFunctionForVariable:@"x"];
+    test3 = functionOperations(3);
+    testNegative2 = functionOperations(-2);
+    STAssertEquals(test3, 7.0, @"analyze function with constant arithmetic");
+    STAssertEquals(testNegative2, 7.0, @"analyze function with constant arithmetic negative");
+    
+    functionOperations = [@"3+8-4" analyzeFunctionForVariable:@"x"];
     test3 = functionOperations(3);
     testNegative2 = functionOperations(-2);
     STAssertEquals(test3, 7.0, @"analyze function with constant arithmetic");
@@ -511,6 +544,9 @@
 - (void)testExpressionDisplay {
     Expression *six = [Expression expressionForString:@"5-(9-8)"];
     STAssertEqualObjects([six display], @"5-(9-8)", @"Subtraction not commutative");
+    
+    Expression *secondDeriv = [[Expression expressionForString:@"(x-3)^3"] secondDerivativeWithRespectTo:@"x"];
+    STAssertEqualObjects([secondDeriv display], @"6(x-3)", @"Second deriv display");
 }
 
 - (void)testTriangleSolver {
@@ -539,6 +575,21 @@
     STAssertEquals(intermediate, equalTo,@"Test point on circle");
 }
 
+- (void)antiderivOf:(NSString *)expression is:(NSString *)other withVariable:(NSString *)variable comment:(NSString *)comment {
+    Expression *derivative = [Expression expressionForString:expression];
+    Expression *anti = [derivative antiderivativeWithRespectTo:variable];
+    Expression *shouldBe = [Expression expressionForString:other];
+    STAssertTrue([anti isEqualTo:shouldBe], comment);
+}
 
+- (void)testAntiderivative {
+    [self antiderivOf:@"3x^2" is:@"x^3" withVariable:@"x" comment:@"power rule and cancelling"];
+    
+    [self antiderivOf:@"4x^2+3x+1" is:@"4*x^3/3+3*.5*x^2+x" withVariable:@"x" comment:@"Addition"];
+    
+    [self antiderivOf:@"3x" is:@"3*.5*x^2" withVariable:@"x" comment:@"Glitch"];
+    
+    [self antiderivOf:@"x/2" is:@"x^2/2/2" withVariable:@"x" comment:@"Division by constant"];
+}
 
 @end

@@ -44,14 +44,17 @@ typedef enum {
     OperationDerivative,
     OperationIntegral,
     
+    OperationReciprocal,
+    OperationNegative,
+    
 } Operation;
 
 @interface Expression : NSObject <MathExpressionProtocol>
 
-@property Operation operation;
+@property (nonatomic) Operation operation;
 @property (strong, nonatomic) id <MathExpressionProtocol> operand;
 @property (strong, nonatomic) NSArray *additionalOperands;
-@property (strong) NSString *variable;
+@property (strong, nonatomic) NSString *variable;
 
 + (id <MathExpressionProtocol>)expressionForString:(NSString *)expressionString;
 + (id <MathExpressionProtocol>)expressionForString:(NSString *)expressionString withVariables:(NSArray *)variables;
@@ -63,5 +66,6 @@ typedef enum {
 - (void)reverseAllOperands;
 
 + (Expression *)variable:(NSString *)variable;
++ (Expression *)derivativeOf:(id <MathExpressionProtocol>)expression withVariable:(NSString *)variable;
 
 @end

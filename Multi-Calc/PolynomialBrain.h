@@ -13,7 +13,7 @@
 
 @property id <MathExpressionProtocol> inputExpression;
 @property Expression * polynomial;
-@property NSString *variable;
+@property (nonatomic, strong) NSString *variable;
 @property unsigned int degree;
 
 @end

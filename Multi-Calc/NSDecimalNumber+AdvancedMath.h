@@ -30,4 +30,6 @@
 + (NSDecimalNumber *)infinity;
 + (NSDecimalNumber *)pi;
 
+- (BOOL)isInfinity;
+
 @end

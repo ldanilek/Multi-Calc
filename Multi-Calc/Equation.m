@@ -50,9 +50,16 @@
     return _expression;
 }
 
+- (id <MathExpressionProtocol>)expressionY {//parametric only
+    if (!_expressionY) {
+        _expressionY=[Expression expressionForString:self.functionYString withVariables:@[self.variable]];
+    }
+    return _expressionY;
+}
+
 - (RootImplicit)implicitValues {
     if (!_implicitValues) {
-        _implicitValues = [[self expression] rootWithInput:@"x" andGuess:@"y"];
+        _implicitValues = [[self expression] rootWithInput:@"x" andGuess:self.variable];
     }
     return _implicitValues;
 }
@@ -242,6 +249,14 @@
     return self;
 }
 
+- initWithExpression:(id <MathExpressionProtocol>)expression {
+    if (self=[self initWithFunction:[expression display] variable:[expression independentVariable]]) {
+        if (!expression) return nil;
+        self.expression=expression;
+    }
+    return self;
+}
+
 @synthesize function=_function;
 @synthesize implicitFunction=_implicitFunction;
 @synthesize functionY=_functionY;
@@ -253,7 +268,8 @@
 
 - (Function)function {
     if (!_function) {
-        _function=[self.functionString analyzeFunctionForVariable:self.variable];
+        //_function=[self.functionString analyzeFunctionForVariable:self.variable];
+        _function=[self.expression functionWithVariable:self.variable];
     }
     return _function;
 }
@@ -267,7 +283,8 @@
 
 - (Function)functionY {
     if (!_functionY) {
-        _functionY=[self.functionYString analyzeFunctionForVariable:self.variable];
+        _functionY=[self.expressionY functionWithVariable:self.variable];//variale is t
+        //_functionY=[self.functionYString analyzeFunctionForVariable:self.variable];
     }
     return _functionY;
 }

@@ -122,6 +122,7 @@ typedef enum {
 - (BOOL)good;
 - (BOOL)goodAndNotBlank;
 - (id)initWithX:(NumberValue *)x y:(NumberValue *)y z:(NumberValue *)z;
+- (id)initWithX:(double)x y:(double)y;
 - (NumberVector *)vectorToPoint:(NumberCoordinate *)point;
 - (NumberValue *)distanceToPoint:(NumberCoordinate *)point;
 + (NumberCoordinate *)blankCoordinate;

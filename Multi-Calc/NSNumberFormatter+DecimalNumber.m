@@ -14,8 +14,11 @@
 @implementation NSNumberFormatter (DecimalNumber)
 
 + (NSString *)stringFromDecimal:(NSDecimalNumber *)number {
-    if ([number isEqualTo:[NSDecimalNumber infinity]]) {
+    if ([number isInfinity]) {
         return @"∞";
+    }
+    if ([number isEqualTo:[NSDecimalNumber e]]) {
+        return @"e";
     }
     NSString *descriptionUnrounded = [number descriptionWithLocale:[NSLocale systemLocale]];
     NSString *descriptionRounded = [descriptionUnrounded roundDecimalPlaces:(int)[self decimalNumberFormatter].maximumFractionDigits];

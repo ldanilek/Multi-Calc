@@ -12,17 +12,23 @@
 
 @implementation SlopeBrain
 
-@synthesize inputTitles=_inputTitles;
 @synthesize outputTitles=_outputTitles;
 
 - (void)loadInputs {
+    self.variable=[self.inputs objectAtIndex:2];
     self.equation = [Expression expressionForString:[self.inputs objectAtIndex:0]];
     self.x = [[self analyzeExpressionInput:1].real doubleValue];
 }
 
+- (NSString *)variable {
+    if (!_variable.length) {
+        return [self.equation independentVariable];//don't set variable
+    }
+    return _variable;
+}
+
 - (void)setEquation:(id<MathExpressionProtocol>)equation {
     _equation=equation;
-    self.variable=[equation independentVariable];
     self.slope=[equation slopeWithRespectTo:self.variable];
     self.derivative=[equation derivativeWithRespectTo:self.variable];
 }
@@ -62,10 +68,7 @@
 
 - (NSArray *)inputTitles
 {
-    if (!_inputTitles){
-        _inputTitles = [NSArray arrayWithObjects:@"Expression", @"x", nil];
-    }
-    return _inputTitles;
+    return [NSArray arrayWithObjects:@"Expression", self.variable, @"variable", nil];;
 }
 
 - (NSArray *)outputTitles
@@ -105,11 +108,11 @@
 
 - (NSArray *)equationsForGraphing {
     [self compute];
-    Equation *input = [[Equation alloc] initWithFunction:[[self.inputs objectAtIndex:0] pad] variable:self.variable];
+    Equation *input = [[Equation alloc] initWithExpression:self.equation];
     input.color=[UIColor blackColor];
-    Equation *derivative = [[Equation alloc] initWithFunction:[[self.outputs objectAtIndex:2] pad] variable:self.variable];
+    Equation *derivative = [[Equation alloc] initWithExpression:self.derivative];
     derivative.color=[UIColor yellowColor];
-    Equation *tangent = [[Equation alloc] initWithFunction:[[self.outputs objectAtIndex:1] pad] variable:self.variable];
+    Equation *tangent = [[Equation alloc] initWithExpression:self.tangent];
     tangent.color=[UIColor orangeColor];
     
     Function function = [self.equation functionWithVariable:[self.equation independentVariable]];

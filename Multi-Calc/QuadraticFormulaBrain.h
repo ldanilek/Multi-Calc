@@ -19,7 +19,7 @@
 @property NumberValue *x2;
 @property NumberValue *h;
 @property NumberValue *k;
-@property (nonatomic, strong) Expression *expressionX1;
-@property (nonatomic, strong) Expression *expressionX2;
+@property (nonatomic, strong) id expressionX1;
+@property (nonatomic, strong) id expressionX2;
 
 @end

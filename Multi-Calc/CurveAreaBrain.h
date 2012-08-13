@@ -17,4 +17,8 @@
 @property (nonatomic) double end;
 @property (nonatomic) double area;
 
+@property (nonatomic, strong) NSString *variable;
+
+@property (nonatomic) BOOL inputsGood;
+
 @end

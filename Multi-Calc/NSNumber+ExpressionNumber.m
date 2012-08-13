@@ -335,7 +335,7 @@ static char const *imaginaryNumberKey = "NSNumber is imaginary key";
 - (void)setImaginary:(BOOL)imaginary {
     NSString *value;
     if (imaginary) {
-        value = @"";
+        value = [NSString string];
     }
     objc_setAssociatedObject(self, imaginaryNumberKey, value, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
 }

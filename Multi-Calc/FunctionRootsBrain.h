@@ -7,12 +7,12 @@
 //
 
 #import "ProgramBrain.h"
-@class Expression;
 
 @interface FunctionRootsBrain : ProgramBrain
 
-@property (strong) NSString *function;
-@property (strong) Expression *expression;
-@property double guess;
+@property (strong, nonatomic) id <MathExpressionProtocol> expression;
+@property (nonatomic) double guess;
+@property (nonatomic) double root;
+@property (nonatomic, strong) RootOneVariable rootFinder;
 
 @end

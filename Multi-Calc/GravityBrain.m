@@ -71,8 +71,8 @@
     self.initialY = [[self.inputs objectAtIndex:5] analyzePoint].y.value;
     self.gravity = [[self.inputs objectAtIndex:6] analyzeExpression].value;
     
-    self.distance1=[NumberCoordinate blankCoordinate];
-    self.distance2=[NumberCoordinate blankCoordinate];
+    self.distance1=[[NumberCoordinate alloc] initWithX:[NumberValue value:0] y:[NumberValue value:0] z:[NumberValue error:ERROR_BLANKINPUT]];
+    self.distance2=[[NumberCoordinate alloc] initWithX:[NumberValue value:0] y:[NumberValue value:0] z:[NumberValue error:ERROR_BLANKINPUT]];
     
     if ((velocity==NIL_VALUE)||(angle==NIL_VALUE)||(desiredDistance==NIL_VALUE)||(desiredHeight==NIL_VALUE)||(gravity==NIL_VALUE)||(initialX==NIL_VALUE)||(initialY==NIL_VALUE)) {
         self.outputs=[NSArray arrayWithObjects:@"Bad", @"Input", @"Try", @"Again", @"", @"", @"", nil];
@@ -119,16 +119,16 @@
         time2=(velocityY + sqrt(square(velocityY) + 2*gravity*(initialY-desiredHeight)))/gravity;
         distance1.x.value=velocityX*time1 + initialX;
         distance2.x.value=velocityX*time2 + initialX;
-        distance1.x.value = [ProgramBrain round:distance1.x.value toDecimals:6];
-        distance2.x.value = [ProgramBrain round:distance2.x.value toDecimals:6];
+        //distance1.x.value = [ProgramBrain round:distance1.x.value toDecimals:6];
+        //distance2.x.value = [ProgramBrain round:distance2.x.value toDecimals:6];
         BOOL(^insignificant)(double value) = ^(double value) {
-            BOOL insignificantNumber= value<.00001;
-            insignificantNumber=insignificantNumber||value>-.00001;
+            BOOL insignificantNumber=(value<.00001)&&(value>-.00001);
             return insignificantNumber;
         };
         if (insignificant(distance1.x.value)) {
             distance1.x=[NumberValue number:[NSDecimalNumber zero]];
-        } if (insignificant(distance2.x.value)) {
+        }
+        if (insignificant(distance2.x.value)) {
             distance2.x=[NumberValue number:[NSDecimalNumber zero]];
         }
         distance1.y.value=desiredHeight;

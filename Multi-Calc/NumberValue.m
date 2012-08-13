@@ -607,6 +607,10 @@
 
 @implementation NumberCoordinate
 
+- (NSString *)description {
+    return self.display;
+}
+
 - (id)forwardingTargetForSelector:(SEL)aSelector {
     return self.x;
 }
@@ -644,6 +648,15 @@
         self.x=x;
         self.y=y;
         self.z=z;
+    }
+    return self;
+}
+
+- (id)initWithX:(double)x y:(double)y {
+    if (self=[super init]) {
+        self.x=[NumberValue value:x];
+        self.y=[NumberValue value:y];
+        self.z=[NumberValue error:ERROR_BLANKINPUT];
     }
     return self;
 }
