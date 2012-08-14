@@ -434,19 +434,33 @@
                 };
             } else if (myOperation==OperationTangent) {
                 myFunction=^(double x,double y) {
-                    return tan(operandFunction(x,y));
+                    double value = operandFunction(x,y);
+                    return tan(value);
                 };
             } else if (myOperation==OperationSecant) {
                 myFunction=^(double x,double y) {
-                    return 1/cos(operandFunction(x,y));
+                    double cosine = cos(operandFunction(x,y));
+                    if (!cosine) {
+                        return NIL_VALUE;
+                    }
+                    return 1/cosine;
                 };
             } else if (myOperation==OperationCosecant) {
                 myFunction=^(double x,double y) {
-                    return 1/sin(operandFunction(x,y));
+                    double sine = sin(operandFunction(x,y));
+                    if (!sine) {
+                        return NIL_VALUE;
+                    }
+                    return 1/sine;
                 };
             } else if (myOperation==OperationCotangent) {
                 myFunction=^(double x,double y) {
-                    return 1/tan(operandFunction(x,y));
+                    double value = operandFunction(x,y);
+                    double tangent = tan(value);
+                    if (!tangent) {
+                        return NIL_VALUE;
+                    }
+                    return 1/tangent;
                 };
             } else if (myOperation==OperationArcSine) {
                 myFunction=^(double x,double y) {
@@ -733,7 +747,6 @@
             NSArray *notConstants = [self.additionalOperands filter:^(id <MathExpressionProtocol> object){
                 return (BOOL)![object isConstantWithConstant:constantVariable];
             }];
-#warning DIVIDE_BY_CONSTANT
             if (notConstants.count>1) {
                 id <MathExpressionProtocol> notConstantDerivative = [[Expression expressionType:OperationDivide operand:[notConstants objectAtIndex:0] additionalOperands:[notConstants subarrayWithRange:NSMakeRange(1, notConstants.count-1)]] derivativeWithConstant:constantVariable withRespectTo:variable];
                 derivative = [Expression expressionType:OperationDivide operand:[constants objectAtIndex:0] additionalOperands:[[constants subarrayWithRange:NSMakeRange(1, constants.count-1)] arrayByAddingObject:notConstantDerivative]];
@@ -1740,7 +1753,7 @@
 }
 
 - (id <MathExpressionProtocol>)factorOut:(id <MathExpressionProtocol>)factor {
-#warning FACTOR_OUT_NEGATIVE_AND_RECIPROCAL
+#warning FACTOR_OUT_NEGATIVE
     if (![self.factors containsExpression:factor]) {
         return self;
     }
