@@ -46,6 +46,8 @@ typedef enum {
 
 @property (nonatomic, strong) NSString * error;//nil if no error, empty string if blank error
 
++ (NumberValue *)zero;
++ (NumberValue *)one;
 + (NumberValue *)value:(double)value;
 + (NumberValue *)error:(NSString *)error;
 + (NumberValue *)number:(NSDecimalNumber *)real;

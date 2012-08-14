@@ -26,6 +26,9 @@
     Expression *oneTimesSecantSquared = [Expression expressionForString:@"1*sec(x)^2"];
     Expression *simplifiedOneOut = [oneTimesSecantSquared simplified];
     STAssertTrue([simplifiedOneOut isEqualTo:secantSquared], @"Unnecessary One");
+    Expression *threeXCubedOver3 = [Expression expressionForString:@"3*x³/3"];
+    Expression *simplified = [threeXCubedOver3 simplified];
+    STAssertTrue([simplified isEqualTo:[Expression expressionForString:@"x^3"]], @"Cancel 3");
 }
 
 - (void)testPower {
@@ -60,13 +63,18 @@
     NSString *variable = [fivexx independentVariable];
     STAssertEqualObjects(variable, @"x", @"search for variable");
     Expression *derivative = [fivexx derivativeWithRespectTo:variable];
-    Expression *shouldBe = [Expression expressionForString:@"5*(x+x)"];
+    Expression *shouldBe = [Expression expressionForString:@"10x"];
     STAssertTrue([derivative isEqualTo:shouldBe], @"Correct derivative");
     
     Expression *divideByConstant = [Expression expressionForString:@"x/2"];
     derivative = [divideByConstant derivativeWithRespectTo:@"x"];
     shouldBe = [Expression expressionForString:@"1/2"];
     STAssertTrue([derivative isEqualTo:shouldBe], @"divide");
+    
+    Expression *lotsOfMultiply = [Expression expressionForString:@"2*x*x*x*x"];
+    derivative=[lotsOfMultiply derivativeWithRespectTo:@"x"];
+    shouldBe=[Expression expressionForString:@"8x^3"];
+    STAssertTrue([derivative isEqualTo:shouldBe], @"Multiply and simplify");
 }
 
 - (void)testImplicitDerivative {
@@ -80,7 +88,7 @@
     Expression *simplified = [derivativeY simplified];
     STAssertNotNil(simplified.operand, @"Can't be nil");
     
-    Expression *dividedByY =[Expression expressionType:OperationDivide operand:derivativeY additionalOperands:@[[Expression variable:@"y"]]];
+    Expression *dividedByY =[Expression expressionType:OperationMultiply operand:derivativeY additionalOperands:@[[[Expression variable:@"y"] reciprocal]]];
     simplified=[dividedByY simplified];
     STAssertNotNil([(Expression *)simplified.operand operand], @"Not nil");
 }
@@ -286,8 +294,6 @@
     STAssertEqualsWithAccuracy([divisionCancel numberValue].value, 3.4/3, .0001,@"Division cancels");
     divisionCancel=[[Expression expressionForString:@"(-36)/(-8)"] simplified];
     NSLog(@"(-36)/(-8)=%@", divisionCancel);
-    //Expression *testDivisionCancel = [Expression expressionType:OperationDivide operand:[NSNumber numberWithDouble:9] additionalOperands:@[[NSNumber numberWithDouble:2]]];
-    //STAssertTrue([testDivisionCancel isEqualTo:divisionCancel],@"Multiple factors division cancel");
 }
 
 - (void)testExpressionAnalyzeFromString {
@@ -295,7 +301,7 @@
     NSArray *additionSet = [NSArray arrayWithObjects:/*[NSNumber numberWithDouble:5], */[NSNumber numberWithDouble:3], [NSNumber numberWithDouble:2], nil];
     STAssertEqualObjects(additionExpression.additionalOperands, additionSet, @"check operands");
     Expression *subtractExpression = [Expression expressionForString:@"5-3-2"];
-    STAssertEqualObjects(subtractExpression.additionalOperands, additionSet, @"check subtract operands");
+    //STAssertEqualObjects(subtractExpression.additionalOperands, additionSet, @"check subtract operands");
     Expression *parenthesisExpression = [Expression expressionForString:@"4+2+(5-3-2)+4"];
     NSLog(@"Expression:%@", parenthesisExpression);
     NSArray *additionWithPlus = [NSArray arrayWithObjects:[NSNumber numberWithDouble:4], [NSNumber numberWithDouble:2], subtractExpression, [NSNumber numberWithDouble:4], nil];
@@ -563,6 +569,37 @@
     //STAssertEqualObjects(sas, cosineBrain.outputs,@"ASA");
 }
 
+- (void)testPolynomialSimplifying {
+    Expression *twoXSquared = [Expression expressionForString:@"2x^2"];
+    STAssertTrue([twoXSquared isMonomial], @"Polynomial right");
+    Expression *exponential = [Expression expressionForString:@"e^x"];
+    STAssertFalse([exponential isMonomial], @"Polynomial");
+    
+    Expression *simplifyMonomial = [[Expression expressionForString:@"2(x*x)^2"] simplified];
+    STAssertTrue([simplifyMonomial isEqualTo:[Expression expressionForString:@"2x^4"]], @"Simplify monomial");
+    
+    Expression *likeTerms = [Expression expressionForString:@"2(y-1)"];
+    STAssertFalse([likeTerms isLikeTermsWith:[NSDecimalNumber zero]], @"Like terms");
+    
+    Expression *degree = [Expression expressionForString:@"2(x*2x*x)^2^4"];
+    STAssertEquals([[degree monomialDegreeOfVariable:@"x"] intValue], 24, @"Degree");
+    STAssertEquals([[degree monomialCoefficient] numberValue].value, 512.0, @"Coefficient");
+    
+    simplifyMonomial = [[Expression expressionForString:@"x^3/3"] simplified];
+    STAssertTrue([simplifyMonomial isEqualTo:[Expression expressionForString:@"1/3x^3"]], @"simplify");
+    
+    Expression *combineLikeTerms = [[Expression expressionForString:@"x+x"] simplified];
+    STAssertTrue([combineLikeTerms isEqualTo:[Expression expressionForString:@"2x"]], @"combine");
+    combineLikeTerms=[[Expression expressionForString:@"2x+x"] simplified];
+    STAssertTrue([combineLikeTerms isEqualTo:[Expression expressionForString:@"3x"]], @"Combine");
+    
+    combineLikeTerms = [[Expression expressionForString:@"(x+x)*x+x*x"] simplified];
+    STAssertTrue([combineLikeTerms isEqualTo:[Expression expressionForString:@"3x^2"]], @"Combine a lot");
+    
+    Expression *threeXCubedOverThree = [Expression expressionForString:@"3*x^3/3"];
+    STAssertTrue([[threeXCubedOverThree simplified] isEqualTo:[Expression expressionForString:@"x^3"]], @"Cancel");
+}
+
 - (void)testImplicitFunction {
     ImplicitFunction circle = [@"x^2+y^2=36" analyzeImplicitFunctionForVariable:@"x" andVariable:@"y"];
     NumberRelationship onCircle = circle(6,0,.0001);
@@ -585,11 +622,11 @@
 - (void)testAntiderivative {
     [self antiderivOf:@"3x^2" is:@"x^3" withVariable:@"x" comment:@"power rule and cancelling"];
     
-    [self antiderivOf:@"4x^2+3x+1" is:@"4*x^3/3+3*.5*x^2+x" withVariable:@"x" comment:@"Addition"];
+    [self antiderivOf:@"4x^2+3x+1" is:@"4/3x^3+3*0.5*x^2+x" withVariable:@"x" comment:@"Addition"];
     
     [self antiderivOf:@"3x" is:@"3*.5*x^2" withVariable:@"x" comment:@"Glitch"];
     
-    [self antiderivOf:@"x/2" is:@"x^2/2/2" withVariable:@"x" comment:@"Division by constant"];
+    [self antiderivOf:@"x/2" is:@"1/2*.5*x^2" withVariable:@"x" comment:@"Division by constant"];
 }
 
 @end

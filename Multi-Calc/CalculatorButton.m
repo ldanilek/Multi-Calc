@@ -119,6 +119,20 @@
     }
 }
 
+- (void)setBounds:(CGRect)bounds {
+    [super setBounds:bounds];
+    self.pathsNotPressed=nil;
+    self.pathsPressed=nil;
+    [self setNeedsDisplay];
+}
+
+- (void)setFrame:(CGRect)frame {
+    [super setFrame:frame];
+    self.pathsNotPressed=nil;
+    self.pathsPressed=nil;
+    [self setNeedsDisplay];
+}
+
 - (NSSet *)pathsNotPressed {
     if (!_pathsNotPressed) {
         

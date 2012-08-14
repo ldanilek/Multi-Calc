@@ -14,12 +14,32 @@
 
 @implementation NSNumber (ExpressionNumber)
 
+- (BOOL)isLikeTermsWith:(id<MathExpressionProtocol>)other {
+    return [[Expression expressionType:OperationAdd operand:self additionalOperands:@[other]] niceNumber];
+}
+
+- (id <MathExpressionProtocol>)add:(id<MathExpressionProtocol>)other {
+    if ([self isLikeTermsWith:other]) {
+        return [Expression expressionForValue:[[Expression expressionType:OperationAdd operand:self additionalOperands:@[other]] numberValue]];
+    } else {
+        return nil;
+    }
+}
+
 - (id)archiveCopy {
     return [NSNumber numberWithDouble:[self doubleValue]];
 }
 
 - (id <MathExpressionProtocol>)secondDerivativeWithRespectTo:(NSString *)variable {
     return [NSDecimalNumber zero];
+}
+
+- (NSDecimalNumber *)monomialDegreeOfVariable:(NSString *)variable {
+    return [NSDecimalNumber zero];
+}
+
+- (id <MathExpressionProtocol>)monomialCoefficient {
+    return [self copy];
 }
 
 - (RootOneVariable)maximaAndMinimaWithIndependentVariable:(NSString *)variable {//none
@@ -304,6 +324,10 @@
     return NO;
 }
 
+- (id <MathExpressionProtocol>)monomialSimplify {
+    return self;
+}
+
 - (id <MathExpressionProtocol>)antiderivativeWithRespectTo:(NSString *)variable {//∫(c)dx = cx
     Expression *x = [Expression variable:variable];
     Expression *multiplyByX = [Expression expressionType:OperationMultiply operand:self additionalOperands:@[x]];
@@ -316,7 +340,7 @@
     return factors;
 }
 
-- (BOOL)isConstantWithXConstant:(BOOL)xConstant {
+- (BOOL)isMonomial {
     return YES;
 }
 
@@ -329,13 +353,13 @@ static char const *imaginaryNumberKey = "NSNumber is imaginary key";
 
 - (BOOL)imaginary {
     id value = objc_getAssociatedObject(self, imaginaryNumberKey);
-    return (BOOL)value;
+    return (BOOL)[value length];
 }
 
 - (void)setImaginary:(BOOL)imaginary {
     NSString *value;
     if (imaginary) {
-        value = [NSString string];
+        value = @"a";
     }
     objc_setAssociatedObject(self, imaginaryNumberKey, value, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
 }

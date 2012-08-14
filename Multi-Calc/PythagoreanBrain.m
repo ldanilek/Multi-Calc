@@ -21,6 +21,10 @@ typedef struct {
     return NO;
 }
 
+- (BOOL)autoCalculate {
+    return YES;
+}
+
 @synthesize formula, name;
 
 - (NSString *)name
@@ -83,6 +87,9 @@ typedef struct {
     self.c = [[self.inputs objectAtIndex:2] analyzeExpression];
     if ((![a goodNumber])||(![b goodNumber])||(![c goodNumber])) {
         self.outputs=[NSArray arrayWithObjects:@"Bad", @"Input", @"Retry", nil];
+        return;
+    }
+    if (self.a.error&&self.b.error&&self.c.error) {
         return;
     }
     if (!self.c.value){

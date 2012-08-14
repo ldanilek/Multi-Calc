@@ -80,7 +80,7 @@
             } else {
                 NSDecimalNumber *exponent = [NSDecimalNumber decimalNumberWithMantissa:power exponent:0 isNegative:NO];
                 NSDecimalNumber *divide = [exponent factorial];
-                variableToPower = [Expression expressionType:OperationDivide operand:[Expression expressionType:OperationPower operand:variable additionalOperands:@[exponent]] additionalOperands:@[divide]];
+                variableToPower = [Expression expressionType:OperationMultiply operand:[Expression expressionType:OperationPower operand:variable additionalOperands:@[exponent]] additionalOperands:@[[divide reciprocal]]];
             }
             Expression *multipliedByCoefficient =[Expression expressionType:OperationMultiply operand:coefficient additionalOperands:@[variableToPower]];
             

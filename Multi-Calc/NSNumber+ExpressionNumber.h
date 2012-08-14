@@ -46,6 +46,7 @@ typedef enum {
 - (BOOL)isConstantWithConstant:(NSString *)constantVariable;
 
 - (id <MathExpressionProtocol>)multiplyBy:(id <MathExpressionProtocol>)other;
+- (id <MathExpressionProtocol>)add:(id <MathExpressionProtocol>)other;//for like terms
 - (RootOneVariable)solveWhenEqualTo:(id <MathExpressionProtocol>)other;
 
 - (id <MathExpressionProtocol>)derivativeWithRespectTo:(NSString *)variable;
@@ -65,6 +66,13 @@ typedef enum {
 //storage
 - (id)archiveCopy;
 + (id <MathExpressionProtocol>)objectForArchive:(id)archive;
+
+//for in polynomial
+- (BOOL)isMonomial;//YES if 3, x, 2x, x^2, 3x^3, 2ab etc.
+- (BOOL)isLikeTermsWith:(id <MathExpressionProtocol>)other;//3 and 5, x and 3x, 3x^3 and 4x^3, etc., anything that can be added together
+- (NSDecimalNumber *)monomialDegreeOfVariable:(NSString *)variable;
+- (id <MathExpressionProtocol>)monomialCoefficient;
+- (id <MathExpressionProtocol>)monomialSimplify;
 
 @end
 

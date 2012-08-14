@@ -132,8 +132,8 @@
     if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
         fontSize=36*2.5;
     }
-    NSArray *fontFamilies = [UIFont familyNames];
-    NSLog(@"Fonts %@", fontFamilies);
+    //NSArray *fontFamilies = [UIFont familyNames];
+    //NSLog(@"Fonts %@", fontFamilies);
     UIFont *font = [UIFont fontWithName:@"Helvetica" size:fontSize];
     return font;
 }
@@ -143,8 +143,8 @@
     if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
         fontSize=36*2.5;
     }
-    NSArray *fontFamilies = [UIFont familyNames];
-    NSLog(@"Fonts %@", fontFamilies);
+    //NSArray *fontFamilies = [UIFont familyNames];
+    //NSLog(@"Fonts %@", fontFamilies);
     UIFont *font = [UIFont fontWithName:@"Times New Roman" size:fontSize];
     return font;
 }

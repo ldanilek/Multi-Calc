@@ -135,7 +135,7 @@
 - (NSString *)formula
 {
     if (!_formula){
-        _formula = @"Find the Maximums, Minimums, and Inflection Points of any expression. Enter expression and a guess.";
+        _formula = @"Find the Maximums, Minimums, and Inflection Points of any expression. Enter expression and a guess. In graph, your input is black, the min/max/inflection is orange, the first derivative is green, and the second derivative is yellow. At the point of interest, the derivative will be at a root (dy/dx=0) and the second derivative will determine whether it is a minimum, maximum, or inflection point.";
     }
     return _formula;
 }
@@ -152,8 +152,16 @@
     NumberCoordinate *onFunction = [[NumberCoordinate alloc] initWithX:self.minMaxValue y:self.y];
     
     Equation *minMaxLine = [Equation lineFromPointA:onAxis toPointB:onFunction];
-    minMaxLine.color=[UIColor yellowColor];
-    return @[expression, minMaxLine];
+    minMaxLine.color=[UIColor orangeColor];
+    
+    Expression *firstDeriv = [self.expression derivativeWithRespectTo:self.variable];
+    Expression *secondDeriv = [self.expression secondDerivativeWithRespectTo:self.variable];
+    Equation *first = [[Equation alloc] initWithExpression:firstDeriv];
+    first.color=[UIColor greenColor];
+    Equation *second = [[Equation alloc] initWithExpression:secondDeriv];
+    second.color=[UIColor yellowColor];
+    
+    return @[expression, minMaxLine, first, second];
 }
 
 @end

@@ -25,6 +25,11 @@
     if (number.imaginary) {
         if (![descriptionRounded isEqualToString:@"0"]) {
             descriptionRounded=[descriptionRounded stringByAppendingString:@"i"];
+            if ([descriptionRounded isEqualToString:@"1i"]) {
+                descriptionRounded=@"i";
+            } else if ([descriptionRounded isEqualToString:@"-1i"]) {
+                descriptionRounded = @"-i";
+            }
         }
         
     }

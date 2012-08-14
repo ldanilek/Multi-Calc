@@ -68,4 +68,10 @@ typedef enum {
 + (Expression *)variable:(NSString *)variable;
 + (Expression *)derivativeOf:(id <MathExpressionProtocol>)expression withVariable:(NSString *)variable;
 
++ (id <MathExpressionProtocol>)monomialWithCoefficient:(id <MathExpressionProtocol>)coefficient andVariableDegrees:(NSDictionary *)variableDegrees;
+
+- (void)arrangeOperandsByDegree;
+
+- (BOOL)niceNumber;
+
 @end

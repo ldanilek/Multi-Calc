@@ -214,15 +214,15 @@ static BOOL iPad(void) {
 }
 
 - (NSDictionary *)digitAttributes {
-    return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont boldSystemFontOfSize:[self fontSize]], NSFontAttributeName, nil];
+    return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont boldSystemFontOfSize:[self fontSize]], NSFontAttributeName, [UIColor redColor], NSForegroundColorAttributeName, nil];
 }
 
 - (NSDictionary *)functionAttributes {
-    return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont italicSystemFontOfSize:[self fontSize]], NSFontAttributeName, nil];
+    return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont italicSystemFontOfSize:[self fontSize]], NSFontAttributeName, [UIColor blueColor], NSForegroundColorAttributeName, nil];
 }
 
 - (NSDictionary *)defaultAttributes {
-    return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont systemFontOfSize:[self fontSize]], NSFontAttributeName, nil];
+    return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont systemFontOfSize:[self fontSize]], NSFontAttributeName, [UIColor blackColor], NSForegroundColorAttributeName, nil];
 }
 //#endif
 - (NSAttributedString *)attributedExpression {

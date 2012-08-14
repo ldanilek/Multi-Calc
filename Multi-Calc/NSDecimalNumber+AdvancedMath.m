@@ -52,7 +52,7 @@
 }
 
 - (BOOL)isEqualTo:(NSDecimalNumber *)expression {
-    return [self.display isEqualToString:expression.display];
+    return [expression isKindOfClass:self.class]&&([self doubleValue]==[expression doubleValue]);
     NSComparisonResult result = NSOrderedAscending;
     if ([expression isKindOfClass:self.class]) {
         result=[self compare:expression];
@@ -136,9 +136,6 @@
             NSLog(@"Evaluate %@", [nonPreciseAnswer display]);
             answer=nonPreciseAnswer;
         }
-        @finally {
-            
-        }
     }
     
     return answer;
@@ -158,9 +155,9 @@
     NumberValue *numberValue;
     if (self.imaginary) {
         numberValue=[NumberValue value:0];
-        numberValue.imaginary=[self copyDecimal];
+        numberValue.imaginary=(NSDecimalNumber *)[self copy];
     } else {
-        numberValue = [NumberValue number:[self copyDecimal]];
+        numberValue = [NumberValue number:(NSDecimalNumber *)[self copy]];
     }
     return numberValue;
 }
@@ -182,7 +179,7 @@
         NSDecimalNumber *guess = lowerGuess;
         for (int n=0; n<=50; n++) {
             if (![guess isInfinity]) {
-                NSDecimalNumber *previousGuess = [guess copyDecimal];
+                NSDecimalNumber *previousGuess = (NSDecimalNumber *)[guess copy];
                 guess=[previousGuess decimalNumberBySubtracting:[NSDecimalNumber one]];
                 NSDecimalNumber *eToPower = [e toPower:previousGuess];
                 guess=[guess decimalNumberByAdding:[self decimalNumberByDividingBy:eToPower]];
@@ -207,7 +204,7 @@
     }
     NSDecimalNumber *guess = lowerGuess;
     for (int n=0; n<=50; n++) {
-        NSDecimalNumber *previousGuess = [guess copyDecimal];
+        NSDecimalNumber *previousGuess = (NSDecimalNumber *)[guess copy];
         guess=[previousGuess decimalNumberBySubtracting:[[NSDecimalNumber one] decimalNumberByDividingBy:naturalLog10]];
         NSDecimalNumber *ln10TimesTenToPowerPreviousGuess = [naturalLog10 decimalNumberByMultiplyingBy:[ten toPower:previousGuess]];
         guess=[guess decimalNumberByAdding:[self decimalNumberByDividingBy:ln10TimesTenToPowerPreviousGuess]];
@@ -233,7 +230,7 @@
     NSMutableSet *factors = [NSMutableSet set];
     
     @autoreleasepool {
-        NSDecimalNumber *positiveSelf = [self copyDecimal];
+        NSDecimalNumber *positiveSelf = (NSDecimalNumber *)[self copy];
         if ([self doubleValue]<0) {
             [factors addObject:[NSDecimalNumber number:-1]];
             positiveSelf=[[NSDecimalNumber zero] decimalNumberBySubtracting:positiveSelf];
@@ -261,7 +258,7 @@
         if ([mySqrt doubleValue]==[mySqrt intValue]) {
             [factors addObject:mySqrt];
         }
-        [factors addObject:[self copyDecimal]];
+        [factors addObject:[self copy]];
         if (self.imaginary) [factors addObject:[self.class i]];// to factor out i
     }
     
@@ -272,7 +269,7 @@
     return [Expression expressionType:OperationReciprocal operand:self additionalOperands:nil];
 }
 
-- (id)copyDecimal {
+- (NSDecimalNumber *)copy {
     NSDecimalNumber *copy = [NSDecimalNumber decimalNumberWithDecimal:[self decimalValue]];
     copy.imaginary=self.imaginary;
     return copy;
@@ -299,7 +296,7 @@
         guess.imaginary=YES;
     }
     for (int n=0; n<20; n++) {
-        NSDecimalNumber *previousGuess = [guess copyDecimal];
+        NSDecimalNumber *previousGuess = (NSDecimalNumber *)[guess copy];
         guess = [positiveRegularSelf decimalNumberByDividingBy:previousGuess];
         guess = [guess decimalNumberByAdding:previousGuess];
         guess = [guess decimalNumberByMultiplyingBy:half];
@@ -320,7 +317,7 @@
     if ([self doubleValue]<0) {
         return [self decimalNumberByMultiplyingBy:[NSDecimalNumber decimalNumberWithString:@"-1"]];
     }
-    return [self copyDecimal];
+    return (NSDecimalNumber *)[self copy];
 }
 
 - (NSDecimalNumber *)integerRoot:(NSDecimalNumber *)integerRoot {
@@ -358,7 +355,7 @@
         return [NSDecimalNumber infinity];
     }
     NSDecimalNumber *oldImplementation = [self addDecimal:decimalNumber];
-    if (self.imaginary) {
+    if (self.imaginary&&decimalNumber.imaginary) {
         oldImplementation.imaginary=YES;
     }
     return oldImplementation;
@@ -369,7 +366,7 @@
         return [NSDecimalNumber infinity];
     }
     NSDecimalNumber *subtract = [self subtractDecimal:decimalNumber];
-    if (self.imaginary) {
+    if (self.imaginary&&decimalNumber.imaginary) {
         subtract.imaginary=YES;
     }
     
