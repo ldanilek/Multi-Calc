@@ -56,10 +56,12 @@
     return YES;
 }
 
+#warning IOS6
+/*
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskAll;
 }
-
+*/
 - (void)toggleFullScreen:(UITapGestureRecognizer *)tap {//only want to if tap once
     [self toggleZoom];
 }

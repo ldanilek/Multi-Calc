@@ -82,9 +82,12 @@
 
 - (void)trigPressed:(UIButton *)sender {
     NSString *function = sender.currentTitle;
+#warning IOS6
+    /*
     if (!function) {
         function = sender.currentAttributedTitle.string;
     }
+     */
     NSString *inverseFunction = [@"a" stringByAppendingString:function];
     NSString *recipocal = @"csc";
     if ([function isEqualToString:@"cos"]) {
@@ -101,7 +104,8 @@
         [choices showInView:self];
     }
 }
-
+#warning IOS6
+/*
 - (NSDictionary *)trigAttributes {
     
     UIColor *color = [UIColor colorWithRed:.8 green:.4 blue:0 alpha:1];
@@ -116,7 +120,7 @@
     if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM())fontSize*=2;
     UIFont *font = [UIFont fontWithName:@"Marker Felt" size:fontSize];
     return [NSDictionary dictionaryWithObjectsAndKeys:font, NSFontAttributeName, shadow, NSShadowAttributeName, color, NSForegroundColorAttributeName, nil];
-}
+}*/
 
 - (UIFont *)defaultFont {
     double fontSize = 36;
@@ -154,7 +158,8 @@
     input.alertViewStyle=UIAlertViewStylePlainTextInput;
     [input show];
 }
-
+#warning IOS6
+/*
 - (NSDictionary *)digitAttributes {
     UIColor *color = [self randomColor];
     NSShadow *shadow = [[NSShadow alloc] init];
@@ -184,7 +189,7 @@
     UIFont *font = [self greekFont];
     return @{ NSForegroundColorAttributeName : color, NSShadowAttributeName : shadow, NSFontAttributeName : font};
 }
-/*
+
 - (NSDictionary *)defaultAttributes {
     UIColor *color = [self randomColor];
     NSShadow *shadow = [[NSShadow alloc] init];
@@ -192,7 +197,7 @@
     shadow.shadowColor=color;
     shadow.shadowOffset=CGSizeZero;
     return [NSDictionary dictionaryWithObjectsAndKeys:color, NSForegroundColorAttributeName, shadow, NSShadowAttributeName, nil];
-}*/
+}
 
 - (NSDictionary *)customInputAttributes {
     UIColor *color = [UIColor colorWithRed:.9 green:0 blue:0 alpha:1];
@@ -207,7 +212,7 @@
     if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM())fontSize*=2;
     UIFont *font = [UIFont fontWithName:@"Marker Felt" size:fontSize];
     return [NSDictionary dictionaryWithObjectsAndKeys:font, NSFontAttributeName, shadow, NSShadowAttributeName, color, NSForegroundColorAttributeName, nil];
-}
+}*/
 
 - (void)pickVariable {
     [self.calculatorViewController performSegueWithIdentifier:@"Pick Variable" sender:self];
@@ -279,7 +284,7 @@
             
         case 3:
             buttonRect.size.width=bigSize;
-            buttonFont = [UIFont fontWithName:@"Marker Felt" size:30*biggerFontMultiplier];
+            buttonFont = [UIFont fontWithName:@"Marker Felt" size:28*biggerFontMultiplier];
             break;
             
         case 4:
@@ -289,33 +294,35 @@
     }
     button.frame = buttonRect;
     
-    NSDictionary *attributes = [self digitAttributes];
+#warning IOS6
+    //NSDictionary *attributes = [self digitAttributes];
     
     id target = self.calculatorViewController;
     
     if ([title isEqualToString:@"sin"]||[title isEqualToString:@"cos"]||[title isEqualToString:@"tan"]) {
         target=self;
-        attributes=[self trigAttributes];
+        //attributes=[self trigAttributes];
         toSend=@selector(trigPressed:);
     } else if ([title isEqualToString:@"ABC"]) {
         target=self;
-        attributes=[self customInputAttributes];
+        //attributes=[self customInputAttributes];
         toSend=@selector(textInputButtonPressed);
     } else if ([title isEqualToString:@"Vars"]) {
         target=self;
-        attributes=[self customInputAttributes];
+        //attributes=[self customInputAttributes];
         toSend=@selector(pickVariable);
     } else if ([title isEqualToString:@"P"]||[title isEqualToString:@"C"]) {
         toSend=@selector(operationPressed:);
     } else if ([title isEqualToString:@"+"]||[title isEqualToString:@"-"]||[title isEqualToString:@"/"]||[title isEqualToString:@"*"]||[title isEqualToString:@"^"]||[title isEqualToString:@"°"]) {
-        attributes=[self operationAttributes];
+        //attributes=[self operationAttributes];
     } else if ([title isEqualToString:@"π"]||[title isEqualToString:@"Φ"]||[title isEqualToString:@"!"]||[title isEqualToString:@"%"]||[title isEqualToString:@"²"]) {
-        attributes = [self greekAttributes];
+        //attributes = [self greekAttributes];
     }
     
     if ([button respondsToSelector:@selector(setAttributedTitle:forState:)]) {
-        NSAttributedString *attributedTitle = [[NSAttributedString alloc] initWithString:title attributes:attributes];
-        [button setAttributedTitle:attributedTitle forState:UIControlStateNormal];
+#warning IOS6
+        //NSAttributedString *attributedTitle = [[NSAttributedString alloc] initWithString:title attributes:attributes];
+        //[button setAttributedTitle:attributedTitle forState:UIControlStateNormal];
     } else {
         [button setTitle:title forState:UIControlStateNormal];
         [button setTitleColor:buttonColor forState:UIControlStateNormal];

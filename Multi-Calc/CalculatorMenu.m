@@ -776,10 +776,11 @@ static double angleForXY(double x, double y) {
     return YES;//(BOOL)[self presentedViewController];
 }
 
-
+#warning IOS6
+/*
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskPortrait;
-}
+}*/
  
 /*
 // Returns interface orientation masks.

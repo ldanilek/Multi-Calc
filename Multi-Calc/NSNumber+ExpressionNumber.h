@@ -74,6 +74,8 @@ typedef enum {
 - (id <MathExpressionProtocol>)monomialCoefficient;
 - (id <MathExpressionProtocol>)monomialSimplify;
 
+- (id <MathExpressionProtocol>)polynomialEstimateAtX:(double)x maxDegree:(unsigned int)degree withVariable:(NSString *)variable;
+
 @end
 
 @interface NSNumber (ExpressionNumber) <MathExpressionProtocol>

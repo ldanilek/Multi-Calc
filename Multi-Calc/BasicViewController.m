@@ -19,9 +19,12 @@
     return NO;
 }
 
+#warning IOS6
+/*
 - (NSUInteger)supportedInterfaceOrientations {
+
     return UIInterfaceOrientationMaskPortrait;
-}
+}*/
 
 /*//why does this crash?
 - (UIInterfaceOrientation)preferredInterfaceOrientationForPresentation {

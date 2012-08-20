@@ -53,6 +53,8 @@
     [self dismissModalViewControllerAnimated:YES];
 }
 
+#warning IOS6
+/*
 - (NSDictionary *)unrepeatableAttributes {
     return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont systemFontOfSize:2], NSFontAttributeName, nil];
 }
@@ -62,7 +64,7 @@
     NSMutableAttributedString *plusSpace = [[NSMutableAttributedString alloc] initWithAttributedString:attributedText];
     [plusSpace appendAttributedString:[[NSAttributedString alloc] initWithString:@" " attributes:[self unrepeatableAttributes]]];
     self.expressionTextView.attributedText=plusSpace;
-}
+}*/
 
 - (void)tryToSimplify:(NSNumber *)expressionNumber {
     int expressionIndex = [expressionNumber intValue];
@@ -167,7 +169,8 @@
 {
     NSString *operation = sender.currentTitle;
     if (!operation) {
-        operation=sender.currentAttributedTitle.string;
+#warning IOS6
+        //operation=sender.currentAttributedTitle.string;
     }
     [self operationName:operation];
 }
@@ -191,9 +194,11 @@
             if (self.cursorIndex) {
             
                 NSAttributedString *previousCharacter = [newLineText attributedSubstringFromRange:NSMakeRange(self.cursorIndex-1, 1)];
+#warning IOS6
+                /*
                 if ([previousCharacter attribute:NSBaselineOffsetAttributeName atIndex:0 effectiveRange:nil]) {
                     cursor = [[NSAttributedString alloc] initWithString:CURSOR attributes:[self.brain exponentAttributes]];
-                }
+                }*/
             }
             [newLineText insertAttributedString:cursor atIndex:self.cursorIndex];
             self.attributedText=newLineText;
@@ -311,7 +316,8 @@
 {
     NSString *digit = sender.currentTitle;
     if (!digit) {
-        digit=sender.currentAttributedTitle.string;
+#warning IOS6
+        //digit=sender.currentAttributedTitle.string;
     }
     [self.brain digitPressed:digit];
     [self reloadExpression];
@@ -838,10 +844,11 @@ static BOOL orientationsOpposite(UIInterfaceOrientation first, UIInterfaceOrient
 - (BOOL)shouldAutorotate {
     return YES;
 }
-
+#warning IOS6
+/*
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskAll;
-}
+}*/
 
 - (UIInterfaceOrientation)preferredInterfaceOrientationForPresentation {
     return UIInterfaceOrientationPortrait;

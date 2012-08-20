@@ -258,6 +258,10 @@
     return reciprocal;
 }
 
+- (id <MathExpressionProtocol>)polynomialEstimateAtX:(double)x maxDegree:(unsigned int)degree withVariable:(NSString *)variable {
+    return [self copy];
+}
+
 - (NumberValue *)numberValue {
     NumberValue *numberValue;
     NSLog(@"NSNUMBER WHERE SHOULD BE ONLY NSDECIMALNUMBER");

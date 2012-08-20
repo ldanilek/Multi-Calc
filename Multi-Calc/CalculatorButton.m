@@ -57,10 +57,12 @@
 
 - (void)storeColor {
     self.storedTitleColor=self.titleLabel.textColor;
+#warning IOS6
+    /*
     if (self.currentAttributedTitle) {
         self.attributes=[[self.currentAttributedTitle attributesAtIndex:0 effectiveRange:nil] mutableCopy];
         self.storedTitleColor=[self.attributes objectForKey:NSForegroundColorAttributeName];
-    }
+    }*/
 }
 
 - (void)setPressed:(BOOL)pressed {
@@ -72,6 +74,8 @@
             [self setTitleColor:self.storedTitleColor forState:UIControlStateNormal];
         }
     } else {
+#warning IOS6
+        /*
         if (pressed) {
             [self.attributes setObject:[UIColor whiteColor] forKey:NSForegroundColorAttributeName];
         } else {
@@ -79,6 +83,7 @@
         }
         NSAttributedString *attributedString = [[NSAttributedString alloc] initWithString:self.currentAttributedTitle.string attributes:self.attributes];
         [self setAttributedTitle:attributedString forState:UIControlStateNormal];
+         */
     }
     
     [self setNeedsDisplay];

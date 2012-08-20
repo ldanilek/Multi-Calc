@@ -629,4 +629,9 @@
     [self antiderivOf:@"x/2" is:@"1/2*.5*x^2" withVariable:@"x" comment:@"Division by constant"];
 }
 
+- (void)testSimplifySqrt {
+    Expression *fiveSqrt50 = [[Expression expressionForString:@"5sqrt(50)"] simplified];
+    STAssertTrue([fiveSqrt50 isEqualTo:[Expression expressionForString:@"25sqrt(2)"]], @"Simplify");
+}
+
 @end

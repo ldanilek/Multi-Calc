@@ -52,10 +52,11 @@
     [super viewDidUnload];
     // Release any retained subviews of the main view.
 }
-
+#warning IOS6
+/*
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskPortrait;
-}
+}*/
 
 - (BOOL)shouldAutorotate {
     return YES;

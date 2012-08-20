@@ -22,6 +22,9 @@
 
 - (NSString *)variable {
     if (!_variable.length) {
+        if (![self.equation independentVariable]) {
+            return @"x";
+        }
         return [self.equation independentVariable];//don't set variable
     }
     return _variable;
@@ -48,7 +51,7 @@
         double x1TimesSlope = -1*self.x*self.slopeAtX;
         id <MathExpressionProtocol> constant = [[NSDecimalNumber alloc] initWithDouble:x1TimesSlope+pointY];
         Expression *slopeTimesVariable = [Expression expressionType:OperationMultiply operand:slope additionalOperands:@[variable]];
-        self.tangent = [Expression expressionType:OperationAdd operand:slopeTimesVariable additionalOperands:@[constant]];
+        self.tangent = [[Expression expressionType:OperationAdd operand:slopeTimesVariable additionalOperands:@[constant]] simplified];
     } else {
         double pointY = [self.equation functionWithVariable:self.variable](self.x);//value at 0
         id <MathExpressionProtocol> constant = [[NSDecimalNumber alloc] initWithDouble:pointY];

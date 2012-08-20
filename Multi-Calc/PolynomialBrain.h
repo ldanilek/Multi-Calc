@@ -15,5 +15,6 @@
 @property Expression * polynomial;
 @property (nonatomic, strong) NSString *variable;
 @property unsigned int degree;
+@property (nonatomic) double x;
 
 @end

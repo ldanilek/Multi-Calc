@@ -15,10 +15,12 @@
     //return NO;
 }
 
+#warning IOS6
+/*
 - (NSUInteger)supportedInterfaceOrientations {
     //return UIInterfaceOrientationMaskAll;
     return UIInterfaceOrientationMaskAll;
-}
+}*/
 
 
 @end

@@ -126,58 +126,61 @@
 @synthesize onScreenExpression=_onScreenExpression;
 
 - (NSArray *)onScreenExpression {
-    if (!_onScreenExpression) {
-        
-        NSMutableArray *expressionString = [NSMutableArray array];
-        BOOL inExponent = NO;
-        int nestedParenthesis=0;
-        int startOfExponentIndex = 0;
-        for (int index=0;index<self.enteredOperandsAndOperations.count;index++) {
-            NSString *operandOrOperation = [self.enteredOperandsAndOperations objectAtIndex:index];
-            if ([operandOrOperation equals:@"^"]) {
-                if (inExponent) {
-                    [expressionString addObject:operandOrOperation];
-                } else {
-                    startOfExponentIndex=(int)expressionString.count;
-                }
-                inExponent=YES;
-                
-            } else if (inExponent) {
-                if ([operandOrOperation equals:@"("]) {
-                    nestedParenthesis++;
-                    if (startOfExponentIndex!=expressionString.count) {//not first parenthesis
+    if ([self canUseAttributedStrings]) {
+        if (!_onScreenExpression) {
+            
+            NSMutableArray *expressionString = [NSMutableArray array];
+            BOOL inExponent = NO;
+            int nestedParenthesis=0;
+            int startOfExponentIndex = 0;
+            for (int index=0;index<self.enteredOperandsAndOperations.count;index++) {
+                NSString *operandOrOperation = [self.enteredOperandsAndOperations objectAtIndex:index];
+                if ([operandOrOperation equals:@"^"]) {
+                    if (inExponent) {
                         [expressionString addObject:operandOrOperation];
+                    } else {
+                        startOfExponentIndex=(int)expressionString.count;
                     }
-                } else if ([operandOrOperation equals:@")"]) {
-                    nestedParenthesis--;
-                    if (nestedParenthesis>0) {
-                        [expressionString addObject:operandOrOperation];
-                    } else {//out of exponent
-                        if (nestedParenthesis) {
-                            nestedParenthesis=0;
+                    inExponent=YES;
+                    
+                } else if (inExponent) {
+                    if ([operandOrOperation equals:@"("]) {
+                        nestedParenthesis++;
+                        if (startOfExponentIndex!=expressionString.count) {//not first parenthesis
                             [expressionString addObject:operandOrOperation];
                         }
-                        inExponent=NO;
-                    }
-                } else {
-                    if (!nestedParenthesis) {
-                        BOOL stillNumber = [operandOrOperation intValue]||[operandOrOperation equals:@"0"]||[operandOrOperation equals:@"."];
-                        BOOL negative = [operandOrOperation equals:@"-"]&&(startOfExponentIndex==expressionString.count);
-                        if (!stillNumber&&!negative) {
+                    } else if ([operandOrOperation equals:@")"]) {
+                        nestedParenthesis--;
+                        if (nestedParenthesis>0) {
+                            [expressionString addObject:operandOrOperation];
+                        } else {//out of exponent
+                            if (nestedParenthesis) {
+                                nestedParenthesis=0;
+                                [expressionString addObject:operandOrOperation];
+                            }
                             inExponent=NO;
                         }
+                    } else {
+                        if (!nestedParenthesis) {
+                            BOOL stillNumber = [operandOrOperation intValue]||[operandOrOperation equals:@"0"]||[operandOrOperation equals:@"."];
+                            BOOL negative = [operandOrOperation equals:@"-"]&&(startOfExponentIndex==expressionString.count);
+                            if (!stillNumber&&!negative) {
+                                inExponent=NO;
+                            }
+                        }
+                        [expressionString addObject:operandOrOperation];
                     }
+                } else {
                     [expressionString addObject:operandOrOperation];
                 }
-            } else {
-                [expressionString addObject:operandOrOperation];
             }
+            
+            _onScreenExpression=[expressionString copy];
         }
         
-        _onScreenExpression=[expressionString copy];
+        return _onScreenExpression;
     }
-        
-    return _onScreenExpression;
+    return self.enteredOperandsAndOperations;
 }
 
 #ifdef MULTICALC_MAC
@@ -209,6 +212,8 @@ static BOOL iPad(void) {
 }
 //#if __IPHONE_OS_VERSION_MAX_ALLOWED >= 60000
 
+#warning IOS6
+/*
 - (NSDictionary *)exponentAttributes {
     return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont systemFontOfSize:[self fontSize]/2], NSFontAttributeName, [NSNumber numberWithFloat:[self superscript]], NSBaselineOffsetAttributeName, nil];
 }
@@ -299,7 +304,7 @@ static BOOL iPad(void) {
     }
 //#endif
     return attributedExpression;
-}
+}*/
 
 #ifndef MULTICALC_MAC
 - (BOOL)canUseAttributedStrings {
@@ -313,7 +318,8 @@ static BOOL iPad(void) {
 
 - (NSString *)expressionToDisplay {
     if ([self canUseAttributedStrings]) {
-        return (NSString *)[self attributedExpression];
+#warning IOS6
+        //return (NSString *)[self attributedExpression];
     }
     return [[self fullUnattributedExpression] copy];
 }

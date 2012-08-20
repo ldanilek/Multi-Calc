@@ -30,12 +30,13 @@
 
 - (void)loadInputs {
     self.variable=[self.inputs objectAtIndex:2];
-    self.inputExpression = [Expression expressionForString:[self.inputs objectAtIndex:0]];
+    self.inputExpression = [Expression expressionForString:[[self.inputs objectAtIndex:0] pad] withVariables:@[self.variable, @"x"]];
     NumberValue *degree = [self analyzeExpressionInput:1];
     self.degree = [[degree real] unsignedIntValue];
     if (degree.error) {
         self.degree=0;
     }
+    self.x=[[self analyzeExpressionInput:3].real doubleValue];
 }
 
 - (BOOL)inputsGood {
@@ -50,6 +51,9 @@
 
 - (NSString *)variable {
     if (!_variable.length) {
+        if (![self.inputExpression independentVariable]) {
+            return @"x";
+        }
         return [self.inputExpression independentVariable];
     }
     return _variable;
@@ -63,40 +67,7 @@
 	if (![self inputsGood]) return;
     //add programming stuff
     
-    NSMutableArray *additionalOperands = [NSMutableArray arrayWithCapacity:self.degree];
-    self.polynomial=[Expression expressionType:OperationAdd operand:[[Expression alloc] init] additionalOperands:additionalOperands];
-    id <MathExpressionProtocol> currentDerivative = self.inputExpression;
-    Expression *variable = [[Expression alloc] init];
-    variable.variable=self.variable;
-    variable.operation=OperationVariable;
-    for (int power=0; power<=self.degree; power++) {
-        Function derivativeFunction = [currentDerivative functionWithVariable:self.variable];
-        double valueAtZero = derivativeFunction(0);
-        NSDecimalNumber *coefficient = [[NSDecimalNumber alloc] initWithDouble:valueAtZero];
-        if (valueAtZero && power) {//don't do it if 0
-            Expression *variableToPower;
-            if (power==1) {
-                variableToPower = variable;
-            } else {
-                NSDecimalNumber *exponent = [NSDecimalNumber decimalNumberWithMantissa:power exponent:0 isNegative:NO];
-                NSDecimalNumber *divide = [exponent factorial];
-                variableToPower = [Expression expressionType:OperationMultiply operand:[Expression expressionType:OperationPower operand:variable additionalOperands:@[exponent]] additionalOperands:@[[divide reciprocal]]];
-            }
-            Expression *multipliedByCoefficient =[Expression expressionType:OperationMultiply operand:coefficient additionalOperands:@[variableToPower]];
-            
-            if (valueAtZero==1) {
-                multipliedByCoefficient=variableToPower;
-            }
-            [additionalOperands addObject:multipliedByCoefficient];
-            
-        }
-        
-        if (!power) {
-            self.polynomial.operand=coefficient;
-        }
-        currentDerivative = [currentDerivative derivativeWithRespectTo:self.variable];
-    }
-    [self.polynomial reverseAllOperands];
+    self.polynomial=[self.inputExpression polynomialEstimateAtX:self.x maxDegree:self.degree withVariable:self.variable];
     
     NSOperationQueue *queue = [[NSOperationQueue alloc] init];
     NSBlockOperation *simplifyOperation = [NSBlockOperation blockOperationWithBlock:^{
@@ -127,15 +98,13 @@
 
 - (NSArray *)inputTitles
 {
-    if (!_inputTitles){
-        _inputTitles = [NSArray arrayWithObjects:@"Expression", @"Degree", @"Variable", nil];
-    }
+    _inputTitles = [NSArray arrayWithObjects:@"Expression", @"Degree", @"Variable", self.variable, nil];
     return _inputTitles;
 }
 
 - (NSArray *)inputs {
     if (!_inputs) {
-        _inputs=[NSArray arrayWithObjects:@"", @"5", @"", nil];
+        _inputs=[NSArray arrayWithObjects:@"", @"5", @"", @"0", nil];
     }
     return _inputs;
 }

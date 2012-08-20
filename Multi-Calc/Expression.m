@@ -24,6 +24,52 @@
 
 @implementation Expression
 
+- (id <MathExpressionProtocol>)polynomialEstimateAtX:(double)x maxDegree:(unsigned int)degree withVariable:(NSString *)variableString {
+    Expression *polynomial;
+    NSMutableArray *additionalOperands = [NSMutableArray arrayWithCapacity:degree];
+    polynomial=[Expression expressionType:OperationAdd operand:[[Expression alloc] init] additionalOperands:additionalOperands];
+    id <MathExpressionProtocol> currentDerivative = self;
+    Expression *variableMinusX = [[Expression alloc] init];
+    if (x) {
+        variableMinusX.operand=[Expression variable:variableString];
+        variableMinusX.operation=OperationAdd;
+        NSDecimalNumber *xNumber = [[NSDecimalNumber alloc] initWithDouble:(-1.0*x)];//negative for subtraction
+        variableMinusX.additionalOperands=@[xNumber];
+    } else {
+        variableMinusX=[Expression variable:variableString];
+    }
+    for (int power=0; power<=degree; power++) {
+        Function derivativeFunction = [currentDerivative functionWithVariable:variableString];
+        double derivativeAtX = derivativeFunction(x);
+        NSDecimalNumber *coefficient = [[NSDecimalNumber alloc] initWithDouble:derivativeAtX];
+        if (derivativeAtX && power) {//don't do it if 0
+            Expression *variableToPower;
+            if (power==1) {
+                variableToPower = variableMinusX;
+            } else {
+                NSDecimalNumber *exponent = [NSDecimalNumber decimalNumberWithMantissa:power exponent:0 isNegative:NO];
+                NSDecimalNumber *divide = [exponent factorial];
+                variableToPower = [Expression expressionType:OperationMultiply operand:[Expression expressionType:OperationPower operand:variableMinusX additionalOperands:@[exponent]] additionalOperands:@[[divide reciprocal]]];
+            }
+            Expression *multipliedByCoefficient =[Expression expressionType:OperationMultiply operand:coefficient additionalOperands:@[variableToPower]];
+            
+            if (derivativeAtX==1) {
+                multipliedByCoefficient=variableToPower;
+            }
+            [additionalOperands addObject:multipliedByCoefficient];
+            
+        }
+        
+        if (!power) {
+            polynomial.operand=coefficient;
+        }
+        currentDerivative = [currentDerivative derivativeWithRespectTo:variableString];
+    }
+    [polynomial reverseAllOperands];
+    
+    return polynomial;
+}
+
 - (void)arrangeOperandsByDegree {
     if (self.operation==OperationAdd) {
         NSString *variable = [self independentVariable];
@@ -127,6 +173,9 @@
         }
     }
     id <MathExpressionProtocol> coefficientExpression = [Expression expressionType:OperationMultiply operand:coefficient additionalOperands:[variablesToPowers copy]];
+    if (!variablesToPowers.count) {
+        coefficientExpression = coefficient;
+    }
     
     return coefficientExpression;
 }
@@ -1276,7 +1325,7 @@
         if (!simplified.additionalOperands.count) {
             return simplified.operand;
         }
-        if ((simplified.operation==OperationMultiply)&&[simplified.operand isEqualTo:[NSDecimalNumber one]]) {
+        if ([simplified.operand isEqualTo:[NSDecimalNumber one]]) {
             simplified.operand=[simplified.additionalOperands objectAtIndex:0];
             simplified.additionalOperands=[simplified.additionalOperands subarrayWithRange:NSMakeRange(1, simplified.additionalOperands.count-1)];
         }

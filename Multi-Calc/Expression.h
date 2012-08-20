@@ -56,8 +56,8 @@ typedef enum {
 @property (strong, nonatomic) NSArray *additionalOperands;
 @property (strong, nonatomic) NSString *variable;
 
-+ (id <MathExpressionProtocol>)expressionForString:(NSString *)expressionString;
-+ (id <MathExpressionProtocol>)expressionForString:(NSString *)expressionString withVariables:(NSArray *)variables;
++ (id <MathExpressionProtocol>)expressionForString:(NSString *)expressionString;//can be input text, uses variables x and y
++ (id <MathExpressionProtocol>)expressionForString:(NSString *)expressionString withVariables:(NSArray *)variables;//only works with "good" expressions, so must [string pad] input
 
 + (Expression *)expressionType:(Operation)operation operand:(id <MathExpressionProtocol>)operand additionalOperands:(NSArray *)additionalOperands;
 

@@ -55,7 +55,8 @@
     self.titleTableView.delegate=self;
     self.titleTableView.dataSource=self;
     [self.calculateExpression becomeFirstResponder];
-    [self.valueTableView.layer setBorderColor:[UIColor whiteColor].CGColor];
+#warning IOS6
+    //[self.valueTableView.layer setBorderColor:[UIColor whiteColor].CGColor];
     
     [[NSNotificationCenter defaultCenter] addObserverForName:UITextFieldTextDidChangeNotification object:self.calculateExpression queue:[[NSOperationQueue alloc] init] usingBlock:^(NSNotification *note) {
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
