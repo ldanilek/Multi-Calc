@@ -281,11 +281,11 @@
          ignoreCount = "0"
          continueAfterRunningActions = "No"
          filePath = "Multi-Calc/CalculatorBrain.m"
-         timestampString = "366659954.965451"
+         timestampString = "367214295.852051"
          startingColumnNumber = "9223372036854775807"
          endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "576"
-         endingLineNumber = "576"
+         startingLineNumber = "575"
+         endingLineNumber = "575"
          landmarkName = "@implementation CalculatorBrain"
          landmarkType = "3">
       </FileBreakpoint>
@@ -294,11 +294,11 @@
          ignoreCount = "0"
          continueAfterRunningActions = "No"
          filePath = "Multi-Calc/CalculatorBrain.m"
-         timestampString = "366659954.965451"
+         timestampString = "367214295.852051"
          startingColumnNumber = "9223372036854775807"
          endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "581"
-         endingLineNumber = "581"
+         startingLineNumber = "580"
+         endingLineNumber = "580"
          landmarkName = "-equations"
          landmarkType = "5">
       </FileBreakpoint>
@@ -379,19 +379,6 @@
          endingLineNumber = "980"
          landmarkName = "-niceNumber"
          landmarkType = "5">
-      </FileBreakpoint>
-      <FileBreakpoint
-         shouldBeEnabled = "No"
-         ignoreCount = "0"
-         continueAfterRunningActions = "No"
-         filePath = "Multi-Calc/CalculatorBrain.m"
-         timestampString = "366659954.965451"
-         startingColumnNumber = "9223372036854775807"
-         endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "231"
-         endingLineNumber = "231"
-         landmarkName = "@implementation CalculatorBrain"
-         landmarkType = "3">
       </FileBreakpoint>
       <FileBreakpoint
          shouldBeEnabled = "No"

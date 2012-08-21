@@ -210,10 +210,8 @@ static BOOL iPad(void) {
         return 10;
     }
 }
-//#if __IPHONE_OS_VERSION_MAX_ALLOWED >= 60000
 
-#warning IOS6
-/*
+#ifdef __IPHONE_6_0
 - (NSDictionary *)exponentAttributes {
     return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont systemFontOfSize:[self fontSize]/2], NSFontAttributeName, [NSNumber numberWithFloat:[self superscript]], NSBaselineOffsetAttributeName, nil];
 }
@@ -229,7 +227,7 @@ static BOOL iPad(void) {
 - (NSDictionary *)defaultAttributes {
     return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont systemFontOfSize:[self fontSize]], NSFontAttributeName, [UIColor blackColor], NSForegroundColorAttributeName, nil];
 }
-//#endif
+#endif
 - (NSAttributedString *)attributedExpression {
     NSDictionary *defaultAttributes = [self defaultAttributes];
     NSMutableAttributedString *attributedExpression = [[NSMutableAttributedString alloc] initWithString:@"" attributes:defaultAttributes];
@@ -304,7 +302,7 @@ static BOOL iPad(void) {
     }
 //#endif
     return attributedExpression;
-}*/
+}
 
 #ifndef MULTICALC_MAC
 - (BOOL)canUseAttributedStrings {
@@ -318,8 +316,9 @@ static BOOL iPad(void) {
 
 - (NSString *)expressionToDisplay {
     if ([self canUseAttributedStrings]) {
-#warning IOS6
-        //return (NSString *)[self attributedExpression];
+#ifdef __IPHONE_6_0
+        return (NSString *)[self attributedExpression];
+#endif
     }
     return [[self fullUnattributedExpression] copy];
 }

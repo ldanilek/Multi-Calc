@@ -350,11 +350,13 @@
 - (BOOL)shouldAutorotate {
     return YES;
 }
-#warning IOS6
-/*
+#ifdef __IPHONE_6_0
+
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskAll;
-}*/
+}
+
+#endif
 
 - (IBAction)menu:(id)sender {
     [[self presentingViewController] dismissModalViewControllerAnimated:YES];

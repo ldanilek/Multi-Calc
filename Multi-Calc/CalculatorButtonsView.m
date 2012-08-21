@@ -82,12 +82,12 @@
 
 - (void)trigPressed:(UIButton *)sender {
     NSString *function = sender.currentTitle;
-#warning IOS6
-    /*
+#ifdef __IPHONE_6_0
+    
     if (!function) {
         function = sender.currentAttributedTitle.string;
     }
-     */
+#endif
     NSString *inverseFunction = [@"a" stringByAppendingString:function];
     NSString *recipocal = @"csc";
     if ([function isEqualToString:@"cos"]) {
@@ -104,8 +104,8 @@
         [choices showInView:self];
     }
 }
-#warning IOS6
-/*
+#ifdef __IPHONE_6_0
+
 - (NSDictionary *)trigAttributes {
     
     UIColor *color = [UIColor colorWithRed:.8 green:.4 blue:0 alpha:1];
@@ -120,7 +120,8 @@
     if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM())fontSize*=2;
     UIFont *font = [UIFont fontWithName:@"Marker Felt" size:fontSize];
     return [NSDictionary dictionaryWithObjectsAndKeys:font, NSFontAttributeName, shadow, NSShadowAttributeName, color, NSForegroundColorAttributeName, nil];
-}*/
+}
+#endif
 
 - (UIFont *)defaultFont {
     double fontSize = 36;
@@ -158,8 +159,8 @@
     input.alertViewStyle=UIAlertViewStylePlainTextInput;
     [input show];
 }
-#warning IOS6
-/*
+#ifdef __IPHONE_6_0
+
 - (NSDictionary *)digitAttributes {
     UIColor *color = [self randomColor];
     NSShadow *shadow = [[NSShadow alloc] init];
@@ -212,7 +213,9 @@
     if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM())fontSize*=2;
     UIFont *font = [UIFont fontWithName:@"Marker Felt" size:fontSize];
     return [NSDictionary dictionaryWithObjectsAndKeys:font, NSFontAttributeName, shadow, NSShadowAttributeName, color, NSForegroundColorAttributeName, nil];
-}*/
+}
+
+#endif
 
 - (void)pickVariable {
     [self.calculatorViewController performSegueWithIdentifier:@"Pick Variable" sender:self];
@@ -294,35 +297,36 @@
     }
     button.frame = buttonRect;
     
-#warning IOS6
-    //NSDictionary *attributes = [self digitAttributes];
-    
+#ifdef __IPHONE_6_0
+    NSDictionary *attributes = [self digitAttributes];
+#endif
     id target = self.calculatorViewController;
     
     if ([title isEqualToString:@"sin"]||[title isEqualToString:@"cos"]||[title isEqualToString:@"tan"]) {
         target=self;
-        //attributes=[self trigAttributes];
+        attributes=[self trigAttributes];
         toSend=@selector(trigPressed:);
     } else if ([title isEqualToString:@"ABC"]) {
         target=self;
-        //attributes=[self customInputAttributes];
+        attributes=[self customInputAttributes];
         toSend=@selector(textInputButtonPressed);
     } else if ([title isEqualToString:@"Vars"]) {
         target=self;
-        //attributes=[self customInputAttributes];
+        attributes=[self customInputAttributes];
         toSend=@selector(pickVariable);
     } else if ([title isEqualToString:@"P"]||[title isEqualToString:@"C"]) {
         toSend=@selector(operationPressed:);
     } else if ([title isEqualToString:@"+"]||[title isEqualToString:@"-"]||[title isEqualToString:@"/"]||[title isEqualToString:@"*"]||[title isEqualToString:@"^"]||[title isEqualToString:@"°"]) {
-        //attributes=[self operationAttributes];
+        attributes=[self operationAttributes];
     } else if ([title isEqualToString:@"π"]||[title isEqualToString:@"Φ"]||[title isEqualToString:@"!"]||[title isEqualToString:@"%"]||[title isEqualToString:@"²"]) {
-        //attributes = [self greekAttributes];
+        attributes = [self greekAttributes];
     }
     
     if ([button respondsToSelector:@selector(setAttributedTitle:forState:)]) {
-#warning IOS6
-        //NSAttributedString *attributedTitle = [[NSAttributedString alloc] initWithString:title attributes:attributes];
-        //[button setAttributedTitle:attributedTitle forState:UIControlStateNormal];
+#ifdef __IPHONE_6_0
+        NSAttributedString *attributedTitle = [[NSAttributedString alloc] initWithString:title attributes:attributes];
+        [button setAttributedTitle:attributedTitle forState:UIControlStateNormal];
+#endif
     } else {
         [button setTitle:title forState:UIControlStateNormal];
         [button setTitleColor:buttonColor forState:UIControlStateNormal];

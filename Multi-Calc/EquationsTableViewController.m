@@ -141,11 +141,12 @@
     return YES;
 }
 
-#warning IOS6
-/*
+#ifdef __IPHONE_6_0
+
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskAll;
-}*/
+}
+#endif
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {

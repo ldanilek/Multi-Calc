@@ -986,7 +986,7 @@
 
 - (id <MathExpressionProtocol>)multiplyBy:(id <MathExpressionProtocol>)other {
     if (self.isConstant) {
-        return [Expression expressionForValue:[[self numberValue] multiplyBy:[other numberValue]]];
+        return [Expression expressionType:OperationMultiply operand:self additionalOperands:@[other]];
     } else {
         if ([[self reciprocal] isEqualTo:other]) {
             return [NSDecimalNumber one];

@@ -35,12 +35,12 @@
     return NO;
 }
 
-#warning IOS6
-/*
+#ifdef __IPHONE_6_0
+
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskPortrait;
 }
-*/
+#endif
 - (void)blinkCursor
 {
     [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(blinkCursor) object:nil];

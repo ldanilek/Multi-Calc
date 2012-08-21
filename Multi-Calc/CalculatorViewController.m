@@ -53,8 +53,8 @@
     [self dismissModalViewControllerAnimated:YES];
 }
 
-#warning IOS6
-/*
+#ifdef __IPHONE_6_0
+
 - (NSDictionary *)unrepeatableAttributes {
     return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont systemFontOfSize:2], NSFontAttributeName, nil];
 }
@@ -64,7 +64,8 @@
     NSMutableAttributedString *plusSpace = [[NSMutableAttributedString alloc] initWithAttributedString:attributedText];
     [plusSpace appendAttributedString:[[NSAttributedString alloc] initWithString:@" " attributes:[self unrepeatableAttributes]]];
     self.expressionTextView.attributedText=plusSpace;
-}*/
+}
+#endif
 
 - (void)tryToSimplify:(NSNumber *)expressionNumber {
     int expressionIndex = [expressionNumber intValue];
@@ -169,8 +170,9 @@
 {
     NSString *operation = sender.currentTitle;
     if (!operation) {
-#warning IOS6
-        //operation=sender.currentAttributedTitle.string;
+#ifdef __IPHONE_6_0
+        operation=sender.currentAttributedTitle.string;
+#endif
     }
     [self operationName:operation];
 }
@@ -186,7 +188,7 @@
 @synthesize cursorIndex=_cursorIndex;
 
 - (void)insertCursor {
-//#if __IPHONE_OS_VERSION_MAX_ALLOWED>=60000
+#ifdef __IPHONE_6_0
     if ([self.expressionTextView respondsToSelector:@selector(setAttributedText:)]) {
         NSMutableAttributedString *newLineText = [[NSMutableAttributedString alloc] initWithAttributedString:self.attributedText];
         NSAttributedString *cursor = [[NSAttributedString alloc] initWithString:CURSOR attributes:[self.brain defaultAttributes]];
@@ -194,23 +196,22 @@
             if (self.cursorIndex) {
             
                 NSAttributedString *previousCharacter = [newLineText attributedSubstringFromRange:NSMakeRange(self.cursorIndex-1, 1)];
-#warning IOS6
-                /*
+                
                 if ([previousCharacter attribute:NSBaselineOffsetAttributeName atIndex:0 effectiveRange:nil]) {
                     cursor = [[NSAttributedString alloc] initWithString:CURSOR attributes:[self.brain exponentAttributes]];
-                }*/
+                }
             }
             [newLineText insertAttributedString:cursor atIndex:self.cursorIndex];
             self.attributedText=newLineText;
         }
     } else {
-//#endif
+#endif
         NSString *newLineText = self.expressionTextView.text;
         newLineText = [CalculatorViewController insertString:CURSOR intoString:newLineText atIndex:self.cursorIndex];
         self.expressionTextView.text=newLineText;
-//#if __IPHONE_OS_VERSION_MAX_ALLOWED>=60000
+#ifdef __IPHONE_6_0
     }
-//#endif
+#endif
     [self performSelector:@selector(removeCursor) withObject:nil afterDelay:CURSOR_BLINK_TIME];
 }
 
@@ -228,7 +229,7 @@
 }
 
 - (void)removeCursor {
-//#if __IPHONE_OS_VERSION_MAX_ALLOWED>=60000
+#ifdef __IPHONE_6_0
     if ([self.expressionTextView respondsToSelector:@selector(setAttributedText:)]) {
         NSMutableAttributedString *text = [[NSMutableAttributedString alloc] initWithAttributedString:self.attributedText];
         NSRange rangeOfCursor = [[text string] rangeOfString:CURSOR];
@@ -237,11 +238,11 @@
         }
         self.attributedText=text;
     } else {
-//#endif
+#endif
         self.expressionTextView.text=[self.expressionTextView.text deleteSubstring:CURSOR];
-//#if __IPHONE_OS_VERSION_MAX_ALLOWED>=60000
+#ifdef __IPHONE_6_0
     }
-//#endif
+#endif
     [self performSelector:@selector(insertCursor) withObject:nil afterDelay:CURSOR_BLINK_TIME];
 }
 
@@ -316,8 +317,9 @@
 {
     NSString *digit = sender.currentTitle;
     if (!digit) {
-#warning IOS6
-        //digit=sender.currentAttributedTitle.string;
+#ifdef __IPHONE_6_0
+        digit=sender.currentAttributedTitle.string;
+#endif
     }
     [self.brain digitPressed:digit];
     [self reloadExpression];
@@ -340,16 +342,30 @@
         CGRect newFrame = self.buttonScrollView.bounds;
         self.buttonViews=[NSArray array];
         for (int n=0; n<3; n++) {
+            int buttonPageIndex;
+            switch (n) {
+                case 0://one on left is extras
+                    buttonPageIndex=2;
+                    break;
+                    
+                case 1://one in middle is digits
+                    buttonPageIndex=0;
+                    break;
+                    
+                default:
+                    buttonPageIndex=1;
+                    break;
+            }
             CalculatorButtonsView *buttonView = [[CalculatorButtonsView alloc] initWithFrame:newFrame];
             buttonView.calculatorViewController=self;
             [self.buttonScrollView addSubview:buttonView];
             self.buttonViews=[self.buttonViews arrayByAddingObject:buttonView];
             newFrame.origin.x+=self.buttonScrollView.bounds.size.width;
-            [buttonView setUpButtonPage:n];
+            [buttonView setUpButtonPage:buttonPageIndex];
         }
         self.buttonScrollView.pagingEnabled=YES;
         self.buttonScrollView.contentSize = CGSizeMake(self.buttonScrollView.bounds.size.width*3, self.buttonScrollView.bounds.size.height);
-        [self scrollToButtonView:2 animated:NO];
+        [self scrollToButtonView:3 animated:NO];
     }
 }
 
@@ -359,16 +375,15 @@
 }
 
 - (void)performScroll {
-    [self scrollToButtonView:1 animated:YES];
+    [self scrollToButtonView:2 animated:YES];
 }
 
 - (void)reloadExpression {
     NSString *expression = [self.brain expressionToDisplay];
     if ([expression isKindOfClass:[NSAttributedString class]]) {
-//#if __IPHONE_OS_VERSION_MAX_ALLOWED>=60000
-//for old compiler
+#ifdef __IPHONE_6_0
         self.attributedText=(NSAttributedString *)expression;
-//#endif
+#endif
     } else {
         self.expressionTextView.text=expression;
     }
@@ -844,11 +859,12 @@ static BOOL orientationsOpposite(UIInterfaceOrientation first, UIInterfaceOrient
 - (BOOL)shouldAutorotate {
     return YES;
 }
-#warning IOS6
-/*
+#ifdef __IPHONE_6_0
+
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskAll;
-}*/
+}
+#endif
 
 - (UIInterfaceOrientation)preferredInterfaceOrientationForPresentation {
     return UIInterfaceOrientationPortrait;

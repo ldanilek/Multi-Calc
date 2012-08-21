@@ -168,10 +168,30 @@
 
 #define HIGH_PRECISION_LOGARITHM YES
 
+- (NSDecimalNumber *)eToPower {//uses taylor series
+    NSDecimalNumber *positiveExponent = self;
+    BOOL negative = NO;
+    if ([positiveExponent doubleValue]<0) {
+        positiveExponent=[[NSDecimalNumber zero] decimalNumberBySubtracting:positiveExponent];
+        negative=YES;
+    }
+    NSDecimalNumber *sum = [NSDecimalNumber one];
+    for (long long int power=1; power<=30; power++) {
+        NSDecimalNumber *powerNumber = [[NSDecimalNumber alloc] initWithLongLong:power];
+        NSDecimalNumber *toPower = [self toIntegerPower:power];
+        NSDecimalNumber *factorial = [powerNumber factorial];
+        NSDecimalNumber *term = [toPower decimalNumberByDividingBy:factorial];
+        sum = [sum decimalNumberByAdding:term];
+    }
+    if (negative) {
+        sum = [[NSDecimalNumber one] decimalNumberByDividingBy:sum];
+    }
+    return sum;
+}
+
 - (NSDecimalNumber *)naturalLog {
     //g-1+n/e^g=x
     if ([self doubleValue]||[self longLongValue]) {
-        NSDecimalNumber *e = [NSDecimalNumber e];
         NSDecimalNumber *lowerGuess = [NSDecimalNumber zero];
         while (pow(M_E, [lowerGuess doubleValue])<[self doubleValue]) {
             lowerGuess=[lowerGuess decimalNumberByAdding:[NSDecimalNumber one]];
@@ -181,7 +201,7 @@
             if (![guess isInfinity]) {
                 NSDecimalNumber *previousGuess = (NSDecimalNumber *)[guess copy];
                 guess=[previousGuess decimalNumberBySubtracting:[NSDecimalNumber one]];
-                NSDecimalNumber *eToPower = [e toPower:previousGuess];
+                NSDecimalNumber *eToPower = [previousGuess eToPower];
                 guess=[guess decimalNumberByAdding:[self decimalNumberByDividingBy:eToPower]];
             }
             
