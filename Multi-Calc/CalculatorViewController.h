@@ -7,13 +7,8 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "CalculatorBrain.h"
-#import "BasicViewController.h"
-#import "CalculatorMenu.h"
-#import "GraphView.h"
-#import "CalculatorButtonsView.h"
+@class CalculatorBrain;
 #import "VariablePickerTableViewController.h"
-#import "MultiCalcProtocol.h"
 
 #define CURSOR @"|"
 

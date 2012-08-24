@@ -29,8 +29,7 @@
 
 - (NSArray *)equationsForGraphing {
     [self compute];
-    Equation *equation = [[Equation alloc] initWithExpression:self.expression];
-    return @[equation];
+    return @[[self.expression equationColored:[UIColor blueColor]]];
 }
 
 - (void)loadInputs {
@@ -42,7 +41,7 @@
 	return YES;
 }
 
-#define PRECISION 100
+#define PRECISION 200
 
 - (void)setExpression:(id<MathExpressionProtocol>)expression {
     _expression=expression;
@@ -99,7 +98,7 @@
 - (NSString *)formula
 {
     if (!_formula){
-        _formula = @"Type in expression which equals zero like 3x+2. Enter a guess (or leave blank for guess 0) at where the root is. The guess doesn't have to be near the root, but to find different roots you need to change your guess.";
+        _formula = [NSString stringWithFormat:@"Type in expression which equals zero like 3x+2. Enter a guess (or leave blank for guess 0) at where the root is. The guess doesn't have to be near the root, but to find different roots you need to change your guess. The expression must be differentiable between the guess and the root because Newton's method is used. From what the dev can understand from the Wikipedia page animation for Newton's method, it finds the roots of tangent lines in a repeating pattern to follow the slope toward the destination root. In this calculation, the pattern is repeated %d times.", PRECISION];
     }
     return _formula;
 }

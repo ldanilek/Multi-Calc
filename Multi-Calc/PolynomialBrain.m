@@ -20,12 +20,7 @@
     if (!self.polynomial) {
         [self compute];
     }
-    
-    Equation *input = [[Equation alloc] initWithExpression:self.inputExpression];
-    input.color=[UIColor blackColor];
-    Equation *output = [[Equation alloc] initWithExpression:self.polynomial];
-    output.color=[UIColor blueColor];
-    return [NSArray arrayWithObjects:input, output, nil];
+    return @[[self.inputExpression equationColored:[UIColor blackColor]], [self.polynomial equationColored:[UIColor blueColor]]];
 }
 
 - (void)loadInputs {

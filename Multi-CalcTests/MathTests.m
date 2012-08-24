@@ -34,7 +34,7 @@
 - (void)testPower {
     NSDecimalNumber * e = [NSDecimalNumber e];
     NSDecimalNumber *eToNegative47 = [e toPower:[NSDecimalNumber decimalNumberWithMantissa:47 exponent:0 isNegative:YES]];
-    STAssertTrue([eToNegative47 isEqualTo:[NSDecimalNumber zero]], @"Not zero");
+    STAssertFalse([eToNegative47 isEqualTo:[NSDecimalNumber zero]], @"Not zero");
 }
 
 - (void)testMakingExpression {
@@ -632,6 +632,25 @@
 - (void)testSimplifySqrt {
     Expression *fiveSqrt50 = [[Expression expressionForString:@"5sqrt(50)"] simplified];
     STAssertTrue([fiveSqrt50 isEqualTo:[Expression expressionForString:@"25sqrt(2)"]], @"Simplify");
+}
+
+- (void)testConstant {
+    Expression *constantWithRespectToX = [Expression expressionForString:@"4*x+6x"];
+    BOOL notConstant = [constantWithRespectToX isConstantWithRespectTo:@"x", nil];
+    STAssertFalse(notConstant, @"Good");
+    BOOL constant = [constantWithRespectToX isConstantWithRespectTo:@"y", @"z", nil];
+    STAssertTrue(constant, @"Good");
+}
+
+- (void)testFunction2Inputs {
+    Expression *xyz = [Expression expressionForString:@"1/2*8+x+y+z"];
+    Function2Inputs function = [xyz functionWithVariables:@"x" :@"y"];
+    double value = function(2,3);
+    STAssertEquals(9.0, value, @"Same");
+    xyz = [Expression expressionForString:@"(z+2)+6"];
+    function = [xyz functionWithVariables:@"x" :@"y"];
+    value = function(2,3);
+    STAssertEquals(value, 0.0, @"with z");
 }
 
 @end

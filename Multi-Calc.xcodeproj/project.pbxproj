@@ -164,6 +164,10 @@
 		9B70364B14CFE0FE000D5F41 /* TimeConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363D14CFE0FD000D5F41 /* TimeConvert.m */; };
 		9B70364C14CFE0FE000D5F41 /* VariablesTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363F14CFE0FD000D5F41 /* VariablesTableViewController.m */; };
 		9B70364D14CFE0FE000D5F41 /* WeightConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70364114CFE0FE000D5F41 /* WeightConvert.m */; };
+		9B86C77715E5C0F700FB8B7B /* MatricesTableViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B86C77515E5C0F700FB8B7B /* MatricesTableViewController.h */; };
+		9B86C77815E5C0F700FB8B7B /* MatricesTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B86C77615E5C0F700FB8B7B /* MatricesTableViewController.m */; };
+		9B86C78215E5E50D00FB8B7B /* MatrixViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B86C78015E5E50D00FB8B7B /* MatrixViewController.h */; };
+		9B86C78315E5E50D00FB8B7B /* MatrixViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B86C78115E5E50D00FB8B7B /* MatrixViewController.m */; };
 		9B883A7415C8C1370070C846 /* PolynomialBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B883A7215C8C1370070C846 /* PolynomialBrain.h */; };
 		9B883A7515C8C1370070C846 /* PolynomialBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B883A7315C8C1370070C846 /* PolynomialBrain.m */; };
 		9B883A7915C9687B0070C846 /* VolumeBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B883A7715C9687B0070C846 /* VolumeBrain.h */; };
@@ -454,6 +458,10 @@
 		9B70363F14CFE0FD000D5F41 /* VariablesTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VariablesTableViewController.m; sourceTree = "<group>"; };
 		9B70364014CFE0FE000D5F41 /* WeightConvert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WeightConvert.h; sourceTree = "<group>"; };
 		9B70364114CFE0FE000D5F41 /* WeightConvert.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WeightConvert.m; sourceTree = "<group>"; };
+		9B86C77515E5C0F700FB8B7B /* MatricesTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MatricesTableViewController.h; sourceTree = "<group>"; };
+		9B86C77615E5C0F700FB8B7B /* MatricesTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MatricesTableViewController.m; sourceTree = "<group>"; };
+		9B86C78015E5E50D00FB8B7B /* MatrixViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MatrixViewController.h; sourceTree = "<group>"; };
+		9B86C78115E5E50D00FB8B7B /* MatrixViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MatrixViewController.m; sourceTree = "<group>"; };
 		9B883A7215C8C1370070C846 /* PolynomialBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PolynomialBrain.h; sourceTree = "<group>"; };
 		9B883A7315C8C1370070C846 /* PolynomialBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PolynomialBrain.m; sourceTree = "<group>"; };
 		9B883A7715C9687B0070C846 /* VolumeBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VolumeBrain.h; sourceTree = "<group>"; };
@@ -906,6 +914,10 @@
 				9B99DD4D1598071500AF3DBF /* CalculatorButton.m */,
 				9B7035AE14CFE05B000D5F41 /* CalculatorViewController.h */,
 				9B7035AF14CFE05B000D5F41 /* CalculatorViewController.m */,
+				9B86C77515E5C0F700FB8B7B /* MatricesTableViewController.h */,
+				9B86C77615E5C0F700FB8B7B /* MatricesTableViewController.m */,
+				9B86C78015E5E50D00FB8B7B /* MatrixViewController.h */,
+				9B86C78115E5E50D00FB8B7B /* MatrixViewController.m */,
 			);
 			name = Grapher;
 			sourceTree = "<group>";
@@ -1137,6 +1149,8 @@
 				9B883A7D15CE89BA0070C846 /* SlopeBrain.h in Headers */,
 				9B883A8115D06BB00070C846 /* CurveAreaBrain.h in Headers */,
 				9BE345CB15D35E050083B07E /* MaxMinBrain.h in Headers */,
+				9B86C77715E5C0F700FB8B7B /* MatricesTableViewController.h in Headers */,
+				9B86C78215E5E50D00FB8B7B /* MatrixViewController.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1535,6 +1549,8 @@
 				9B883A7E15CE89BA0070C846 /* SlopeBrain.m in Sources */,
 				9B883A8215D06BB00070C846 /* CurveAreaBrain.m in Sources */,
 				9BE345CC15D35E050083B07E /* MaxMinBrain.m in Sources */,
+				9B86C77815E5C0F700FB8B7B /* MatricesTableViewController.m in Sources */,
+				9B86C78315E5E50D00FB8B7B /* MatrixViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -11,6 +11,7 @@
 #import "NSString+MathematicAnalyzation.m"
 #import "Expression.h"
 #import "NumberValue.h"
+#import "Equation.h"
 
 @implementation NSNumber (ExpressionNumber)
 
@@ -256,6 +257,24 @@
     NSNumber *reciprocal = [NSNumber numberWithDouble:1/[self doubleValue]];
     reciprocal.imaginary=self.imaginary;
     return reciprocal;
+}
+
+- (double)value {
+    return [self doubleValue];
+}
+
+- (BOOL)isConstantWithRespectTo:(NSString *)variables, ... NS_REQUIRES_NIL_TERMINATION {
+    return YES;
+}
+
+- (BOOL)isConstantWithRespectToVariables:(NSString *)firstVar :(va_list)variables {
+    return YES;
+}
+
+- (Equation *)equationColored:(id)color {
+    Equation *equation = [[Equation alloc] initWithExpression:self];
+    equation.color=color;
+    return equation;
 }
 
 - (id <MathExpressionProtocol>)polynomialEstimateAtX:(double)x maxDegree:(unsigned int)degree withVariable:(NSString *)variable {

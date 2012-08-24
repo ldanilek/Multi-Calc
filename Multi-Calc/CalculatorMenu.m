@@ -159,7 +159,9 @@ static double angleForXY(double x, double y) {
             if ([viewController isKindOfClass:[UINavigationController class]]) {
                 controller = [[(UINavigationController *)viewController viewControllers] lastObject];
             }
-            [(id)controller setBrain:(id)brain];
+            if ([controller respondsToSelector:@selector(setBrain:)]) {
+                [(id)controller setBrain:(id)brain];
+            }
         }
     } else if ([segue.identifier isEqualToString:@"Scientific Calculator"]) {
         ScientificCalcController *scientific = segue.destinationViewController;

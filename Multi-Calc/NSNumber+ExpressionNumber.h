@@ -7,6 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
+@class Equation;
 
 typedef double(^RootImplicit)(double x, double guess, int precision);
 typedef double(^RootOneVariable)(double guess, int precision);
@@ -43,7 +44,8 @@ typedef enum {
 - (RootOneVariable)rootWithVariable:(NSString *)variable;//like y=x^2-5
 - (Function)slopeWithRespectTo:(NSString *)variable;
 - (Function)slopeWithConstant:(NSString *)constantVariable withRespectTo:(NSString *)variable;
-- (BOOL)isConstantWithConstant:(NSString *)constantVariable;
+- (BOOL)isConstantWithConstant:(NSString *)constantVariable;//no variables (constantVariable allowed)
+- (BOOL)isConstantWithRespectTo:(NSString *)variables, ... NS_REQUIRES_NIL_TERMINATION;//anything but specified variables
 
 - (id <MathExpressionProtocol>)multiplyBy:(id <MathExpressionProtocol>)other;
 - (id <MathExpressionProtocol>)add:(id <MathExpressionProtocol>)other;//for like terms
@@ -75,6 +77,11 @@ typedef enum {
 - (id <MathExpressionProtocol>)monomialSimplify;
 
 - (id <MathExpressionProtocol>)polynomialEstimateAtX:(double)x maxDegree:(unsigned int)degree withVariable:(NSString *)variable;
+
+- (Equation *)equationColored:(id)color;
+- (BOOL)isConstantWithRespectToVariables:(NSString *)firstVar :(va_list)variables;\
+
+@property (nonatomic, readonly) double value;
 
 @end
 

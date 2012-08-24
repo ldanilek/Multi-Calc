@@ -111,12 +111,9 @@
 
 - (NSArray *)equationsForGraphing {
     [self compute];
-    Equation *input = [[Equation alloc] initWithExpression:self.equation];
-    input.color=[UIColor blackColor];
-    Equation *derivative = [[Equation alloc] initWithExpression:self.derivative];
-    derivative.color=[UIColor yellowColor];
-    Equation *tangent = [[Equation alloc] initWithExpression:self.tangent];
-    tangent.color=[UIColor orangeColor];
+    Equation *input = [self.equation equationColored:[UIColor blackColor]];
+    Equation *derivative = [self.derivative equationColored:[UIColor yellowColor]];
+    Equation *tangent = [self.tangent equationColored:[UIColor orangeColor]];
     
     Function function = [self.equation functionWithVariable:[self.equation independentVariable]];
     double y=0;

@@ -34,7 +34,7 @@ typedef enum {
     NumberTypeMatrix
 } NumberType;
 */
-@interface NumberValue : NSObject <NumberWrapper>
+@interface NumberValue : NSObject <NumberWrapper, NSCoding>
 
 + (NumberValue *)arithmeticMeanOfNumbers:(NumberValue *)numbersToAverage, ... NS_REQUIRES_NIL_TERMINATION;
 
@@ -44,7 +44,7 @@ typedef enum {
 @property (nonatomic) double value;//setting these properties is bad because it removes precision of NSDecimalNumber
 @property (nonatomic) double imaginaryPart;
 
-@property (nonatomic, strong) NSString * error;//nil if no error, empty string if blank error
+@property (nonatomic, strong) NSString * error;//nil if no error
 
 + (NumberValue *)zero;
 + (NumberValue *)one;
@@ -160,19 +160,20 @@ typedef enum {
 
 @end
 
-@interface NumberMatrix : NSObject
+@interface NumberMatrix : NSObject <NSCoding>
 
 @property (nonatomic) int columns;
 @property (nonatomic) int rows;
-@property (nonatomic, readonly) BOOL square;
 - (NumberValue *)valueAtColumn:(int)column row:(int)row;
 - (void)setValue:(NumberValue *)value atColumn:(int)column row:(int)row;
-@property (nonatomic)double topLeft;
-@property (nonatomic)double topRight;
-@property (nonatomic)double bottomLeft;
-@property (nonatomic)double bottomRight;
+@property (nonatomic) NumberValue * topLeft;
+@property (nonatomic) NumberValue * topRight;
+@property (nonatomic) NumberValue * bottomLeft;
+@property (nonatomic) NumberValue * bottomRight;
 - (id)initWithColumns:(int)columns rows:(int)rows;
 - (NumberValue *)determinant;//not completely done
+- (void)appendRow;
+- (void)appendColumn;
 
 @end
 

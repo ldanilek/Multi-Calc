@@ -14,6 +14,27 @@
 
 @implementation NumberValue
 
+#define NUMBER_REAL @"Real number"
+#define NUMBER_IMAGINARY @"Imaginary number"
+#define NUMBER_ERROR @"Number error"
+
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [aCoder encodeObject:self.real forKey:NUMBER_REAL];
+    [aCoder encodeObject:self.imaginary forKey:NUMBER_IMAGINARY];//will not encode imaginary bool
+    [aCoder encodeObject:self.error forKey:NUMBER_ERROR];
+}
+
+- initWithCoder:(NSCoder *)aDecoder {
+    if (self=[self init]) {
+        self.real=[aDecoder decodeObjectForKey:NUMBER_REAL];
+        NSDecimalNumber *imag = [aDecoder decodeObjectForKey:NUMBER_IMAGINARY];
+        imag.imaginary=YES;
+        self.imaginary=imag;
+        self.error = [aDecoder decodeObjectForKey:NUMBER_ERROR];
+    }
+    return self;
+}
+
 - (id)forwardingTargetForSelector:(SEL)aSelector {
     NumberAngle *angle = [[NumberAngle alloc] init];
     angle.numberValue=self;
@@ -803,26 +824,43 @@
 
 @implementation NumberMatrix
 
-@synthesize values=_values;
-@synthesize columns=_columns;
-@synthesize rows=_rows;
+- (void)appendColumn {
+    self.columns++;
+    for (int row=1; row<=self.rows; row++) {
+        [self.values insertObject:[self.class defaultValue] atIndex:[self indexOfColumn:self.columns row:row]];
+    }
+}
 
-- (BOOL)square {
-    return self.rows==self.columns;
+- (void)appendRow {
+    for (int column = 1; column<=self.columns; column++) {
+        [self.values addObject:[self.class defaultValue]];
+    }
+    self.rows++;
+}
+
+- (unsigned int)squareSize {
+    if (self.rows==self.columns) {
+        return self.rows;
+    }
+    return 0;
+}
+
++ (NumberValue *)defaultValue {
+    return [NumberValue value:0];
 }
 
 - (NSMutableArray *)values {
     if (!_values) {
         _values=[NSMutableArray arrayWithCapacity:self.columns*self.rows];
         for (int n=1; n<=self.rows*self.columns; n++) {
-            [_values addObject:[NumberValue value:n]];
+            [_values addObject:[self.class defaultValue]];
         }
     }
     return _values;
 }
 
 - (int)indexOfColumn:(int)column row:(int)row {
-    return row*self.columns+column;
+    return (row-1)*self.columns+(column-1);//reads like book
 }
 
 - (NumberValue *)valueAtColumn:(int)column row:(int)row {
@@ -835,36 +873,36 @@
     [self.values replaceObjectAtIndex:index withObject:value];
 }
 
-- (double)topLeft {
-    return [self valueAtColumn:0 row:0].value;
+- (NumberValue *)topLeft {
+    return [self valueAtColumn:1 row:1];
 }
 
-- (double)topRight {
-    return [self valueAtColumn:self.columns-1 row:0].value;
+- (NumberValue *)topRight {
+    return [self valueAtColumn:self.columns row:1];
 }
 
-- (double)bottomLeft {
-    return [self valueAtColumn:0 row:self.rows-1].value;
+- (NumberValue *)bottomLeft {
+    return [self valueAtColumn:1 row:self.rows];
 }
 
-- (double)bottomRight {
-    return [self valueAtColumn:self.columns-1 row:self.rows-1].value;
+- (NumberValue *)bottomRight {
+    return [self valueAtColumn:self.columns row:self.rows];
 }
 
-- (void)setTopLeft:(double)topLeft {
-    [self setValue:[NumberValue value:topLeft] atColumn:0 row:0];
+- (void)setTopLeft:(NumberValue *)topLeft {
+    [self setValue:topLeft atColumn:1 row:1];
 }
 
-- (void)setTopRight:(double)topRight {
-    [self setValue:[NumberValue value:topRight] atColumn:self.columns-1 row:0];
+- (void)setTopRight:(NumberValue *)topRight {
+    [self setValue:topRight atColumn:self.columns row:1];
 }
 
-- (void)setBottomLeft:(double)bottomLeft {
-    [self setValue:[NumberValue value:bottomLeft] atColumn:0 row:self.rows-1];
+- (void)setBottomLeft:(NumberValue *)bottomLeft {
+    [self setValue:bottomLeft atColumn:1 row:self.rows];
 }
 
-- (void)setBottomRight:(double)bottomRight {
-    [self setValue:[NumberValue value:bottomRight] atColumn:self.columns-1 row:self.rows-1];
+- (void)setBottomRight:(NumberValue *)bottomRight {
+    [self setValue:bottomRight atColumn:self.columns row:self.rows];
 }
 
 - (id)initWithColumns:(int)columns rows:(int)rows {
@@ -876,15 +914,36 @@
 }
 
 - (NumberValue *)determinant {
-    double (^determinant)(NumberMatrix *) = ^(NumberMatrix *matrix) {
-        return (matrix.topLeft*matrix.bottomRight-matrix.topRight*matrix.bottomLeft);
-    };
-    if (self.rows==2&&self.columns==2) {
-        return [NumberValue value:determinant(self)];
-    } else {
-        NSLog(@"Matrix determinant not done yet");
-        abort();
+    NumberValue *determinant;
+    
+    if ([self squareSize]==2) {
+        determinant=[[self.topLeft add:self.bottomRight] subtract:[self.topRight multiplyBy:self.bottomLeft]];
+    } else if ([self squareSize]>2) {
+        
     }
+    
+    return determinant;
+}
+
+#pragma mark - Archiving
+
+#define MATRIX_VALUES @"Matrix Values"
+#define ROWS @"Rows"
+#define COLUMNS @"Columns"
+
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [aCoder encodeObject:self.values forKey:MATRIX_VALUES];
+    [aCoder encodeInt:self.rows forKey:ROWS];
+    [aCoder encodeInt:self.columns forKey:COLUMNS];
+}
+
+- initWithCoder:(NSCoder *)aDecoder {
+    int columns = [aDecoder decodeIntForKey:COLUMNS];
+    int rows = [aDecoder decodeIntForKey:ROWS];
+    if (self=[self initWithColumns:columns rows:rows]) {
+        self.values=[aDecoder decodeObjectForKey:MATRIX_VALUES];
+    }
+    return self;
 }
 
 @end

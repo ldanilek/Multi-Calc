@@ -6,12 +6,15 @@
 //  Copyright 2011 __MyCompanyName__. All rights reserved.
 //
 
-#import <AudioToolbox/AudioToolbox.h>
 #import "CalculatorViewController.h"
 #import "NSString+ConvenienceString.h"
 #import "NSArray+Convenience.h"
 #import "UIViewController+Convenience.h"
 #import "NSArray+Convenience.h"
+#import "MultiCalcProtocol.h"
+
+#import "CalculatorBrain.h"
+#import "CalculatorButtonsView.h"
 
 @interface CalculatorViewController() <UIActionSheetDelegate>
 @property (weak, nonatomic) IBOutlet UIPageControl *pageControl;

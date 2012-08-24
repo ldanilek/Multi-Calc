@@ -304,22 +304,32 @@
     
     if ([title isEqualToString:@"sin"]||[title isEqualToString:@"cos"]||[title isEqualToString:@"tan"]) {
         target=self;
+#ifdef __IPHONE_6_0
         attributes=[self trigAttributes];
+#endif
         toSend=@selector(trigPressed:);
     } else if ([title isEqualToString:@"ABC"]) {
         target=self;
+#ifdef __IPHONE_6_0
         attributes=[self customInputAttributes];
+#endif
         toSend=@selector(textInputButtonPressed);
     } else if ([title isEqualToString:@"Vars"]) {
         target=self;
+#ifdef __IPHONE_6_0
         attributes=[self customInputAttributes];
+#endif
         toSend=@selector(pickVariable);
     } else if ([title isEqualToString:@"P"]||[title isEqualToString:@"C"]) {
         toSend=@selector(operationPressed:);
     } else if ([title isEqualToString:@"+"]||[title isEqualToString:@"-"]||[title isEqualToString:@"/"]||[title isEqualToString:@"*"]||[title isEqualToString:@"^"]||[title isEqualToString:@"°"]) {
+#ifdef __IPHONE_6_0
         attributes=[self operationAttributes];
+#endif
     } else if ([title isEqualToString:@"π"]||[title isEqualToString:@"Φ"]||[title isEqualToString:@"!"]||[title isEqualToString:@"%"]||[title isEqualToString:@"²"]) {
+#ifdef __IPHONE_6_0
         attributes = [self greekAttributes];
+#endif
     }
     
     if ([button respondsToSelector:@selector(setAttributedTitle:forState:)]) {

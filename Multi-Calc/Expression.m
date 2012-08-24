@@ -13,6 +13,7 @@
 #import "NSDecimalNumber+AdvancedMath.h"
 #import "NSString+MathematicAnalyzation.h"
 #import "NSObject+Convenience.h"
+#import "Equation.h"
 
 #import "PermutComboBrain.h"
 
@@ -23,6 +24,49 @@
 @end
 
 @implementation Expression
+
+- (BOOL)isConstantWithRespectToVariables:(NSString *)firstVar :(va_list)variables {
+    
+    if (self.operation==OperationVariable) {
+        
+        BOOL amVariableInInput = NO;
+        for (NSString *variable = firstVar; variable!=nil; variable=va_arg(variables, NSString *)) {//for every input
+            //notice it!
+            BOOL isVariable = [self.variable isEqualToString:variable];//if variable (self) is in input, not constant
+            if (isVariable) {
+                amVariableInInput=YES;
+            }
+        }
+        return !amVariableInInput;
+    }
+    
+    BOOL isConstantSoFar = YES;
+    for (id <MathExpressionProtocol> operand in self.additionalOperands) {
+        isConstantSoFar=isConstantSoFar&&[operand isConstantWithRespectToVariables:firstVar :variables];
+    }
+    if (self.operand) {
+        isConstantSoFar = isConstantSoFar&&[self.operand isConstantWithRespectToVariables:firstVar :variables];
+    }
+    
+    return isConstantSoFar;
+}
+
+- (BOOL)isConstantWithRespectTo:(NSString *)firstVariable, ... NS_REQUIRES_NIL_TERMINATION {
+    va_list variables;
+    va_start(variables, firstVariable);
+    
+    BOOL constant = [self isConstantWithRespectToVariables:firstVariable :variables];
+    
+    va_end(variables);
+    
+    return constant;
+}
+
+- (Equation *)equationColored:(id)color {
+    Equation *equation = [[Equation alloc] initWithExpression:self];
+    equation.color=color;
+    return equation;
+}
 
 - (id <MathExpressionProtocol>)polynomialEstimateAtX:(double)x maxDegree:(unsigned int)degree withVariable:(NSString *)variableString {
     Expression *polynomial;
@@ -291,28 +335,45 @@
 
 @synthesize storedRoot=_storedRoot;
 
+- (double)value {
+    NumberValue *number = [self numberValue];
+    if ([number.error isEqualToString:ERROR_INCONSTANT]) {
+        return 0;
+    }
+    return number.value;
+}
+
 - (Function2Inputs)functionWithVariables:(NSString *)var1 :(NSString *)var2 {
     //takes x, y
-    if ([self isConstant]) {
-        NumberValue *myNumberValue = [self numberValue];
-        double real= myNumberValue.value;
+    BOOL constant = [self isConstantWithRespectTo:var1, var2, nil];
+    if (!var1) {
+        constant = [self isConstantWithRespectTo:var2, nil];
+    }
+    if (constant) {
+        double real = self.value;
         return ^(double x, double y) {
             return real;
         };
     } else {
         Operation myOperation = self.operation;
         id <MathExpressionProtocol> firstOperand = self.operand;
+        //BOOL firstOperandIsConstant = [firstOperand isConstantWithRespectTo:var1, var2, nil];
+        //double firstOperandValue = firstOperand.value;
         Function2Inputs myFunction = [firstOperand functionWithVariables:(NSString *)var1 :(NSString *)var2];
         if (myOperation==OperationAdd) {
             for (id <MathExpressionProtocol> operand in self.additionalOperands) {
+
                 Function2Inputs operandsFunction = [operand functionWithVariables:(NSString *)var1 :(NSString *)var2];
+                
                 Function2Inputs previousFunction = [myFunction copy];
-                myFunction= ^(double x, double y) {
+                
+                myFunction = ^(double x, double y) {
                     double first = previousFunction(x,y);
+                    if (first==NIL_VALUE){ return NIL_VALUE;}
+                    
                     double second = operandsFunction(x,y);
-                    if (first==NIL_VALUE||second==NIL_VALUE) {
-                        return NIL_VALUE;
-                    }
+                    if (second==NIL_VALUE){ return NIL_VALUE;}
+                    
                     return first+second;
                 };
             }

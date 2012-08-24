@@ -23,7 +23,7 @@
 - (NSString *)formula
 {
     if (!formula){
-        formula = @"Multiple = Factor*Factor";
+        formula = @"Multiple = Factor*Factor. Can only factor integers (for now).";
     }
     return formula;
 }

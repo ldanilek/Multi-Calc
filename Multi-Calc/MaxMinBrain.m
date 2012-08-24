@@ -146,8 +146,7 @@
 
 - (NSArray *)equationsForGraphing {
 	[self compute];
-    Equation *expression = [[Equation alloc] initWithExpression:self.expression];
-    expression.color=[UIColor blackColor];
+    Equation *expression = [self.expression equationColored:[UIColor blackColor]];
     NumberCoordinate *onAxis = [[NumberCoordinate alloc] initWithX:self.minMaxValue y:0];
     NumberCoordinate *onFunction = [[NumberCoordinate alloc] initWithX:self.minMaxValue y:self.y];
     
@@ -156,10 +155,8 @@
     
     Expression *firstDeriv = [self.expression derivativeWithRespectTo:self.variable];
     Expression *secondDeriv = [self.expression secondDerivativeWithRespectTo:self.variable];
-    Equation *first = [[Equation alloc] initWithExpression:firstDeriv];
-    first.color=[UIColor greenColor];
-    Equation *second = [[Equation alloc] initWithExpression:secondDeriv];
-    second.color=[UIColor yellowColor];
+    Equation *first = [firstDeriv equationColored:[UIColor greenColor]];
+    Equation *second = [secondDeriv equationColored:[UIColor yellowColor]];
     
     return @[expression, minMaxLine, first, second];
 }

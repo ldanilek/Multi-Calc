@@ -46,10 +46,10 @@
     
     NumberMatrix *(^matrixFromPoints)(NumberCoordinate *, NumberCoordinate *) = ^(NumberCoordinate * first, NumberCoordinate * second) {
         NumberMatrix * matrix = [[NumberMatrix alloc] initWithColumns:2 rows:2];
-        matrix.topLeft=first.x.value;
-        matrix.topRight=first.y.value;
-        matrix.bottomLeft=second.x.value;
-        matrix.bottomRight=second.y.value;
+        matrix.topLeft=first.x;
+        matrix.topRight=first.y;
+        matrix.bottomLeft=second.x;
+        matrix.bottomRight=second.y;
         return matrix;
     };
     

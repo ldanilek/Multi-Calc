@@ -7,8 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "MultiCalcProtocol.h"
-#import "CalculatorBrain.h"
+@class CalculatorBrain;
 
 @interface TableViewController : UIViewController
 

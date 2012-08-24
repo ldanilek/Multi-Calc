@@ -106,6 +106,9 @@
 }
 
 - (NSDecimalNumber *)toPower:(NSDecimalNumber *)power {
+    if ([self isEqualTo:[NSDecimalNumber e]]) {
+        return [power eToPower];
+    }
     BOOL(^veryCloseToInt)(NSDecimalNumber *) = ^(NSDecimalNumber *number) {
         double difference = [number doubleValue]-[number intValue];
         BOOL close = difference<.005 && difference>-.005;

@@ -7,15 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "NSString+MathematicAnalyzation.h"
-#import "NSString+FuntionAnalyzation.h"
 #import "Equation.h"
-#import "MultiCalcProtocol.h"
-
-#define COMPUTEFUNCTIONTOTALPROGRESS @"Compute Function total Progress"
-#define COMPUTEFUNCTIONSTARTPROCESS @"Compute Function start process"
-#define FUNCTIONTOTALKEY @"key for function total"
-#define NEXTFUNCTIONPROCESSKEY @"key for next process in function"
 
 typedef struct {
     double x;
@@ -74,11 +66,25 @@ typedef struct {
 - (void)moveCursorLeft;
 - (void)moveCursorRight;
 
+#ifdef __IPHONE_6_0
 - (NSDictionary *)exponentAttributes;
 - (NSDictionary *)defaultAttributes;
+#endif
 
 - (NumberValue *)lastOperand;
 
 - (void)pushOperand:(NumberValue *)operand;
+
+#pragma mark - Matrices
+- (unsigned int)matrixCount;
+- (void)newMatrix;
+- (NSString *)matrixDimensionDisplayAtIndex:(unsigned int)matrixIndex;
+- (void)removeMatrixAtIndex:(unsigned int)matrixIndex;
+- (void)moveMatrixAtIndex:(unsigned int)fromIndex toIndex:(unsigned int)toIndex;
+- (unsigned int)rowCountForMatrix:(unsigned int)matrixIndex;
+- (unsigned int)columnCountForMatrix:(unsigned int)matrixIndex;
+- (void)setInput:(NSString *)input forRow:(unsigned int)row column:(unsigned int)column inMatrix:(unsigned int)matrixIndex;
+- (NSString *)outputForRow:(unsigned int)row column:(unsigned int)column inMatrix:(unsigned int)matrixIndex;
+- (NSString *)determinantForMatrix:(unsigned int)matrixIndex;//nil if none
 
 @end

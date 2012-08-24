@@ -127,11 +127,8 @@
     [self compute];
     NSMutableArray *equations = [NSMutableArray arrayWithCapacity:DENSITY+5];
     
-    Equation *curve = [[Equation alloc] initWithExpression:self.curve];
-    curve.color=[UIColor blackColor];
-    [equations addObject:curve];
-    Equation *antiderivative = [[Equation alloc] initWithExpression:self.antidifferentiated];
-    antiderivative.color=[UIColor yellowColor];
+    [equations addObject:[self.curve equationColored:[UIColor blackColor]]];
+    Equation *antiderivative = [self.antidifferentiated equationColored:[UIColor yellowColor]];
     if (antiderivative) [equations addObject:antiderivative];
     
     Function function = [self.curve functionWithVariable:[self.curve independentVariable]];

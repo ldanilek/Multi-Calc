@@ -10,6 +10,12 @@
 #import "NSArray+Convenience.h"
 #import "Equation.h"
 #import "Variables.h"
+#import "CalculatorBrain.h"
+#import "MultiCalcProtocol.h"
+#import "NumberValue.h"
+#import "Setting.h"
+#import "NSString+ConvenienceString.h"
+#import "NSString+MathematicAnalyzation.h"
 
 @interface TableViewController () <UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate, UIAlertViewDelegate>
 

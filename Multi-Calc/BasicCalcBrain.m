@@ -8,6 +8,8 @@
 
 #import "BasicCalcBrain.h"
 #import "NSDecimalNumber+AdvancedMath.h"
+#import "NSString+MathematicAnalyzation.h"
+#import "NSString+FuntionAnalyzation.h"
 
 #import "CalculatorBrain.h"
 
