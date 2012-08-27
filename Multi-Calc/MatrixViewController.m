@@ -7,47 +7,105 @@
 //
 
 #import "MatrixViewController.h"
-#import "CalculatorBrain.h"
+#import "MatrixBrain.h"
 #import "NSArray+Convenience.h"
+#import "MatricesTableViewController.h"
 
-@interface MatrixViewController ()
+@interface MatrixViewController () <UIAlertViewDelegate>
+
+@property (strong, nonatomic) NSArray *possibleOperatorMatricesNames;
+@property (strong, nonatomic) UIPopoverController *popover;
 
 @end
 
 @implementation MatrixViewController
 
-- (void)changeScrollViewSizeWithBottomRightFrame:(CGRect)lastFrame {
-    [self.scrollView setContentSize:CGSizeMake(lastFrame.origin.x+lastFrame.size.width+3, lastFrame.origin.y+lastFrame.size.height+3)];
-    [self.scrollView flashScrollIndicators];
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
+    if (buttonIndex!=alertView.cancelButtonIndex) {
+        NSString *input = [alertView textFieldAtIndex:0].text;
+        [self.brain multiplyMatrix:self.matrixIndex byScalarInput:input];
+        [self.navigationController popViewControllerAnimated:YES];
+    }
+}
+
+- (BOOL)alertViewShouldEnableFirstOtherButton:(UIAlertView *)alertView {
+    NSString *input = [alertView textFieldAtIndex:0].text;
+    return input.length;
+}
+
+- (void)cancel {
+    if (self.popover) {
+        [self.popover dismissPopoverAnimated:YES];
+    } else {
+        [self dismissViewControllerAnimated:YES completion:^{
+            
+        }];
+    }
+}
+
+- (unsigned int)matrixCount {
+    return self.possibleOperatorMatricesNames.count;
+}
+
+- (NSString *)nameOfMatrixAtIndex:(unsigned int)index {
+    return [self.possibleOperatorMatricesNames objectAtIndex:index];
+}
+
+- (void)matrixPicker:(UIViewController <MatrixPicker> *)picker pickedMatrixAtIndex:(unsigned int)index {
+    [self cancel];
+    [self.brain multiplyMatrix:(unsigned int)self.matrixIndex byMatrix:(unsigned int)index];
+    [self.navigationController popViewControllerAnimated:YES];
+}
+
+- (IBAction)multiply:(UIView *)sender {
+    self.possibleOperatorMatricesNames=[self.brain matrixNamesForMultiplyingBy:self.matrixIndex];
+    
+    MatricesTableViewController <MatrixPicker> *picker = (MatricesTableViewController <MatrixPicker> *)[[MatricesTableViewController alloc] init];
+    picker.dataSource=self;
+    picker.title=@"Multiply by";
+    if (UIUserInterfaceIdiomPad==[[UIDevice currentDevice] userInterfaceIdiom]) {
+        picker.contentSizeForViewInPopover=CGSizeMake(400, 500);
+        UIPopoverController *popover = [[UIPopoverController alloc] initWithContentViewController:picker];
+        [popover presentPopoverFromRect:sender.frame inView:self.view permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
+        self.popover=popover;
+    } else {
+        UINavigationController *navigation = [[UINavigationController alloc] initWithRootViewController:picker];
+        [self presentViewController:navigation animated:YES completion:^{
+            picker.navigationItem.rightBarButtonItem=nil;
+            picker.navigationItem.leftBarButtonItem=[[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel target:self action:@selector(dismissModalViewControllerAnimated:)];
+        }];
+    }
+}
+
+- (IBAction)scalarMultiply:(id)sender {
+    UIAlertView *scalarQuestion = [[UIAlertView alloc] initWithTitle:@"Input Scalar:" message:nil delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Enter", nil];
+    scalarQuestion.alertViewStyle=UIAlertViewStylePlainTextInput;
+    [scalarQuestion show];
 }
 
 - (void)appendColumn {
     self.columns++;
     
-    CGRect lastFrame;
     for (int rowIndex=0; rowIndex<=self.rows; rowIndex++) {
         NSMutableArray *row = [self.textFieldRows objectAtIndex:rowIndex];
         UITextField *field = [self textFieldForRow:rowIndex+1 column:self.columns+1 extra:YES];
         [row addObject:field];
-        lastFrame=field.frame;
         [self.scrollView addSubview:field];
     }
-    [self changeScrollViewSizeWithBottomRightFrame:lastFrame];
+    [self setScrollViewSize];
     [self resetBorders];
 }
 
 - (void)appendRow {
     NSMutableArray *newRow = [NSMutableArray array];
     self.rows++;
-    CGRect lastFrame;
     for (int column=1; column<=self.columns+1; column++) {
         UITextField *field = [self textFieldForRow:self.rows+1 column:column extra:YES];
         [newRow addObject:field];
-        lastFrame=field.frame;
         [self.scrollView addSubview:field];
     }
     [self.textFieldRows addObject:newRow];
-    [self changeScrollViewSizeWithBottomRightFrame:lastFrame];
+    [self setScrollViewSize];
     [self resetBorders];
 }
 
@@ -103,9 +161,15 @@
     field.backgroundColor=[UIColor whiteColor];
     field.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
     field.returnKeyType=UIReturnKeyDone;
+#ifdef __IPHONE_6_0
+    field.textAlignment=NSTextAlignmentCenter;
+#else
+    field.textAlignment=UITextAlignmentCenter;
+#endif
     
     field.clearButtonMode=UITextFieldViewModeWhileEditing;
     
+    field.placeholder=[NSString stringWithFormat:@"%d, %d", (int)row, (int)column];
     field.text = [self.brain outputForRow:row column:column inMatrix:self.matrixIndex];
     
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(textChanged:) name:UITextFieldTextDidChangeNotification object:field];
@@ -128,7 +192,9 @@
             for (int columnIndex=1; columnIndex<=[self.brain columnCountForMatrix:self.matrixIndex]+1; columnIndex++) {
                 BOOL lastColumn = columnIndex==([self.brain columnCountForMatrix:self.matrixIndex]+1);
                 
-                UITextField *field = [self textFieldForRow:rowIndex column:columnIndex extra:lastRow||lastColumn];
+                BOOL extra = lastColumn||lastRow;
+                
+                UITextField *field = [self textFieldForRow:rowIndex column:columnIndex extra:extra];
                 [row addObject:field];
             }
             
@@ -194,29 +260,131 @@
 }
 
 - (void)updateMatrixInfo {
-    NSString *determinant = [self.brain determinantForMatrix:self.matrixIndex];
-    if (!determinant) {
-        self.determinantLabel.text=@"No Determinant";
-    } else {
-        self.determinantLabel.text=[@"Determinant: " stringByAppendingString:determinant];
+    self.determinantLabel.text=@"Determinant: ...";
+    [[[NSOperationQueue alloc] init] addOperation:[NSBlockOperation blockOperationWithBlock:^{
+        NSString *determinant = [self.brain determinantForMatrix:self.matrixIndex];
+        [[NSOperationQueue mainQueue] addOperation:[NSBlockOperation blockOperationWithBlock:^{
+            if (!determinant) {
+                self.determinantLabel.text=@"No Determinant";
+            } else {
+                self.determinantLabel.text=[@"Determinant: " stringByAppendingString:determinant];
+            }
+        }]];
+        
+    }]];
+    
+}
+
+- (IBAction)deleteRowOrColumn:(UIButton *)sender {
+    if ([self.columnDeleteButtons containsObject:sender]) {
+        if (self.columnDeleteButtons.count>1) {
+            int index = [self.columnDeleteButtons indexOfObject:sender];
+            [self.brain removeMatrix:self.matrixIndex column:index+1];
+        }
+        
+    } else if ([self.rowDeleteButtons containsObject:sender]) {
+        if (self.rowDeleteButtons.count>1) {
+            int index = [self.rowDeleteButtons indexOfObject:sender];
+            [self.brain removeMatrix:self.matrixIndex row:index+1];
+        }
+        
     }
+    [self reloadAllMatrixValue];
+}
+
+- (void)reloadAllMatrixValue {
+    [self.scrollView.subviews makeObjectsPerformSelector:@selector(removeFromSuperview)];
+    self.textFieldRows=nil;
+    self.rowDeleteButtons=nil;
+    self.columnDeleteButtons=nil;
+    
+    self.rows=[self.brain rowCountForMatrix:self.matrixIndex];
+    self.columns=[self.brain columnCountForMatrix:self.matrixIndex];
+    
+    self.title=[self.brain nameOfMatrix:self.matrixIndex];
+    
+    for (NSMutableArray *row in self.textFieldRows) {
+        for (UITextField *field in row) {
+            [self.scrollView addSubview:field];
+        }
+    }
+    
+    [self resetBorders];
+    [self updateMatrixInfo];
+    
+    [self setScrollViewSize];
+}
+
+- (UIButton *)deleteButtonWithCenter:(CGPoint)center {
+    UIButton *button = [UIButton buttonWithType:UIButtonTypeCustom];
+    [button setImage:[UIImage imageNamed:@"DeleteButton.png"] forState:UIControlStateNormal];
+    button.bounds=CGRectMake(0, 0, 30, 30);
+    button.center=center;
+    button.opaque=YES;
+    [button addTarget:self action:@selector(deleteRowOrColumn:) forControlEvents:UIControlEventTouchUpInside];
+    return button;
+}
+
+- (NSArray *)columnDeleteButtons {
+    if (!_columnDeleteButtons) {
+        if (self.columns>1) {
+            
+            NSMutableArray *mutableButtons = [NSMutableArray array];
+            
+            for (int column=1; column<=self.columns; column++) {
+                UITextField *field = [self textFieldForRow:self.rows column:column extra:NO];
+                CGPoint center = field.center;
+                center.y+=70;
+                
+                [mutableButtons addObject:[self deleteButtonWithCenter:center]];
+            }
+            
+            _columnDeleteButtons = [mutableButtons copy];
+        }
+        
+    }
+    return _columnDeleteButtons;
+}
+
+- (NSArray *)rowDeleteButtons {
+    if (!_rowDeleteButtons) {
+        if (self.rows>1) {
+            
+            NSMutableArray *mutableButtons = [NSMutableArray array];
+            
+            for (int row=1; row<=self.rows; row++) {
+                UITextField *field = [self textFieldForRow:row column:self.columns extra:NO];
+                CGPoint center = field.center;
+                center.x+=160;
+                
+                [mutableButtons addObject:[self deleteButtonWithCenter:center]];
+            }
+            
+            _rowDeleteButtons = [mutableButtons copy];
+        }
+        
+    }
+    return _rowDeleteButtons;
+}
+
+- (void)setScrollViewSize {
+    CGRect rightFrame = [[self.rowDeleteButtons lastObject] frame];
+    double right = rightFrame.origin.x+rightFrame.size.width;
+    
+    CGRect bottomFrame = [[self.columnDeleteButtons lastObject] frame];
+    double bottom = bottomFrame.origin.y+bottomFrame.size.height;
+    
+    self.scrollView.contentSize=CGSizeMake(right, bottom);
+}
+
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+    [self.scrollView flashScrollIndicators];
 }
 
 - (void)viewDidLoad
 {
-    self.title=@"Matrix";
-    
-    CGRect lastFrame;
-    for (NSMutableArray *row in self.textFieldRows) {
-        for (UITextField *field in row) {
-            [self.scrollView addSubview:field];
-            lastFrame=field.frame;
-        }
-    }
-    [self resetBorders];
-    [self updateMatrixInfo];
-    
-    [self changeScrollViewSizeWithBottomRightFrame:lastFrame];
+    [self reloadAllMatrixValue];
     
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
@@ -244,12 +412,23 @@
 
 - (void)resetBorders {
     [[self.scrollView.subviews filter:^BOOL(UIView *view) {
-        return (([view isMemberOfClass:[UIView class]]));//just a view
+        return (([view isMemberOfClass:[UIView class]])||[view isMemberOfClass:[UIButton class]]);//just a view
     }] makeObjectsPerformSelector:@selector(removeFromSuperview)];
+    self.columnDeleteButtons=nil;
+    self.rowDeleteButtons=nil;
     [self.scrollView addSubview:self.topLeftBorder];
     [self.scrollView addSubview:self.topRightBorder];
     [self.scrollView addSubview:self.bottomLeftBorder];
     [self.scrollView addSubview:self.bottomRightBorder];
+    
+    for (UIView *deleteColumn in self.columnDeleteButtons) {
+        [self.scrollView addSubview:deleteColumn];
+    }
+    for (UIView *deleteRows in self.rowDeleteButtons) {
+        [self.scrollView addSubview:deleteRows];
+    }
+    
+    [self setScrollViewSize];
     
     [self.scrollView addSubview:self.leftBorder];
     [self.scrollView addSubview:self.rightBorder];
@@ -269,6 +448,13 @@
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
     [textField resignFirstResponder];
+    return YES;
+}
+
+- (BOOL)textFieldShouldBeginEditing:(UITextField *)textField {
+    if ([textField.text isEqualToString:@"0"]) {
+        textField.text=[NSString string];
+    }
     return YES;
 }
 

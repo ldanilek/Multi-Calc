@@ -25,7 +25,7 @@
             }
         } else {//theoretical
             NSArray *preAlg = [NSArray arrayWithObjects:@"Common Factors", @"Logarithmic Base Change", nil];
-            NSArray *alg = [NSArray arrayWithObjects:@"Quadratic Formula", @"System of Two Equations", @"Rational Roots", @"Monomial Roots", @"Conics", @"System of Three Equations", @"Function from Roots", @"Sequences", nil];
+            NSArray *alg = [NSArray arrayWithObjects:@"Matrices", @"Quadratic Formula", @"System of Two Equations", @"Rational Roots", @"Monomial Roots", @"Conics", @"System of Three Equations", @"Function from Roots", @"Sequences", nil];
             NSArray *geo = [NSArray arrayWithObjects:@"Polygon Area", @"Plane", @"Vectors", nil];
             NSArray *trig = [NSArray arrayWithObjects:@"Solve Triangle", @"Pythagorean Theorem", nil];
             NSArray *stat = [NSArray arrayWithObjects:PROGRAM_NAME_DATA_SET, nil];
@@ -162,7 +162,12 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    [self performSegueWithIdentifier:@"Program" sender:indexPath];
+    NSString *title = [tableView cellForRowAtIndexPath:indexPath].textLabel.text;
+    if ([title isEqualToString:@"Matrices"]) {
+        [self performSegueWithIdentifier:@"Matrices" sender:indexPath];
+    } else {
+        [self performSegueWithIdentifier:@"Program" sender:indexPath];
+    }
 }
 
 @end

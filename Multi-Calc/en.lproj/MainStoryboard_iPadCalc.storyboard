@@ -1773,6 +1773,7 @@
                     <connections>
                         <segue destination="9jf-l2-mMf" kind="modal" identifier="Settings" id="wI2-C4-nBJ"/>
                         <segue destination="15u-2g-d6v" kind="push" identifier="Program" id="lAo-4d-e3m"/>
+                        <segue destination="5Q8-I4-BfZ" kind="push" identifier="Matrices" id="oh5-MU-Bkb"/>
                     </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="n6s-cA-Dui" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -2640,6 +2641,102 @@
             </objects>
             <point key="canvasLocation" x="4819" y="-4734"/>
         </scene>
+        <!--Matrices Table View Controller - Matrices-->
+        <scene sceneID="ZdU-X5-KDg">
+            <objects>
+                <tableViewController id="5Q8-I4-BfZ" customClass="MatricesTableViewController" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="GlM-Vg-yJ1">
+                        <rect key="frame" x="0.0" y="64" width="768" height="960"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <prototypes>
+                            <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" id="FYf-7b-LU2">
+                                <rect key="frame" x="0.0" y="22" width="768" height="44"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                                    <rect key="frame" x="0.0" y="0.0" width="768" height="43"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                </view>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="5Q8-I4-BfZ" id="FNc-41-dZB"/>
+                            <outlet property="delegate" destination="5Q8-I4-BfZ" id="1rm-e5-rz7"/>
+                        </connections>
+                    </tableView>
+                    <tabBarItem key="tabBarItem" title="Matrices" id="5y5-af-Bo5"/>
+                    <navigationItem key="navigationItem" title="Matrices" id="nZa-gB-7mK"/>
+                    <connections>
+                        <segue destination="ZBi-Ij-ace" kind="push" identifier="Matrix" id="EBO-Zl-y1n"/>
+                    </connections>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="mGy-GX-1T9" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="8418" y="-1012"/>
+        </scene>
+        <!--Matrix View Controller-->
+        <scene sceneID="IYs-cA-7DU">
+            <objects>
+                <viewController id="ZBi-Ij-ace" customClass="MatrixViewController" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Crp-3F-bQ7">
+                        <rect key="frame" x="0.0" y="64" width="768" height="960"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="Ula-4h-w5a">
+                                <rect key="frame" x="0.0" y="0.0" width="768" height="690"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                            </scrollView>
+                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Label" textAlignment="center" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="W53-cB-75G">
+                                <rect key="frame" x="20" y="698" width="211" height="35"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <nil key="highlightedColor"/>
+                                <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" hasAttributedTitle="NO" lineBreakMode="middleTruncation" id="bP6-yM-oX3">
+                                <rect key="frame" x="20" y="737" width="211" height="44"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                <state key="normal" title="Multiply by other Matrix">
+                                    <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="multiply:" destination="ZBi-Ij-ace" eventType="touchUpInside" id="LwP-7i-Mav"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" hasAttributedTitle="NO" lineBreakMode="middleTruncation" id="35c-DP-sha">
+                                <rect key="frame" x="20" y="789" width="211" height="44"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                <state key="normal" title="Multiply by Scalar">
+                                    <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="scalarMultiply:" destination="ZBi-Ij-ace" eventType="touchUpInside" id="yVa-fz-cHi"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="e5F-zT-e5V"/>
+                    <connections>
+                        <outlet property="determinantLabel" destination="W53-cB-75G" id="NIW-TR-Nqy"/>
+                        <outlet property="scrollView" destination="Ula-4h-w5a" id="WZc-HO-2mn"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="G5G-By-kYz" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="9530" y="-1012"/>
+        </scene>
         <!--Navigation Controller - Equations-->
         <scene sceneID="7aW-X4-sn9">
             <objects>
@@ -3026,9 +3123,9 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
+        <segue reference="wI2-C4-nBJ"/>
         <segue reference="QcB-I6-GeV"/>
-        <segue reference="xLw-oM-Edn"/>
-        <segue reference="LUZ-cB-YNS"/>
         <segue reference="Xmv-Of-BRt"/>
+        <segue reference="xLw-oM-Edn"/>
     </inferredMetricsTieBreakers>
 </document>

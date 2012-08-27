@@ -7,10 +7,10 @@
 //
 
 #import <UIKit/UIKit.h>
-@class CalculatorBrain;
+@class MatrixBrain;
 
 @interface MatricesTableViewController : UITableViewController
 
-@property (nonatomic) CalculatorBrain *brain;
+@property (nonatomic, strong) MatrixBrain *brain;
 
 @end

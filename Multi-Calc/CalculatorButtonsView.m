@@ -209,7 +209,7 @@
     shadow.shadowOffset=CGSizeZero;
     
     
-    double fontSize = 26;
+    double fontSize = 24;
     if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM())fontSize*=2;
     UIFont *font = [UIFont fontWithName:@"Marker Felt" size:fontSize];
     return [NSDictionary dictionaryWithObjectsAndKeys:font, NSFontAttributeName, shadow, NSShadowAttributeName, color, NSForegroundColorAttributeName, nil];

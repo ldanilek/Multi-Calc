@@ -1092,7 +1092,7 @@
             <objects>
                 <tableViewController id="7C3-UM-let" customClass="MatricesTableViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="XWi-1c-6aa">
-                        <rect key="frame" x="0.0" y="64" width="320" height="367"/>
+                        <rect key="frame" x="0.0" y="64" width="320" height="416"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                         <prototypes>
@@ -1114,27 +1114,57 @@
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="vaY-X0-2r0" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="814" y="-1076"/>
+            <point key="canvasLocation" x="1106" y="-544"/>
         </scene>
         <!--Matrix View Controller-->
         <scene sceneID="oPd-ZB-Gdb">
             <objects>
                 <viewController id="W0S-AK-LFR" customClass="MatrixViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="BCl-Ow-Reo">
-                        <rect key="frame" x="0.0" y="64" width="320" height="367"/>
+                        <rect key="frame" x="0.0" y="64" width="320" height="416"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="0Qe-0E-Mu1">
-                                <rect key="frame" x="0.0" y="0.0" width="320" height="190"/>
+                                <rect key="frame" x="0.0" y="0.0" width="320" height="191"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                             </scrollView>
-                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Label" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="BQG-pm-LWV">
-                                <rect key="frame" x="20" y="330" width="280" height="21"/>
+                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Determinant" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="BQG-pm-LWV">
+                                <rect key="frame" x="20" y="195" width="280" height="21"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <nil key="highlightedColor"/>
                                 <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                             </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" hasAttributedTitle="NO" lineBreakMode="middleTruncation" id="k9E-r5-e8i">
+                                <rect key="frame" x="20" y="220" width="211" height="44"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                <state key="normal" title="Multiply by another matrix">
+                                    <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="multiply:" destination="W0S-AK-LFR" eventType="touchUpInside" id="nfv-4l-9Sm"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" hasAttributedTitle="NO" lineBreakMode="middleTruncation" id="sfW-Qc-RQg">
+                                <rect key="frame" x="20" y="272" width="211" height="44"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                <state key="normal" title="Multiply by scalar">
+                                    <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="scalarMultiply:" destination="W0S-AK-LFR" eventType="touchUpInside" id="SnJ-DS-tEB"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     </view>
@@ -1146,25 +1176,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="TmP-35-2M1" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1231" y="-1076"/>
-        </scene>
-        <!--Navigation Controller - Matrices-->
-        <scene sceneID="iC4-iO-DBW">
-            <objects>
-                <navigationController definesPresentationContext="YES" id="FFF-Ab-7Bo" sceneMemberID="viewController">
-                    <tabBarItem key="tabBarItem" title="Matrices" id="YR5-wQ-YcG"/>
-                    <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" barStyle="blackOpaque" prompted="NO"/>
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" barStyle="blackOpaque" id="snj-tf-y8B">
-                        <rect key="frame" x="0.0" y="-44" width="0.0" height="44"/>
-                        <autoresizingMask key="autoresizingMask"/>
-                    </navigationBar>
-                    <connections>
-                        <segue destination="7C3-UM-let" kind="relationship" relationship="rootViewController" id="h3M-ji-DST"/>
-                    </connections>
-                </navigationController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="KLf-d0-R6M" userLabel="First Responder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="280" y="-1076"/>
+            <point key="canvasLocation" x="1523" y="-544"/>
         </scene>
         <!--Graph View Controller - Graph-->
         <scene sceneID="I9s-vw-1Bn">
@@ -1226,7 +1238,6 @@
                         <segue destination="6GD-ZL-2xM" kind="relationship" relationship="viewControllers" id="LKf-2o-9g5"/>
                         <segue destination="yuE-vC-AEU" kind="relationship" relationship="viewControllers" id="HAN-7O-exu"/>
                         <segue destination="Xwj-S4-Ube" kind="relationship" relationship="viewControllers" id="DJY-R6-M3Y"/>
-                        <segue destination="FFF-Ab-7Bo" kind="relationship" relationship="viewControllers" id="VYQ-1w-wSX"/>
                     </connections>
                 </tabBarController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="szj-QN-9uf" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -1728,6 +1739,7 @@
                     <connections>
                         <segue destination="BZl-vR-tZe" kind="modal" identifier="Settings" id="7A3-0d-qE5"/>
                         <segue destination="GCj-nN-mEb" kind="push" identifier="Program" id="Pn5-wI-R4V"/>
+                        <segue destination="7C3-UM-let" kind="push" identifier="Matrices" id="e8U-ty-mfN"/>
                     </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="XtL-hz-4wv" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -3103,7 +3115,7 @@
     <inferredMetricsTieBreakers>
         <segue reference="iyZ-fg-5io"/>
         <segue reference="LGp-AV-KoP"/>
-        <segue reference="hPK-ww-erj"/>
+        <segue reference="7A3-0d-qE5"/>
         <segue reference="Yp8-44-1fK"/>
     </inferredMetricsTieBreakers>
 </document>

@@ -75,16 +75,4 @@ typedef struct {
 
 - (void)pushOperand:(NumberValue *)operand;
 
-#pragma mark - Matrices
-- (unsigned int)matrixCount;
-- (void)newMatrix;
-- (NSString *)matrixDimensionDisplayAtIndex:(unsigned int)matrixIndex;
-- (void)removeMatrixAtIndex:(unsigned int)matrixIndex;
-- (void)moveMatrixAtIndex:(unsigned int)fromIndex toIndex:(unsigned int)toIndex;
-- (unsigned int)rowCountForMatrix:(unsigned int)matrixIndex;
-- (unsigned int)columnCountForMatrix:(unsigned int)matrixIndex;
-- (void)setInput:(NSString *)input forRow:(unsigned int)row column:(unsigned int)column inMatrix:(unsigned int)matrixIndex;
-- (NSString *)outputForRow:(unsigned int)row column:(unsigned int)column inMatrix:(unsigned int)matrixIndex;
-- (NSString *)determinantForMatrix:(unsigned int)matrixIndex;//nil if none
-
 @end

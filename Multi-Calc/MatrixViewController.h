@@ -7,11 +7,29 @@
 //
 
 #import <UIKit/UIKit.h>
-@class CalculatorBrain;
+@class MatrixBrain;
 
-@interface MatrixViewController : UIViewController <UITextFieldDelegate>
+@protocol MatrixPicker;
 
-@property (nonatomic, strong) CalculatorBrain *brain;
+@protocol MatrixPickerDataSource <NSObject>
+
+- (unsigned int)matrixCount;
+- (NSString *)nameOfMatrixAtIndex:(unsigned int)index;
+
+- (void)cancel;
+- (void)matrixPicker:(id <MatrixPicker>)picker pickedMatrixAtIndex:(unsigned int)index;
+
+@end
+
+@protocol MatrixPicker <NSObject>
+
+@property (nonatomic, weak) id <MatrixPickerDataSource> dataSource;
+
+@end
+
+@interface MatrixViewController : UIViewController <UITextFieldDelegate, MatrixPickerDataSource>
+
+@property (nonatomic, strong) MatrixBrain *brain;
 @property (nonatomic) unsigned int matrixIndex;
 @property (nonatomic, strong) NSMutableArray *textFieldRows;//mutable array of mutable arrays of text fields
 
@@ -27,5 +45,8 @@
 
 @property (nonatomic, weak) IBOutlet UIScrollView *scrollView;
 @property (nonatomic, weak) IBOutlet UILabel *determinantLabel;
+
+@property (nonatomic, strong) NSArray *rowDeleteButtons;
+@property (nonatomic, strong) NSArray *columnDeleteButtons;
 
 @end

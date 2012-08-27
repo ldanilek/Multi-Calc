@@ -164,6 +164,7 @@
 		9B70364B14CFE0FE000D5F41 /* TimeConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363D14CFE0FD000D5F41 /* TimeConvert.m */; };
 		9B70364C14CFE0FE000D5F41 /* VariablesTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363F14CFE0FD000D5F41 /* VariablesTableViewController.m */; };
 		9B70364D14CFE0FE000D5F41 /* WeightConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70364114CFE0FE000D5F41 /* WeightConvert.m */; };
+		9B72787F15EB18CA00C80845 /* DeleteButton.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B72787E15EB18CA00C80845 /* DeleteButton.png */; };
 		9B86C77715E5C0F700FB8B7B /* MatricesTableViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B86C77515E5C0F700FB8B7B /* MatricesTableViewController.h */; };
 		9B86C77815E5C0F700FB8B7B /* MatricesTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B86C77615E5C0F700FB8B7B /* MatricesTableViewController.m */; };
 		9B86C78215E5E50D00FB8B7B /* MatrixViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B86C78015E5E50D00FB8B7B /* MatrixViewController.h */; };
@@ -183,6 +184,8 @@
 		9B99DD541598087F00AF3DBF /* UIView+Drawing.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B99DD521598087F00AF3DBF /* UIView+Drawing.m */; };
 		9B9B2CF7156C2765005265BC /* NSDecimalNumber+AdvancedMath.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B9B2CF6156C2765005265BC /* NSDecimalNumber+AdvancedMath.m */; };
 		9B9B2CFB156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B9B2CFA156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m */; };
+		9B9B314A15E9B7C800890DFC /* MatrixBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B9B314815E9B7C800890DFC /* MatrixBrain.h */; };
+		9B9B314B15E9B7C800890DFC /* MatrixBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B9B314915E9B7C800890DFC /* MatrixBrain.m */; };
 		9BA026E014E797570009E17C /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA026DF14E797570009E17C /* Default.png */; };
 		9BA026ED14E799840009E17C /* Default-Portrait~ipad.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA026EC14E799840009E17C /* Default-Portrait~ipad.png */; };
 		9BA026EF14E79F470009E17C /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA026EE14E79F470009E17C /* Default@2x.png */; };
@@ -458,6 +461,7 @@
 		9B70363F14CFE0FD000D5F41 /* VariablesTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VariablesTableViewController.m; sourceTree = "<group>"; };
 		9B70364014CFE0FE000D5F41 /* WeightConvert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WeightConvert.h; sourceTree = "<group>"; };
 		9B70364114CFE0FE000D5F41 /* WeightConvert.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WeightConvert.m; sourceTree = "<group>"; };
+		9B72787E15EB18CA00C80845 /* DeleteButton.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = DeleteButton.png; sourceTree = "<group>"; };
 		9B86C77515E5C0F700FB8B7B /* MatricesTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MatricesTableViewController.h; sourceTree = "<group>"; };
 		9B86C77615E5C0F700FB8B7B /* MatricesTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MatricesTableViewController.m; sourceTree = "<group>"; };
 		9B86C78015E5E50D00FB8B7B /* MatrixViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MatrixViewController.h; sourceTree = "<group>"; };
@@ -480,6 +484,8 @@
 		9B9B2CF6156C2765005265BC /* NSDecimalNumber+AdvancedMath.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSDecimalNumber+AdvancedMath.m"; sourceTree = "<group>"; };
 		9B9B2CF9156C46A4005265BC /* NSNumberFormatter+DecimalNumber.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSNumberFormatter+DecimalNumber.h"; sourceTree = "<group>"; };
 		9B9B2CFA156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSNumberFormatter+DecimalNumber.m"; sourceTree = "<group>"; };
+		9B9B314815E9B7C800890DFC /* MatrixBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MatrixBrain.h; sourceTree = "<group>"; };
+		9B9B314915E9B7C800890DFC /* MatrixBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MatrixBrain.m; sourceTree = "<group>"; };
 		9BA026DF14E797570009E17C /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = Default.png; path = ../Default.png; sourceTree = "<group>"; };
 		9BA026EC14E799840009E17C /* Default-Portrait~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Default-Portrait~ipad.png"; path = "../Default-Portrait~ipad.png"; sourceTree = "<group>"; };
 		9BA026EE14E79F470009E17C /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "Default@2x.png"; path = "../Default@2x.png"; sourceTree = "<group>"; };
@@ -796,6 +802,10 @@
 				9B238C651554979E00AFDB8D /* ProgramBasicFormula.css */,
 				9B70360614CFE0E3000D5F41 /* ProgramViewController.h */,
 				9B70360714CFE0E3000D5F41 /* ProgramViewController.m */,
+				9B86C77515E5C0F700FB8B7B /* MatricesTableViewController.h */,
+				9B86C77615E5C0F700FB8B7B /* MatricesTableViewController.m */,
+				9B86C78015E5E50D00FB8B7B /* MatrixViewController.h */,
+				9B86C78115E5E50D00FB8B7B /* MatrixViewController.m */,
 				9B2AA7CF14D0A9FE00AC5675 /* Convert */,
 				9B2AA7D414D0ABC600AC5675 /* Brains */,
 			);
@@ -861,6 +871,8 @@
 				9B883A8015D06BAD0070C846 /* CurveAreaBrain.m */,
 				9BE345C915D35E050083B07E /* MaxMinBrain.h */,
 				9BE345CA15D35E050083B07E /* MaxMinBrain.m */,
+				9B9B314815E9B7C800890DFC /* MatrixBrain.h */,
+				9B9B314915E9B7C800890DFC /* MatrixBrain.m */,
 			);
 			name = Brains;
 			sourceTree = "<group>";
@@ -914,10 +926,6 @@
 				9B99DD4D1598071500AF3DBF /* CalculatorButton.m */,
 				9B7035AE14CFE05B000D5F41 /* CalculatorViewController.h */,
 				9B7035AF14CFE05B000D5F41 /* CalculatorViewController.m */,
-				9B86C77515E5C0F700FB8B7B /* MatricesTableViewController.h */,
-				9B86C77615E5C0F700FB8B7B /* MatricesTableViewController.m */,
-				9B86C78015E5E50D00FB8B7B /* MatrixViewController.h */,
-				9B86C78115E5E50D00FB8B7B /* MatrixViewController.m */,
 			);
 			name = Grapher;
 			sourceTree = "<group>";
@@ -1073,6 +1081,7 @@
 				9BA66E8314DF7BA800FF8122 /* matrixMultiplication.png */,
 				9BA6B2BC14E1E202005C7B2F /* matrixDeterminant2x2.png */,
 				9BA6B2BA14E0FA8C005C7B2F /* matrixDeterminant3x3.png */,
+				9B72787E15EB18CA00C80845 /* DeleteButton.png */,
 				9B7035B714CFE05C000D5F41 /* Description.rtf */,
 				9B70363B14CFE0FD000D5F41 /* Template.rtf */,
 				9B238C6C1554C74400AFDB8D /* SteveJobs.html */,
@@ -1151,6 +1160,7 @@
 				9BE345CB15D35E050083B07E /* MaxMinBrain.h in Headers */,
 				9B86C77715E5C0F700FB8B7B /* MatricesTableViewController.h in Headers */,
 				9B86C78215E5E50D00FB8B7B /* MatrixViewController.h in Headers */,
+				9B9B314A15E9B7C800890DFC /* MatrixBrain.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1349,6 +1359,7 @@
 				9BA7ED7815BF723900FC4809 /* EquationTab.png in Resources */,
 				9BA7ED7A15BF734700FC4809 /* ExpressionTab.png in Resources */,
 				9B49F4AF15C38DB100079B3F /* GraphTabSmall.png in Resources */,
+				9B72787F15EB18CA00C80845 /* DeleteButton.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1551,6 +1562,7 @@
 				9BE345CC15D35E050083B07E /* MaxMinBrain.m in Sources */,
 				9B86C77815E5C0F700FB8B7B /* MatricesTableViewController.m in Sources */,
 				9B86C78315E5E50D00FB8B7B /* MatrixViewController.m in Sources */,
+				9B9B314B15E9B7C800890DFC /* MatrixBrain.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -268,11 +268,11 @@
          ignoreCount = "0"
          continueAfterRunningActions = "No"
          filePath = "Multi-Calc/CalculatorBrain.m"
-         timestampString = "367383600.04412"
+         timestampString = "367639669.395062"
          startingColumnNumber = "9223372036854775807"
          endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "575"
-         endingLineNumber = "575"
+         startingLineNumber = "573"
+         endingLineNumber = "573"
          landmarkName = "@implementation CalculatorBrain"
          landmarkType = "3">
       </FileBreakpoint>
@@ -281,11 +281,11 @@
          ignoreCount = "0"
          continueAfterRunningActions = "No"
          filePath = "Multi-Calc/CalculatorBrain.m"
-         timestampString = "367383600.04412"
+         timestampString = "367639669.395062"
          startingColumnNumber = "9223372036854775807"
          endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "580"
-         endingLineNumber = "580"
+         startingLineNumber = "578"
+         endingLineNumber = "578"
          landmarkName = "-equations"
          landmarkType = "5">
       </FileBreakpoint>
@@ -456,6 +456,19 @@
          startingLineNumber = "128"
          endingLineNumber = "128"
          landmarkName = "-pageViewController:viewControllerAfterViewController:"
+         landmarkType = "5">
+      </FileBreakpoint>
+      <FileBreakpoint
+         shouldBeEnabled = "No"
+         ignoreCount = "0"
+         continueAfterRunningActions = "No"
+         filePath = "Multi-Calc/Expression.m"
+         timestampString = "367604838.546057"
+         startingColumnNumber = "9223372036854775807"
+         endingColumnNumber = "9223372036854775807"
+         startingLineNumber = "1564"
+         endingLineNumber = "1564"
+         landmarkName = "-needParenthesisAroundSubOperation:"
          landmarkType = "5">
       </FileBreakpoint>
    </FileBreakpoints>

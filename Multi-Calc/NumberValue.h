@@ -174,6 +174,13 @@ typedef enum {
 - (NumberValue *)determinant;//not completely done
 - (void)appendRow;
 - (void)appendColumn;
+- (void)deleteRow:(unsigned int)row;
+- (void)deleteColumn:(unsigned int)column;
+
+@property (nonatomic, strong) NSString *name;
+
+- (NumberMatrix *)multiplyBy:(NumberMatrix *)matrix;
+- (NumberMatrix *)scalarMultiply:(NumberValue *)scalar;
 
 @end
 

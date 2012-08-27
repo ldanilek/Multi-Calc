@@ -1,0 +1,32 @@
+//
+//  MatrixBrain.h
+//  Multi-Calc
+//
+//  Created by Lee Danilek on 8/25/12.
+//  Copyright (c) 2012 Ship Shape. All rights reserved.
+//
+
+#import <Foundation/Foundation.h>
+
+@interface MatrixBrain : NSObject
+
+- (unsigned int)matrixCount;
+- (void)newMatrix;
+- (NSString *)matrixDisplayAtIndex:(unsigned int)matrixIndex;
+- (void)removeMatrixAtIndex:(unsigned int)matrixIndex;
+- (void)moveMatrixAtIndex:(unsigned int)fromIndex toIndex:(unsigned int)toIndex;
+- (unsigned int)rowCountForMatrix:(unsigned int)matrixIndex;
+- (unsigned int)columnCountForMatrix:(unsigned int)matrixIndex;
+- (void)setInput:(NSString *)input forRow:(unsigned int)row column:(unsigned int)column inMatrix:(unsigned int)matrixIndex;
+- (NSString *)outputForRow:(unsigned int)row column:(unsigned int)column inMatrix:(unsigned int)matrixIndex;
+- (NSString *)determinantForMatrix:(unsigned int)matrixIndex;//nil if none
+- (NSString *)nameOfMatrix:(unsigned int)matrixIndex;
+- (NSArray *)matrixNamesForMultiplyingBy:(unsigned int)matrixIndex;
+- (void)multiplyMatrix:(unsigned int)matrix byMatrix:(unsigned int)otherMatrixPicked;
+- (void)multiplyMatrix:(unsigned int)matrixIndex byScalarInput:(NSString *)scalarInput;
+- (BOOL)goodScalar:(NSString *)input;
+
+- (void)removeMatrix:(unsigned int)matrixIndex row:(unsigned int)rowIndex;
+- (void)removeMatrix:(unsigned int)matrixIndex column:(unsigned int)columnIndex;
+
+@end

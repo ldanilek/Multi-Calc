@@ -838,6 +838,22 @@
     self.rows++;
 }
 
+- (void)deleteRow:(unsigned int)row {
+    int indexToDelete = [self indexOfColumn:1 row:row];
+    for (int column = 1; column<=self.columns; column++) {
+        [self.values removeObjectAtIndex:indexToDelete];
+    }
+    self.rows--;
+}
+
+- (void)deleteColumn:(unsigned int)column {
+    for (int row = self.rows; row>=1; row--) {
+        int indexToDelete = [self indexOfColumn:column row:row];
+        [self.values removeObjectAtIndex:indexToDelete];
+    }
+    self.columns--;
+}
+
 - (unsigned int)squareSize {
     if (self.rows==self.columns) {
         return self.rows;
@@ -913,16 +929,101 @@
     return self;
 }
 
+- (NumberMatrix *)copy {
+    NumberMatrix *copy = [[NumberMatrix alloc] initWithColumns:self.columns rows:self.rows];
+    copy.values=[self.values mutableCopy];
+    copy.name=self.name;
+    return copy;
+}
+
 - (NumberValue *)determinant {
     NumberValue *determinant;
     
     if ([self squareSize]==2) {
-        determinant=[[self.topLeft add:self.bottomRight] subtract:[self.topRight multiplyBy:self.bottomLeft]];
-    } else if ([self squareSize]>2) {
+        determinant=[[self.topLeft multiplyBy:self.bottomRight] subtract:[self.topRight multiplyBy:self.bottomLeft]];
+    } else if ([self squareSize]==1) {
+        determinant = self.topLeft;//only one thing in matrix, that is determinant
+    } else if ([self squareSize]>0) {
+        //minors
+        //alternate + - + along top row
+        NumberValue *sum = [NumberValue value:0];
         
+        BOOL positive = YES;
+        for (int column = 1; column<=self.columns; column++) {
+            int positiveOrNegative = (((int)positive)*2)-1;
+            NumberValue *multiplier = [NumberValue value:positiveOrNegative];//1 or -1
+            NumberValue *coefficient = [[self valueAtColumn:column row:1] multiplyBy:multiplier];//go along top with + and -
+            
+            NumberMatrix *minorMatrix = [self copy];
+            [minorMatrix deleteRow:1];
+            [minorMatrix deleteColumn:column];
+            NumberValue *minorDeterminant = [minorMatrix determinant];
+            NumberValue *term = [coefficient multiplyBy:minorDeterminant];
+            sum = [sum add:term];
+            
+            positive=!positive;//alternate
+        }
+        
+        determinant=sum;
     }
     
     return determinant;
+}
+
+- (NumberMatrix *)scalarMultiply:(NumberValue *)scalar {
+    NumberMatrix *matrix=[[NumberMatrix alloc] initWithColumns:self.columns rows:self.rows];
+    for (int column = 1; column<=self.columns; column++) {
+        for (int row = 1; row<=self.rows; row++) {
+            NumberValue *newValue = [self valueAtColumn:column row:row];
+            NumberValue *multiplied = [newValue multiplyBy:scalar];
+            
+            [matrix setValue:multiplied atColumn:column row:row];
+        }
+    }
+    
+    NSString *myName=self.name;
+    if (myName.length>1) {
+        myName=[NSString stringWithFormat:@"(%@)", myName];
+    }
+    NSString *scalarName = [scalar display];
+    if ([scalarName containsString:@"+"]||[scalarName containsString:@"-"]) {
+        scalarName = [NSString stringWithFormat:@"(%@)", scalarName];
+    }
+    NSString *newName = [NSString stringWithFormat:@"%@%@", scalarName, myName];
+    matrix.name = newName;
+    return matrix;
+}
+
+- (NumberMatrix *)multiplyBy:(NumberMatrix *)matrix {
+    NumberMatrix *product;
+    if (self.columns==matrix.rows) {
+        product=[[NumberMatrix alloc] initWithColumns:matrix.columns rows:self.rows];
+        for (int column = 1; column<=matrix.columns; column++) {
+            for (int row = 1; row<=self.rows; row++) {
+                NumberValue *newValue = [NumberValue value:0];
+                
+                for (int index = 1; index<=self.columns; index++) {
+                    NumberValue *valueInSelf = [self valueAtColumn:index row:row];
+                    NumberValue *valueInOther = [matrix valueAtColumn:column row:index];
+                    NumberValue *multiplied = [valueInSelf multiplyBy:valueInOther];
+                    newValue = [newValue add:multiplied];
+                }
+                
+                [product setValue:newValue atColumn:column row:row];
+            }
+        }
+    }
+    NSString *myName=self.name;
+    if (myName.length>1) {
+        myName=[NSString stringWithFormat:@"(%@)", myName];
+    }
+    NSString *otherName = matrix.name;
+    if (otherName.length>1) {
+        otherName=[NSString stringWithFormat:@"(%@)", otherName];
+    }
+    NSString *newName = [NSString stringWithFormat:@"%@ x %@", myName, otherName];
+    product.name = newName;
+    return product;
 }
 
 #pragma mark - Archiving
@@ -930,11 +1031,13 @@
 #define MATRIX_VALUES @"Matrix Values"
 #define ROWS @"Rows"
 #define COLUMNS @"Columns"
+#define NAME @"Name"
 
 - (void)encodeWithCoder:(NSCoder *)aCoder {
     [aCoder encodeObject:self.values forKey:MATRIX_VALUES];
     [aCoder encodeInt:self.rows forKey:ROWS];
     [aCoder encodeInt:self.columns forKey:COLUMNS];
+    [aCoder encodeObject:self.name forKey:NAME];
 }
 
 - initWithCoder:(NSCoder *)aDecoder {
@@ -942,6 +1045,7 @@
     int rows = [aDecoder decodeIntForKey:ROWS];
     if (self=[self initWithColumns:columns rows:rows]) {
         self.values=[aDecoder decodeObjectForKey:MATRIX_VALUES];
+        self.name=[aDecoder decodeObjectForKey:NAME];
     }
     return self;
 }

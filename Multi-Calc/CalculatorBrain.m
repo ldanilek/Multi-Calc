@@ -27,8 +27,6 @@
 
 @property (strong, nonatomic) NSMutableArray *previousOperandsAndOperations;
 
-@property (strong, nonatomic) NSArray *matrices;
-
 @end
 
 @implementation CalculatorBrain
@@ -736,112 +734,6 @@ static BOOL iPad(void) {
 
 #pragma mark - Matrices
 
-#define MATRICES_KEY @"Matrices!"
 
-- (NSArray *)matrices {
-    if (!_matrices) {
-        //NSString *path = [[NSBundle mainBundle] pathForResource:@"Matrices" ofType:@"plist"];
-        NSArray *matrices;
-        //matrices = [NSKeyedUnarchiver unarchiveObjectWithFile:path];
-        NSData *data = [[NSUserDefaults standardUserDefaults] dataForKey:MATRICES_KEY];
-        if (data) {
-            matrices = [NSKeyedUnarchiver unarchiveObjectWithData:data];
-            if (!matrices) {
-                matrices = [NSArray array];
-            }
-        } else {
-            matrices = [NSArray array];
-        }
-        
-        _matrices=matrices;
-    }
-    
-    return _matrices;
-}
-
-- (void)removeMatrixAtIndex:(unsigned int)matrixIndex {
-    NSMutableArray *mutableMatrices = [self.matrices mutableCopy];
-    [mutableMatrices removeObjectAtIndex:matrixIndex];
-    self.matrices=[mutableMatrices copy];
-}
-
-- (void)moveMatrixAtIndex:(unsigned int)fromIndex toIndex:(unsigned int)toIndex {
-    NSMutableArray *mutableMatrices = [self.matrices mutableCopy];
-    id matrix = [mutableMatrices objectAtIndex:fromIndex];
-    [mutableMatrices removeObjectAtIndex:fromIndex];
-    [mutableMatrices insertObject:matrix atIndex:toIndex];
-    self.matrices=[mutableMatrices copy];
-}
-
-@synthesize matrices=_matrices;
-
-- (void)setMatrices:(NSArray *)matrices {
-    _matrices=matrices;
-    //NSString *path = [[NSBundle mainBundle] pathForResource:@"Matrices" ofType:@"plist"];
-    //BOOL worked = [NSKeyedArchiver archiveRootObject:matrices toFile:path];
-    NSData *data = [NSKeyedArchiver archivedDataWithRootObject:matrices];
-    [[NSUserDefaults standardUserDefaults] setObject:data forKey:MATRICES_KEY];
-    BOOL worked = [[NSUserDefaults standardUserDefaults] synchronize];
-    assert(worked);
-}
-
-- (unsigned int)matrixCount {
-    return [self.matrices count];
-}
-
-#define DEFAULT_COLUMN_COUNT 1
-#define DEFAULT_ROW_COUNT 1
-
-- (void)newMatrix {
-    NumberMatrix *matrix = [[NumberMatrix alloc] initWithColumns:DEFAULT_COLUMN_COUNT rows:DEFAULT_ROW_COUNT];
-    self.matrices=[self.matrices arrayByAddingObject:matrix];
-}
-
-- (NSString *)matrixDimensionDisplayAtIndex:(unsigned int)matrixIndex {
-    NumberMatrix *matrix = [self.matrices objectAtIndex:matrixIndex];
-    NSString *display = [NSString stringWithFormat:@"%d x %d", matrix.rows, matrix.columns];
-    return display;
-}
-
-- (unsigned int)rowCountForMatrix:(unsigned int)matrixIndex {
-    NumberMatrix *matrix = [self.matrices objectAtIndex:matrixIndex];
-    return matrix.rows;
-}
-
-- (unsigned int)columnCountForMatrix:(unsigned int)matrixIndex {
-    NumberMatrix *matrix = [self.matrices objectAtIndex:matrixIndex];
-    return matrix.columns;
-}
-
-- (void)setInput:(NSString *)input forRow:(unsigned int)row column:(unsigned int)column inMatrix:(unsigned int)matrixIndex {
-    NumberMatrix *matrix = [self.matrices objectAtIndex:matrixIndex];
-    if (row>[self rowCountForMatrix:matrixIndex]) {
-        [matrix appendRow];
-    }
-    if (column>[self columnCountForMatrix:matrixIndex]) {
-        [matrix appendColumn];
-    }
-    NumberValue *newValue = [input analyzeExpression];
-    [matrix setValue:newValue atColumn:column row:row];
-    self.matrices=self.matrices;
-}
-
-- (NSString *)outputForRow:(unsigned int)row column:(unsigned int)column inMatrix:(unsigned int)matrixIndex {
-    NumberMatrix *matrix = [self.matrices objectAtIndex:matrixIndex];
-    if (row>[self rowCountForMatrix:matrixIndex]) {
-        return nil;
-    }
-    if (column>[self columnCountForMatrix:matrixIndex]) {
-        return nil;
-    }
-    NumberValue *value = [matrix valueAtColumn:column row:row];
-    NSString *display = [value display];
-    return display;
-}
-
-- (NSString *)determinantForMatrix:(unsigned int)matrixIndex {
-    NumberValue *determinant = [[self.matrices objectAtIndex:matrixIndex] determinant];
-    return [determinant display];
-}
 
 @end

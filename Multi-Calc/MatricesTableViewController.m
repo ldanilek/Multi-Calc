@@ -7,14 +7,23 @@
 //
 
 #import "MatricesTableViewController.h"
-#import "CalculatorBrain.h"
 #import "MatrixViewController.h"
+#import "MatrixBrain.h"
 
-@interface MatricesTableViewController ()
+@interface MatricesTableViewController () <MatrixPicker>
 
 @end
 
 @implementation MatricesTableViewController
+
+@synthesize dataSource=_dataSource;
+
+- (MatrixBrain *)brain {
+    if (!_brain) {
+        _brain=[[MatrixBrain alloc] init];
+    }
+    return _brain;
+}
 
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
     if ([segue.identifier isEqualToString:@"Matrix"]) {
@@ -33,11 +42,6 @@
     return self;
 }
 
-- (void)addMatrix {
-    [self.brain newMatrix];
-    [self.tableView reloadData];
-}
-
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
     [self.tableView reloadData];
@@ -51,8 +55,7 @@
     // self.clearsSelectionOnViewWillAppear = NO;
  
     // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
-    self.navigationItem.leftBarButtonItem = self.editButtonItem;
-    self.navigationItem.rightBarButtonItem= [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAdd target:self action:@selector(addMatrix)];
+    self.navigationItem.rightBarButtonItem = self.editButtonItem;
 }
 
 - (void)didReceiveMemoryWarning
@@ -85,7 +88,10 @@
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
     // Return the number of rows in the section.
-    return [self.brain matrixCount];
+    if (self.dataSource) {
+        return [self.dataSource matrixCount];
+    }
+    return [self.brain matrixCount]+1;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
@@ -96,21 +102,31 @@
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:CellIdentifier];
     }
     
-    // Configure the cell...
-    cell.textLabel.text=[self.brain matrixDimensionDisplayAtIndex:indexPath.row];
+    if (self.dataSource) {
+        cell.textLabel.text = [self.dataSource nameOfMatrixAtIndex:indexPath.row];
+    } else {
+        if (indexPath.row==[self.brain matrixCount]) {
+            cell.textLabel.text=@"New Matrix";
+        }
+        // Configure the cell...
+        else {
+            cell.textLabel.text=[self.brain matrixDisplayAtIndex:indexPath.row];
+        }
+        cell.accessoryType=UITableViewCellAccessoryDisclosureIndicator;
+    }
+    
+    
     
     return cell;
 }
 
-/*
+
 // Override to support conditional editing of the table view.
 - (BOOL)tableView:(UITableView *)tableView canEditRowAtIndexPath:(NSIndexPath *)indexPath
 {
     // Return NO if you do not want the specified item to be editable.
-    return YES;
+    return indexPath.row!=[self.brain matrixCount];
 }
-*/
-
 
 // Override to support editing the table view.
 - (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath
@@ -126,7 +142,6 @@
 }
 
 
-
 // Override to support rearranging the table view.
 - (void)tableView:(UITableView *)tableView moveRowAtIndexPath:(NSIndexPath *)fromIndexPath toIndexPath:(NSIndexPath *)toIndexPath
 {
@@ -134,20 +149,23 @@
 }
 
 
-/*
 // Override to support conditional rearranging of the table view.
 - (BOOL)tableView:(UITableView *)tableView canMoveRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    // Return NO if you do not want the item to be re-orderable.
-    return YES;
+    return indexPath.row!=[self.brain matrixCount];
 }
-*/
+
 
 #pragma mark - Table view delegate
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    [self performSegueWithIdentifier:@"Matrix" sender:indexPath];
+    if (self.dataSource) {
+        [self.dataSource matrixPicker:self pickedMatrixAtIndex:indexPath.row];
+    } else {
+        [self performSegueWithIdentifier:@"Matrix" sender:indexPath];
+    }
+    
 }
 
 @end
