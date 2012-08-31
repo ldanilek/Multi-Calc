@@ -7,7 +7,7 @@
 //
 
 #import "RootsBrain.h"
-#import "Equation.h"
+#import "FunctionEquation.h"
 #import "FactorBrain.h"
 
 @implementation RootsBrain
@@ -216,7 +216,7 @@
 @synthesize a, b, c, d, e, f, a0, b0, c0, d0, e0;
 
 - (NSArray *)equationsForGraphing {
-    Equation *equation = [[Equation alloc] initWithFunction:[NSString stringWithFormat:@"%gx^10+%gx^9+%gx^8+%gx^7+%gx^6+%gx^5+%gx^4+%gx^3+%gx^2+%gx+%g", [self analyzeExpressionInput:10].value, [self analyzeExpressionInput:9].value, [self analyzeExpressionInput:8].value, [self analyzeExpressionInput:7].value, [self analyzeExpressionInput:6].value, [self analyzeExpressionInput:5].value, [self analyzeExpressionInput:4].value, [self analyzeExpressionInput:3].value, [self analyzeExpressionInput:2].value, [self analyzeExpressionInput:1].value, [self analyzeExpressionInput:0].value] variable:@"x"];
+    Equation *equation = [[FunctionEquation alloc] initWithFunction:[NSString stringWithFormat:@"%gx^10+%gx^9+%gx^8+%gx^7+%gx^6+%gx^5+%gx^4+%gx^3+%gx^2+%gx+%g", [self analyzeExpressionInput:10].value, [self analyzeExpressionInput:9].value, [self analyzeExpressionInput:8].value, [self analyzeExpressionInput:7].value, [self analyzeExpressionInput:6].value, [self analyzeExpressionInput:5].value, [self analyzeExpressionInput:4].value, [self analyzeExpressionInput:3].value, [self analyzeExpressionInput:2].value, [self analyzeExpressionInput:1].value, [self analyzeExpressionInput:0].value]];
     equation.color=[UIColor colorWithRed:0 green:.5 blue:.2 alpha:1];
     return @[equation];
 }

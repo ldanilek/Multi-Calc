@@ -1136,7 +1136,7 @@
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" hasAttributedTitle="NO" lineBreakMode="middleTruncation" id="k9E-r5-e8i">
-                                <rect key="frame" x="20" y="220" width="211" height="44"/>
+                                <rect key="frame" x="20" y="220" width="280" height="44"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
                                 <state key="normal" title="Multiply by another matrix">
@@ -1151,7 +1151,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" hasAttributedTitle="NO" lineBreakMode="middleTruncation" id="sfW-Qc-RQg">
-                                <rect key="frame" x="20" y="272" width="211" height="44"/>
+                                <rect key="frame" x="20" y="272" width="280" height="44"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
                                 <state key="normal" title="Multiply by scalar">
@@ -1163,6 +1163,21 @@
                                 </state>
                                 <connections>
                                     <action selector="scalarMultiply:" destination="W0S-AK-LFR" eventType="touchUpInside" id="SnJ-DS-tEB"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" hasAttributedTitle="NO" lineBreakMode="middleTruncation" id="PU9-WD-7vS">
+                                <rect key="frame" x="20" y="324" width="280" height="44"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                <state key="normal" title="Add to another matrix">
+                                    <color key="titleColor" red="0.19607843459999999" green="0.30980393290000002" blue="0.52156865600000002" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <state key="highlighted">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="add:" destination="W0S-AK-LFR" eventType="touchUpInside" id="Tdv-9M-t3d"/>
                                 </connections>
                             </button>
                         </subviews>
@@ -2747,14 +2762,10 @@
                                 <action selector="backToMenu:" destination="sZe-G7-tdl" id="ZIN-jd-MM7"/>
                             </connections>
                         </barButtonItem>
-                        <barButtonItem key="rightBarButtonItem" systemItem="add" id="ogm-IL-I3w">
-                            <connections>
-                                <segue destination="Wcq-SA-IF5" kind="push" identifier="Edit Equation" id="siZ-91-1Rj"/>
-                            </connections>
-                        </barButtonItem>
                     </navigationItem>
                     <connections>
                         <segue destination="BZl-vR-tZe" kind="modal" identifier="Settings" id="hrX-fq-wbL"/>
+                        <segue destination="Wcq-SA-IF5" kind="push" identifier="Edit Equation" id="EeW-hg-pW5"/>
                     </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="UkE-Xp-iTJ" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -2792,11 +2803,11 @@
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                             </scrollView>
                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" editable="NO" text="x^3+5*x^2+6*x+4" id="6yw-HY-NXW">
-                                <rect key="frame" x="20" y="80" width="280" height="73"/>
+                                <rect key="frame" x="20" y="42" width="280" height="111"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                 <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="25"/>
                             </textView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="LBB-Qz-9Ol" customClass="CalculatorButton">
                                 <rect key="frame" x="20" y="289" width="41" height="58"/>
@@ -2843,19 +2854,6 @@
                                     <action selector="operationPressed:" destination="Wcq-SA-IF5" eventType="touchUpInside" id="pnR-7a-SIT"/>
                                 </connections>
                             </button>
-                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" id="Iw9-d8-AFv">
-                                <rect key="frame" x="32" y="3" width="259" height="44"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <segments>
-                                    <segment title="Y ="/>
-                                    <segment title="X, Y ="/>
-                                    <segment title="r ="/>
-                                    <segment title="x ≤ y"/>
-                                </segments>
-                                <connections>
-                                    <action selector="typeChanged:" destination="Wcq-SA-IF5" eventType="valueChanged" id="UUb-Qk-YVw"/>
-                                </connections>
-                            </segmentedControl>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="oKZ-LM-76R" customClass="CalculatorButton">
                                 <rect key="frame" x="20" y="161" width="84" height="37"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
@@ -2902,7 +2900,7 @@
                                 </connections>
                             </button>
                             <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="bar" selectedSegmentIndex="0" id="y5i-l7-OS8">
-                                <rect key="frame" x="57" y="49" width="207" height="30"/>
+                                <rect key="frame" x="57" y="5" width="207" height="30"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <segments>
                                     <segment title="X ="/>
@@ -2913,7 +2911,7 @@
                                 </connections>
                             </segmentedControl>
                             <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="bar" selectedSegmentIndex="0" id="3M3-ZA-dtj">
-                                <rect key="frame" x="57" y="49" width="207" height="30"/>
+                                <rect key="frame" x="57" y="5" width="207" height="30"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <segments>
                                     <segment title="left"/>
@@ -2939,7 +2937,6 @@
                         <outlet property="equationTextView" destination="6yw-HY-NXW" id="5Ot-VK-SuL"/>
                         <outlet property="implicitInputControl" destination="3M3-ZA-dtj" id="NFi-wd-Fuw"/>
                         <outlet property="parametricInputControl" destination="y5i-l7-OS8" id="kSk-gi-20V"/>
-                        <outlet property="typeControl" destination="Iw9-d8-AFv" id="aIw-CX-izI"/>
                         <outlet property="variableButton" destination="c9l-7K-pNm" id="Zfd-1v-tpK"/>
                         <segue destination="LTq-av-con" kind="modal" identifier="Pick Variable" id="Yp8-44-1fK"/>
                     </connections>
@@ -3115,7 +3112,7 @@
     <inferredMetricsTieBreakers>
         <segue reference="iyZ-fg-5io"/>
         <segue reference="LGp-AV-KoP"/>
-        <segue reference="7A3-0d-qE5"/>
+        <segue reference="hrX-fq-wbL"/>
         <segue reference="Yp8-44-1fK"/>
     </inferredMetricsTieBreakers>
 </document>

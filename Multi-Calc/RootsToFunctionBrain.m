@@ -7,7 +7,7 @@
 //
 
 
-#import "Equation.h"
+#import "FunctionEquation.h"
 #import "RootsToFunctionBrain.h"
 
 @implementation RootsToFunctionBrain
@@ -39,7 +39,7 @@
 - (NSArray *)equationsForGraphing {
     [self compute];
     NSString *string = [NSString stringWithFormat:@"%gx^4+%gx^3+%gx^2+%gx+%g", self.a, self.b, self.c, self.d, self.e];
-    Equation *equation = [[Equation alloc] initWithFunction:string variable:@"x"];
+    Equation *equation = [[FunctionEquation alloc] initWithFunction:string];
     equation.color=[UIColor redColor];
     return @[equation];
 }

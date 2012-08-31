@@ -629,9 +629,18 @@
     [self antiderivOf:@"x/2" is:@"1/2*.5*x^2" withVariable:@"x" comment:@"Division by constant"];
 }
 
-- (void)testSimplifySqrt {
+- (void)testSimplifyMore {
     Expression *fiveSqrt50 = [[Expression expressionForString:@"5sqrt(50)"] simplified];
     STAssertTrue([fiveSqrt50 isEqualTo:[Expression expressionForString:@"25sqrt(2)"]], @"Simplify");
+    Expression *division = [[Expression expressionForString:@"(2+4-8x)/2"] simplified];
+    STAssertTrue([division isEqualTo:[Expression expressionForString:@"3-4x"]], @"Division");
+    NSSet *factors = [[Expression expressionForString:@"2+4-8x"] factors];
+    STAssertTrue([factors containsExpression:[NSDecimalNumber number:2]], @"Have factors");
+    factors = [[Expression expressionForString:@"-8x"] factors];
+    STAssertTrue([factors containsExpression:[NSDecimalNumber number:2]], @"Negative factors");
+    factors = [[Expression expressionForString:@"-8"] factors];
+    STAssertTrue([factors containsExpression:[NSDecimalNumber number:2]], @"Negative factors");
+    STAssertTrue([[[Expression expressionForString:@"((-1)*(x))+3"] simplified] isEqualTo:[Expression expressionForString:@"-x+3"]], @"distribute negative");
 }
 
 - (void)testConstant {

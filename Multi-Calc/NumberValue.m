@@ -1026,6 +1026,23 @@
     return product;
 }
 
+- (NumberMatrix *)addMatrix:(NumberMatrix *)matrix {
+    NumberMatrix *sum;
+    if (self.rows==matrix.rows&&self.columns==matrix.columns) {
+        sum = [[NumberMatrix alloc] initWithColumns:self.columns rows:self.rows];
+        for (int column = 1; column<=self.columns; column++) {
+            for (int row=1; row<=self.rows; row++) {
+                NumberValue *myValue = [self valueAtColumn:column row:row];
+                NumberValue *otherValue = [matrix valueAtColumn:column row:row];
+                NumberValue *valueSum = [myValue add:otherValue];
+                [sum setValue:valueSum atColumn:column row:row];
+            }
+        }
+    }
+    sum.name=[NSString stringWithFormat:@"%@ + %@", self.name, matrix.name];
+    return sum;
+}
+
 #pragma mark - Archiving
 
 #define MATRIX_VALUES @"Matrix Values"

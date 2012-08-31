@@ -181,6 +181,7 @@ typedef enum {
 
 - (NumberMatrix *)multiplyBy:(NumberMatrix *)matrix;
 - (NumberMatrix *)scalarMultiply:(NumberValue *)scalar;
+- (NumberMatrix *)addMatrix:(NumberMatrix *)matrix;
 
 @end
 

@@ -13,7 +13,6 @@
 
 @interface EquationEditViewController : UIViewController <VariablePickerPresenterProtocol>
 
-- (IBAction)typeChanged:(UISegmentedControl *)sender;
 - (IBAction)implicitValueChanged:(UISegmentedControl *)sender;
 - (IBAction)operationPressed:(UIButton *)sender;
 - (IBAction)digitPressed:(UIButton *)sender;
@@ -24,7 +23,6 @@
 @property (nonatomic, strong) NSArray *buttonViews;
 @property (weak, nonatomic) IBOutlet UIScrollView *buttonScrollView;
 @property (weak, nonatomic) IBOutlet UITextView *equationTextView;
-@property (weak, nonatomic) IBOutlet UISegmentedControl *typeControl;
 @property (weak, nonatomic) IBOutlet UIButton *variableButton;
 @property (nonatomic) unsigned int cursorIndex;
 

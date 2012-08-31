@@ -59,6 +59,7 @@ typedef enum {
 - (MaxMinType)typeOfPoint:(double)x forVariable:(NSString *)variable;//find out whether it's a max, min, or inflection
 
 - (id <MathExpressionProtocol>)antiderivativeWithRespectTo:(NSString *)variable;
+- (Function2Inputs)definiteIntegralWithRespectTo:(NSString *)variable;
 
 //for getting variables
 - (NSSet *)variables;

@@ -8,6 +8,8 @@
 
 #import "GravityBrain.h"
 #import "Equation.h"
+#import "ParametricEquation.h"
+#import "FunctionEquation.h"
 
 @implementation GravityBrain
 
@@ -24,9 +26,7 @@
     }
     double cX = self.initialX;
     double cY = self.initialY;
-    Equation *equationForGraph = [[Equation alloc] initWithFunction:[NSString stringWithFormat:@"%g*t+%g",velocityX,cX] variable:@"t"];
-    equationForGraph.type=EquationTypeParametric;
-    equationForGraph.functionYString=[NSString stringWithFormat:@"%g*t^2+%g*t+%g",a,velocityY,cY];
+    ParametricEquation *equationForGraph = [[ParametricEquation alloc] initWithFunction:[NSString stringWithFormat:@"%g*t+%g",velocityX,cX] yFunction:[NSString stringWithFormat:@"%g*t^2+%g*t+%g",a,velocityY,cY]];
     equationForGraph.minDomain=0;
     equationForGraph.maxDomain=self.time1;
     if (self.time1<self.time2) {
@@ -41,13 +41,12 @@
     [self compute];
     Equation *equationForDesired;
     if (self.desiredDistance) {
-        equationForDesired=[[Equation alloc] initWithFunction:[NSString stringForDouble:self.desiredDistance] variable:@"t"];
-        equationForDesired.functionYString=@"t";
+        equationForDesired=[[ParametricEquation alloc] initWithFunction:[NSString stringForDouble:self.desiredDistance] yFunction:@"t"];
         equationForDesired.minDomain=self.distance1.y.value-50;
         equationForDesired.maxDomain=self.distance1.y.value+50;
         equationForDesired.domainIncrement=2;
     } else if (!desiredTime) {//height
-        equationForDesired=[[Equation alloc] initWithFunction:[NSString stringForDouble:self.desiredHeight] variable:@"x"];
+        equationForDesired=[[FunctionEquation alloc] initWithFunction:[NSString stringForDouble:self.desiredHeight]];
         equationForDesired.domainIncrement=5;//3 pixels per graphed point
     }
     equationForDesired.color=[UIColor colorWithRed:0 green:0 blue:1 alpha:.7];

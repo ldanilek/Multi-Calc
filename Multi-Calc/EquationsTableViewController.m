@@ -73,8 +73,8 @@
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
     NSString *titleOfSection = [[self.class arrayOfKindsOfEquations] objectAtIndex:section];
-    NSArray *equationsForType = [self.brain equationsForType:[Equation equationTypeForTitle:titleOfSection]];
-    return [equationsForType count];
+    NSArray *equationsForType = [self.brain equationsOfClass:[Equation classForTitle:titleOfSection]];
+    return [equationsForType count]+1;
 }
 
 - (IBAction)backToMenu:(id)sender {
@@ -115,19 +115,26 @@
             [TestFlight passCheckpoint:@"Edited an Equation's Settings"];
         }
         EditEquationSettingViewController *editvc = segue.destinationViewController;
-        NSArray *equations = [self.brain equationsForType:[Equation equationTypeForTitle:[self tableView:self.tableView titleForHeaderInSection:indexPath.section]]];
+        NSArray *equations = [self.brain equationsOfClass:[Equation classForTitle:[self tableView:self.tableView titleForHeaderInSection:indexPath.section]]];
         Equation *equation = [equations objectAtIndex:indexPath.row];
         editvc.equationToEdit=equation;
         editvc.delegate=self;
     } else if ([segue.identifier equals:@"Edit Equation"]) {
         EquationEditViewController *editvc = segue.destinationViewController;
-        if ([indexPath isKindOfClass:[UIBarButtonItem class]]) {
-            editvc.equationToEdit=[[Equation alloc] initWithFunction:@"" variable:@"x"];
+        
+        NSString *title = [self.tableView cellForRowAtIndexPath:indexPath].textLabel.text;
+        
+        Class typeOfCellTapped = [Equation classForTitle:[self tableView:self.tableView titleForHeaderInSection:indexPath.section]];
+        
+        if ([title containsString:@"New"]||[title containsString:@"Add"]) {
+            Class typeOfNewEquation = typeOfCellTapped;
+            editvc.equationToEdit=[[typeOfNewEquation alloc] initWithFunction:@""];
         } else {
-            NSArray *equations = [self.brain equationsForType:[Equation equationTypeForTitle:[self tableView:self.tableView titleForHeaderInSection:indexPath.section]]];
+            NSArray *equations = [self.brain equationsOfClass:typeOfCellTapped];
             Equation *equation = [equations objectAtIndex:indexPath.row];
             editvc.equationToEdit=equation;
         }
+        
         editvc.delegate=self;
     }
 }
@@ -155,20 +162,45 @@
     if (!cell) {
         cell=[[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:CellIdentifier];
     }
-    cell.accessoryType=UITableViewCellAccessoryDetailDisclosureButton;
-    NSArray *equations = [self.brain equationsForType:[Equation equationTypeForTitle:[self tableView:tableView titleForHeaderInSection:indexPath.section]]];
-    Equation *equation = [equations objectAtIndex:indexPath.row];
-    NSString *title = [equation functionDescription];
-    UIColor *color = equation.color;
-    cell.textLabel.textColor=color;
-    cell.textLabel.text=title;
+    
+    NSArray *equations = [self.brain equationsOfClass:[Equation classForTitle:[self tableView:tableView titleForHeaderInSection:indexPath.section]]];
+    if (indexPath.row<equations.count) {
+        Equation *equation = [equations objectAtIndex:indexPath.row];
+        NSString *title = [equation functionDescription];
+        UIColor *color = equation.color;
+        cell.textLabel.textColor=color;
+        cell.textLabel.text=title;
+        cell.accessoryType=UITableViewCellAccessoryDetailDisclosureButton;
+    } else {
+        cell.accessoryType=UITableViewCellAccessoryDisclosureIndicator;
+        cell.textLabel.textColor=[UIColor blackColor];
+        switch (indexPath.section) {
+            case 0:
+                cell.textLabel.text=@"New Function Equation";
+                break;
+                
+            case 1:
+                cell.textLabel.text=@"New Parametric Equation";
+                break;
+                
+            case 2:
+                cell.textLabel.text=@"New Polar Equation";
+                break;
+                
+            case 3:
+                cell.textLabel.text=@"New Implicit Equation";
+                
+            default:
+                break;
+        }
+    }
     
     return cell;
 }
 
 - (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    NSArray *equations = [self.brain equationsForType:[Equation equationTypeForTitle:[self tableView:tableView titleForHeaderInSection:indexPath.section]]];
+    NSArray *equations = [self.brain equationsOfClass:[Equation classForTitle:[self tableView:tableView titleForHeaderInSection:indexPath.section]]];
     Equation *equation = [equations objectAtIndex:indexPath.row];
     if (editingStyle == UITableViewCellEditingStyleDelete) {
         Equation *toDelete = equation;
@@ -177,6 +209,12 @@
         [tableView deleteRowsAtIndexPaths:@[indexPath] withRowAnimation:UITableViewRowAnimationFade];
     }
 }
+
+- (BOOL)tableView:(UITableView *)tableView canEditRowAtIndexPath:(NSIndexPath *)indexPath {
+    NSArray *equations = [self.brain equationsOfClass:[Equation classForTitle:[self tableView:tableView titleForHeaderInSection:indexPath.section]]];
+    return equations.count!=indexPath.row;
+}
+
 #pragma mark - Table view delegate
 
 - (BOOL)shouldPerformSegueWithIdentifier:(NSString *)identifier sender:(id)sender {

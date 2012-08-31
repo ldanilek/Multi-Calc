@@ -11,6 +11,11 @@
 #import "NSArray+Convenience.h"
 #import "UIBezierPath+ColorPath.h"
 
+#import "FunctionEquation.h"
+#import "ParametricEquation.h"
+#import "PolarEquation.h"
+#import "ImplicitEquation.h"
+
 @interface MockPinchGestureRecognizer : NSObject
 
 @property CGPoint location;
@@ -609,17 +614,17 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
 {
     UIBezierPath *path;
     NSMutableArray *paths = [NSMutableArray array];
-    if (equation.type==EquationTypeFunction) {
+    if ([equation isKindOfClass:[FunctionEquation class]]) {
         paths=[[self function:equation.function increment:equation.domainIncrement] mutableCopy];
-    } else if (equation.type==EquationTypeParametric) {
-        path=[self parametricX:equation.function Y:equation.functionY min:equation.minDomain max:equation.maxDomain increment:equation.domainIncrement];
-    } else if (equation.type==EquationTypePolar) {
+    } else if ([equation isKindOfClass:[ParametricEquation class]]) {
+        path=[self parametricX:equation.function Y:[(ParametricEquation *)equation functionY] min:equation.minDomain max:equation.maxDomain increment:equation.domainIncrement];
+    } else if ([equation isKindOfClass:[PolarEquation class]]) {
         path=[self polar:equation.function min:equation.minDomain max:equation.maxDomain increment:equation.domainIncrement];
-    } else if (equation.type==EquationTypeImplicit) {
+    } else if ([equation isKindOfClass:[ImplicitEquation class]]) {
         if ([equation.functionString relationship]==isEqualTo) {
-            path=[self implicitExact:equation.implicitValues];
+            path=[self implicitExact:[(ImplicitEquation *)equation implicitValues]];
         } else {
-            path=[self implicit:equation.implicitFunction relationship:[equation.functionString relationship]];
+            path=[self implicit:[(ImplicitEquation *)equation implicitFunction] relationship:[equation.functionString relationship]];
         }
     }
     if (path) {

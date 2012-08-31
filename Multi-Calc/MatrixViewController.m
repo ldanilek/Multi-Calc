@@ -14,6 +14,7 @@
 @interface MatrixViewController () <UIAlertViewDelegate>
 
 @property (strong, nonatomic) NSArray *possibleOperatorMatricesNames;
+@property (nonatomic) BOOL adding;
 @property (strong, nonatomic) UIPopoverController *popover;
 
 @end
@@ -53,11 +54,17 @@
 
 - (void)matrixPicker:(UIViewController <MatrixPicker> *)picker pickedMatrixAtIndex:(unsigned int)index {
     [self cancel];
-    [self.brain multiplyMatrix:(unsigned int)self.matrixIndex byMatrix:(unsigned int)index];
+    if (self.adding) {//add
+        [self.brain addMatrix:self.matrixIndex toPickedMatrix:index];
+    } else {
+        [self.brain multiplyMatrix:(unsigned int)self.matrixIndex byMatrix:(unsigned int)index];
+    }
+    
     [self.navigationController popViewControllerAnimated:YES];
 }
 
 - (IBAction)multiply:(UIView *)sender {
+    self.adding=NO;
     self.possibleOperatorMatricesNames=[self.brain matrixNamesForMultiplyingBy:self.matrixIndex];
     
     MatricesTableViewController <MatrixPicker> *picker = (MatricesTableViewController <MatrixPicker> *)[[MatricesTableViewController alloc] init];
@@ -77,7 +84,29 @@
     }
 }
 
+- (IBAction)add:(UIView *)sender {
+    self.adding=YES;
+    self.possibleOperatorMatricesNames=[self.brain matrixNamesForAddingTo:self.matrixIndex];
+    
+    MatricesTableViewController <MatrixPicker> *picker = (MatricesTableViewController <MatrixPicker> *)[[MatricesTableViewController alloc] init];
+    picker.dataSource=self;
+    picker.title=@"Multiply by";
+    if (UIUserInterfaceIdiomPad==[[UIDevice currentDevice] userInterfaceIdiom]) {
+        picker.contentSizeForViewInPopover=CGSizeMake(400, 500);
+        UIPopoverController *popover = [[UIPopoverController alloc] initWithContentViewController:picker];
+        [popover presentPopoverFromRect:sender.frame inView:self.view permittedArrowDirections:UIPopoverArrowDirectionAny animated:YES];
+        self.popover=popover;
+    } else {
+        UINavigationController *navigation = [[UINavigationController alloc] initWithRootViewController:picker];
+        [self presentViewController:navigation animated:YES completion:^{
+            picker.navigationItem.rightBarButtonItem=nil;
+            picker.navigationItem.leftBarButtonItem=[[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel target:self action:@selector(dismissModalViewControllerAnimated:)];
+        }];
+    }
+}
+
 - (IBAction)scalarMultiply:(id)sender {
+    self.adding=NO;
     UIAlertView *scalarQuestion = [[UIAlertView alloc] initWithTitle:@"Input Scalar:" message:nil delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Enter", nil];
     scalarQuestion.alertViewStyle=UIAlertViewStylePlainTextInput;
     [scalarQuestion show];
@@ -293,7 +322,17 @@
 }
 
 - (void)reloadAllMatrixValue {
-    [self.scrollView.subviews makeObjectsPerformSelector:@selector(removeFromSuperview)];
+    [[self.scrollView.subviews copy] performOnObjects:^(UIView *subview) {
+        if ([subview isKindOfClass:[[self.columnDeleteButtons lastObject] class]]) {
+            [subview removeFromSuperview];
+        } else if (subview.frame.size.width==BORDER_WIDTH) {
+            [subview removeFromSuperview];
+        } else if (subview.frame.size.height==BORDER_WIDTH) {
+            [subview removeFromSuperview];
+        } else if ([subview isKindOfClass:[[[self.textFieldRows lastObject] lastObject] class]]) {
+            [subview removeFromSuperview];
+        }
+    }];
     self.textFieldRows=nil;
     self.rowDeleteButtons=nil;
     self.columnDeleteButtons=nil;
@@ -327,42 +366,36 @@
 
 - (NSArray *)columnDeleteButtons {
     if (!_columnDeleteButtons) {
-        if (self.columns>1) {
-            
-            NSMutableArray *mutableButtons = [NSMutableArray array];
-            
-            for (int column=1; column<=self.columns; column++) {
-                UITextField *field = [self textFieldForRow:self.rows column:column extra:NO];
-                CGPoint center = field.center;
-                center.y+=70;
-                
-                [mutableButtons addObject:[self deleteButtonWithCenter:center]];
-            }
-            
-            _columnDeleteButtons = [mutableButtons copy];
+        NSMutableArray *mutableButtons = [NSMutableArray array];
+        
+        for (int column=1; column<=self.columns; column++) {
+            UITextField *field = [self textFieldForRow:self.rows column:column extra:NO];
+            CGPoint center = field.center;
+            center.y+=70;
+            UIView *button = [self deleteButtonWithCenter:center];
+            button.hidden=(self.columns<=1);
+            [mutableButtons addObject:button];
         }
         
+        _columnDeleteButtons = [mutableButtons copy];
     }
     return _columnDeleteButtons;
 }
 
 - (NSArray *)rowDeleteButtons {
     if (!_rowDeleteButtons) {
-        if (self.rows>1) {
-            
-            NSMutableArray *mutableButtons = [NSMutableArray array];
-            
-            for (int row=1; row<=self.rows; row++) {
-                UITextField *field = [self textFieldForRow:row column:self.columns extra:NO];
-                CGPoint center = field.center;
-                center.x+=160;
-                
-                [mutableButtons addObject:[self deleteButtonWithCenter:center]];
-            }
-            
-            _rowDeleteButtons = [mutableButtons copy];
+        NSMutableArray *mutableButtons = [NSMutableArray array];
+        
+        for (int row=1; row<=self.rows; row++) {
+            UITextField *field = [self textFieldForRow:row column:self.columns extra:NO];
+            CGPoint center = field.center;
+            center.x+=160;
+            UIView *button = [self deleteButtonWithCenter:center];
+            button.hidden=(self.rows<=1);
+            [mutableButtons addObject:button];
         }
         
+        _rowDeleteButtons = [mutableButtons copy];
     }
     return _rowDeleteButtons;
 }
@@ -375,11 +408,11 @@
     double bottom = bottomFrame.origin.y+bottomFrame.size.height;
     
     self.scrollView.contentSize=CGSizeMake(right, bottom);
+    [self.scrollView flashScrollIndicators];
 }
 
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
-    [self.scrollView flashScrollIndicators];
 }
 
 - (void)viewDidLoad
@@ -412,7 +445,7 @@
 
 - (void)resetBorders {
     [[self.scrollView.subviews filter:^BOOL(UIView *view) {
-        return (([view isMemberOfClass:[UIView class]])||[view isMemberOfClass:[UIButton class]]);//just a view
+        return ((view.frame.size.height==BORDER_WIDTH)||(view.frame.size.width==BORDER_WIDTH)||[view isMemberOfClass:[UIButton class]]);//just a view
     }] makeObjectsPerformSelector:@selector(removeFromSuperview)];
     self.columnDeleteButtons=nil;
     self.rowDeleteButtons=nil;

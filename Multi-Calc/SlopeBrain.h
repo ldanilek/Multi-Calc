@@ -16,7 +16,9 @@
 @property (nonatomic, strong) NSString *variable;
 @property (strong, nonatomic) Function slope;
 @property (nonatomic) double slopeAtX;
+@property (nonatomic) double perpendicularSlopeAtX;
 @property (strong) id <MathExpressionProtocol> tangent;
+@property (strong) id <MathExpressionProtocol> perpendicular;
 @property (strong) id <MathExpressionProtocol> derivative;
 
 @end

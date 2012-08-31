@@ -21,12 +21,8 @@
 }
 
 - (void)calculateArea {
-    if (self.antidifferentiated) {
-        Function antiderivative = [self.antidifferentiated functionWithVariable:self.variable];
-        self.area = antiderivative(self.end)-antiderivative(self.start);
-    } else {
-        self.inputsGood=NO;
-    }
+    Function2Inputs antidiff = [self.curve definiteIntegralWithRespectTo:self.variable];
+    self.area=antidiff(self.start, self.end);
 }
 
 - (void)loadInputs {
@@ -46,30 +42,16 @@
     self.end = [endString analyzeExpression].value;
 }
 
-- (BOOL)inputsGood {
-    if (!_inputsGood) {
-        //bad
-        self.outputs=[NSArray arrayWithObjects:@"Coming", @"Soon", nil];
-    }
-    return _inputsGood;
-}
-
 - (void)compute
 {
-    self.inputsGood=YES;
 	[self loadInputs];
-    
-	if (![self inputsGood]) return;
     //add programming stuff
-    
     
     [self calculateArea];
     
-    if (![self inputsGood]) return;
-    
     NSString *antiderivativeDisplay = [[self.antidifferentiated display] stringByAppendingString:@"+c"];
     if (!antiderivativeDisplay) {
-        antiderivativeDisplay=@"c";
+        antiderivativeDisplay=@"Coming Soon";
     }
     self.outputs=[NSArray arrayWithObjects:[NSString displayOfDouble:self.area], antiderivativeDisplay, nil];
 }

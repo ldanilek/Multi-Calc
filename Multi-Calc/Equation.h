@@ -13,35 +13,23 @@
 
 #define DEFAULT_EQUATION_BOUNDS_VALUE NIL_VALUE
 
-typedef enum {
-    EquationTypeFunction,
-    EquationTypeParametric,
-    EquationTypePolar,
-    EquationTypeImplicit
-} EquationType;
-
 @interface Equation : NSObject <NSCopying> //for use in dictionary
+
++ (Class)classForTitle:(NSString *)title;
 
 - (BOOL)fast;
 + (Equation *)lineFromPointA:(NumberCoordinate *)a toPointB:(NumberCoordinate *)b;//bounds to stop at these points
 - (BOOL)isEqualToEquation:(Equation *)equation;
 - (NSString *)functionDescription;
-+ (NSString *)variableForType:(EquationType)type;
-+ (NSString *)dependentVariableDisplayForType:(EquationType)type;
-+ (EquationType)equationTypeForTitle:(NSString *)title;
++ (NSString *)independentVariableDisplay;
 - (NSDictionary *)archiveCopy;
 + (Equation *)equationForDictionary:(NSDictionary *)dict;
-- (id)initWithFunction:(NSString *)function variable:(NSString *)variable;
-@property (nonatomic) EquationType type;
+- (id)initWithFunction:(NSString *)function;
 @property (nonatomic, strong) NSString *variable;
 @property (nonatomic, strong) NSString *functionString;
-@property (nonatomic, strong) NSString *functionYString;///parametric only
 @property (nonatomic) BOOL graph;
 @property (nonatomic) BOOL table;
 @property (nonatomic, strong) Function function;
-@property (nonatomic, strong) Function functionY;//only if parametric
-@property (nonatomic, strong) ImplicitFunction implicitFunction;//only if implicit
-@property (nonatomic, strong) RootImplicit implicitValues;
 
 @property (strong, nonatomic) id color;
 
@@ -51,7 +39,6 @@ typedef enum {
 @property (nonatomic) double domainIncrement;//for functions, this is in pixels per point graphed
 
 @property (nonatomic, strong) id <MathExpressionProtocol> expression;
-@property (nonatomic, strong) id <MathExpressionProtocol> expressionY;
 
 - initWithExpression:(id <MathExpressionProtocol>)expression;
 

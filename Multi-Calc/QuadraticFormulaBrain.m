@@ -7,8 +7,8 @@
 //
 
 #import "QuadraticFormulaBrain.h"
-#import "Equation.h"
 #import "Expression.h"
+#import "FunctionEquation.h"
 
 @implementation QuadraticFormulaBrain
 
@@ -32,7 +32,7 @@
 
 - (NSArray *)equationsForGraphing {
     //[self compute];
-    Equation *parabola = [[Equation alloc] initWithFunction:[NSString stringWithFormat:@"%gx^2+%gx+%g", self.a.value, self.b.value, self.c.value] variable:@"x"];
+    Equation *parabola = [[FunctionEquation alloc] initWithFunction:[NSString stringWithFormat:@"%gx^2+%gx+%g", self.a.value, self.b.value, self.c.value]];
     parabola.color=[UIColor colorWithRed:0 green:0 blue:.2 alpha:1];
     return @[parabola];
 }

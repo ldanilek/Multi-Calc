@@ -28,14 +28,12 @@ typedef struct {
 - (void)replaceEquation:(Equation *)equation withEquation:(Equation *)equation;
 - (void)storeEquation:(Equation *)equation;
 - (void)removeEquation:(Equation *)equation;
-- (NSArray *)equationsForType:(EquationType)equationType;//equations
+- (NSArray *)equationsOfClass:(Class)equationClass;//equations
 - (NSArray *)allEquations;//equations of dictionaries
 - (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polarCoordinate;
 - (NSArray *)graphEquations;//equations
 - (NSArray *)tableEquations;
-- (NSArray *)functionsForParametric:(Equation *)equation;
-- (Function)functionForEquation:(NSString *)equation variable:(NSString *)variable;
-- (Function)functionForEquation:(Equation *)equation;
+
 - (void)deleteCharacter;
 
 - (void)deleteExpressionIndex:(int)index;

@@ -9,6 +9,8 @@
 #import "EquationEditViewController.h"
 #import "CalculatorButtonsView.h"
 #import "NSString+MathematicAnalyzation.h"
+#import "ImplicitEquation.h"
+#import "ParametricEquation.h"
 
 @interface EquationEditViewController () <UIActionSheetDelegate>
 @property (weak, nonatomic) IBOutlet UISegmentedControl *parametricInputControl;
@@ -114,29 +116,17 @@
 }
 
 - (IBAction)parametricInputValueChanged:(UISegmentedControl *)sender {
+    ParametricEquation *newEquation = (ParametricEquation *)self.changedEquation;
     if (self.parametricInputControl.selectedSegmentIndex) {
         self.changedEquation.functionString=[self currentText];
-        [self setText:self.changedEquation.functionYString];
+        [self setText:newEquation.functionYString];
     } else {
-        self.changedEquation.functionYString=[self currentText];
+        newEquation.functionYString=[self currentText];
         [self setText:self.changedEquation.functionString];
     }
 }
 
 #define CURSOR @"|"
-
-@synthesize parametricInputControl = _parametricInputControl;
-@synthesize implicitInputControl = _implicitInputControl;
-
-@synthesize buttonViews=_buttonViews;
-@synthesize buttonScrollView = _buttonScrollView;
-@synthesize equationTextView = _equationTextView;
-@synthesize typeControl = _typeControl;
-@synthesize variableButton = _variableButton;
-
-@synthesize equationToEdit=_equationToEdit;
-
-
 #define CURSOR_BLINK_TIME .56
 
 @synthesize cursorIndex=_cursorIndex;
@@ -234,7 +224,9 @@
 - (void)clear {
     [self noBlinkingOrCursor];
     self.changedEquation.functionString=@"";
-    self.changedEquation.functionYString=@"";
+    if ([self.changedEquation respondsToSelector:@selector(setFunctionYString:)]) {
+        [(ParametricEquation *)self.changedEquation setFunctionYString:@""];
+    }
     self.equationTextView.text=@"";
     self.cursorIndex=0;
     [self blink];
@@ -270,40 +262,21 @@
     [self addToDisplay:(NSString *)sender.titleLabel.text];
 }
 
-@synthesize changedEquation=_changedEquation;
-
 - (Equation *)changedEquation {
     if (!_changedEquation) {
-        _changedEquation=[[Equation alloc] initWithFunction:self.equationToEdit.functionString variable:self.equationToEdit.variable];
-        _changedEquation.type=self.equationToEdit.type;
-        _changedEquation.graph=self.equationToEdit.graph;
-        _changedEquation.table=self.equationToEdit.table;
-        _changedEquation.color=self.equationToEdit.color;
-        if (_changedEquation.type==EquationTypeParametric) {
-            _changedEquation.functionYString=self.equationToEdit.functionYString;
-        } else {
-            _changedEquation.functionYString=@"";
-        }
+        _changedEquation=[self.equationToEdit copy];
     }
     return _changedEquation;
-}
-
-- (unsigned int)indexOfType:(EquationType)type {
-    for (int index=0; index<self.typeControl.numberOfSegments; index++) {
-        EquationType typeForIndex = [self typeForTitle:[self.typeControl titleForSegmentAtIndex:index]];
-        if (typeForIndex==type) {
-            return index;
-        }
-    }
-    NSLog(@"Unrecognized Type");
-    return EquationTypeFunction;
 }
 
 - (void)viewWillAppear:(BOOL)animated {
     if (!self.hasAppeared) {
         [self.variableButton setTitle:self.changedEquation.variable forState:UIControlStateNormal];
-        if (self.changedEquation.type==EquationTypeImplicit) {
+        if ([self.changedEquation isKindOfClass:[ImplicitEquation class]]) {
             NSString *relationship = [self.changedEquation.functionString relationshipString];
+            if (!self.changedEquation.functionString.length) {
+                self.changedEquation.functionString=relationship;
+            }
             NSString *before = [self.changedEquation.functionString substringToIndex:[self.changedEquation.functionString rangeOfString:relationship].location];
             NSString *after = [self.changedEquation.functionString substringFromIndex:[self.changedEquation.functionString rangeOfString:relationship].location+1];
             self.leftImplicit=before;
@@ -314,9 +287,8 @@
         } else {
             [self setText:self.changedEquation.functionString];
         }
-        self.typeControl.selectedSegmentIndex=[self indexOfType:self.changedEquation.type];
-        self.parametricInputControl.hidden=self.changedEquation.type!=EquationTypeParametric;
-        self.implicitInputControl.hidden=self.changedEquation.type!=EquationTypeImplicit;
+        self.parametricInputControl.hidden=![self.changedEquation isKindOfClass:[ParametricEquation class]];
+        self.implicitInputControl.hidden=![self.changedEquation isKindOfClass:[ImplicitEquation class]];
         self.equationTextView.textColor=self.changedEquation.color;
         self.cursorIndex=self.equationTextView.text.length;
         [self blink];
@@ -338,88 +310,12 @@
     [super viewDidLoad];
 }
 
-- (void)viewDidUnload
-{
-    [self setButtonScrollView:nil];
-    [self setEquationTextView:nil];
-    [self setTypeControl:nil];
-    [self setVariableButton:nil];
-    [self setParametricInputControl:nil];
-    [self setImplicitInputControl:nil];
-    [super viewDidUnload];
-    // Release any retained subviews of the main view.
-}
-
-- (EquationType)typeForTitle:(NSString *)title {
-    if ([title equals:@"Y ="]) {
-        return EquationTypeFunction;
-    } else if ([title equals:[self.typeControl titleForSegmentAtIndex:1]]) {
-        return EquationTypeParametric;
-    } else if ([title equals:@"r ="]) {
-        return EquationTypePolar;
-    } else if ([title equals:[self.typeControl titleForSegmentAtIndex:3]]) {
-        return EquationTypeImplicit;
-    } else {
-        NSLog(@"Unrecognized Type");
-        return EquationTypeFunction;
-    }
-}
-
 - (void)makeVariableSmaller {
     self.variableButton.frame=CGRectMake(self.variableButton.frame.origin.x, self.variableButton.frame.origin.y, self.variableButton.frame.size.width/2.2, self.variableButton.frame.size.height);
 }
 
 - (void)makeVariableBigger {
     self.variableButton.frame=CGRectMake(self.variableButton.frame.origin.x, self.variableButton.frame.origin.y, self.variableButton.frame.size.width*2.2, self.variableButton.frame.size.height);
-}
-
-- (IBAction)typeChanged:(UISegmentedControl *)sender
-{
-    if ([@"=" equals:self.changedEquation.functionString]) {
-        self.changedEquation.functionString=@"";
-    }
-    [self noBlinkingOrCursor];
-    NSString *title = [sender titleForSegmentAtIndex:sender.selectedSegmentIndex];
-    self.changedEquation.type=[self typeForTitle:title];
-    self.changedEquation.variable=[Equation variableForType:self.changedEquation.type];
-    self.equationTextView.text = [self.equationTextView.text stringByReplacingOccurrencesOfString:self.variableButton.titleLabel.text withString:self.changedEquation.variable];
-    [self.variableButton setTitle:self.changedEquation.variable forState:UIControlStateNormal];
-    if (self.parametricInputControl.hidden||!self.parametricInputControl.selectedSegmentIndex) {
-        if (self.implicitInputControl.hidden) {
-            self.changedEquation.functionString=self.equationTextView.text;
-        } else {
-            if (self.implicitInputControl.selectedSegmentIndex==0) {
-                self.leftImplicit=self.equationTextView.text;
-            } else if (self.implicitInputControl.selectedSegmentIndex==2) {
-                self.rightImplicit=self.equationTextView.text;
-            }
-        }
-    } else {
-        self.changedEquation.functionYString=self.equationTextView.text;
-    }
-    if (!self.implicitInputControl.hidden) {
-        [self makeVariableBigger];
-    }
-    self.parametricInputControl.hidden=self.changedEquation.type!=EquationTypeParametric;
-    self.parametricInputControl.selectedSegmentIndex=0;
-    self.implicitInputControl.hidden=self.changedEquation.type!=EquationTypeImplicit;
-    self.implicitInputControl.selectedSegmentIndex=0;
-    self.equationTextView.text=self.changedEquation.functionString;
-    
-    if (!self.implicitInputControl.hidden) {
-        if (![self.changedEquation.functionString containsString:[self.changedEquation.functionString relationshipString]]) {
-            self.changedEquation.functionString=@"=";
-        }
-        NSString *relationship = [self.changedEquation.functionString relationshipString];
-        self.implicitRelationship=relationship;
-        self.leftImplicit= [self.changedEquation.functionString substringToIndex:[self.changedEquation.functionString rangeOfString:relationship].location];
-        [self setText:self.leftImplicit];
-        self.rightImplicit=[self.changedEquation.functionString substringFromIndex:[self.changedEquation.functionString rangeOfString:relationship].location+1];
-        [self makeVariableSmaller];
-    }
-    
-    self.cursorIndex=self.equationTextView.text.length;
-    [self blink];
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
@@ -429,9 +325,9 @@
 
 - (IBAction)save:(id)sender {
     [self noBlinkingOrCursor];
-    if (self.changedEquation.type==EquationTypeParametric&&self.parametricInputControl.selectedSegmentIndex) {
-        self.changedEquation.functionYString=[self.equationTextView.text preRenderForCalculation];
-    } else if (self.changedEquation.type==EquationTypeImplicit) {
+    if ([self.changedEquation isKindOfClass:[ParametricEquation class]]&&self.parametricInputControl.selectedSegmentIndex) {
+        [(ParametricEquation *)self.changedEquation setFunctionYString:[self.equationTextView.text preRenderForCalculation]];
+    } else if ([self.changedEquation isKindOfClass:[ImplicitEquation class]]) {
         if (self.implicitInputControl.selectedSegmentIndex==0) {
             self.leftImplicit=[self currentText];
         } else if (self.implicitInputControl.selectedSegmentIndex==2) {

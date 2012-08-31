@@ -7,7 +7,7 @@
 //
 
 #import "System2EquationsBrain.h"
-#import "Equation.h"
+#import "FunctionEquation.h"
 
 @implementation System2EquationsBrain
 
@@ -22,8 +22,8 @@
     NSString *format = @"(%g-%gx)/%g";
     NSString *firstEquation = [NSString stringWithFormat:format, self.c, self.a, self.b];
     NSString *secondEquation = [NSString stringWithFormat:format, self.f, self.d, self.e];
-    Equation *first = [[Equation alloc] initWithFunction:firstEquation variable:@"x"];
-    Equation *second = [[Equation alloc] initWithFunction:secondEquation variable:@"x"];
+    Equation *first = [[FunctionEquation alloc] initWithFunction:firstEquation];
+    Equation *second = [[FunctionEquation alloc] initWithFunction:secondEquation];
     return [NSArray arrayWithObjects:first, second, nil];
 }
 

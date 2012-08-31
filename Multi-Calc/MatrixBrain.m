@@ -55,11 +55,32 @@
     self.matrices = [self.matrices arrayByAddingObject:multiplied];
 }
 
+- (void)addMatrix:(unsigned int)matrixIndex toPickedMatrix:(unsigned int)otherMatrixPicked {
+    NumberMatrix *firstMatrix = [self.matrices objectAtIndex:matrixIndex];
+    NSArray *otherMatrices = [self matricesToAddTo:firstMatrix];
+    NumberMatrix *otherMatrix = [otherMatrices objectAtIndex:otherMatrixPicked];
+    NumberMatrix *sum = [firstMatrix addMatrix:otherMatrix];
+    self.matrices=[self.matrices arrayByAddingObject:sum];
+}
+
 - (NSArray *)matricesToMultiplyBy:(NumberMatrix *)matrix {
     NSMutableArray *mutableMatrices=[NSMutableArray arrayWithCapacity:self.matrices.count-1];
     for (NumberMatrix *otherMatrix in self.matrices) {
         NumberMatrix *multiply = [matrix multiplyBy:otherMatrix];
         if (multiply) {
+            if (![otherMatrix isEqual:matrix]) {
+                [mutableMatrices addObject:otherMatrix];
+            }
+        }
+    }
+    return [mutableMatrices copy];
+}
+
+- (NSArray *)matricesToAddTo:(NumberMatrix *)matrix {
+    NSMutableArray *mutableMatrices=[NSMutableArray arrayWithCapacity:self.matrices.count-1];
+    for (NumberMatrix *otherMatrix in self.matrices) {
+        NumberMatrix *add = [matrix addMatrix:otherMatrix];
+        if (add) {
             if (![otherMatrix isEqual:matrix]) {
                 [mutableMatrices addObject:otherMatrix];
             }
@@ -217,6 +238,16 @@
     NSMutableArray *mutableNames=[NSMutableArray array];
     NumberMatrix *matrix = [self.matrices objectAtIndex:matrixIndex];
     NSArray *matricesToMultiply = [self matricesToMultiplyBy:matrix];
+    for (NumberMatrix *otherMatrix in matricesToMultiply) {
+        [mutableNames addObject:[NSString stringWithFormat:@"[%@]", otherMatrix.name]];
+    }
+    return [mutableNames copy];
+}
+
+- (NSArray *)matrixNamesForAddingTo:(unsigned int)matrixIndex {
+    NSMutableArray *mutableNames=[NSMutableArray array];
+    NumberMatrix *matrix = [self.matrices objectAtIndex:matrixIndex];
+    NSArray *matricesToMultiply = [self matricesToAddTo:matrix];
     for (NumberMatrix *otherMatrix in matricesToMultiply) {
         [mutableNames addObject:[NSString stringWithFormat:@"[%@]", otherMatrix.name]];
     }

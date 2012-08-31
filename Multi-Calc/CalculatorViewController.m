@@ -13,6 +13,8 @@
 #import "NSArray+Convenience.h"
 #import "MultiCalcProtocol.h"
 
+#import "ImplicitEquation.h"
+
 #import "CalculatorBrain.h"
 #import "CalculatorButtonsView.h"
 
@@ -818,14 +820,16 @@ static BOOL orientationsOpposite(UIInterfaceOrientation first, UIInterfaceOrient
 
 - (void)reloadEquations {
     for (Equation *equation in self.brain.equations) {
-        Function function = equation.function;
-        if (equation.type==EquationTypeImplicit) {
-            RootImplicit implicitRoot = equation.implicitValues;
+        if ([equation isKindOfClass:[ImplicitEquation class]]) {
+            ImplicitEquation *implicitEquation = (ImplicitEquation *)equation;
+            RootImplicit implicitRoot = implicitEquation.implicitValues;
             double root2 = implicitRoot(2,4,1);
             NSLog(@"Root : %g", root2);
+        } else {
+            Function function = equation.function;
+            double function2 = function(2);
+            NSLog(@"Function: %g", function2);
         }
-        double function2 = function(2);
-        NSLog(@"Function: %g", function2);
     }
 }
 

@@ -28,7 +28,7 @@
 }
 
 - (NSArray *)equationsForGraphing {
-    [self compute];
+    if (!self.expression)[self compute];
     return @[[self.expression equationColored:[UIColor blueColor]]];
 }
 

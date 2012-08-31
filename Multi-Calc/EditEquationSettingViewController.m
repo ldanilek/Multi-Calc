@@ -88,12 +88,7 @@
 
 - (Equation *)changedEquation {
     if (!_changedEquation) {
-        _changedEquation=[[Equation alloc] initWithFunction:self.equationToEdit.functionString variable:self.equationToEdit.variable];
-        _changedEquation.table=self.equationToEdit.table;
-        _changedEquation.graph=self.equationToEdit.graph;
-        _changedEquation.color=self.equationToEdit.color;
-        _changedEquation.type=self.equationToEdit.type;
-        _changedEquation.functionYString=self.equationToEdit.functionYString;
+        _changedEquation=[Equation equationForDictionary:[self.equationToEdit archiveCopy]];
     }
     return _changedEquation;
 }

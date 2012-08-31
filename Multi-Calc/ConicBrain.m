@@ -7,6 +7,9 @@
 //
 
 #import "ConicBrain.h"
+#import "FunctionEquation.h"
+#import "ImplicitEquation.h"
+#import "ParametricEquation.h"
 
 @implementation ConicBrain
 @synthesize asymptote1, asymptote2;
@@ -93,14 +96,13 @@
     UIColor *conicColor= [UIColor colorWithRed:0 green:.3 blue:1 alpha:1];
     NSMutableArray *conics = [NSMutableArray array];
     for (NSString *equationString in [self stringEquationsOfConic]) {
-        Equation *equation = [[Equation alloc] initWithFunction:equationString variable:@"x"];
+        Equation *equation = [[FunctionEquation alloc] initWithFunction:equationString];
         equation.color=conicColor;
         equation.domainIncrement=1.0/3.0;//one graph point every 1/3 pixel
         [conics addObject:equation];
     }
     NSString *implicitEquationString = [NSString stringWithFormat:@"%gx^2+%gxy+%gy^2+%gx+%gy+%g=0", self.A.value, self.B.value, self.C.value, self.D.value, self.E.value, self.F.value];
-    Equation *equation = [[Equation alloc] initWithFunction:implicitEquationString variable:@"y"];
-    equation.type=EquationTypeImplicit;
+    Equation *equation = [[ImplicitEquation alloc] initWithFunction:implicitEquationString];
     equation.color=conicColor;
     [conics addObject:equation];
     return [conics copy];
@@ -226,12 +228,10 @@
     Equation *equation;
     if ([[equationString lowercaseString] hasPrefix:@"x="]) {
         equationString=[[equationString lowercaseString] deleteSubstring:@"x="];
-        equation=[[Equation alloc] initWithFunction:equationString variable:@"t"];
-        equation.functionYString=@"t";
-        equation.type=EquationTypeParametric;//should be by default anyway, but just to make sure
+        equation=[[ParametricEquation alloc] initWithFunction:equationString yFunction:@"t"];
     } else {
         equationString=[[equationString lowercaseString] deleteSubstring:@"y="];
-        equation=[[Equation alloc] initWithFunction:equationString variable:@"x"];
+        equation=[[FunctionEquation alloc] initWithFunction:equationString];
     }
     self.directrix=equation;
 }
@@ -380,10 +380,10 @@
             double h=self.center.x.value;
             double k = self.center.y.value;//y-k=slope(x-h)
             NSString *equation = [NSString stringWithFormat:@"%g(x-%g)+%g", self.slope, h, k];
-            Equation *oneAsymptote = [[Equation alloc] initWithFunction:equation variable:@"x"];
+            Equation *oneAsymptote = [[FunctionEquation alloc] initWithFunction:equation];
             self.slope*=-1;
             equation = [NSString stringWithFormat:@"%g(x-%g)+%g", self.slope, h, k];
-            Equation *twoAsymptote = [[Equation alloc] initWithFunction:equation variable:@"x"];
+            Equation *twoAsymptote = [[FunctionEquation alloc] initWithFunction:equation];
             UIColor *asymptoteColor = [UIColor colorWithRed:.6 green:.6 blue:.6 alpha:.5];
             oneAsymptote.color=asymptoteColor;
             twoAsymptote.color=asymptoteColor;
@@ -406,7 +406,7 @@
             }
         }
         if (self.conicType==ConicParabola&&[self.vertex1 goodAndNotBlank]&&self.directrix) {
-            if (self.directrix.type==EquationTypeParametric) {//vertical directrix Left Right
+            if ([self.directrix isKindOfClass:[ParametricEquation class]]) {//vertical directrix Left Right
                 self.orientation=OrientationLeftRight;
                 double directrixValue = self.directrix.function(2);
                 double h = self.vertex1.x.value;//h-p=directrixValue
@@ -424,7 +424,7 @@
         }
         if (self.conicType==ConicParabola&&[self.focus1 goodAndNotBlank]&&self.directrix) {
             double directrixValue = self.directrix.function(2);
-            if (self.directrix.type==EquationTypeParametric) {//left or right parabola
+            if ([self.directrix isKindOfClass:[ParametricEquation class]]) {//left or right parabola
                 self.orientation=OrientationLeftRight;
                 NumberCoordinate * pointOnDirectrix=[[NumberCoordinate alloc] initWithX:[NumberValue value:directrixValue] y:[NumberValue value:self.focus1.y.value] z:[NumberValue error:ERROR_BLANKINPUT]];
                 self.vertex1=[pointOnDirectrix midpointWithPoint:self.focus1];
@@ -594,7 +594,7 @@
             double Xf = self.focus1.x.value;
             double Yf = self.focus1.y.value;
             double e = self.eccentricity;
-            if (self.directrix.type==EquationTypeFunction) {
+            if ([self.directrix isKindOfClass:[FunctionEquation class]]) {
                 double Yd = self.directrix.function(100);
                 //e*sqrt((x-x)^2 + (y-Yd)^2)=sqrt((x-Xf)^2+(y-Yf)^2)
                 //e^2(y-Yd)^2 = (x-Xf)^2 + (y-Yf)^2
@@ -633,14 +633,12 @@
 }
 
 - (void)setVerticalDirectrix:(double)translationRight {
-    Equation *directrixEquation = [[Equation alloc] initWithFunction:[NSString stringWithFormat:@"%g", translationRight] variable:@"t"];
-    directrixEquation.type=EquationTypeParametric;
-    directrixEquation.functionYString=@"t";
+    Equation *directrixEquation = [[ParametricEquation alloc] initWithFunction:[NSString stringWithFormat:@"%g", translationRight] yFunction:@"t"];
     self.directrix=directrixEquation;
 }
 
 - (void)setHorizontalDirectrix:(double)translationUp {
-    Equation *directrixEquation = [[Equation alloc] initWithFunction:[NSString stringWithFormat:@"%g", translationUp] variable:@"x"];
+    Equation *directrixEquation = [[FunctionEquation alloc] initWithFunction:[NSString stringWithFormat:@"%g", translationUp]];
     self.directrix=directrixEquation;
 }
 

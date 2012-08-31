@@ -17,6 +17,11 @@
 #import "NSString+ConvenienceString.h"
 #import "NSString+MathematicAnalyzation.h"
 
+#import "ParametricEquation.h"
+#import "ImplicitEquation.h"
+#import "PolarEquation.h"
+#import "FunctionEquation.h"
+
 @interface TableViewController () <UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate, UIAlertViewDelegate>
 
 @property (nonatomic) BOOL onScreen;
@@ -218,11 +223,11 @@
 @synthesize customIndependent=_customIndependent;
 
 - (NSString *)sectionHeaderForEquation:(Equation *)equation {
-    if (equation.type==EquationTypeParametric) {
-        return [NSString stringWithFormat:@" X=%@, Y=%@ ", equation.functionString, equation.functionYString];
-    } else if (equation.type==EquationTypePolar) {
+    if ([equation isKindOfClass:[ParametricEquation class]]) {
+        return [NSString stringWithFormat:@" X=%@, Y=%@ ", equation.functionString, [(ParametricEquation *)equation functionYString]];
+    } else if ([equation isKindOfClass:[PolarEquation class]]) {
         return [NSString stringWithFormat:@" r=%@ ",equation.functionString];
-    } else if (equation.type==EquationTypeImplicit) {
+    } else if ([equation isKindOfClass:[ImplicitEquation class]]) {
         return equation.functionString;
     } else {
         return [NSString stringWithFormat:@" Y=%@ ", equation.functionString];
@@ -253,11 +258,13 @@
     [numberformatter setNotANumberSymbol:@"Invalid"];
     double x= [self xForIndex:index];
     double value = equation.function(x);
-    if (equation.type==EquationTypeImplicit) {
-        value = equation.implicitValues(x, 2, 25);//if guess zero, doesn't always work. Have to make precision large when root is zero multiplicity 2
+    if ([equation isKindOfClass:[ImplicitEquation class]]) {
+        ImplicitEquation *theEquation = (ImplicitEquation *)equation;
+        value = theEquation.implicitValues(x, 2, 25);//if guess zero, doesn't always work. Have to make precision large when root is zero multiplicity 2
     }
-    if (equation.type==EquationTypeParametric) {
-        double yValue = equation.functionY(x);
+    if ([equation isKindOfClass:[ParametricEquation class]]) {
+        ParametricEquation *parametricEquation = (ParametricEquation *)equation;
+        double yValue = parametricEquation.functionY(x);
         if (value==NIL_VALUE||yValue==NIL_VALUE) {
             return @"Invalid";
         } else {
@@ -285,7 +292,7 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     int tableViewIndex = [self.tableViews indexOfObject:tableView]-1;
-    Equation *equation = [[Equation alloc] initWithFunction:@"x" variable:@"x"];
+    Equation *equation = [[FunctionEquation alloc] initWithFunction:@"x"];
     if (tableViewIndex>=0) {
         equation = [self.equations objectAtIndex:tableViewIndex];
     }

@@ -50,8 +50,6 @@ typedef double(^ImplicitFunctionDifference)(double x, double y);
 #define DIVIDE_IN_PARENTHESIS @"∆"
 #define POWER_IN_PARENTHESIS @"$"
 
-
-
 #define MINUS @"-"
 
 - (NSString *)replaceOperationsInParenthesisBack {

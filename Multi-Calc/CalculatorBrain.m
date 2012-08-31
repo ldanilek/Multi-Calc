@@ -16,6 +16,10 @@
 #import "Expression.h"
 #import "PermutComboBrain.h"
 #import "NumberValue.h"
+#import "ParametricEquation.h"
+#import "FunctionEquation.h"
+#import "ImplicitEquation.h"
+#import "PolarEquation.h"
 
 @interface CalculatorBrain ()
 @property (strong, nonatomic) NSMutableArray * expressions;//nsdictionaries of info
@@ -562,16 +566,7 @@ static BOOL iPad(void) {
     return cartesian;
 }
 
-- (Function)functionForEquation:(NSString *)equation variable:(NSString *)variable {
-    Function function = [equation analyzeFunctionForVariable:variable];
-    return function;
-}
-
-- (Function)functionForEquation:(Equation *)equation {
-    return [self functionForEquation:equation.functionString variable:equation.variable];
-}
-
-#define EQUATIONS_ARRAY_KEY @"Array of All Equations"
+#define EQUATIONS_ARRAY_KEY @"Array of New Equations"
 
 - (NSArray *)equations {
     if (!_equations) {
@@ -580,27 +575,25 @@ static BOOL iPad(void) {
     return _equations;
 }
 
-- (NSArray *)equationsForType:(EquationType)equationType {
+- (NSArray *)equationsOfClass:(Class)equationClass {
     return [self.equations filter:^BOOL(Equation *equation) {
-        return equation.type==equationType;
+        return [equation isKindOfClass:equationClass];
     }];
 }
 
 + (NSArray *)defaultEquations {
-    Equation *x = [[Equation alloc] initWithFunction:@"x" variable:@"x"];
-    Equation *xcubed = [[Equation alloc] initWithFunction:@"x^3" variable:@"x"];
+    Equation *x = [[FunctionEquation alloc] initWithFunction:@"x"];
+    Equation *xcubed = [[FunctionEquation alloc] initWithFunction:@"x^3"];
     xcubed.color=[UIColor blueColor];
-    Equation *tangent = [[Equation alloc] initWithFunction:@"tan(x)" variable:@"x"];
+    Equation *tangent = [[FunctionEquation alloc] initWithFunction:@"tan(x)"];
     tangent.color=[UIColor yellowColor];
-    Equation *sidewaysParabola = [[Equation alloc] initWithFunction:@"t²" variable:@"t"];
-    sidewaysParabola.functionYString=@"t/3";
+    ParametricEquation *sidewaysParabola = [[ParametricEquation alloc] initWithFunction:@"t²" yFunction:@"t/3"];
     sidewaysParabola.color=[UIColor redColor];
-    Equation *circle = [[Equation alloc] initWithFunction:@"sin(t)" variable:@"t"];
-    circle.functionYString=@"cos(t)";
+    ParametricEquation *circle = [[ParametricEquation alloc] initWithFunction:@"sin(t)" yFunction:@"cos(t)"];
     circle.color=[UIColor orangeColor];
-    Equation *spiral = [[Equation alloc] initWithFunction:THETA variable:THETA];
+    Equation *spiral = [[PolarEquation alloc] initWithFunction:THETA];
     spiral.color=[UIColor greenColor];
-    Equation *ellipse = [[Equation alloc] initWithFunction:@"(x-5)^2/4+(y-4)^2/9=1" variable:@"y"];
+    Equation *ellipse = [[ImplicitEquation alloc] initWithFunction:@"(x-5)^2/4+(y-4)^2/9=1"];
     ellipse.color=[UIColor blackColor];
     
     return [NSArray arrayWithObjects:[x archiveCopy], [xcubed archiveCopy], [tangent archiveCopy], [sidewaysParabola archiveCopy], [circle archiveCopy], [spiral archiveCopy], [ellipse archiveCopy], nil];
@@ -615,7 +608,7 @@ static BOOL iPad(void) {
 }
 
 - (void)replaceEquation:(Equation *)oldEquation withEquation:(Equation *)newEquation {
-    if (oldEquation.functionString.length||oldEquation.type!=EquationTypeFunction) {//not new equation
+    if (oldEquation.functionString.length&&![oldEquation.functionString isEqualToString:@"="]) {//not new equation
         NSMutableArray *currentEquations = [NSMutableArray arrayWithArray:[self allEquations]];
         NSDictionary *hashableOldEquation = [oldEquation archiveCopy];
         NSDictionary *hashableNewEquation = [newEquation archiveCopy];
@@ -666,16 +659,6 @@ static BOOL iPad(void) {
     return [self.equations filter:^BOOL(Equation *equation) {
         return equation.graph;
     }];
-}
-
-- (NSArray *)functionsForParametric:(Equation *)equation {
-    if (equation.type==EquationTypeParametric) {
-        Function first = [self functionForEquation:equation.functionString variable:equation.variable];
-        Function second = [self functionForEquation:equation.functionYString variable:equation.variable];
-        return [NSArray arrayWithObjects:first, second, nil];
-    } else {
-        return @[[self functionForEquation:equation]];
-    }
 }
 
 - (NSArray *)tableEquations {

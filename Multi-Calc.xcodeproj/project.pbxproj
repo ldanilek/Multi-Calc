@@ -258,6 +258,16 @@
 		9BEB5EAF157D75EC00238CC5 /* multiCalcIconiPadRetina.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BEB5EAE157D75EC00238CC5 /* multiCalcIconiPadRetina.png */; };
 		9BEF974914EB1CD300360B71 /* PlaneBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BEF974814EB1CD300360B71 /* PlaneBrain.m */; };
 		9BF7680A14F69D1100BBE242 /* SecondGrapherIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BF7680914F69D1000BBE242 /* SecondGrapherIcon.png */; };
+		9BFA1F4915F14E8000A25F2A /* PolarEquation.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BFA1F4715F14E8000A25F2A /* PolarEquation.h */; };
+		9BFA1F4A15F14E8000A25F2A /* PolarEquation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BFA1F4815F14E8000A25F2A /* PolarEquation.m */; };
+		9BFA1F4D15F14E9600A25F2A /* FunctionEquation.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BFA1F4B15F14E9600A25F2A /* FunctionEquation.h */; };
+		9BFA1F4E15F14E9600A25F2A /* FunctionEquation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BFA1F4C15F14E9600A25F2A /* FunctionEquation.m */; };
+		9BFA1F5115F14EB000A25F2A /* ParametricEquation.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BFA1F4F15F14EAF00A25F2A /* ParametricEquation.h */; };
+		9BFA1F5215F14EB000A25F2A /* ParametricEquation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BFA1F5015F14EAF00A25F2A /* ParametricEquation.m */; };
+		9BFA1F5515F14EC500A25F2A /* ImplicitEquation.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BFA1F5315F14EC500A25F2A /* ImplicitEquation.h */; };
+		9BFA1F5615F14EC500A25F2A /* ImplicitEquation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BFA1F5415F14EC500A25F2A /* ImplicitEquation.m */; };
+		9BFA1F5915F14ED700A25F2A /* StatPlotEquation.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BFA1F5715F14ED600A25F2A /* StatPlotEquation.h */; };
+		9BFA1F5A15F14ED700A25F2A /* StatPlotEquation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BFA1F5815F14ED700A25F2A /* StatPlotEquation.m */; };
 		9BFAA6C41530ECAB00DB57F6 /* Variables.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BFAA6C31530ECAB00DB57F6 /* Variables.m */; };
 /* End PBXBuildFile section */
 
@@ -573,6 +583,16 @@
 		9BEF974714EB1CD300360B71 /* PlaneBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PlaneBrain.h; sourceTree = "<group>"; };
 		9BEF974814EB1CD300360B71 /* PlaneBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PlaneBrain.m; sourceTree = "<group>"; };
 		9BF7680914F69D1000BBE242 /* SecondGrapherIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondGrapherIcon.png; sourceTree = "<group>"; };
+		9BFA1F4715F14E8000A25F2A /* PolarEquation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PolarEquation.h; sourceTree = "<group>"; };
+		9BFA1F4815F14E8000A25F2A /* PolarEquation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PolarEquation.m; sourceTree = "<group>"; };
+		9BFA1F4B15F14E9600A25F2A /* FunctionEquation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FunctionEquation.h; sourceTree = "<group>"; };
+		9BFA1F4C15F14E9600A25F2A /* FunctionEquation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FunctionEquation.m; sourceTree = "<group>"; };
+		9BFA1F4F15F14EAF00A25F2A /* ParametricEquation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ParametricEquation.h; sourceTree = "<group>"; };
+		9BFA1F5015F14EAF00A25F2A /* ParametricEquation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ParametricEquation.m; sourceTree = "<group>"; };
+		9BFA1F5315F14EC500A25F2A /* ImplicitEquation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ImplicitEquation.h; sourceTree = "<group>"; };
+		9BFA1F5415F14EC500A25F2A /* ImplicitEquation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ImplicitEquation.m; sourceTree = "<group>"; };
+		9BFA1F5715F14ED600A25F2A /* StatPlotEquation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StatPlotEquation.h; sourceTree = "<group>"; };
+		9BFA1F5815F14ED700A25F2A /* StatPlotEquation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StatPlotEquation.m; sourceTree = "<group>"; };
 		9BFAA6C21530ECAB00DB57F6 /* Variables.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Variables.h; sourceTree = "<group>"; };
 		9BFAA6C31530ECAB00DB57F6 /* Variables.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Variables.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -912,14 +932,7 @@
 				9B7035C114CFE05C000D5F41 /* GraphView.m */,
 				9B06B1891515036F00C59726 /* GraphViewController.h */,
 				9B06B18A1515036F00C59726 /* GraphViewController.m */,
-				9B06B18C1515042F00C59726 /* EquationsTableViewController.h */,
-				9B06B18D1515042F00C59726 /* EquationsTableViewController.m */,
-				9BD3C58315169FAF00FB603C /* EquationEditViewController.h */,
-				9BD3C58415169FAF00FB603C /* EquationEditViewController.m */,
-				9BD3C5861516A2E900FB603C /* EditEquationSettingViewController.h */,
-				9BD3C5871516A2EA00FB603C /* EditEquationSettingViewController.m */,
-				9B06B18F151506DD00C59726 /* Equation.h */,
-				9B06B190151506DD00C59726 /* Equation.m */,
+				9BFA1F4515F14E5C00A25F2A /* Equations */,
 				9BAA1B9D151AB9F600AAB58E /* TableViewController.h */,
 				9BAA1B9E151AB9F600AAB58E /* TableViewController.m */,
 				9B99DD4C1598071500AF3DBF /* CalculatorButton.h */,
@@ -1135,6 +1148,31 @@
 			name = Reference;
 			sourceTree = "<group>";
 		};
+		9BFA1F4515F14E5C00A25F2A /* Equations */ = {
+			isa = PBXGroup;
+			children = (
+				9B06B18C1515042F00C59726 /* EquationsTableViewController.h */,
+				9B06B18D1515042F00C59726 /* EquationsTableViewController.m */,
+				9BD3C58315169FAF00FB603C /* EquationEditViewController.h */,
+				9BD3C58415169FAF00FB603C /* EquationEditViewController.m */,
+				9BD3C5861516A2E900FB603C /* EditEquationSettingViewController.h */,
+				9BD3C5871516A2EA00FB603C /* EditEquationSettingViewController.m */,
+				9B06B18F151506DD00C59726 /* Equation.h */,
+				9B06B190151506DD00C59726 /* Equation.m */,
+				9BFA1F4715F14E8000A25F2A /* PolarEquation.h */,
+				9BFA1F4815F14E8000A25F2A /* PolarEquation.m */,
+				9BFA1F4B15F14E9600A25F2A /* FunctionEquation.h */,
+				9BFA1F4C15F14E9600A25F2A /* FunctionEquation.m */,
+				9BFA1F4F15F14EAF00A25F2A /* ParametricEquation.h */,
+				9BFA1F5015F14EAF00A25F2A /* ParametricEquation.m */,
+				9BFA1F5315F14EC500A25F2A /* ImplicitEquation.h */,
+				9BFA1F5415F14EC500A25F2A /* ImplicitEquation.m */,
+				9BFA1F5715F14ED600A25F2A /* StatPlotEquation.h */,
+				9BFA1F5815F14ED700A25F2A /* StatPlotEquation.m */,
+			);
+			name = Equations;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
@@ -1161,6 +1199,11 @@
 				9B86C77715E5C0F700FB8B7B /* MatricesTableViewController.h in Headers */,
 				9B86C78215E5E50D00FB8B7B /* MatrixViewController.h in Headers */,
 				9B9B314A15E9B7C800890DFC /* MatrixBrain.h in Headers */,
+				9BFA1F4915F14E8000A25F2A /* PolarEquation.h in Headers */,
+				9BFA1F4D15F14E9600A25F2A /* FunctionEquation.h in Headers */,
+				9BFA1F5115F14EB000A25F2A /* ParametricEquation.h in Headers */,
+				9BFA1F5515F14EC500A25F2A /* ImplicitEquation.h in Headers */,
+				9BFA1F5915F14ED700A25F2A /* StatPlotEquation.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1563,6 +1606,11 @@
 				9B86C77815E5C0F700FB8B7B /* MatricesTableViewController.m in Sources */,
 				9B86C78315E5E50D00FB8B7B /* MatrixViewController.m in Sources */,
 				9B9B314B15E9B7C800890DFC /* MatrixBrain.m in Sources */,
+				9BFA1F4A15F14E8000A25F2A /* PolarEquation.m in Sources */,
+				9BFA1F4E15F14E9600A25F2A /* FunctionEquation.m in Sources */,
+				9BFA1F5215F14EB000A25F2A /* ParametricEquation.m in Sources */,
+				9BFA1F5615F14EC500A25F2A /* ImplicitEquation.m in Sources */,
+				9BFA1F5A15F14ED700A25F2A /* StatPlotEquation.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -21,10 +21,13 @@
 - (NSString *)outputForRow:(unsigned int)row column:(unsigned int)column inMatrix:(unsigned int)matrixIndex;
 - (NSString *)determinantForMatrix:(unsigned int)matrixIndex;//nil if none
 - (NSString *)nameOfMatrix:(unsigned int)matrixIndex;
+
 - (NSArray *)matrixNamesForMultiplyingBy:(unsigned int)matrixIndex;
+- (NSArray *)matrixNamesForAddingTo:(unsigned int)matrixIndex;
+
 - (void)multiplyMatrix:(unsigned int)matrix byMatrix:(unsigned int)otherMatrixPicked;
 - (void)multiplyMatrix:(unsigned int)matrixIndex byScalarInput:(NSString *)scalarInput;
-- (BOOL)goodScalar:(NSString *)input;
+- (void)addMatrix:(unsigned int)matrixIndex toPickedMatrix:(unsigned int)otherMatrixPicked;
 
 - (void)removeMatrix:(unsigned int)matrixIndex row:(unsigned int)rowIndex;
 - (void)removeMatrix:(unsigned int)matrixIndex column:(unsigned int)columnIndex;

@@ -39,6 +39,7 @@
 - (void)setX:(double)x {
     _x=x;
     self.slopeAtX=self.slope(x);
+    self.perpendicularSlopeAtX=-1/self.slopeAtX;
     
     //y=m(x-x1)+y1
     //y=mx+(y1-mx1)
@@ -47,15 +48,21 @@
         variable.variable=self.variable;
         variable.operation=OperationVariable;
         id <MathExpressionProtocol> slope = [[NSDecimalNumber alloc] initWithDouble:self.slopeAtX];
+        id <MathExpressionProtocol> perpendicularSlope = [[NSDecimalNumber alloc] initWithDouble:self.perpendicularSlopeAtX];
         double pointY = [self.equation functionWithVariable:self.variable](self.x);//value at 0
         double x1TimesSlope = -1*self.x*self.slopeAtX;
+        double perpX1TimesSlope = -1*self.x*self.perpendicularSlopeAtX;
         id <MathExpressionProtocol> constant = [[NSDecimalNumber alloc] initWithDouble:x1TimesSlope+pointY];
+        id <MathExpressionProtocol> perpConstant = [[NSDecimalNumber alloc] initWithDouble:perpX1TimesSlope+pointY];
         Expression *slopeTimesVariable = [Expression expressionType:OperationMultiply operand:slope additionalOperands:@[variable]];
+        Expression *perpSlopeTimesVariable = [Expression expressionType:OperationMultiply operand:perpendicularSlope additionalOperands:@[variable]];
         self.tangent = [[Expression expressionType:OperationAdd operand:slopeTimesVariable additionalOperands:@[constant]] simplified];
+        self.perpendicular=[[Expression expressionType:OperationAdd operand:perpSlopeTimesVariable additionalOperands:@[perpConstant]] simplified];
     } else {
         double pointY = [self.equation functionWithVariable:self.variable](self.x);//value at 0
         id <MathExpressionProtocol> constant = [[NSDecimalNumber alloc] initWithDouble:pointY];
         self.tangent = constant;
+        self.perpendicular=[Expression expressionForString:@"0"];
     }
     
     
@@ -65,7 +72,7 @@
 {
 	[self loadInputs];
     
-    self.outputs=[NSArray arrayWithObjects:[NSString displayOfDouble:self.slopeAtX], [self.tangent display], [self.derivative display], nil];
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfDouble:self.slopeAtX], [self.derivative display], [self.tangent display], [self.perpendicular display], nil];
 }
 
 
@@ -77,7 +84,7 @@
 - (NSArray *)outputTitles
 {
     if (!_outputTitles){
-        _outputTitles = [NSArray arrayWithObjects:@"Slope", @"Tangent", @"Derivative", nil];
+        _outputTitles = [NSArray arrayWithObjects:@"Slope", @"Derivative", @"Tangent", @"Perp", nil];
     }
     return _outputTitles;
 }
@@ -114,6 +121,7 @@
     Equation *input = [self.equation equationColored:[UIColor blackColor]];
     Equation *derivative = [self.derivative equationColored:[UIColor yellowColor]];
     Equation *tangent = [self.tangent equationColored:[UIColor orangeColor]];
+    Equation *perpendicular = [self.perpendicular equationColored:[UIColor orangeColor]];
     
     Function function = [self.equation functionWithVariable:[self.equation independentVariable]];
     double y=0;
@@ -123,7 +131,7 @@
     Equation *xLine = [Equation lineFromPointA:onXAxis toPointB:onLine];
     xLine.color=[UIColor greenColor];
     
-    return @[input, derivative, tangent, xLine];
+    return @[input, derivative, tangent, perpendicular, xLine];
 }
 
 @end

@@ -697,7 +697,10 @@
                 //derivative = [Expression expressionType:OperationMultiply operand:[constants objectAtIndex:0] additionalOperands:[[constants subarrayWithRange:NSMakeRange(1, constants.count-1)] arrayByAddingObject:notConstantDerivative]];
             } else {//good, simple, just factor out constants
                 id <MathExpressionProtocol> notConstantDerivative = [[notConstants lastObject] antiderivativeWithRespectTo:variable];
-                antiderivative = [Expression expressionType:OperationMultiply operand:[constants objectAtIndex:0] additionalOperands:[[constants subarrayWithRange:NSMakeRange(1, constants.count-1)] arrayByAddingObject:notConstantDerivative]];
+                if (notConstantDerivative) {
+                    antiderivative = [Expression expressionType:OperationMultiply operand:[constants objectAtIndex:0] additionalOperands:[[constants subarrayWithRange:NSMakeRange(1, constants.count-1)] arrayByAddingObject:notConstantDerivative]];
+                }
+                
             }
         }/* else {
             if (self.additionalOperands.count>1) {//need to operate on only 2 at a time
@@ -1573,6 +1576,40 @@
     return [@[self.operand] arrayByAddingObjectsFromArray:self.additionalOperands];
 }
 
+#define DEFINITE_INTEGRAL 10000
+
+- (Function2Inputs)definiteIntegralWithRespectTo:(NSString *)variable {
+    Function2Inputs definiteIntegral;
+    id <MathExpressionProtocol> antiderivative = [self antiderivativeWithRespectTo:variable];
+    if (antiderivative) {
+        Function antidiff = [antiderivative functionWithVariable:variable];
+        definiteIntegral = ^double (double start, double end) {
+            return antidiff(end)-antidiff(start);
+        };
+    } else {
+        Function myFunction = [self functionWithVariable:variable];
+        definiteIntegral = ^double (double start, double end) {
+            double increment = (end-start)/DEFINITE_INTEGRAL;
+            double sum = 0;
+            if (increment>0) {
+                for (double n = start; n<end; n+=increment) {
+                    double valueAtN = myFunction(n);
+                    double area = valueAtN*increment;
+                    sum+=area;
+                }
+            } else {
+                for (double n = start; n>end; n+=increment) {
+                    double valueAtN = myFunction(n);
+                    double area = valueAtN*increment;
+                    sum+=area;
+                }
+            }
+            return sum;
+        };
+    }
+    return definiteIntegral;
+}
+
 - (NSString *)superscriptOfString:(NSString *)digits {
     if ([[[[[[[[[[[digits deleteSubstring:@"0"] deleteSubstring:@"1"] deleteSubstring:@"2"] deleteSubstring:@"3"] deleteSubstring:@"4"] deleteSubstring:@"5"] deleteSubstring:@"6"] deleteSubstring:@"7"] deleteSubstring:@"8"] deleteSubstring:@"9"] equals:@""]) {
         return [[[[[[[[[[digits stringByReplacingOccurrencesOfString:@"0" withString:@"⁰"] stringByReplacingOccurrencesOfString:@"1" withString:@"¹"] stringByReplacingOccurrencesOfString:@"2" withString:@"²"] stringByReplacingOccurrencesOfString:@"3" withString:@"³"] stringByReplacingOccurrencesOfString:@"4" withString:@"⁴"] stringByReplacingOccurrencesOfString:@"5" withString:@"⁵"] stringByReplacingOccurrencesOfString:@"6" withString:@"⁶"] stringByReplacingOccurrencesOfString:@"7" withString:@"⁷"] stringByReplacingOccurrencesOfString:@"8" withString:@"⁸"] stringByReplacingOccurrencesOfString:@"9" withString:@"⁹"];
@@ -1822,7 +1859,7 @@
     NSMutableSet *factors = [NSMutableSet set];
     
     @autoreleasepool {
-        if (self.operation==OperationAdd||self.operation==OperationSubtract) {//common factors of operands
+        if (self.operation==OperationAdd) {//common factors of operands
             id <MathExpressionProtocol> oneOperand = self.operand;
             NSSet *factorsOfCompareOperand = oneOperand.factors;
             for (id <MathExpressionProtocol> compareFactor in factorsOfCompareOperand) {
@@ -1833,6 +1870,13 @@
                 if (isSharedByAllOperands) {
                     [factors addObject:compareFactor];
                 }
+            }
+        } else if (self.operation==OperationNegative) {
+            id <MathExpressionProtocol> operand = self.operand;
+            [factors unionSet:[operand factors]];
+            for (id <MathExpressionProtocol> factor in [operand factors]) {
+                id <MathExpressionProtocol> negative = [factor negative];
+                [factors addObject:negative];
             }
         } else if (self.operation==OperationMultiply) {//all factors of all operands
             for (id <MathExpressionProtocol> operand in self.additionalOperands) {
@@ -1848,7 +1892,7 @@
                   NSDecimalNumber *reciprocal = [[NSDecimalNumber one] decimalNumberByDividingBy:(NSDecimalNumber *)self.operand];
                   [factors addObject:reciprocal];
               }
-          } else if (self.operation==OperationSquareRoot) {//only one operand
+        } else if (self.operation==OperationSquareRoot) {//only one operand
             id <MathExpressionProtocol> operand = self.operand;
             for (id <MathExpressionProtocol> factor in operand.factors) {
                 if ([factor isSquare]) {
@@ -1936,6 +1980,12 @@
                 return [reciprocal factorOut:factor];
             }
         }
+    } else if (self.operation==OperationNegative) {
+        if ([factor isKindOfClass:[NSDecimalNumber class]]&&([(NSDecimalNumber *)factor doubleValue]<0)) {
+            
+            factored.operand = [[factored.operand negative] factorOut:[factor negative]];
+        }
+        factored.operand=[factored.operand factorOut:factor];
     } else {
         NSLog(@"Operation factoring unsupported");
     }
@@ -2086,6 +2136,11 @@
                 first=NO;
             } else {
                 expression.additionalOperands=[expression.additionalOperands arrayByAddingObject:[subExpressionToSubtract negative]];
+            }
+        }
+        if ([expression.operand isEqualTo:[NSDecimalNumber zero]]) {
+            if (expression.additionalOperands.count==1) {//0-x is x
+                expression = [expression.additionalOperands objectAtIndex:0];
             }
         }
         return expression;
