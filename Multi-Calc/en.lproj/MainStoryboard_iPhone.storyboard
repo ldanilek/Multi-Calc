@@ -1087,6 +1087,111 @@
             </objects>
             <point key="canvasLocation" x="252" y="749"/>
         </scene>
+        <!--List Table View Controller-->
+        <scene sceneID="Hz5-PA-7TY">
+            <objects>
+                <tableViewController id="jdq-Ph-FY9" customClass="ListTableViewController" sceneMemberID="viewController">
+                    <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="SFl-II-iBX">
+                        <rect key="frame" x="0.0" y="64" width="320" height="416"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <prototypes>
+                            <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="Cell" id="cKX-uo-nwQ">
+                                <rect key="frame" x="0.0" y="22" width="320" height="44"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                                    <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                </view>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="jdq-Ph-FY9" id="p9d-Cb-gO8"/>
+                            <outlet property="delegate" destination="jdq-Ph-FY9" id="XFq-Md-RjH"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" id="cQz-QN-TIP"/>
+                    <connections>
+                        <segue destination="9Qn-BN-Eq8" kind="push" identifier="List" id="xtV-9j-Uj1"/>
+                    </connections>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="4nX-ES-JPC" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1089" y="-1150"/>
+        </scene>
+        <!--List View Controller-->
+        <scene sceneID="Mgs-hv-YKV">
+            <objects>
+                <viewController id="9Qn-BN-Eq8" customClass="ListViewController" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="0Z1-uY-Jht">
+                        <rect key="frame" x="0.0" y="64" width="320" height="416"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="MU3-Ky-13t">
+                                <rect key="frame" x="0.0" y="0.0" width="152" height="200"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                            </scrollView>
+                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Label" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="zoR-L2-VjH">
+                                <rect key="frame" x="153" y="11" width="147" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <nil key="highlightedColor"/>
+                                <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            </label>
+                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Label" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="WCi-AE-4fc">
+                                <rect key="frame" x="153" y="36" width="147" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <nil key="highlightedColor"/>
+                                <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            </label>
+                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Label" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="FKa-dk-Nh3">
+                                <rect key="frame" x="153" y="61" width="147" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <nil key="highlightedColor"/>
+                                <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            </label>
+                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Label" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="f74-Xb-2Hf">
+                                <rect key="frame" x="153" y="86" width="147" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <nil key="highlightedColor"/>
+                                <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            </label>
+                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Label" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="cu6-a9-1kV">
+                                <rect key="frame" x="153" y="111" width="147" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <nil key="highlightedColor"/>
+                                <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            </label>
+                            <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" text="Label" adjustsFontSizeToFit="NO" autoshrinkMode="none" id="WXl-9d-3sc">
+                                <rect key="frame" x="153" y="136" width="147" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <nil key="highlightedColor"/>
+                                <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="5LE-rH-m7R"/>
+                    <connections>
+                        <outlet property="arithmeticMeanLabel" destination="FKa-dk-Nh3" id="jDM-BU-FL1"/>
+                        <outlet property="geometricMeanLabel" destination="f74-Xb-2Hf" id="8gZ-AC-OeW"/>
+                        <outlet property="medianLabel" destination="zoR-L2-VjH" id="uJw-vE-hy8"/>
+                        <outlet property="modeLabel" destination="WCi-AE-4fc" id="kfK-kW-8Wr"/>
+                        <outlet property="popStandardDeviationLabel" destination="cu6-a9-1kV" id="KNw-Ib-9eL"/>
+                        <outlet property="sampleStandardDeviationLabel" destination="WXl-9d-3sc" id="vDx-ij-vh0"/>
+                        <outlet property="scrollView" destination="MU3-Ky-13t" id="hmc-W4-AX2"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="POK-3o-c09" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1649" y="-1158"/>
+        </scene>
         <!--Matrices Table View Controller - Matrices-->
         <scene sceneID="Sbc-Nh-4eM">
             <objects>
@@ -1755,6 +1860,7 @@
                         <segue destination="BZl-vR-tZe" kind="modal" identifier="Settings" id="7A3-0d-qE5"/>
                         <segue destination="GCj-nN-mEb" kind="push" identifier="Program" id="Pn5-wI-R4V"/>
                         <segue destination="7C3-UM-let" kind="push" identifier="Matrices" id="e8U-ty-mfN"/>
+                        <segue destination="jdq-Ph-FY9" kind="push" identifier="Lists" id="ISL-YK-MmF"/>
                     </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="XtL-hz-4wv" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -3112,7 +3218,7 @@
     <inferredMetricsTieBreakers>
         <segue reference="iyZ-fg-5io"/>
         <segue reference="LGp-AV-KoP"/>
-        <segue reference="hrX-fq-wbL"/>
+        <segue reference="7A3-0d-qE5"/>
         <segue reference="Yp8-44-1fK"/>
     </inferredMetricsTieBreakers>
 </document>

@@ -945,10 +945,10 @@
         return [[Expression expressionType:OperationMultiply operand:[NSDecimalNumber decimalNumberWithString:@"-1"] additionalOperands:@[self.operand]] derivativeWithConstant:constantVariable withRespectTo:variable];
     }
     
-    else if (self.operation==OperationAbs) {
-        Expression *absDeriv = [Expression expressionType:OperationDerivative operand:[Expression expressionType:OperationAbs operand:[Expression variable:variable] additionalOperands:nil] additionalOperands:nil];
-        absDeriv.variable=variable;
-        derivative = [Expression expressionType:OperationMultiply operand:absDeriv additionalOperands:@[operandDerivative]];
+    else if (self.operation==OperationAbs) {//f = |g| = sqrt(g^2), f' = g'*(g/sqrt(g^2))
+        Expression *sqrtSquared = [Expression expressionType:OperationSquareRoot operand:[Expression expressionType:OperationPower operand:self.operand additionalOperands:@[[NSDecimalNumber number:2]]] additionalOperands:nil];
+        Expression *absDeriv = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[operand, [sqrtSquared reciprocal]]];
+        derivative = absDeriv;
     } else {
         NSLog(@"Derivative not supported yet for this type %@", self);
         derivative=[Expression derivativeOf:[self copy] withVariable:variable];

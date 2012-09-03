@@ -10,4 +10,8 @@
 
 @implementation StatPlotEquation
 
+- (NSDictionary *)archiveCopy {
+    
+}
+
 @end

@@ -34,9 +34,11 @@ typedef enum {
     NumberTypeMatrix
 } NumberType;
 */
-@interface NumberValue : NSObject <NumberWrapper, NSCoding>
+@interface NumberValue : NSObject <NumberWrapper, NSCoding, NSCopying>
 
 + (NumberValue *)arithmeticMeanOfNumbers:(NumberValue *)numbersToAverage, ... NS_REQUIRES_NIL_TERMINATION;
+
+- (BOOL)isEqualToNumber:(NumberValue *)number;
 
 @property (nonatomic, strong) NSDecimalNumber *real;
 @property (nonatomic, strong) NSDecimalNumber *imaginary;
@@ -185,3 +187,21 @@ typedef enum {
 
 @end
 
+@interface NumberList : NSObject <NSCoding>
+
+- (NumberValue *)valueAtIndex:(unsigned int)index;//starting at 0
+- (void)setValue:(NumberValue *)value atIndex:(unsigned int)index;
+- (unsigned int)length;
+- (void)appendObject;
+@property (nonatomic, strong) NSString *name;
+- (id)initWithLength:(unsigned int)length;
+- (void)deleteIndex:(unsigned int)index;
+
+- (NumberValue *)mean;
+- (NumberValue *)populationStandardDeviation;
+- (NumberValue *)sampleStandardDeviation;
+- (NSSet *)modes;
+- (NumberValue *)geometricMean;
+- (NumberValue *)median;
+
+@end

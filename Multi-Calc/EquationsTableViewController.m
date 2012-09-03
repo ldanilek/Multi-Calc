@@ -37,7 +37,7 @@
 @synthesize brain=_brain;
 
 + (NSArray *)arrayOfKindsOfEquations {
-    return [NSArray arrayWithObjects:@"Function", @"Parametric", @"Polar", @"Implicit", nil];
+    return [NSArray arrayWithObjects:@"Function", @"Parametric", @"Polar", @"Implicit", @"Statistics Plot", nil];
 }
 
 //#define SHOULD_NOT_RELOAD_EQUATIONS @"don't reload equations"
@@ -189,7 +189,9 @@
                 
             case 3:
                 cell.textLabel.text=@"New Implicit Equation";
-                
+                break;
+            case 4:
+                cell.textLabel.text=@"New Stat Plot";
             default:
                 break;
         }

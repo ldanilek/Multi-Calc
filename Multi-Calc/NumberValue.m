@@ -14,6 +14,14 @@
 
 @implementation NumberValue
 
+- (BOOL)isEqualToNumber:(NumberValue *)number {
+    BOOL realSame = [self.real isEqualTo:number.real];
+    BOOL imagSame = [self.imaginary isEqualTo:number.imaginary];
+    BOOL errorSame = [self.error isEqualToString:number.error];
+    BOOL noError = !(self.error||number.error);
+    return realSame&&imagSame&&(errorSame||noError);
+}
+
 #define NUMBER_REAL @"Real number"
 #define NUMBER_IMAGINARY @"Imaginary number"
 #define NUMBER_ERROR @"Number error"
@@ -33,6 +41,11 @@
         self.error = [aDecoder decodeObjectForKey:NUMBER_ERROR];
     }
     return self;
+}
+
+- (id)copyWithZone:(NSZone *)zone {
+    NumberValue *copy = [self copy];
+    return copy;
 }
 
 - (id)forwardingTargetForSelector:(SEL)aSelector {
@@ -1068,3 +1081,178 @@
 }
 
 @end
+
+@interface NumberList ()
+
+@property (nonatomic, strong) NSArray *listValues;
+
+@end
+
+@implementation NumberList
+
+#define LIST_VALUES @"List Values"
+#define NAME_VALUES @"Name of list"
+
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [aCoder encodeObject:self.listValues forKey:LIST_VALUES];
+    [aCoder encodeObject:self.name forKey:NAME_VALUES];
+}
+
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    if (self=[super init]) {
+        self.listValues=[aDecoder decodeObjectForKey:LIST_VALUES];
+        self.name = [aDecoder decodeObjectForKey:NAME_VALUES];
+    }
+    return self;
+}
+
+- (NSArray *)listValues {
+    if (!_listValues) {
+        _listValues=[NSArray array];
+    }
+    return _listValues;
+}
+
+- (unsigned int)length {
+    return self.listValues.count;
+}
+
+- (void)appendObject {
+    self.listValues=[self.listValues arrayByAddingObject:[NumberValue value:0]];
+}
+
+- (NumberValue *)valueAtIndex:(unsigned int)index {
+    return [self.listValues objectAtIndex:index];
+}
+
+- (void)setValue:(NumberValue *)value atIndex:(unsigned int)index {
+    NSMutableArray *values = [self.listValues mutableCopy];
+    [values replaceObjectAtIndex:index withObject:value];
+    self.listValues=[values copy];
+}
+
+- (id)initWithLength:(unsigned int)length {
+    if (self=[super init]) {
+        for (int n=0; n<length; n++) {
+            [self appendObject];
+        }
+    }
+    return self;
+}
+
+- (void)deleteIndex:(unsigned int)index {
+    NSMutableArray *values = [self.listValues mutableCopy];
+    [values removeObjectAtIndex:index];
+    self.listValues=[values copy];
+}
+
+- (NumberValue *)mean {
+    NumberValue *sum = [NumberValue value:0];
+    for (NumberValue *value in self.listValues) {
+        sum = [sum add:value];
+    }
+    NumberValue *divideByCount = [sum divideBy:[NumberValue value:self.length]];
+    return divideByCount;
+}
+
+- (NumberValue *)geometricMean {
+    NumberValue *product = [NumberValue value:1];
+    for (NumberValue *value in self.listValues) {
+        product=[product multiplyBy:value];
+    }
+    NSDecimalNumber *number = product.real;
+    NSDecimalNumber *root = [NSDecimalNumber number:self.length];
+    NSDecimalNumber *geometric = [number integerRoot:root];
+    NumberValue *geoMean = [NumberValue number:geometric];
+    return geoMean;
+}
+
+- (NSSet *)modes {
+    NSMutableSet *modes = [NSMutableSet setWithCapacity:self.length];
+    NSArray *sorted = [self sortedValues];
+    int maxOccurance = 0;
+    int occurance = 1;
+    NumberValue *previousValue;
+    for (NumberValue *value in sorted) {
+        if ([previousValue isEqualToNumber:value]) {
+            occurance++;
+        } else {
+            occurance=1;
+        }
+        if (occurance>maxOccurance) {
+            modes = [NSMutableSet setWithObject:value];
+            maxOccurance=occurance;
+        } else if (occurance==maxOccurance) {
+            [modes addObject:value];
+        }
+        previousValue=value;
+    }
+    return [modes copy];
+}
+
+- (NSArray *)sortedValues {
+    return [self.listValues sortedArrayUsingComparator:^NSComparisonResult(NumberValue *value1, NumberValue *value2) {
+        double abs1 = [value1 absoluteValue].value;
+        double abs2 = [value2 absoluteValue].value;
+        NSComparisonResult result = NSOrderedSame;
+        if (abs1>abs2) {
+            result = NSOrderedDescending;
+        } else if (abs2>abs1) {
+            result = NSOrderedAscending;
+        }
+        return result;
+    }];
+}
+
+- (NumberValue *)median {
+    NSArray *sorted = [self sortedValues];
+    int length = sorted.count;
+    NumberValue *median;
+    int index = length/2;
+    if (length%2) {//odd, find middle
+        median = [sorted objectAtIndex:index];
+    } else {
+        int firstIndex = index-1;
+        NumberValue *second = [sorted objectAtIndex:index];
+        NumberValue *first = [sorted objectAtIndex:firstIndex];
+        median = [[first add:second] divideBy:[NumberValue value:2]];
+    }
+    return median;
+}
+
+- (NumberValue *)populationStandardDeviation {
+    
+    NumberValue *mean = [self mean];
+    
+    //standardDeviation
+    NumberValue *sum = [NumberValue value:0];
+    for (NumberValue *value in self.listValues) {
+        NumberValue *valueMinusMean = [value subtract:mean];
+        NumberValue *valueMinusMeanSquared = [valueMinusMean square];
+        sum = [sum add:valueMinusMeanSquared];
+    }
+    NumberValue *amount = [NumberValue value:self.listValues.count];
+    sum = [sum divideBy:amount];
+    NumberValue *sample = [sum squareRoot];
+    return sample;
+}
+
+- (NumberValue *)sampleStandardDeviation {
+    NumberValue *mean = [self mean];
+    
+    //standardDeviation
+    NumberValue *sum = [NumberValue value:0];
+    for (NumberValue *value in self.listValues) {
+        NumberValue *valueMinusMean = [value subtract:mean];
+        NumberValue *valueMinusMeanSquared = [valueMinusMean square];
+        sum = [sum add:valueMinusMeanSquared];
+    }
+    NumberValue *oneLessThanAmount = [NumberValue value:self.listValues.count-1];
+    sum = [sum divideBy:oneLessThanAmount];
+    NumberValue *sample = [sum squareRoot];
+    return sample;
+}
+
+@end
+
+

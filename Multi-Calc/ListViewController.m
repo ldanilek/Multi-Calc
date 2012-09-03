@@ -1,0 +1,223 @@
+//
+//  ListViewController.m
+//  Multi-Calc
+//
+//  Created by Lee Danilek on 8/31/12.
+//  Copyright (c) 2012 Ship Shape. All rights reserved.
+//
+
+#import "ListViewController.h"
+#import "ListBrain.h"
+
+@interface ListViewController () <UITextFieldDelegate>
+
+@end
+
+@implementation ListViewController
+
+#define ALPHA .5
+
+- (void)appendValue {
+    for (UITextField *field in self.textFields) {
+        field.alpha=1;
+        field.hidden=NO;
+    }
+    for (UIButton *deleteButton in self.deleteButtons) {
+        deleteButton.hidden=NO;
+    }
+    [self.brain newValueForList:self.listIndex];
+    CGRect frame = [self frameForFieldAtIndex:[self.brain listLengthAtIndex:self.listIndex]];
+    UITextField *newField = [self fieldWithFrame:frame];
+    int deleteIndex = [self.brain listLengthAtIndex:self.listIndex]-1;
+    UIButton *button = [self deleteButtonAtIndex:deleteIndex];
+    self.deleteButtons=[self.deleteButtons arrayByAddingObject:button];
+    [self.scrollView addSubview:button];
+    newField.alpha=ALPHA;
+    
+    self.textFields=[self.textFields arrayByAddingObject:newField];
+    [self.scrollView addSubview:newField];
+    [self updateInfo];
+}
+
+- (UITextField *)fieldWithFrame:(CGRect)frame {
+    UITextField *newField = [[UITextField alloc] initWithFrame:frame];
+    newField.borderStyle=UITextBorderStyleRoundedRect;
+    
+    self.scrollView.contentSize=CGSizeMake(self.scrollView.bounds.size.width, frame.origin.y+frame.size.height);
+    
+    [[NSNotificationCenter defaultCenter] addObserverForName:UITextFieldTextDidChangeNotification object:newField queue:[[NSOperationQueue alloc] init] usingBlock:^(NSNotification *note) {
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            UITextField *changedField = note.object;
+            NSString *newText = changedField.text;
+            
+            int index = [self.textFields indexOfObject:changedField];
+            if (index==self.textFields.count-1) {
+                [self appendValue];
+            }
+            [self.brain input:newText atIndex:index inList:self.listIndex];
+            
+            [self updateInfo];
+        }];
+    }];
+    
+    newField.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
+    newField.delegate=self;
+    newField.clearButtonMode=UITextFieldViewModeWhileEditing;
+    newField.returnKeyType=UIReturnKeyNext;
+    
+    return newField;
+}
+
+- (void)textFieldDidBeginEditing:(UITextField *)textField {
+    
+}
+
+- (CGRect)frameForFieldAtIndex:(unsigned int)index {
+    int startingX = 10;
+    int startingY = 10;
+    int yChange = 35;
+    int xSize = 90;
+    int ySize = 30;
+    int x = startingX;
+    int y = startingY + yChange*index;
+    CGRect frame = CGRectMake(x, y, xSize, ySize);
+    return frame;
+}
+
+- (BOOL)textFieldShouldBeginEditing:(UITextField *)textField {
+    if ([textField.text isEqualToString:@"0"]) {
+        textField.text=[NSString string];
+    }
+    return YES;
+}
+
+- (void)deleteValue:(UIButton *)deleteButton {
+    int index = [self.deleteButtons indexOfObject:deleteButton];
+    [self.brain deleteIndex:index inList:self.listIndex];
+    [self reloadScrollView];
+    [self updateInfo];
+}
+
+- (NSArray *)deleteButtons {
+    if (!_deleteButtons) {
+        NSMutableArray *buttons = [NSMutableArray array];
+        for (int n=0; n<[self.brain listLengthAtIndex:self.listIndex]; n++) {
+            UIButton *button = [self deleteButtonAtIndex:n];
+            [buttons addObject:button];
+        }
+        if (buttons.count<=1) {
+            for (UIButton *button in buttons) {
+                button.hidden=YES;
+            }
+        }
+        _deleteButtons=[buttons copy];
+    }
+    return _deleteButtons;
+}
+
+- (void)reloadScrollView {
+    for (UIView *view in [self.scrollView.subviews copy]) {
+        if ([view isKindOfClass:[UITextField class]]||[view isKindOfClass:[UIButton class]]) {
+            [view removeFromSuperview];
+        }
+    }
+    self.deleteButtons=nil;
+    self.textFields=nil;
+    
+    for (UITextField *field in self.textFields) {
+        [self.scrollView addSubview:field];
+    }
+    for (UIButton *button in self.deleteButtons) {
+        [self.scrollView addSubview:button];
+    }
+}
+
+- (UIButton *)deleteButtonAtIndex:(unsigned int)index {
+    UIView *view = [[UIView alloc] initWithFrame:[self frameForFieldAtIndex:index]];
+    CGPoint center = view.center;
+    center.x+=63;
+    return [self deleteButtonWithCenter:center];
+}
+
+- (UIButton *)deleteButtonWithCenter:(CGPoint)center {
+    UIButton *button = [UIButton buttonWithType:UIButtonTypeCustom];
+    [button setImage:[UIImage imageNamed:@"DeleteButton.png"] forState:UIControlStateNormal];
+    button.bounds=CGRectMake(0, 0, 25, 25);
+    button.center=center;
+    button.opaque=YES;
+    [button addTarget:self action:@selector(deleteValue:) forControlEvents:UIControlEventTouchUpInside];
+    return button;
+}
+
+- (BOOL)textFieldShouldReturn:(UITextField *)textField {
+    int index = [self.textFields indexOfObject:textField];
+    if (textField.text.length) {
+        [[self.textFields objectAtIndex:index+1] becomeFirstResponder];
+    }
+    return YES;
+}
+
+- (NSArray *)textFields {
+    if (!_textFields) {
+        
+        NSMutableArray *fields = [NSMutableArray array];
+        for (int n=0; n<=[self.brain listLengthAtIndex:self.listIndex]; n++) {
+            UITextField *field = [self fieldWithFrame:[self frameForFieldAtIndex:n]];
+            field.placeholder=[NSString stringWithFormat:@"%d", n];
+            if (n==[self.brain listLengthAtIndex:self.listIndex]) {
+                field.alpha=ALPHA;
+            } else {
+                field.text=[self.brain outputForIndex:n inList:self.listIndex];
+            }
+            
+            [fields addObject:field];
+        }
+        _textFields=[fields copy];
+    }
+    return _textFields;
+}
+
+- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
+{
+    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
+    if (self) {
+        // Custom initialization
+    }
+    return self;
+}
+
+- (void)updateInfo {
+    self.medianLabel.text=[NSString stringWithFormat:@"Median: %@", [self.brain medianForList:self.listIndex]];
+    self.modeLabel.text=[NSString stringWithFormat:@"Mode: %@", [self.brain modeForList:self.listIndex]];
+    self.arithmeticMeanLabel.text=[NSString stringWithFormat:@"Mean: %@", [self.brain meanForList:self.listIndex]];
+    self.geometricMeanLabel.text=[NSString stringWithFormat:@"Geo Mean: %@", [self.brain geometricMeanForList:self.listIndex]];
+    self.popStandardDeviationLabel.text=[NSString stringWithFormat:@"SD: %@", [self.brain populationStandardDeviationForList:self.listIndex]];
+    self.sampleStandardDeviationLabel.text=[NSString stringWithFormat:@"Sample SD: %@", [self.brain sampleStandardDeviationForList:self.listIndex]];
+}
+
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+    [self.scrollView flashScrollIndicators];
+}
+
+- (void)viewDidLoad
+{
+    [self updateInfo];
+    self.title=[self.brain listDisplayAtIndex:self.listIndex];
+    [super viewDidLoad];
+    [self reloadScrollView];
+	// Do any additional setup after loading the view.
+}
+
+- (void)didReceiveMemoryWarning
+{
+    [super didReceiveMemoryWarning];
+    // Dispose of any resources that can be recreated.
+}
+
+- (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
+{
+    return YES;
+}
+
+@end

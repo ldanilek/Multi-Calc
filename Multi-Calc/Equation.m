@@ -19,6 +19,7 @@
 #import "PolarEquation.h"
 #import "ParametricEquation.h"
 #import "ImplicitEquation.h"
+#import "StatPlotEquation.h"
 
 @implementation Equation
 
@@ -71,6 +72,8 @@
         return [PolarEquation class];
     } else if ([title equals:@"Implicit"]) {
         return [ImplicitEquation class];
+    } else if ([title equals:@"Statistics Plot"]) {
+        return [StatPlotEquation class];
     } else {
         NSLog(@"Unrecognized Equation Type");
         return [FunctionEquation class];

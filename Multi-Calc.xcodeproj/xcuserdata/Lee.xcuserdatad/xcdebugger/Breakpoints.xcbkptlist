@@ -8,11 +8,11 @@
          ignoreCount = "0"
          continueAfterRunningActions = "No"
          filePath = "Multi-CalcTests/MathTests.m"
-         timestampString = "366599460.218973"
+         timestampString = "368323052.777707"
          startingColumnNumber = "9223372036854775807"
          endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "338"
-         endingLineNumber = "338"
+         startingLineNumber = "345"
+         endingLineNumber = "345"
          landmarkName = "-testPhantomMultiplication"
          landmarkType = "5">
       </FileBreakpoint>
@@ -21,11 +21,11 @@
          ignoreCount = "0"
          continueAfterRunningActions = "No"
          filePath = "Multi-CalcTests/MathTests.m"
-         timestampString = "366599460.218973"
+         timestampString = "368323052.777707"
          startingColumnNumber = "9223372036854775807"
          endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "354"
-         endingLineNumber = "354"
+         startingLineNumber = "361"
+         endingLineNumber = "361"
          landmarkName = "-testPhantomMultiplication"
          landmarkType = "5">
       </FileBreakpoint>
@@ -34,11 +34,11 @@
          ignoreCount = "0"
          continueAfterRunningActions = "No"
          filePath = "Multi-CalcTests/MathTests.m"
-         timestampString = "366599460.218973"
+         timestampString = "368323052.777707"
          startingColumnNumber = "9223372036854775807"
          endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "410"
-         endingLineNumber = "410"
+         startingLineNumber = "417"
+         endingLineNumber = "417"
          landmarkName = "-testFunctionParenthesis"
          landmarkType = "5">
       </FileBreakpoint>
@@ -190,11 +190,11 @@
          ignoreCount = "0"
          continueAfterRunningActions = "No"
          filePath = "Multi-Calc/NumberValue.m"
-         timestampString = "367384831.558236"
+         timestampString = "368247056.682621"
          startingColumnNumber = "9223372036854775807"
          endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "313"
-         endingLineNumber = "313"
+         startingLineNumber = "326"
+         endingLineNumber = "326"
          landmarkName = "-squareRoot"
          landmarkType = "5">
       </FileBreakpoint>
@@ -216,11 +216,11 @@
          ignoreCount = "0"
          continueAfterRunningActions = "No"
          filePath = "Multi-Calc/NumberValue.m"
-         timestampString = "367384831.558236"
+         timestampString = "368247056.682621"
          startingColumnNumber = "9223372036854775807"
          endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "316"
-         endingLineNumber = "316"
+         startingLineNumber = "329"
+         endingLineNumber = "329"
          landmarkName = "-squareRoot"
          landmarkType = "5">
       </FileBreakpoint>
@@ -229,11 +229,11 @@
          ignoreCount = "0"
          continueAfterRunningActions = "No"
          filePath = "Multi-CalcTests/MathTests.m"
-         timestampString = "366599460.218973"
+         timestampString = "368323052.777707"
          startingColumnNumber = "9223372036854775807"
          endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "215"
-         endingLineNumber = "215"
+         startingLineNumber = "222"
+         endingLineNumber = "222"
          landmarkName = "-testFunctions"
          landmarkType = "5">
       </FileBreakpoint>
@@ -242,11 +242,11 @@
          ignoreCount = "0"
          continueAfterRunningActions = "No"
          filePath = "Multi-CalcTests/MathTests.m"
-         timestampString = "366599460.218973"
+         timestampString = "368323052.777707"
          startingColumnNumber = "9223372036854775807"
          endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "199"
-         endingLineNumber = "199"
+         startingLineNumber = "206"
+         endingLineNumber = "206"
          landmarkName = "-testFunctions"
          landmarkType = "5">
       </FileBreakpoint>
@@ -394,28 +394,15 @@
          landmarkType = "5">
       </FileBreakpoint>
       <FileBreakpoint
-         shouldBeEnabled = "Yes"
-         ignoreCount = "0"
-         continueAfterRunningActions = "No"
-         filePath = "Multi-Calc/TemperatureConvert.m"
-         timestampString = "366122650.169074"
-         startingColumnNumber = "9223372036854775807"
-         endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "66"
-         endingLineNumber = "66"
-         landmarkName = "-compute"
-         landmarkType = "5">
-      </FileBreakpoint>
-      <FileBreakpoint
          shouldBeEnabled = "No"
          ignoreCount = "0"
          continueAfterRunningActions = "No"
          filePath = "Multi-CalcTests/MathTests.m"
-         timestampString = "366599460.218973"
+         timestampString = "368323052.777707"
          startingColumnNumber = "9223372036854775807"
          endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "193"
-         endingLineNumber = "193"
+         startingLineNumber = "200"
+         endingLineNumber = "200"
          landmarkName = "-testFunctions"
          landmarkType = "5">
       </FileBreakpoint>

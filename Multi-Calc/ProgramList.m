@@ -165,6 +165,8 @@
     NSString *title = [tableView cellForRowAtIndexPath:indexPath].textLabel.text;
     if ([title isEqualToString:@"Matrices"]) {
         [self performSegueWithIdentifier:@"Matrices" sender:indexPath];
+    } else if ([title isEqualToString:PROGRAM_NAME_DATA_SET]) {
+        [self performSegueWithIdentifier:@"Lists" sender:indexPath];
     } else {
         [self performSegueWithIdentifier:@"Program" sender:indexPath];
     }

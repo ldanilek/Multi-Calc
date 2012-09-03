@@ -105,12 +105,20 @@
     return final;
 }
 
+- (int)nearestInt {
+    int myInt = [self intValue];
+    if (([self doubleValue]-myInt)>.5) {
+        myInt++;
+    }
+    return myInt;
+}
+
 - (NSDecimalNumber *)toPower:(NSDecimalNumber *)power {
     if ([self isEqualTo:[NSDecimalNumber e]]) {
         return [power eToPower];
     }
     BOOL(^veryCloseToInt)(NSDecimalNumber *) = ^(NSDecimalNumber *number) {
-        double difference = [number doubleValue]-[number intValue];
+        double difference = [number doubleValue]-[number nearestInt];
         BOOL close = difference<.005 && difference>-.005;
         return close;
     };
@@ -350,11 +358,13 @@
         integerRoot = [integerRoot decimalNumberByMultiplyingBy:[NSDecimalNumber decimalNumberWithMantissa:1 exponent:0 isNegative:YES]];
     }
     long long mMinus1 = [integerRoot longLongValue]-1;
-    NSDecimalNumber *guess = [[self decimalNumberByAdding:[NSDecimalNumber one]] decimalNumberByMultiplyingBy:[NSDecimalNumber decimalNumberWithMantissa:5 exponent:-1 isNegative:NO]];
+    NSDecimalNumber *guess = [NSDecimalNumber one];
     for (int n=0; n<=10; n++) {
         NSDecimalNumber *previousGuess = guess;
         guess = [previousGuess decimalNumberBySubtracting:[previousGuess decimalNumberByDividingBy:integerRoot]];
-        guess = [guess decimalNumberByAdding:[self decimalNumberByDividingBy:[integerRoot decimalNumberByMultiplyingBy:[previousGuess toIntegerPower:mMinus1]]]];
+        NSDecimalNumber *toPower = [previousGuess toIntegerPower:mMinus1];
+        NSDecimalNumber *intermediateStep = [integerRoot decimalNumberByMultiplyingBy:toPower];
+        guess = [guess decimalNumberByAdding:[self decimalNumberByDividingBy:intermediateStep]];
     }
     if (negativeRoot) {
         guess=[[NSDecimalNumber one] decimalNumberByDividingBy:guess];

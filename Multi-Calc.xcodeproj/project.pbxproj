@@ -79,6 +79,12 @@
 		9B3738A8157AA66D0099F3DF /* release_notes.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9B3738A4157AA66D0099F3DF /* release_notes.txt */; };
 		9B3738AA157AA80A0099F3DF /* libz.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B3738A9157AA80A0099F3DF /* libz.dylib */; };
 		9B3738AC157AB2800099F3DF /* Multi-Calc-Prefix.pch in Headers */ = {isa = PBXBuildFile; fileRef = 9B70355D14CFDE1F000D5F41 /* Multi-Calc-Prefix.pch */; };
+		9B39231715F1878000F90969 /* ListTableViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B39231515F1878000F90969 /* ListTableViewController.h */; };
+		9B39231815F1878000F90969 /* ListTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B39231615F1878000F90969 /* ListTableViewController.m */; };
+		9B39231C15F1879100F90969 /* ListViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B39231A15F1879100F90969 /* ListViewController.h */; };
+		9B39231D15F1879100F90969 /* ListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B39231B15F1879100F90969 /* ListViewController.m */; };
+		9B39232015F18DAC00F90969 /* ListBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B39231E15F18DAC00F90969 /* ListBrain.h */; };
+		9B39232115F18DAC00F90969 /* ListBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B39231F15F18DAC00F90969 /* ListBrain.m */; };
 		9B44A9CC14D09FC600FFBE6A /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */; };
 		9B44A9CF14D09FE100FFBE6A /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B44A9CE14D09FE100FFBE6A /* CoreData.framework */; };
 		9B49F4AF15C38DB100079B3F /* GraphTabSmall.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B49F4AE15C38DB100079B3F /* GraphTabSmall.png */; };
@@ -330,6 +336,12 @@
 		9B3738A4157AA66D0099F3DF /* release_notes.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = release_notes.txt; sourceTree = "<group>"; };
 		9B3738A5157AA66D0099F3DF /* TestFlight.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TestFlight.h; sourceTree = "<group>"; };
 		9B3738A9157AA80A0099F3DF /* libz.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libz.dylib; path = usr/lib/libz.dylib; sourceTree = SDKROOT; };
+		9B39231515F1878000F90969 /* ListTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ListTableViewController.h; sourceTree = "<group>"; };
+		9B39231615F1878000F90969 /* ListTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ListTableViewController.m; sourceTree = "<group>"; };
+		9B39231A15F1879100F90969 /* ListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ListViewController.h; sourceTree = "<group>"; };
+		9B39231B15F1879100F90969 /* ListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ListViewController.m; sourceTree = "<group>"; };
+		9B39231E15F18DAC00F90969 /* ListBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ListBrain.h; sourceTree = "<group>"; };
+		9B39231F15F18DAC00F90969 /* ListBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ListBrain.m; sourceTree = "<group>"; };
 		9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
 		9B44A9CE14D09FE100FFBE6A /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
 		9B48171F14DC812B0083770F /* ProgramBrains.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ProgramBrains.h; sourceTree = "<group>"; };
@@ -826,6 +838,10 @@
 				9B86C77615E5C0F700FB8B7B /* MatricesTableViewController.m */,
 				9B86C78015E5E50D00FB8B7B /* MatrixViewController.h */,
 				9B86C78115E5E50D00FB8B7B /* MatrixViewController.m */,
+				9B39231515F1878000F90969 /* ListTableViewController.h */,
+				9B39231615F1878000F90969 /* ListTableViewController.m */,
+				9B39231A15F1879100F90969 /* ListViewController.h */,
+				9B39231B15F1879100F90969 /* ListViewController.m */,
 				9B2AA7CF14D0A9FE00AC5675 /* Convert */,
 				9B2AA7D414D0ABC600AC5675 /* Brains */,
 			);
@@ -893,6 +909,8 @@
 				9BE345CA15D35E050083B07E /* MaxMinBrain.m */,
 				9B9B314815E9B7C800890DFC /* MatrixBrain.h */,
 				9B9B314915E9B7C800890DFC /* MatrixBrain.m */,
+				9B39231E15F18DAC00F90969 /* ListBrain.h */,
+				9B39231F15F18DAC00F90969 /* ListBrain.m */,
 			);
 			name = Brains;
 			sourceTree = "<group>";
@@ -1204,6 +1222,9 @@
 				9BFA1F5115F14EB000A25F2A /* ParametricEquation.h in Headers */,
 				9BFA1F5515F14EC500A25F2A /* ImplicitEquation.h in Headers */,
 				9BFA1F5915F14ED700A25F2A /* StatPlotEquation.h in Headers */,
+				9B39231715F1878000F90969 /* ListTableViewController.h in Headers */,
+				9B39231C15F1879100F90969 /* ListViewController.h in Headers */,
+				9B39232015F18DAC00F90969 /* ListBrain.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1611,6 +1632,9 @@
 				9BFA1F5215F14EB000A25F2A /* ParametricEquation.m in Sources */,
 				9BFA1F5615F14EC500A25F2A /* ImplicitEquation.m in Sources */,
 				9BFA1F5A15F14ED700A25F2A /* StatPlotEquation.m in Sources */,
+				9B39231815F1878000F90969 /* ListTableViewController.m in Sources */,
+				9B39231D15F1879100F90969 /* ListViewController.m in Sources */,
+				9B39232115F18DAC00F90969 /* ListBrain.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

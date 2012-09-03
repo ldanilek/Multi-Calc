@@ -93,6 +93,13 @@
     STAssertNotNil([(Expression *)simplified.operand operand], @"Not nil");
 }
 
+- (void)testCalculate
+{
+    NumberValue *oneThird = [NumberValue value:1/3.0];
+    NumberValue *eight = [NumberValue value:8];
+    STAssertNoThrow([eight toPower:oneThird], @"Good Exponent");
+}
+
 - (void)testExpressionWithVariable {
     Expression *distribution = [Expression expressionForString:@"5(x+3)"];
     double evaluateAt7 = [distribution functionWithVariable:@"x"](7);//should be 50
