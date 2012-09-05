@@ -55,14 +55,20 @@
     return self;
 }
 
+- (BOOL)iOS6 {
+    return [self respondsToSelector:@selector(setAttributedTitle:forState:)];
+}
+
 - (void)storeColor {
     self.storedTitleColor=self.titleLabel.textColor;
 #ifdef __IPHONE_6_0
-    
-    if (self.currentAttributedTitle) {
-        self.attributes=[[self.currentAttributedTitle attributesAtIndex:0 effectiveRange:nil] mutableCopy];
-        self.storedTitleColor=[self.attributes objectForKey:NSForegroundColorAttributeName];
+    if ([self iOS6]) {
+        if (self.currentAttributedTitle) {
+            self.attributes=[[self.currentAttributedTitle attributesAtIndex:0 effectiveRange:nil] mutableCopy];
+            self.storedTitleColor=[self.attributes objectForKey:NSForegroundColorAttributeName];
+        }
     }
+    
 #endif
 }
 
@@ -76,14 +82,16 @@
         }
     } else {
 #ifdef __IPHONE_6_0
-        
-        if (pressed) {
-            [self.attributes setObject:[UIColor whiteColor] forKey:NSForegroundColorAttributeName];
-        } else {
-            [self.attributes setObject:self.storedTitleColor forKey:NSForegroundColorAttributeName];
+        if ([self iOS6]) {
+            if (pressed) {
+                [self.attributes setObject:[UIColor whiteColor] forKey:NSForegroundColorAttributeName];
+            } else {
+                [self.attributes setObject:self.storedTitleColor forKey:NSForegroundColorAttributeName];
+            }
+            NSAttributedString *attributedString = [[NSAttributedString alloc] initWithString:self.currentAttributedTitle.string attributes:self.attributes];
+            [self setAttributedTitle:attributedString forState:UIControlStateNormal];
         }
-        NSAttributedString *attributedString = [[NSAttributedString alloc] initWithString:self.currentAttributedTitle.string attributes:self.attributes];
-        [self setAttributedTitle:attributedString forState:UIControlStateNormal];
+        
 #endif
     }
     

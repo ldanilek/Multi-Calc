@@ -17,6 +17,8 @@
 @property (weak, nonatomic) IBOutlet UIProgressView *progressBar;
 @property (nonatomic) int firstRespondingIndex;
 
+@property (atomic) int computationIndex;//must be threadsafe, this will be checked from other threads to see if the computation a queue is running is the most recent
+
 @end
 
 @implementation ProgramViewController
@@ -112,8 +114,9 @@
 }
 
 - (IBAction)graphEquation {
-    if ([self graphEquations]) {
-        NSLog(@"Graph %@ Equations:%@", self.title, [self graphEquations]);
+    NSArray *equations = [self graphEquations];
+    if (equations) {
+        NSLog(@"Graph %@ Equations:%@", self.title, equations);
         GraphViewController *graphViewController = [[GraphViewController alloc] init];
         graphViewController.title=self.programName;
         [self.navigationController pushViewController:graphViewController animated:YES];
@@ -486,30 +489,36 @@
         }
     }
     __weak ProgramViewController *weakSelf=self;
-    [self.computeQueue addOperationWithBlock:^{
+    void(^computation)(void) = ^{
         weakSelf.programBrain.inputs=[programInputs copy];
         [weakSelf.programBrain compute];
+    };
+    void(^updater)(void) = ^(void) {
         if (weakSelf.firstResponding.text.length) {
-            [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-                for (int n=0; n<self.programBrain.inputs.count; n++) {
-                    UITextField *input = [self.inputs objectAtIndex:n];
-                    if (![self.firstResponding isEqual:input]) {
-                        input.text=[self.programBrain.inputs objectAtIndex:n];
-                    }
+            for (int n=0; n<self.programBrain.inputs.count; n++) {
+                UITextField *input = [self.inputs objectAtIndex:n];
+                if (![self.firstResponding isEqual:input]) {
+                    input.text=[self.programBrain.inputs objectAtIndex:n];
                 }
-                [weakSelf loadFromBrain];
-            }];
+            }
+            [weakSelf loadFromBrain];
         }
-    }];
+    };
+    [self performComputation:computation andThenUpdateUIWith:updater];
 }
 
-@synthesize computeQueue=_computeQueue;
-
-- (NSOperationQueue *)computeQueue {
-    if (!_computeQueue) {
-        _computeQueue=[[NSOperationQueue alloc] init];
-    }
-    return _computeQueue;
+- (void)performComputation:(void(^)(void))computation andThenUpdateUIWith:(void(^)(void))updater {
+    NSOperationQueue *queue = [[NSOperationQueue alloc] init];
+    self.computationIndex++;//ui will only be updated if no new computation has been called since computation started
+    int computationIndex = self.computationIndex;
+    __weak ProgramViewController * weakSelf = self;
+    void(^combinedBlock)(void) = ^(void) {
+        computation();
+        if (weakSelf.computationIndex==computationIndex) {
+            [[NSOperationQueue mainQueue] addOperationWithBlock:updater];
+        }
+    };
+    [queue addOperationWithBlock:combinedBlock];
 }
 
 - (void)compute
@@ -550,13 +559,9 @@
 
     void(^computeBlock)(void) = ^{
         [self.programBrain compute];
-        [[NSOperationQueue mainQueue] addOperationWithBlock:updateUIBlock];
     };
-    NSBlockOperation *operation = [NSBlockOperation blockOperationWithBlock:computeBlock];
-    operation.queuePriority=NSOperationQueuePriorityHigh;
-    operation.threadPriority=1;
-    [self.computeQueue cancelAllOperations];
-    [self.computeQueue addOperation:operation];
+    
+    [self performComputation:computeBlock andThenUpdateUIWith:updateUIBlock];
     [self.activityIndicator startAnimating];
 }
 

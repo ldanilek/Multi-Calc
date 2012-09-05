@@ -119,7 +119,14 @@
     double fontSize = 30;
     if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM())fontSize*=2;
     UIFont *font = [UIFont fontWithName:@"Marker Felt" size:fontSize];
-    return [NSDictionary dictionaryWithObjectsAndKeys:font, NSFontAttributeName, shadow, NSShadowAttributeName, color, NSForegroundColorAttributeName, nil];
+    NSDictionary *attributes;
+    @try {
+        attributes = [NSDictionary dictionaryWithObjectsAndKeys:font, NSFontAttributeName, shadow, NSShadowAttributeName, color, NSForegroundColorAttributeName, nil];
+    }
+    @catch (NSException *exception) {
+        
+    }
+    return attributes;
 }
 #endif
 
@@ -168,7 +175,14 @@
     shadow.shadowColor=color;
     shadow.shadowOffset=CGSizeZero;
     //UIFont *font = [self defaultFont];
-    return @{ NSForegroundColorAttributeName : color, NSShadowAttributeName : shadow};
+    NSDictionary *attributes;
+    @try {
+        attributes = @{ NSForegroundColorAttributeName : color, NSShadowAttributeName : shadow};
+    }
+    @catch (NSException *exception) {
+        
+    }
+    return attributes;
 }
 
 - (NSDictionary *)operationAttributes {
@@ -178,7 +192,14 @@
     shadow.shadowColor=color;
     shadow.shadowOffset=CGSizeZero;
     UIFont *font = [self operationFont];
-    return @{ NSForegroundColorAttributeName : color, NSShadowAttributeName : shadow, NSFontAttributeName : font};
+    NSDictionary *attributes;
+    @try {
+        attributes = @{ NSForegroundColorAttributeName : color, NSShadowAttributeName : shadow, NSFontAttributeName : font};
+    }
+    @catch (NSException *exception) {
+        
+    }
+    return attributes;
 }
 
 - (NSDictionary *)greekAttributes {
@@ -188,7 +209,15 @@
     shadow.shadowColor=color;
     shadow.shadowOffset=CGSizeZero;
     UIFont *font = [self greekFont];
-    return @{ NSForegroundColorAttributeName : color, NSShadowAttributeName : shadow, NSFontAttributeName : font};
+    
+    NSDictionary *attributes;
+    @try {
+        attributes =  @{ NSForegroundColorAttributeName : color, NSShadowAttributeName : shadow, NSFontAttributeName : font};
+    }
+    @catch (NSException *exception) {
+        
+    }
+    return attributes;
 }
 
 - (NSDictionary *)defaultAttributes {
@@ -197,7 +226,14 @@
     shadow.shadowBlurRadius=.5;
     shadow.shadowColor=color;
     shadow.shadowOffset=CGSizeZero;
-    return [NSDictionary dictionaryWithObjectsAndKeys:color, NSForegroundColorAttributeName, shadow, NSShadowAttributeName, nil];
+    NSDictionary *attributes;
+    @try {
+        attributes = [NSDictionary dictionaryWithObjectsAndKeys:color, NSForegroundColorAttributeName, shadow, NSShadowAttributeName, nil];
+    }
+    @catch (NSException *exception) {
+        
+    }
+    return attributes;
 }
 
 - (NSDictionary *)customInputAttributes {
@@ -212,13 +248,25 @@
     double fontSize = 24;
     if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM())fontSize*=2;
     UIFont *font = [UIFont fontWithName:@"Marker Felt" size:fontSize];
-    return [NSDictionary dictionaryWithObjectsAndKeys:font, NSFontAttributeName, shadow, NSShadowAttributeName, color, NSForegroundColorAttributeName, nil];
+    
+    NSDictionary *attributes;
+    @try {
+        attributes = [NSDictionary dictionaryWithObjectsAndKeys:font, NSFontAttributeName, shadow, NSShadowAttributeName, color, NSForegroundColorAttributeName, nil];
+    }
+    @catch (NSException *exception) {
+        
+    }
+    return attributes;
 }
 
 #endif
 
 - (void)pickVariable {
     [self.calculatorViewController performSegueWithIdentifier:@"Pick Variable" sender:self];
+}
+
+- (BOOL)iOS6:(UIButton *)button {
+    return [button respondsToSelector:@selector(setAttributedTitle:forState:)];
 }
 
 - (CalculatorButton *)buttonForPage:(unsigned int)buttonPage index:(unsigned int)index
@@ -298,37 +346,55 @@
     button.frame = buttonRect;
     
 #ifdef __IPHONE_6_0
-    NSDictionary *attributes = [self digitAttributes];
+    NSDictionary *attributes;
+    if ([self iOS6:button]) {
+        attributes = [self digitAttributes];
+    }
 #endif
     id target = self.calculatorViewController;
     
     if ([title isEqualToString:@"sin"]||[title isEqualToString:@"cos"]||[title isEqualToString:@"tan"]) {
         target=self;
 #ifdef __IPHONE_6_0
-        attributes=[self trigAttributes];
+        if ([self iOS6:button]) {
+            
+            attributes=[self trigAttributes];
+        }
 #endif
         toSend=@selector(trigPressed:);
     } else if ([title isEqualToString:@"ABC"]) {
         target=self;
 #ifdef __IPHONE_6_0
-        attributes=[self customInputAttributes];
+        if ([self iOS6:button]) {
+            attributes=[self customInputAttributes];
+        }
+        
 #endif
         toSend=@selector(textInputButtonPressed);
     } else if ([title isEqualToString:@"Vars"]) {
         target=self;
 #ifdef __IPHONE_6_0
-        attributes=[self customInputAttributes];
+        if ([self iOS6:button]) {
+            attributes=[self customInputAttributes];
+        }
+        
 #endif
         toSend=@selector(pickVariable);
     } else if ([title isEqualToString:@"P"]||[title isEqualToString:@"C"]) {
         toSend=@selector(operationPressed:);
     } else if ([title isEqualToString:@"+"]||[title isEqualToString:@"-"]||[title isEqualToString:@"/"]||[title isEqualToString:@"*"]||[title isEqualToString:@"^"]||[title isEqualToString:@"°"]) {
 #ifdef __IPHONE_6_0
-        attributes=[self operationAttributes];
+        if ([self iOS6:button]) {
+            attributes=[self operationAttributes];
+        }
+        
 #endif
     } else if ([title isEqualToString:@"π"]||[title isEqualToString:@"Φ"]||[title isEqualToString:@"!"]||[title isEqualToString:@"%"]||[title isEqualToString:@"²"]) {
 #ifdef __IPHONE_6_0
-        attributes = [self greekAttributes];
+        if ([self iOS6:button]) {
+            attributes = [self greekAttributes];
+        }
+        
 #endif
     }
     

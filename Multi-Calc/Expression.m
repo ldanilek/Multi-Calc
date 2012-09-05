@@ -14,6 +14,9 @@
 #import "NSString+MathematicAnalyzation.h"
 #import "NSObject+Convenience.h"
 #import "Equation.h"
+#import "FunctionEquation.h"
+#import "ParametricEquation.h"
+#import "PolarEquation.h"
 
 #import "PermutComboBrain.h"
 
@@ -63,7 +66,14 @@
 }
 
 - (Equation *)equationColored:(id)color {
-    Equation *equation = [[Equation alloc] initWithExpression:self];
+    Equation *equation;
+    if ([self.independentVariable isEqualToString:THETA]) {
+        equation = [[PolarEquation alloc] initWithExpression:self];
+    } else if ([self.independentVariable isEqualToString:@"t"]) {
+        equation = [[ParametricEquation alloc] initWithExpression:self];
+    } else {
+        equation = [[FunctionEquation alloc] initWithExpression:self];
+    }
     equation.color=color;
     return equation;
 }

@@ -495,10 +495,11 @@
 {
     return YES;
 }
-
+#ifdef __IPHONE_6_0
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskAll;
 }
+#endif
 
 - (BOOL)shouldAutorotate {
     return YES;

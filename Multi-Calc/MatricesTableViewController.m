@@ -68,10 +68,11 @@
 {
     return YES;
 }
-
+#ifdef __IPHONE_6_0
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskAll;
 }
+#endif
 
 - (BOOL)shouldAutorotate {
     return YES;
@@ -163,6 +164,9 @@
     if (self.dataSource) {
         [self.dataSource matrixPicker:self pickedMatrixAtIndex:indexPath.row];
     } else {
+        if ([[tableView cellForRowAtIndexPath:indexPath].textLabel.text isEqualToString:@"New Matrix"]) {
+            [self.brain newMatrix];
+        }
         [self performSegueWithIdentifier:@"Matrix" sender:indexPath];
     }
     

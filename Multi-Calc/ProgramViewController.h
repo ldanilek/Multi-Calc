@@ -38,8 +38,6 @@
 
 @property (weak) IBOutlet UIWebView *formulaDisplay;
 
-@property (strong, nonatomic) NSOperationQueue *computeQueue;
-
 - (IBAction)compute;
 - (IBAction)computeFromButton;
 

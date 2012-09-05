@@ -221,18 +221,13 @@ static double angleForXY(double x, double y) {
 
 - (CGRect)buttonFrameForColumn:(unsigned int)column Row:(unsigned int)row//column 0-1, row 0-3
 {
-    CGRect fullScreen = self.view.bounds;
-    double totalHeight = fullScreen.size.height;
+    CGRect fullScreen = [[UIScreen mainScreen] bounds];
+    double totalHeight = fullScreen.size.height-20;
     double totalWidth = fullScreen.size.width;
     double workingHeight = totalHeight-PADTOP-PADBOTTOM;
     //double workingWidth = totalWidth-2*PADSIDES;
     double x = 0;
-    double y = 0;
     switch (column) {
-        case 0:
-            x=PADWIDTH;
-            break;
-            
         case 1:
             x=totalWidth-PADWIDTH-BUTTONSIDE;
             break;
@@ -246,27 +241,7 @@ static double angleForXY(double x, double y) {
     double spaceTakenUpByButtons = ROWS*BUTTONSIDE;
     double spacesBetweenTotal = workingHeight-spaceTakenUpByButtons;
     double sizeOfSpace = spacesBetweenTotal/spacesBetweenCount;
-    switch (row) {
-        case 0:
-            y=PADTOP;
-            break;
-            
-        case 1:
-            y=PADTOP + BUTTONSIDE + sizeOfSpace;
-            break;
-            
-        case 2:
-            y=PADTOP + BUTTONSIDE + sizeOfSpace + BUTTONSIDE + sizeOfSpace;
-            break;
-            
-        case 3:
-            y=totalHeight-PADBOTTOM-BUTTONSIDE;
-            break;
-            
-        default:
-            y=PADTOP;
-            break;
-    }
+    double y = PADTOP + row * (BUTTONSIDE + sizeOfSpace);
     
     return CGRectMake(x, y, BUTTONSIDE, BUTTONSIDE);
 }
@@ -280,8 +255,8 @@ static double angleForXY(double x, double y) {
 
 - (CGRect)iPadButtonFrameForColumn:(unsigned int)column Row:(unsigned int)row//column 0-1, row 0-3
 {
-    CGRect fullScreen = self.view.bounds;
-    double totalHeight = fullScreen.size.height;
+    CGRect fullScreen = [[UIScreen mainScreen] bounds];
+    double totalHeight = fullScreen.size.height-20;
     double totalWidth = fullScreen.size.width;
     double workingHeight = totalHeight-PADTOP_IPAD-PADBOTTOM_IPAD;
     //double workingWidth = totalWidth-2*PADSIDES;
@@ -621,7 +596,9 @@ static double angleForXY(double x, double y) {
     [self.view addGestureRecognizer:gestureForDirection(UISwipeGestureRecognizerDirectionRight)];
     [self.view addGestureRecognizer:gestureForDirection(UISwipeGestureRecognizerDirectionUp)];
     if ([Setting valueForSettingTitle:LIFEBACKGROUNDACTIVATED]) {
-        ConwayDrawView *myLifeView=[[ConwayDrawView alloc] initWithFrame:[[self view] bounds] width:LIFEWIDTH height:LIFEHEIGHT framesPerSecond:100];//3:4 good ratio
+        CGRect frame = [[UIScreen mainScreen] bounds];
+        frame.size.height-=20;
+        ConwayDrawView *myLifeView=[[ConwayDrawView alloc] initWithFrame:frame width:LIFEWIDTH height:LIFEHEIGHT framesPerSecond:100];//3:4 good ratio
         myLifeView.userInteractionEnabled=NO;
         myLifeView.liveColor=[UIColor blackColor];
         myLifeView.backgroundColor=[UIColor colorWithRed:0 green:0 blue:.5 alpha:1];

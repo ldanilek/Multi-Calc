@@ -43,7 +43,7 @@
     return _brain;
 }
 
-- (id)initWithFrame:(CGRect)frame width:(unsigned int)width height:(unsigned int)height framesPerSecond:(double)framesPerSecond
+- (id)initWithFrame:(CGRect)frame width:(double)width height:(double)height framesPerSecond:(double)framesPerSecond
 {
     self = [super initWithFrame:frame];
     if (self) {
