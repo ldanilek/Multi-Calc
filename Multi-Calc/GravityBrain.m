@@ -8,8 +8,6 @@
 
 #import "GravityBrain.h"
 #import "Equation.h"
-#import "ParametricEquation.h"
-#import "FunctionEquation.h"
 
 @implementation GravityBrain
 

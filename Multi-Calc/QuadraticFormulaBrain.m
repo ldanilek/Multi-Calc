@@ -8,7 +8,7 @@
 
 #import "QuadraticFormulaBrain.h"
 #import "Expression.h"
-#import "FunctionEquation.h"
+#import "Equation.h"
 
 @implementation QuadraticFormulaBrain
 

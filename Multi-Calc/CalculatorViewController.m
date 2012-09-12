@@ -13,8 +13,6 @@
 #import "NSArray+Convenience.h"
 #import "MultiCalcProtocol.h"
 
-#import "ImplicitEquation.h"
-
 #import "CalculatorBrain.h"
 #import "CalculatorButtonsView.h"
 

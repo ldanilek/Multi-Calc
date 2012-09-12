@@ -11,10 +11,7 @@
 #import "NSArray+Convenience.h"
 #import "UIBezierPath+ColorPath.h"
 
-#import "FunctionEquation.h"
-#import "ParametricEquation.h"
-#import "PolarEquation.h"
-#import "ImplicitEquation.h"
+#import "Equation.h"
 
 @interface MockPinchGestureRecognizer : NSObject
 

@@ -7,7 +7,7 @@
 //
 
 #import "System2EquationsBrain.h"
-#import "FunctionEquation.h"
+#import "Equation.h"
 
 @implementation System2EquationsBrain
 

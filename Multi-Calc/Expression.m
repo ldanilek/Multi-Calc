@@ -14,9 +14,6 @@
 #import "NSString+MathematicAnalyzation.h"
 #import "NSObject+Convenience.h"
 #import "Equation.h"
-#import "FunctionEquation.h"
-#import "ParametricEquation.h"
-#import "PolarEquation.h"
 
 #import "PermutComboBrain.h"
 

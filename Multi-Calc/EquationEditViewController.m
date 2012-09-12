@@ -9,8 +9,7 @@
 #import "EquationEditViewController.h"
 #import "CalculatorButtonsView.h"
 #import "NSString+MathematicAnalyzation.h"
-#import "ImplicitEquation.h"
-#import "ParametricEquation.h"
+#import "Equation.h"
 
 @interface EquationEditViewController () <UIActionSheetDelegate>
 @property (weak, nonatomic) IBOutlet UISegmentedControl *parametricInputControl;

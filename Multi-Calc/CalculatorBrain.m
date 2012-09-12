@@ -16,10 +16,6 @@
 #import "Expression.h"
 #import "PermutComboBrain.h"
 #import "NumberValue.h"
-#import "ParametricEquation.h"
-#import "FunctionEquation.h"
-#import "ImplicitEquation.h"
-#import "PolarEquation.h"
 
 @interface CalculatorBrain ()
 @property (strong, nonatomic) NSMutableArray * expressions;//nsdictionaries of info

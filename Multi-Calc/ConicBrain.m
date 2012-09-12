@@ -7,9 +7,7 @@
 //
 
 #import "ConicBrain.h"
-#import "FunctionEquation.h"
-#import "ImplicitEquation.h"
-#import "ParametricEquation.h"
+#import "Equation.h"
 
 @implementation ConicBrain
 @synthesize asymptote1, asymptote2;

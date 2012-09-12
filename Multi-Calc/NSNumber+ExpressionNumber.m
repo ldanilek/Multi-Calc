@@ -11,7 +11,7 @@
 #import "NSString+MathematicAnalyzation.m"
 #import "Expression.h"
 #import "NumberValue.h"
-#import "FunctionEquation.h"
+#import "Equation.h"
 
 @implementation NSNumber (ExpressionNumber)
 

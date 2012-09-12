@@ -10,10 +10,6 @@
 #import "CC3GLMatrix.h"
 #import "GraphBrain3D.h"
 
-
-
-
-
 @interface GraphView3D ()
 
 @property (nonatomic, strong) CAEAGLLayer *eaglLayer;
@@ -74,6 +70,29 @@
 
 }
 
+- (void)rotate:(UIPanGestureRecognizer *)panGesture {
+    CGPoint rotation = [panGesture translationInView:self];
+    [self.rotationMatrix rotateByY:rotation.x];
+    [self.rotationMatrix rotateByX:rotation.y];
+    [panGesture setTranslation:CGPointZero inView:self];
+}
+
+- (void)move:(UIPanGestureRecognizer *)panGesture {
+    CGPoint motion = [panGesture translationInView:self];
+    [self.translationMatrix translateByX:.02*motion.x];
+    [self.translationMatrix translateByY:-.02*motion.y];
+    [panGesture setTranslation:CGPointZero inView:self];
+}
+
+- (void)setupGestures {
+    UIPanGestureRecognizer *pan = [[UIPanGestureRecognizer alloc] initWithTarget:self action:@selector(rotate:)];
+    UIPanGestureRecognizer *pan2Fingers = [[UIPanGestureRecognizer alloc] initWithTarget:self action:@selector(move:)];
+    pan.maximumNumberOfTouches=1;
+    pan2Fingers.minimumNumberOfTouches=2;
+    [self addGestureRecognizer:pan];
+    [self addGestureRecognizer:pan2Fingers];
+}
+
 - (id)initWithFrame:(CGRect)frame
 {
     self = [super initWithFrame:frame];
@@ -88,6 +107,7 @@
         [self setupDisplayLink];
         [self render:nil];
         
+        [self setupGestures];
     }
     return self;
 }
@@ -164,7 +184,7 @@
     
     glUniformMatrix4fv(self.translationUniform, 1, 0, self.translationMatrix.glMatrix);
     
-    [self.rotationMatrix rotateBy:CC3VectorMake(displayLink.duration*90, displayLink.duration*90, displayLink.duration*80)];
+    //[self.rotationMatrix rotateBy:CC3VectorMake(displayLink.duration*90, displayLink.duration*90, displayLink.duration*80)];
     glUniformMatrix4fv(self.rotationUniform, 1, 0, self.rotationMatrix.glMatrix);
     
     glViewport(0, 0, self.frame.size.width, self.frame.size.height);//part of uiview to use for rendering

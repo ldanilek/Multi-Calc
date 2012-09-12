@@ -17,11 +17,6 @@
 #import "NSString+ConvenienceString.h"
 #import "NSString+MathematicAnalyzation.h"
 
-#import "ParametricEquation.h"
-#import "ImplicitEquation.h"
-#import "PolarEquation.h"
-#import "FunctionEquation.h"
-
 @interface TableViewController () <UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate, UIAlertViewDelegate>
 
 @property (nonatomic) BOOL typing;

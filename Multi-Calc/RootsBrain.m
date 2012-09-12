@@ -7,7 +7,7 @@
 //
 
 #import "RootsBrain.h"
-#import "FunctionEquation.h"
+#import "Equation.h"
 #import "FactorBrain.h"
 
 @implementation RootsBrain

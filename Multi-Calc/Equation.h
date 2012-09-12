@@ -43,3 +43,41 @@
 - initWithExpression:(id <MathExpressionProtocol>)expression;
 
 @end
+
+@interface PolarEquation : Equation
+
+@end
+
+@interface FunctionEquation : Equation
+
+@end
+
+@interface ParametricEquation : Equation
+
+@property (nonatomic, strong) id <MathExpressionProtocol> expressionY;
+@property (nonatomic, strong) Function functionY;
+@property (nonatomic, strong) NSString *functionYString;
+
+- (id)initWithFunction:(NSString *)function yFunction:(NSString *)yFunction;
+
+@end
+
+@interface ImplicitEquation : Equation
+
+//@property (nonatomic, strong) id <MathExpressionProtocol> expression;
+
+@property (nonatomic, strong) ImplicitFunction implicitFunction;//only if implicit
+@property (nonatomic, strong) RootImplicit implicitValues;
+
+@end
+
+@interface StatPlotEquation : Equation
+
+@end
+
+@interface Equation3D : Equation
+
+@property (nonatomic, strong) Function2Inputs function2Inputs;
+
+@end
+
