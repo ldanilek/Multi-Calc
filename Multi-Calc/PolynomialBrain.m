@@ -25,6 +25,7 @@
 
 - (void)loadInputs {
     self.variable=[self.inputs objectAtIndex:2];
+    self.inputExpression=nil;
     self.inputExpression = [Expression expressionForString:[[self.inputs objectAtIndex:0] pad] withVariables:@[self.variable, @"x"]];
     NumberValue *degree = [self analyzeExpressionInput:1];
     self.degree = [[degree real] unsignedIntValue];

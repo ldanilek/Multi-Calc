@@ -44,7 +44,7 @@
 @synthesize calculatorViewController;
 
 + (NSArray *)operationsWithParenthesisValue {
-    return [NSArray arrayWithObjects:@"sqrt", @"log", @"ln", @"cos", @"acos", @"tan", @"atan", @"sin", @"asin", @"abs", @"int", @"√", @"csc", @"acsc", @"cot", @"acot", @"sec", @"asec", nil];
+    return [NSArray arrayWithObjects:@"sqrt", @"log", @"ln", @"cos", @"acos", @"tan", @"atan", @"sin", @"asin", @"abs", @"int", @"√", @"csc", @"acsc", @"cot", @"acot", @"sec", @"asec", @"cis", nil];
 }
 
 - (CGFloat)randFraction {
@@ -71,9 +71,9 @@
 
 - (NSArray *)secondButtonPage {
     if (self.landscape) {
-        return [NSArray arrayWithObjects:@"sqrt", @"sin", @"cos", @"tan", @"π", @"10^", @"e^", @"int", @"²", @"log", @"ln", @"abs", @"Φ", @"!", @"%", @"°", nil];
+        return [NSArray arrayWithObjects:@"sqrt", @"sin", @"cos", @"tan", @"π", @"10^", @"e^", @"cis", @"²", @"log", @"ln", @"abs", @"Φ", @"!", @"%", @"°", nil];
     }
-    return [NSArray arrayWithObjects:@"sqrt", @"sin", @"cos", @"tan", @"²", @"log", @"ln", @"abs", @"π", @"10^", @"e^", @"int", @"Φ", @"!", @"%", @"°", nil];
+    return [NSArray arrayWithObjects:@"sqrt", @"sin", @"cos", @"tan", @"²", @"log", @"ln", @"abs", @"π", @"10^", @"e^", @"cis", @"Φ", @"!", @"%", @"°", nil];
 }
 
 - (NSArray *)thirdButtonPage {
@@ -311,7 +311,7 @@
     }
     NSString *title = [titles objectAtIndex:index];
     
-    if (buttonPage==1) toSend=@selector(operationPressed:);
+    if (buttonPage==1) toSend=@selector(operationPressed:);//operations on function page
     if (title.length==1&&![title isEqualToString:@"%"]&&![title isEqualToString:@"!"]&&![title isEqualToString:@"²"]) {//digits
         toSend=@selector(digitPressed:);
     }
@@ -420,10 +420,24 @@
 
 - (void)setUpButtonPage:(unsigned int)buttonPage
 {
+    int buttonPageIndex;
+    switch (buttonPage) {
+        case 0://one on left is extras
+            buttonPageIndex=2;
+            break;
+            
+        case 1://one in middle is digits
+            buttonPageIndex=0;
+            break;
+            
+        default:
+            buttonPageIndex=1;
+            break;
+    }
     self.page=buttonPage;
     [self.subviews makeObjectsPerformSelector:@selector(removeFromSuperview)];
     for (int n=0; n<16; n++) {
-        [self addSubview:[self buttonForPage:buttonPage index:n]];
+        [self addSubview:[self buttonForPage:buttonPageIndex index:n]];
     }
 }
 

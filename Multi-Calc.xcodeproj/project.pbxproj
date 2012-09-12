@@ -171,6 +171,26 @@
 		9B70364C14CFE0FE000D5F41 /* VariablesTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363F14CFE0FD000D5F41 /* VariablesTableViewController.m */; };
 		9B70364D14CFE0FE000D5F41 /* WeightConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70364114CFE0FE000D5F41 /* WeightConvert.m */; };
 		9B72787F15EB18CA00C80845 /* DeleteButton.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B72787E15EB18CA00C80845 /* DeleteButton.png */; };
+		9B82D42D15FFEE3F003F018C /* GraphView3D.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B82D42B15FFEE3F003F018C /* GraphView3D.h */; };
+		9B82D42E15FFEE3F003F018C /* GraphView3D.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B82D42C15FFEE3F003F018C /* GraphView3D.m */; };
+		9B82D43115FFEF2E003F018C /* OpenGLES.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B82D43015FFEF2E003F018C /* OpenGLES.framework */; };
+		9B82D43315FFEF3A003F018C /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B82D43215FFEF3A003F018C /* QuartzCore.framework */; };
+		9B82D43516000985003F018C /* GraphVertexShader.glsl in Resources */ = {isa = PBXBuildFile; fileRef = 9B82D43416000985003F018C /* GraphVertexShader.glsl */; };
+		9B82D43716000A18003F018C /* GraphFragmentShader.glsl in Resources */ = {isa = PBXBuildFile; fileRef = 9B82D43616000A18003F018C /* GraphFragmentShader.glsl */; };
+		9B82D66016001922003F018C /* CC3Foundation.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B82D4FA16001922003F018C /* CC3Foundation.h */; };
+		9B82D66116001922003F018C /* CC3Foundation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B82D4FB16001922003F018C /* CC3Foundation.m */; };
+		9B82D66216001922003F018C /* CC3GLMatrix.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B82D4FC16001922003F018C /* CC3GLMatrix.h */; };
+		9B82D66316001922003F018C /* CC3GLMatrix.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B82D4FD16001922003F018C /* CC3GLMatrix.m */; };
+		9B82D66416001922003F018C /* CC3IOSExtensions.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B82D4FE16001922003F018C /* CC3IOSExtensions.h */; };
+		9B82D66516001922003F018C /* CC3IOSExtensions.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B82D4FF16001922003F018C /* CC3IOSExtensions.m */; };
+		9B82D66616001922003F018C /* CC3Logging.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B82D50016001922003F018C /* CC3Logging.h */; };
+		9B82D66716001922003F018C /* CC3Math.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B82D50116001922003F018C /* CC3Math.h */; };
+		9B82D66816001922003F018C /* CC3MatrixMath.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B82D50216001922003F018C /* CC3MatrixMath.h */; };
+		9B82D66916001922003F018C /* CC3Rotator.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B82D50316001922003F018C /* CC3Rotator.h */; };
+		9B82D66A16001922003F018C /* CC3Rotator.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B82D50416001922003F018C /* CC3Rotator.m */; };
+		9B82E3C716001D6A003F018C /* ccTypes.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B82E3C616001D69003F018C /* ccTypes.h */; };
+		9B82E3CA1600418E003F018C /* GraphBrain3D.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B82E3C81600418B003F018C /* GraphBrain3D.h */; };
+		9B82E3CB1600418E003F018C /* GraphBrain3D.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B82E3C91600418D003F018C /* GraphBrain3D.m */; };
 		9B86C77715E5C0F700FB8B7B /* MatricesTableViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B86C77515E5C0F700FB8B7B /* MatricesTableViewController.h */; };
 		9B86C77815E5C0F700FB8B7B /* MatricesTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B86C77615E5C0F700FB8B7B /* MatricesTableViewController.m */; };
 		9B86C78215E5E50D00FB8B7B /* MatrixViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B86C78015E5E50D00FB8B7B /* MatrixViewController.h */; };
@@ -484,6 +504,26 @@
 		9B70364014CFE0FE000D5F41 /* WeightConvert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WeightConvert.h; sourceTree = "<group>"; };
 		9B70364114CFE0FE000D5F41 /* WeightConvert.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WeightConvert.m; sourceTree = "<group>"; };
 		9B72787E15EB18CA00C80845 /* DeleteButton.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = DeleteButton.png; sourceTree = "<group>"; };
+		9B82D42B15FFEE3F003F018C /* GraphView3D.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GraphView3D.h; sourceTree = "<group>"; };
+		9B82D42C15FFEE3F003F018C /* GraphView3D.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GraphView3D.m; sourceTree = "<group>"; };
+		9B82D43015FFEF2E003F018C /* OpenGLES.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenGLES.framework; path = System/Library/Frameworks/OpenGLES.framework; sourceTree = SDKROOT; };
+		9B82D43215FFEF3A003F018C /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		9B82D43416000985003F018C /* GraphVertexShader.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = GraphVertexShader.glsl; sourceTree = "<group>"; };
+		9B82D43616000A18003F018C /* GraphFragmentShader.glsl */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = GraphFragmentShader.glsl; sourceTree = "<group>"; };
+		9B82D4FA16001922003F018C /* CC3Foundation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CC3Foundation.h; sourceTree = "<group>"; };
+		9B82D4FB16001922003F018C /* CC3Foundation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CC3Foundation.m; sourceTree = "<group>"; };
+		9B82D4FC16001922003F018C /* CC3GLMatrix.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CC3GLMatrix.h; sourceTree = "<group>"; };
+		9B82D4FD16001922003F018C /* CC3GLMatrix.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CC3GLMatrix.m; sourceTree = "<group>"; };
+		9B82D4FE16001922003F018C /* CC3IOSExtensions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CC3IOSExtensions.h; sourceTree = "<group>"; };
+		9B82D4FF16001922003F018C /* CC3IOSExtensions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CC3IOSExtensions.m; sourceTree = "<group>"; };
+		9B82D50016001922003F018C /* CC3Logging.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CC3Logging.h; sourceTree = "<group>"; };
+		9B82D50116001922003F018C /* CC3Math.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CC3Math.h; sourceTree = "<group>"; };
+		9B82D50216001922003F018C /* CC3MatrixMath.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CC3MatrixMath.h; sourceTree = "<group>"; };
+		9B82D50316001922003F018C /* CC3Rotator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CC3Rotator.h; sourceTree = "<group>"; };
+		9B82D50416001922003F018C /* CC3Rotator.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CC3Rotator.m; sourceTree = "<group>"; };
+		9B82E3C616001D69003F018C /* ccTypes.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ccTypes.h; path = ../../ccTypes.h; sourceTree = "<group>"; };
+		9B82E3C81600418B003F018C /* GraphBrain3D.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GraphBrain3D.h; sourceTree = "<group>"; };
+		9B82E3C91600418D003F018C /* GraphBrain3D.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GraphBrain3D.m; sourceTree = "<group>"; };
 		9B86C77515E5C0F700FB8B7B /* MatricesTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MatricesTableViewController.h; sourceTree = "<group>"; };
 		9B86C77615E5C0F700FB8B7B /* MatricesTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MatricesTableViewController.m; sourceTree = "<group>"; };
 		9B86C78015E5E50D00FB8B7B /* MatrixViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MatrixViewController.h; sourceTree = "<group>"; };
@@ -633,6 +673,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9B82D43315FFEF3A003F018C /* QuartzCore.framework in Frameworks */,
+				9B82D43115FFEF2E003F018C /* OpenGLES.framework in Frameworks */,
 				9BA7ED6315BDE38E00FC4809 /* CoreMotion.framework in Frameworks */,
 				9B3738AA157AA80A0099F3DF /* libz.dylib in Frameworks */,
 				9B44A9CF14D09FE100FFBE6A /* CoreData.framework in Frameworks */,
@@ -946,10 +988,7 @@
 				9B7035A914CFE05B000D5F41 /* CalculatorBrain.m */,
 				9B7035AA14CFE05B000D5F41 /* CalculatorButtonsView.h */,
 				9B7035AB14CFE05B000D5F41 /* CalculatorButtonsView.m */,
-				9B7035C014CFE05C000D5F41 /* GraphView.h */,
-				9B7035C114CFE05C000D5F41 /* GraphView.m */,
-				9B06B1891515036F00C59726 /* GraphViewController.h */,
-				9B06B18A1515036F00C59726 /* GraphViewController.m */,
+				9B82D43816000A30003F018C /* Graph */,
 				9BFA1F4515F14E5C00A25F2A /* Equations */,
 				9BAA1B9D151AB9F600AAB58E /* TableViewController.h */,
 				9BAA1B9E151AB9F600AAB58E /* TableViewController.m */,
@@ -1000,6 +1039,8 @@
 		9B70354E14CFDE1F000D5F41 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				9B82D43215FFEF3A003F018C /* QuartzCore.framework */,
+				9B82D43015FFEF2E003F018C /* OpenGLES.framework */,
 				9BA7ED6215BDE38A00FC4809 /* CoreMotion.framework */,
 				9B44A9CE14D09FE100FFBE6A /* CoreData.framework */,
 				9B44A9CB14D09FC600FFBE6A /* AudioToolbox.framework */,
@@ -1120,6 +1161,52 @@
 			name = Media;
 			sourceTree = "<group>";
 		};
+		9B82D43816000A30003F018C /* Graph */ = {
+			isa = PBXGroup;
+			children = (
+				9B7035C014CFE05C000D5F41 /* GraphView.h */,
+				9B7035C114CFE05C000D5F41 /* GraphView.m */,
+				9B82D43D160014F4003F018C /* 3D */,
+				9B06B1891515036F00C59726 /* GraphViewController.h */,
+				9B06B18A1515036F00C59726 /* GraphViewController.m */,
+			);
+			name = Graph;
+			sourceTree = "<group>";
+		};
+		9B82D43D160014F4003F018C /* 3D */ = {
+			isa = PBXGroup;
+			children = (
+				9B82D42B15FFEE3F003F018C /* GraphView3D.h */,
+				9B82D42C15FFEE3F003F018C /* GraphView3D.m */,
+				9B82E3C81600418B003F018C /* GraphBrain3D.h */,
+				9B82E3C91600418D003F018C /* GraphBrain3D.m */,
+				9B82D43416000985003F018C /* GraphVertexShader.glsl */,
+				9B82D43616000A18003F018C /* GraphFragmentShader.glsl */,
+				9B82E3CC16004AD8003F018C /* Cocos 3D */,
+			);
+			name = 3D;
+			sourceTree = "<group>";
+		};
+		9B82E3CC16004AD8003F018C /* Cocos 3D */ = {
+			isa = PBXGroup;
+			children = (
+				9B82E3C616001D69003F018C /* ccTypes.h */,
+				9B82D4FA16001922003F018C /* CC3Foundation.h */,
+				9B82D4FB16001922003F018C /* CC3Foundation.m */,
+				9B82D4FC16001922003F018C /* CC3GLMatrix.h */,
+				9B82D4FD16001922003F018C /* CC3GLMatrix.m */,
+				9B82D4FE16001922003F018C /* CC3IOSExtensions.h */,
+				9B82D4FF16001922003F018C /* CC3IOSExtensions.m */,
+				9B82D50016001922003F018C /* CC3Logging.h */,
+				9B82D50116001922003F018C /* CC3Math.h */,
+				9B82D50216001922003F018C /* CC3MatrixMath.h */,
+				9B82D50316001922003F018C /* CC3Rotator.h */,
+				9B82D50416001922003F018C /* CC3Rotator.m */,
+			);
+			name = "Cocos 3D";
+			path = "cocos3d 0.7.1/cocos3d/cocos3d/Utility";
+			sourceTree = "<group>";
+		};
 		9BA3FE5515C3898E000B2572 /* Computation */ = {
 			isa = PBXGroup;
 			children = (
@@ -1225,6 +1312,16 @@
 				9B39231715F1878000F90969 /* ListTableViewController.h in Headers */,
 				9B39231C15F1879100F90969 /* ListViewController.h in Headers */,
 				9B39232015F18DAC00F90969 /* ListBrain.h in Headers */,
+				9B82D42D15FFEE3F003F018C /* GraphView3D.h in Headers */,
+				9B82D66016001922003F018C /* CC3Foundation.h in Headers */,
+				9B82D66216001922003F018C /* CC3GLMatrix.h in Headers */,
+				9B82D66416001922003F018C /* CC3IOSExtensions.h in Headers */,
+				9B82D66616001922003F018C /* CC3Logging.h in Headers */,
+				9B82D66716001922003F018C /* CC3Math.h in Headers */,
+				9B82D66816001922003F018C /* CC3MatrixMath.h in Headers */,
+				9B82D66916001922003F018C /* CC3Rotator.h in Headers */,
+				9B82E3C716001D6A003F018C /* ccTypes.h in Headers */,
+				9B82E3CA1600418E003F018C /* GraphBrain3D.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1310,7 +1407,7 @@
 		9B70354214CFDE1D000D5F41 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 0450;
+				LastUpgradeCheck = 0440;
 				ORGANIZATIONNAME = "Ship Shape";
 			};
 			buildConfigurationList = 9B70354514CFDE1D000D5F41 /* Build configuration list for PBXProject "Multi-Calc" */;
@@ -1319,6 +1416,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				English,
 			);
 			mainGroup = 9B70354014CFDE1D000D5F41;
 			productRefGroup = 9B70354C14CFDE1F000D5F41 /* Products */;
@@ -1424,6 +1522,8 @@
 				9BA7ED7A15BF734700FC4809 /* ExpressionTab.png in Resources */,
 				9B49F4AF15C38DB100079B3F /* GraphTabSmall.png in Resources */,
 				9B72787F15EB18CA00C80845 /* DeleteButton.png in Resources */,
+				9B82D43516000985003F018C /* GraphVertexShader.glsl in Resources */,
+				9B82D43716000A18003F018C /* GraphFragmentShader.glsl in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1635,6 +1735,12 @@
 				9B39231815F1878000F90969 /* ListTableViewController.m in Sources */,
 				9B39231D15F1879100F90969 /* ListViewController.m in Sources */,
 				9B39232115F18DAC00F90969 /* ListBrain.m in Sources */,
+				9B82D42E15FFEE3F003F018C /* GraphView3D.m in Sources */,
+				9B82D66116001922003F018C /* CC3Foundation.m in Sources */,
+				9B82D66316001922003F018C /* CC3GLMatrix.m in Sources */,
+				9B82D66516001922003F018C /* CC3IOSExtensions.m in Sources */,
+				9B82D66A16001922003F018C /* CC3Rotator.m in Sources */,
+				9B82E3CB1600418E003F018C /* GraphBrain3D.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1795,6 +1901,7 @@
 				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/Multi-Calc Mac.app/Contents/MacOS/Multi-Calc Mac";
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COMBINE_HIDPI_IMAGES = YES;
 				FRAMEWORK_SEARCH_PATHS = "\"$(DEVELOPER_LIBRARY_DIR)/Frameworks\"";
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
@@ -1818,6 +1925,7 @@
 				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/Multi-Calc Mac.app/Contents/MacOS/Multi-Calc Mac";
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COMBINE_HIDPI_IMAGES = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				FRAMEWORK_SEARCH_PATHS = "\"$(DEVELOPER_LIBRARY_DIR)/Frameworks\"";
 				GCC_ENABLE_OBJC_EXCEPTIONS = YES;

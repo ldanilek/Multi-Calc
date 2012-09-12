@@ -12,6 +12,7 @@
 #import "NSString+MathematicAnalyzation.h"
 #import "CalculatorBrain.h"
 #import "NSArray+Convenience.h"
+#import "GraphView3D.h"
 
 @interface GraphViewController ()
 @property BOOL fullScreen;
@@ -43,12 +44,14 @@
     [self.graphView addGestureRecognizer:toggleFullScreen];
 }
 
+#define DURATION .5
+
 - (void)toggleZoom {
     self.fullScreen=!self.fullScreen;
     if (self.fullScreen) {
-        [self fullScreenDuration:1];
+        [self fullScreenDuration:DURATION];
     } else {
-        [self notFullScreenDuration:1];
+        [self notFullScreenDuration:DURATION];
     }
 }
 
@@ -174,6 +177,10 @@
     [self setUpGestures];
     [self setGraphSettings];
     [super viewDidLoad];
+    
+    
+    GraphView3D *graph3D = [[GraphView3D alloc] initWithFrame:self.view.bounds];
+    [self.view addSubview:graph3D];
 	// Do any additional setup after loading the view.
 }
 
@@ -190,6 +197,7 @@
 
 - (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
     [self storeOriginRelativePosition];
+    [self performSelector:@selector(reloadGraph) withObject:nil afterDelay:duration];
     [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
 }
 

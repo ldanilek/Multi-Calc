@@ -621,6 +621,11 @@
     return csc;
 }
 
+- (NumberValue *)cis {
+    NumberValue *cis = [[NumberValue alloc] initWithRadius:[NSDecimalNumber one] angle:self.numberValue.real];
+    return cis;
+}
+
 + (NumberAngle *)value:(double)value {
     NumberAngle *output = [[NumberAngle alloc] init];
     output.numberValue.imaginary=[NSDecimalNumber imaginaryNumber:0];

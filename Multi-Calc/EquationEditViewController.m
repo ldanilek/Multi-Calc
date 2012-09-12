@@ -48,7 +48,7 @@
 @synthesize implicitRelationship=_implicitRelationship;
 
 - (NSString *)currentText {
-    return [self.equationTextView.text deleteSubstring:@"|"];
+    return [[self.equationTextView.text deleteSubstring:@"|"] preRenderForCalculation];
 }
 
 - (void)setText:(NSString *)text {
@@ -79,8 +79,6 @@
     }
     [actionSheet showFromTabBar:self.tabBarController.tabBar];
 }
-
-@synthesize oldImplicitValue;
 
 - (IBAction)implicitValueChanged:(UISegmentedControl *)sender {
     switch (sender.selectedSegmentIndex) {
@@ -202,7 +200,7 @@
             [buttonView setUpButtonPage:n];
         }
         self.buttonScrollView.pagingEnabled=YES;
-        self.buttonScrollView.contentSize = CGSizeMake(self.buttonScrollView.bounds.size.width*6, self.buttonScrollView.bounds.size.height/2);
+        self.buttonScrollView.contentSize = CGSizeMake(self.buttonScrollView.bounds.size.width*3, self.buttonScrollView.bounds.size.height/2);
     }
 }
 
@@ -289,18 +287,25 @@
         }
         self.parametricInputControl.hidden=![self.changedEquation isKindOfClass:[ParametricEquation class]];
         self.implicitInputControl.hidden=![self.changedEquation isKindOfClass:[ImplicitEquation class]];
+        if (self.parametricInputControl.hidden&&self.implicitInputControl.hidden) {
+            int height = self.parametricInputControl.bounds.size.height;
+            CGRect frame = self.equationTextView.frame;
+            frame.size.height+=height;
+            frame.origin.y-=height;
+            self.equationTextView.frame = frame;
+        }
         self.equationTextView.textColor=self.changedEquation.color;
         self.cursorIndex=self.equationTextView.text.length;
         [self blink];
     }
     self.hasAppeared=YES;
     [super viewWillAppear:animated];
-    [self.buttonScrollView scrollRectToVisible:CGRectMake(self.buttonScrollView.bounds.size.width, 0, self.buttonScrollView.bounds.size.width, self.buttonScrollView.bounds.size.height) animated:NO];
+    [self.buttonScrollView scrollRectToVisible:CGRectMake(self.buttonScrollView.bounds.size.width*2, 0, self.buttonScrollView.bounds.size.width, self.buttonScrollView.bounds.size.height) animated:NO];
 }
 
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
-    [self.buttonScrollView scrollRectToVisible:CGRectMake(0, 0, self.buttonScrollView.bounds.size.width, self.buttonScrollView.bounds.size.height) animated:YES];
+    [self.buttonScrollView scrollRectToVisible:CGRectMake(self.buttonScrollView.bounds.size.width, 0, self.buttonScrollView.bounds.size.width, self.buttonScrollView.bounds.size.height) animated:YES];
 }
 
 - (void)viewDidLoad

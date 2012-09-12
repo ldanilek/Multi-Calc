@@ -113,6 +113,8 @@ typedef enum {
 - (NumberValue *)secant;
 - (NumberValue *)cotangent;
 
+- (NumberValue *)cis;
+
 @end
 
 @class NumberVector;

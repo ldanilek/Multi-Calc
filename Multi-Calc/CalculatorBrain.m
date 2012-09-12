@@ -582,27 +582,28 @@ static BOOL iPad(void) {
 }
 
 + (NSArray *)defaultEquations {
-    Equation *x = [[FunctionEquation alloc] initWithFunction:@"x"];
     Equation *xcubed = [[FunctionEquation alloc] initWithFunction:@"x^3"];
     xcubed.color=[UIColor blueColor];
     Equation *tangent = [[FunctionEquation alloc] initWithFunction:@"tan(x)"];
     tangent.color=[UIColor yellowColor];
     ParametricEquation *sidewaysParabola = [[ParametricEquation alloc] initWithFunction:@"t²" yFunction:@"t/3"];
     sidewaysParabola.color=[UIColor redColor];
-    ParametricEquation *circle = [[ParametricEquation alloc] initWithFunction:@"sin(t)" yFunction:@"cos(t)"];
+    ParametricEquation *circle = [[ParametricEquation alloc] initWithFunction:@"sin(4t)" yFunction:@"cos(3t)"];
     circle.color=[UIColor orangeColor];
     Equation *spiral = [[PolarEquation alloc] initWithFunction:THETA];
     spiral.color=[UIColor greenColor];
-    Equation *ellipse = [[ImplicitEquation alloc] initWithFunction:@"(x-5)^2/4+(y-4)^2/9=1"];
+    Equation *ellipse = [[ImplicitEquation alloc] initWithFunction:@"x^3+y^3=9xy"];
     ellipse.color=[UIColor blackColor];
     
-    return [NSArray arrayWithObjects:[x archiveCopy], [xcubed archiveCopy], [tangent archiveCopy], [sidewaysParabola archiveCopy], [circle archiveCopy], [spiral archiveCopy], [ellipse archiveCopy], nil];
+    return [NSArray arrayWithObjects:[xcubed archiveCopy], [tangent archiveCopy], [sidewaysParabola archiveCopy], [circle archiveCopy], [spiral archiveCopy], [ellipse archiveCopy], nil];
 }
 
 - (NSArray *)allEquations {
     if (![[NSUserDefaults standardUserDefaults] arrayForKey:EQUATIONS_ARRAY_KEY]) {
         [[NSUserDefaults standardUserDefaults] setObject:[self.class defaultEquations] forKey:EQUATIONS_ARRAY_KEY];
         [[NSUserDefaults standardUserDefaults] synchronize];
+        return [self.class defaultEquations];
+        
     }
     return [[NSUserDefaults standardUserDefaults] arrayForKey:EQUATIONS_ARRAY_KEY];
 }

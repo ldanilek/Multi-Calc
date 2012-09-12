@@ -498,7 +498,16 @@ static double angleForXY(double x, double y) {
 @synthesize conwayLifeView = _conwayLifeView;
 
 - (void)dismissModalViewControllerAnimated:(BOOL)animated {
-    [super dismissModalViewControllerAnimated:animated];
+    @try {
+        [super dismissModalViewControllerAnimated:animated];
+    }
+    @catch (NSException *exception) {
+        [self.currentViewController performSegueWithIdentifier:@"Settings" sender:nil];
+    }
+    @finally {
+        
+    }
+    
     [self.popularityTimer invalidate];
 }
 /*

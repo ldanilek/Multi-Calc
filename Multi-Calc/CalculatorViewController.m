@@ -347,26 +347,12 @@
         CGRect newFrame = self.buttonScrollView.bounds;
         self.buttonViews=[NSArray array];
         for (int n=0; n<3; n++) {
-            int buttonPageIndex;
-            switch (n) {
-                case 0://one on left is extras
-                    buttonPageIndex=2;
-                    break;
-                    
-                case 1://one in middle is digits
-                    buttonPageIndex=0;
-                    break;
-                    
-                default:
-                    buttonPageIndex=1;
-                    break;
-            }
             CalculatorButtonsView *buttonView = [[CalculatorButtonsView alloc] initWithFrame:newFrame];
             buttonView.calculatorViewController=self;
             [self.buttonScrollView addSubview:buttonView];
             self.buttonViews=[self.buttonViews arrayByAddingObject:buttonView];
             newFrame.origin.x+=self.buttonScrollView.bounds.size.width;
-            [buttonView setUpButtonPage:buttonPageIndex];
+            [buttonView setUpButtonPage:n];
         }
         self.buttonScrollView.pagingEnabled=YES;
         self.buttonScrollView.contentSize = CGSizeMake(self.buttonScrollView.bounds.size.width*3, self.buttonScrollView.bounds.size.height);

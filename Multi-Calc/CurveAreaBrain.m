@@ -86,10 +86,7 @@
 
 - (NSString *)formula
 {
-    if (!_formula){
-        _formula = @"Area under a curve! Input curve expression like x^2+5 and find the area beneath it from x=2 to x=4. Not all curves will work, mostly because the developer has not taken Calculus yet (full coverage coming soon).";
-    }
-    return _formula;
+    return [NSString stringWithFormat:@"Area under a curve! Indefinite integral is %@. Input curve expression like x^2+5 and find the area beneath it from x=2 to x=4. Not all curves will work, mostly because the developer is currently taking Calculus in school (full coverage coming soon).", [self.antidifferentiated display]];
 }
 
 - (BOOL)autoCalculate {

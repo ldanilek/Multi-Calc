@@ -172,7 +172,7 @@
 - (void)testFunctions {
     Expression *parabola = [Expression expressionForString:@"y-x^2+4"];//y=x^2-4
     Function2Inputs parabolaFunction = [parabola functionWithVariables:@"x" :@"y"];
-    Function parabolaSlope = [parabola slopeWithConstant:@"y" withRespectTo:@"x"];
+    Function parabolaSlope = [parabola slopeWithRespectTo:@"x"];
     double functionx1y2 = parabolaFunction(1,2);
     double slopex1 = parabolaSlope(1);
     STAssertEquals(functionx1y2, 5.0,@"Function of Expression");
@@ -647,7 +647,8 @@
     STAssertTrue([factors containsExpression:[NSDecimalNumber number:2]], @"Negative factors");
     factors = [[Expression expressionForString:@"-8"] factors];
     STAssertTrue([factors containsExpression:[NSDecimalNumber number:2]], @"Negative factors");
-    STAssertTrue([[[Expression expressionForString:@"((-1)*(x))+3"] simplified] isEqualTo:[Expression expressionForString:@"-x+3"]], @"distribute negative");
+    Expression *negativeXPlus3 = [[Expression expressionForString:@"((-1)*(x))+3"] simplified];
+    STAssertTrue([negativeXPlus3 isEqualTo:[Expression expressionForString:@"-x+3"]], @"distribute negative");
 }
 
 - (void)testConstant {
@@ -656,6 +657,13 @@
     STAssertFalse(notConstant, @"Good");
     BOOL constant = [constantWithRespectToX isConstantWithRespectTo:@"y", @"z", nil];
     STAssertTrue(constant, @"Good");
+}
+
+- (void)testImplicitStuff {
+    Expression *cubic = [Expression expressionForString:@"x^3+y^3-9xy"];
+    RootImplicit function = [cubic rootWithInput:@"x" andGuess:@"y"];
+    double value = function(1.7390, .3, 40);
+    STAssertEqualsWithAccuracy(.3385, value, .001, @"Cubic");
 }
 
 - (void)testFunction2Inputs {
@@ -667,6 +675,11 @@
     function = [xyz functionWithVariables:@"x" :@"y"];
     value = function(2,3);
     STAssertEquals(value, 0.0, @"with z");
+}
+
+- (void)testExpressionMake {
+    Expression *tanT = [Expression expressionForString:@"tan(t)" withVariables:@[@"t"]];
+    STAssertTrue([tanT functionWithVariable:@"t"](1), @"interpret tangent different from t");
 }
 
 @end

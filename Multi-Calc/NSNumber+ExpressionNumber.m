@@ -11,7 +11,7 @@
 #import "NSString+MathematicAnalyzation.m"
 #import "Expression.h"
 #import "NumberValue.h"
-#import "Equation.h"
+#import "FunctionEquation.h"
 
 @implementation NSNumber (ExpressionNumber)
 
@@ -70,17 +70,16 @@
     return @"y";
 }
 
+- (id <MathExpressionProtocol>)partialDerivativeWithRespectTo:(NSString *)independentVariable {
+    return [self derivative];
+}
 
-- (id <MathExpressionProtocol>)derivativeWithConstant:(NSString *)constantVariable withRespectTo:(NSString *)variable {
+- (id <MathExpressionProtocol>)derivativeWithRespectTo:(NSString *)variable partial:(BOOL)partial {
     return [self derivative];
 }
 
 - (id <MathExpressionProtocol>)derivativeWithRespectTo:(NSString *)variable {
     return [self derivative];
-}
-
-- (Function)slopeWithConstant:(NSString *)constantVariable withRespectTo:(NSString *)variable {
-    return [self slope];
 }
 
 - (Function)slopeWithRespectTo:(NSString *)variable {
@@ -145,19 +144,6 @@
     return ^(double x, double y) {
         return myValue;
     };
-}
-
-- (RootOneVariable)xRoot {
-    double myDoubleValue = [self doubleValue];
-    BOOL isARoot = !myDoubleValue;
-    RootOneVariable root = ^(double guess, int precision) {
-        double answer = NIL_VALUE;
-        if (isARoot) {
-            answer = guess;
-        }
-        return answer;
-    };
-    return root;
 }
 
 - (BOOL)isPowerOf10 {
@@ -233,10 +219,6 @@
     return YES;
 }
 
-- (BOOL)isConstantWithConstant:(NSString *)constantVariable {
-    return YES;
-}
-
 - (NSNumber *)factorOut:(NSNumber *)factor {
     double value = [self doubleValue]/[factor doubleValue];
     if (factor.imaginary) {
@@ -272,9 +254,9 @@
 }
 
 - (Equation *)equationColored:(id)color {
-    Equation *equation = [[Equation alloc] initWithExpression:self];
-    equation.color=color;
-    return equation;
+    Equation *line = [[FunctionEquation alloc] initWithExpression:self];
+    line.color=color;
+    return line;
 }
 
 - (id <MathExpressionProtocol>)polynomialEstimateAtX:(double)x maxDegree:(unsigned int)degree withVariable:(NSString *)variable {
@@ -407,6 +389,11 @@
 }
 
 static char const *imaginaryNumberKey = "NSNumber is imaginary key";
+
+- (Function2Inputs)slopeWithIndependentVariable:(NSString *)var1 andOtherVariable:(NSString *)var2 {
+    id <MathExpressionProtocol> derivative = [self partialDerivativeWithRespectTo:var1];
+    return [derivative functionWithVariables:var1 :var2];
+}
 
 - (BOOL)imaginary {
     id value = objc_getAssociatedObject(self, imaginaryNumberKey);

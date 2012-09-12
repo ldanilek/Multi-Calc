@@ -47,6 +47,9 @@ typedef enum {
     OperationReciprocal,
     OperationNegative,
     
+    
+    OperationCis,//for backwards compatibility, add new operations to bottom for archived expressions
+    
 } Operation;
 
 @interface Expression : NSObject <MathExpressionProtocol>

@@ -24,7 +24,7 @@
 
 @interface TableViewController () <UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate, UIAlertViewDelegate>
 
-@property (nonatomic) BOOL onScreen;
+@property (nonatomic) BOOL typing;
 
 @end
 
@@ -37,8 +37,6 @@
 @synthesize max=_max;
 @synthesize min=_min;
 @synthesize increment=_increment;
-
-@synthesize onScreen=_onScreen;
 
 - (int)length {
     int length = floor((self.max-self.min)/self.increment);
@@ -69,9 +67,8 @@
 
 - (void)reloadEquations {
     self.equations=[self.brain tableEquations];
-    if (_tableViews) [self.tableViews makeObjectsPerformSelector:@selector(removeFromSuperview)];
+    [self.tableViews makeObjectsPerformSelector:@selector(removeFromSuperview)];
     self.tableViews=nil;
-    [self tableViews];
     [self.tableViews makeObjectsPerformSelector:@selector(reloadData)];
 }
 
@@ -127,11 +124,9 @@
         NSMutableArray *tableViews = [[NSMutableArray alloc] initWithCapacity:self.equations.count];
         UITableView *xTableView = [[UITableView alloc] initWithFrame:CGRectMake(0, self.tablesScrollView.frame.origin.y, independentVariableWidth, self.tablesScrollView.bounds.size.height) style:UITableViewStylePlain];
         
-        if (self.onScreen) {
-            xTableView.delegate=self;
-            xTableView.dataSource=self;
-            [self.view addSubview:xTableView];
-        }
+        xTableView.delegate=self;
+        xTableView.dataSource=self;
+        [self.view addSubview:xTableView];
         
         [tableViews addObject:xTableView];
         double width = 0;
@@ -140,11 +135,9 @@
             CGRect frame = CGRectMake(width, 0, equationWidth, self.tablesScrollView.bounds.size.height);
             UITableView *tableView = [[UITableView alloc] initWithFrame:frame style:UITableViewStylePlain];
             
-            if (self.onScreen) {
-                tableView.delegate=self;
-                tableView.dataSource=self;
-                [self.tablesScrollView addSubview:tableView];
-            }
+            tableView.delegate=self;
+            tableView.dataSource=self;
+            [self.tablesScrollView addSubview:tableView];
             
             [tableViews addObject:tableView];
             width+=equationWidth+1;
@@ -156,12 +149,10 @@
 }
 
 - (void)viewDidAppear:(BOOL)animated {
-    self.onScreen=YES;
     [super viewDidAppear:YES];
 }
 
 - (void)viewDidDisappear:(BOOL)animated {
-    self.onScreen=NO;
     [super viewDidDisappear:animated];
 }
 
@@ -179,7 +170,6 @@
 }
 
 - (void)viewDidLayoutSubviews {
-    //[self reloadEquations];
     [super viewDidLayoutSubviews];
 }
 
@@ -208,7 +198,6 @@
     }
     [self reloadEquations];
     [super viewWillAppear:animated];
-    self.onScreen=YES;
 }
 
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView {
@@ -283,11 +272,23 @@
     return [self valueStringForEquation:equation atIndex:(int)NIL_VALUE];
 }
 
-- (NSString *)customInput {
-    if (!_customInput) {
-        _customInput=[NSString string];
+- (UITextField *)customInputField {
+    if (!_customInputField) {
+        double height = 30;
+        
+        UITextField *field = [[UITextField alloc] initWithFrame:CGRectMake(2, 7, self.tablesScrollView.frame.origin.x-6, height)];
+        field.text=[NSString string];
+        field.returnKeyType=UIReturnKeyGo;
+        field.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
+        field.borderStyle=UITextBorderStyleRoundedRect;
+        field.clearsOnBeginEditing=NO;
+        field.placeholder=[@"x, t, " stringByAppendingString:THETA];
+        
+        field.delegate=self;
+        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(textChanged:) name:UITextFieldTextDidChangeNotification object:field];
+        _customInputField=field;
     }
-    return _customInput;
+    return _customInputField;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -306,18 +307,12 @@
         if (tableViewIndex>=0) {
             cell.textLabel.text=[self customEquationOutput:equation];
         } else {//independent variable column
-            double height = 30;
             cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"Custom Input Cell"];
-            UITextField *field = [[UITextField alloc] initWithFrame:CGRectMake(2, 7, self.tablesScrollView.frame.origin.x-6, height)];
-            field.text=self.customInput;
-            field.returnKeyType=UIReturnKeyGo;
-            field.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
-            field.borderStyle=UITextBorderStyleRoundedRect;
-            field.clearsOnBeginEditing=YES;
-            field.placeholder=[@"x, t, " stringByAppendingString:THETA];
+            [cell addSubview:self.customInputField];
             cell.textLabel.text=@"";
-            field.delegate=self;
-            [cell addSubview:field];
+            if (self.typing) {
+                [self.customInputField becomeFirstResponder];
+            }
         }
     } else {
         cell.textLabel.text=[self valueStringForEquation:equation atIndex:indexPath.row-1];
@@ -339,25 +334,14 @@
     }
 }
 
-- (void)setOnScreen:(BOOL)onScreen {
-    if (onScreen) {
-        [self reloadEquations];
-        _onScreen=YES;
-    } else {
-        _onScreen=NO;
-    }
-}
-
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
 {
-    void(^reload)(void) = ^ {
-        [self reloadEquations];
-    };
-    if (self.onScreen) {
-        reload();
-    }
-    
     return YES;
+}
+
+- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
+    [self reloadEquations];
+    [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
 }
 
 - (BOOL)shouldAutorotate {
@@ -377,19 +361,25 @@
 
 - (IBAction)refresh:(id)sender {
     [self reloadEquations];
-    [self.tableViews makeObjectsPerformSelector:@selector(reloadData)];
 }
 
-@synthesize customInput=_customInput;
+- (void)textChanged:(NSNotification *)change {
+    [self customInput:change.object];
+}
 
-- (BOOL)textFieldShouldReturn:(UITextField *)textField {
-    [textField resignFirstResponder];
-    self.customInput=textField.text;
+- (void)customInput:(UITextField *)textField {
+    self.typing=YES;
     self.customIndependent = [textField.text analyzeExpression].value;
-    [self.tableViews makeObjectsPerformSelector:@selector(reloadData)];
+    [self reloadEquations];
     if (BETA_TESTING) {
         [TestFlight passCheckpoint:@"Made Custom Independent Variable"];
     }
+}
+
+- (BOOL)textFieldShouldReturn:(UITextField *)textField {
+    [textField resignFirstResponder];
+    [self customInput:textField];
+    self.typing=NO;
     return YES;
 }
 

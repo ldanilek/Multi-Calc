@@ -98,7 +98,7 @@ typedef double(^ImplicitFunctionDifference)(double x, double y);
 }
 
 + (NSArray *)parenthesisPrefixes {
-    return [NSArray arrayWithObjects:@"–", @"(", @"sqrt", @"sin", @"cos", @"tan", @"sec", @"csc", @"cot", @"asin", @"acos", @"atan", @"asec", @"acsc", @"acot", @"ln", @"log", @"abs", @"int", nil];
+    return [NSArray arrayWithObjects:@"–", @"(", @"sqrt", @"sin", @"cos", @"tan", @"sec", @"csc", @"cot", @"asin", @"acos", @"atan", @"asec", @"acsc", @"acot", @"ln", @"log", @"abs", @"int", @"cis", nil];
 }
 
 + (NSArray *)replacements {

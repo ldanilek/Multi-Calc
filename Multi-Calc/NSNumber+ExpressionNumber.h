@@ -25,7 +25,7 @@ typedef enum {
 
 @protocol MathExpressionProtocol <NumberWrapper>
 
-@property (nonatomic, readonly) NSSet *factors;
+@property (nonatomic, readonly, strong) NSSet *factors;
 - (id <MathExpressionProtocol>)reciprocal;
 - (id <MathExpressionProtocol>)copy;
 - (BOOL)isConstant;//varible not included
@@ -35,16 +35,17 @@ typedef enum {
 - (id <MathExpressionProtocol>)squareRoot;
 - (BOOL)isEqualTo:(id <MathExpressionProtocol>)expression;
 - (id <MathExpressionProtocol>)negative;
-- (id <MathExpressionProtocol>)simplified;
+@property (nonatomic, readonly) id <MathExpressionProtocol> simplified;
 - (NumberValue *)numberValue;
 - (BOOL)isPowerOf10;
+
 - (Function2Inputs)functionWithVariables:(NSString *)var1 :(NSString *)var2;//just colon okay, like x+y
 - (Function)functionWithVariable:(NSString *)variable;//like x+5
 - (RootImplicit)rootWithInput:(NSString *)inputVariable andGuess:(NSString *)guessVariable;//like x+y=5 input x, guess at y
 - (RootOneVariable)rootWithVariable:(NSString *)variable;//like y=x^2-5
 - (Function)slopeWithRespectTo:(NSString *)variable;
-- (Function)slopeWithConstant:(NSString *)constantVariable withRespectTo:(NSString *)variable;
-- (BOOL)isConstantWithConstant:(NSString *)constantVariable;//no variables (constantVariable allowed)
+- (Function2Inputs)slopeWithIndependentVariable:(NSString *)var1 andOtherVariable:(NSString *)var2;
+
 - (BOOL)isConstantWithRespectTo:(NSString *)variables, ... NS_REQUIRES_NIL_TERMINATION;//anything but specified variables
 
 - (id <MathExpressionProtocol>)multiplyBy:(id <MathExpressionProtocol>)other;
@@ -52,7 +53,6 @@ typedef enum {
 - (RootOneVariable)solveWhenEqualTo:(id <MathExpressionProtocol>)other;
 
 - (id <MathExpressionProtocol>)derivativeWithRespectTo:(NSString *)variable;
-- (id <MathExpressionProtocol>)derivativeWithConstant:(NSString *)constantVariable withRespectTo:(NSString *)variable;
 - (id <MathExpressionProtocol>)secondDerivativeWithRespectTo:(NSString *)variable;
 
 - (RootOneVariable)maximaAndMinimaWithIndependentVariable:(NSString *)variable;//returns values of independent variable which make math expression a local minimum or maximum
@@ -80,9 +80,12 @@ typedef enum {
 - (id <MathExpressionProtocol>)polynomialEstimateAtX:(double)x maxDegree:(unsigned int)degree withVariable:(NSString *)variable;
 
 - (Equation *)equationColored:(id)color;
-- (BOOL)isConstantWithRespectToVariables:(NSString *)firstVar :(va_list)variables;\
+- (BOOL)isConstantWithRespectToVariables:(NSString *)firstVar :(va_list)variables;
 
 @property (nonatomic, readonly) double value;
+
+- (id <MathExpressionProtocol>)partialDerivativeWithRespectTo:(NSString *)independentVariable;
+- (id <MathExpressionProtocol>)derivativeWithRespectTo:(NSString *)variable partial:(BOOL)partial;
 
 @end
 

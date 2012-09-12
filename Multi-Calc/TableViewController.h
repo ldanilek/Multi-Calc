@@ -23,6 +23,6 @@
 @property (nonatomic) double increment;
 @property (nonatomic) double customIndependent;
 
-@property (nonatomic, strong) NSString *customInput;
+@property (nonatomic, strong) UITextField *customInputField;
 
 @end
