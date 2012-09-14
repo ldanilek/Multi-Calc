@@ -355,7 +355,7 @@
 
 - (id <MathExpressionProtocol>)expression {
     if (!_expression3D) {
-        _expression3D = [Expression expressionForString:self.functionString];
+        _expression3D = [Expression expressionForString:self.functionString withVariables:@[@"x", @"y"]];
     }
     return _expression3D;
 }
@@ -365,6 +365,10 @@
         _function2Inputs=[self.expression functionWithVariables:@"x" :@"y"];
     }
     return _function2Inputs;
+}
+
++ (NSString *)independentVariableDisplay {
+    return @"x,y";
 }
 
 @end

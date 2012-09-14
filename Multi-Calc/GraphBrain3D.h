@@ -15,7 +15,7 @@ typedef struct {
 
 @interface GraphBrain3D : NSObject
 
-- (GLubyte *)indices;
+- (GLuint *)indices;
 - (Vertex *)vertices;
 - (unsigned int)indexCount;
 - (unsigned int)vertexCount;

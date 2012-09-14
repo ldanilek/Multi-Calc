@@ -125,7 +125,7 @@
         [self setupBuffers];
         
         [self compileShaders];
-        //[self setupVertexBufferObjects];
+        [self loadData];
         [self setupDisplayLink];
         [self render:nil];
         
@@ -146,7 +146,7 @@
     glBindBuffer(GL_ARRAY_BUFFER, vertexBuffer);
     glBufferData(GL_ARRAY_BUFFER, [self.brain vertexCount]*sizeof(*vertices), vertices, GL_STATIC_DRAW);
     
-    GLubyte *indices = [self.brain indices];
+    GLuint *indices = [self.brain indices];
     
     GLuint indexBuffer;
     glGenBuffers(1, &indexBuffer);
@@ -195,12 +195,14 @@
     return projection;
 }
 
+- (void)loadData {
+    [self setupVertexBufferObjects];
+}
+
 - (void)render:(CADisplayLink *)displayLink {
     glClearColor(0.0, 0.0, 0.0, 1.0);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     glEnable(GL_DEPTH_TEST);
-    
-    [self setupVertexBufferObjects];
     
     glUniformMatrix4fv(self.projectionUniform, 1, 0, [self projection].glMatrix);
     
@@ -220,7 +222,7 @@
     
     int indexCount = [self.brain indexCount];
     
-    glDrawElements(GL_TRIANGLES, (GLsizei)indexCount, GL_UNSIGNED_BYTE, 0);//call vertex shader on vertices and fragment shader on every pixel
+    glDrawElements(GL_TRIANGLES, (GLsizei)indexCount, GL_UNSIGNED_INT, 0);//call vertex shader on vertices and fragment shader on every pixel
     //glDrawElements(GL_TRIANGLES, sizeof(Indices)/sizeof(Indices[0]), GL_UNSIGNED_BYTE, 0);
     
     [self.context presentRenderbuffer:GL_RENDERBUFFER];

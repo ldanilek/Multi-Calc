@@ -20,7 +20,7 @@ const Vertex Vertices[] = {
     {{-1, -1, -1}, {0, 1, 0, 1}}
 };
 
-const GLubyte Indices[] = {
+const GLuint Indices[] = {
     // Front
     0, 1, 2,
     2, 3, 0,
@@ -43,10 +43,22 @@ const GLubyte Indices[] = {
 
 @implementation GraphBrain3D
 
-- (NSArray *)equations {
-    return @[[[Equation3D alloc] initWithFunction:@"x^2+y^2"]];
++ (Equation3D *)testEquation {
+    Equation3D *equation = [[Equation3D alloc] initWithFunction:@"x^2+y^2"];
+    equation.color=[UIColor blueColor];
+    return equation;
 }
-/*
+
++ (Equation3D *)otherTestEquation {
+    Equation3D *other = [[Equation3D alloc] initWithFunction:@"x+y"];
+    other.color=[UIColor redColor];
+    return other;
+}
+
+- (NSArray *)equations {
+    return @[[self.class otherTestEquation],[self.class testEquation]];
+}
+
 - (unsigned int)vertexCount {
     double width = self.xMax-self.xMin;
     double height = self.yMax-self.yMin;
@@ -54,44 +66,42 @@ const GLubyte Indices[] = {
     height/=self.yIncrement;
     unsigned int vertices = (width+1)*(height+1);
     unsigned int verticesForEachEquation = vertices*(unsigned int)[self equations].count;
-    return verticesForEachEquation;
+    unsigned int includingAxis = verticesForEachEquation+(4*3);
+    return includingAxis;
 }
 
 - (unsigned int)indexCount {
-    double width = self.xMax-self.xMin;
-    double height = self.yMax-self.yMin;
-    width/=self.xIncrement;
-    height/=self.yIncrement;
-    unsigned int area = width*height;
-    unsigned int triangles = area*2;
-    unsigned int indices = triangles*3;
-    return indices;
-}*/
+    unsigned int row = [self yIndicesCount];
+    unsigned int column = [self xIndicesCount];
+    unsigned int area = ((row-1)*(column-1))*3*2;
+    unsigned int perEquation = area*(unsigned int)[self equations].count;
+    return perEquation;//+(6*3);
+}
 
 - (double)xMin {
     if (!_xMin) {
-        _xMin=-10;
+        _xMin=-5;
     }
     return _xMin;
 }
 
 - (double)xMax {
     if (!_xMax) {
-        _xMax=10;
+        _xMax=5;
     }
     return _xMax;
 }
 
 - (double)yMin {
     if (!_yMin) {
-        _yMin=-10;
+        _yMin=-5;
     }
     return _yMin;
 }
 
 - (double)yMax {
     if (!_yMax) {
-        _yMax=10;
+        _yMax=5;
     }
     return _yMax;
 }
@@ -109,27 +119,111 @@ const GLubyte Indices[] = {
     }
     return _yIncrement;
 }
-/*
-- (GLubyte *)indices {
+
+- (unsigned int)xIndicesCount {
+    unsigned int distance = (self.xMax-self.xMin)/self.xIncrement;
+    return distance+1;
+}
+
+- (unsigned int)yIndicesCount {
+    unsigned int distance = (self.yMax-self.yMin)/self.yIncrement;
+    return distance+1;
+}
+
+- (GLuint *)indices {
     
     unsigned int indexCount = [self indexCount];
     
-    GLubyte *pointerToFirstIndex = malloc(sizeof(*pointerToFirstIndex) * indexCount);
+    GLuint *pointerToFirstIndex = malloc(sizeof(*pointerToFirstIndex) * indexCount);
     
-    GLubyte *pointerToCurrentIndex = pointerToFirstIndex;
+    __block GLuint *pointerToCurrentIndex = pointerToFirstIndex;
+    
+    __block unsigned int indicesAdded=0;
+    
+    void(^nextIndex)(GLuint) = ^(GLuint index) {
+        *pointerToCurrentIndex = index;
+        pointerToCurrentIndex++;
+        indicesAdded++;
+    };
+    
+    unsigned int columnCount = [self xIndicesCount];
+    unsigned int rowCount = [self yIndicesCount];
+    
+    unsigned int bottomLeftVertexIndex = 0;
     
     for (Equation3D *equation in [self equations]) {
-        for (double x=self.xMin; x<=self.xMax; x+=self.xIncrement) {
-            for (double y=self.yMin; y<=self.yMax; y+=self.yIncrement) {
+        for (double x=1; x<columnCount; x++) {
+            for (double y=1; y<rowCount; y++) {
                 
-                GLubyte index;
+                GLuint indexOfBottomLeft = bottomLeftVertexIndex;
+                GLuint indexOfBottomRight = bottomLeftVertexIndex+1;
+                GLuint indexOfTopRight = bottomLeftVertexIndex+1+columnCount;
+                GLuint indexOfTopLeft = bottomLeftVertexIndex+columnCount;
                 
-                pointerToCurrentIndex++;
+                nextIndex(indexOfBottomLeft);
+                nextIndex(indexOfBottomRight);
+                nextIndex(indexOfTopRight);
+                
+                nextIndex(indexOfBottomLeft);
+                nextIndex(indexOfTopRight);
+                nextIndex(indexOfTopLeft);
+                
+                bottomLeftVertexIndex++;
             }
+            bottomLeftVertexIndex++;
         }
+bottomLeftVertexIndex+=columnCount;
     }
     
+    //now axis
+    //nextIndex()
+    
     return pointerToFirstIndex;
+}
+
+static Vertex axisVertex(void) {
+    Vertex vertex;
+    vertex.color[0]=1;
+    vertex.color[1]=1;
+    vertex.color[2]=0;
+    vertex.color[3]=1;
+    return vertex;//yellow
+}
+
+- (Vertex) xAxisVertexY:(double) y z: (double) z negativeX: (BOOL) negativeX {
+    Vertex vertex = axisVertex();
+    if (negativeX) {
+        vertex.position[0]=self.xMin;
+    } else {
+        vertex.position[0]=self.xMax;
+    }
+    vertex.position[1]=y;
+    vertex.position[2]=z;
+    return vertex;
+}
+
+- (Vertex)yAxisVertexX:(double)x z:(double)z negativeY:(BOOL)negativeY {
+    Vertex vertex=axisVertex();
+    if (negativeY) {
+        vertex.position[1]=self.yMin;
+    } else {
+        vertex.position[1]=self.yMax;
+    }
+    vertex.position[0]=x;
+    vertex.position[2]=z;
+    return vertex;
+}
+
+- (Vertex)zAxisVertexX:(double) x y:(double)y negativeZ:(BOOL)negativeZ {
+    Vertex vertex=axisVertex();
+    if (negativeZ) {
+        vertex.position[2]=-100;
+    } else {
+        vertex.position[2]=100;
+    }
+    vertex.position[0]=x;
+    vertex.position[1]=y;
+    return vertex;
 }
 
 - (Vertex *)vertices {
@@ -137,19 +231,25 @@ const GLubyte Indices[] = {
     
     Vertex *pointerToFirstVertex = malloc(sizeof(*pointerToFirstVertex) * vertexCount);
     
-    Vertex *pointerToCurrentVertex = pointerToFirstVertex;
+    __block Vertex *pointerToCurrentVertex = pointerToFirstVertex;
+    
+    void(^nextVertex)(Vertex) = ^(Vertex newVertex) {
+        *pointerToCurrentVertex=newVertex;
+        pointerToCurrentVertex++;
+    };
     
     for (Equation3D *equation in [self equations]) {
+        CGFloat red;
+        CGFloat blue;
+        CGFloat green;
+        CGFloat alpha;
+        [equation.color getRed:&red green:&green blue:&blue alpha:&alpha];
         Function2Inputs function = equation.function2Inputs;
-        for (double x=self.xMin; x<=self.xMax; x+=self.xIncrement) {
-            for (double y = self.yMin; y<=self.yMax; y+=self.yIncrement) {
+        for (double y=self.yMin; y<=self.yMax; y+=self.yIncrement) {
+            for (double x = self.xMin; x<=self.xMax; x+=self.xIncrement) {
                 
                 Vertex vertex;
-                CGFloat red;
-                CGFloat blue;
-                CGFloat green;
-                CGFloat alpha;
-                [equation.color getRed:&red green:&green blue:&blue alpha:&alpha];
+                
                 vertex.color[0]=red;
                 vertex.color[1]=green;
                 vertex.color[2]=blue;
@@ -160,17 +260,34 @@ const GLubyte Indices[] = {
                 double z = function(x,y);
                 vertex.position[2]=z;
                 
-                *pointerToCurrentVertex = vertex;
-                
-                pointerToCurrentVertex++;
+                nextVertex(vertex);
             }
         }
     }
     
+    //now axes
+    //x axis
+    nextVertex([self xAxisVertexY:.1 z:.1 negativeX:NO]);
+    nextVertex([self xAxisVertexY:-.1 z:.1 negativeX:NO]);
+    nextVertex([self xAxisVertexY:.1 z:.1 negativeX:YES]);
+    nextVertex([self xAxisVertexY:-.1 z:.1 negativeX:YES]);
+    
+    nextVertex([self yAxisVertexX:.1 z:.1 negativeY:NO]);
+    nextVertex([self yAxisVertexX:-.1 z:.1 negativeY:NO]);
+    nextVertex([self yAxisVertexX:.1 z:.1 negativeY:YES]);
+    nextVertex([self yAxisVertexX:-.1 z:.1 negativeY:YES]);
+    
+    nextVertex([self zAxisVertexX:.1 y:.1 negativeZ:NO]);
+    nextVertex([self zAxisVertexX:-.1 y:.1 negativeZ:NO]);
+    nextVertex([self zAxisVertexX:.1 y:.1 negativeZ:YES]);
+    nextVertex([self zAxisVertexX:-.1 y:.1 negativeZ:YES]);
+    
+    
     return pointerToFirstVertex;
 }
-*/
 
+
+/*
 - (unsigned int)vertexCount {
     return sizeof(Vertices)/sizeof(Vertices[0]);
 }
@@ -179,12 +296,13 @@ const GLubyte Indices[] = {
     return sizeof(Indices)/sizeof(Indices[0]);
 }
 
-- (GLubyte *)indices {
+- (GLuint *)indices {
     return (GLubyte *)Indices;
 }
 
 - (Vertex *)vertices {
     return (Vertex *)Vertices;
 }
+ */
 
 @end

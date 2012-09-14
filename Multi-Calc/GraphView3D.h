@@ -14,6 +14,8 @@
 
 @interface GraphView3D : UIView
 
+- (void)loadData;
+
 @property (nonatomic, strong) GraphBrain3D *brain;
 
 @end
