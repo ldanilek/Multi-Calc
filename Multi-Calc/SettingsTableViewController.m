@@ -16,7 +16,7 @@
 - (NSDictionary *)settingNamesForGroup:(NSString *)group//array of settings
 {
     if ([group isEqualToString:@"Graph"]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"T Min", @"T Max", nil], @"Parametric", [NSArray arrayWithObjects:@"Min θ", @"Max θ", nil], @"Polar", [NSArray arrayWithObjects: @"T Increment", @"θ Increment", nil], @"Precision", nil];
+        return [NSDictionary dictionaryWithObjectsAndKeys:@[GRAPHING3D], @"Graph Type", [NSArray arrayWithObjects:@"T Min", @"T Max", nil], @"Parametric", [NSArray arrayWithObjects:@"Min θ", @"Max θ", nil], @"Polar", [NSArray arrayWithObjects: @"T Increment", @"θ Increment", nil], @"Precision", nil];
         
     } else if ([group isEqualToString:@"Units"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Radians", @"Metric", nil], @"Input type", [NSArray arrayWithObjects:@"Decimal Place Value", nil], @"Rounding", nil];

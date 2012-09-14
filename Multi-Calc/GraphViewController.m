@@ -178,9 +178,11 @@
     [self setGraphSettings];
     [super viewDidLoad];
     
+    if ([Setting valueForSettingTitle:GRAPHING3D]) {
+        GraphView3D *graph3D = [[GraphView3D alloc] initWithFrame:self.view.bounds];
+        [self.view addSubview:graph3D];
+    }
     
-    GraphView3D *graph3D = [[GraphView3D alloc] initWithFrame:self.view.bounds];
-    [self.view addSubview:graph3D];
 	// Do any additional setup after loading the view.
 }
 

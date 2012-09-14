@@ -25,6 +25,9 @@
 @property (nonatomic, strong) CC3GLMatrix *translationMatrix;
 @property (nonatomic, strong) CC3GLMatrix *rotationMatrix;
 
+@property (nonatomic) double xVelocity;
+@property (nonatomic) double yVelocity;
+
 @end
 
 @implementation GraphView3D
@@ -72,9 +75,20 @@
 
 - (void)rotate:(UIPanGestureRecognizer *)panGesture {
     CGPoint rotation = [panGesture translationInView:self];
-    [self.rotationMatrix rotateByY:rotation.x];
-    [self.rotationMatrix rotateByX:rotation.y];
+    if (panGesture.state!=UIGestureRecognizerStateEnded) {
+        self.yVelocity=rotation.x;
+        self.xVelocity=rotation.y;
+    }
+    
     [panGesture setTranslation:CGPointZero inView:self];
+}
+
+- (void)setXVelocity:(double)xVelocity {
+    _xVelocity=xVelocity;
+}
+
+- (void)setYVelocity:(double)yVelocity {
+    _yVelocity=yVelocity;
 }
 
 - (void)move:(UIPanGestureRecognizer *)panGesture {
@@ -84,11 +98,19 @@
     [panGesture setTranslation:CGPointZero inView:self];
 }
 
+- (void)zoom:(UIPinchGestureRecognizer *)pinch {
+    [self.rotationMatrix scaleUniformlyBy:pinch.scale];
+    pinch.scale=1;
+}
+
 - (void)setupGestures {
     UIPanGestureRecognizer *pan = [[UIPanGestureRecognizer alloc] initWithTarget:self action:@selector(rotate:)];
     UIPanGestureRecognizer *pan2Fingers = [[UIPanGestureRecognizer alloc] initWithTarget:self action:@selector(move:)];
     pan.maximumNumberOfTouches=1;
     pan2Fingers.minimumNumberOfTouches=2;
+    
+    UIPinchGestureRecognizer *pinch = [[UIPinchGestureRecognizer alloc] initWithTarget:self action:@selector(zoom:)];
+    [self addGestureRecognizer:pinch];
     [self addGestureRecognizer:pan];
     [self addGestureRecognizer:pan2Fingers];
 }
@@ -174,7 +196,7 @@
 }
 
 - (void)render:(CADisplayLink *)displayLink {
-    glClearColor(0.0, .1, 1.0, 1.0);
+    glClearColor(0.0, 0.0, 0.0, 1.0);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     glEnable(GL_DEPTH_TEST);
     
@@ -184,7 +206,9 @@
     
     glUniformMatrix4fv(self.translationUniform, 1, 0, self.translationMatrix.glMatrix);
     
-    //[self.rotationMatrix rotateBy:CC3VectorMake(displayLink.duration*90, displayLink.duration*90, displayLink.duration*80)];
+    [self.rotationMatrix rotateBy:CC3VectorMake(self.xVelocity, self.yVelocity, 0)];
+    self.xVelocity*=.9;
+    self.yVelocity*=.9;
     glUniformMatrix4fv(self.rotationUniform, 1, 0, self.rotationMatrix.glMatrix);
     
     glViewport(0, 0, self.frame.size.width, self.frame.size.height);//part of uiview to use for rendering

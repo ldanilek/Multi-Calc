@@ -115,6 +115,9 @@
     } else if ([title isEqualToString:DISABLE_AUTO_SLEEP]) {
         setting.value=0;
         setting.type=SettingTypeBoolean;
+    } else if ([title isEqualToString:GRAPHING3D]) {
+        setting.value=0;
+        setting.type=SettingTypeBoolean;
     } else {
         abort();
     }
