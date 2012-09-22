@@ -9,6 +9,9 @@
 #import "GraphBrain3D.h"
 #import "Equation.h"
 
+//#define CUBE 0
+
+#ifdef CUBE
 const Vertex Vertices[] = {
     {{1, -1, 1}, {1, 0, 0, 1}},
     {{1, 1, 1}, {1, 0, 0, 1}},
@@ -41,23 +44,30 @@ const GLuint Indices[] = {
     0, 7, 4
 };
 
+#endif
+
 @implementation GraphBrain3D
 
+#ifndef CUBE
+
 + (Equation3D *)testEquation {
-    Equation3D *equation = [[Equation3D alloc] initWithFunction:@"x^2+y^2"];
+    Equation3D *equation = [[Equation3D alloc] initWithFunction:@"sqrt(x^2)+sqrt(y^2)"];
     equation.color=[UIColor blueColor];
     return equation;
 }
 
 + (Equation3D *)otherTestEquation {
-    Equation3D *other = [[Equation3D alloc] initWithFunction:@"x+y"];
+    Equation3D *other = [[Equation3D alloc] initWithFunction:@"x^2+sin(y)^2"];
     other.color=[UIColor redColor];
     return other;
 }
 
 - (NSArray *)equations {
-    return @[[self.class otherTestEquation],[self.class testEquation]];
+    return @[[self.class otherTestEquation], [self.class testEquation]];
 }
+
+#define AXISVERTEXCOUNT 12
+#define AXISTRIANGLECOUNT 6
 
 - (unsigned int)vertexCount {
     double width = self.xMax-self.xMin;
@@ -66,7 +76,7 @@ const GLuint Indices[] = {
     height/=self.yIncrement;
     unsigned int vertices = (width+1)*(height+1);
     unsigned int verticesForEachEquation = vertices*(unsigned int)[self equations].count;
-    unsigned int includingAxis = verticesForEachEquation+(4*3);
+    unsigned int includingAxis = verticesForEachEquation+AXISVERTEXCOUNT;
     return includingAxis;
 }
 
@@ -75,7 +85,7 @@ const GLuint Indices[] = {
     unsigned int column = [self xIndicesCount];
     unsigned int area = ((row-1)*(column-1))*3*2;
     unsigned int perEquation = area*(unsigned int)[self equations].count;
-    return perEquation;//+(6*3);
+    return perEquation+(AXISTRIANGLECOUNT*3);
 }
 
 - (double)xMin {
@@ -108,14 +118,14 @@ const GLuint Indices[] = {
 
 - (double)xIncrement {
     if (!_xIncrement) {
-        _xIncrement=.5;
+        _xIncrement=.1;
     }
     return _xIncrement;
 }
 
 - (double)yIncrement {
     if (!_yIncrement) {
-        _yIncrement=.5;
+        _yIncrement=.1;
     }
     return _yIncrement;
 }
@@ -149,11 +159,11 @@ const GLuint Indices[] = {
     unsigned int columnCount = [self xIndicesCount];
     unsigned int rowCount = [self yIndicesCount];
     
-    unsigned int bottomLeftVertexIndex = 0;
+    __block unsigned int bottomLeftVertexIndex = 0;
     
     for (Equation3D *equation in [self equations]) {
-        for (double x=1; x<columnCount; x++) {
-            for (double y=1; y<rowCount; y++) {
+        for (unsigned int y=1; y<rowCount; y++) {
+            for (unsigned int x=1; x<columnCount; x++) {
                 
                 GLuint indexOfBottomLeft = bottomLeftVertexIndex;
                 GLuint indexOfBottomRight = bottomLeftVertexIndex+1;
@@ -172,57 +182,67 @@ const GLuint Indices[] = {
             }
             bottomLeftVertexIndex++;
         }
-bottomLeftVertexIndex+=columnCount;
+        bottomLeftVertexIndex+=columnCount;
     }
     
-    //now axis
-    //nextIndex()
+    for (int n=1; n<=3; n++) {
+        //first triangle
+        nextIndex(bottomLeftVertexIndex);
+        nextIndex(bottomLeftVertexIndex+1);
+        nextIndex(bottomLeftVertexIndex+2);
+        //second triangle
+        nextIndex(bottomLeftVertexIndex+3);
+        nextIndex(bottomLeftVertexIndex);
+        nextIndex(bottomLeftVertexIndex+2);
+        //next axis
+        bottomLeftVertexIndex+=4;
+    }
     
     return pointerToFirstIndex;
 }
 
-static Vertex axisVertex(void) {
+static Vertex axisVertex(double red, double green, double blue) {
     Vertex vertex;
-    vertex.color[0]=1;
-    vertex.color[1]=1;
-    vertex.color[2]=0;
+    vertex.color[0]=red;
+    vertex.color[1]=green;
+    vertex.color[2]=blue;
     vertex.color[3]=1;
     return vertex;//yellow
 }
 
-- (Vertex) xAxisVertexY:(double) y z: (double) z negativeX: (BOOL) negativeX {
-    Vertex vertex = axisVertex();
+- (Vertex) xAxisVertexY:(double) y negativeX: (BOOL) negativeX {
+    Vertex vertex = axisVertex(1,0,0);
     if (negativeX) {
         vertex.position[0]=self.xMin;
     } else {
         vertex.position[0]=self.xMax;
     }
     vertex.position[1]=y;
-    vertex.position[2]=z;
+    vertex.position[2]=0;
     return vertex;
 }
 
-- (Vertex)yAxisVertexX:(double)x z:(double)z negativeY:(BOOL)negativeY {
-    Vertex vertex=axisVertex();
+- (Vertex)yAxisVertexX:(double)x negativeY:(BOOL)negativeY {
+    Vertex vertex=axisVertex(0,1,0);
     if (negativeY) {
         vertex.position[1]=self.yMin;
     } else {
         vertex.position[1]=self.yMax;
     }
     vertex.position[0]=x;
-    vertex.position[2]=z;
+    vertex.position[2]=0;
     return vertex;
 }
 
-- (Vertex)zAxisVertexX:(double) x y:(double)y negativeZ:(BOOL)negativeZ {
-    Vertex vertex=axisVertex();
+- (Vertex)zAxisVertexX:(double) x negativeZ:(BOOL)negativeZ {
+    Vertex vertex=axisVertex(0,0,1);
     if (negativeZ) {
         vertex.position[2]=-100;
     } else {
         vertex.position[2]=100;
     }
     vertex.position[0]=x;
-    vertex.position[1]=y;
+    vertex.position[1]=0;
     return vertex;
 }
 
@@ -267,27 +287,27 @@ static Vertex axisVertex(void) {
     
     //now axes
     //x axis
-    nextVertex([self xAxisVertexY:.1 z:.1 negativeX:NO]);
-    nextVertex([self xAxisVertexY:-.1 z:.1 negativeX:NO]);
-    nextVertex([self xAxisVertexY:.1 z:.1 negativeX:YES]);
-    nextVertex([self xAxisVertexY:-.1 z:.1 negativeX:YES]);
+    nextVertex([self xAxisVertexY:.1 negativeX:NO]);
+    nextVertex([self xAxisVertexY:-.1 negativeX:NO]);
+    nextVertex([self xAxisVertexY:.1 negativeX:YES]);
+    nextVertex([self xAxisVertexY:-.1 negativeX:YES]);
     
-    nextVertex([self yAxisVertexX:.1 z:.1 negativeY:NO]);
-    nextVertex([self yAxisVertexX:-.1 z:.1 negativeY:NO]);
-    nextVertex([self yAxisVertexX:.1 z:.1 negativeY:YES]);
-    nextVertex([self yAxisVertexX:-.1 z:.1 negativeY:YES]);
+    nextVertex([self yAxisVertexX:.1 negativeY:NO]);
+    nextVertex([self yAxisVertexX:-.1 negativeY:NO]);
+    nextVertex([self yAxisVertexX:.1 negativeY:YES]);
+    nextVertex([self yAxisVertexX:-.1 negativeY:YES]);
     
-    nextVertex([self zAxisVertexX:.1 y:.1 negativeZ:NO]);
-    nextVertex([self zAxisVertexX:-.1 y:.1 negativeZ:NO]);
-    nextVertex([self zAxisVertexX:.1 y:.1 negativeZ:YES]);
-    nextVertex([self zAxisVertexX:-.1 y:.1 negativeZ:YES]);
+    nextVertex([self zAxisVertexX:.1 negativeZ:NO]);
+    nextVertex([self zAxisVertexX:-.1 negativeZ:NO]);
+    nextVertex([self zAxisVertexX:.1 negativeZ:YES]);
+    nextVertex([self zAxisVertexX:-.1 negativeZ:YES]);
     
     
     return pointerToFirstVertex;
 }
 
 
-/*
+#else
 - (unsigned int)vertexCount {
     return sizeof(Vertices)/sizeof(Vertices[0]);
 }
@@ -297,12 +317,12 @@ static Vertex axisVertex(void) {
 }
 
 - (GLuint *)indices {
-    return (GLubyte *)Indices;
+    return (GLuint *)Indices;
 }
 
 - (Vertex *)vertices {
     return (Vertex *)Vertices;
 }
- */
+#endif
 
 @end

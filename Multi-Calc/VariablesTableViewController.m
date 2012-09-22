@@ -14,9 +14,6 @@
 
 - (void)editVariableController:(EditVariablesController *)evc changedVariable:(NSString *)variable toVariable:(NSString *)newVariable andValue:(NSString *)value toValue:(NSString *)newValue
 {
-    if (BETA_TESTING) {
-        [TestFlight passCheckpoint:@"Changed a Variable"];
-    }
     [Variables deleteVariable:variable];
     id newValueAnalyzed = [newValue analyzeExpression];
     [Variables setVariable:newVariable toValue:newValueAnalyzed];

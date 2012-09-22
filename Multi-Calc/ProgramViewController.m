@@ -523,9 +523,6 @@
 
 - (void)compute
 {
-    if (BETA_TESTING) {
-        [TestFlight passCheckpoint:@"Compute Program"];
-    }
     if ([self.inputs containsObjectWhichPasses:^(UITextField *input) {
         NSString *manipulated = [[input.text lowercaseString] deleteSubstring:@" "];
         BOOL steve = [manipulated containsString:@"steve"];

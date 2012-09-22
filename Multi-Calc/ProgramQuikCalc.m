@@ -47,17 +47,11 @@
     self.titleTableView.backgroundColor=[UIColor blackColor];
     self.valueTableView.backgroundColor=[UIColor blackColor];
     [super viewWillAppear:animated];
-    if (BETA_TESTING) {
-        [TestFlight passCheckpoint:@"Opened Quick Calculator"];
-    }
     self.valueTableView.delegate=self;
     self.valueTableView.dataSource=self;
     self.titleTableView.delegate=self;
     self.titleTableView.dataSource=self;
     [self.calculateExpression becomeFirstResponder];
-#ifdef __IPHONE_6_0
-    [self.valueTableView.layer setBorderColor:[UIColor whiteColor].CGColor];
-#endif
     [[NSNotificationCenter defaultCenter] addObserverForName:UITextFieldTextDidChangeNotification object:self.calculateExpression queue:[[NSOperationQueue alloc] init] usingBlock:^(NSNotification *note) {
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             [self analyze];

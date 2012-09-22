@@ -56,8 +56,6 @@
     [self dismissModalViewControllerAnimated:YES];
 }
 
-#ifdef __IPHONE_6_0
-
 - (NSDictionary *)unrepeatableAttributes {
     return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont systemFontOfSize:2], NSFontAttributeName, nil];
 }
@@ -68,7 +66,6 @@
     [plusSpace appendAttributedString:[[NSAttributedString alloc] initWithString:@" " attributes:[self unrepeatableAttributes]]];
     self.expressionTextView.attributedText=plusSpace;
 }
-#endif
 
 - (void)tryToSimplify:(NSNumber *)expressionNumber {
     int expressionIndex = [expressionNumber intValue];
@@ -173,9 +170,7 @@
 {
     NSString *operation = sender.currentTitle;
     if (!operation) {
-#ifdef __IPHONE_6_0
         operation=sender.currentAttributedTitle.string;
-#endif
     }
     [self operationName:operation];
 }
@@ -191,30 +186,18 @@
 @synthesize cursorIndex=_cursorIndex;
 
 - (void)insertCursor {
-#ifdef __IPHONE_6_0
     if ([self.expressionTextView respondsToSelector:@selector(setAttributedText:)]) {
         NSMutableAttributedString *newLineText = [[NSMutableAttributedString alloc] initWithAttributedString:self.attributedText];
         NSAttributedString *cursor = [[NSAttributedString alloc] initWithString:CURSOR attributes:[self.brain defaultAttributes]];
         if (self.cursorIndex<=newLineText.length) {
-            if (self.cursorIndex) {
-            
-                NSAttributedString *previousCharacter = [newLineText attributedSubstringFromRange:NSMakeRange(self.cursorIndex-1, 1)];
-                
-                if ([previousCharacter attribute:NSBaselineOffsetAttributeName atIndex:0 effectiveRange:nil]) {
-                    cursor = [[NSAttributedString alloc] initWithString:CURSOR attributes:[self.brain exponentAttributes]];
-                }
-            }
             [newLineText insertAttributedString:cursor atIndex:self.cursorIndex];
             self.attributedText=newLineText;
         }
     } else {
-#endif
         NSString *newLineText = self.expressionTextView.text;
         newLineText = [CalculatorViewController insertString:CURSOR intoString:newLineText atIndex:self.cursorIndex];
         self.expressionTextView.text=newLineText;
-#ifdef __IPHONE_6_0
     }
-#endif
     [self performSelector:@selector(removeCursor) withObject:nil afterDelay:CURSOR_BLINK_TIME];
 }
 
@@ -232,7 +215,6 @@
 }
 
 - (void)removeCursor {
-#ifdef __IPHONE_6_0
     if ([self.expressionTextView respondsToSelector:@selector(setAttributedText:)]) {
         NSMutableAttributedString *text = [[NSMutableAttributedString alloc] initWithAttributedString:self.attributedText];
         NSRange rangeOfCursor = [[text string] rangeOfString:CURSOR];
@@ -241,11 +223,8 @@
         }
         self.attributedText=text;
     } else {
-#endif
         self.expressionTextView.text=[self.expressionTextView.text deleteSubstring:CURSOR];
-#ifdef __IPHONE_6_0
     }
-#endif
     [self performSelector:@selector(insertCursor) withObject:nil afterDelay:CURSOR_BLINK_TIME];
 }
 
@@ -320,9 +299,7 @@
 {
     NSString *digit = sender.currentTitle;
     if (!digit) {
-#ifdef __IPHONE_6_0
         digit=sender.currentAttributedTitle.string;
-#endif
     }
     [self.brain digitPressed:digit];
     [self reloadExpression];
@@ -370,9 +347,7 @@
 - (void)reloadExpression {
     NSString *expression = [self.brain expressionToDisplay];
     if ([expression isKindOfClass:[NSAttributedString class]]) {
-#ifdef __IPHONE_6_0
         self.attributedText=(NSAttributedString *)expression;
-#endif
     } else {
         self.expressionTextView.text=expression;
     }
@@ -384,13 +359,6 @@
     [self.expressions reloadData];
     [self.answersTable reloadData];
     [self scrollToLastExpression];
-    if (BETA_TESTING) {
-        if (self.brain.rpn) {
-            [TestFlight passCheckpoint:@"Did RPN Calculation"];
-        } else {
-            [TestFlight passCheckpoint:@"Analyzed Expression in Graphing Calculator"];
-        }
-    }
 }
 
 - (void)scrollViewWillEndDragging:(UIScrollView *)scrollView withVelocity:(CGPoint)velocity targetContentOffset:(inout CGPoint *)targetContentOffset {
@@ -850,12 +818,9 @@ static BOOL orientationsOpposite(UIInterfaceOrientation first, UIInterfaceOrient
 - (BOOL)shouldAutorotate {
     return YES;
 }
-#ifdef __IPHONE_6_0
-
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskAll;
 }
-#endif
 
 - (UIInterfaceOrientation)preferredInterfaceOrientationForPresentation {
     return UIInterfaceOrientationPortrait;

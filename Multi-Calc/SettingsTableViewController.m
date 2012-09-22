@@ -16,7 +16,7 @@
 - (NSDictionary *)settingNamesForGroup:(NSString *)group//array of settings
 {
     if ([group isEqualToString:@"Graph"]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:@[GRAPHING3D], @"Graph Type", [NSArray arrayWithObjects:@"T Min", @"T Max", nil], @"Parametric", [NSArray arrayWithObjects:@"Min θ", @"Max θ", nil], @"Polar", [NSArray arrayWithObjects: @"T Increment", @"θ Increment", nil], @"Precision", nil];
+        return [NSDictionary dictionaryWithObjectsAndKeys:/*@[GRAPHING3D], @"Graph Type", */@[@"T Min", @"T Max"], @"Parametric", @[@"Min θ", @"Max θ"], @"Polar",  @[@"T Increment", @"θ Increment"], @"Precision", nil];
         
     } else if ([group isEqualToString:@"Units"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Radians", @"Metric", nil], @"Input type", [NSArray arrayWithObjects:@"Decimal Place Value", nil], @"Rounding", nil];
@@ -157,20 +157,12 @@
             pager.hidesBottomBarWhenPushed=YES;
             self.hidesBottomBarWhenPushed=NO;
             pager.title=@"App Help";
-            if (BETA_TESTING) {
-                pager.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"Feedback" style:UIBarButtonItemStyleBordered target:self action:@selector(feedbackWindow)];
-            }
             [self.navigationController pushViewController:pager animated:YES];
             self.transitioning=NO;
             self.navigationController.navigationBar.barStyle=UIBarStyleBlackOpaque;
         }];
     }];
 }
-
-- (void)feedbackWindow {
-    [TestFlight openFeedbackView];
-}
-
 + (AppHelpViewController *)viewControllerForHelpPage:(int)helpPage {
     AppHelpViewController *viewController = [[AppHelpViewController alloc] init];
     viewController.helpPage=helpPage;//loads webview and everything

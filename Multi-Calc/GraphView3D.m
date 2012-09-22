@@ -39,11 +39,6 @@
     return _brain;
 }
 
-- (void)setupDisplayLink {
-    CADisplayLink *displayLink = [CADisplayLink displayLinkWithTarget:self selector:@selector(render:)];
-    [displayLink addToRunLoop:[NSRunLoop currentRunLoop] forMode:NSDefaultRunLoopMode];
-}
-
 - (void)setupBuffers {
     glEnable(GL_DEPTH_TEST);
     
@@ -83,6 +78,14 @@
     [panGesture setTranslation:CGPointZero inView:self];
 }
 
+- (void)rotateZ:(UIRotationGestureRecognizer *)rotation {
+    CGFloat rotate = rotation.rotation*-.5;
+    
+    [self.rotationMatrix rotateBy:CC3VectorMake(0, 0, rotate)];
+    
+    [rotation setRotation:0];
+}
+
 - (void)setXVelocity:(double)xVelocity {
     _xVelocity=xVelocity;
 }
@@ -103,8 +106,13 @@
     pinch.scale=1;
 }
 
+- (void)stopUpdatingAutomatically {
+    [NSObject cancelPreviousPerformRequestsWithTarget:self];
+}
+
 - (void)setupGestures {
     UIPanGestureRecognizer *pan = [[UIPanGestureRecognizer alloc] initWithTarget:self action:@selector(rotate:)];
+    UIRotationGestureRecognizer *rotation = [[UIRotationGestureRecognizer alloc] initWithTarget:self action:@selector(rotateZ:)];
     UIPanGestureRecognizer *pan2Fingers = [[UIPanGestureRecognizer alloc] initWithTarget:self action:@selector(move:)];
     pan.maximumNumberOfTouches=1;
     pan2Fingers.minimumNumberOfTouches=2;
@@ -113,6 +121,7 @@
     [self addGestureRecognizer:pinch];
     [self addGestureRecognizer:pan];
     [self addGestureRecognizer:pan2Fingers];
+    [self addGestureRecognizer:rotation];
 }
 
 - (id)initWithFrame:(CGRect)frame
@@ -126,8 +135,8 @@
         
         [self compileShaders];
         [self loadData];
-        [self setupDisplayLink];
-        [self render:nil];
+        
+        [self render];
         
         [self setupGestures];
     }
@@ -199,7 +208,9 @@
     [self setupVertexBufferObjects];
 }
 
-- (void)render:(CADisplayLink *)displayLink {
+#define FRAMES_PER_SECOND 40.0
+
+- (void)render {
     glClearColor(0.0, 0.0, 0.0, 1.0);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     glEnable(GL_DEPTH_TEST);
@@ -226,6 +237,8 @@
     //glDrawElements(GL_TRIANGLES, sizeof(Indices)/sizeof(Indices[0]), GL_UNSIGNED_BYTE, 0);
     
     [self.context presentRenderbuffer:GL_RENDERBUFFER];
+    
+    [self performSelector:@selector(render) withObject:nil afterDelay:1/FRAMES_PER_SECOND];
 }
 
 - (GLuint)compileShader:(NSString*)shaderName withType:(GLenum)shaderType {

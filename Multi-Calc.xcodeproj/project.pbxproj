@@ -74,10 +74,6 @@
 		9B26627815A1F08C0000750F /* ProgramBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70360014CFE0E3000D5F41 /* ProgramBrain.m */; };
 		9B29E6BA158ACE2100170649 /* FunctionRootsBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B29E6B8158ACE2100170649 /* FunctionRootsBrain.h */; };
 		9B29E6BB158ACE2100170649 /* FunctionRootsBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B29E6B9158ACE2100170649 /* FunctionRootsBrain.m */; };
-		9B3738A6157AA66D0099F3DF /* libTestFlight.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B3738A2157AA66D0099F3DF /* libTestFlight.a */; };
-		9B3738A7157AA66D0099F3DF /* README.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9B3738A3157AA66D0099F3DF /* README.txt */; };
-		9B3738A8157AA66D0099F3DF /* release_notes.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9B3738A4157AA66D0099F3DF /* release_notes.txt */; };
-		9B3738AA157AA80A0099F3DF /* libz.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B3738A9157AA80A0099F3DF /* libz.dylib */; };
 		9B3738AC157AB2800099F3DF /* Multi-Calc-Prefix.pch in Headers */ = {isa = PBXBuildFile; fileRef = 9B70355D14CFDE1F000D5F41 /* Multi-Calc-Prefix.pch */; };
 		9B39231715F1878000F90969 /* ListTableViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B39231515F1878000F90969 /* ListTableViewController.h */; };
 		9B39231815F1878000F90969 /* ListTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B39231615F1878000F90969 /* ListTableViewController.m */; };
@@ -171,6 +167,9 @@
 		9B70364C14CFE0FE000D5F41 /* VariablesTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70363F14CFE0FD000D5F41 /* VariablesTableViewController.m */; };
 		9B70364D14CFE0FE000D5F41 /* WeightConvert.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70364114CFE0FE000D5F41 /* WeightConvert.m */; };
 		9B72787F15EB18CA00C80845 /* DeleteButton.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B72787E15EB18CA00C80845 /* DeleteButton.png */; };
+		9B77F2341607988D00C06107 /* GLKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B77F2331607988C00C06107 /* GLKit.framework */; };
+		9B77F23816079D3800C06107 /* Graph3DViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B77F23616079D3800C06107 /* Graph3DViewController.h */; };
+		9B77F23916079D3800C06107 /* Graph3DViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B77F23716079D3800C06107 /* Graph3DViewController.m */; };
 		9B82D42D15FFEE3F003F018C /* GraphView3D.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B82D42B15FFEE3F003F018C /* GraphView3D.h */; };
 		9B82D42E15FFEE3F003F018C /* GraphView3D.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B82D42C15FFEE3F003F018C /* GraphView3D.m */; };
 		9B82D43115FFEF2E003F018C /* OpenGLES.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B82D43015FFEF2E003F018C /* OpenGLES.framework */; };
@@ -239,8 +238,6 @@
 		9BA7ED5515BA4F0C00FC4809 /* SequencesBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BA7ED5315BA4F0C00FC4809 /* SequencesBrain.m */; };
 		9BA7ED5815BADB3000FC4809 /* UIBezierPath+ColorPath.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BA7ED5615BADB2700FC4809 /* UIBezierPath+ColorPath.h */; };
 		9BA7ED5915BADB3000FC4809 /* UIBezierPath+ColorPath.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BA7ED5715BADB2B00FC4809 /* UIBezierPath+ColorPath.m */; };
-		9BA7ED5A15BC2DEE00FC4809 /* libTestFlight.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B3738A2157AA66D0099F3DF /* libTestFlight.a */; };
-		9BA7ED5B15BC2DFB00FC4809 /* TestFlight.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B3738A5157AA66D0099F3DF /* TestFlight.h */; };
 		9BA7ED5D15BC2E4B00FC4809 /* libz.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 9BA7ED5C15BC2E4700FC4809 /* libz.dylib */; };
 		9BA7ED6315BDE38E00FC4809 /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9BA7ED6215BDE38A00FC4809 /* CoreMotion.framework */; };
 		9BA7ED7615BF70AB00FC4809 /* TableTab.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BA7ED7515BF70A700FC4809 /* TableTab.png */; };
@@ -341,10 +338,6 @@
 		9B26624115A1DE730000750F /* Multi_Calc_MacTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Multi_Calc_MacTests.m; sourceTree = "<group>"; };
 		9B29E6B8158ACE2100170649 /* FunctionRootsBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FunctionRootsBrain.h; sourceTree = "<group>"; };
 		9B29E6B9158ACE2100170649 /* FunctionRootsBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FunctionRootsBrain.m; sourceTree = "<group>"; };
-		9B3738A2157AA66D0099F3DF /* libTestFlight.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libTestFlight.a; sourceTree = "<group>"; };
-		9B3738A3157AA66D0099F3DF /* README.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = README.txt; sourceTree = "<group>"; };
-		9B3738A4157AA66D0099F3DF /* release_notes.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = release_notes.txt; sourceTree = "<group>"; };
-		9B3738A5157AA66D0099F3DF /* TestFlight.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TestFlight.h; sourceTree = "<group>"; };
 		9B3738A9157AA80A0099F3DF /* libz.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libz.dylib; path = usr/lib/libz.dylib; sourceTree = SDKROOT; };
 		9B39231515F1878000F90969 /* ListTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ListTableViewController.h; sourceTree = "<group>"; };
 		9B39231615F1878000F90969 /* ListTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ListTableViewController.m; sourceTree = "<group>"; };
@@ -494,6 +487,9 @@
 		9B70364014CFE0FE000D5F41 /* WeightConvert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WeightConvert.h; sourceTree = "<group>"; };
 		9B70364114CFE0FE000D5F41 /* WeightConvert.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WeightConvert.m; sourceTree = "<group>"; };
 		9B72787E15EB18CA00C80845 /* DeleteButton.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = DeleteButton.png; sourceTree = "<group>"; };
+		9B77F2331607988C00C06107 /* GLKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GLKit.framework; path = System/Library/Frameworks/GLKit.framework; sourceTree = SDKROOT; };
+		9B77F23616079D3800C06107 /* Graph3DViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Graph3DViewController.h; sourceTree = "<group>"; };
+		9B77F23716079D3800C06107 /* Graph3DViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Graph3DViewController.m; sourceTree = "<group>"; };
 		9B82D42B15FFEE3F003F018C /* GraphView3D.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GraphView3D.h; sourceTree = "<group>"; };
 		9B82D42C15FFEE3F003F018C /* GraphView3D.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GraphView3D.m; sourceTree = "<group>"; };
 		9B82D43015FFEF2E003F018C /* OpenGLES.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenGLES.framework; path = System/Library/Frameworks/OpenGLES.framework; sourceTree = SDKROOT; };
@@ -636,7 +632,6 @@
 			files = (
 				9BA7ED5D15BC2E4B00FC4809 /* libz.dylib in Frameworks */,
 				9B26621915A1DE720000750F /* Cocoa.framework in Frameworks */,
-				9BA7ED5A15BC2DEE00FC4809 /* libTestFlight.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -653,16 +648,15 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9B77F2341607988D00C06107 /* GLKit.framework in Frameworks */,
 				9B82D43315FFEF3A003F018C /* QuartzCore.framework in Frameworks */,
 				9B82D43115FFEF2E003F018C /* OpenGLES.framework in Frameworks */,
 				9BA7ED6315BDE38E00FC4809 /* CoreMotion.framework in Frameworks */,
-				9B3738AA157AA80A0099F3DF /* libz.dylib in Frameworks */,
 				9B44A9CF14D09FE100FFBE6A /* CoreData.framework in Frameworks */,
 				9B44A9CC14D09FC600FFBE6A /* AudioToolbox.framework in Frameworks */,
 				9B70355014CFDE1F000D5F41 /* UIKit.framework in Frameworks */,
 				9B70355214CFDE1F000D5F41 /* Foundation.framework in Frameworks */,
 				9B70355414CFDE1F000D5F41 /* CoreGraphics.framework in Frameworks */,
-				9B3738A6157AA66D0099F3DF /* libTestFlight.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -940,12 +934,8 @@
 		9B3738A1157AA66D0099F3DF /* TestFlightSDK1 */ = {
 			isa = PBXGroup;
 			children = (
-				9B3738A2157AA66D0099F3DF /* libTestFlight.a */,
 				9BA7ED5C15BC2E4700FC4809 /* libz.dylib */,
 				9B3738A9157AA80A0099F3DF /* libz.dylib */,
-				9B3738A3157AA66D0099F3DF /* README.txt */,
-				9B3738A4157AA66D0099F3DF /* release_notes.txt */,
-				9B3738A5157AA66D0099F3DF /* TestFlight.h */,
 			);
 			path = TestFlightSDK1;
 			sourceTree = "<group>";
@@ -1019,6 +1009,7 @@
 		9B70354E14CFDE1F000D5F41 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				9B77F2331607988C00C06107 /* GLKit.framework */,
 				9B82D43215FFEF3A003F018C /* QuartzCore.framework */,
 				9B82D43015FFEF2E003F018C /* OpenGLES.framework */,
 				9BA7ED6215BDE38A00FC4809 /* CoreMotion.framework */,
@@ -1158,6 +1149,8 @@
 			children = (
 				9B82D42B15FFEE3F003F018C /* GraphView3D.h */,
 				9B82D42C15FFEE3F003F018C /* GraphView3D.m */,
+				9B77F23616079D3800C06107 /* Graph3DViewController.h */,
+				9B77F23716079D3800C06107 /* Graph3DViewController.m */,
 				9B82E3C81600418B003F018C /* GraphBrain3D.h */,
 				9B82E3C91600418D003F018C /* GraphBrain3D.m */,
 				9B82D43416000985003F018C /* GraphVertexShader.glsl */,
@@ -1265,7 +1258,6 @@
 				9BCFC78815A8DBF900A38881 /* InvestmentBrain.h in Headers */,
 				9BA7ED5415BA4F0C00FC4809 /* SequencesBrain.h in Headers */,
 				9BA7ED5815BADB3000FC4809 /* UIBezierPath+ColorPath.h in Headers */,
-				9BA7ED5B15BC2DFB00FC4809 /* TestFlight.h in Headers */,
 				9B883A7415C8C1370070C846 /* PolynomialBrain.h in Headers */,
 				9B883A7915C9687B0070C846 /* VolumeBrain.h in Headers */,
 				9B883A7D15CE89BA0070C846 /* SlopeBrain.h in Headers */,
@@ -1287,6 +1279,7 @@
 				9B82D66916001922003F018C /* CC3Rotator.h in Headers */,
 				9B82E3C716001D6A003F018C /* ccTypes.h in Headers */,
 				9B82E3CA1600418E003F018C /* GraphBrain3D.h in Headers */,
+				9B77F23816079D3800C06107 /* Graph3DViewController.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1372,7 +1365,7 @@
 		9B70354214CFDE1D000D5F41 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 0440;
+				LastUpgradeCheck = 0450;
 				ORGANIZATIONNAME = "Ship Shape";
 			};
 			buildConfigurationList = 9B70354514CFDE1D000D5F41 /* Build configuration list for PBXProject "Multi-Calc" */;
@@ -1476,8 +1469,6 @@
 				9B0D94D51506D92300E423C5 /* ProgramFormula.css in Resources */,
 				9B238C661554979E00AFDB8D /* ProgramBasicFormula.css in Resources */,
 				9B238C6D1554C74500AFDB8D /* SteveJobs.html in Resources */,
-				9B3738A7157AA66D0099F3DF /* README.txt in Resources */,
-				9B3738A8157AA66D0099F3DF /* release_notes.txt in Resources */,
 				9BEB5EA8157D751400238CC5 /* multiCalcIconiPhoneReg.png in Resources */,
 				9BEB5EAB157D755900238CC5 /* multiCalcIconiPhoneRetina.png in Resources */,
 				9BEB5EAD157D759500238CC5 /* multiCalcIconiPadReg.png in Resources */,
@@ -1701,6 +1692,7 @@
 				9B82D66516001922003F018C /* CC3IOSExtensions.m in Sources */,
 				9B82D66A16001922003F018C /* CC3Rotator.m in Sources */,
 				9B82E3CB1600418E003F018C /* GraphBrain3D.m in Sources */,
+				9B77F23916079D3800C06107 /* Graph3DViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1908,8 +1900,8 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
 				CLANG_ENABLE_OBJC_ARC = YES;
-				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek";
+				CODE_SIGN_IDENTITY = "iPhone Developer: christopher danilek (W327C25K3N)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: christopher danilek (W327C25K3N)";
 				COPY_PHASE_STRIP = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
@@ -1924,8 +1916,8 @@
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 4.3;
-				PROVISIONING_PROFILE = "F032A063-F83D-49D1-B7D8-45CCFB5B880C";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "F032A063-F83D-49D1-B7D8-45CCFB5B880C";
+				PROVISIONING_PROFILE = "6F19DEB1-DCF8-4EF5-A2A0-86FCD204F668";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "6F19DEB1-DCF8-4EF5-A2A0-86FCD204F668";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -1937,8 +1929,8 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
 				CLANG_ENABLE_OBJC_ARC = YES;
-				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek";
+				CODE_SIGN_IDENTITY = "iPhone Developer: christopher danilek (W327C25K3N)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: christopher danilek (W327C25K3N)";
 				COPY_PHASE_STRIP = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
@@ -1947,8 +1939,8 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 4.3;
 				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
-				PROVISIONING_PROFILE = "F032A063-F83D-49D1-B7D8-45CCFB5B880C";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "F032A063-F83D-49D1-B7D8-45CCFB5B880C";
+				PROVISIONING_PROFILE = "6F19DEB1-DCF8-4EF5-A2A0-86FCD204F668";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "6F19DEB1-DCF8-4EF5-A2A0-86FCD204F668";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
@@ -1958,8 +1950,8 @@
 		9B70358214CFDE20000D5F41 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek";
+				CODE_SIGN_IDENTITY = "iPhone Developer: christopher danilek (W327C25K3N)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: christopher danilek (W327C25K3N)";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Multi-Calc/Multi-Calc-Prefix.pch";
 				INFOPLIST_FILE = "Multi-Calc/Multi-Calc-Info.plist";
@@ -1969,8 +1961,8 @@
 					"\"$(SRCROOT)/Multi-Calc/TestFlightSDK1\"",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "F032A063-F83D-49D1-B7D8-45CCFB5B880C";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "F032A063-F83D-49D1-B7D8-45CCFB5B880C";
+				PROVISIONING_PROFILE = "6F19DEB1-DCF8-4EF5-A2A0-86FCD204F668";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "6F19DEB1-DCF8-4EF5-A2A0-86FCD204F668";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
@@ -1979,8 +1971,8 @@
 		9B70358314CFDE20000D5F41 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek";
+				CODE_SIGN_IDENTITY = "iPhone Developer: christopher danilek (W327C25K3N)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: christopher danilek (W327C25K3N)";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Multi-Calc/Multi-Calc-Prefix.pch";
 				INFOPLIST_FILE = "Multi-Calc/Multi-Calc-Info.plist";
@@ -1990,8 +1982,8 @@
 					"\"$(SRCROOT)/Multi-Calc/TestFlightSDK1\"",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "F032A063-F83D-49D1-B7D8-45CCFB5B880C";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "F032A063-F83D-49D1-B7D8-45CCFB5B880C";
+				PROVISIONING_PROFILE = "6F19DEB1-DCF8-4EF5-A2A0-86FCD204F668";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "6F19DEB1-DCF8-4EF5-A2A0-86FCD204F668";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};

@@ -10,6 +10,7 @@
 #import <QuartzCore/QuartzCore.h>
 #import <OpenGLES/ES2/gl.h>
 #import <OpenGLES/ES2/glext.h>
+#import <GLKit/GLKit.h>
 @class GraphBrain3D;
 
 @interface GraphView3D : UIView
@@ -17,5 +18,7 @@
 - (void)loadData;
 
 @property (nonatomic, strong) GraphBrain3D *brain;
+
+- (void)stopUpdatingAutomatically;
 
 @end

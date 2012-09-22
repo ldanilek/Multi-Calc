@@ -200,6 +200,7 @@
         }
         self.buttonScrollView.pagingEnabled=YES;
         self.buttonScrollView.contentSize = CGSizeMake(self.buttonScrollView.bounds.size.width*3, self.buttonScrollView.bounds.size.height/2);
+        self.buttonScrollView.showsHorizontalScrollIndicator=YES;
     }
 }
 

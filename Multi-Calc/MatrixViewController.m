@@ -190,11 +190,7 @@
     field.backgroundColor=[UIColor whiteColor];
     field.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
     field.returnKeyType=UIReturnKeyDone;
-#ifdef __IPHONE_6_0
     field.textAlignment=NSTextAlignmentCenter;
-#else
-    field.textAlignment=UITextAlignmentCenter;
-#endif
     
     field.clearButtonMode=UITextFieldViewModeWhileEditing;
     
@@ -495,11 +491,9 @@
 {
     return YES;
 }
-#ifdef __IPHONE_6_0
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskAll;
 }
-#endif
 
 - (BOOL)shouldAutorotate {
     return YES;

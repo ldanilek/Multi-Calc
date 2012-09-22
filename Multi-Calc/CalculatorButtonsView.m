@@ -82,12 +82,9 @@
 
 - (void)trigPressed:(UIButton *)sender {
     NSString *function = sender.currentTitle;
-#ifdef __IPHONE_6_0
-    
     if (!function) {
         function = sender.currentAttributedTitle.string;
     }
-#endif
     NSString *inverseFunction = [@"a" stringByAppendingString:function];
     NSString *recipocal = @"csc";
     if ([function isEqualToString:@"cos"]) {
@@ -104,7 +101,6 @@
         [choices showInView:self];
     }
 }
-#ifdef __IPHONE_6_0
 
 - (NSDictionary *)trigAttributes {
     
@@ -128,7 +124,6 @@
     }
     return attributes;
 }
-#endif
 
 - (UIFont *)defaultFont {
     double fontSize = 36;
@@ -166,7 +161,6 @@
     input.alertViewStyle=UIAlertViewStylePlainTextInput;
     [input show];
 }
-#ifdef __IPHONE_6_0
 
 - (NSDictionary *)digitAttributes {
     UIColor *color = [self randomColor];
@@ -177,7 +171,7 @@
     //UIFont *font = [self defaultFont];
     NSDictionary *attributes;
     @try {
-        attributes = @{ NSForegroundColorAttributeName : color, NSShadowAttributeName : shadow};
+        attributes = @{NSForegroundColorAttributeName : color, NSShadowAttributeName : shadow};
     }
     @catch (NSException *exception) {
         
@@ -258,8 +252,6 @@
     }
     return attributes;
 }
-
-#endif
 
 - (void)pickVariable {
     [self.calculatorViewController performSegueWithIdentifier:@"Pick Variable" sender:self];
@@ -345,69 +337,54 @@
     }
     button.frame = buttonRect;
     
-#ifdef __IPHONE_6_0
     NSDictionary *attributes;
     if ([self iOS6:button]) {
         attributes = [self digitAttributes];
     }
-#endif
     id target = self.calculatorViewController;
     
     if ([title isEqualToString:@"sin"]||[title isEqualToString:@"cos"]||[title isEqualToString:@"tan"]) {
         target=self;
-#ifdef __IPHONE_6_0
         if ([self iOS6:button]) {
             
             attributes=[self trigAttributes];
         }
-#endif
         toSend=@selector(trigPressed:);
     } else if ([title isEqualToString:@"ABC"]) {
         target=self;
-#ifdef __IPHONE_6_0
         if ([self iOS6:button]) {
             attributes=[self customInputAttributes];
         }
-        
-#endif
         toSend=@selector(textInputButtonPressed);
     } else if ([title isEqualToString:@"Vars"]) {
         target=self;
-#ifdef __IPHONE_6_0
         if ([self iOS6:button]) {
             attributes=[self customInputAttributes];
         }
-        
-#endif
         toSend=@selector(pickVariable);
     } else if ([title isEqualToString:@"P"]||[title isEqualToString:@"C"]) {
         toSend=@selector(operationPressed:);
     } else if ([title isEqualToString:@"+"]||[title isEqualToString:@"-"]||[title isEqualToString:@"/"]||[title isEqualToString:@"*"]||[title isEqualToString:@"^"]||[title isEqualToString:@"°"]) {
-#ifdef __IPHONE_6_0
         if ([self iOS6:button]) {
             attributes=[self operationAttributes];
         }
-        
-#endif
     } else if ([title isEqualToString:@"π"]||[title isEqualToString:@"Φ"]||[title isEqualToString:@"!"]||[title isEqualToString:@"%"]||[title isEqualToString:@"²"]) {
-#ifdef __IPHONE_6_0
         if ([self iOS6:button]) {
             attributes = [self greekAttributes];
         }
-        
-#endif
     }
-    
     if ([button respondsToSelector:@selector(setAttributedTitle:forState:)]) {
-#ifdef __IPHONE_6_0
+
         NSAttributedString *attributedTitle = [[NSAttributedString alloc] initWithString:title attributes:attributes];
         [button setAttributedTitle:attributedTitle forState:UIControlStateNormal];
-#endif
-    } else {
+
+    } else
+    {
         [button setTitle:title forState:UIControlStateNormal];
+        
         [button setTitleColor:buttonColor forState:UIControlStateNormal];
     }
-    button.titleLabel.font=buttonFont;
+    [button.titleLabel setFont:buttonFont];
     
     [button addTarget:target action:toSend forControlEvents:UIControlEventTouchUpInside];
     return button;

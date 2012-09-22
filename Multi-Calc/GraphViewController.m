@@ -12,6 +12,7 @@
 #import "NSString+MathematicAnalyzation.h"
 #import "CalculatorBrain.h"
 #import "NSArray+Convenience.h"
+#import "Graph3DViewController.h"
 #import "GraphView3D.h"
 
 @interface GraphViewController ()
@@ -58,13 +59,9 @@
 - (BOOL)shouldAutorotate {
     return YES;
 }
-
-#ifdef __IPHONE_6_0
-
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskAll;
 }
-#endif
 - (void)toggleFullScreen:(UITapGestureRecognizer *)tap {//only want to if tap once
     [self toggleZoom];
 }
@@ -241,12 +238,7 @@
 
 - (void)viewWillAppear:(BOOL)animated {
     if (!self.tabBarController) {
-        if (BETA_TESTING) {
-            [TestFlight passCheckpoint:@"Started graphing from program"];
-        }
         self.graphView.bounds=self.view.frame;
-    } else if (BETA_TESTING) {
-        [TestFlight passCheckpoint:@"Started Graphing"];
     }
     [self storeOriginRelativePosition];
     [self reloadGraph];

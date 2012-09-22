@@ -764,8 +764,6 @@ static double angleForXY(double x, double y) {
     return YES;//(BOOL)[self presentedViewController];
 }
 
-#ifdef __IPHONE_6_0
-
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskPortrait;
 }
@@ -775,7 +773,6 @@ static double angleForXY(double x, double y) {
 - (UIInterfaceOrientation)preferredInterfaceOrientationForPresentation {
     return UIInterfaceOrientationPortrait;
 }
-#endif
 - (void)deviceOrientationChanged:(NSNotification *)notification {
     UIDeviceOrientation new = [[UIDevice currentDevice] orientation];
     

@@ -64,10 +64,7 @@ typedef struct {
 - (void)moveCursorLeft;
 - (void)moveCursorRight;
 
-#ifdef __IPHONE_6_0
-- (NSDictionary *)exponentAttributes;
 - (NSDictionary *)defaultAttributes;
-#endif
 
 - (NumberValue *)lastOperand;
 

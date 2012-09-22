@@ -18,9 +18,6 @@
 {
     self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
     if (self) {
-        if (BETA_TESTING) {
-            [TestFlight passCheckpoint:@"Opened app Help"];
-        }
         // Custom initialization
     }
     return self;
@@ -52,12 +49,10 @@
     [super viewDidUnload];
     // Release any retained subviews of the main view.
 }
-#ifdef __IPHONE_6_0
 
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskPortrait;
 }
-#endif
 
 - (BOOL)shouldAutorotate {
     return YES;

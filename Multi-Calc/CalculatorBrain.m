@@ -21,9 +21,7 @@
 @property (strong, nonatomic) NSMutableArray * expressions;//nsdictionaries of info
 @property (strong, nonatomic) NSMutableArray *operandStack;//rpn only
 @property (strong, nonatomic) NSMutableArray *enteredOperandsAndOperations;
-@property (strong, nonatomic) NSArray *onScreenExpression;
 @property (nonatomic)int cursorIndexInArrayOfExpression;
-@property (nonatomic, readonly)int indexInOnScreenExpression;
 
 @property (strong, nonatomic) NSMutableArray *previousOperandsAndOperations;
 
@@ -52,10 +50,8 @@
 
 - (void)restorePreviousExpression {
     self.enteredOperandsAndOperations=self.previousOperandsAndOperations;
-    self.onScreenExpression=nil;
     if (!self.previousOperandsAndOperations) {
         self.enteredOperandsAndOperations=[NSMutableArray arrayWithObject:@"Ans"];
-        self.onScreenExpression=nil;
     }
 }
 
@@ -94,11 +90,6 @@
     return _operandStack;
 }
 
-- (void)setEnteredOperandsAndOperations:(NSMutableArray *)enteredOperandsAndOperations {
-    _enteredOperandsAndOperations=enteredOperandsAndOperations;
-    self.onScreenExpression=nil;
-}
-
 - (void)pushOperand:(NumberValue *)operand {
     NSLog(@"Push Operand:%@", operand);
     [self.operandStack addObject:operand];
@@ -121,68 +112,7 @@
 - (void)clearPressed {
     self.operandStack=nil;
     self.enteredOperandsAndOperations=nil;
-    self.onScreenExpression=nil;
     self.cursorIndexInArrayOfExpression=0;
-}
-
-@synthesize onScreenExpression=_onScreenExpression;
-
-- (NSArray *)onScreenExpression {
-    if ([self canUseAttributedStrings]) {
-        if (!_onScreenExpression) {
-            
-            NSMutableArray *expressionString = [NSMutableArray array];
-            BOOL inExponent = NO;
-            int nestedParenthesis=0;
-            int startOfExponentIndex = 0;
-            for (int index=0;index<self.enteredOperandsAndOperations.count;index++) {
-                NSString *operandOrOperation = [self.enteredOperandsAndOperations objectAtIndex:index];
-                if ([operandOrOperation equals:@"^"]) {
-                    if (inExponent) {
-                        [expressionString addObject:operandOrOperation];
-                    } else {
-                        startOfExponentIndex=(int)expressionString.count;
-                    }
-                    inExponent=YES;
-                    
-                } else if (inExponent) {
-                    if ([operandOrOperation equals:@"("]) {
-                        nestedParenthesis++;
-                        if (startOfExponentIndex!=expressionString.count) {//not first parenthesis
-                            [expressionString addObject:operandOrOperation];
-                        }
-                    } else if ([operandOrOperation equals:@")"]) {
-                        nestedParenthesis--;
-                        if (nestedParenthesis>0) {
-                            [expressionString addObject:operandOrOperation];
-                        } else {//out of exponent
-                            if (nestedParenthesis) {
-                                nestedParenthesis=0;
-                                [expressionString addObject:operandOrOperation];
-                            }
-                            inExponent=NO;
-                        }
-                    } else {
-                        if (!nestedParenthesis) {
-                            BOOL stillNumber = [operandOrOperation intValue]||[operandOrOperation equals:@"0"]||[operandOrOperation equals:@"."];
-                            BOOL negative = [operandOrOperation equals:@"-"]&&(startOfExponentIndex==expressionString.count);
-                            if (!stillNumber&&!negative) {
-                                inExponent=NO;
-                            }
-                        }
-                        [expressionString addObject:operandOrOperation];
-                    }
-                } else {
-                    [expressionString addObject:operandOrOperation];
-                }
-            }
-            
-            _onScreenExpression=[expressionString copy];
-        }
-        
-        return _onScreenExpression;
-    }
-    return self.enteredOperandsAndOperations;
 }
 
 #ifdef MULTICALC_MAC
@@ -213,11 +143,6 @@ static BOOL iPad(void) {
     }
 }
 
-#ifdef __IPHONE_6_0
-- (NSDictionary *)exponentAttributes {
-    return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont systemFontOfSize:[self fontSize]/2], NSFontAttributeName, [NSNumber numberWithFloat:[self superscript]], NSBaselineOffsetAttributeName, nil];
-}
-
 - (NSDictionary *)digitAttributes {
     return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont boldSystemFontOfSize:[self fontSize]], NSFontAttributeName, [UIColor redColor], NSForegroundColorAttributeName, nil];
 }
@@ -233,78 +158,28 @@ static BOOL iPad(void) {
 - (NSAttributedString *)attributedExpression {
     NSDictionary *defaultAttributes = [self defaultAttributes];
     NSMutableAttributedString *attributedExpression = [[NSMutableAttributedString alloc] initWithString:@"" attributes:defaultAttributes];
-    BOOL inExponent = NO;
-    int nestedParenthesis=0;
-    int startOfExponentIndex = 0;
-    NSMutableArray *exponentRanges = [NSMutableArray array];
     for (NSString *operandOrOperation in self.enteredOperandsAndOperations) {
         NSAttributedString *operandOrOperationAttributed = [[NSAttributedString alloc] initWithString:operandOrOperation attributes:defaultAttributes];
-        if ([operandOrOperation equals:@"^"]&&!inExponent) {
-            inExponent=YES;
-            startOfExponentIndex=(int)attributedExpression.length;
-        } else if (inExponent) {
-            if ([operandOrOperation equals:@"("]) {
-                nestedParenthesis++;
-                if (startOfExponentIndex!=attributedExpression.length) {//not first parenthesis
-                    [attributedExpression appendAttributedString:operandOrOperationAttributed];
-                }
-            } else if ([operandOrOperation equals:@")"]) {
-                nestedParenthesis--;
-                if (nestedParenthesis>0) {
-                    [attributedExpression appendAttributedString:operandOrOperationAttributed];
-                } else {//out of exponent
-                    inExponent=NO;
-                    int lengthOfRange =(int) attributedExpression.length-startOfExponentIndex;
-                    [exponentRanges addObject:[NSArray arrayWithObjects:[NSNumber numberWithInt:startOfExponentIndex], [NSNumber numberWithInt:lengthOfRange], nil]];
-                    if (nestedParenthesis) {//negative, like (6^3)
-                        nestedParenthesis=0;
-                        [attributedExpression appendAttributedString:operandOrOperationAttributed];
-                    }
-                }
-            } else {
-                if (!nestedParenthesis) {
-                    BOOL stillNumber = [operandOrOperation intValue]||[operandOrOperation equals:@"0"]||[operandOrOperation equals:@"."]||[operandOrOperation equals:@"^"];
-                    BOOL negative = [operandOrOperation equals:@"-"]&&(startOfExponentIndex==attributedExpression.length);
-                    if (!stillNumber&&!negative) {
-                        inExponent=NO;
-                        int lengthOfRange = (int)attributedExpression.length-startOfExponentIndex;
-                        [exponentRanges addObject:[NSArray arrayWithObjects:[NSNumber numberWithInt:startOfExponentIndex], [NSNumber numberWithInt:lengthOfRange], nil]];
-                    }
-                }
-                [attributedExpression appendAttributedString:operandOrOperationAttributed];
-            }
-        } else {
-            BOOL operand = [operandOrOperation intValue]||[operandOrOperation equals:@"0"]||[operandOrOperation equals:@"."];
-            BOOL function = ([operandOrOperation length]>1)&&([operandOrOperation hasSuffix:@"("]);
-            NSDictionary *attributes=defaultAttributes;
-            if (operand) {
-                attributes=[self digitAttributes];
-            } else if (function) {
-                attributes=[self functionAttributes];
-            }
-            operandOrOperationAttributed = [[NSMutableAttributedString alloc] initWithString:operandOrOperation attributes:attributes];
-            if (function) {
-                [(NSMutableAttributedString *)operandOrOperationAttributed addAttributes:defaultAttributes range:NSMakeRange(operandOrOperation.length-1, 1)];
-            }
-            [attributedExpression appendAttributedString:operandOrOperationAttributed];
+        BOOL operand = [operandOrOperation intValue]||[operandOrOperation equals:@"0"]||[operandOrOperation equals:@"."];
+        BOOL function = ([operandOrOperation length]>1)&&([operandOrOperation hasSuffix:@"("]);
+        NSDictionary *attributes=defaultAttributes;
+        if (operand) {
+            attributes=[self digitAttributes];
+        } else if (function) {
+            attributes=[self functionAttributes];
         }
+        operandOrOperationAttributed = [[NSMutableAttributedString alloc] initWithString:operandOrOperation attributes:attributes];
+        if (function) {
+            [(NSMutableAttributedString *)operandOrOperationAttributed addAttributes:defaultAttributes range:NSMakeRange(operandOrOperation.length-1, 1)];
+        }
+        [attributedExpression appendAttributedString:operandOrOperationAttributed];
     }
-    if (inExponent) {
-        int length = (int)attributedExpression.length-startOfExponentIndex;
-        [exponentRanges addObject:[NSArray arrayWithObjects:[NSNumber numberWithInt:startOfExponentIndex], [NSNumber numberWithInt:length], nil]];
-    }
-    NSDictionary *attributes = [self exponentAttributes];
-    for (NSArray *rangeArray in exponentRanges) {
-        NSRange range = NSMakeRange([[rangeArray objectAtIndex:0] intValue], [[rangeArray objectAtIndex:1] intValue]);
-        [attributedExpression setAttributes:attributes range:range];
-    }
-    return attributedExpression;
+    return [attributedExpression copy];
 }
-#endif
 
 #ifndef MULTICALC_MAC
 - (BOOL)canUseAttributedStrings {
-    return [[[UILabel alloc] init] respondsToSelector:@selector(setAttributedText:)];
+    return [[[UILabel alloc] init] respondsToSelector:@selector(attributedText)];
 }
 #else
 - (BOOL)canUseAttributedStrings {
@@ -314,16 +189,13 @@ static BOOL iPad(void) {
 
 - (NSString *)expressionToDisplay {
     if ([self canUseAttributedStrings]) {
-#ifdef __IPHONE_6_0
         return (NSString *)[self attributedExpression];
-#endif
     }
     return [[self fullUnattributedExpression] copy];
 }
 
 - (void)digitPressed:(NSString *)digit {
     [self.enteredOperandsAndOperations insertObject:digit atIndex:self.cursorIndexInArrayOfExpression];
-    self.onScreenExpression=nil;
     self.cursorIndexInArrayOfExpression++;
 }
 
@@ -406,8 +278,8 @@ static BOOL iPad(void) {
 
 - (int)expressionCursorIndex {
     int inStringIndex=0;
-    for (int index=0; index<self.indexInOnScreenExpression; index++) {
-        id operandOrOperation = [[self onScreenExpression] objectAtIndex:index];
+    for (int index=0; index<self.cursorIndexInArrayOfExpression; index++) {
+        id operandOrOperation = [self.enteredOperandsAndOperations objectAtIndex:index];
         inStringIndex+=[operandOrOperation length];
     }
     return inStringIndex;
@@ -419,22 +291,6 @@ static BOOL iPad(void) {
     }
 }
 
-- (int)indexInOnScreenExpression {
-    int leftOutObjects = 0;
-    int indexToLookForOperandOnScreen = 0;
-    for (int index=0; index<self.cursorIndexInArrayOfExpression; index++) {
-        NSString *operand = [self.enteredOperandsAndOperations objectAtIndex:index];
-        BOOL isShownOnScreen = [self onScreenExpression].count>indexToLookForOperandOnScreen;
-        if (isShownOnScreen) isShownOnScreen = [[[self onScreenExpression] objectAtIndex:indexToLookForOperandOnScreen] isEqualToString:operand];
-        if (!isShownOnScreen) {
-            leftOutObjects++;
-        } else {
-            indexToLookForOperandOnScreen++;
-        }
-    }
-    return self.cursorIndexInArrayOfExpression-leftOutObjects;
-}
-
 - (void)operationPressed:(NSString *)operation {
     if (self.rpn) {
         if (self.enteredOperandsAndOperations.count) {
@@ -443,7 +299,6 @@ static BOOL iPad(void) {
         [self pushOperand:[self performOperation:operation]];
     } else {
         [self.enteredOperandsAndOperations insertObject:operation atIndex:self.cursorIndexInArrayOfExpression];
-        self.onScreenExpression=nil;
         self.cursorIndexInArrayOfExpression++;
     }
 }
@@ -457,7 +312,6 @@ static BOOL iPad(void) {
     }
     self.previousOperandsAndOperations=self.enteredOperandsAndOperations;
     self.enteredOperandsAndOperations=nil;
-    self.onScreenExpression=nil;
     self.cursorIndexInArrayOfExpression=0;
 }
 
@@ -503,9 +357,6 @@ static BOOL iPad(void) {
 }
 
 - (void)simplifyExpressionAtIndex:(int)index {
-    if (BETA_TESTING) {
-        [TestFlight passCheckpoint:@"Simplified Expression"];
-    }
     id <MathExpressionProtocol> simplified = [[self.expressions objectAtIndex:index] objectForKey:ANALYZESIMPLIFIED];
     NSMutableDictionary *mutableExpression = [[NSMutableDictionary alloc] initWithDictionary:[self.expressions objectAtIndex:index]];
     [mutableExpression setObject:[[self.expressions objectAtIndex:index] objectForKey:ANALYZEEXPRESSION] forKey:ANALYZESIMPLIFIED];
@@ -517,9 +368,6 @@ static BOOL iPad(void) {
 }
 
 - (void)differentiateExpressionAtIndex:(int)index {
-    if (BETA_TESTING) {
-        [TestFlight passCheckpoint:@"Differentiated Expression"];
-    }
     id differentiated = [[self.expressions objectAtIndex:index] objectForKey:ANALYZEDERIVATIVE];
     NSMutableDictionary *mutableExpression = [[NSMutableDictionary alloc] initWithDictionary:[self.expressions objectAtIndex:index]];
     [mutableExpression setObject:differentiated forKey:ANALYZEANSWER];
@@ -670,7 +518,6 @@ static BOOL iPad(void) {
 {
     if (self.cursorIndexInArrayOfExpression) {
         [self.enteredOperandsAndOperations removeObjectAtIndex:self.cursorIndexInArrayOfExpression-1];
-        self.onScreenExpression=nil;
         self.cursorIndexInArrayOfExpression--;
     }
 }

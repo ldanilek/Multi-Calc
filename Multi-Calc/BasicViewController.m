@@ -19,13 +19,10 @@
     return NO;
 }
 
-#ifdef __IPHONE_6_0
-
 - (NSUInteger)supportedInterfaceOrientations {
 
     return UIInterfaceOrientationMaskPortrait;
 }
-#endif
 
 /*//why does this crash?
 - (UIInterfaceOrientation)preferredInterfaceOrientationForPresentation {
@@ -61,9 +58,7 @@
 
 - (void)viewWillDisappear:(BOOL)animated
 {
-    if (BETA_TESTING) {
-        [TestFlight passCheckpoint:@"Used Basic Calculator"];
-    }
+    
     [UIApplication sharedApplication].statusBarStyle=UIStatusBarStyleBlackOpaque;
     [super viewWillDisappear:animated];
 }

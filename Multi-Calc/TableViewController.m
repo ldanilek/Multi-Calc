@@ -103,13 +103,7 @@
 - (double)widthOfEquation:(Equation *)equation {
     UILabel *headerLabel = [self labelForSectionHeaderOfEquation:equation];
     double maxWidth = headerLabel.bounds.size.width+headerLabel.bounds.origin.x;
-    for (int valueIndex=0; valueIndex<=self.length; valueIndex++) {
-        NSString *equationValue=[self valueStringForEquation:equation atIndex:valueIndex];
-        double valueWidth = [equationValue sizeWithFont:[UIFont boldSystemFontOfSize:18]].width+TABLE_OFFSET;
-        if (valueWidth>maxWidth) {
-            maxWidth=valueWidth;
-        }
-    }
+    maxWidth+=40;
     return maxWidth;
 }
 
@@ -121,6 +115,7 @@
         
         xTableView.delegate=self;
         xTableView.dataSource=self;
+        //xTableView.showsVerticalScrollIndicator=NO;
         [self.view addSubview:xTableView];
         
         [tableViews addObject:xTableView];
@@ -188,9 +183,6 @@
 }
 
 - (void)viewWillAppear:(BOOL)animated {
-    if (BETA_TESTING) {
-        [TestFlight passCheckpoint:@"Opened Table"];
-    }
     [self reloadEquations];
     [super viewWillAppear:animated];
 }
@@ -342,13 +334,10 @@
 - (BOOL)shouldAutorotate {
     return YES;
 }
-#ifdef __IPHONE_6_0
-
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskAll;
 }
 
-#endif
 
 - (IBAction)menu:(id)sender {
     [[self presentingViewController] dismissModalViewControllerAnimated:YES];
@@ -366,9 +355,6 @@
     self.typing=YES;
     self.customIndependent = [textField.text analyzeExpression].value;
     [self reloadEquations];
-    if (BETA_TESTING) {
-        [TestFlight passCheckpoint:@"Made Custom Independent Variable"];
-    }
 }
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {

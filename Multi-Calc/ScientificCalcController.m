@@ -35,12 +35,11 @@
     return NO;
 }
 
-#ifdef __IPHONE_6_0
 
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskPortrait;
 }
-#endif
+
 - (void)blinkCursor
 {
     [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(blinkCursor) object:nil];
@@ -280,9 +279,6 @@
 
 - (void)viewDidUnload
 {
-    if (BETA_TESTING) {
-        [TestFlight passCheckpoint:@"Used Scientific Calculator"];
-    }
     [self releaseOutlets];
     [super viewDidUnload];
     // Release any retained subviews of the main view.

@@ -84,7 +84,7 @@
 - (NSArray *)outputTitles
 {
     if (!_outputTitles){
-        _outputTitles = [NSArray arrayWithObjects:@"Slope", @"Derivative", @"Tangent", @"Perp", nil];
+        _outputTitles = [NSArray arrayWithObjects:@"Slope", @"Derivative", @"Tangent", @"Normal", nil];
     }
     return _outputTitles;
 }
@@ -107,7 +107,7 @@
 - (NSString *)formula
 {
     if (!_formula){
-        _formula = @"Find the slope of any function at any given x (leave x blank for 0). Also see the equation of the line tangent to the given function at the specified x. In the graph, your expression input is black, the tangent line is orange, and the derivative is yellow.";
+        _formula = @"Find the slope of any function at any given x (leave x blank for 0). Also see the equation of the line tangent to the given function at the specified x and the equation of the normal line (perpendicular to the tangent) at the given x. In the graph, your expression input is black, the tangent line is orange, and the derivative is yellow.";
     }
     return _formula;
 }
