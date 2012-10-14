@@ -167,6 +167,8 @@
         [self performSegueWithIdentifier:@"Matrices" sender:indexPath];
     } else if ([title isEqualToString:PROGRAM_NAME_DATA_SET]) {
         [self performSegueWithIdentifier:@"Lists" sender:indexPath];
+    } else if ([title isEqualToString:@"Vectors"]) {
+        [self performSegueWithIdentifier:@"Vectors" sender:indexPath];
     } else {
         [self performSegueWithIdentifier:@"Program" sender:indexPath];
     }

@@ -28,7 +28,7 @@
 #import "CodeBrain.h"
 #import "WeightConvert.h"
 #import "PressureConvert.h"
-#import "VectorBrain.h"
+
 #import "PolygonAreaBrain.h"
 #import "PlaneBrain.h"
 #import "ConicBrain.h"

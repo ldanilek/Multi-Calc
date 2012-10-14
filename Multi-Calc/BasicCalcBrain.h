@@ -7,13 +7,14 @@
 //
 
 #import <Foundation/Foundation.h>
+@class DecimalNumber;
 
 @interface BasicCalcBrain : NSObject
 
-@property (strong, nonatomic) NSDecimalNumber * operand;
+@property (strong, nonatomic) DecimalNumber * operand;
 - (void)performOperation:(NSString *)operation;
 @property (strong) NSString *waitingOperation;
-@property (strong, nonatomic) NSDecimalNumber * waitingOperand;
+@property (strong, nonatomic) DecimalNumber * waitingOperand;
 - (void)performWaitingOperation;
 
 @property (nonatomic, strong) id rpnBrain;

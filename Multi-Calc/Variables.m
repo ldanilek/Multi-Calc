@@ -83,11 +83,11 @@
 #define POLAR_THETA_KEY @"Key for polar theta value"
 
 + (id)valueForStoredVariable:(NSDictionary *)storedVariable {
-    int type = [[storedVariable valueForKey:VARIABLE_TYPE_KEY] intValue];
+    int type = [(NSNumber *)[storedVariable valueForKey:VARIABLE_TYPE_KEY] intValue];
     id variableValue;
     if (type==VARIABLE_NUMBER) {
         NumberValue *number=[NumberValue number:[[storedVariable objectForKey:NUMBER_VARIABLE_VALUE_KEY] analyzeExpression].real];
-        NSDecimalNumber *imaginary = [[storedVariable objectForKey:NUMBER_VARIABLE_IMAGINARY_KEY] analyzeExpression].imaginary;
+        DecimalNumber *imaginary = [[storedVariable objectForKey:NUMBER_VARIABLE_IMAGINARY_KEY] analyzeExpression].imaginary;
         imaginary.imaginary=YES;
         number.imaginary=imaginary;
         number.error=[storedVariable objectForKey:NUMBER_VARIABLE_ERROR_KEY];

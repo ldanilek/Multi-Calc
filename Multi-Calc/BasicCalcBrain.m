@@ -46,18 +46,18 @@
 {
     if ([@"+" isEqual:self.waitingOperation])
     {
-        self.operand = [self.waitingOperand decimalNumberByAdding:self.operand];
+        self.operand = [self.waitingOperand decimalNumberByAddingDecimalNumber:self.operand];
     } else if ([@"-" isEqual:self.waitingOperation])
     {
-        self.operand = [self.waitingOperand decimalNumberBySubtracting:self.operand];
+        self.operand = [self.waitingOperand decimalNumberBySubtractingDecimalNumber:self.operand];
     } else if ([@"×" isEqual:self.waitingOperation])
     {
         @try {
-            self.operand = [self.waitingOperand decimalNumberByMultiplyingBy:self.operand];
+            self.operand = [self.waitingOperand decimalNumberByMultiplyingByDecimalNumber:self.operand];
         }
         @catch (NSException *exception) {
             if ([exception.name isEqualToString:NSDecimalNumberOverflowException]) {
-                self.operand=[NSDecimalNumber infinity];
+                self.operand=[DecimalNumber infinity];
             }
         }
         
@@ -65,7 +65,7 @@
     {
         if (self.operand) //prevents divide by 0 (only divides if operand is not 0)
         {
-            self.operand = [self.waitingOperand decimalNumberByDividingBy:self.operand];
+            self.operand = [self.waitingOperand decimalNumberByDividingByDecimalNumber:self.operand];
         }
     }
 }
@@ -100,18 +100,18 @@
         {
             if ([self.operand doubleValue])
             {
-                self.operand = [[NSDecimalNumber one] decimalNumberByDividingBy:self.operand];
+                self.operand = [[DecimalNumber one] decimalNumberByDividingByDecimalNumber:self.operand];
             }
-            self.waitingOperand = [NSDecimalNumber number:0];
+            self.waitingOperand = [DecimalNumber zero];
             self.waitingOperation = nil;
         } else if ([operation isEqualToString:@"C"])
         {
-            self.operand = [NSDecimalNumber zero];
-            self.waitingOperand = [NSDecimalNumber zero];
+            self.operand = [DecimalNumber zero];
+            self.waitingOperand = [DecimalNumber zero];
             self.waitingOperation = nil;
         } else if ([operation isEqual:@"±"])
         {
-            self.operand = [self.operand decimalNumberByMultiplyingBy:[NSDecimalNumber number:-1]];
+            self.operand = [self.operand decimalNumberByMultiplyingByDecimalNumber:[DecimalNumber negativeOne]];
         } else {
             [self performWaitingOperation];
             self.waitingOperation = operation;

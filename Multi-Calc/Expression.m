@@ -28,6 +28,25 @@
 
 @implementation Expression
 
+#define OPERAND_KEY @"Key for storing first operand"
+#define OPERANDS_KEY @"Key for storing expression operands"
+#define OPERATION_KEY @"Key for storing expression operation"
+
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [aCoder encodeObject:self.additionalOperands forKey:OPERANDS_KEY];
+    [aCoder encodeInt64:self.operation forKey:OPERATION_KEY];
+    [aCoder encodeObject:self.operand forKey:OPERAND_KEY];
+}
+
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    if (self=[super init]) {
+        self.operand = [aDecoder decodeObjectForKey:OPERAND_KEY];
+        self.additionalOperands =[aDecoder decodeObjectForKey:OPERANDS_KEY];
+        self.operation=[aDecoder decodeInt64ForKey:OPERATION_KEY];
+    }
+    return self;
+}
+
 @synthesize partialDerivatives=_partialDerivatives;
 @synthesize derivatives=_derivatives;
 
@@ -2020,10 +2039,13 @@
                     [factors addObject:operandFactor];
                 }
             } else if (self.operation==OperationReciprocal) {
-                if ([self.operand respondsToSelector:@selector(decimalNumberByMultiplyingBy:)]) {
-                    NSDecimalNumber *reciprocal = [[NSDecimalNumber one] decimalNumberByDividingBy:(NSDecimalNumber *)self.operand];
-                    [factors addObject:reciprocal];
+                for (id <MathExpressionProtocol> factorOfOperand in self.operand.factors) {
+                    if ([factorOfOperand respondsToSelector:@selector(decimalNumberByMultiplyingBy:)]) {
+                        NSDecimalNumber *reciprocal = [[NSDecimalNumber one] decimalNumberByDividingBy:(NSDecimalNumber *)factorOfOperand];
+                        [factors addObject:reciprocal];
+                    }
                 }
+            
             } else if (self.operation==OperationSquareRoot) {//only one operand
                 id <MathExpressionProtocol> operand = self.operand;
                 for (id <MathExpressionProtocol> factor in operand.factors) {
@@ -2112,9 +2134,17 @@
         if ([self isEqualTo:factor]) {
             return [NSDecimalNumber one];
         } else {
-            if ([self.operand respondsToSelector:@selector(decimalNumberByDividingBy:)]) {
-                NSDecimalNumber *reciprocal = [[NSDecimalNumber one] decimalNumberByDividingBy:(NSDecimalNumber *)self.operand];
-                return [reciprocal factorOut:factor];
+            if ([factor respondsToSelector:@selector(decimalNumberByDividingBy:)]) {
+                NSDecimalNumber *one = [NSDecimalNumber one];
+                NSDecimalNumber *(^reciprocalMaker)(NSDecimalNumber *) = ^(NSDecimalNumber *notReciprocal) {
+                    return [one decimalNumberByDividingBy:notReciprocal];
+                };
+                NSDecimalNumber *reciprocalOfFactor = reciprocalMaker((NSDecimalNumber *)factor);
+                id <MathExpressionProtocol> operandFactoredOut = [self.operand factorOut:reciprocalOfFactor];
+                factored.operand=operandFactoredOut;
+                if ([operandFactoredOut isEqualTo:[NSDecimalNumber one]]) {
+                    factored=(Expression *)[NSDecimalNumber one];//reciprocal of 1 is 1
+                }
             }
         }
     } else if (self.operation==OperationNegative) {

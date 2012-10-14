@@ -33,7 +33,7 @@
     NSArray *full = [Variables password];
     NSArray *onePlus = [NSArray array];
     for (int n=0; n<full.count; n++) {
-        onePlus = [onePlus arrayByAddingObject:[NSNumber numberWithInt:[[full objectAtIndex:n] intValue]+1]];
+        onePlus = [onePlus arrayByAddingObject:[NSNumber numberWithInt:[(NSNumber *)[full objectAtIndex:n] intValue]+1]];
     }
     return onePlus;
 }

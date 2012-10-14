@@ -573,9 +573,16 @@
             finalFrame.origin.x+=change;
             spinner.frame=finalFrame;
         }
+    } else {
+        if (self.view.bounds.size.height<370) {
+            self.answersTable.frame=CGRectMake(167, 10, 146, 118);
+            self.expressions.frame = CGRectMake(7, 10, 160, 118);
+        }
     }
     
     [super viewWillAppear:animated];
+    
+    
 }
 
 - (void)viewWillDisappear:(BOOL)animated {

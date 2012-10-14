@@ -165,7 +165,8 @@
 
 - (void)viewDidLoad
 {
-    
+    [self.tablesScrollView setDelegate:self];
+    self.tablesScrollView.scrollsToTop=YES;
     self.min=[Setting valueForSettingTitle:@"Table Minimum"];
     self.max=[Setting valueForSettingTitle:@"Table Maximum"];
     self.increment=[Setting valueForSettingTitle:@"Table Increment"];
@@ -193,6 +194,7 @@
         for (UITableView *tableview in self.tableViews) {
             tableview.contentOffset=contentOffset;
         }
+        
     }
 }
 

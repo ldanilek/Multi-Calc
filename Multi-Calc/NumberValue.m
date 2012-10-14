@@ -61,8 +61,8 @@
     return [self display];
 }
 
-- (NSDecimalNumber *)theta {//need to check quadrants
-    NSDecimalNumber *ratio = [[self.imaginary absoluteValue] decimalNumberByDividingBy:[self.real absoluteValue]];
+- (DecimalNumber *)theta {//need to check quadrants
+    DecimalNumber *ratio = [[self.imaginary absoluteValue] decimalNumberByDividingByDecimalNumber:[self.real absoluteValue]];
     ratio.imaginary=NO;
     NumberAngle *angle = [[NumberValue number:ratio] arctangent];
     if ([self.imaginary doubleValue]<0) {
@@ -77,7 +77,7 @@
     return [[angle numberValue] real];
 }
 
-- (NSDecimalNumber *)radius {
+- (DecimalNumber *)radius {
     return [self absoluteValue].real;
 }
 
@@ -85,12 +85,12 @@
     return [[self add:other] divideBy:[NumberValue value:2]];
 }
 
-- (id)initWithRadius:(NSDecimalNumber *)radius angle:(NSDecimalNumber *)angle {
+- (id)initWithRadius:(DecimalNumber *)radius angle:(DecimalNumber *)angle {
     if (self=[super init]) {
-        NSDecimalNumber *cosine = [(id)angle cosine].real;
-        self.real = [radius decimalNumberByMultiplyingBy:cosine];
-        NSDecimalNumber *sine = [(id)angle sine].real;
-        NSDecimalNumber *imaginary = [radius decimalNumberByMultiplyingBy:sine];//this works because decimalnumber forwards to its numbervalue which forwards to its numberangle
+        DecimalNumber *cosine = [(id)angle cosine].real;
+        self.real = [radius decimalNumberByMultiplyingByDecimalNumber:cosine];
+        DecimalNumber *sine = [(NumberAngle *)angle sine].real;
+        DecimalNumber *imaginary = [radius decimalNumberByMultiplyingByDecimalNumber:sine];//this works because decimalnumber forwards to its numbervalue which forwards to its numberangle
         imaginary.imaginary=YES;
         self.imaginary = imaginary;
     }
@@ -160,7 +160,7 @@
     self.imaginary=number;
 }
 
-- (void)setImaginary:(NSDecimalNumber *)imaginary {
+- (void)setImaginary:(DecimalNumber *)imaginary {
     BOOL isImaginary = imaginary.imaginary;
     if (!isImaginary) {
         NSLog(@"Setting imaginary to real number");
@@ -171,15 +171,17 @@
 
 + (NumberValue *)value:(double)value {
     NumberValue *output = [[NumberValue alloc] init];
-    output.imaginary=[NSDecimalNumber imaginaryNumber:0];
-    output.real=[NSDecimalNumber number:value];
+    DecimalNumber *imaginary = [DecimalNumber zero];
+    imaginary.imaginary=YES;
+    output.imaginary=imaginary;
+    output.real=[[DecimalNumber alloc] initWithDouble:value];
     return output;
 }
 
 + (NumberValue *)error:(NSString *)error {
     NumberValue *output = [NumberValue value:NIL_VALUE];
     if ([error isEqual:ERROR_BLANKINPUT]) {
-        output.real=[NSDecimalNumber number:0];
+        output.real=[DecimalNumber zero];
     }
     output.error=error;
     return output;
@@ -452,6 +454,19 @@
 
 @implementation NumberAngle//angle stored in radians
 
+#define RADIANS_KEY @"Key for storing radians of numberangle"
+
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    if (self=[self initWithRadians:[aDecoder decodeObjectForKey:RADIANS_KEY]]) {
+        
+    }
+    return self;
+}
+
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [aCoder encodeObject:self.numberValue forKey:RADIANS_KEY];
+}
+
 - (void)moveToQuadrant:(int)quadrant {//only call on first-quadrant angle
     NSDecimalNumber *degrees180 = [NSDecimalNumber pi];
     //actually everything in radians
@@ -579,14 +594,14 @@
 }
 
 - (NumberValue *)sine {
-    return [NumberValue number:[[self numberValue].real sine]];
-    /*double sine = sin(self.value);
+#warning USE_TAYLOR_SERIES
+    double sine = sin(self.value);
     if ((sine>pow(10, -14))||(sine<-1*pow(10, -14))) {
         
         return [NumberValue value:sine];
     } else {
         return [NumberValue value:0];
-    }*/
+    }
 }
 
 - (double)value {
@@ -644,7 +659,26 @@
 
 @end
 
+#define X_KEY @"Key for X Part of COORD or vector"
+#define Y_KEY @"Key for Y Part of COORD or vector"
+#define Z_KEY @"Key for Z Part of COORD or vector"
+
 @implementation NumberCoordinate
+
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    if (self=[super init]) {
+        self.x=[aDecoder decodeObjectForKey:X_KEY];
+        self.y=[aDecoder decodeObjectForKey:Y_KEY];
+        self.z=[aDecoder decodeObjectForKey:Z_KEY];
+    }
+    return self;
+}
+
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [aCoder encodeObject:self.x forKey:X_KEY];
+    [aCoder encodeObject:self.y forKey:Y_KEY];
+    [aCoder encodeObject:self.z forKey:Z_KEY];
+}
 
 - (NSString *)description {
     return self.display;
@@ -736,6 +770,22 @@
 
 @implementation NumberVector
 
+#define VECTOR_NAME_KEY @"Vector Name Storage Key"
+
+- (id)initWithCoder:(NSCoder *)aDecoder{
+    if (self = [self initWithX:[aDecoder decodeObjectForKey:X_KEY] y:[aDecoder decodeObjectForKey:Y_KEY] z:[aDecoder decodeObjectForKey:Z_KEY]]) {
+        self.name=[aDecoder decodeObjectForKey:VECTOR_NAME_KEY];
+    }
+    return self;
+}
+
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [aCoder encodeObject:self.x forKey:X_KEY];
+    [aCoder encodeObject:self.y forKey:Y_KEY];
+    [aCoder encodeObject:self.z forKey:Z_KEY];
+    [aCoder encodeObject:self.name forKey:VECTOR_NAME_KEY];
+}
+
 - (NumberAngle *)angleWithVector:(NumberVector *)vector {
     NumberValue *numerator = [self dotProduct:vector];
     NumberValue *magnitude1= [self magnitude];
@@ -753,6 +803,28 @@
     return [[NumberVector alloc] initWithX:[self.x add:vector.x] y:[self.y add:vector.y] z:[self.z add:vector.z]];
 }
 
+- (NumberVector *)differenceWithVector:(NumberVector *)vector {
+    return [[NumberVector alloc] initWithX:[self.x subtract:vector.x] y:[self.y subtract:vector.y] z:[self.z subtract:vector.z]];
+}
+
+- (void)setX:(NumberValue *)x y:(NumberValue *)y z:(NumberValue *)z {
+    self.x=x;
+    self.y=y;
+    self.z=z;
+}
+
+- (void)setMagnitude:(NumberValue *)magnitude azimuth:(NumberAngle *)azimuth elevation:(NumberAngle *)elevation {
+    NumberValue *z = [[elevation sine] multiplyBy:magnitude];
+    NumberValue *xyPlane = [[elevation cosine] multiplyBy:magnitude];
+    NumberValue *x = [[azimuth cosine] multiplyBy:xyPlane];
+    NumberValue *y = [[azimuth sine] multiplyBy:xyPlane];
+    [self setX:x y:y z:z];
+}
+
+- (void)setMagnitude:(NumberValue *)magnitude {
+    [self setMagnitude:magnitude azimuth:self.azimuth elevation:self.elevation];
+}
+
 - (NumberValue *)magnitude {
     NumberValue *(^square)(NumberValue *) = ^(NumberValue *tosquare) {
         return [tosquare multiplyBy:tosquare];
@@ -764,14 +836,41 @@
     return distance(self.x, self.y, self.z);
 }
 
-- (NumberAngle *)direction {
-    double inversetan=atan(self.y.value/self.x.value);
-    NumberAngle * direction= [[NumberAngle alloc] init];
-    direction.value = inversetan;
+- (NumberAngle *)azimuth {
+    NumberValue *ratio = [self.y divideBy:self.x];
+    NumberAngle *azimuth =[ratio arctangent];
     if (self.y.imaginaryPart||self.x.imaginaryPart) {
-        direction.numberValue.error=ERROR_COMPLEX;
+        azimuth.numberValue.error=ERROR_COMPLEX;
     }
-    return direction;
+    return azimuth;
+}
+
+- (void)setAzimuth:(NumberAngle *)azimuth {
+    [self setMagnitude:self.magnitude azimuth:azimuth elevation:self.elevation];
+}
+
+- (NumberValue *)xyPlaneMagnitude {
+    NumberValue *(^square)(NumberValue *) = ^(NumberValue *tosquare) {
+        return [tosquare multiplyBy:tosquare];
+    };
+    NumberValue *(^distance)(NumberValue *, NumberValue *) = ^(NumberValue *one, NumberValue *two) {
+        NumberValue *thevalue= [[square(one) add:square(two)] squareRoot];
+        return thevalue;
+    };
+    return distance(self.x, self.y);
+}
+
+- (NumberAngle *)elevation {
+    NumberValue *ratio = [self.z divideBy:[self xyPlaneMagnitude]];
+    NumberAngle *elevation =[ratio arctangent];
+    if (self.y.imaginaryPart||self.x.imaginaryPart) {
+        elevation.numberValue.error=ERROR_COMPLEX;
+    }
+    return elevation;
+}
+
+- (void)setElevation:(NumberAngle *)elevation {
+    [self setMagnitude:self.magnitude azimuth:self.azimuth elevation:elevation];
 }
 
 - (NSString *)display {
@@ -826,6 +925,14 @@
 
 @implementation NumberPolarCoordinate
 
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    return self;
+}
+
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    
+}
+
 - (NSString *)display {
     return @"Number Polar Coordinates not supported";
 }
@@ -841,6 +948,10 @@
 @end
 
 @implementation NumberMatrix
+
+- (NSString *)display {
+    return [NSString stringWithFormat:@"Matrix (%d rows, %d columns) : %@", self.rows, self.columns, self.values];
+}
 
 - (void)appendColumn {
     self.columns++;
@@ -1095,6 +1206,10 @@
 
 @implementation NumberList
 
+- (NSString *)display {
+    return [NSString stringWithFormat:@"List (length %d): [%@]", self.length, [self.listValues componentsJoinedByString:@", "]];
+}
+
 #define LIST_VALUES @"List Values"
 #define NAME_VALUES @"Name of list"
 
@@ -1158,6 +1273,10 @@
     }
     NumberValue *divideByCount = [sum divideBy:[NumberValue value:self.length]];
     return divideByCount;
+}
+
+- (NSString *)description {
+    return [NSString stringWithFormat:@"List with values: %@", self.listValues];
 }
 
 - (NumberValue *)geometricMean {

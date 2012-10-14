@@ -77,8 +77,6 @@
         self.programBrain = [[WeightConvert alloc] init];
     } else if ([programName isEqualToString:@"Pressure"]) {
         self.programBrain = [[PressureConvert alloc] init];
-    } else if ([programName isEqualToString:@"Vectors"]) {
-        self.programBrain = [[VectorBrain alloc] init];
     } else if ([programName isEqualToString:@"Polygon Area"]) {
         self.programBrain = [[PolygonAreaBrain alloc] init];
     } else if ([programName isEqualToString:@"Plane"]) {

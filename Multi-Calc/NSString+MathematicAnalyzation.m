@@ -377,10 +377,10 @@
     BOOL inDegrees = ![Setting valueForSettingTitle:@"Radians"];
     if ([self hasSuffix:@"degrees"]) inDegrees=YES;
     if ([self hasSuffix:DEGREE]) inDegrees=YES;
-    NumberAngle *angle = [[NumberAngle alloc] initWithNumberValue:[NumberValue number:[NSDecimalNumber one]]];
+    NumberAngle *angle = [[NumberAngle alloc] initWithNumberValue:[NumberValue number:[DecimalNumber one]]];
     if (inDegrees) {
         NumberValue *angleInDegrees = [[self deleteSubstring:DEGREE] analyzeExpression];
-        angle.numberValue=[[angleInDegrees divideBy:[NumberValue number:[NSDecimalNumber number:180]]] multiplyBy:[NumberValue number:[NSDecimalNumber pi]]];
+        angle.numberValue=[[angleInDegrees divideBy:[NumberValue number:[DecimalNumber number:180]]] multiplyBy:[NumberValue number:[DecimalNumber pi]]];
     } else {
         angle.numberValue = [self analyzeExpression];
     }

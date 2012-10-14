@@ -8,13 +8,258 @@
 
 #import "VectorBrain.h"
 #import "Setting.h"
+#import "NSString+MathematicAnalyzation.h"
+
+@interface VectorBrain ()
+
+@property (nonatomic, strong) NSArray *vectors;
+
+@end
 
 @implementation VectorBrain
-@synthesize inputTitles=_inputTitles;
-@synthesize outputTitles=_outputTitles;
-@synthesize formula=_formula;
-@synthesize name=_name;
 
+- (NumberVector *)zeroVector {
+    NumberVector *zero = [[NumberVector alloc] initWithX:[NumberValue zero] y:[NumberValue zero] z:[NumberValue zero]];
+    zero.name=[self nextAvailableName];
+    return zero;
+}
+
+- (void)newVector {
+    self.vectors=[self.vectors arrayByAddingObject:[self zeroVector]];
+}
+
+- (void)deleteVector:(unsigned int)vectorIndex {
+    NSMutableArray *vectors = [self.vectors mutableCopy];
+    
+    [vectors removeObjectAtIndex:vectorIndex];
+    
+    self.vectors=[vectors copy];
+}
+
+- (void)moveVector:(unsigned int)vectorIndex toIndex:(unsigned int)newPlace {
+    NSMutableArray *vectors = [self.vectors mutableCopy];
+    
+    NumberVector *vector = [self vector:vectorIndex];
+    [vectors removeObjectAtIndex:vectorIndex];
+    [vectors insertObject:vector atIndex:newPlace];
+    
+    self.vectors=[vectors copy];
+}
+
+- (NumberVector *)vector:(unsigned int)vectorIndex {
+    return [self.vectors objectAtIndex:vectorIndex];
+}
+
+@synthesize vectors=_vectors;
+
+#define VECTORS_KEY @"Key for retrieving vectors from storage"
+
+- (NSArray *)vectors {
+    if (!_vectors) {
+        NSArray *vectors=[NSArray array];
+        NSData *data = [[NSUserDefaults standardUserDefaults] dataForKey:VECTORS_KEY];
+        if (data) {
+            vectors = [NSKeyedUnarchiver unarchiveObjectWithData:data];
+        }
+        
+        _vectors=vectors;
+        
+        for (NumberVector *vector in vectors) {
+            if (!vector.name.length) {
+                vector.name=[self nextAvailableName];
+            }
+        }
+    }
+    return _vectors;
+}
+
+- (NSString *)nextAvailableName {
+    NSArray *uppercaseLetters = @[@"A", @"B", @"C", @"D", @"E", @"F", @"G", @"H", @"I", @"J", @"K", @"L", @"M", @"N", @"O", @"P", @"Q", @"R", @"S", @"T", @"U", @"V", @"W", @"X", @"Y", @"Z"];
+    NSMutableArray *toChooseFrom = [NSMutableArray array];
+    [toChooseFrom addObjectsFromArray:uppercaseLetters];
+    for (int n=1; n<=100; n++) {
+        NSString *nString = [NSString stringWithFormat:@"%d", n];
+        [toChooseFrom addObject:nString];
+    }
+    
+    for (NumberVector *list in self.vectors) {
+        NSString *titleTaken = list.name;
+        [toChooseFrom removeObject:titleTaken];
+    }
+    if (toChooseFrom.count) {
+        return [toChooseFrom objectAtIndex:0];
+    } else {
+        return @"List";
+    }
+}
+
+- (void)setVectors:(NSArray *)vectors {
+    _vectors=vectors;
+    NSData *data = [NSKeyedArchiver archivedDataWithRootObject:vectors];
+    [[NSUserDefaults standardUserDefaults] setObject:data forKey:VECTORS_KEY];
+    BOOL worked = [[NSUserDefaults standardUserDefaults] synchronize];
+    assert(worked);
+}
+
++ (SEL)inputForType:(VectorInputOutputType)type {
+    SEL input;
+    switch (type) {
+        case VectorTypeAzimuth:
+            input=@selector(setAzimuth:);
+            break;
+            
+        case VectorTypeElevation:
+            input=@selector(setElevation:);
+            break;
+            
+        case VectorTypeMagnitude:
+            input=@selector(setMagnitude:);
+            break;
+            
+        case VectorTypeX:
+            input=@selector(setX:);
+            break;
+            
+        case VectorTypeY:
+            input=@selector(setY:);
+            break;
+            
+        case VectorTypeZ:
+            input=@selector(setZ:);
+            break;
+            
+        default:
+            break;
+    }
+    return input;
+}
+
++ (SEL)outputForType:(VectorInputOutputType)type {
+    SEL output;
+    
+    switch (type) {
+        case VectorTypeAzimuth:
+            output=@selector(azimuth);
+            break;
+            
+        case VectorTypeElevation:
+            output=@selector(elevation);
+            break;
+            
+        case VectorTypeMagnitude:
+            output=@selector(magnitude);
+            break;
+            
+        case VectorTypeX:
+            output=@selector(x);
+            break;
+            
+        case VectorTypeY:
+            output=@selector(y);
+            break;
+            
+        case VectorTypeZ:
+            output=@selector(z);
+            break;
+            
+        default:
+            break;
+    }
+    
+    return output;
+}
+
+- (unsigned int)vectorCount {
+    return self.vectors.count;
+}
+
+- (NSString *)outputForType:(VectorInputOutputType)type forVector:(unsigned int)vectorIndex {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
+    id <NumberWrapper> output = [[self vector:vectorIndex] performSelector:[self.class outputForType:type]];
+#pragma clang diagnostic pop
+    
+    return [output display];
+}
+
+- (void)input:(NSString *)input type:(VectorInputOutputType)type forVector:(unsigned int)vectorIndex
+{
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
+    
+    id <NumberWrapper> inputObject;
+    
+    id <NumberWrapper> output = [[self vector:vectorIndex] performSelector:[self.class outputForType:type]];
+    
+    if ([output isKindOfClass:[NumberValue class]]) {
+        inputObject=[input analyzeExpression];
+    } else {
+        inputObject=[input analyzeAngle];
+    }
+    
+    [[self vector:vectorIndex] performSelector:[self.class inputForType:type] withObject:inputObject];
+    
+    self.vectors=self.vectors;
+#pragma clang diagnostic pop
+}
+
+- (NSString *)vectorDisplay:(unsigned int)vectorIndex {
+    NumberVector *vector = [self vector:vectorIndex];
+    return [NSString stringWithFormat:@"%@: %@", vector.name, vector.display];
+}
+
+- (NSString *)nameOfVector:(unsigned int)vectorIndex {
+    NumberVector *vector = [self vector:vectorIndex];
+    NSString *name = vector.name;
+    return [@"Vector " stringByAppendingString:name];
+}
+
+- (NSString *)vectorTitle:(unsigned int)vectorIndex {
+    return [self vector:vectorIndex].display;
+}
+
+- (id <NumberWrapper>)performOperation:(OperationOnVector)operation withVector:(unsigned int)vectorIndex andVector:(unsigned int)secondVectorIndex {
+    NumberVector *first = [self vector:vectorIndex];
+    NumberVector *second = [self vector:secondVectorIndex];
+    
+    NumberVector *resultVector;
+    NumberAngle *resultAngle;
+    NumberValue *resultValue;
+    
+    switch (operation) {
+        case VectorOperationAdd:
+            resultVector = [first sumWithVector:second];
+            resultVector.name = [NSString stringWithFormat:@"%@+%@", first.name, second.name];
+            break;
+            
+        case VectorOperationCross:
+            resultVector = [first crossProduct:second];
+            resultVector.name = [NSString stringWithFormat:@"%@×%@", first.name, second.name];
+            break;
+            
+        case VectorOperationDot:
+            resultValue = [first dotProduct:second];
+            break;
+            
+        case VectorOperationSubtract:
+            resultVector = [first differenceWithVector:second];
+            resultVector.name = [NSString stringWithFormat:@"%@-%@", first.name, second.name];
+            break;
+            
+        case VectorOperationAngle:
+            resultAngle=[first angleWithVector:second];
+            break;
+    }
+    id <NumberWrapper>resultant;
+    if (resultValue)resultant=resultValue;
+    if (resultAngle)resultant=resultAngle;
+    if (resultVector) {
+        self.vectors = [self.vectors arrayByAddingObject:resultVector];
+    }
+    return resultant;//if vector, nil
+}
+
+/*
 - (void)onlyOneVector {
     NumberVector *(^emptyVector)() = ^ {
         return [[NumberVector alloc] initWithX:[NumberValue error:ERROR_BLANKINPUT] y:[NumberValue error:ERROR_BLANKINPUT] z:[NumberValue error:ERROR_BLANKINPUT]];
@@ -113,6 +358,6 @@
     }
     return _formula;
 }
-
+*/
 
 @end

@@ -26,7 +26,7 @@ static unsigned long long factorialFunction(long long toFactorial) {
 {
     self.n = [[self.inputs objectAtIndex:0] analyzeExpression];
     self.r = [[self.inputs objectAtIndex:1] analyzeExpression];
-    self.toFactorial=[[self.inputs objectAtIndex:4] intValue];
+    self.toFactorial=[(NSString *)[self.inputs objectAtIndex:4] intValue];
     self.permutN=[self analyzeExpressionInput:2];
     self.permutR=[self analyzeExpressionInput:3];
     if ((![self.n goodNumber])||(![self.r goodNumber])||![self.permutN goodNumber]||![self.permutR goodNumber]) {
@@ -182,14 +182,14 @@ static unsigned long long factorialFunction(long long toFactorial) {
 @implementation NumberValue (PermutationCombination)
 
 - (NumberValue *)permutation:(NumberValue *)second {
-    NumberValue *one = [NumberValue number:[NSDecimalNumber one]];
+    NumberValue *one = [NumberValue number:[DecimalNumber one]];
     NumberValue *permutAnswer=one;
     //k=n-r
     //P = n!/(n-r)!
     NumberValue *n = self;
     NumberValue *r = second;
     NumberValue * nMinusR = [n subtract:r];
-    for (NumberValue *num=[nMinusR add:one]; [[num real] unsignedLongLongValue]<=[[n real] unsignedLongLongValue]; num=[num add:one]) {
+    for (NumberValue *num=[nMinusR add:one]; [[num real] intValue]<=[[n real] intValue]; num=[num add:one]) {
         permutAnswer=[permutAnswer multiplyBy:num];
     }
     return permutAnswer;
@@ -198,14 +198,14 @@ static unsigned long long factorialFunction(long long toFactorial) {
 - (NumberValue *)combination:(NumberValue *)second {
     //k=n-r
     //C = n!/(n-r)!r!
-    NumberValue *one = [NumberValue number:[NSDecimalNumber one]];
+    NumberValue *one = [NumberValue number:[DecimalNumber one]];
     NumberValue *n = self;
     NumberValue *r = second;
     NumberValue *nMinusR = [n subtract:r];
 	NumberValue * comboAnswer;
-    if ([[nMinusR real] unsignedLongLongValue]>[[r real] unsignedLongLongValue]) {
+    if ([[nMinusR real] intValue]>[[r real] intValue]) {
         NumberValue * numerator=one;
-        for (NumberValue * num=[nMinusR add:one]; [[num real] unsignedLongLongValue]<=[[n real] unsignedLongLongValue]; num=[num add:one]) {
+        for (NumberValue * num=[nMinusR add:one]; [[num real] intValue]<=[[n real] intValue]; num=[num add:one]) {
             numerator=[numerator multiplyBy:num];
         }
         NumberValue * rFactorial = [r factorial];
@@ -214,7 +214,7 @@ static unsigned long long factorialFunction(long long toFactorial) {
         comboAnswer=one;
     } else {
         NumberValue * numerator=one;
-        for (NumberValue *num=[r add:one]; [[num real] unsignedLongLongValue]<=[[n real] unsignedLongLongValue]; num=[num add:one]) {
+        for (NumberValue *num=[r add:one]; [[num real] intValue]<=[[n real] intValue]; num=[num add:one]) {
             numerator=[numerator multiplyBy:num];
         }
         NumberValue * kFactorial = [nMinusR factorial];

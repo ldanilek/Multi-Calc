@@ -82,9 +82,9 @@
 {
     if ([self regularConstants]) {
         int tappedOn = indexPath.row;
-        int first = [[self.password objectAtIndex:0] intValue];
+        int first = [(NSNumber *)[self.password objectAtIndex:0] intValue];
         if (self.password.count==2) {
-            int second = [[self.password objectAtIndex:1] intValue];
+            int second = [(NSNumber *)[self.password objectAtIndex:1] intValue];
             BOOL alreadyStarted = startedPasswordCorrectly;
             if (alreadyStarted) {
                 if (second==tappedOn) {

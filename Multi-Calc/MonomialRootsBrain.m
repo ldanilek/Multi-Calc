@@ -48,7 +48,7 @@
     NumberValue *firstRoot = [self.constant principalRoot:myExponent];
     NSLog(@"First root:%@", firstRoot);
     [roots addObject:firstRoot];
-    NSDecimalNumber *angleChange = [[NSDecimalNumber twoPi] decimalNumberByDividingBy:myExponent];
+    NSDecimalNumber *angleChange = [[DecimalNumber twoPi] decimalNumberByDividingByDecimalNumber:myExponent];
     //NSDecimalNumber *angle = [firstRoot theta];
     NSLog(@"Rotate angle:%@", angleChange);
     for (int n=1; n<self.exponent; n++) {

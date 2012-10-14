@@ -7,8 +7,16 @@
 //
 @class NumberAngle;
 
+@protocol NumberWrapper <NSObject, NSCoding>
+
+@property (nonatomic, readonly) NSString *display;
+
+@end
+
 #import <Foundation/Foundation.h>
 #import "MultiCalcProtocol.h"
+
+#import "DecimalNumber.h"
 
 #define ERROR_INCONSTANT @"Inconstant"
 #define ERROR_DIVIDEBYZERO @"Divide By Zero"
@@ -18,11 +26,7 @@
 #define ERROR_DOMAIN @"Domain Error"
 #define ERROR_INVALIDINPUT @"Invalid Input"
 
-@protocol NumberWrapper <NSObject>
 
-@property (nonatomic, readonly) NSString *display;
-
-@end
 
 #define NIL_VALUE 12374218.75
 /*
@@ -40,8 +44,8 @@ typedef enum {
 
 - (BOOL)isEqualToNumber:(NumberValue *)number;
 
-@property (nonatomic, strong) NSDecimalNumber *real;
-@property (nonatomic, strong) NSDecimalNumber *imaginary;
+@property (nonatomic, strong) DecimalNumber *real;
+@property (nonatomic, strong) DecimalNumber *imaginary;
 
 @property (nonatomic) double value;//setting these properties is bad because it removes precision of NSDecimalNumber
 @property (nonatomic) double imaginaryPart;
@@ -52,15 +56,15 @@ typedef enum {
 + (NumberValue *)one;
 + (NumberValue *)value:(double)value;
 + (NumberValue *)error:(NSString *)error;
-+ (NumberValue *)number:(NSDecimalNumber *)real;
-- (id)initWithRadius:(NSDecimalNumber *)radius angle:(NSDecimalNumber *)angle;
++ (NumberValue *)number:(DecimalNumber *)real;
+- (id)initWithRadius:(DecimalNumber *)radius angle:(DecimalNumber *)angle;
 
 - (BOOL)goodNumber;
 - (BOOL)goodAndNotBlank;
 
 //for cis and re^thetai notation
-@property (nonatomic,readonly) NSDecimalNumber *radius;
-@property (nonatomic, readonly)NSDecimalNumber *theta;
+@property (nonatomic,readonly) DecimalNumber *radius;
+@property (nonatomic, readonly)DecimalNumber *theta;
 
 - (NumberValue *)multiplyBy:(NumberValue *)number;
 - (NumberValue *)divideBy:(NumberValue *)number;
@@ -98,10 +102,10 @@ typedef enum {
 - (id)initWithNumberValue:(NumberValue *)value;
 - (id)initWithValue:(double)value;
 
-@property (nonatomic, strong) NumberValue *numberValue;
+@property (nonatomic, strong) NumberValue *numberValue;//in radians, setting and retrieving
 - (BOOL)good;
-@property (nonatomic) double value;
-@property (nonatomic, readonly) double radianValue;
+@property (nonatomic) double value;//determined by radians setting
+@property (nonatomic, readonly) double radianValue;//in radians, setting and retrieving
 
 + (NumberAngle *)value:(double)value;
 + (NumberAngle *)error:(NSString *)error;
@@ -151,20 +155,23 @@ typedef enum {
 @property (nonatomic, strong) NumberValue *x;
 @property (nonatomic, strong) NumberValue *y;
 @property (nonatomic, strong) NumberValue *z;
+@property (nonatomic) NumberAngle *azimuth;
+@property (nonatomic) NumberAngle *elevation;
+@property (nonatomic) NumberValue *magnitude;
 - (id)initWithX:(NumberValue *)x y:(NumberValue *)y z:(NumberValue *)z;
 - (BOOL)good;
 - (NumberAngle *)angleWithVector:(NumberVector *)vector;
 - (NumberVector *)sumWithVector:(NumberVector *)vector;
-- (NumberValue *)magnitude;
-- (NumberAngle *)direction;
+- (NumberVector *)differenceWithVector:(NumberVector *)vector;
 - (BOOL)goodAndNotBlank;
 - (NumberVector *)crossProduct:(NumberVector *)other;
 - (NumberValue *)dotProduct:(NumberVector *)other;
 + (NumberVector *)blankVector;
+@property (strong) NSString *name;
 
 @end
 
-@interface NumberMatrix : NSObject <NSCoding>
+@interface NumberMatrix : NSObject <NumberWrapper>
 
 @property (nonatomic) int columns;
 @property (nonatomic) int rows;
@@ -189,7 +196,7 @@ typedef enum {
 
 @end
 
-@interface NumberList : NSObject <NSCoding>
+@interface NumberList : NSObject <NumberWrapper>
 
 - (NumberValue *)valueAtIndex:(unsigned int)index;//starting at 0
 - (void)setValue:(NumberValue *)value atIndex:(unsigned int)index;

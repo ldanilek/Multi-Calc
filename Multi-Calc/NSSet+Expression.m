@@ -8,7 +8,7 @@
 
 #import "NSSet+Expression.h"
 #import "Expression.h"
-#import "NSNumber+ExpressionNumber.h"
+#import "DecimalNumber.h"
 
 @implementation NSSet (Expression)
 

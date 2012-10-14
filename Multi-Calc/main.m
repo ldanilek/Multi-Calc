@@ -12,6 +12,7 @@
 #import <objc/runtime.h>
 
 #import "MultiCalcAppDelegate.h"
+#import "DecimalNumber.h"
 
 static void swizzle(void) {
     //do this to save hours of debugging 6/3/12
@@ -45,6 +46,7 @@ static void swizzle(void) {
     Method oldStringFromNumber = class_getInstanceMethod([NSNumberFormatter class], @selector(stringFromNumber:));
     Method newStringFromNumber = class_getInstanceMethod([NSNumberFormatter class], @selector(filteredStringFromNumber:));
     method_exchangeImplementations(oldStringFromNumber, newStringFromNumber);
+    
 }
 
 int main(int argc, char *argv[])
