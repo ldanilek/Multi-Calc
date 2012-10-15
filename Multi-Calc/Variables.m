@@ -14,7 +14,7 @@
 
 + (void)setStarterVariables {
     NumberAngle *theta = [[NSString stringWithFormat:@"42%@",DEGREE] analyzeAngle];
-    NSDictionary *starter = [NSDictionary dictionaryWithObjectsAndKeys:[self storageForValue:[NumberValue number:[NSDecimalNumber decimalNumberWithString:@".35"]]], @"tax", [self storageForValue:[NumberValue number:[NSDecimalNumber decimalNumberWithString:@".15"]]], @"tip", [self storageForValue:[NumberValue value:42]], @"X", [self storageForValue:[NumberValue value:42]], @"Ans", [self storageForValue:[[NumberCoordinate alloc] initWithX:[NumberValue value:10] y:[NumberValue value:3] z:[NumberValue value:2]]], @"point", [self storageForValue:theta], THETA, nil];
+    NSDictionary *starter = [NSDictionary dictionaryWithObjectsAndKeys:[self storageForValue:[NumberValue number:[DecimalNumber decimalNumberWithString:@".35"]]], @"tax", [self storageForValue:[NumberValue number:[DecimalNumber decimalNumberWithString:@".15"]]], @"tip", [self storageForValue:[NumberValue value:42]], @"X", [self storageForValue:[NumberValue value:42]], @"Ans", [self storageForValue:[[NumberCoordinate alloc] initWithX:[NumberValue value:10] y:[NumberValue value:3] z:[NumberValue value:2]]], @"point", [self storageForValue:theta], THETA, nil];
     [[NSUserDefaults standardUserDefaults] setObject:starter forKey:@"Variables"];
     [[NSUserDefaults standardUserDefaults] synchronize];
 }
@@ -94,7 +94,7 @@
         variableValue=number;
     } else if (type==VARIABLE_ANGLE) {
         NumberAngle *angle = [[NumberAngle alloc] initWithRadians:[[storedVariable objectForKey:NUMBER_VARIABLE_VALUE_KEY] analyzeExpression]];
-        NSDecimalNumber *number = [[storedVariable objectForKey:NUMBER_VARIABLE_IMAGINARY_KEY] analyzeExpression].imaginary;
+        DecimalNumber *number = [[storedVariable objectForKey:NUMBER_VARIABLE_IMAGINARY_KEY] analyzeExpression].imaginary;
         number.imaginary=YES;
         angle.numberValue.imaginary=number;
         angle.numberValue.error=[storedVariable objectForKey:NUMBER_VARIABLE_ERROR_KEY];

@@ -8,7 +8,7 @@
 
 #import <Foundation/Foundation.h>
 #import "MultiCalcProtocol.h"
-#import "NSNumber+ExpressionNumber.h"
+@class NumberValue;
 
 @interface Variables : NSObject
 

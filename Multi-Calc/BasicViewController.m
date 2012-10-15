@@ -8,7 +8,6 @@
 
 #import "BasicViewController.h"
 #import "Variables.h"
-#import "NSNumber+ExpressionNumber.h"
 #import "NSString+MathematicAnalyzation.h"
 #import "NSNumberFormatter+DecimalNumber.h"
 #import "NSArray+Convenience.h"

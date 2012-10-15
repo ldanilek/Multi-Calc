@@ -7,7 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "MultiCalcProtocol.h"
+@class NumberValue;
 
 @interface ScientificBrain : NSObject
 

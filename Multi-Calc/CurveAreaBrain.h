@@ -7,7 +7,6 @@
 //
 
 #import "ProgramBrain.h"
-#import "NSNumber+ExpressionNumber.h"
 
 @interface CurveAreaBrain : ProgramBrain
 

@@ -7,16 +7,16 @@
 //
 
 #import "ProgramBrain.h"
-#import "NSDecimalNumber+AdvancedMath.h"
+#import "DecimalNumber.h"
 
 @interface InvestmentBrain : ProgramBrain
 
-@property (strong)NSDecimalNumber * interest;
-@property (strong)NSDecimalNumber * principal;
-@property (strong)NSDecimalNumber * total;
-@property (strong)NSDecimalNumber * rate;
-@property (strong)NSDecimalNumber * compoundedTimesPerYear;
+@property (strong)DecimalNumber * interest;
+@property (strong)DecimalNumber * principal;
+@property (strong)DecimalNumber * total;
+@property (strong)DecimalNumber * rate;
+@property (strong)DecimalNumber * compoundedTimesPerYear;
 @property BOOL compoundedContinuously;
-@property (strong)NSDecimalNumber * time;
+@property (strong)DecimalNumber * time;
 
 @end

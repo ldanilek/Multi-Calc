@@ -16,20 +16,20 @@
 - (void)loadInputs {
     self.compoundedContinuously=NO;
     self.principal = [self analyzeExpressionInput:0].real;
-    if (![[self.inputs objectAtIndex:0] length]) self.principal=[NSDecimalNumber zero];
+    if (![[self.inputs objectAtIndex:0] length]) self.principal=[DecimalNumber zero];
     self.rate = [self analyzeExpressionInput:1].real;
-    if (![[self.inputs objectAtIndex:1] length]) self.rate=[NSDecimalNumber zero];
+    if (![[self.inputs objectAtIndex:1] length]) self.rate=[DecimalNumber zero];
     self.time = [self analyzeExpressionInput:2].real;
-    if (![[self.inputs objectAtIndex:2] length]) self.time=[NSDecimalNumber zero];
+    if (![[self.inputs objectAtIndex:2] length]) self.time=[DecimalNumber zero];
     self.compoundedTimesPerYear = [self analyzeExpressionInput:3].real;
-    if (![[self.inputs objectAtIndex:3] length]) self.compoundedTimesPerYear=[NSDecimalNumber zero];
+    if (![[self.inputs objectAtIndex:3] length]) self.compoundedTimesPerYear=[DecimalNumber zero];
     if ([[self.inputs objectAtIndex:3] equals:@"∞"]) {
         self.compoundedContinuously=YES;
     }
     self.total= [self analyzeExpressionInput:4].real;
-    if (![[self.inputs objectAtIndex:4] length]) self.total=[NSDecimalNumber zero];
+    if (![[self.inputs objectAtIndex:4] length]) self.total=[DecimalNumber zero];
     self.interest = [self analyzeExpressionInput:5].real;
-    if (![[self.inputs objectAtIndex:5] length]) self.interest=[NSDecimalNumber zero];
+    if (![[self.inputs objectAtIndex:5] length]) self.interest=[DecimalNumber zero];
 }
 
 - (BOOL)autoCalculate {
@@ -51,10 +51,10 @@
                     self.rate=[[[self.total decimalNumberByDividingBy:self.principal] naturalLog] decimalNumberByDividingBy:self.time];
                 }
             } else {//calculate total
-                self.total = [self.principal decimalNumberByMultiplyingBy:[NSDecimalNumber number:pow([[NSDecimalNumber e] doubleValue],[[self.rate decimalNumberByMultiplyingBy:self.time] doubleValue])]];
+                self.total = [self.principal decimalNumberByMultiplyingBy:[DecimalNumber number:pow([[DecimalNumber e] doubleValue],[[self.rate decimalNumberByMultiplyingBy:self.time] doubleValue])]];
             }
         } else {//calculate principal
-            self.principal = [self.total decimalNumberByDividingBy:[NSDecimalNumber number:pow([[NSDecimalNumber e] doubleValue],[[self.rate decimalNumberByMultiplyingBy:self.time] doubleValue])]];
+            self.principal = [self.total decimalNumberByDividingBy:[DecimalNumber number:pow([[DecimalNumber e] doubleValue],[[self.rate decimalNumberByMultiplyingBy:self.time] doubleValue])]];
         }
     } else if ([self.compoundedTimesPerYear doubleValue]) {//A=P(1+r/n)^(nt)
         if ([self.total doubleValue]) {
@@ -62,20 +62,20 @@
                 if ([self.total doubleValue]) {
                     if ([self.rate doubleValue]) {
                         //solve for time
-                        NSDecimalNumber *logBase = [[NSDecimalNumber one] decimalNumberByAdding:[self.rate decimalNumberByDividingBy:self.compoundedTimesPerYear]];
-                        NSDecimalNumber *log = [[[self.total decimalNumberByDividingBy:self.principal] naturalLog] decimalNumberByDividingBy:[logBase naturalLog]];
+                        DecimalNumber *logBase = [[DecimalNumber one] decimalNumberByAdding:[self.rate decimalNumberByDividingBy:self.compoundedTimesPerYear]];
+                        DecimalNumber *log = [[[self.total decimalNumberByDividingBy:self.principal] naturalLog] decimalNumberByDividingBy:[logBase naturalLog]];
                         self.time=[log decimalNumberByDividingBy:self.compoundedTimesPerYear];
                     } else {//solve for rate
-                        self.rate = [[[[NSDecimalNumber number:pow([self.total doubleValue], [[[NSDecimalNumber one] decimalNumberByDividingBy:[self.compoundedTimesPerYear decimalNumberByMultiplyingBy:self.time]] doubleValue])] decimalNumberByDividingBy:self.principal] decimalNumberBySubtracting:[NSDecimalNumber one]] decimalNumberByMultiplyingBy:self.compoundedTimesPerYear];
+                        self.rate = [[[[DecimalNumber number:pow([self.total doubleValue], [[[DecimalNumber one] decimalNumberByDividingBy:[self.compoundedTimesPerYear decimalNumberByMultiplyingBy:self.time]] doubleValue])] decimalNumberByDividingBy:self.principal] decimalNumberBySubtracting:[DecimalNumber one]] decimalNumberByMultiplyingBy:self.compoundedTimesPerYear];
                     }
                 } else {//solve for total
-                    self.total = [self.principal decimalNumberByMultiplyingBy:[[[NSDecimalNumber one] decimalNumberByAdding:[self.rate decimalNumberByDividingBy:self.compoundedTimesPerYear]] toPower:[self.compoundedTimesPerYear decimalNumberByMultiplyingBy:self.time]]];
+                    self.total = [self.principal decimalNumberByMultiplyingBy:[[[DecimalNumber one] decimalNumberByAdding:[self.rate decimalNumberByDividingBy:self.compoundedTimesPerYear]] toPower:[self.compoundedTimesPerYear decimalNumberByMultiplyingBy:self.time]]];
                 }
             } else {//solve for principal
-                self.principal=[self.total decimalNumberByDividingBy:[[[NSDecimalNumber one] decimalNumberByAdding:[self.rate decimalNumberByDividingBy:self.compoundedTimesPerYear]] toPower:[self.compoundedTimesPerYear decimalNumberByMultiplyingBy:self.time]]];
+                self.principal=[self.total decimalNumberByDividingBy:[[[DecimalNumber one] decimalNumberByAdding:[self.rate decimalNumberByDividingBy:self.compoundedTimesPerYear]] toPower:[self.compoundedTimesPerYear decimalNumberByMultiplyingBy:self.time]]];
             }
         } else {//solve for total
-            self.total = [self.principal decimalNumberByMultiplyingBy:[[[NSDecimalNumber one] decimalNumberByAdding:[self.rate decimalNumberByDividingBy:self.compoundedTimesPerYear]] toPower:[self.compoundedTimesPerYear decimalNumberByMultiplyingBy:self.time]]];
+            self.total = [self.principal decimalNumberByMultiplyingBy:[[[DecimalNumber one] decimalNumberByAdding:[self.rate decimalNumberByDividingBy:self.compoundedTimesPerYear]] toPower:[self.compoundedTimesPerYear decimalNumberByMultiplyingBy:self.time]]];
         }
     } else {//I=Prt
         if ([self.total doubleValue]&&[self.principal doubleValue]) {

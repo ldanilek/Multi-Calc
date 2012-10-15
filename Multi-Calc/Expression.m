@@ -10,7 +10,7 @@
 #import "NSArray+Convenience.h"
 #import "NSString+FuntionAnalyzation.h"
 #import "NSSet+Expression.h"
-#import "NSDecimalNumber+AdvancedMath.h"
+#import "DecimalNumber.h"
 #import "NSString+MathematicAnalyzation.h"
 #import "NSObject+Convenience.h"
 #import "Equation.h"
@@ -130,7 +130,7 @@
     if (x) {
         variableMinusX.operand=[Expression variable:variableString];
         variableMinusX.operation=OperationAdd;
-        NSDecimalNumber *xNumber = [[NSDecimalNumber alloc] initWithDouble:(-1.0*x)];//negative for subtraction
+        DecimalNumber *xNumber = [[DecimalNumber alloc] initWithDouble:(-1.0*x)];//negative for subtraction
         variableMinusX.additionalOperands=@[xNumber];
     } else {
         variableMinusX=[Expression variable:variableString];
@@ -138,14 +138,14 @@
     for (int power=0; power<=degree; power++) {
         Function derivativeFunction = [currentDerivative functionWithVariable:variableString];
         double derivativeAtX = derivativeFunction(x);
-        NSDecimalNumber *coefficient = [[NSDecimalNumber alloc] initWithDouble:derivativeAtX];
+        DecimalNumber *coefficient = [[DecimalNumber alloc] initWithDouble:derivativeAtX];
         if (derivativeAtX && power) {//don't do it if 0
             Expression *variableToPower;
             if (power==1) {
                 variableToPower = variableMinusX;
             } else {
-                NSDecimalNumber *exponent = [NSDecimalNumber decimalNumberWithMantissa:power exponent:0 isNegative:NO];
-                NSDecimalNumber *divide = [exponent factorial];
+                DecimalNumber *exponent = [[DecimalNumber alloc] initWithInt:power];
+                DecimalNumber *divide = [exponent factorial];
                 variableToPower = [Expression expressionType:OperationMultiply operand:[Expression expressionType:OperationPower operand:variableMinusX additionalOperands:@[exponent]] additionalOperands:@[[divide reciprocal]]];
             }
             Expression *multipliedByCoefficient =[Expression expressionType:OperationMultiply operand:coefficient additionalOperands:@[variableToPower]];
@@ -172,8 +172,8 @@
     if (self.operation==OperationAdd) {
         NSString *variable = [self independentVariable];
         NSArray *newOperands = [[self allOperands] sortedArrayUsingComparator:^NSComparisonResult(id <MathExpressionProtocol> obj1, id <MathExpressionProtocol> obj2) {
-            NSDecimalNumber *degreeOfFirst = [obj1 monomialDegreeOfVariable:variable];
-            NSDecimalNumber *degreeOfSecond = [obj2 monomialDegreeOfVariable:variable];
+            DecimalNumber *degreeOfFirst = [obj1 monomialDegreeOfVariable:variable];
+            DecimalNumber *degreeOfSecond = [obj2 monomialDegreeOfVariable:variable];
             return [degreeOfSecond compare:degreeOfFirst];
         }];
         self.operand=[newOperands objectAtIndex:0];
@@ -198,45 +198,45 @@
             Expression *coefficient = [Expression expressionType:OperationPower operand:[self.operand monomialCoefficient] additionalOperands:additional];
             return [coefficient simplified];
         } else if (self.operation==OperationVariable) {//coefficient of x is 1
-            return [NSDecimalNumber one];
+            return [DecimalNumber one];
         } else {
             abort();//huh?
         }
     } else {//shouldn't be here
-        return [NSDecimalNumber zero];
+        return [DecimalNumber zero];
     }
 }
 
-- (NSDecimalNumber *)monomialDegreeOfVariable:(NSString *)variable {
+- (DecimalNumber *)monomialDegreeOfVariable:(NSString *)variable {
     if ([self isMonomial]) {
         if ([self isConstant]) {
-            return [NSDecimalNumber zero];
+            return [DecimalNumber zero];
         } else if (self.operation==OperationMultiply) {
-            NSDecimalNumber *sum = [NSDecimalNumber zero];
+            DecimalNumber *sum = [DecimalNumber zero];
             for (id <MathExpressionProtocol> operand in [self allOperands]) {
-                NSDecimalNumber *operandDegree = [operand monomialDegreeOfVariable:variable];
+                DecimalNumber *operandDegree = [operand monomialDegreeOfVariable:variable];
                 sum = [sum decimalNumberByAdding:operandDegree];
             }
             return sum;
         } else if (self.operation==OperationPower) {
-            NSDecimalNumber *degree = [self.operand monomialDegreeOfVariable:variable];//for base x*x, start at 2 and multiply from there
+            DecimalNumber *degree = [self.operand monomialDegreeOfVariable:variable];//for base x*x, start at 2 and multiply from there
             for (id <MathExpressionProtocol> operand in self.additionalOperands) {
                 //operand is constant
-                NSDecimalNumber *power = [operand numberValue].real;//only real (complex exponents are messy!)
+                DecimalNumber *power = [operand numberValue].real;//only real (complex exponents are messy!)
                 degree = [degree decimalNumberByMultiplyingBy:power];
             }
             return degree;
         } else if (self.operation==OperationVariable) {//degree of x is 1
             if ([self.variable isEqualToString:variable]) {
-                return [NSDecimalNumber one];
+                return [DecimalNumber one];
             } else {
-                return [NSDecimalNumber zero];
+                return [DecimalNumber zero];
             }
         } else {
             abort();
         }
     } else {//shouldn't be here
-        return [NSDecimalNumber zero];
+        return [DecimalNumber zero];
     }
 }
 
@@ -245,7 +245,7 @@
         NSSet *variables = [self variables];
         NSMutableDictionary *variableDegrees = [NSMutableDictionary dictionaryWithCapacity:variables.count];
         for (NSString *variable in variables) {
-            NSDecimalNumber *degree = [self monomialDegreeOfVariable:variable];
+            DecimalNumber *degree = [self monomialDegreeOfVariable:variable];
             [variableDegrees setObject:degree forKey:variable];
         }
         id <MathExpressionProtocol> coefficent = [self monomialCoefficient];
@@ -259,7 +259,7 @@
     
     NSMutableArray *variablesToPowers = [NSMutableArray arrayWithCapacity:variableDegrees.count];
     for (NSString *variable in variableDegrees) {
-        NSDecimalNumber *degree = [variableDegrees objectForKey:variable];
+        DecimalNumber *degree = [variableDegrees objectForKey:variable];
         if ([degree doubleValue]) {//if degree is zero, no variable
             Expression *variableExpression = [Expression variable:variable];
             if ([degree doubleValue]==1) {//just variable, no power
@@ -286,8 +286,8 @@
     }
     BOOL sameDegreeForAllVariables = YES;
     for (NSString *variable in [[self variables] setByAddingObjectsFromSet:[other variables]]) {//all possible variables
-        NSDecimalNumber *myDegree = [self monomialDegreeOfVariable:variable];
-        NSDecimalNumber *otherDegree = [other monomialDegreeOfVariable:variable];
+        DecimalNumber *myDegree = [self monomialDegreeOfVariable:variable];
+        DecimalNumber *otherDegree = [other monomialDegreeOfVariable:variable];
         BOOL sameDegree = [myDegree isEqualTo:otherDegree];
         sameDegreeForAllVariables=sameDegreeForAllVariables&&sameDegree;
     }
@@ -335,21 +335,26 @@
 }
 
 + (id <MathExpressionProtocol>)objectForArchive:(id)archive {
-    if ([archive respondsToSelector:@selector(objectForKey:)]) {//is expression
+    if ([archive respondsToSelector:@selector(objectForKey:)]) {//is modern
         
-        Expression *expression = [[Expression alloc] init];
-        NSMutableArray *operands = [NSMutableArray array];
-        for (id operandArchive in [archive objectForKey:@"Operands"]) {
-            id <MathExpressionProtocol> operand = [self objectForArchive:operandArchive];
-            [operands addObject:operand];
+        if ([archive objectForKey:@"Operands"]) {//expression
+            Expression *expression = [[Expression alloc] init];
+            NSMutableArray *operands = [NSMutableArray array];
+            for (id operandArchive in [archive objectForKey:@"Operands"]) {
+                id <MathExpressionProtocol> operand = [self objectForArchive:operandArchive];
+                [operands addObject:operand];
+            }
+            if (operands.count)expression.operand=[operands objectAtIndex:0];
+            if (operands.count)expression.additionalOperands=[operands subarrayWithRange:NSMakeRange(1, operands.count-1)];
+            expression.operation=[(NSNumber *)[archive objectForKey:@"Operation"] intValue];
+            expression.variable=[archive objectForKey:@"Variable"];
+            return expression;
+        } else {
+            return [DecimalNumber objectForArchive:archive];
         }
-        if (operands.count)expression.operand=[operands objectAtIndex:0];
-        if (operands.count)expression.additionalOperands=[operands subarrayWithRange:NSMakeRange(1, operands.count-1)];
-        expression.operation=[[archive objectForKey:@"Operation"] intValue];
-        expression.variable=[archive objectForKey:@"Variable"];
-        return expression;
+        
     } else {
-        return [NSDecimalNumber objectForArchive:archive];
+        return [DecimalNumber nsDecimalNumber:archive];
     }
 }
 
@@ -363,8 +368,8 @@
 - (void)setOperand:(id<MathExpressionProtocol>)operand {
     _operand=operand;
     [self hasChanged];
-    if (!operand) {
-        NSLog(@"Setting operand to nil");
+    if (![operand conformsToProtocol:@protocol(MathExpressionProtocol)]) {
+        NSLog(@"Setting operand to not mathexpressionprotocol");
     }
 }
 
@@ -726,7 +731,7 @@
         antiderivative=[Expression expressionType:OperationMultiply operand:[self copy] additionalOperands:@[[Expression variable:variable]]];
     } else if (self.operation==OperationVariable) {
         if ([self.variable equals:variable]) {
-            antiderivative=[Expression expressionType:OperationMultiply operand:[NSDecimalNumber decimalNumberWithMantissa:5 exponent:-1 isNegative:NO] additionalOperands:@[[self square]]];//f'(x^2/2)=x; ∫(x)dx = x^2/2
+            antiderivative=[Expression expressionType:OperationMultiply operand:[DecimalNumber oneHalf] additionalOperands:@[[self square]]];//f'(x^2/2)=x; ∫(x)dx = x^2/2
         }
     } else if (self.operation==OperationAdd||self.operation==OperationSubtract) {
         antiderivative = [self replacedAllOperandsWith:^id(id<MathExpressionProtocol> operand) {
@@ -739,9 +744,9 @@
             if (self.additionalOperands.count==1) {//only one exponent
                 id <MathExpressionProtocol> exponent = [self.additionalOperands lastObject];
                 if ([exponent isConstant]) {//exponent is constant
-                    id <MathExpressionProtocol> oneMoreThanExponent = [Expression expressionType:OperationAdd operand:exponent additionalOperands:@[[NSDecimalNumber one]]];
+                    id <MathExpressionProtocol> oneMoreThanExponent = [Expression expressionType:OperationAdd operand:exponent additionalOperands:@[[DecimalNumber one]]];
                     if ([exponent respondsToSelector:@selector(decimalNumberByAdding:)]) {
-                        oneMoreThanExponent = [(NSDecimalNumber *)exponent decimalNumberByAdding:[NSDecimalNumber one]];
+                        oneMoreThanExponent = [(DecimalNumber *)exponent decimalNumberByAdding:[DecimalNumber one]];
                     }
                     antiderivative = [Expression expressionType:OperationMultiply operand:[Expression expressionType:OperationPower operand:base additionalOperands:@[oneMoreThanExponent]] additionalOperands:@[[oneMoreThanExponent reciprocal]]];
                 }
@@ -778,9 +783,9 @@
             }
         }*/
     } else if (self.operation==OperationNegative) {
-        antiderivative = [Expression expressionType:OperationMultiply operand:[NSDecimalNumber number:-1] additionalOperands:@[[self.operand antiderivativeWithRespectTo:variable]]];
+        antiderivative = [Expression expressionType:OperationMultiply operand:[DecimalNumber number:-1] additionalOperands:@[[self.operand antiderivativeWithRespectTo:variable]]];
     }
-    id <MathExpressionProtocol> simplified = [antiderivative simplified];
+    id <MathExpressionProtocol> simplified = antiderivative;//[antiderivative simplified];
     NSLog(@"Antiderivative for %@ is %@", self, simplified);
     return simplified;
 }
@@ -945,7 +950,7 @@
         return [Expression expressionType:OperationMultiply operand:self additionalOperands:@[other]];
     } else {
         if ([[self reciprocal] isEqualTo:other]) {
-            return [NSDecimalNumber one];
+            return [DecimalNumber one];
         } else {
             return [Expression expressionForValue:[[self numberValue] multiplyBy:[other numberValue]]];
         }
@@ -1117,7 +1122,7 @@
     BOOL simplifiedFirst = YES;
     if (simplified.additionalOperands.count && (simplified.operation!=OperationPower)) {//power too complicated
         NSMutableArray *mutatingOperands = [NSMutableArray array];
-        Expression *replacement = [Expression expressionType:simplified.operation operand:[NSDecimalNumber zero] additionalOperands:mutatingOperands];
+        Expression *replacement = [Expression expressionType:simplified.operation operand:[DecimalNumber zero] additionalOperands:mutatingOperands];
         //BOOL operandSet = NO;
         NSMutableArray *notNiceOperands = [NSMutableArray array];
         if ([(Expression *)simplified.operand niceNumber]) {
@@ -1126,7 +1131,7 @@
         } else {
             simplifiedFirst=NO;
             if (simplified.operation==OperationDivide||simplified.operation==OperationMultiply) {
-                replacement.operand = [NSDecimalNumber one];
+                replacement.operand = [DecimalNumber one];
                 //operandSet=YES;
             } else if (simplified.operation==OperationPower) {
                 replacement.operand=[simplified.additionalOperands objectAtIndex:0];
@@ -1171,7 +1176,7 @@
                 NSLog(@"Combine %@ and %@ to make %@", [operand display], [nextOperand display], [added display]);
                 operandIndex++;
             } else {
-                if (![operand isEqualTo:[NSDecimalNumber zero]]) {
+                if (![operand isEqualTo:[DecimalNumber zero]]) {
                     [newOperands addObject:operand];
                 }
             }
@@ -1181,7 +1186,7 @@
             
         }
         if (!simplifiedLastOperand) {
-            if (![operand isEqualTo:[NSDecimalNumber zero]]) {
+            if (![operand isEqualTo:[DecimalNumber zero]]) {
                 [newOperands addObject:operand];
             }
         }
@@ -1202,7 +1207,7 @@
         NSSet *variables = [self variables];
         NSMutableDictionary *variableDegrees = [NSMutableDictionary dictionaryWithCapacity:variables.count];
         for (NSString *variable in variables) {
-            NSDecimalNumber *degree = [self monomialDegreeOfVariable:variable];
+            DecimalNumber *degree = [self monomialDegreeOfVariable:variable];
             [variableDegrees setObject:degree forKey:variable];
         }
         id <MathExpressionProtocol> addedCoefficients = [[Expression expressionType:OperationAdd operand:coefficient additionalOperands:@[otherCoefficient]] simplified];
@@ -1250,13 +1255,13 @@
         }
         
         if (simplified.operation==OperationMultiply) {
-            if ([[NSSet setWithArray:[simplified allOperands]] containsExpression:[NSDecimalNumber zero]]) {
-                return [NSDecimalNumber zero];
+            if ([[NSSet setWithArray:[simplified allOperands]] containsExpression:[DecimalNumber zero]]) {
+                return [DecimalNumber zero];
             }
         }
         //check factors
-        /*if ([simplified.factors containsExpression:[NSDecimalNumber zero]]) {//actually a huge drain on resources, finding factors is
-         return [NSDecimalNumber zero];
+        /*if ([simplified.factors containsExpression:[DecimalNumber zero]]) {//actually a huge drain on resources, finding factors is
+         return [DecimalNumber zero];
          }*/
         
         //find factors which cancel and remove them
@@ -1265,7 +1270,7 @@
             NSSet *factors = [simplified.factors copy];//find factors which cancel
             for (id <MathExpressionProtocol> factor in factors) {
                 for (id <MathExpressionProtocol> checkFactor in factors) {
-                    if (![factor isEqualTo:[NSDecimalNumber one]]&&![factor isEqualTo:[NSDecimalNumber decimalNumberWithMantissa:1 exponent:0 isNegative:YES]]) {
+                    if (![factor isEqualTo:[DecimalNumber one]]&&![factor isEqualTo:[DecimalNumber negativeOne]]) {
                         NumberValue *multiplied = [[factor multiplyBy:checkFactor] numberValue];
                         if (multiplied.value==1&&multiplied.imaginaryPart==0) {
                             if ([simplified.factors containsExpression:factor]&&[simplified.factors containsExpression:checkFactor]) {//check to see if already has been factored out
@@ -1288,7 +1293,7 @@
             }
             for (int index=0; index<simplified.additionalOperands.count; index++) {
                 id <MathExpressionProtocol> additionalOperandMayBe1 = [simplified.additionalOperands objectAtIndex:index];
-                if ([additionalOperandMayBe1 isEqualTo:[NSDecimalNumber one]]) {
+                if ([additionalOperandMayBe1 isEqualTo:[DecimalNumber one]]) {
                     NSMutableArray *mutating = [NSMutableArray arrayWithArray:simplified.additionalOperands];
                     [mutating removeObject:additionalOperandMayBe1];
                     simplified.additionalOperands=[mutating copy];
@@ -1297,7 +1302,7 @@
             if (!simplified.additionalOperands.count) {
                 return simplified.operand;
             }
-            if ([simplified.operand isEqualTo:[NSDecimalNumber one]]) {
+            if ([simplified.operand isEqualTo:[DecimalNumber one]]) {
                 simplified.operand=[simplified.additionalOperands objectAtIndex:0];
                 simplified.additionalOperands=[simplified.additionalOperands subarrayWithRange:NSMakeRange(1, simplified.additionalOperands.count-1)];
             }
@@ -1308,11 +1313,11 @@
             id <MathExpressionProtocol> operand = simplified.operand;
             NSMutableArray *takenOut = [NSMutableArray array];
             for (id <MathExpressionProtocol> operandFactor in operand.factors) {
-                if ([operandFactor isKindOfClass:[NSDecimalNumber class]]) {
-                    NSDecimalNumber *numberFactor = (NSDecimalNumber *)operandFactor;
+                if ([operandFactor isKindOfClass:[DecimalNumber class]]) {
+                    DecimalNumber *numberFactor = (DecimalNumber *)operandFactor;
                     if ([numberFactor doubleValue]<0) {
-                        NSNumber *i = [NSDecimalNumber imaginaryNumber:1];
-                        Expression *positiveSquareRoot = [Expression expressionType:OperationSquareRoot operand:[operand factorOut:[NSDecimalNumber decimalNumberWithString:@"-1"]] additionalOperands:nil];
+                        DecimalNumber *i = [DecimalNumber imaginaryNumber:1];
+                        Expression *positiveSquareRoot = [Expression expressionType:OperationSquareRoot operand:[operand factorOut:[DecimalNumber decimalNumberWithString:@"-1"]] additionalOperands:nil];
                         simplified=[[Expression expressionType:OperationMultiply operand:positiveSquareRoot additionalOperands:@[i]] simplified];
                     }
                 }
@@ -1334,7 +1339,7 @@
         } else if (simplified.operation==OperationLog) {
             id <MathExpressionProtocol> operand = simplified.operand;
             if ([operand isPowerOf10]) {
-                NSDecimalNumber *log10 = [(NSDecimalNumber *)operand logBase10];
+                DecimalNumber *log10 = [(DecimalNumber *)operand logBase10];
                 simplified=(id <MathExpressionProtocol>) log10;
             } else {
                 for (id <MathExpressionProtocol> factor in operand.factors) {
@@ -1345,12 +1350,12 @@
             }
             
         } else if (simplified.operation==OperationPower) {
-            if ([simplified.operand isEqualTo:[NSDecimalNumber one]]) {
-                return (id <MathExpressionProtocol>)[NSDecimalNumber one];
+            if ([simplified.operand isEqualTo:[DecimalNumber one]]) {
+                return (id <MathExpressionProtocol>)[DecimalNumber one];
             }
             NSMutableArray *newOperands = [simplified.additionalOperands mutableCopy];
             for (id <MathExpressionProtocol> operand in simplified.additionalOperands) {
-                if ([operand isEqualTo:[NSDecimalNumber one]]) {
+                if ([operand isEqualTo:[DecimalNumber one]]) {
                     [newOperands removeObject:operand];
                 }
             }
@@ -1390,7 +1395,7 @@
     return simplified;
 }
 
-- (id <MathExpressionProtocol>)negative {
+- (id <MathExpressionProtocol>)makeNegative {
     Expression *negative = [[Expression alloc] init];
     negative.operand = [self copy];
     negative.operation=OperationNegative;
@@ -1398,7 +1403,7 @@
 }
 
 - (id <MathExpressionProtocol>)square {
-    return [Expression expressionType:OperationPower operand:self additionalOperands:@[[NSDecimalNumber decimalNumberWithMantissa:2 exponent:0 isNegative:NO]]];
+    return [Expression expressionType:OperationPower operand:self additionalOperands:@[[DecimalNumber two]]];
 }
 
 - (Expression *)copy {
@@ -1424,7 +1429,7 @@
 @synthesize variable=_variable;
 
 - (id <MathExpressionProtocol>)reciprocal {
-    if (self.operation==OperationDivide&&[self.operand isEqualTo:[NSDecimalNumber one]]&&self.additionalOperands.count==1) {
+    if (self.operation==OperationDivide&&[self.operand isEqualTo:[DecimalNumber one]]&&self.additionalOperands.count==1) {
         return [self.additionalOperands objectAtIndex:0];
     }
     if (self.operation==OperationReciprocal) {
@@ -1461,9 +1466,9 @@
     id <MathExpressionProtocol> operandDerivative = [operand derivativeWithRespectTo:variable partial:partial];
     if (self.operation==OperationVariable) {
         if ([self.variable equals:variable]) {
-            return [NSDecimalNumber one];
+            return [DecimalNumber one];
         } else if (partial) {
-            return [NSDecimalNumber zero];
+            return [DecimalNumber zero];
         } else {
             Expression *derivativePlaceholder = [[Expression alloc] init];
             derivativePlaceholder.operation=OperationDerivative;
@@ -1473,7 +1478,7 @@
         }
         
     } else if ([self isConstant]||([self isConstantWithRespectTo:variable, nil]&&partial)) {//if partial, only independent variable matters. If not partial, every variable matters. d/dx (lny) is not 0
-        derivative = [NSDecimalNumber zero];
+        derivative = [DecimalNumber zero];
     } else if (self.operation==OperationMultiply) {
         NSArray *constants = [self filterOperands:^(id <MathExpressionProtocol> object){
             return [object isConstantWithRespectTo:variable, nil];
@@ -1512,22 +1517,22 @@
         } else if ([[self.additionalOperands objectAtIndex:0] isConstant]) {//exponent constant
             NSObject  <MathExpressionProtocol> * base = self.operand;
             NumberValue *exponent = [[self.additionalOperands objectAtIndex:0] numberValue];
-            id <MathExpressionProtocol> powerDecreased = [Expression expressionForValue:[exponent subtract:[NumberValue number:[NSDecimalNumber one]]]];
+            id <MathExpressionProtocol> powerDecreased = [Expression expressionForValue:[exponent subtract:[NumberValue number:[DecimalNumber one]]]];
             id <MathExpressionProtocol> toTheDecreasedPower = [Expression expressionType:OperationPower operand:base additionalOperands:@[powerDecreased]];
-            if ([powerDecreased isEqualTo:[NSDecimalNumber one]]) {
+            if ([powerDecreased isEqualTo:[DecimalNumber one]]) {
                 toTheDecreasedPower=base;
             }
             id <MathExpressionProtocol> exponentExpression = [Expression expressionForValue:exponent];
             id <MathExpressionProtocol> baseDerivative = [base derivativeWithRespectTo:variable partial:partial];
             NSArray *operands = [NSArray arrayWithObjects:toTheDecreasedPower, baseDerivative, nil];
-            if ([baseDerivative isEqualTo:[NSDecimalNumber one]]) {
+            if ([baseDerivative isEqualTo:[DecimalNumber one]]) {
                 operands = @[toTheDecreasedPower];
             }
             derivative = [Expression expressionType:OperationMultiply operand:exponentExpression additionalOperands:operands];
         } else {//exponent not constant
             id  <MathExpressionProtocol> base = self.operand;
             id <MathExpressionProtocol> exponent = [self.additionalOperands objectAtIndex:0];
-            if ([base isEqualTo:[NSDecimalNumber e]]&&[exponent isEqualTo:[Expression variable:variable]]) {//e^x!
+            if ([base isEqualTo:[DecimalNumber e]]&&[exponent isEqualTo:[Expression variable:variable]]) {//e^x!
                 return [self copy];
             } else {
                 derivative = [Expression expressionType:OperationMultiply operand:[self copy] additionalOperands:[NSArray arrayWithObjects:[Expression expressionType:OperationLn operand:base additionalOperands:nil], [exponent derivativeWithRespectTo:variable partial:partial], nil]];
@@ -1557,7 +1562,7 @@
                 NSObject <MathExpressionProtocol> * secondOperand = [self.additionalOperands lastObject];
                 id <MathExpressionProtocol> firstValue = [Expression expressionType:OperationMultiply operand:[self.operand derivativeWithRespectTo:variable partial:partial] additionalOperands:@[secondOperand]];
                 id <MathExpressionProtocol> secondValue = [Expression expressionType:OperationMultiply operand:self.operand additionalOperands:@[[secondOperand derivativeWithRespectTo:variable partial:partial]]];
-                id numerator = [Expression expressionType:OperationAdd operand:firstValue additionalOperands:@[[secondValue negative]]];
+                id numerator = [Expression expressionType:OperationAdd operand:firstValue additionalOperands:@[[secondValue makeNegative]]];
                 id denominator = [Expression expressionType:OperationMultiply operand:secondOperand additionalOperands:@[secondOperand]];//square
                 derivative = [Expression expressionType:OperationMultiply operand:numerator additionalOperands:@[[denominator reciprocal]]];
             }
@@ -1565,9 +1570,9 @@
         
         
     } else if (self.operation == OperationSquareRoot) {
-        derivative = [[Expression expressionType:OperationPower operand:self.operand additionalOperands:@[[NSDecimalNumber decimalNumberWithString:@".5"]]] derivativeWithRespectTo:variable partial:partial];
+        derivative = [[Expression expressionType:OperationPower operand:self.operand additionalOperands:@[[DecimalNumber decimalNumberWithString:@".5"]]] derivativeWithRespectTo:variable partial:partial];
     } else if (self.operation==OperationLog) {//log g -> g'/(ln10*g)
-        NSDecimalNumber *naturalLogOfTen = [[NSDecimalNumber decimalNumberWithString:@"10"] naturalLog];
+        DecimalNumber *naturalLogOfTen = [[DecimalNumber decimalNumberWithString:@"10"] naturalLog];
         Expression *denominator = [Expression expressionType:OperationMultiply operand:naturalLogOfTen additionalOperands:@[operand]];
         Expression *numerator = operandDerivative;
         derivative = [Expression expressionType:OperationMultiply operand:numerator additionalOperands:@[[denominator reciprocal]]];
@@ -1578,58 +1583,58 @@
     else if (self.operation==OperationSine) {
         derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[[Expression expressionType:OperationCosine operand:operand additionalOperands:nil]]];
     } else if (self.operation==OperationCosine) {
-        derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:[NSArray arrayWithObjects:[Expression expressionType:OperationSine operand:operand additionalOperands:nil], [NSDecimalNumber decimalNumberWithString:@"-1"], nil]];
+        derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:[NSArray arrayWithObjects:[Expression expressionType:OperationSine operand:operand additionalOperands:nil], [DecimalNumber decimalNumberWithString:@"-1"], nil]];
     } else if (self.operation==OperationTangent) {
-        Expression *secantSquared = [Expression expressionType:OperationPower operand:[Expression expressionType:OperationSecant operand:operand additionalOperands:nil] additionalOperands:@[[NSDecimalNumber decimalNumberWithMantissa:2 exponent:0 isNegative:NO]]];
+        Expression *secantSquared = [Expression expressionType:OperationPower operand:[Expression expressionType:OperationSecant operand:operand additionalOperands:nil] additionalOperands:@[[DecimalNumber two]]];
         derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[secantSquared]];
     } else if (self.operation==OperationCotangent) {
         derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:[NSArray arrayWithObjects:[Expression expressionType:OperationSecant operand:operand additionalOperands:nil], [Expression expressionType:OperationTangent operand:operand additionalOperands:nil], nil]];
     } else if (self.operation==OperationCosecant) {
-        derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:[NSArray arrayWithObjects:[NSDecimalNumber decimalNumberWithMantissa:1 exponent:0 isNegative:YES], [Expression expressionType:OperationCosecant operand:operand additionalOperands:nil], [Expression expressionType:OperationCotangent operand:operand additionalOperands:nil], nil]];
+        derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:[NSArray arrayWithObjects:[DecimalNumber negativeOne], [Expression expressionType:OperationCosecant operand:operand additionalOperands:nil], [Expression expressionType:OperationCotangent operand:operand additionalOperands:nil], nil]];
     } else if (self.operation==OperationSecant) {
         derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:[NSArray arrayWithObjects:[Expression expressionType:OperationSecant operand:operand additionalOperands:nil], [Expression expressionType:OperationTangent operand:operand additionalOperands:nil], nil]];
     } else if (self.operation==OperationArcSine) {//f'/sqrt(1-f^2)
-        id <MathExpressionProtocol> operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[NSDecimalNumber decimalNumberWithMantissa:2 exponent:0 isNegative:NO]]];
-        id <MathExpressionProtocol> inSqrt = [Expression expressionType:OperationAdd operand:[NSDecimalNumber one] additionalOperands:@[[operandSquared negative]]];
+        id <MathExpressionProtocol> operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
+        id <MathExpressionProtocol> inSqrt = [Expression expressionType:OperationAdd operand:[DecimalNumber one] additionalOperands:@[[operandSquared makeNegative]]];
         id <MathExpressionProtocol> denominator = [Expression expressionType:OperationSquareRoot operand:inSqrt additionalOperands:nil];
         derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[[denominator reciprocal]]];
     } else if (self.operation==OperationArcCosine) {//-f'/sqrt(1-f^2)
-        id <MathExpressionProtocol> operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[NSDecimalNumber decimalNumberWithMantissa:2 exponent:0 isNegative:NO]]];
-        id <MathExpressionProtocol> inSqrt = [Expression expressionType:OperationAdd operand:[NSDecimalNumber one] additionalOperands:@[[operandSquared negative]]];
+        id <MathExpressionProtocol> operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
+        id <MathExpressionProtocol> inSqrt = [Expression expressionType:OperationAdd operand:[DecimalNumber one] additionalOperands:@[[operandSquared makeNegative]]];
         id <MathExpressionProtocol> denominator = [Expression expressionType:OperationSquareRoot operand:inSqrt additionalOperands:nil];
         id <MathExpressionProtocol> divided = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[[denominator reciprocal]]];
-        derivative=[Expression expressionType:OperationMultiply operand:[NSDecimalNumber decimalNumberWithMantissa:1 exponent:0 isNegative:YES] additionalOperands:@[divided]];
+        derivative=[Expression expressionType:OperationMultiply operand:[DecimalNumber negativeOne] additionalOperands:@[divided]];
     } else if (self.operation==OperationArcTangent) {//f'/(1+f^2)
-        id <MathExpressionProtocol> operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[NSDecimalNumber decimalNumberWithMantissa:2 exponent:0 isNegative:NO]]];
-        id <MathExpressionProtocol>onePlus = [Expression expressionType:OperationAdd operand:[NSDecimalNumber one] additionalOperands:@[operandSquared]];
+        id <MathExpressionProtocol> operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
+        id <MathExpressionProtocol>onePlus = [Expression expressionType:OperationAdd operand:[DecimalNumber one] additionalOperands:@[operandSquared]];
         derivative=[Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[[onePlus reciprocal]]];
     } else if (self.operation==OperationArcCotangent) {//-f'/(1+f^2)
-        id <MathExpressionProtocol> operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[NSDecimalNumber decimalNumberWithMantissa:2 exponent:0 isNegative:NO]]];
-        id <MathExpressionProtocol>onePlus = [Expression expressionType:OperationAdd operand:[NSDecimalNumber one] additionalOperands:@[operandSquared]];
+        id <MathExpressionProtocol> operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
+        id <MathExpressionProtocol>onePlus = [Expression expressionType:OperationAdd operand:[DecimalNumber one] additionalOperands:@[operandSquared]];
         id <MathExpressionProtocol> divided =[Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[[onePlus reciprocal]]];
-        derivative=[Expression expressionType:OperationMultiply operand:[NSDecimalNumber decimalNumberWithMantissa:1 exponent:0 isNegative:YES] additionalOperands:@[divided]];
+        derivative=[Expression expressionType:OperationMultiply operand:[DecimalNumber negativeOne] additionalOperands:@[divided]];
     } else if (self.operation==OperationArcSecant) {//f'/(|f|sqrt(f^2-1))
-        id <MathExpressionProtocol> operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[NSDecimalNumber decimalNumberWithMantissa:2 exponent:0 isNegative:NO]]];
-        id <MathExpressionProtocol> inSqrt = [Expression expressionType:OperationAdd operand:operandSquared additionalOperands:@[[NSDecimalNumber decimalNumberWithMantissa:1 exponent:0 isNegative:YES]]];
+        id <MathExpressionProtocol> operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
+        id <MathExpressionProtocol> inSqrt = [Expression expressionType:OperationAdd operand:operandSquared additionalOperands:@[[DecimalNumber negativeOne]]];
         id <MathExpressionProtocol> denominator = [Expression expressionType:OperationMultiply operand:[Expression expressionType:OperationAbs operand:operand additionalOperands:nil] additionalOperands:@[[Expression expressionType:OperationSquareRoot operand:inSqrt additionalOperands:nil]]];
         id <MathExpressionProtocol> divided = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[[denominator reciprocal]]];
         derivative=divided;
     } else if (self.operation==OperationArcCosecant) {//-f'/(|f|sqrt(f^2-1))
-        id <MathExpressionProtocol> operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[NSDecimalNumber decimalNumberWithMantissa:2 exponent:0 isNegative:NO]]];
-        id <MathExpressionProtocol> inSqrt = [Expression expressionType:OperationAdd operand:operandSquared additionalOperands:@[[NSDecimalNumber decimalNumberWithMantissa:1 exponent:0 isNegative:YES]]];
+        id <MathExpressionProtocol> operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
+        id <MathExpressionProtocol> inSqrt = [Expression expressionType:OperationAdd operand:operandSquared additionalOperands:@[[DecimalNumber negativeOne]]];
         id <MathExpressionProtocol> denominator = [Expression expressionType:OperationMultiply operand:[Expression expressionType:OperationAbs operand:operand additionalOperands:nil] additionalOperands:@[[Expression expressionType:OperationSquareRoot operand:inSqrt additionalOperands:nil]]];
         id <MathExpressionProtocol> divided = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[[denominator reciprocal]]];
-        derivative=[Expression expressionType:OperationMultiply operand:[NSDecimalNumber decimalNumberWithMantissa:1 exponent:0 isNegative:YES] additionalOperands:@[divided]];
+        derivative=[Expression expressionType:OperationMultiply operand:[DecimalNumber negativeOne] additionalOperands:@[divided]];
     }
     
     else if (self.operation==OperationReciprocal) {
-        return [[Expression expressionType:OperationDivide operand:[NSDecimalNumber one] additionalOperands:@[self.operand]] derivativeWithRespectTo:variable partial:partial];
+        return [[Expression expressionType:OperationDivide operand:[DecimalNumber one] additionalOperands:@[self.operand]] derivativeWithRespectTo:variable partial:partial];
     } else if (self.operation==OperationNegative) {
-        return [[Expression expressionType:OperationMultiply operand:[NSDecimalNumber decimalNumberWithString:@"-1"] additionalOperands:@[self.operand]] derivativeWithRespectTo:variable partial:partial];
+        return [[Expression expressionType:OperationMultiply operand:[DecimalNumber decimalNumberWithString:@"-1"] additionalOperands:@[self.operand]] derivativeWithRespectTo:variable partial:partial];
     }
     
     else if (self.operation==OperationAbs) {//f = |g| = sqrt(g^2), f' = g'*(g/sqrt(g^2))
-        Expression *sqrtSquared = [Expression expressionType:OperationSquareRoot operand:[Expression expressionType:OperationPower operand:self.operand additionalOperands:@[[NSDecimalNumber number:2]]] additionalOperands:nil];
+        Expression *sqrtSquared = [Expression expressionType:OperationSquareRoot operand:[Expression expressionType:OperationPower operand:self.operand additionalOperands:@[[DecimalNumber number:2]]] additionalOperands:nil];
         Expression *absDeriv = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[operand, [sqrtSquared reciprocal]]];
         derivative = absDeriv;
     } else {
@@ -2026,7 +2031,7 @@
                 id <MathExpressionProtocol> operand = self.operand;
                 [factors unionSet:[operand factors]];
                 for (id <MathExpressionProtocol> factor in [operand factors]) {
-                    id <MathExpressionProtocol> negative = [factor negative];
+                    id <MathExpressionProtocol> negative = [factor makeNegative];
                     [factors addObject:negative];
                 }
             } else if (self.operation==OperationMultiply) {//all factors of all operands
@@ -2041,7 +2046,7 @@
             } else if (self.operation==OperationReciprocal) {
                 for (id <MathExpressionProtocol> factorOfOperand in self.operand.factors) {
                     if ([factorOfOperand respondsToSelector:@selector(decimalNumberByMultiplyingBy:)]) {
-                        NSDecimalNumber *reciprocal = [[NSDecimalNumber one] decimalNumberByDividingBy:(NSDecimalNumber *)factorOfOperand];
+                        DecimalNumber *reciprocal = [[DecimalNumber one] decimalNumberByDividingBy:(DecimalNumber *)factorOfOperand];
                         [factors addObject:reciprocal];
                     }
                 }
@@ -2071,7 +2076,7 @@
         return self;
     }
     if ([self isEqualTo:factor]) {
-        return [NSDecimalNumber one];
+        return [DecimalNumber one];
     }
     Expression * factored=[self copy];
     if (self.operation==OperationMultiply) {
@@ -2132,25 +2137,25 @@
         }
     } else if (self.operation==OperationReciprocal) {
         if ([self isEqualTo:factor]) {
-            return [NSDecimalNumber one];
+            return [DecimalNumber one];
         } else {
             if ([factor respondsToSelector:@selector(decimalNumberByDividingBy:)]) {
-                NSDecimalNumber *one = [NSDecimalNumber one];
-                NSDecimalNumber *(^reciprocalMaker)(NSDecimalNumber *) = ^(NSDecimalNumber *notReciprocal) {
+                DecimalNumber *one = [DecimalNumber one];
+                DecimalNumber *(^reciprocalMaker)(DecimalNumber *) = ^(DecimalNumber *notReciprocal) {
                     return [one decimalNumberByDividingBy:notReciprocal];
                 };
-                NSDecimalNumber *reciprocalOfFactor = reciprocalMaker((NSDecimalNumber *)factor);
+                DecimalNumber *reciprocalOfFactor = reciprocalMaker((DecimalNumber *)factor);
                 id <MathExpressionProtocol> operandFactoredOut = [self.operand factorOut:reciprocalOfFactor];
                 factored.operand=operandFactoredOut;
-                if ([operandFactoredOut isEqualTo:[NSDecimalNumber one]]) {
-                    factored=(Expression *)[NSDecimalNumber one];//reciprocal of 1 is 1
+                if ([operandFactoredOut isEqualTo:[DecimalNumber one]]) {
+                    factored=(Expression *)[DecimalNumber one];//reciprocal of 1 is 1
                 }
             }
         }
     } else if (self.operation==OperationNegative) {
-        if ([factor isKindOfClass:[NSDecimalNumber class]]&&([(NSDecimalNumber *)factor doubleValue]<0)) {
+        if ([factor isKindOfClass:[DecimalNumber class]]&&([(DecimalNumber *)factor doubleValue]<0)) {
             
-            factored.operand = [[factored.operand negative] factorOut:[factor negative]];
+            factored.operand = [[factored.operand makeNegative] factorOut:[factor makeNegative]];
         }
         factored.operand=[factored.operand factorOut:factor];
     } else {
@@ -2209,7 +2214,7 @@
 }
 
 - (RootOneVariable)solveWhenEqualTo:(id<MathExpressionProtocol>)other {
-    Expression *subtract = [Expression expressionType:OperationAdd operand:self additionalOperands:@[[other negative]]];
+    Expression *subtract = [Expression expressionType:OperationAdd operand:self additionalOperands:@[[other makeNegative]]];
     return [subtract rootWithVariable:[subtract independentVariable]];
 }
 
@@ -2219,10 +2224,10 @@
 
 + (id <MathExpressionProtocol>)expressionForString:(NSString *)expressionString withVariables:(NSArray *)variables {
     if (!expressionString.length) {
-        return [NSDecimalNumber zero];
+        return [DecimalNumber zero];
     }
     if ([expressionString isEqualToString:@"()"]) {
-        return [NSDecimalNumber zero];
+        return [DecimalNumber zero];
     }
     NSString *functionString = expressionString;
     functionString = [functionString stringByReplacingOccurrencesOfString:@"tan(" withString:@"†å˜("];
@@ -2291,7 +2296,7 @@
         if ([functionString occurancesOfString:@"-"]==1) {
             BOOL justNumber = [[[[[[[[[[[[[functionString deleteSubstring:@"-"] deleteSubstring:@"0"] deleteSubstring:@"1"] deleteSubstring:@"2"] deleteSubstring:@"3"] deleteSubstring:@"4"] deleteSubstring:@"5"] deleteSubstring:@"6"] deleteSubstring:@"7"] deleteSubstring:@"8"] deleteSubstring:@"9"] deleteSubstring:@"."] equals:@""];
             if (justNumber) {
-                return [NSDecimalNumber decimalNumberWithString:functionString];
+                return [DecimalNumber decimalNumberWithString:functionString];
             }
         }
         functionString=[@"0" stringByAppendingString:functionString];
@@ -2306,10 +2311,10 @@
                 expression.operand=subExpressionToSubtract;
                 first=NO;
             } else {
-                expression.additionalOperands=[expression.additionalOperands arrayByAddingObject:[subExpressionToSubtract negative]];
+                expression.additionalOperands=[expression.additionalOperands arrayByAddingObject:[subExpressionToSubtract makeNegative]];
             }
         }
-        if ([expression.operand isEqualTo:[NSDecimalNumber zero]]) {
+        if ([expression.operand isEqualTo:[DecimalNumber zero]]) {
             if (expression.additionalOperands.count==1) {//0-x is x
                 expression = [expression.additionalOperands objectAtIndex:0];
             }
@@ -2355,7 +2360,7 @@
             }
         }
         if (stringsToDivide.count==2) {
-            if ([expression.operand isEqualTo:[NSDecimalNumber one]]) {
+            if ([expression.operand isEqualTo:[DecimalNumber one]]) {
                 expression=[expression.additionalOperands lastObject];
             }
         }
@@ -2408,11 +2413,11 @@
         }
     }
     if ([functionString equals:@"i"]) {
-        NSDecimalNumber *number = [NSDecimalNumber one];
+        DecimalNumber *number = [DecimalNumber one];
         number.imaginary=YES;
         return number;
     } else if ([functionString equals:@"-i"]) {
-        NSDecimalNumber *number = [NSDecimalNumber decimalNumberWithMantissa:1 exponent:0 isNegative:YES];
+        DecimalNumber *number = [DecimalNumber negativeOne];
         number.imaginary=YES;
         return number;
     } else if ([functionString equals:@"e"]) {
@@ -2420,8 +2425,8 @@
     }
     functionString=[functionString stringByReplacingOccurrencesOfString:NEGATIVE_FUNCTION withString:@"-"];
     functionString=[functionString stringByReplacingOccurrencesOfString:NEGATIVE withString:@"-"];
-    NSDecimalNumber *doubleNumber = [NSDecimalNumber decimalNumberWithString:functionString];
-    if ([[doubleNumber description] isEqualToString:[[NSDecimalNumber notANumber] description]]) {
+    DecimalNumber *doubleNumber = [DecimalNumber decimalNumberWithString:functionString];
+    if ([doubleNumber isNotANumber]) {
         expression.operation=OperationVariable;
         expression.variable=functionString;
         return expression;

@@ -30,10 +30,10 @@
     //add programming stuff
     
     NumberValue *(^valueString)(NSString *) = ^(NSString *numberString) {
-        return [NumberValue number:[NSDecimalNumber decimalNumberWithString:numberString]];
+        return [NumberValue number:[DecimalNumber decimalNumberWithString:numberString]];
     };
     
-    NumberValue *value101325 = [NumberValue number:[NSDecimalNumber decimalNumberWithString:@"101325"]];
+    NumberValue *value101325 = [NumberValue number:[DecimalNumber decimalNumberWithString:@"101325"]];
     NumberValue *value10332 = [NumberValue value:10332.274];
     NumberValue *value76 = valueString(@"76");
     NumberValue *value10 = valueString(@"10");

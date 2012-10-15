@@ -11,23 +11,7 @@
 
 #define NEGATIVE_FUNCTION @"–"
 
-typedef enum {
-    equalTo,
-    greaterThan,
-    lessThan
-} NumberRelationship;
-
-typedef enum {
-    isEqualTo,
-    isGreaterThan,
-    isLessThan,
-    isGreaterThanOrEqualTo,
-    isLessThanOrEqualTo
-} Relationship;//to test for
-
-typedef double(^Function)(double);
-typedef NumberRelationship(^ImplicitFunction)(double, double, double error);
-typedef double(^Function2Inputs)(double x, double y);
+#import "DecimalNumber.h"
 
 @interface NSString (FuntionAnalyzation)
 

@@ -123,10 +123,10 @@
             return insignificantNumber;
         };
         if (insignificant(distance1.x.value)) {
-            distance1.x=[NumberValue number:[NSDecimalNumber zero]];
+            distance1.x=[NumberValue number:[DecimalNumber zero]];
         }
         if (insignificant(distance2.x.value)) {
-            distance2.x=[NumberValue number:[NSDecimalNumber zero]];
+            distance2.x=[NumberValue number:[DecimalNumber zero]];
         }
         distance1.y.value=desiredHeight;
         distance2.y.value=desiredHeight;

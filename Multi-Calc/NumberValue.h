@@ -47,7 +47,7 @@ typedef enum {
 @property (nonatomic, strong) DecimalNumber *real;
 @property (nonatomic, strong) DecimalNumber *imaginary;
 
-@property (nonatomic) double value;//setting these properties is bad because it removes precision of NSDecimalNumber
+@property (nonatomic) double value;//setting these properties is bad because it removes precision of DecimalNumber
 @property (nonatomic) double imaginaryPart;
 
 @property (nonatomic, strong) NSString * error;//nil if no error
@@ -88,8 +88,8 @@ typedef enum {
 
 - (NumberValue *)averageWithNumber:(NumberValue *)other;
 
-- (NumberValue *)principalRoot:(NSDecimalNumber *)root;
-- (NumberValue *)numberByRotatingAngle:(NSDecimalNumber *)angle;
+- (NumberValue *)principalRoot:(DecimalNumber *)root;
+- (NumberValue *)numberByRotatingAngle:(DecimalNumber *)angle;
 
 @end
 

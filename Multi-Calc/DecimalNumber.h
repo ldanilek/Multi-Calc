@@ -13,6 +13,24 @@
 @class NumberValue;
 @class Equation;
 
+typedef enum {
+    equalTo,
+    greaterThan,
+    lessThan
+} NumberRelationship;
+
+typedef enum {
+    isEqualTo,
+    isGreaterThan,
+    isLessThan,
+    isGreaterThanOrEqualTo,
+    isLessThanOrEqualTo
+} Relationship;//to test for
+
+typedef double(^Function)(double);
+typedef NumberRelationship(^ImplicitFunction)(double, double, double error);
+typedef double(^Function2Inputs)(double x, double y);
+
 typedef double(^RootImplicit)(double x, double guess, int precision);
 typedef double(^RootOneVariable)(double guess, int precision);
 
@@ -34,7 +52,7 @@ typedef enum {
 - (id <MathExpressionProtocol>)square;
 - (id <MathExpressionProtocol>)squareRoot;
 - (BOOL)isEqualTo:(id <MathExpressionProtocol>)expression;
-- (id <MathExpressionProtocol>)negative;
+- (id <MathExpressionProtocol>)makeNegative;
 @property (nonatomic, readonly) id <MathExpressionProtocol> simplified;
 - (NumberValue *)numberValue;
 - (BOOL)isPowerOf10;
@@ -114,7 +132,6 @@ typedef enum {
 - (DecimalNumber *)absoluteValue;
 - (DecimalNumber *)squareRoot;
 + (DecimalNumber *)imaginaryNumber:(double)value;
-+ (DecimalNumber *)number:(double)value;
 - (DecimalNumber *)integerRoot:(DecimalNumber *)integerRoot;
 - (DecimalNumber *)toPower:(DecimalNumber *)power;
 - (DecimalNumber *)naturalLog;
@@ -122,14 +139,38 @@ typedef enum {
 - (DecimalNumber *)toIntegerPower:(long long int)integerPower;
 - (DecimalNumber *)factorial;
 - (DecimalNumber *)percent;
-+ (DecimalNumber *)twoPi;
-- (DecimalNumber *)sine;
 - (DecimalNumber *)convertFromDegreesToRadians;
+
+
+#pragma mark - Constants
+
 + (DecimalNumber *)e;
 + (DecimalNumber *)infinity;
 + (DecimalNumber *)pi;
 + (DecimalNumber *)one;
 + (DecimalNumber *)zero;
 + (DecimalNumber *)negativeOne;
++ (DecimalNumber *)oneHalf;
++ (DecimalNumber *)twoPi;
++ (DecimalNumber *)two;
++ (DecimalNumber *)i;
+
+#pragma mark - Copying NSDecimalNumber Methods
+
++ (DecimalNumber *)decimalNumberWithString:(NSString *)string;
+- (NSComparisonResult)compare:(DecimalNumber *)other;
+
+- (DecimalNumber *)decimalNumberByAdding:(DecimalNumber *)decimalNumber;
+- (DecimalNumber *)decimalNumberBySubtracting:(DecimalNumber *)decimalNumber;
+- (DecimalNumber *)decimalNumberByMultiplyingBy:(DecimalNumber *)decimalNumber;
+- (DecimalNumber *)decimalNumberByDividingBy:(DecimalNumber *)decimalNumber;
+
++ (DecimalNumber *)number:(double)value;
+- (BOOL)isNotANumber;
+- (BOOL)isInfinite;
+
+- (BOOL)numericallyEqualTo:(DecimalNumber *)decimalNumber;
+
++ (DecimalNumber *)nsDecimalNumber:(NSDecimalNumber *)decimalNumber;
 
 @end

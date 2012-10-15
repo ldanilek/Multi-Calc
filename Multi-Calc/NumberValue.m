@@ -9,7 +9,7 @@
 #import "NumberValue.h"
 #import "Setting.h"
 #import "NSString+MathematicAnalyzation.h"
-#import "NSDecimalNumber+AdvancedMath.h"
+#import "DecimalNumber.h"
 #import "NSNumberFormatter+DecimalNumber.h"
 
 @implementation NumberValue
@@ -35,7 +35,13 @@
 - initWithCoder:(NSCoder *)aDecoder {
     if (self=[self init]) {
         self.real=[aDecoder decodeObjectForKey:NUMBER_REAL];
-        NSDecimalNumber *imag = [aDecoder decodeObjectForKey:NUMBER_IMAGINARY];
+        if (![self.real isKindOfClass:[DecimalNumber class]]) {
+            self.real = [DecimalNumber nsDecimalNumber:(NSDecimalNumber *)self.real];
+        }
+        DecimalNumber *imag = [aDecoder decodeObjectForKey:NUMBER_IMAGINARY];
+        if (![imag isKindOfClass:[DecimalNumber class]]) {
+            imag=[DecimalNumber nsDecimalNumber:(NSDecimalNumber *)imag];
+        }
         imag.imaginary=YES;
         self.imaginary=imag;
         self.error = [aDecoder decodeObjectForKey:NUMBER_ERROR];
@@ -97,30 +103,30 @@
     return self;
 }
 
-- (NumberValue *)principalRoot:(NSDecimalNumber *)root {
+- (NumberValue *)principalRoot:(DecimalNumber *)root {
     if ([root intValue]!=[root doubleValue]) {
         NSLog(@"Principal root only supports Integers");
         return [NumberValue zero];
     }
-    NSDecimalNumber *currentRadius = self.radius;
-    NSDecimalNumber *rootRadius = [currentRadius integerRoot:root];
-    NSDecimalNumber *currentTheta = self.theta;
-    NSDecimalNumber *rootTheta = [currentTheta decimalNumberByDividingBy:root];
+    DecimalNumber *currentRadius = self.radius;
+    DecimalNumber *rootRadius = [currentRadius integerRoot:root];
+    DecimalNumber *currentTheta = self.theta;
+    DecimalNumber *rootTheta = [currentTheta decimalNumberByDividingBy:root];
     return [[NumberValue alloc] initWithRadius:rootRadius angle:rootTheta];
 }
 
-- (NumberValue *)numberByRotatingAngle:(NSDecimalNumber *)angle {
-    NSDecimalNumber *currentAngle = self.theta;
-    NSDecimalNumber *newAngle = [currentAngle decimalNumberByAdding:angle];
+- (NumberValue *)numberByRotatingAngle:(DecimalNumber *)angle {
+    DecimalNumber *currentAngle = self.theta;
+    DecimalNumber *newAngle = [currentAngle decimalNumberByAdding:angle];
     return [[NumberValue alloc] initWithRadius:self.radius angle:newAngle];
 }
 
 + (NumberValue *)zero {
-    return [self number:[NSDecimalNumber zero]];
+    return [self number:[DecimalNumber zero]];
 }
 
 + (NumberValue *)one {
-    return [self number:[NSDecimalNumber one]];
+    return [self number:[DecimalNumber one]];
 }
 
 + (NumberValue *)arithmeticMeanOfNumbers:(NumberValue *)numbersToAverage, ... NS_REQUIRES_NIL_TERMINATION {
@@ -150,12 +156,12 @@
 }
 
 - (void)setValue:(double)value {
-    NSDecimalNumber *number= [NSDecimalNumber decimalNumberWithString:[NSString stringWithFormat:@"%g", value]];
+    DecimalNumber *number= [DecimalNumber decimalNumberWithString:[NSString stringWithFormat:@"%g", value]];
     self.real=number;
 }
 
 - (void)setImaginaryPart:(double)imaginaryPart {
-    NSDecimalNumber *number = [[NSDecimalNumber alloc] initWithDouble:imaginaryPart];
+    DecimalNumber *number = [[DecimalNumber alloc] initWithDouble:imaginaryPart];
     number.imaginary=YES;
     self.imaginary=number;
 }
@@ -187,10 +193,10 @@
     return output;
 }
 
-+ (NumberValue *)number:(NSDecimalNumber *)real {
-    if ([real isKindOfClass:[NSDecimalNumber class]]) {
++ (NumberValue *)number:(DecimalNumber *)real {
+    if ([real isKindOfClass:[DecimalNumber class]]) {
         NumberValue *output = [[NumberValue alloc] init];
-        NSDecimalNumber *zeroImaginary = [NSDecimalNumber zero];
+        DecimalNumber *zeroImaginary = [DecimalNumber zero];
         zeroImaginary.imaginary=YES;
         output.imaginary=zeroImaginary;
         output.real=real;
@@ -230,7 +236,7 @@
 - (NumberValue *)multiplyBy:(NumberValue *)number {
     NumberValue *answer = [self prepareForBasicOperationWith:number];
     answer.real=[[self.real decimalNumberByMultiplyingBy:number.real] decimalNumberBySubtracting:[self.imaginary decimalNumberByMultiplyingBy:number.imaginary]];
-    NSDecimalNumber *imaginary  =[[self.real decimalNumberByMultiplyingBy:number.imaginary] decimalNumberByAdding:[self.imaginary decimalNumberByMultiplyingBy:number.real]];
+    DecimalNumber *imaginary  =[[self.real decimalNumberByMultiplyingBy:number.imaginary] decimalNumberByAdding:[self.imaginary decimalNumberByMultiplyingBy:number.real]];
     imaginary.imaginary=YES;
     answer.imaginary=imaginary;
     return answer;
@@ -239,16 +245,16 @@
 - (NumberValue *)divideBy:(NumberValue *)number {
     NumberValue *answer = [self prepareForBasicOperationWith:number];
     NumberValue *complexConjugate=[number copy];
-    NSDecimalNumber *imaginaryConjugate = [complexConjugate.imaginary decimalNumberByMultiplyingBy:[NSDecimalNumber decimalNumberWithMantissa:1 exponent:0 isNegative:YES]];
+    DecimalNumber *imaginaryConjugate = [complexConjugate.imaginary decimalNumberByMultiplyingBy:[DecimalNumber negativeOne]];
     imaginaryConjugate.imaginary=YES;
     complexConjugate.imaginary=imaginaryConjugate;
     NumberValue *numerator = [self multiplyBy:complexConjugate];
-    NSDecimalNumber * denominator = [number multiplyBy:complexConjugate].real;
+    DecimalNumber * denominator = [number multiplyBy:complexConjugate].real;
     if (![denominator doubleValue]) {
         return [NumberValue error:ERROR_DIVIDEBYZERO];
     }
     answer.real=[numerator.real decimalNumberByDividingBy:denominator];
-    NSDecimalNumber *imaginary = [numerator.imaginary decimalNumberByDividingBy:denominator];
+    DecimalNumber *imaginary = [numerator.imaginary decimalNumberByDividingBy:denominator];
     imaginary.imaginary=YES;
     answer.imaginary=imaginary;
     return answer;
@@ -257,7 +263,7 @@
 - (NumberValue *)add:(NumberValue *)number {
     NumberValue *answer = [self prepareForBasicOperationWith:number];
     answer.real=[self.real decimalNumberByAdding:number.real];
-    NSDecimalNumber *imaginary = [self.imaginary decimalNumberByAdding:number.imaginary];
+    DecimalNumber *imaginary = [self.imaginary decimalNumberByAdding:number.imaginary];
     imaginary.imaginary=YES;
     answer.imaginary=imaginary;
     return answer;
@@ -266,7 +272,7 @@
 - (NumberValue *)subtract:(NumberValue *)number {
     NumberValue *answer = [self prepareForBasicOperationWith:number];
     answer.real=[self.real decimalNumberBySubtracting:number.real];
-    NSDecimalNumber *imaginary =[self.imaginary decimalNumberBySubtracting:number.imaginary];
+    DecimalNumber *imaginary =[self.imaginary decimalNumberBySubtracting:number.imaginary];
     imaginary.imaginary=YES;
     answer.imaginary=imaginary;
     return answer;
@@ -281,22 +287,15 @@
     }
     if (exponent.value==floor(exponent.value)) {//whole number exponent
         if (exponent.value<0) {
-            exponent.real=[exponent.real decimalNumberByMultiplyingBy:[NSDecimalNumber number:-1]];
+            exponent.real=[exponent.real decimalNumberByMultiplyingBy:[DecimalNumber number:-1]];
             answer=[[NumberValue value:1] divideBy:self];
         }
         NumberValue *baseNumber= [answer copy];
         if (exponent.value==0) {
             return [NumberValue value:1];
         }
-        @try {
-            for (int n=2; n<=exponent.value; n++) {
-                answer=[answer multiplyBy:baseNumber];
-            }
-        }
-        @catch (NSException *exception) {
-            if ([NSDecimalNumberOverflowException isEqualToString:exception.name]) {
-                answer=[NumberValue error:ERROR_OVERFLOW];
-            }
+        for (int n=2; n<=exponent.value; n++) {
+            answer=[answer multiplyBy:baseNumber];
         }
         
     } else {
@@ -407,14 +406,14 @@
         BOOL big = !((minimum<value)&&(value<maximum));
         return big;
     };
-    NSString *(^realimagDisplay)(NSDecimalNumber *, NSDecimalNumber *) = ^NSString *(NSDecimalNumber * realDecimal, NSDecimalNumber * imagDecimal) {
+    NSString *(^realimagDisplay)(DecimalNumber *, DecimalNumber *) = ^NSString *(DecimalNumber * realDecimal, DecimalNumber * imagDecimal) {
         NSString *displayString;
         double imag = [imagDecimal doubleValue];
         double real=[realDecimal doubleValue];
         if (substantialDouble(imag)) {
             BOOL imaginaryPartIsNegative = imag<0;
             if (imaginaryPartIsNegative) {
-                imagDecimal = [imagDecimal decimalNumberByMultiplyingBy:[NSDecimalNumber number:-1]];
+                imagDecimal = [imagDecimal decimalNumberByMultiplyingBy:[DecimalNumber number:-1]];
                 imag*=-1;
             }
             NSString *imagDisplay=[NSNumberFormatter stringFromDecimal:imagDecimal];
@@ -441,8 +440,8 @@
     return realimagDisplay(self.real, self.imaginary);
 }
 
-- (void)setReal:(NSDecimalNumber *)real {
-    if ([real isKindOfClass:[NSDecimalNumber class]]) {
+- (void)setReal:(DecimalNumber *)real {
+    if ([real isKindOfClass:[DecimalNumber class]]) {
         real.imaginary=NO;
         _real=real;
     } else {
@@ -468,10 +467,10 @@
 }
 
 - (void)moveToQuadrant:(int)quadrant {//only call on first-quadrant angle
-    NSDecimalNumber *degrees180 = [NSDecimalNumber pi];
+    DecimalNumber *degrees180 = [DecimalNumber pi];
     //actually everything in radians
-    NSDecimalNumber *newDegrees = [(id)[[self numberValue] real] copy];
-    NSDecimalNumber *currentDegrees = [(id)[[self numberValue] real] copy];
+    DecimalNumber *newDegrees = [(id)[[self numberValue] real] copy];
+    DecimalNumber *currentDegrees = [(id)[[self numberValue] real] copy];
     switch (quadrant) {
         case 3:
             newDegrees = [currentDegrees decimalNumberByAdding:degrees180];
@@ -508,8 +507,8 @@
 - (NumberValue *)defaultSettingNumberValue {
     NumberValue *value = [self.numberValue copy];
     if (![self settingRadians]) {
-        NSDecimalNumber *pi = [NSDecimalNumber pi];
-        NSDecimalNumber *conversionRadiansToDegrees = [[NSDecimalNumber decimalNumberWithString:@"180"] decimalNumberByDividingBy:pi];
+        DecimalNumber *pi = [DecimalNumber pi];
+        DecimalNumber *conversionRadiansToDegrees = [[DecimalNumber decimalNumberWithString:@"180"] decimalNumberByDividingBy:pi];
         
         value.real = [self.numberValue.real decimalNumberByMultiplyingBy:conversionRadiansToDegrees];
         value.imaginary = [self.numberValue.imaginary decimalNumberByMultiplyingBy:conversionRadiansToDegrees];
@@ -521,8 +520,8 @@
     if (self=[super init]) {
         if (![self settingRadians]) {//convert to radians from degrees
             
-            NSDecimalNumber *pi = [NSDecimalNumber pi];
-            NSDecimalNumber *conversionDegreesToRadians = [pi decimalNumberByDividingBy:[NSDecimalNumber decimalNumberWithString:@"180"]];
+            DecimalNumber *pi = [DecimalNumber pi];
+            DecimalNumber *conversionDegreesToRadians = [pi decimalNumberByDividingBy:[DecimalNumber decimalNumberWithString:@"180"]];
             
             value=[value multiplyBy:[NumberValue number:conversionDegreesToRadians]];
         }
@@ -540,7 +539,7 @@
 
 - (id)initWithValue:(double)value {
     if (self=[super init]) {
-        self.numberValue=[NumberValue number:[NSDecimalNumber number:value]];
+        self.numberValue=[NumberValue number:[DecimalNumber number:value]];
     }
     return self;
 }
@@ -577,9 +576,9 @@
     if ([self settingRadians]) {
         return [self.numberValue display];
     } else {
-        NSDecimalNumber *pi = [NSDecimalNumber pi];
-        NSDecimalNumber *conversionRadiansToDegrees = [[NSDecimalNumber decimalNumberWithString:@"180"] decimalNumberByDividingBy:pi];
-        NSDecimalNumber *conversionDegreesToRadians = [pi decimalNumberByDividingBy:[NSDecimalNumber decimalNumberWithString:@"180"]];
+        DecimalNumber *pi = [DecimalNumber pi];
+        DecimalNumber *conversionRadiansToDegrees = [[DecimalNumber decimalNumberWithString:@"180"] decimalNumberByDividingBy:pi];
+        DecimalNumber *conversionDegreesToRadians = [pi decimalNumberByDividingBy:[DecimalNumber decimalNumberWithString:@"180"]];
         
         self.numberValue.real = [self.numberValue.real decimalNumberByMultiplyingBy:conversionRadiansToDegrees];
         self.numberValue.imaginary = [self.numberValue.imaginary decimalNumberByMultiplyingBy:conversionRadiansToDegrees];
@@ -637,21 +636,21 @@
 }
 
 - (NumberValue *)cis {
-    NumberValue *cis = [[NumberValue alloc] initWithRadius:[NSDecimalNumber one] angle:self.numberValue.real];
+    NumberValue *cis = [[NumberValue alloc] initWithRadius:[DecimalNumber one] angle:self.numberValue.real];
     return cis;
 }
 
 + (NumberAngle *)value:(double)value {
     NumberAngle *output = [[NumberAngle alloc] init];
-    output.numberValue.imaginary=[NSDecimalNumber imaginaryNumber:0];
-    output.numberValue.real=[NSDecimalNumber number:value];
+    output.numberValue.imaginary=[DecimalNumber imaginaryNumber:0];
+    output.numberValue.real=[DecimalNumber number:value];
     return output;
 }
 
 + (NumberAngle *)error:(NSString *)error {
     NumberAngle *output = [NumberAngle value:NIL_VALUE];
     if ([error isEqualToString:ERROR_BLANKINPUT]) {
-        output.numberValue.real=[NSDecimalNumber number:0];
+        output.numberValue.real=[DecimalNumber number:0];
     }
     output.numberValue.error=error;
     return output;
@@ -1284,9 +1283,9 @@
     for (NumberValue *value in self.listValues) {
         product=[product multiplyBy:value];
     }
-    NSDecimalNumber *number = product.real;
-    NSDecimalNumber *root = [NSDecimalNumber number:self.length];
-    NSDecimalNumber *geometric = [number integerRoot:root];
+    DecimalNumber *number = product.real;
+    DecimalNumber *root = [DecimalNumber number:self.length];
+    DecimalNumber *geometric = [number integerRoot:root];
     NumberValue *geoMean = [NumberValue number:geometric];
     return geoMean;
 }

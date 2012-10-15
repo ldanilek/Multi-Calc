@@ -16,23 +16,23 @@
 
 static void swizzle(void) {
     //do this to save hours of debugging 6/3/12
-    Method addDecimalSwizzled = class_getInstanceMethod([NSDecimalNumber class],@selector(addDecimal:));
-    Method oldAddDecimal = class_getInstanceMethod([NSDecimalNumber class],@selector(decimalNumberByAdding:));
+    Method addDecimalSwizzled = class_getInstanceMethod([DecimalNumber class],@selector(addDecimal:));
+    Method oldAddDecimal = class_getInstanceMethod([DecimalNumber class],@selector(decimalNumberByAdding:));
     method_exchangeImplementations(addDecimalSwizzled,oldAddDecimal);
-    Method subtractDecimalSwizzled = class_getInstanceMethod([NSDecimalNumber class], @selector(subtractDecimal:));
-    Method oldSubtract = class_getInstanceMethod([NSDecimalNumber class], @selector(decimalNumberBySubtracting:));
+    Method subtractDecimalSwizzled = class_getInstanceMethod([DecimalNumber class], @selector(subtractDecimal:));
+    Method oldSubtract = class_getInstanceMethod([DecimalNumber class], @selector(decimalNumberBySubtracting:));
     method_exchangeImplementations(subtractDecimalSwizzled, oldSubtract);
-    Method multiplyNew = class_getInstanceMethod([NSDecimalNumber class], @selector(decimalNumberByMultiplyingBy:));
-    Method multiplyOld = class_getInstanceMethod([NSDecimalNumber class], @selector(multiplyDecimal:));
+    Method multiplyNew = class_getInstanceMethod([DecimalNumber class], @selector(decimalNumberByMultiplyingBy:));
+    Method multiplyOld = class_getInstanceMethod([DecimalNumber class], @selector(multiplyDecimal:));
     method_exchangeImplementations(multiplyNew, multiplyOld);
-    Method newDivide = class_getInstanceMethod([NSDecimalNumber class], @selector(divideDecimal:));
-    Method oldDivide = class_getInstanceMethod([NSDecimalNumber class], @selector(decimalNumberByDividingBy:));
+    Method newDivide = class_getInstanceMethod([DecimalNumber class], @selector(divideDecimal:));
+    Method oldDivide = class_getInstanceMethod([DecimalNumber class], @selector(decimalNumberByDividingBy:));
     method_exchangeImplementations(newDivide, oldDivide);
-    Method newPower = class_getInstanceMethod([NSDecimalNumber class], @selector(powerDecimal:));
-    Method oldPower = class_getInstanceMethod([NSDecimalNumber class], @selector(decimalNumberByRaisingToPower:));
+    Method newPower = class_getInstanceMethod([DecimalNumber class], @selector(powerDecimal:));
+    Method oldPower = class_getInstanceMethod([DecimalNumber class], @selector(decimalNumberByRaisingToPower:));
     method_exchangeImplementations(newPower, oldPower);
-    Method oldZero = class_getClassMethod([NSDecimalNumber class], @selector(zero));
-    Method newZero = class_getClassMethod([NSDecimalNumber class], @selector(zeroSwizzle));
+    Method oldZero = class_getClassMethod([DecimalNumber class], @selector(zero));
+    Method newZero = class_getClassMethod([DecimalNumber class], @selector(zeroSwizzle));
     method_exchangeImplementations(oldZero, newZero);
     
     Method strokeColor = class_getInstanceMethod([UIBezierPath class], @selector(colorStroke));

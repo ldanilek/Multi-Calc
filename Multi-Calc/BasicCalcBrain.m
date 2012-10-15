@@ -7,7 +7,6 @@
 //
 
 #import "BasicCalcBrain.h"
-#import "NSDecimalNumber+AdvancedMath.h"
 #import "NSString+MathematicAnalyzation.h"
 #import "NSString+FuntionAnalyzation.h"
 
@@ -33,7 +32,7 @@
     return _rpnBrain;
 }
 
-- (void)setOperand:(NSDecimalNumber *)operand {
+- (void)setOperand:(DecimalNumber *)operand {
     if ([_operand doubleValue]!=[operand doubleValue]) {
         //[self.rpnBrain digitPressed:[operand display]];
     }
@@ -52,14 +51,7 @@
         self.operand = [self.waitingOperand decimalNumberBySubtractingDecimalNumber:self.operand];
     } else if ([@"×" isEqual:self.waitingOperation])
     {
-        @try {
-            self.operand = [self.waitingOperand decimalNumberByMultiplyingByDecimalNumber:self.operand];
-        }
-        @catch (NSException *exception) {
-            if ([exception.name isEqualToString:NSDecimalNumberOverflowException]) {
-                self.operand=[DecimalNumber infinity];
-            }
-        }
+        self.operand = [self.waitingOperand decimalNumberByMultiplyingByDecimalNumber:self.operand];
         
     } else if ([self.waitingOperation isEqual:@"÷"])
     {
@@ -75,7 +67,7 @@
     if ([self rpn]) {
         
         if ([operation isEqualToString:@"C"]) {
-            self.operand=[NSDecimalNumber zero];
+            self.operand=[DecimalNumber zero];
             [self.rpnBrain clearPressed];
         } else if ([operation isEqualToString:@"="]) {
             [self.rpnBrain pushOperand:[NumberValue number:self.operand]];

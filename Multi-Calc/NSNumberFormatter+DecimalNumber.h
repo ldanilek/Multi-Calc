@@ -7,11 +7,12 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "DecimalNumber.h"
 
 @interface NSNumberFormatter (DecimalNumber)
 
-+ (NSString *)stringFromDecimal:(NSDecimalNumber *)number;
++ (NSString *)stringFromDecimal:(DecimalNumber *)number;
 + (NSNumberFormatter *)decimalNumberFormatter;
-+ (NSString *)fullStringFromDecimal:(NSDecimalNumber *)number;
++ (NSString *)fullStringFromDecimal:(DecimalNumber *)number;
 
 @end

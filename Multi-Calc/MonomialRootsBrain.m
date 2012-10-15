@@ -7,7 +7,7 @@
 //
 
 #import "MonomialRootsBrain.h"
-#import "NSDecimalNumber+AdvancedMath.h"
+#import "DecimalNumber.h"
 #import "NSArray+Convenience.h"
 
 @implementation MonomialRootsBrain
@@ -44,12 +44,12 @@
     }
     //add programming stuff
     NSMutableArray *roots = [NSMutableArray array];
-    NSDecimalNumber *myExponent = [NSDecimalNumber decimalNumberWithMantissa:self.exponent exponent:0 isNegative:NO];
+    DecimalNumber *myExponent = [[DecimalNumber alloc] initWithInt:self.exponent];
     NumberValue *firstRoot = [self.constant principalRoot:myExponent];
     NSLog(@"First root:%@", firstRoot);
     [roots addObject:firstRoot];
-    NSDecimalNumber *angleChange = [[DecimalNumber twoPi] decimalNumberByDividingByDecimalNumber:myExponent];
-    //NSDecimalNumber *angle = [firstRoot theta];
+    DecimalNumber *angleChange = [[DecimalNumber twoPi] decimalNumberByDividingByDecimalNumber:myExponent];
+    //DecimalNumber *angle = [firstRoot theta];
     NSLog(@"Rotate angle:%@", angleChange);
     for (int n=1; n<self.exponent; n++) {
         NumberValue *nextRoot = [firstRoot numberByRotatingAngle:angleChange];

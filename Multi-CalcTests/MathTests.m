@@ -15,7 +15,7 @@
 #import "Expression.h"
 #import "CosinesBrain.h"
 #import "NSSet+Expression.h"
-#import "NSDecimalNumber+AdvancedMath.h"
+#import "DecimalNumber.h"
 #import "DecimalNumber.h"   
 
 @implementation MathTests
@@ -35,9 +35,9 @@
 }
 
 - (void)testPower {
-    NSDecimalNumber * e = [NSDecimalNumber e];
-    NSDecimalNumber *eToNegative47 = [e toPower:[NSDecimalNumber decimalNumberWithMantissa:47 exponent:0 isNegative:YES]];
-    STAssertFalse([eToNegative47 isEqualTo:[NSDecimalNumber zero]], @"Not zero");
+    DecimalNumber * e = [DecimalNumber e];
+    DecimalNumber *eToNegative47 = [e toPower:[[DecimalNumber alloc] initWithInt:-47]];
+    STAssertFalse([eToNegative47 isEqualTo:[DecimalNumber zero]], @"Not zero");
 }
 
 - (void)testMakingExpression {
@@ -145,13 +145,13 @@
     NumberValue *meanOfNumbers = [NumberValue arithmeticMeanOfNumbers:[NumberValue value:1], [NumberValue value:2], [NumberValue value:3], [NumberValue value:4], nil];
     STAssertEqualsWithAccuracy(meanOfNumbers.value, 2.5, .0001, @"Check mean and nil-terminated");
     
-    NumberValue *fiverad2Cis135 = [NumberValue number:[NSDecimalNumber decimalNumberWithString:@"-5"]];
-    NSDecimalNumber *imaginary = [NSDecimalNumber decimalNumberWithString:@"5"];
+    NumberValue *fiverad2Cis135 = [NumberValue number:[DecimalNumber decimalNumberWithString:@"-5"]];
+    DecimalNumber *imaginary = [DecimalNumber decimalNumberWithString:@"5"];
     imaginary.imaginary=YES;
     fiverad2Cis135.imaginary = imaginary;
     STAssertEqualsWithAccuracy([fiverad2Cis135.radius doubleValue], 5*sqrt(2), .001,@"Check r");
     STAssertEqualsWithAccuracy([fiverad2Cis135.theta doubleValue], 3*M_PI/4, .001,@"Check theta");
-    NumberValue *negative5Rad2 = [fiverad2Cis135 numberByRotatingAngle:[[NSDecimalNumber twoPi] decimalNumberByDividingBy:[NSDecimalNumber decimalNumberWithString:@"8"]]];//rotate 45˚
+    NumberValue *negative5Rad2 = [fiverad2Cis135 numberByRotatingAngle:[[DecimalNumber twoPi] decimalNumberByDividingBy:[DecimalNumber decimalNumberWithString:@"8"]]];//rotate 45˚
     STAssertEqualsWithAccuracy([negative5Rad2.real doubleValue], -5.0*sqrt(2.0), .001,@"Check rotate");
     STAssertEqualsWithAccuracy([negative5Rad2.imaginary doubleValue], 0.0, .001,@"Check rotate");
     NumberValue *addAngle = [@"3*20°" analyzeExpression];
@@ -159,7 +159,7 @@
 }
 
 - (void)testRoots {
-    NSDecimalNumber *negativeCubeRootOf27 = [[NSDecimalNumber decimalNumberWithMantissa:27 exponent:0 isNegative:NO] integerRoot:[NSDecimalNumber decimalNumberWithMantissa:3 exponent:0 isNegative:YES]];
+    DecimalNumber *negativeCubeRootOf27 = [[[DecimalNumber alloc] initWithInt:27] integerRoot:[[DecimalNumber alloc] initWithInt:-3]];
     STAssertEqualsWithAccuracy([negativeCubeRootOf27 doubleValue], .333333333, .001, @"Test negative roots");
 }
 
@@ -233,15 +233,15 @@
 }
 
 - (void)testRootAndPowerFunctions {
-    NSDecimalNumber *twoToFifthPower = [[NSDecimalNumber number:2] toIntegerPower:5];
+    DecimalNumber *twoToFifthPower = [[DecimalNumber number:2] toIntegerPower:5];
     STAssertEqualObjects(@"32", [twoToFifthPower display],@"Check power");
-    NSDecimalNumber *cubeRootOf27 = [[NSDecimalNumber number:27] integerRoot:[NSDecimalNumber number:3]];
+    DecimalNumber *cubeRootOf27 = [[DecimalNumber number:27] integerRoot:[DecimalNumber number:3]];
     STAssertTrue([[cubeRootOf27 display] equals:@"3"],@"Test cube root");
-    NSDecimalNumber *cubeRootOf2 = [[NSDecimalNumber number:2] integerRoot:[NSDecimalNumber number:3]];
+    DecimalNumber *cubeRootOf2 = [[DecimalNumber number:2] integerRoot:[DecimalNumber number:3]];
     STAssertEqualObjects([[cubeRootOf2 display] substringToIndex:5], @"1.259",@"Cube root of 2");
-    NSDecimalNumber *twoToFiveThirds = [[NSDecimalNumber number:2] toPower:[[NSDecimalNumber number:5] decimalNumberByDividingBy:[NSDecimalNumber number:3]]];
+    DecimalNumber *twoToFiveThirds = [[DecimalNumber number:2] toPower:[[DecimalNumber number:5] decimalNumberByDividingBy:[DecimalNumber number:3]]];
     STAssertEqualObjects(@"3.17480", [[twoToFiveThirds display] substringToIndex:7],@"test arbitrary power");
-    NSDecimalNumber *ln2 = [[NSDecimalNumber number:2] naturalLog];
+    DecimalNumber *ln2 = [[DecimalNumber number:2] naturalLog];
     STAssertEqualObjects([[ln2 display] substringToIndex:8], @"0.693147",@"natural log");
 }
 
@@ -261,7 +261,7 @@
     
     Expression *threePoint5Times5Over5 = [Expression expressionForString:@"(3.5*5)/5"];
     simplified = [threePoint5Times5Over5 simplified];
-    NSDecimalNumber *shouldBe = [NSDecimalNumber decimalNumberWithMantissa:35 exponent:-1 isNegative:NO];
+    DecimalNumber *shouldBe = [DecimalNumber decimalNumberWithString:@"3.5"];
     STAssertTrue([shouldBe isEqualTo:simplified], @"What");
     
     Expression *threeSqrt3Over3 = [Expression expressionForString:@"3sqrt(3)/3"];
@@ -271,31 +271,31 @@
     
     
     Expression *Threepoint5Over2 = [Expression expressionForString:@"3.5/2"];
-    NSDecimalNumber *factor = [NSDecimalNumber decimalNumberWithMantissa:5 exponent:-1 isNegative:NO];
+    DecimalNumber *factor = [DecimalNumber oneHalf];
     Expression *factorOut = [Threepoint5Over2 factorOut:factor];
-    shouldBe = [NSDecimalNumber decimalNumberWithMantissa:35 exponent:-1 isNegative:NO];
+    shouldBe = [DecimalNumber decimalNumberWithString:@"3.5"];
     STAssertTrue([factorOut isEqualTo:shouldBe], @"Factor out .5");
 }
 
 - (void)testExpressionFactors {
     Expression *testAdditionExpression = [[Expression alloc] init];
     testAdditionExpression.operation=OperationAdd;
-    testAdditionExpression.operand=[NSNumber numberWithDouble:15];
+    testAdditionExpression.operand=[DecimalNumber number:15];
     testAdditionExpression.additionalOperands=[NSArray arrayWithObjects:[NSNumber numberWithDouble:25], nil];
     NSNumber *factor = [NSNumber numberWithDouble:5];
     Expression *factorFromAddition = [testAdditionExpression factorOut:factor];
     Expression *whatFactoredShouldBe=[[Expression alloc] init];
     whatFactoredShouldBe.operation=OperationAdd;
-    whatFactoredShouldBe.operand=[NSNumber numberWithDouble:3];
+    whatFactoredShouldBe.operand=[DecimalNumber number:3];
     whatFactoredShouldBe.additionalOperands=[NSArray arrayWithObjects:[NSNumber numberWithDouble:5], nil];
     STAssertTrue([whatFactoredShouldBe isEqualTo:factorFromAddition],@"Factor out of addition");
     STAssertTrue([testAdditionExpression.factors containsExpression:factor], @"Test Addition factoring");
     testAdditionExpression.operation=OperationMultiply;
-    STAssertTrue([testAdditionExpression.factors containsExpression:[NSNumber numberWithDouble:25]],@"Test Multiplication factoring");
+    STAssertTrue([testAdditionExpression.factors containsExpression:[DecimalNumber number:25]],@"Test Multiplication factoring");
     Expression *factoredOut5 = [testAdditionExpression factorOut:[NSNumber numberWithDouble:5]];
     NSLog(@"Factored a five to get %@", factoredOut5.display);
     whatFactoredShouldBe=[[Expression alloc] init];
-    whatFactoredShouldBe.operand=[NSNumber numberWithDouble:3];
+    whatFactoredShouldBe.operand=[DecimalNumber number:3];
     whatFactoredShouldBe.additionalOperands=[NSArray arrayWithObjects:[NSNumber numberWithDouble:25], nil];
     whatFactoredShouldBe.operation=OperationMultiply;
     STAssertTrue([whatFactoredShouldBe isEqualTo:factoredOut5],@"Test factoring");
@@ -426,7 +426,7 @@
 }
 
 - (void)testIntRoots {
-    NSDecimalNumber *root = [[NSDecimalNumber number:2160] integerRoot:[NSDecimalNumber number:4]];
+    DecimalNumber *root = [[DecimalNumber number:2160] integerRoot:[DecimalNumber number:4]];
     STAssertEqualsWithAccuracy([root doubleValue], 6.8173, .001, @"Integer Root");
 }
 
@@ -434,8 +434,8 @@
     Expression *eToTheX = [Expression expressionForString:@"e^x" withVariables:@[@"x"]];
     Expression *derivativeEToTheX = [eToTheX derivativeWithRespectTo:@"x"];
     STAssertTrue([eToTheX isEqualTo:derivativeEToTheX], @"Same thing!");
-    NSDecimalNumber *e = (NSDecimalNumber *)[eToTheX operand];
-    STAssertTrue([e isEqualTo:[NSDecimalNumber e]], @"Analyze e");
+    DecimalNumber *e = (DecimalNumber *)[eToTheX operand];
+    STAssertTrue([e isEqualTo:[DecimalNumber e]], @"Analyze e");
     STAssertEqualObjects(@"e^x", [eToTheX display], @"Display as e");
 }
 
@@ -594,7 +594,7 @@
     STAssertTrue([simplifyMonomial isEqualTo:[Expression expressionForString:@"2x^4"]], @"Simplify monomial");
     
     Expression *likeTerms = [Expression expressionForString:@"2(y-1)"];
-    STAssertFalse([likeTerms isLikeTermsWith:[NSDecimalNumber zero]], @"Like terms");
+    STAssertFalse([likeTerms isLikeTermsWith:[DecimalNumber zero]], @"Like terms");
     
     Expression *degree = [Expression expressionForString:@"2(x*2x*x)^2^4"];
     STAssertEquals([[degree monomialDegreeOfVariable:@"x"] intValue], 24, @"Degree");
@@ -650,11 +650,11 @@
     Expression *division = [[Expression expressionForString:@"(2+4-8x)/2"] simplified];
     STAssertTrue([division isEqualTo:[Expression expressionForString:@"3-4x"]], @"Division");
     NSSet *factors = [[Expression expressionForString:@"2+4-8x"] factors];
-    STAssertTrue([factors containsExpression:[NSDecimalNumber number:2]], @"Have factors");
+    STAssertTrue([factors containsExpression:[DecimalNumber number:2]], @"Have factors");
     factors = [[Expression expressionForString:@"-8x"] factors];
-    STAssertTrue([factors containsExpression:[NSDecimalNumber number:2]], @"Negative factors");
+    STAssertTrue([factors containsExpression:[DecimalNumber number:2]], @"Negative factors");
     factors = [[Expression expressionForString:@"-8"] factors];
-    STAssertTrue([factors containsExpression:[NSDecimalNumber number:2]], @"Negative factors");
+    STAssertTrue([factors containsExpression:[DecimalNumber number:2]], @"Negative factors");
     Expression *negativeXPlus3 = [[Expression expressionForString:@"((-1)*(x))+3"] simplified];
     //STAssertTrue([negativeXPlus3 isEqualTo:[Expression expressionForString:@"-x+3"]], @"distribute negative");
 }

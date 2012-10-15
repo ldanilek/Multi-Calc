@@ -7,7 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "NSNumber+ExpressionNumber.h"
+@class NumberValue;
 
 typedef enum {
     OperationAdd,
@@ -51,6 +51,8 @@ typedef enum {
     OperationCis,//for backwards compatibility, add new operations to bottom for archived expressions
     
 } Operation;
+
+#import "DecimalNumber.h"
 
 @interface Expression : NSObject <MathExpressionProtocol>
 

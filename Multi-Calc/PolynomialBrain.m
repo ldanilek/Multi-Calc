@@ -8,7 +8,7 @@
 
 #import "PolynomialBrain.h"
 #import "Expression.h"
-#import "NSDecimalNumber+AdvancedMath.h"
+#import "DecimalNumber.h"
 #import "Equation.h"
 
 @implementation PolynomialBrain
@@ -28,7 +28,7 @@
     self.inputExpression=nil;
     self.inputExpression = [Expression expressionForString:[[self.inputs objectAtIndex:0] pad] withVariables:@[self.variable, @"x"]];
     NumberValue *degree = [self analyzeExpressionInput:1];
-    self.degree = [[degree real] unsignedIntValue];
+    self.degree = [[degree real] intValue];
     if (degree.error) {
         self.degree=0;
     }

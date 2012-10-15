@@ -7,7 +7,7 @@
 //
 
 #import "PermutComboBrain.h"
-#import "NSDecimalNumber+AdvancedMath.h"
+#import "DecimalNumber.h"
 
 static unsigned long long factorialFunction(long long toFactorial) {
     if (toFactorial<=1) {

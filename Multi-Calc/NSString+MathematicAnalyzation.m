@@ -9,7 +9,7 @@
 #import "NSString+MathematicAnalyzation.h"
 #import "Variables.h"
 #import "Expression.h"
-#import "NSDecimalNumber+AdvancedMath.h"
+#import "DecimalNumber.h"
 
 @implementation NSString (MathematicAnalyzation)
 
@@ -159,8 +159,8 @@
 }
 
 
-- (NSDecimalNumber *)decimalNumberValue {
-    return [NSDecimalNumber decimalNumberWithString:self];
+- (DecimalNumber *)decimalNumberValue {
+    return [DecimalNumber decimalNumberWithString:self];
 }
 
 - (NumberValue *)analyzeExpression {
@@ -192,7 +192,7 @@
     }
     BOOL justNumber = [[[[[[[[[[[[toCutDown deleteSubstring:@"0"] deleteSubstring:@"1"] deleteSubstring:@"2"] deleteSubstring:@"3"] deleteSubstring:@"4"] deleteSubstring:@"5"] deleteSubstring:@"6"] deleteSubstring:@"7"] deleteSubstring:@"8"] deleteSubstring:@"9"] deleteSubstring:@"."] equals:@""];
     if (justNumber) {
-        NSDecimalNumber *number = [self decimalNumberValue];
+        DecimalNumber *number = [self decimalNumberValue];
         NumberValue *value = [NumberValue value:0];
         value.real=number;
         return value;
@@ -287,7 +287,7 @@
         
         id <MathExpressionProtocol> derivative;
         if (![answer.error isEqualToString:ERROR_INCONSTANT]) {
-            derivative=[NSDecimalNumber zero];
+            derivative=[DecimalNumber zero];
         } else {
             derivative = [expression derivativeWithRespectTo:independentVariable];
         }

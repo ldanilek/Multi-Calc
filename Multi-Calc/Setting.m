@@ -21,7 +21,7 @@
     Setting *setting = [[Setting alloc] init];
     setting.name=[array objectAtIndex:0];
     setting.type=SettingTypeBoolean;
-    if ([[array objectAtIndex:1] intValue]) setting.type=SettingTypeNumber;
+    if ([(NSNumber *)[array objectAtIndex:1] intValue]) setting.type=SettingTypeNumber;
     setting.value=[[array objectAtIndex:2] doubleValue];
     return setting;
 }

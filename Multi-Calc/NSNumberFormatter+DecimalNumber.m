@@ -9,18 +9,18 @@
 #import "NSNumberFormatter+DecimalNumber.h"
 #import "NSString+ConvenienceString.h"
 #import "Setting.h"
-#import "NSDecimalNumber+AdvancedMath.h"
+#import "DecimalNumber.h"
 
 @implementation NSNumberFormatter (DecimalNumber)
 
-+ (NSString *)stringFromDecimal:(NSDecimalNumber *)number {
-    if ([number isInfinity]) {
++ (NSString *)stringFromDecimal:(DecimalNumber *)number {
+    if ([number isInfinite]) {
         return @"∞";
     }
-    if ([number isEqualTo:[NSDecimalNumber e]]) {
+    if ([number numericallyEqualTo:[DecimalNumber e]]) {
         return @"e";
     }
-    NSString *descriptionUnrounded = [number descriptionWithLocale:[NSLocale systemLocale]];
+    NSString *descriptionUnrounded = [number stringValue];
     NSString *descriptionRounded = [descriptionUnrounded roundDecimalPlaces:(int)[self decimalNumberFormatter].maximumFractionDigits];
     if (number.imaginary) {
         if (![descriptionRounded isEqualToString:@"0"]) {
@@ -36,8 +36,8 @@
     return descriptionRounded;
 }
 
-+ (NSString *)fullStringFromDecimal:(NSDecimalNumber *)number {
-    NSString *descriptionUnrounded = [number descriptionWithLocale:[NSLocale systemLocale]];
++ (NSString *)fullStringFromDecimal:(DecimalNumber *)number {
+    NSString *descriptionUnrounded = [number stringValue];
     if (number.imaginary) {
         descriptionUnrounded=[descriptionUnrounded stringByAppendingString:@"i"];
     }
@@ -53,7 +53,7 @@
 
 - (NSString *)filteredStringFromNumber:(NSNumber *)number {
     NSString *oldString = [self filteredStringFromNumber:number];
-    if ([number doubleValue]==[[NSDecimalNumber infinity] doubleValue]) {
+    if ([number doubleValue]==[[DecimalNumber infinity] doubleValue]) {
         return @"∞";
     }
     return oldString;

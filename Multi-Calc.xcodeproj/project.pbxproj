@@ -29,8 +29,6 @@
 		9B26624215A1DE730000750F /* Multi_Calc_MacTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B26624115A1DE730000750F /* Multi_Calc_MacTests.m */; };
 		9B26624A15A1DF6C0000750F /* Expression.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B639C72155C8C4B0001F45C /* Expression.m */; };
 		9B26624B15A1DF730000750F /* NSSet+Expression.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B639C7B155DA3880001F45C /* NSSet+Expression.m */; };
-		9B26624C15A1DF8E0000750F /* NSDecimalNumber+AdvancedMath.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B9B2CF6156C2765005265BC /* NSDecimalNumber+AdvancedMath.m */; };
-		9B26624D15A1DF920000750F /* NSNumber+ExpressionNumber.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B639C78155C96C50001F45C /* NSNumber+ExpressionNumber.m */; };
 		9B26624E15A1DF960000750F /* NSNumberFormatter+DecimalNumber.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B9B2CFA156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m */; };
 		9B26624F15A1DF9C0000750F /* NSString+ConvenienceString.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BE2314D14F97B98007B0465 /* NSString+ConvenienceString.m */; };
 		9B26625015A1DFA00000750F /* NSObject+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BB0F9AC158164B20051374F /* NSObject+Convenience.m */; };
@@ -91,7 +89,6 @@
 		9B5C2F76160E7A980029889B /* DecimalNumber.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5C2F74160E7A980029889B /* DecimalNumber.m */; };
 		9B5C2F77160E7A980029889B /* DecimalNumber.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5C2F74160E7A980029889B /* DecimalNumber.m */; };
 		9B639C73155C8C4B0001F45C /* Expression.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B639C72155C8C4B0001F45C /* Expression.m */; };
-		9B639C79155C96C50001F45C /* NSNumber+ExpressionNumber.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B639C78155C96C50001F45C /* NSNumber+ExpressionNumber.m */; };
 		9B639C7C155DA3880001F45C /* NSSet+Expression.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B639C7B155DA3880001F45C /* NSSet+Expression.m */; };
 		9B6A6B3915A7B77700FA44BB /* UITabBarController+Rotation.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B6A6B3715A7B77700FA44BB /* UITabBarController+Rotation.h */; };
 		9B6A6B3A15A7B77700FA44BB /* UITabBarController+Rotation.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B6A6B3815A7B77700FA44BB /* UITabBarController+Rotation.m */; };
@@ -210,7 +207,6 @@
 		9B99DD4F1598071500AF3DBF /* CalculatorButton.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B99DD4D1598071500AF3DBF /* CalculatorButton.m */; };
 		9B99DD531598087F00AF3DBF /* UIView+Drawing.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B99DD511598087F00AF3DBF /* UIView+Drawing.h */; };
 		9B99DD541598087F00AF3DBF /* UIView+Drawing.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B99DD521598087F00AF3DBF /* UIView+Drawing.m */; };
-		9B9B2CF7156C2765005265BC /* NSDecimalNumber+AdvancedMath.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B9B2CF6156C2765005265BC /* NSDecimalNumber+AdvancedMath.m */; };
 		9B9B2CFB156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B9B2CFA156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m */; };
 		9B9B314A15E9B7C800890DFC /* MatrixBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B9B314815E9B7C800890DFC /* MatrixBrain.h */; };
 		9B9B314B15E9B7C800890DFC /* MatrixBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B9B314915E9B7C800890DFC /* MatrixBrain.m */; };
@@ -364,8 +360,6 @@
 		9B5C2F74160E7A980029889B /* DecimalNumber.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DecimalNumber.m; sourceTree = "<group>"; };
 		9B639C71155C8C4B0001F45C /* Expression.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Expression.h; sourceTree = "<group>"; };
 		9B639C72155C8C4B0001F45C /* Expression.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Expression.m; sourceTree = "<group>"; };
-		9B639C77155C96C50001F45C /* NSNumber+ExpressionNumber.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSNumber+ExpressionNumber.h"; sourceTree = "<group>"; };
-		9B639C78155C96C50001F45C /* NSNumber+ExpressionNumber.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSNumber+ExpressionNumber.m"; sourceTree = "<group>"; };
 		9B639C7A155DA3870001F45C /* NSSet+Expression.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSSet+Expression.h"; sourceTree = "<group>"; };
 		9B639C7B155DA3880001F45C /* NSSet+Expression.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSSet+Expression.m"; sourceTree = "<group>"; };
 		9B6A6B3715A7B77700FA44BB /* UITabBarController+Rotation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UITabBarController+Rotation.h"; sourceTree = "<group>"; };
@@ -535,8 +529,6 @@
 		9B99DD4D1598071500AF3DBF /* CalculatorButton.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CalculatorButton.m; sourceTree = "<group>"; };
 		9B99DD511598087F00AF3DBF /* UIView+Drawing.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIView+Drawing.h"; sourceTree = "<group>"; };
 		9B99DD521598087F00AF3DBF /* UIView+Drawing.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIView+Drawing.m"; sourceTree = "<group>"; };
-		9B9B2CF5156C2765005265BC /* NSDecimalNumber+AdvancedMath.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSDecimalNumber+AdvancedMath.h"; sourceTree = "<group>"; };
-		9B9B2CF6156C2765005265BC /* NSDecimalNumber+AdvancedMath.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSDecimalNumber+AdvancedMath.m"; sourceTree = "<group>"; };
 		9B9B2CF9156C46A4005265BC /* NSNumberFormatter+DecimalNumber.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSNumberFormatter+DecimalNumber.h"; sourceTree = "<group>"; };
 		9B9B2CFA156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSNumberFormatter+DecimalNumber.m"; sourceTree = "<group>"; };
 		9B9B314815E9B7C800890DFC /* MatrixBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MatrixBrain.h; sourceTree = "<group>"; };
@@ -1190,10 +1182,6 @@
 				9B639C72155C8C4B0001F45C /* Expression.m */,
 				9B89CDDC1561ECA900447497 /* NumberValue.h */,
 				9B89CDDD1561ECA900447497 /* NumberValue.m */,
-				9B639C77155C96C50001F45C /* NSNumber+ExpressionNumber.h */,
-				9B639C78155C96C50001F45C /* NSNumber+ExpressionNumber.m */,
-				9B9B2CF5156C2765005265BC /* NSDecimalNumber+AdvancedMath.h */,
-				9B9B2CF6156C2765005265BC /* NSDecimalNumber+AdvancedMath.m */,
 				9B9B2CF9156C46A4005265BC /* NSNumberFormatter+DecimalNumber.h */,
 				9B9B2CFA156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m */,
 				9BE2314F14F9D658007B0465 /* NSString+MathematicAnalyzation.h */,
@@ -1539,8 +1527,6 @@
 				9B26622C15A1DE720000750F /* AppDelegate.m in Sources */,
 				9B26624A15A1DF6C0000750F /* Expression.m in Sources */,
 				9B26624B15A1DF730000750F /* NSSet+Expression.m in Sources */,
-				9B26624C15A1DF8E0000750F /* NSDecimalNumber+AdvancedMath.m in Sources */,
-				9B26624D15A1DF920000750F /* NSNumber+ExpressionNumber.m in Sources */,
 				9B26624E15A1DF960000750F /* NSNumberFormatter+DecimalNumber.m in Sources */,
 				9B26624F15A1DF9C0000750F /* NSString+ConvenienceString.m in Sources */,
 				9B26625015A1DFA00000750F /* NSObject+Convenience.m in Sources */,
@@ -1670,10 +1656,8 @@
 				9BE891EE1559FEAA00A9C8DC /* UIViewController+Convenience.m in Sources */,
 				9B52FC6D155B0CF2005A378C /* AppHelpViewController.m in Sources */,
 				9B639C73155C8C4B0001F45C /* Expression.m in Sources */,
-				9B639C79155C96C50001F45C /* NSNumber+ExpressionNumber.m in Sources */,
 				9B639C7C155DA3880001F45C /* NSSet+Expression.m in Sources */,
 				9B89CDDE1561ECA900447497 /* NumberValue.m in Sources */,
-				9B9B2CF7156C2765005265BC /* NSDecimalNumber+AdvancedMath.m in Sources */,
 				9B9B2CFB156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m in Sources */,
 				9BB0F9AE158164B20051374F /* NSObject+Convenience.m in Sources */,
 				9B29E6BB158ACE2100170649 /* FunctionRootsBrain.m in Sources */,

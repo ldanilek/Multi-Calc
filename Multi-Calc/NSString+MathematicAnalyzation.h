@@ -19,8 +19,6 @@
 #define STORE @"→"
 #define DEGREE @"°"
 
-#import "NSNumber+ExpressionNumber.h"
-
 #import "NumberValue.h"
 
 #define ANALYZEEXPRESSION @"Analyze expression key"
