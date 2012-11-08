@@ -267,7 +267,7 @@
         
         UITextField *field = [[UITextField alloc] initWithFrame:CGRectMake(2, 7, self.tablesScrollView.frame.origin.x-6, height)];
         field.text=[NSString string];
-        field.returnKeyType=UIReturnKeyGo;
+        field.returnKeyType=UIReturnKeyDone;
         field.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
         field.borderStyle=UITextBorderStyleRoundedRect;
         field.clearsOnBeginEditing=NO;
@@ -353,10 +353,15 @@
     [self customInput:change.object];
 }
 
+- (void)reloadFunctions {
+    self.equations=[self.brain tableEquations];
+    [[self.tableViews subarrayWithRange:NSMakeRange(1, self.tableViews.count-1)] makeObjectsPerformSelector:@selector(reloadData)];
+}
+
 - (void)customInput:(UITextField *)textField {
     self.typing=YES;
     self.customIndependent = [textField.text analyzeExpression].value;
-    [self reloadEquations];
+    [self reloadFunctions];//not x values
 }
 
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {

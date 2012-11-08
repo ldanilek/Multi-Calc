@@ -32,16 +32,17 @@
     }
 }
 
-- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
+- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {//trig
     if (buttonIndex!=[actionSheet cancelButtonIndex]) {
         NSString *title = [actionSheet buttonTitleAtIndex:buttonIndex];
+        NSString *input = [self inputForTrigButtonTitle:title];
         UIButton *button = [[UIButton alloc] init];
-        [button setTitle:title forState:UIControlStateNormal];
+        [button setTitle:input forState:UIControlStateNormal];
         [self.calculatorViewController performSelector:@selector(operationPressed:) withObject:button];
     }
 }
 
-@synthesize calculatorViewController;
+@synthesize calculatorViewController=_calculatorViewController;
 
 + (NSArray *)operationsWithParenthesisValue {
     return [NSArray arrayWithObjects:@"sqrt", @"log", @"ln", @"cos", @"acos", @"tan", @"atan", @"sin", @"asin", @"abs", @"int", @"√", @"csc", @"acsc", @"cot", @"acot", @"sec", @"asec", @"cis", nil];
@@ -80,6 +81,18 @@
     return [NSArray arrayWithObjects:@"ABC", @"X", @"Y", @"Z", @"Vars", @"Ans", @"P", @"C", @"a", @"b", @"c", @"d", @"e", @"x", @"y", @"z", nil];
 }
 
+- (NSDictionary *)inputsForTrigButtons {
+    return @{@"tangent" : @"tan", @"inverse tangent" : @"atan", @"cotangent" : @"cot", @"inverse cotangent" : @"acot", @"cosine" : @"cos", @"inverse cosine" : @"acos", @"secant" : @"sec", @"inverse secant" : @"asec", @"sine" : @"sin", @"inverse sine" : @"asin", @"cosecant" : @"csc", @"inverse cosecant" : @"acsc"};
+}
+
+- (NSString *)inputForTrigButtonTitle:(NSString *)buttonTitle {
+    return [self inputsForTrigButtons][buttonTitle];//dict[key]=value
+}
+
+- (NSString *)trigButtonForFunction:(NSString *)function {
+    return [[[self inputsForTrigButtons] allKeysForObject:function] lastObject];
+}
+
 - (void)trigPressed:(UIButton *)sender {
     NSString *function = sender.currentTitle;
     if (!function) {
@@ -92,9 +105,12 @@
     } else if ([function isEqualToString:@"tan"]) {
         recipocal=@"cot";
     }
+    NSString *(^button)(NSString *) = ^(NSString *function) {
+        return [self trigButtonForFunction:function];
+    };
     //add tanh when I figure out what it means
     NSString *reciprocalInverse = [@"a" stringByAppendingString:recipocal];
-    UIActionSheet *choices = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:function otherButtonTitles:inverseFunction, recipocal, reciprocalInverse, nil];
+    UIActionSheet *choices = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:button(function) otherButtonTitles:button(inverseFunction), button(recipocal), button(reciprocalInverse), nil];
     if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
         [choices showFromRect:sender.frame inView:self animated:YES];
     } else {
@@ -107,7 +123,7 @@
     UIColor *color = [UIColor colorWithRed:.8 green:.4 blue:0 alpha:1];
     
     NSShadow *shadow = [[NSShadow alloc] init];
-    shadow.shadowBlurRadius=2;
+    shadow.shadowBlurRadius=3;
     shadow.shadowColor=color;
     shadow.shadowOffset=CGSizeZero;
     

@@ -62,7 +62,7 @@
         self.programBrain = [[LengthConvert alloc] init];
     } else if ([programName isEqualToString:@"Duration"]) {
         self.programBrain = [[TimeConvert alloc] init];
-    } else if ([programName isEqualToString:@"Gravity"]) {
+    } else if ([programName isEqualToString:@"Free Fall"]) {
         self.programBrain = [[GravityBrain alloc] init];
     } else if ([programName isEqualToString:@"Work / Rate"]) {
         self.programBrain = [[RateBrain alloc] init];

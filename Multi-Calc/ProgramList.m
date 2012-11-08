@@ -21,7 +21,7 @@
             if (self.conversions) {
                 self.programList = [[NSArray alloc] initWithObjects:@"Temperature", @"Weight", @"Speed", @"Length", @"Volume", @"Pressure", @"Duration", @"Base", nil];
             } else {//practical
-                self.programList = [[NSArray alloc] initWithObjects:  @"Distance", @"Gravity",  @"Random Number", @"Work / Rate", @"Combinatorics", @"Investment", nil];
+                self.programList = [[NSArray alloc] initWithObjects:  @"Distance", @"Free Fall",  @"Random Number", @"Work / Rate", @"Combinatorics", @"Investment", nil];
             }
         } else {//theoretical
             NSArray *preAlg = [NSArray arrayWithObjects:@"Common Factors", @"Logarithmic Base Change", nil];

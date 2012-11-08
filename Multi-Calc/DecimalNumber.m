@@ -1575,7 +1575,17 @@ typedef unsigned char Digit;
 }
 
 - (NSString *)stringValue {
-    return [self.data description];
+    NSString *display = [self.data description];
+    if (self.imaginary) {
+        display = [display stringByAppendingString:@"i"];
+    }
+    if (self.infinite) {
+        return @"∞";
+    }
+    if ([self isNotANumber]) {
+        return @"NaN";
+    }
+    return display;
 }
 
 + (DecimalNumber *)nsDecimalNumber:(NSDecimalNumber *)decimalNumber {
