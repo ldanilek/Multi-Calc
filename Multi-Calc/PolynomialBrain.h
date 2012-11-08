@@ -8,6 +8,7 @@
 
 #import "ProgramBrain.h"
 @class Expression;
+@protocol MathExpressionProtocol;
 
 @interface PolynomialBrain : ProgramBrain
 

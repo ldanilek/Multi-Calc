@@ -27,7 +27,7 @@
 
 - (void)compute
 {
-    self.decimal = [[self.inputs objectAtIndex:0] analyzeExpression].value;
+    self.decimal = [self.inputs[0] analyzeExpression].value;
     self.binary = [self.inputs objectAtIndex:1];
     self.hexadecimal = [self.inputs objectAtIndex:2];
     self.value = [self.inputs objectAtIndex:3];

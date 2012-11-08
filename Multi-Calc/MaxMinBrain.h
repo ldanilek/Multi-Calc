@@ -7,6 +7,7 @@
 //
 
 #import "ProgramBrain.h"
+#import "DecimalNumber+Expression.h"
 
 @interface MaxMinBrain : ProgramBrain
 

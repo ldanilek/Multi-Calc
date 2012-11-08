@@ -98,7 +98,7 @@
 
 - (void)testCalculate
 {
-    NumberValue *oneThird = [NumberValue value:1/3.0];
+    NumberValue *oneThird = [[NumberValue integer:1] divideBy:[NumberValue integer:3]];
     NumberValue *eight = [NumberValue value:8];
     STAssertNoThrow([eight toPower:oneThird], @"Good Exponent");
 }
@@ -262,7 +262,7 @@
     Expression *threePoint5Times5Over5 = [Expression expressionForString:@"(3.5*5)/5"];
     simplified = [threePoint5Times5Over5 simplified];
     DecimalNumber *shouldBe = [DecimalNumber decimalNumberWithString:@"3.5"];
-    STAssertTrue([shouldBe isEqualTo:simplified], @"What");
+    STAssertTrue([shouldBe isEqualTo:(DecimalNumber *)simplified], @"What");
     
     Expression *threeSqrt3Over3 = [Expression expressionForString:@"3sqrt(3)/3"];
     simplified = [threeSqrt3Over3 simplified];
@@ -282,7 +282,7 @@
     testAdditionExpression.operation=OperationAdd;
     testAdditionExpression.operand=[DecimalNumber number:15];
     testAdditionExpression.additionalOperands=[NSArray arrayWithObjects:[NSNumber numberWithDouble:25], nil];
-    NSNumber *factor = [NSNumber numberWithDouble:5];
+    DecimalNumber *factor = [DecimalNumber number:5];
     Expression *factorFromAddition = [testAdditionExpression factorOut:factor];
     Expression *whatFactoredShouldBe=[[Expression alloc] init];
     whatFactoredShouldBe.operation=OperationAdd;
@@ -292,7 +292,7 @@
     STAssertTrue([testAdditionExpression.factors containsExpression:factor], @"Test Addition factoring");
     testAdditionExpression.operation=OperationMultiply;
     STAssertTrue([testAdditionExpression.factors containsExpression:[DecimalNumber number:25]],@"Test Multiplication factoring");
-    Expression *factoredOut5 = [testAdditionExpression factorOut:[NSNumber numberWithDouble:5]];
+    Expression *factoredOut5 = [testAdditionExpression factorOut:[DecimalNumber number:5]];
     NSLog(@"Factored a five to get %@", factoredOut5.display);
     whatFactoredShouldBe=[[Expression alloc] init];
     whatFactoredShouldBe.operand=[DecimalNumber number:3];
@@ -452,7 +452,28 @@
     STAssertEquals(1.0, atZero, @"Zero Exponent");
 }
 
+- (NSUInteger)lengthInDigits {
+    return 0;
+}
+
+- (unsigned char)simpleDivide:(id)object {
+    return 0;
+}
+
 - (void)testBasicFunctionAnalyzer {
+    STAssertEquals([[[DecimalNumber decimalNumberWithString:@"72"] decimalNumberByAdding:[DecimalNumber decimalNumberWithString:@"36"]] intValue], (long long)108, @"Add");
+    //STAssertEquals([(id)[DecimalNumber decimalNumberWithString:@"240"] simpleDivide:[DecimalNumber decimalNumberWithString:@"36"]], (unsigned char)6, @"Simple Divide");
+    STAssertEqualObjects([[[DecimalNumber decimalNumberWithString:@"6"] decimalNumberByDividingBy:[DecimalNumber decimalNumberWithString:@"36"]] stringValue], @".16666666666666666666666", @"Divide");
+    STAssertEqualsWithAccuracy([@"1/6" analyzeExpression].value, .1666666, .001, @"Divide");
+    
+    STAssertEqualObjects([[[DecimalNumber decimalNumberWithString:@"74"] decimalNumberByDividingBy:[DecimalNumber decimalNumberWithString:@"11.368333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333325"]] stringValue], @"6.50930", @"Divide");
+    
+    STAssertEqualObjects([[[DecimalNumber decimalNumberWithString:@"74"] squareRoot] display], @"8.602", @"Square root");
+    
+    STAssertEqualObjects([[[Expression expressionForString:@"3²"] simplified] description], @"9", @"nine");
+    
+    STAssertEqualObjects([[[Expression expressionForString:@"3²-4*1*-39"] simplified] description], @"300", @"Simplify");
+    
     Function function9 = [@"9" analyzeFunctionForVariable:@"x"];
     double test3 = function9(3);
     double testNegative2 = function9(-2);
@@ -557,6 +578,10 @@
 }
 
 - (void)testExpressionAnalyzer {
+    
+    Expression *twentyFourOverSix = [Expression expressionForString:@"24/6"];
+    STAssertEquals(twentyFourOverSix.numberValue.value, 4.0, @"Divide");
+    
     NumberValue *answer=[@"5log(100)^sqrt(5^2-4^2)" analyzeExpression];
     NSString *stringForAnswer=[answer display];
     STAssertEqualObjects(stringForAnswer, @"40", @"Expression should be displayed correctly");
@@ -732,7 +757,20 @@
     testStorageAndRetrievalOfString(@"000.3535");
 }
 
+- (void)testNumberComparisons {
+    STAssertTrue([[DecimalNumber decimalNumberWithString:@"8.2345"] isGreaterThan:[DecimalNumber decimalNumberWithString:@"8.234"]], @"Greater than");
+    
+    STAssertTrue([[DecimalNumber two] isLessThan:[DecimalNumber e]], @"Simple comparison");
+}
+
 - (void)testDecimalNumberSimpleOperations {
+    [self testNumberComparisons];
+    STAssertTrue([(id)[[DecimalNumber imaginaryZero] decimalNumberByAdding:[DecimalNumber imaginaryZero]] lengthInDigits], @"Add Imaginary Zeros");
+    
+    STAssertTrue([(id)[[DecimalNumber imaginaryZero] decimalNumberByMultiplyingBy:[DecimalNumber imaginaryZero]] lengthInDigits], @"Multiply Imaginary Zeros");
+    
+    STAssertEquals([(id)[DecimalNumber decimalNumberWithString:@"10"] simpleDivide:[DecimalNumber decimalNumberWithString:@"2"]], (unsigned char)5, @"Simple Divide");
+    
     void(^test)(NSString *, NSString *, NSString *, NSString *, SEL) = ^(NSString *first, NSString *second, NSString *answer, NSString *operation, SEL selector) {
         DecimalNumber *number = [[DecimalNumber alloc] initWithString:first];
         DecimalNumber *other = [[DecimalNumber alloc] initWithString:second];
@@ -775,8 +813,18 @@
     testDivide(@"1.45", @"5", @".29");
     testDivide(@"-825.83424i", @"-35.112", @"23.52i");
     testDivide(@"-.0000138", @".0345", @"-.0004");
-    testDivide(@"1", @"3", @".33333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333");
+    testDivide(@"1", @"3", @".333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333");
     testDivide(@"1", @"0", @"∞");
+    
+    STAssertEqualObjects([[[[DecimalNumber alloc] initWithInt:5] factorial] stringValue], @"120", @"test factorial");
+    
+    DecimalNumber *threeHundredFactorial = [[[DecimalNumber alloc] initWithInt:300] factorial];
+    DecimalNumber *twoNinetyNineFactorial = [[[DecimalNumber alloc] initWithInt:299] factorial];
+    DecimalNumber *realThreeHundred = [[DecimalNumber alloc] initWithInt:300];
+    DecimalNumber *calculatedThreeHundredFactorial = [twoNinetyNineFactorial decimalNumberByMultiplyingBy:realThreeHundred];
+    STAssertEqualObjects([calculatedThreeHundredFactorial stringValue], [threeHundredFactorial stringValue], @"Multiply big numbers");
+    DecimalNumber *threeHundred = [threeHundredFactorial decimalNumberByDividingByDecimalNumber:twoNinetyNineFactorial];
+    STAssertEquals((long long)300, [threeHundred intValue], @"Divide Factorial");
 }
 
 @end

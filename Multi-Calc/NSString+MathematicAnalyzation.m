@@ -53,7 +53,7 @@
 
 - (NSString *)preRenderForCalculation {
     if ([self containsSwear]) {
-        return @"Shut up";
+        return @"Stop it";
     } else if ([self containsDrug]) {
         return @"Forget it";
     } else if ([self isBad]) {

@@ -107,8 +107,7 @@
     UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
     NSString *value = cell.detailTextLabel.text;
     [Variables setVariable:@"X" toValue:[value analyzeExpression]];
-    UIPasteboard *pasteboard = [UIPasteboard pasteboardWithName:PASTEBOARD_NAME create:YES];
-    pasteboard.string=cell.textLabel.text;
+    copyString(cell.textLabel.text);
 }
 
 @end

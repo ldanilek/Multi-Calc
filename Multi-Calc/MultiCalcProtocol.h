@@ -11,7 +11,15 @@
 
 #pragma mark Utility methods
 
-#define PASTEBOARD_NAME @"Multi-Calc Pasteboard"
+static void copyString(NSString *stringToCopy) {
+    UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
+    pasteboard.string=stringToCopy;
+}
+
+static NSString *pasteString(void) {
+    UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
+    return pasteboard.string;
+}
 
 #import <AudioToolbox/AudioToolbox.h>
 

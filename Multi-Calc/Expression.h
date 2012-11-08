@@ -52,7 +52,7 @@ typedef enum {
     
 } Operation;
 
-#import "DecimalNumber.h"
+#import "DecimalNumber+Expression.h"
 
 @interface Expression : NSObject <MathExpressionProtocol>
 

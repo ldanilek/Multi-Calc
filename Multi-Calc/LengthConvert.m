@@ -8,6 +8,74 @@
 
 #import "LengthConvert.h"
 
+@implementation NSString (FeetInches)
+
+- (NumberValue *)analyzeFeetInches {
+    NumberValue *interpretation;
+    NSString *inchesIdentifier;
+    if ([self containsString:@"\""]) {
+        inchesIdentifier=@"\"";
+    }
+    if ([self containsString:@"''"]) {
+        inchesIdentifier=@"''";
+    }
+    
+    NSString *feetIdentifier;
+    if ([self containsString:@"'"]) {
+        feetIdentifier=@"'";
+    }
+    if ([self containsString:@"feet"]) {
+        feetIdentifier=@"feet";
+    }
+    if ([self containsString:@"foot"]) {
+        feetIdentifier=@"foot";
+    }
+    
+    if (inchesIdentifier) {//has quote, means inches
+        NumberValue *feet;
+        NumberValue *inches;
+        
+        if (feetIdentifier) {
+            NSString *feetString = [self substringToIndex:[self rangeOfString:feetIdentifier].location];
+            NSString *inchesString = [[[[self deleteSubstring:@" "] deleteFirst:feetString] deleteSubstring:inchesIdentifier] deleteSubstring:feetIdentifier];
+            feet=[feetString analyzeExpression];
+            inches = [inchesString analyzeExpression];
+        } else {
+            //just inches
+            inches = [[self deleteSubstring:inchesIdentifier] analyzeExpression];
+        }
+        
+        NumberValue *twelve = [NumberValue integer:12];
+        interpretation = feet;//if just inches, still nil
+        NumberValue *inchesInTermsOfFeet = [inches divideBy:twelve];
+        if (!interpretation) {//just inches
+            interpretation = inchesInTermsOfFeet;
+        } else {
+            //add inches
+            interpretation = [inchesInTermsOfFeet add:feet];
+        }
+        
+    } else {
+        //just feet
+        interpretation = [[self deleteSubstring:feetIdentifier] analyzeExpression];
+    }
+    return interpretation;
+}
+
++ (NSString *)displayFeet:(double)feetAndInches {
+    int feet = floor(feetAndInches);
+    if (!feet) {
+        return [self displayOfDouble:feetAndInches];
+    }
+    double inchesInTermsOfFeet = feetAndInches-feet;//in feet
+    double inches = ( inchesInTermsOfFeet * 12 );
+    NSString *inchesDisplay = [[NSString stringForDouble:inches] roundDecimalPlaces:2];
+    NSString *display = [NSString stringWithFormat:@"%d' %@\"", feet, inchesDisplay];
+    return display;
+}
+
+@end
+
 @implementation LengthConvert
 
 @synthesize formula, name;
@@ -36,9 +104,9 @@
 
 - (void)compute
 {
-    self.centimeter = [[self.inputs objectAtIndex:0] analyzeExpression].value;
+    self.centimeter = [self.inputs[0] analyzeExpression].value;
     self.inch = [[self.inputs objectAtIndex:1] analyzeExpression].value;
-    self.foot = [[self.inputs objectAtIndex:2] analyzeExpression].value;
+    self.foot = [self.inputs[2] analyzeFeetInches].value;
     self.yard = [[self.inputs objectAtIndex:3] analyzeExpression].value;
     self.meter =[[self.inputs objectAtIndex:4] analyzeExpression].value;
     self.kilometer = [[self.inputs objectAtIndex:5] analyzeExpression].value;
@@ -87,7 +155,7 @@
         }
     }
     
-    self.inputs=[NSArray arrayWithObjects:[NSString displayOfDouble:self.centimeter], [NSString displayOfDouble:self.inch], [NSString displayOfDouble:self.foot], [NSString displayOfDouble:self.yard], [NSString displayOfDouble:self.meter], [NSString displayOfDouble:self.kilometer], [NSString displayOfDouble:self.nauticalMile], [NSString displayOfDouble:self.mile], nil];
+    self.inputs=[NSArray arrayWithObjects:[NSString displayOfDouble:self.centimeter], [NSString displayOfDouble:self.inch], [NSString displayFeet:self.foot], [NSString displayOfDouble:self.yard], [NSString displayOfDouble:self.meter], [NSString displayOfDouble:self.kilometer], [NSString displayOfDouble:self.nauticalMile], [NSString displayOfDouble:self.mile], nil];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;
@@ -109,3 +177,5 @@
 }
 
 @end
+
+

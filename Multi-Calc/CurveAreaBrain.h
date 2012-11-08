@@ -7,6 +7,7 @@
 //
 
 #import "ProgramBrain.h"
+@protocol MathExpressionProtocol;
 
 @interface CurveAreaBrain : ProgramBrain
 

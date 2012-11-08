@@ -18,8 +18,7 @@
 @implementation ScientificCalcController
 
 - (IBAction)longTapOnExpression:(UIGestureRecognizer *)sender {
-    UIPasteboard *pasteboard = [UIPasteboard pasteboardWithName:PASTEBOARD_NAME create:NO];
-    [self addToDisplayCharacter:[NSString stringWithFormat:@"(%@)", pasteboard.string]];
+    [self addToDisplayCharacter:[NSString stringWithFormat:@"(%@)", pasteString()]];
 }
 
 - (void)variablePicker:(VariablePickerTableViewController *)variablePicker pickedVariableOrConstant:(NSString *)variableOrConstant withValue:(NSString *)variableValue {

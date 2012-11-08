@@ -7,6 +7,7 @@
 //
 
 #import "InvestmentBrain.h"
+#import "DecimalNumber+Expression.h"
 
 @implementation InvestmentBrain
 

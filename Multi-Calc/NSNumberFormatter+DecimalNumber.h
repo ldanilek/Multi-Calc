@@ -7,7 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "DecimalNumber.h"
+@class DecimalNumber;
 
 @interface NSNumberFormatter (DecimalNumber)
 

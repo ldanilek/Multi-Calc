@@ -284,6 +284,8 @@
 		9BEF974914EB1CD300360B71 /* PlaneBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BEF974814EB1CD300360B71 /* PlaneBrain.m */; };
 		9BF7680A14F69D1100BBE242 /* SecondGrapherIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BF7680914F69D1000BBE242 /* SecondGrapherIcon.png */; };
 		9BFAA6C41530ECAB00DB57F6 /* Variables.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BFAA6C31530ECAB00DB57F6 /* Variables.m */; };
+		9BFD91851638755F00157F51 /* DecimalNumber+Expression.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BFD91831638755F00157F51 /* DecimalNumber+Expression.h */; };
+		9BFD91861638755F00157F51 /* DecimalNumber+Expression.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BFD91841638755F00157F51 /* DecimalNumber+Expression.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -391,7 +393,7 @@
 		9B70358C14CFDEAB000D5F41 /* default Icon1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "default Icon1.png"; sourceTree = "<group>"; };
 		9B70359014CFDEAC000D5F41 /* photo-13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "photo-13.png"; sourceTree = "<group>"; };
 		9B7035A114CFE05A000D5F41 /* BaseConvert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseConvert.h; sourceTree = "<group>"; };
-		9B7035A214CFE05A000D5F41 /* BaseConvert.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseConvert.m; sourceTree = "<group>"; };
+		9B7035A214CFE05A000D5F41 /* BaseConvert.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; lineEnding = 0; path = BaseConvert.m; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.objc; };
 		9B7035A314CFE05A000D5F41 /* BasicCalcBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BasicCalcBrain.h; sourceTree = "<group>"; };
 		9B7035A414CFE05A000D5F41 /* BasicCalcBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BasicCalcBrain.m; sourceTree = "<group>"; };
 		9B7035A514CFE05A000D5F41 /* BasicViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BasicViewController.h; sourceTree = "<group>"; };
@@ -625,6 +627,8 @@
 		9BF7680914F69D1000BBE242 /* SecondGrapherIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SecondGrapherIcon.png; sourceTree = "<group>"; };
 		9BFAA6C21530ECAB00DB57F6 /* Variables.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Variables.h; sourceTree = "<group>"; };
 		9BFAA6C31530ECAB00DB57F6 /* Variables.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Variables.m; sourceTree = "<group>"; };
+		9BFD91831638755F00157F51 /* DecimalNumber+Expression.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "DecimalNumber+Expression.h"; sourceTree = "<group>"; };
+		9BFD91841638755F00157F51 /* DecimalNumber+Expression.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "DecimalNumber+Expression.m"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -851,18 +855,7 @@
 				9B238C651554979E00AFDB8D /* ProgramBasicFormula.css */,
 				9B70360614CFE0E3000D5F41 /* ProgramViewController.h */,
 				9B70360714CFE0E3000D5F41 /* ProgramViewController.m */,
-				9B86C77515E5C0F700FB8B7B /* MatricesTableViewController.h */,
-				9B86C77615E5C0F700FB8B7B /* MatricesTableViewController.m */,
-				9B86C78015E5E50D00FB8B7B /* MatrixViewController.h */,
-				9B86C78115E5E50D00FB8B7B /* MatrixViewController.m */,
-				9B39231515F1878000F90969 /* ListTableViewController.h */,
-				9B39231615F1878000F90969 /* ListTableViewController.m */,
-				9B39231A15F1879100F90969 /* ListViewController.h */,
-				9B39231B15F1879100F90969 /* ListViewController.m */,
-				9BDCB6E3162A0BD90071F52B /* VectorTableViewController.h */,
-				9BDCB6E4162A0BD90071F52B /* VectorTableViewController.m */,
-				9BDCB6EC162A1DDA0071F52B /* VectorViewController.h */,
-				9BDCB6ED162A1DDA0071F52B /* VectorViewController.m */,
+				9BC89AA21649DC770095DBF3 /* Extra Programs */,
 				9B2AA7CF14D0A9FE00AC5675 /* Convert */,
 				9B2AA7D414D0ABC600AC5675 /* Brains */,
 			);
@@ -1190,6 +1183,8 @@
 				9B5388AB1512A3D00063F2F6 /* NSString+FuntionAnalyzation.m */,
 				9B5C2F73160E7A980029889B /* DecimalNumber.h */,
 				9B5C2F74160E7A980029889B /* DecimalNumber.m */,
+				9BFD91831638755F00157F51 /* DecimalNumber+Expression.h */,
+				9BFD91841638755F00157F51 /* DecimalNumber+Expression.m */,
 			);
 			name = Computation;
 			sourceTree = "<group>";
@@ -1217,6 +1212,25 @@
 				9BA66E7E14DF402A00FF8122 /* FormulasReference.html */,
 			);
 			name = Reference;
+			sourceTree = "<group>";
+		};
+		9BC89AA21649DC770095DBF3 /* Extra Programs */ = {
+			isa = PBXGroup;
+			children = (
+				9B86C77515E5C0F700FB8B7B /* MatricesTableViewController.h */,
+				9B86C77615E5C0F700FB8B7B /* MatricesTableViewController.m */,
+				9B86C78015E5E50D00FB8B7B /* MatrixViewController.h */,
+				9B86C78115E5E50D00FB8B7B /* MatrixViewController.m */,
+				9B39231515F1878000F90969 /* ListTableViewController.h */,
+				9B39231615F1878000F90969 /* ListTableViewController.m */,
+				9B39231A15F1879100F90969 /* ListViewController.h */,
+				9B39231B15F1879100F90969 /* ListViewController.m */,
+				9BDCB6E3162A0BD90071F52B /* VectorTableViewController.h */,
+				9BDCB6E4162A0BD90071F52B /* VectorTableViewController.m */,
+				9BDCB6EC162A1DDA0071F52B /* VectorViewController.h */,
+				9BDCB6ED162A1DDA0071F52B /* VectorViewController.m */,
+			);
+			name = "Extra Programs";
 			sourceTree = "<group>";
 		};
 		9BFA1F4515F14E5C00A25F2A /* Equations */ = {
@@ -1276,6 +1290,7 @@
 				9B5C2F75160E7A980029889B /* DecimalNumber.h in Headers */,
 				9BDCB6E5162A0BD90071F52B /* VectorTableViewController.h in Headers */,
 				9BDCB6EE162A1DDB0071F52B /* VectorViewController.h in Headers */,
+				9BFD91851638755F00157F51 /* DecimalNumber+Expression.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1689,6 +1704,7 @@
 				9B5C2F76160E7A980029889B /* DecimalNumber.m in Sources */,
 				9BDCB6E6162A0BD90071F52B /* VectorTableViewController.m in Sources */,
 				9BDCB6EF162A1DDB0071F52B /* VectorViewController.m in Sources */,
+				9BFD91861638755F00157F51 /* DecimalNumber+Expression.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

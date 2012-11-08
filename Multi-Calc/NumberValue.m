@@ -35,9 +35,6 @@
 - initWithCoder:(NSCoder *)aDecoder {
     if (self=[self init]) {
         self.real=[aDecoder decodeObjectForKey:NUMBER_REAL];
-        if (![self.real isKindOfClass:[DecimalNumber class]]) {
-            self.real = [DecimalNumber nsDecimalNumber:(NSDecimalNumber *)self.real];
-        }
         DecimalNumber *imag = [aDecoder decodeObjectForKey:NUMBER_IMAGINARY];
         if (![imag isKindOfClass:[DecimalNumber class]]) {
             imag=[DecimalNumber nsDecimalNumber:(NSDecimalNumber *)imag];
@@ -196,9 +193,7 @@
 + (NumberValue *)number:(DecimalNumber *)real {
     if ([real isKindOfClass:[DecimalNumber class]]) {
         NumberValue *output = [[NumberValue alloc] init];
-        DecimalNumber *zeroImaginary = [DecimalNumber zero];
-        zeroImaginary.imaginary=YES;
-        output.imaginary=zeroImaginary;
+        output.imaginary=[DecimalNumber imaginaryZero];
         output.real=real;
         return output;
     } else {
@@ -235,28 +230,38 @@
 
 - (NumberValue *)multiplyBy:(NumberValue *)number {
     NumberValue *answer = [self prepareForBasicOperationWith:number];
-    answer.real=[[self.real decimalNumberByMultiplyingBy:number.real] decimalNumberBySubtracting:[self.imaginary decimalNumberByMultiplyingBy:number.imaginary]];
-    DecimalNumber *imaginary  =[[self.real decimalNumberByMultiplyingBy:number.imaginary] decimalNumberByAdding:[self.imaginary decimalNumberByMultiplyingBy:number.real]];
-    imaginary.imaginary=YES;
-    answer.imaginary=imaginary;
+    if (!answer.error) {
+        answer.real=[[self.real decimalNumberByMultiplyingBy:number.real] decimalNumberBySubtracting:[self.imaginary decimalNumberByMultiplyingBy:number.imaginary]];
+        DecimalNumber *imaginary  =[[self.real decimalNumberByMultiplyingBy:number.imaginary] decimalNumberByAdding:[self.imaginary decimalNumberByMultiplyingBy:number.real]];
+        imaginary.imaginary=YES;
+        answer.imaginary=imaginary;
+    }
+    
     return answer;
 }
 
 - (NumberValue *)divideBy:(NumberValue *)number {
+    
     NumberValue *answer = [self prepareForBasicOperationWith:number];
-    NumberValue *complexConjugate=[number copy];
-    DecimalNumber *imaginaryConjugate = [complexConjugate.imaginary decimalNumberByMultiplyingBy:[DecimalNumber negativeOne]];
-    imaginaryConjugate.imaginary=YES;
-    complexConjugate.imaginary=imaginaryConjugate;
-    NumberValue *numerator = [self multiplyBy:complexConjugate];
-    DecimalNumber * denominator = [number multiplyBy:complexConjugate].real;
-    if (![denominator doubleValue]) {
-        return [NumberValue error:ERROR_DIVIDEBYZERO];
+    if (![number.imaginary isZero]) {
+        NumberValue *complexConjugate=[number copy];
+        DecimalNumber *imaginaryConjugate = [complexConjugate.imaginary decimalNumberByMultiplyingBy:[DecimalNumber negativeOne]];
+        complexConjugate.imaginary=imaginaryConjugate;
+        NumberValue *numerator = [self multiplyBy:complexConjugate];
+        DecimalNumber * denominator = [number multiplyBy:complexConjugate].real;
+        if ([denominator isZero]) {
+            return [NumberValue error:ERROR_DIVIDEBYZERO];
+        }
+        answer.real=[numerator.real decimalNumberByDividingBy:denominator];
+        answer.imaginary = [numerator.imaginary decimalNumberByDividingBy:denominator];
+    } else {//imaginary part of denominator is zero
+        if ([number.real isZero]) {
+            return [NumberValue error:ERROR_DIVIDEBYZERO];
+        }
+        answer.real = [self.real decimalNumberByDividingBy:number.real];
+        answer.imaginary=[self.imaginary decimalNumberByDividingBy:number.real];
     }
-    answer.real=[numerator.real decimalNumberByDividingBy:denominator];
-    DecimalNumber *imaginary = [numerator.imaginary decimalNumberByDividingBy:denominator];
-    imaginary.imaginary=YES;
-    answer.imaginary=imaginary;
+    
     return answer;
 }
 
@@ -278,23 +283,29 @@
     return answer;
 }
 
++ (NumberValue *)integer:(NSInteger)integer {
+    return [self number:[[DecimalNumber alloc] initWithInt:integer]];
+}
+
 - (NumberValue *)toPower:(NumberValue *)exponent {
+    if ([exponent.real isZero]) {
+        return [NumberValue value:1];
+    }
     NumberValue *answer = [self prepareForBasicOperationWith:exponent];
     answer.real=self.real;
     answer.imaginary=self.imaginary;
     if (exponent.imaginaryPart) {//actually not complex error, try and figure out
         return [NumberValue error:ERROR_COMPLEX];
     }
-    if (exponent.value==floor(exponent.value)) {//whole number exponent
-        if (exponent.value<0) {
-            exponent.real=[exponent.real decimalNumberByMultiplyingBy:[DecimalNumber number:-1]];
-            answer=[[NumberValue value:1] divideBy:self];
+    if ([exponent.real isInteger]) {//whole number exponent
+        if (exponent.real.negative) {
+            answer=[[NumberValue integer:1] divideBy:self];
         }
         NumberValue *baseNumber= [answer copy];
-        if (exponent.value==0) {
-            return [NumberValue value:1];
-        }
-        for (int n=2; n<=exponent.value; n++) {
+        
+        long long exponentInt = [exponent.real intValue];
+        
+        for (int n=2; n<=exponentInt; n++) {
             answer=[answer multiplyBy:baseNumber];
         }
         
@@ -444,7 +455,9 @@
     if ([real isKindOfClass:[DecimalNumber class]]) {
         real.imaginary=NO;
         _real=real;
-    } else {
+    } else if ([real isKindOfClass:[NSDecimalNumber class]]) {
+        _real = [DecimalNumber nsDecimalNumber:(NSDecimalNumber *)real];
+        } else {
         NSLog(@"Bad real setting");
     }
 }
@@ -578,15 +591,11 @@
     } else {
         DecimalNumber *pi = [DecimalNumber pi];
         DecimalNumber *conversionRadiansToDegrees = [[DecimalNumber decimalNumberWithString:@"180"] decimalNumberByDividingBy:pi];
-        DecimalNumber *conversionDegreesToRadians = [pi decimalNumberByDividingBy:[DecimalNumber decimalNumberWithString:@"180"]];
         
-        self.numberValue.real = [self.numberValue.real decimalNumberByMultiplyingBy:conversionRadiansToDegrees];
-        self.numberValue.imaginary = [self.numberValue.imaginary decimalNumberByMultiplyingBy:conversionRadiansToDegrees];
-        NSString *degreesDisplay = [self.numberValue display];
-        
-        //need to convert back
-        self.numberValue.real = [self.numberValue.real decimalNumberByMultiplyingBy:conversionDegreesToRadians];
-        self.numberValue.imaginary=[self.numberValue.imaginary decimalNumberByMultiplyingBy:conversionDegreesToRadians];
+        NumberValue *degreesNumber = [[NumberValue alloc] init];
+        degreesNumber.real = [self.numberValue.real decimalNumberByMultiplyingBy:conversionRadiansToDegrees];
+        degreesNumber.imaginary = [self.numberValue.imaginary decimalNumberByMultiplyingBy:conversionRadiansToDegrees];
+        NSString *degreesDisplay = [degreesNumber display];
         
         return [NSString stringWithFormat:@"%@°", degreesDisplay];
     }
@@ -767,6 +776,15 @@
 
 @end
 
+@interface NumberVector ()
+
+@property (nonatomic) NumberValue *xyMagnitude;
+@property (nonatomic) NumberValue *xyzMagnitude;
+@property (nonatomic) NumberAngle *azimuthAngle;
+@property (nonatomic) NumberAngle *elevationAngle;
+
+@end
+
 @implementation NumberVector
 
 #define VECTOR_NAME_KEY @"Vector Name Storage Key"
@@ -776,6 +794,28 @@
         self.name=[aDecoder decodeObjectForKey:VECTOR_NAME_KEY];
     }
     return self;
+}
+
+- (void)resetData {
+    self.xyMagnitude=nil;
+    self.xyzMagnitude=nil;
+    self.azimuthAngle=nil;
+    self.elevationAngle=nil;
+}
+
+- (void)setX:(NumberValue *)x {
+    _x=x;
+    [self resetData];
+}
+
+- (void)setY:(NumberValue *)y {
+    _y=y;
+    [self resetData];
+}
+
+- (void)setZ:(NumberValue *)z {
+    _z=z;
+    [self resetData];
 }
 
 - (void)encodeWithCoder:(NSCoder *)aCoder {
@@ -821,54 +861,72 @@
 }
 
 - (void)setMagnitude:(NumberValue *)magnitude {
+    _xyzMagnitude=magnitude;
+    _xyMagnitude=nil;
     [self setMagnitude:magnitude azimuth:self.azimuth elevation:self.elevation];
 }
 
 - (NumberValue *)magnitude {
-    NumberValue *(^square)(NumberValue *) = ^(NumberValue *tosquare) {
-        return [tosquare multiplyBy:tosquare];
-    };
-    NumberValue *(^distance)(NumberValue *, NumberValue *, NumberValue *) = ^(NumberValue *one, NumberValue *two, NumberValue *three) {
-        NumberValue *thevalue= [[[square(one) add:square(two)] add:square(three)] squareRoot];
-        return thevalue;
-    };
-    return distance(self.x, self.y, self.z);
+    if (!_xyzMagnitude) {
+        if ([[self.z display] isEqualToString:@"0"]) {
+            return [self xyPlaneMagnitude];
+        }
+        NumberValue *(^square)(NumberValue *) = ^(NumberValue *tosquare) {
+            return [tosquare multiplyBy:tosquare];
+        };
+        _xyzMagnitude = [[square(self.xyMagnitude) add:square(self.z)] squareRoot];
+    }
+    return _xyzMagnitude;
 }
 
 - (NumberAngle *)azimuth {
-    NumberValue *ratio = [self.y divideBy:self.x];
-    NumberAngle *azimuth =[ratio arctangent];
-    if (self.y.imaginaryPart||self.x.imaginaryPart) {
-        azimuth.numberValue.error=ERROR_COMPLEX;
+    if (!_azimuthAngle) {
+        NumberValue *ratio = [self.y divideBy:self.x];
+        NumberAngle *azimuth =[ratio arctangent];
+        if (self.y.imaginaryPart||self.x.imaginaryPart) {
+            azimuth.numberValue.error=ERROR_COMPLEX;
+        }
+        _azimuthAngle = azimuth;
     }
-    return azimuth;
+    
+    return _azimuthAngle;
 }
 
 - (void)setAzimuth:(NumberAngle *)azimuth {
+    _azimuthAngle=azimuth;
     [self setMagnitude:self.magnitude azimuth:azimuth elevation:self.elevation];
 }
 
 - (NumberValue *)xyPlaneMagnitude {
-    NumberValue *(^square)(NumberValue *) = ^(NumberValue *tosquare) {
-        return [tosquare multiplyBy:tosquare];
-    };
-    NumberValue *(^distance)(NumberValue *, NumberValue *) = ^(NumberValue *one, NumberValue *two) {
-        NumberValue *thevalue= [[square(one) add:square(two)] squareRoot];
-        return thevalue;
-    };
-    return distance(self.x, self.y);
+    if (!_xyMagnitude) {
+        NumberValue *(^square)(NumberValue *) = ^(NumberValue *tosquare) {
+            return [tosquare multiplyBy:tosquare];
+        };
+        NumberValue *(^distance)(NumberValue *, NumberValue *) = ^(NumberValue *one, NumberValue *two) {
+            NumberValue *thevalue= [[square(one) add:square(two)] squareRoot];
+            return thevalue;
+        };
+        _xyMagnitude = distance(self.x, self.y);
+    }
+    
+    return _xyMagnitude;
 }
 
 - (NumberAngle *)elevation {
-    NumberValue *ratio = [self.z divideBy:[self xyPlaneMagnitude]];
-    NumberAngle *elevation =[ratio arctangent];
-    if (self.y.imaginaryPart||self.x.imaginaryPart) {
-        elevation.numberValue.error=ERROR_COMPLEX;
+    if (!_elevationAngle) {
+        NumberValue *ratio = [self.z divideBy:[self xyPlaneMagnitude]];
+        NumberAngle *elevation =[ratio arctangent];
+        if (self.y.imaginaryPart||self.x.imaginaryPart) {
+            elevation.numberValue.error=ERROR_COMPLEX;
+        }
+        _elevationAngle = elevation;
     }
-    return elevation;
+    
+    return _elevationAngle;
 }
 
 - (void)setElevation:(NumberAngle *)elevation {
+    _elevationAngle=elevation;
     [self setMagnitude:self.magnitude azimuth:self.azimuth elevation:elevation];
 }
 
@@ -881,7 +939,7 @@
         }
     }
     else {
-        return @"Bad Vector";
+        return @"<Bad Vector>";
     }
 }
 

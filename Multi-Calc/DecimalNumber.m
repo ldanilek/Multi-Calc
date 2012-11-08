@@ -6,6 +6,15 @@
 //  Copyright (c) 2012 Ship Shape. All rights reserved.
 //
 
+static double absolute(double value) {
+    if (value<0) {
+        return 0-value;
+    }
+    return value;
+}
+
+#define CUSTOM_DECIMALNUMBER YES
+
 #import "DecimalNumber.h"
 
 #import "NumberValue.h"
@@ -13,51 +22,65 @@
 #import "Expression.h"
 #import "NSNumberFormatter+DecimalNumber.h"
 
+#if CUSTOM_DECIMALNUMBER
 typedef NSUInteger DecimalDigitIndex;
+typedef unsigned char Digit;
 
 @interface DecimalNumber ()
 
+{
+    Digit *_digits;//two digits per char, do not use directly except in digitAtIndex: and setDigit:atIndex:
+}
+
 @property (nonatomic, strong) NSMutableData *digitData;//access directly only to change size
-@property (nonatomic) unsigned char *digits;//two digits per char, do not use directly except in digitAtIndex: and setDigit:atIndex:
 @property (nonatomic) DecimalDigitIndex lengthInDigits;
-@property (nonatomic) BOOL negative;
+
 @property (nonatomic) DecimalDigitIndex decimalPointIndex;
 
-@property (nonatomic, getter = isInfinite) BOOL infinite;
 
 @property (nonatomic) DecimalDigitIndex decimalPlaces;
+@property (nonatomic) DecimalDigitIndex integerPlaces;
 @property (nonatomic) BOOL notANumber;
 
 @end
+#else
+
+@interface DecimalNumber ()
+
+@property (nonatomic, strong) NSDecimalNumber *data;
+
+@end
+#endif
 
 @implementation DecimalNumber
 
 #pragma mark - Internal Storage
-- (unsigned char *)digits {
-    if (!_digits) {
-        _digits=(unsigned char *)[self.digitData mutableBytes];
-    }
-    return _digits;
+#if CUSTOM_DECIMALNUMBER
+- (Digit *)calculateDigits {
+    return (Digit *)[self.digitData mutableBytes];
 }
 
 - (NSMutableData *)digitData {
     if (!_digitData) {
         _digitData=[NSMutableData dataWithLength:1];
-        self.digits=nil;
+        _digits=[self calculateDigits];
     }
     return _digitData;
 }
 
-#define TWO_DIGITS_PER_BYTE 0
+#define TWO_DIGITS_PER_BYTE 1
 
-- (unsigned char)digitAtIndex:(DecimalDigitIndex)digitIndex {
-    if (digitIndex>=self.lengthInDigits) {
-        [self setDigit:0 atIndex:digitIndex];
+- (Digit)digitAtIndex:(DecimalDigitIndex)digitIndex {
+    if (!_digits) {
+        _digits = [self calculateDigits];
     }
-    unsigned char digit;
+    if (digitIndex>=self.lengthInDigits) {
+        return 0;
+    }
+    Digit digit;
 #if TWO_DIGITS_PER_BYTE
-    unsigned char *pointerToDigit = self.digits+(digitIndex/2);
-    unsigned char twoDigits = *pointerToDigit;
+    Digit *pointerToDigit = _digits+(digitIndex/2);
+    Digit twoDigits = *pointerToDigit;
     
     if (digitIndex%2) {//odd digit index, like 1
         //ones place
@@ -67,69 +90,113 @@ typedef NSUInteger DecimalDigitIndex;
         digit = twoDigits/10;
     }
 #else
-    unsigned char *pointerToDigit = self.digits+digitIndex;
+    Digit *pointerToDigit = _digits+digitIndex;
     digit = *pointerToDigit;
 #endif
     return digit;
 }
 
-- (void)setDigit:(unsigned char)digit atIndex:(DecimalDigitIndex)digitIndex {
+- (void)setDigit:(Digit)digit atIndex:(DecimalDigitIndex)digitIndex {
+    if (!_digits) {
+        _digits = [self calculateDigits];
+    }
     if (digitIndex>=self.lengthInDigits) {
         self.lengthInDigits=digitIndex+1;
-        DecimalDigitIndex newLengthInMemory;
-#if TWO_DIGITS_PER_BYTE
-        newLengthInMemory = (self.lengthInDigits/2)+(self.lengthInDigits%2);
-#else
-        newLengthInMemory = self.lengthInDigits;
-#endif
-        [self.digitData setLength:newLengthInMemory];//may be reallocing with same size, once for tens place and once for ones
-        self.digits=nil;
+        
+        [self updateFromLengthInDigits];
     }
 #if TWO_DIGITS_PER_BYTE
-    unsigned char *pointerToDigit = self.digits+(digitIndex/2);
-    unsigned char twoDigits = *pointerToDigit;
-    unsigned char newTwoDigits;
+    Digit *pointerToDigit = _digits+(digitIndex/2);
+    Digit twoDigits = *pointerToDigit;
+    Digit newTwoDigits;
     if (digitIndex%2) {//odd
         //store in ones place
-        unsigned char tensPlace = twoDigits/10;
+        Digit tensPlace = twoDigits/10;
         newTwoDigits = tensPlace*10 + digit;
     } else {
         //store in tens place
-        unsigned char onesPlace = twoDigits%10;
+        Digit onesPlace = twoDigits%10;
         newTwoDigits = digit*10 + onesPlace;
     }
     *pointerToDigit=newTwoDigits;
 #else
-    unsigned char *pointerToDigit = self.digits+digitIndex;
+    Digit *pointerToDigit = _digits+digitIndex;
     *pointerToDigit = digit;
 #endif
 }
 
-- (void)insertDigit:(unsigned char)digit atIndex:(DecimalDigitIndex)digitIndex {
+- (void)updateFromLengthInDigits {
+    DecimalDigitIndex newLengthInMemory;
+#if TWO_DIGITS_PER_BYTE
+    newLengthInMemory = (self.lengthInDigits/2)+(self.lengthInDigits%2);
+#else
+    newLengthInMemory = self.lengthInDigits;
+#endif
+    [self.digitData setLength:newLengthInMemory];//may be reallocing with same size, once for tens place and once for ones
+    _digits=[self calculateDigits];
+}
+
+- (void)insertZeros:(DecimalDigitIndex)numberOfZeros {//adds zeros to beginning
+    DecimalDigitIndex startingLength = self.lengthInDigits;
+    self.lengthInDigits+=numberOfZeros;
+    [self updateFromLengthInDigits];
+    self.decimalPointIndex+=numberOfZeros;
+    DecimalDigitIndex index = startingLength - 1;
+    for (DecimalDigitIndex n = 0; n<startingLength; n++) {
+        Digit movingDigit = [self digitAtIndex:index];
+        [self setDigit:movingDigit atIndex:index+numberOfZeros];
+        index--;
+    }
+    for (DecimalDigitIndex zeroIndex = 0; zeroIndex<numberOfZeros; zeroIndex++) {
+        [self setDigit:0 atIndex:zeroIndex];
+    }
+}
+
+- (void)appendZeros:(DecimalDigitIndex)numberOfZeros {
+    DecimalDigitIndex startingLength = self.lengthInDigits;
+    self.lengthInDigits+=numberOfZeros;
+    [self updateFromLengthInDigits];
+    for (DecimalDigitIndex zeroIndex = startingLength; zeroIndex<self.lengthInDigits; zeroIndex++) {
+        [self setDigit:0 atIndex:zeroIndex];
+    }
+}
+
+- (void)insertDigit:(Digit)digit atIndex:(DecimalDigitIndex)digitIndex {
     if (digitIndex) {
         for (DecimalDigitIndex index = self.lengthInDigits-1; index>=digitIndex; index--) {
-            unsigned char movingDigit = [self digitAtIndex:index];
+            Digit movingDigit = [self digitAtIndex:index];
             [self setDigit:movingDigit atIndex:index+1];
         }
     } else {
         DecimalDigitIndex startingLength = self.lengthInDigits;
         DecimalDigitIndex index = self.lengthInDigits-1;
         for (DecimalDigitIndex n = 0; n<startingLength; n++) {
-            unsigned char movingDigit = [self digitAtIndex:index];
+            Digit movingDigit = [self digitAtIndex:index];
             [self setDigit:movingDigit atIndex:index+1];
             index--;
         }
     }
-    
     [self setDigit:digit atIndex:digitIndex];
     if (self.decimalPointIndex>=digitIndex) {//greater than or equal to?
         self.decimalPointIndex++;
     }
 }
 
+- (void)insertFirstDigit:(Digit)firstDigit {
+    DecimalDigitIndex startingLength = self.lengthInDigits;
+    DecimalDigitIndex index = self.lengthInDigits-1;
+    for (DecimalDigitIndex n = 0; n<startingLength; n++) {
+        Digit movingDigit = [self digitAtIndex:index];
+        [self setDigit:movingDigit atIndex:index+1];
+        index--;
+    }
+    [self setDigit:firstDigit atIndex:0];
+    self.decimalPointIndex++;
+}
+
 - (void)deleteFirstDigit {
     for (DecimalDigitIndex digitIndex = 1; digitIndex<self.lengthInDigits; digitIndex++) {
-        unsigned char digit = [self digitAtIndex:digitIndex];
+        Digit digit = [self digitAtIndex:digitIndex];
         [self setDigit:digit atIndex:digitIndex-1];
     }
     self.decimalPointIndex--;
@@ -138,29 +205,29 @@ typedef NSUInteger DecimalDigitIndex;
 
 - (void)deleteLastDigit {
     self.lengthInDigits--;
-    DecimalDigitIndex newLengthInMemory;
-#if TWO_DIGITS_PER_BYTE
-    newLengthInMemory = (self.lengthInDigits/2)+(self.lengthInDigits%2);
-#else
-    newLengthInMemory = self.lengthInDigits;
-#endif
-    [self.digitData setLength:newLengthInMemory];
-    self.digits=nil;
+    [self updateFromLengthInDigits];
     if (self.lengthInDigits<self.decimalPointIndex) {
         self.decimalPointIndex=self.lengthInDigits;
     }
 }
 
 - (void)deletePrecedingZeros {
-    while (![self digitAtIndex:0]&&self.decimalPointIndex) {
+    while (![self digitAtIndex:0]&&self.decimalPointIndex&&self.lengthInDigits>1) {
         [self deleteFirstDigit];
     }
-    while (self.decimalPlaces && ![self digitAtIndex:self.lengthInDigits-1]) {
+    while (self.decimalPlaces && ![self digitAtIndex:self.lengthInDigits-1]&&self.lengthInDigits>1) {
         [self deleteLastDigit];
     }
 }
+#endif
 
 #pragma mark - Permanent Storage
+
+
+
+- (id)copy {
+    return [self decimalCopy];
+}
 
 #define DECIMAL_NUMBER_DATA_KEY @"Key for storing data of decimal number"
 #define DECIMAL_INDEX_KEY @"Key for storing decimal point index"
@@ -171,6 +238,8 @@ typedef NSUInteger DecimalDigitIndex;
 #define DECIMAL_NAN @"Key for not a number decimalnumbers"
 #define DECIMAL_IMAGINARY @"Key for if number is imaginary"
 
+#if CUSTOM_DECIMALNUMBER
+
 - (id)initWithCoder:(NSCoder *)aDecoder {
     if (self=[self init]) {
         self.digitData=[[aDecoder decodeObjectForKey:DECIMAL_NUMBER_DATA_KEY] mutableCopy];
@@ -180,7 +249,7 @@ typedef NSUInteger DecimalDigitIndex;
         self.negative = [aDecoder decodeBoolForKey:DECIMAL_NEGATIVE];
         self.notANumber = [aDecoder decodeBoolForKey:DECIMAL_NAN];
         self.imaginary = [aDecoder decodeBoolForKey:DECIMAL_IMAGINARY];
-        self.digits=nil;
+       _digits=[self calculateDigits];
     }
     return self;
 }
@@ -194,10 +263,6 @@ typedef NSUInteger DecimalDigitIndex;
     [aCoder encodeBool:self.negative forKey:DECIMAL_NEGATIVE];
     [aCoder encodeBool:self.notANumber forKey:DECIMAL_NAN];
     [aCoder encodeBool:self.imaginary forKey:DECIMAL_IMAGINARY];
-}
-
-- (id)copy {
-    return [self decimalCopy];
 }
 
 - (id)archiveCopy {
@@ -215,18 +280,52 @@ typedef NSUInteger DecimalDigitIndex;
     object.notANumber = [[archive objectForKey:DECIMAL_NAN] boolValue];
     object.imaginary = [[archive objectForKey:DECIMAL_IMAGINARY] boolValue];
     
-    object.digits=nil;
+    return object;
+}
+#else
+
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    if (self=[self init]) {
+        self.data=[aDecoder decodeObjectForKey:DECIMAL_NUMBER_DATA_KEY];
+        self.infinite = [aDecoder decodeBoolForKey:DECIMAL_INFINITE];
+        self.negative = [aDecoder decodeBoolForKey:DECIMAL_NEGATIVE];
+        self.imaginary = [aDecoder decodeBoolForKey:DECIMAL_IMAGINARY];
+    }
+    return self;
+}
+
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [aCoder encodeObject:self.data forKey:DECIMAL_NUMBER_DATA_KEY];
+    
+    [aCoder encodeBool:self.infinite forKey:DECIMAL_INFINITE];
+    [aCoder encodeBool:self.negative forKey:DECIMAL_NEGATIVE];
+    [aCoder encodeBool:self.imaginary forKey:DECIMAL_IMAGINARY];
+}
+
+- (id)archiveCopy {
+    return @{DECIMAL_NUMBER_DATA_KEY : self.data, DECIMAL_INFINITE:[NSNumber numberWithBool:self.infinite], DECIMAL_NEGATIVE:[NSNumber numberWithBool:self.negative], DECIMAL_IMAGINARY:[NSNumber numberWithBool:self.imaginary]};
+}
+
++ (id <MathExpressionProtocol>)objectForArchive:(id)archive {
+    DecimalNumber *object = [[DecimalNumber alloc] init];
+    object.data=[archive objectForKey:DECIMAL_NUMBER_DATA_KEY];
+    object.infinite = [[archive objectForKey:DECIMAL_INFINITE] boolValue];
+    object.negative = [[archive objectForKey:DECIMAL_NEGATIVE] boolValue];
+    object.imaginary = [[archive objectForKey:DECIMAL_IMAGINARY] boolValue];
     
     return object;
 }
+
+#endif
+
+#if CUSTOM_DECIMALNUMBER
 
 #pragma mark - Creation and Retrieval
 
 - (DecimalNumber *)decimalCopy {
     DecimalNumber *copy = [[DecimalNumber alloc] init];
     copy.lengthInDigits=self.lengthInDigits;
-    copy.digitData=[NSMutableData dataWithLength:copy.lengthInDigits];
-    copy.digits=nil;
+    [copy updateFromLengthInDigits];
     for (DecimalDigitIndex index = 0; index<self.lengthInDigits; index++) {
         [copy setDigit:[self digitAtIndex:index] atIndex:index];
     }
@@ -269,7 +368,7 @@ typedef NSUInteger DecimalDigitIndex;
         double minDouble = pow(10, -100);
         while ((decreasedValue>minDouble)||(placeValue>=1)) {
             //build digits
-            unsigned char digit = decreasedValue/placeValue;
+            Digit digit = decreasedValue/placeValue;
             decreasedValue-=(digit*placeValue);
             [self setDigit:digit atIndex:digitIndex];
             digitIndex++;
@@ -293,7 +392,7 @@ typedef NSUInteger DecimalDigitIndex;
         unsigned long long placeValue = [self.class firstPlaceValueOfValueGreaterThan1:decreasedValue];
         while (decreasedValue||(placeValue>=1)) {
             //build digits
-            unsigned char digit = decreasedValue/placeValue;
+            Digit digit = decreasedValue/placeValue;
             decreasedValue-=(digit*placeValue);
             [self setDigit:digit atIndex:digitIndex];
             digitIndex++;
@@ -354,7 +453,7 @@ typedef NSUInteger DecimalDigitIndex;
                 self.notANumber=YES;
             }
             if (digit>=0) {
-                [self setDigit:(unsigned char)digit atIndex:digitIndex];
+                [self setDigit:(Digit)digit atIndex:digitIndex];
                 digitIndex++;
             }
             [mutableString deleteCharactersInRange:NSMakeRange(0, 1)];
@@ -390,6 +489,7 @@ typedef NSUInteger DecimalDigitIndex;
 
 - (double)doubleValue {
     DecimalDigitIndex digitsInInt = self.decimalPointIndex;
+    BOOL decimalPointIsZero = !digitsInInt;
     unsigned long long firstPlaceValue = 1;
     for (DecimalDigitIndex power = 1; power<digitsInInt; power++) {
         firstPlaceValue*=10;
@@ -405,6 +505,9 @@ typedef NSUInteger DecimalDigitIndex;
     if (self.negative) {
         returnValue*=-1;
     }
+    if (decimalPointIsZero) {
+        returnValue/=10;
+    }
     return returnValue;
 }
 
@@ -412,12 +515,14 @@ typedef NSUInteger DecimalDigitIndex;
     return [[self alloc] initWithString:string];
 }
 
-+ (DecimalNumber *)number:(double)value {
-    return [[self alloc] initWithDouble:value];
-}
-
 + (DecimalNumber *)nsDecimalNumber:(NSDecimalNumber *)decimalNumber {
     return [[self alloc] initWithString:[decimalNumber description]];
+}
+
+#endif
+
++ (DecimalNumber *)number:(double)value {
+    return [[self alloc] initWithDouble:value];
 }
 
 + (DecimalNumber *)imaginaryNumber:(double)value {
@@ -428,8 +533,10 @@ typedef NSUInteger DecimalDigitIndex;
 
 #pragma mark - Display
 
+#if CUSTOM_DECIMALNUMBER
 - (NSString *)stringValue {
     if (self.infinite) {
+        NSLog(@"it's infinite");
         return @"∞";
     } else if (self.notANumber) {
         return @"NaN";
@@ -445,7 +552,7 @@ typedef NSUInteger DecimalDigitIndex;
         if (digitIndex==self.decimalPointIndex) {
             [string appendString:@"."];
         }
-        unsigned char digit = [self digitAtIndex:digitIndex];
+        Digit digit = [self digitAtIndex:digitIndex];
         int digitInt = digit;
         NSString *digitDisplay = [NSString stringWithFormat:@"%d", digitInt];
         [string appendString:digitDisplay];
@@ -460,6 +567,25 @@ typedef NSUInteger DecimalDigitIndex;
     return [string copy];
 }
 
+- (NSString *)allDigits {
+    NSMutableString *string = [NSMutableString string];
+    for (DecimalDigitIndex digitIndex=0; digitIndex<self.lengthInDigits; digitIndex++) {
+        if (digitIndex==self.decimalPointIndex) {
+            [string appendString:@"."];
+        }
+        Digit digit = [self digitAtIndex:digitIndex];
+        int digitInt = digit;
+        NSString *digitDisplay = [NSString stringWithFormat:@"%d", digitInt];
+        [string appendString:digitDisplay];
+    }
+    if ([string hasSuffix:@"."]) {
+        [string deleteCharactersInRange:NSMakeRange(string.length-1, 1)];
+    }
+    return [string copy];
+}
+
+#endif
+
 - (NSString *)description {
     return [self stringValue];
 }
@@ -469,6 +595,8 @@ typedef NSUInteger DecimalDigitIndex;
 }
 
 #pragma mark - Comparing
+
+#if CUSTOM_DECIMALNUMBER
 
 - (NSComparisonResult)compare:(DecimalNumber *)other {
     if ([self numericallyEqualTo:other]) {
@@ -486,7 +614,7 @@ typedef NSUInteger DecimalDigitIndex;
             return NO;
         }
     }
-    return NO;
+    return YES;
 }
 
 - (BOOL)isEqualTo:(DecimalNumber *)other {
@@ -507,8 +635,8 @@ typedef NSUInteger DecimalDigitIndex;
     BOOL sameDecimalIndex = first.decimalPointIndex==second.decimalPointIndex;
     if (!sameDecimalIndex) return NO;
     for (DecimalDigitIndex digitIndex=0; digitIndex<first.lengthInDigits; digitIndex++) {
-        unsigned char digit = [first digitAtIndex:digitIndex];
-        unsigned char otherDigit = [second digitAtIndex:digitIndex];
+        Digit digit = [first digitAtIndex:digitIndex];
+        Digit otherDigit = [second digitAtIndex:digitIndex];
         BOOL sameDigit = digit==otherDigit;
         if (!sameDigit) return NO;
     }
@@ -517,7 +645,7 @@ typedef NSUInteger DecimalDigitIndex;
 
 - (DecimalDigitIndex)firstNonZeroDigitIndex {
     for (DecimalDigitIndex digitIndex = 0; digitIndex<self.lengthInDigits; digitIndex++) {
-        unsigned char digit = [self digitAtIndex:digitIndex];
+        Digit digit = [self digitAtIndex:digitIndex];
         if (digit) {
             return digitIndex;
         }
@@ -548,14 +676,14 @@ typedef NSUInteger DecimalDigitIndex;
     
     BOOL amLargerNumber = secondNonZeroDigitIndex>firstNonZeroDigitIndex;//Self has a number before other
     if (secondNonZeroDigitIndex==firstNonZeroDigitIndex) {
-        unsigned char firstDigit=0;
-        unsigned char secondDigit = 0;
+        Digit firstDigit=0;
+        Digit secondDigit = 0;
         while (firstDigit==secondDigit) {
             firstDigit = [first digitAtIndex:firstNonZeroDigitIndex];
             secondDigit = [second digitAtIndex:secondNonZeroDigitIndex];
             firstNonZeroDigitIndex++;
             secondNonZeroDigitIndex++;
-            if (firstNonZeroDigitIndex==first.lengthInDigits) {
+            if (firstNonZeroDigitIndex>=first.lengthInDigits) {
                 break;
             }
         }
@@ -583,55 +711,96 @@ typedef NSUInteger DecimalDigitIndex;
     BOOL opposite = self.negative&&other.negative;
     DecimalNumber *first = [self decimalCopy];
     DecimalNumber *second = [other decimalCopy];
-    //[first deletePrecedingZeros];
-    //[second deletePrecedingZeros];
-    [self.class equalize:first and:second];
+    [first deletePrecedingZeros];
+    [second deletePrecedingZeros];
     
-    DecimalDigitIndex firstNonZeroDigitIndex = [first firstNonZeroDigitIndex];
-    DecimalDigitIndex secondNonZeroDigitIndex = [second firstNonZeroDigitIndex];
+    BOOL amSmallerNumber = second.decimalPointIndex>first.decimalPointIndex;//232>95
+    if (second.decimalPointIndex!=first.decimalPointIndex) {
+        if (opposite) {
+            amSmallerNumber=(!amSmallerNumber);
+        }
+        return amSmallerNumber;
+    }
     
-    BOOL amLargerNumber = secondNonZeroDigitIndex<firstNonZeroDigitIndex;//Self has a number after other
-    if (secondNonZeroDigitIndex==firstNonZeroDigitIndex) {
-        unsigned char firstDigit = 0;
-        unsigned char secondDigit = 0;
-        while (firstDigit==secondDigit) {
-            firstDigit = [first digitAtIndex:firstNonZeroDigitIndex];
-            secondDigit = [second digitAtIndex:secondNonZeroDigitIndex];
-            firstNonZeroDigitIndex++;
-            secondNonZeroDigitIndex++;
-            if (firstNonZeroDigitIndex==first.lengthInDigits) {
-                break;
+    DecimalDigitIndex firstDigitIndex = 0;
+    DecimalDigitIndex secondDigitIndex = 0;
+    
+    if (!second.decimalPointIndex && !first.decimalPointIndex) {//both at zero, may have many decimal places like .00004 and .002
+        firstDigitIndex = [first firstNonZeroDigitIndex];
+        secondDigitIndex = [second firstNonZeroDigitIndex];
+        amSmallerNumber = firstDigitIndex>secondDigitIndex;
+        if (firstDigitIndex!=secondDigitIndex) {
+            if (opposite) {
+                amSmallerNumber = (!amSmallerNumber);
+            }
+            return amSmallerNumber;
+        }
+    }
+    //now firstDigitIndex and secondDigitIndex are the same, so just use digitIndex
+    DecimalDigitIndex digitIndex = firstDigitIndex;//either zero if greater than one or nonzero if less than one
+
+    Digit firstDigit = 0;
+    Digit secondDigit = 0;
+    while (firstDigit==secondDigit) {
+        firstDigit = [first digitAtIndex:digitIndex];
+        secondDigit = [second digitAtIndex:digitIndex];
+        digitIndex++;
+        
+        if (firstDigit==secondDigit) {//still the same at what may be the end of either number
+            if (digitIndex==first.lengthInDigits) {//reached end of first, second may be bigger
+                if (digitIndex==second.lengthInDigits) {//reached end of both, must be equal
+                    return NO;
+                } else {
+                    return YES;//first is less than second because second has more digits
+                }
+            } else if (digitIndex==second.lengthInDigits) {//reached end of second, but not of first. First cannot be smaller
+                return NO;
             }
         }
-        amLargerNumber = firstDigit<secondDigit;//same place value, self smaller value in place
+        
     }
+    amSmallerNumber = firstDigit<secondDigit;//same place value, self smaller value in place
+    
     if (opposite) {
-        amLargerNumber=!amLargerNumber;
+        amSmallerNumber=!amSmallerNumber;
     }
-    return amLargerNumber;
+    return amSmallerNumber;
 }
 
 - (BOOL)isNotANumber {
     return self.notANumber;
 }
 
++ (DecimalNumber *)numberNotANumber {
+    DecimalNumber *result = [[DecimalNumber alloc] initWithDouble:NIL_VALUE];
+    result.notANumber=YES;
+    return result;
+}
+
 + (void)equalize:(DecimalNumber *)first and:(DecimalNumber *)second {//pads with zeros
     if (first.infinite||second.infinite) {
         return;
     }
-    while (first.decimalPointIndex<=second.decimalPointIndex) {//"or equal to" in order to have extra digit available for carry over
-        [first insertDigit:0 atIndex:0];
+    if (first.decimalPointIndex<=second.decimalPointIndex) {//"or equal to" in order to have extra digit available for carry over
+        [first insertZeros:second.decimalPointIndex - first.decimalPointIndex + 1];
     }
-    while (second.decimalPointIndex<first.decimalPointIndex) {//not "or equal to" because already did that, just matching the zero
-        [second insertDigit:0 atIndex:0];
+    if (second.decimalPointIndex<first.decimalPointIndex) {//not "or equal to" because already did that, just matching the zero
+        [second insertZeros:first.decimalPointIndex - second.decimalPointIndex];
     }
     //now decimal points are lined up
-    while (first.lengthInDigits<second.lengthInDigits) {
-        [first setDigit:0 atIndex:first.lengthInDigits];
+    if (first.lengthInDigits<second.lengthInDigits) {
+        [first appendZeros:second.lengthInDigits - first.lengthInDigits];
     }
-    while (second.lengthInDigits<first.lengthInDigits) {
-        [second setDigit:0 atIndex:second.lengthInDigits];
+    if (second.lengthInDigits<first.lengthInDigits) {
+        [second appendZeros:first.lengthInDigits - second.lengthInDigits];
     }
+}
+
++ (DecimalNumber *)empty {
+    DecimalNumber *zero = [self zero];
+    zero.lengthInDigits=0;
+    zero.decimalPointIndex=0;
+    return zero;
 }
 
 #pragma mark - Simple Operations
@@ -640,44 +809,91 @@ typedef NSUInteger DecimalDigitIndex;
     if (self.infinite||decimalNumber.infinite) {
         return [DecimalNumber infinity];
     }
-    DecimalNumber *first = [self decimalCopy];
-    DecimalNumber *second = [decimalNumber decimalCopy];
-    BOOL makeSumNegative = NO;
-    if (first.negative) {
-        if (second.negative) {
-            makeSumNegative=YES;
-        } else {
-            first.negative=NO;
-            return [second decimalNumberBySubtractingDecimalNumber:first];
-        }
-    } else {
-        if (second.negative) {
-            second.negative=NO;
-            return [first decimalNumberBySubtractingDecimalNumber:second];
-        }
-    }
-    [self.class equalize:first and:second];
-    //now everything is lined up and ready for adding
-    DecimalNumber *sum = [[DecimalNumber alloc] init];
-    DecimalDigitIndex digitIndex = first.lengthInDigits-1;
-    BOOL carryOverOne = NO;
-    for (DecimalDigitIndex index=0; index<first.lengthInDigits; index++) {//iterating purposes only
-        unsigned char firstDigit = [first digitAtIndex:digitIndex];
-        unsigned char secondDigit = [second digitAtIndex:digitIndex];
-        unsigned char sumTotal = firstDigit+secondDigit+carryOverOne;
-        unsigned char sumDigit = sumTotal%10;
-        [sum setDigit:sumDigit atIndex:digitIndex];
-        carryOverOne = (sumTotal>=10);
-        digitIndex--;
-    }
-    
-    sum.decimalPointIndex=first.decimalPointIndex;
-    sum.negative=makeSumNegative;
-    sum.imaginary=first.imaginary;
-    [sum deletePrecedingZeros];
-    if (second.imaginary!=first.imaginary) {
+    if (decimalNumber.imaginary!=self.imaginary) {
         abort();//shouldn't be adding them
     }
+    
+    BOOL makeSumNegative = NO;
+    if (self.negative) {
+        if (decimalNumber.negative) {
+            makeSumNegative=YES;
+        } else {
+            DecimalNumber *first = [self decimalCopy];
+            first.negative=NO;
+            return [decimalNumber decimalNumberBySubtractingDecimalNumber:first];
+        }
+    } else {
+        if (decimalNumber.negative) {
+            DecimalNumber *second = [decimalNumber decimalCopy];
+            second.negative=NO;
+            return [self decimalNumberBySubtractingDecimalNumber:second];
+        }
+    }
+    //now everything is lined up and ready for adding
+    DecimalNumber *sum = [[DecimalNumber alloc] init];
+    sum.lengthInDigits=0;
+    sum.decimalPointIndex=0;
+    DecimalNumber *sumReversed = [DecimalNumber empty];
+    DecimalDigitIndex firstDigitIndex;
+    DecimalDigitIndex secondDigitIndex;
+    if (decimalNumber.decimalPlaces<self.decimalPlaces) {//example: self=5.337, decimaNumber=2735.2
+        firstDigitIndex=self.lengthInDigits-1;
+        secondDigitIndex=firstDigitIndex-self.integerPlaces+decimalNumber.integerPlaces;
+    } else {
+        secondDigitIndex=decimalNumber.lengthInDigits-1;
+        firstDigitIndex=secondDigitIndex-decimalNumber.integerPlaces+self.integerPlaces;
+    }
+    Digit carryOver = 0;
+    
+    Digit firstDigit = [self digitAtIndex:firstDigitIndex];
+    Digit secondDigit = [decimalNumber digitAtIndex:secondDigitIndex];
+    while (YES) {//keep going until break
+        
+        Digit sumTotal = firstDigit+secondDigit+carryOver;
+        Digit sumDigit = sumTotal%10;
+        [sumReversed setDigit:sumDigit atIndex:sumReversed.lengthInDigits];
+        carryOver = sumTotal/10;
+        if (!firstDigitIndex) {
+            if (!secondDigitIndex) {
+                if (carryOver) {
+                    [sumReversed setDigit:carryOver atIndex:sumReversed.lengthInDigits];
+                }
+                break;
+            }
+            secondDigitIndex--;
+            firstDigit=0;
+            secondDigit=[decimalNumber digitAtIndex:secondDigitIndex];
+        } else if (!secondDigitIndex) {
+            firstDigitIndex--;
+            secondDigit=0;
+            firstDigit = [self digitAtIndex:firstDigitIndex];
+        } else {
+            firstDigitIndex--;
+            secondDigitIndex--;
+            firstDigit = [self digitAtIndex:firstDigitIndex];
+            secondDigit = [decimalNumber digitAtIndex:secondDigitIndex];
+        }
+    }
+    
+    //now get sum from reversed sum
+    DecimalDigitIndex indexOfMovingDigit = sumReversed.lengthInDigits;
+    sum.lengthInDigits=sumReversed.lengthInDigits;
+    [sum updateFromLengthInDigits];
+    for (DecimalDigitIndex index = 0; index<sumReversed.lengthInDigits; index++) {
+        indexOfMovingDigit--;
+        Digit digit = [sumReversed digitAtIndex:indexOfMovingDigit];
+        [sum setDigit:digit atIndex:sum.lengthInDigits];
+    }
+    
+    if (decimalNumber.decimalPlaces<self.decimalPlaces) {//example: self=5.337, decimaNumber=2735.2
+        //want 3 decimal places
+        sum.decimalPlaces = self.decimalPlaces;
+    } else {
+        sum.decimalPlaces = decimalNumber.decimalPlaces;
+    }
+    sum.negative=makeSumNegative;
+    sum.imaginary=self.imaginary;
+    [sum deletePrecedingZeros];
     
     return sum;
 }
@@ -686,24 +902,31 @@ typedef NSUInteger DecimalDigitIndex;
     if (self.infinite||decimalNumber.infinite) {
         return [DecimalNumber infinity];
     }
-    DecimalNumber *first = [self decimalCopy];
-    DecimalNumber *second = [decimalNumber decimalCopy];
-    if (first.negative) {//negative minus something
-        if (second.negative) {//negative minus negative
+    if (self.imaginary!=decimalNumber.imaginary) {
+        abort();
+    }
+    
+    if (self.negative) {//negative minus something
+        if (decimalNumber.negative) {//negative minus negative
+            DecimalNumber *first = [self decimalCopy];
+            DecimalNumber *second = [decimalNumber decimalCopy];
             second.negative=NO;
             first.negative=NO;
             return [second decimalNumberBySubtractingDecimalNumber:first];
         } else {//negative minus positive
+            DecimalNumber *second = [decimalNumber decimalCopy];
             second.negative=YES;
-            return [first decimalNumberByAddingDecimalNumber:second];//adding can deal with negative plus negative
+            return [self decimalNumberByAddingDecimalNumber:second];//adding can deal with negative plus negative
         }
     } else {//positive minus something
-        if (second.negative) {//positive minus negative
+        if (decimalNumber.negative) {//positive minus negative
+            DecimalNumber *second = [decimalNumber decimalCopy];
             second.negative=NO;
-            return [first decimalNumberByAddingDecimalNumber:second];//positive plus positive
+            return [self decimalNumberByAddingDecimalNumber:second];//positive plus positive
         }
     }
-    
+    DecimalNumber *first = [self decimalCopy];
+    DecimalNumber *second = [decimalNumber decimalCopy];
     [self.class equalize:first and:second];
     //now everything is lined up and ready for subtracting
     
@@ -720,8 +943,8 @@ typedef NSUInteger DecimalDigitIndex;
     DecimalDigitIndex digitIndex = first.lengthInDigits-1;
     BOOL needsOne = NO;
     for (DecimalDigitIndex index=0; index<first.lengthInDigits; index++) {//iterating purposes only
-        unsigned char firstDigit = [first digitAtIndex:digitIndex];
-        unsigned char secondDigit = [second digitAtIndex:digitIndex];
+        Digit firstDigit = [first digitAtIndex:digitIndex];
+        Digit secondDigit = [second digitAtIndex:digitIndex];
         if (needsOne&&(!firstDigit)) {//carry over from zero
             firstDigit=9;
         } else {
@@ -733,7 +956,7 @@ typedef NSUInteger DecimalDigitIndex;
                 firstDigit+=10;
             }
         }
-        unsigned char sumDigit = firstDigit-secondDigit;
+        Digit sumDigit = firstDigit-secondDigit;
         [difference setDigit:sumDigit atIndex:digitIndex];
         digitIndex--;
     }
@@ -741,15 +964,17 @@ typedef NSUInteger DecimalDigitIndex;
     difference.decimalPointIndex=first.decimalPointIndex;
     difference.negative=makeNegative;
     difference.imaginary=first.imaginary;//actually shouldn't be adding at all
-    if (second.imaginary!=first.imaginary) {
-        abort();
-    }
+    
     [difference deletePrecedingZeros];
     return difference;
 }
 
 - (DecimalDigitIndex)decimalPlaces {
     return self.lengthInDigits-self.decimalPointIndex;//in 34.565 , do 5 - 2 to get 3
+}
+
+- (DecimalDigitIndex)integerPlaces {
+    return self.decimalPointIndex;
 }
 
 - (void)setDecimalPlaces:(DecimalDigitIndex)decimalPlaces {
@@ -782,32 +1007,30 @@ typedef NSUInteger DecimalDigitIndex;
     
     DecimalDigitIndex topDigitIndex = self.lengthInDigits-1;
     for (DecimalDigitIndex index = 0; index<self.lengthInDigits; index++) {
-        unsigned char topDigit = [self digitAtIndex:topDigitIndex];
+        Digit topDigit = [self digitAtIndex:topDigitIndex];
         
         DecimalNumber *partialSum = [[DecimalNumber alloc] init];
         partialSum.lengthInDigits=0;
         partialSum.decimalPointIndex=0;
         
-        for (DecimalDigitIndex addedZero=0; addedZero<index; addedZero++) {
-            [partialSum insertDigit:0 atIndex:0];
-        }
+        [partialSum insertZeros:index];
         
-        unsigned char carryOver = 0;
+        Digit carryOver = 0;
         
         DecimalDigitIndex bottomDigitIndex = decimalNumber.lengthInDigits-1;
         for (DecimalDigitIndex bottomIndex = 0; bottomIndex<decimalNumber.lengthInDigits; bottomIndex++) {
-            unsigned char bottomDigit = [decimalNumber digitAtIndex:bottomDigitIndex];
+            Digit bottomDigit = [decimalNumber digitAtIndex:bottomDigitIndex];
             
-            unsigned char multiply = (topDigit * bottomDigit) + carryOver;
-            unsigned char digitToPutInSum = multiply%10;
+            Digit multiply = (topDigit * bottomDigit) + carryOver;
+            Digit digitToPutInSum = multiply%10;
             carryOver = multiply/10;
-            [partialSum insertDigit:digitToPutInSum atIndex:0];
+            [partialSum insertFirstDigit:digitToPutInSum];
             
             bottomDigitIndex--;
         }
         
         if (carryOver) {
-            [partialSum insertDigit:carryOver atIndex:0];
+            [partialSum insertFirstDigit:carryOver];
         }
         
         [partialSums addObject:partialSum];
@@ -823,6 +1046,10 @@ typedef NSUInteger DecimalDigitIndex;
         [product deleteLastDigit];
     }
     
+    if (!product.decimalPointIndex) {
+        product = [DecimalNumber zero];
+    }
+    
     product.decimalPlaces=self.decimalPlaces+decimalNumber.decimalPlaces;
     [product deletePrecedingZeros];//also deletes trailing zeros
     product.imaginary = (self.imaginary!=decimalNumber.imaginary);
@@ -834,9 +1061,9 @@ typedef NSUInteger DecimalDigitIndex;
     return product;
 }
 
-- (unsigned char)simpleDivide:(DecimalNumber *)decimalNumber {
+- (Digit)simpleDivide:(DecimalNumber *)decimalNumber {
     DecimalNumber *sum = decimalNumber;
-    unsigned char timesAdded = 1;
+    Digit timesAdded = 1;
     while ([sum isLessThan:self]) {
         timesAdded++;
         sum=[sum decimalNumberByAddingDecimalNumber:decimalNumber];
@@ -849,9 +1076,9 @@ typedef NSUInteger DecimalDigitIndex;
     return timesAdded;
 }
 
-- (DecimalNumber *)simpleMultiply:(unsigned char)digit {
+- (DecimalNumber *)simpleMultiply:(Digit)digit {
     DecimalNumber *multiply = [[DecimalNumber alloc] init];
-    for (unsigned char n=0; n<digit; n++) {
+    for (Digit n=0; n<digit; n++) {
         multiply = [multiply decimalNumberByAddingDecimalNumber:self];
     }
     return multiply;
@@ -870,7 +1097,7 @@ typedef NSUInteger DecimalDigitIndex;
 - (BOOL)isZero {
     BOOL stillNoValues = YES;
     for (DecimalDigitIndex digitIndex=0; digitIndex<self.lengthInDigits; digitIndex++) {
-        unsigned char digit = [self digitAtIndex:digitIndex];
+        Digit digit = [self digitAtIndex:digitIndex];
         stillNoValues = stillNoValues && (!digit);
     }
     return stillNoValues;
@@ -886,9 +1113,10 @@ typedef NSUInteger DecimalDigitIndex;
     } else if (decimalNumber.infinite) {//divide by zero gives infinity
         return [[DecimalNumber alloc] init];
     }
-    if ([decimalNumber isZero]) {//devide by zero!
+    if ([decimalNumber isZero]) {//divide by zero!
         return [DecimalNumber infinity];
     }
+    DecimalDigitIndex finalDecimalPointIndex=self.decimalPointIndex+decimalNumber.decimalPlaces;
     BOOL shouldBeNegative = self.negative;
     BOOL otherShouldBeNegative = decimalNumber.negative;
     self.negative=NO;
@@ -905,13 +1133,13 @@ typedef NSUInteger DecimalDigitIndex;
     DecimalNumber *remainder = [[DecimalNumber alloc] init];
     
     DecimalDigitIndex digitIndex = 0;
-    while ((digitIndex<self.lengthInDigits || ![remainder isZero]) && digitIndex<MAX_DIGITS_IN_DIVIDE) {
-        unsigned char dividendDigit = [self digitAtIndex:digitIndex];
+    while ((digitIndex<self.lengthInDigits || ![remainder isZero]) && digitIndex<(MAX_DIGITS_IN_DIVIDE+finalDecimalPointIndex)) {
+        Digit dividendDigit = [self digitAtIndex:digitIndex];
         
         [remainder setDigit:dividendDigit atIndex:remainder.lengthInDigits];//add digit to end
         remainder.decimalPlaces=0;
         
-        unsigned char divideDigit = [remainder simpleDivide:decimalNumber];
+        Digit divideDigit = [remainder simpleDivide:decimalNumber];
         
         [quotient setDigit:divideDigit atIndex:quotient.lengthInDigits];
         DecimalNumber *multiply = [decimalNumber simpleMultiply:divideDigit];
@@ -936,29 +1164,39 @@ typedef NSUInteger DecimalDigitIndex;
     self.decimalPointIndex=myDecimalPointIndex;
     decimalNumber.decimalPointIndex=otherDecimalPointIndex;
     
-    quotient.decimalPointIndex=self.decimalPointIndex+decimalNumber.decimalPlaces;
+    quotient.decimalPointIndex=finalDecimalPointIndex;
     [quotient deletePrecedingZeros];
     
     return quotient;
 }
 
-- (DecimalNumber *)decimalNumberByAdding:(DecimalNumber *)decimalNumber {
-    return [self decimalNumberByAddingDecimalNumber:decimalNumber];
+- (void)addOne {
+    if (!self.decimalPointIndex) {
+        [self insertFirstDigit:1];
+    } else {
+        DecimalDigitIndex indexToChange = self.decimalPointIndex-1;
+        Digit digit = [self digitAtIndex:indexToChange];
+        while (digit==9) {
+            if (indexToChange==0) {
+                [self insertFirstDigit:1];
+                return;
+            } else {
+                [self setDigit:0 atIndex:indexToChange];
+                indexToChange--;
+                digit = [self digitAtIndex:indexToChange];
+            }
+            
+        }
+        [self setDigit:digit+1 atIndex:indexToChange];
+    }
 }
-- (DecimalNumber *)decimalNumberBySubtracting:(DecimalNumber *)decimalNumber {
-    return [self decimalNumberBySubtractingDecimalNumber:decimalNumber];
-}
-- (DecimalNumber *)decimalNumberByMultiplyingBy:(DecimalNumber *)decimalNumber {
-    return [self decimalNumberByMultiplyingByDecimalNumber:decimalNumber];
-}
-- (DecimalNumber *)decimalNumberByDividingBy:(DecimalNumber *)decimalNumber {
-    return [self decimalNumberByDividingByDecimalNumber:decimalNumber];
-}
+
+#endif
 
 #pragma mark - Constants
 
 + (DecimalNumber *)infinity {
-    DecimalNumber *infinity = [[DecimalNumber alloc] initWithInt:1];
+    DecimalNumber *infinity = [[DecimalNumber alloc] initWithDouble:NIL_VALUE];
     infinity.infinite=YES;
     return infinity;
 }
@@ -981,9 +1219,14 @@ typedef NSUInteger DecimalDigitIndex;
     return [[DecimalNumber alloc] init];
 }
 
++ (DecimalNumber *)imaginaryZero {
+    DecimalNumber *zero = [self zero];
+    zero.imaginary=YES;
+    return zero;
+}
+
 + (DecimalNumber *)e {
     return [[DecimalNumber alloc] initWithString:@"2.71828182845904523536028747135266249"];
-#warning IMPRECISE_CONSTANTS
 }
 
 + (DecimalNumber *)pi {
@@ -1009,10 +1252,7 @@ typedef NSUInteger DecimalDigitIndex;
     return [self decimalNumberByMultiplyingBy:conversion];
 }
 
-- (BOOL)isPowerOf10 {
-    DecimalNumber *log = [self logBase10];
-    return [log isInteger];
-}
+#if CUSTOM_DECIMALNUMBER
 
 - (DecimalNumber *)toIntegerPower:(long long int)integerPower {
     BOOL negative = NO;
@@ -1034,50 +1274,77 @@ typedef NSUInteger DecimalDigitIndex;
     return final;
 }
 
++ (DecimalNumber *)tenToPower:(DecimalDigitIndex)powerInt {
+    DecimalNumber *power = [DecimalNumber one];
+    [power appendZeros:powerInt];
+    power.decimalPlaces=0;
+    return power;
+}
+
+#endif
+
+#define MAX_POWER_DENOMINATOR 10
+
 - (DecimalNumber *)toPower:(DecimalNumber *)power {
+#if CUSTOM_DECIMALNUMBER
+    [power deletePrecedingZeros];
+#endif
     if ([self isEqualTo:[DecimalNumber e]]) {
         return [power eToPower];
     }
-    if (!power.decimalPlaces) {
+    if ([self isZero]) {
+        return [DecimalNumber zero];
+    }
+    if ([power isInteger]) {
         return [self toIntegerPower:[power intValue]];
     }
+    DecimalNumber *root = [[DecimalNumber one] decimalNumberByDividingBy:power];
+    if ([root isInteger]) {
+        return [self integerRoot:root];
+    }
     DecimalNumber *denominator = [DecimalNumber one];
+    int denominatorInt = 0;
     DecimalNumber *numerator;
+    
     while (!numerator) {
-        denominator=[denominator decimalNumberByAddingDecimalNumber:[DecimalNumber one]];
+        [denominator addOne];
+        denominatorInt++;
         numerator = [denominator decimalNumberByMultiplyingByDecimalNumber:power];
+#if CUSTOM_DECIMALNUMBER
         if (numerator.decimalPlaces) {
             numerator=nil;
         }
-    }
-    DecimalNumber *answer=[DecimalNumber zero];
-    if ([self doubleValue]) {
-        DecimalNumber *toPower = [self toIntegerPower:[numerator intValue]];
-        answer = [toPower integerRoot:denominator];
-        /*
-        @try {
-            
-            NSLog(@"Exponent worked %@^%@=%@",[self display], [power display], [answer display]);
+#else
+        if (![numerator isInteger]) {
+            numerator=nil;
         }
-        @catch (NSException *exception) {
-            NSLog(@"Exponent %@^%@ too erratic %@", [self display], [power display], exception);
-            DecimalNumber *nonPreciseAnswer = [DecimalNumber number:pow([self doubleValue], [power doubleValue])];
-            NSLog(@"Evaluate %@", [nonPreciseAnswer display]);
-            answer=nonPreciseAnswer;
+#endif
+        if (denominatorInt>MAX_POWER_DENOMINATOR) {
+#if CUSTOM_DECIMALNUMBER
+            DecimalDigitIndex denominatorPower = power.decimalPlaces;
+            denominator = [DecimalNumber tenToPower:denominatorPower];
+            numerator = [power decimalCopy];
+            numerator.decimalPlaces=0;
+#else
+            return [[DecimalNumber alloc] initWithDouble:pow([self.data doubleValue], [power.data doubleValue])];
+#endif
         }
-         */
     }
+    DecimalNumber *toPower = [self toIntegerPower:[numerator intValue]];
+    DecimalNumber *answer = [toPower integerRoot:denominator];
     
     return answer;
 }
 
 - (DecimalNumber *)factorial {
-    if (self.negative||[self intValue]<1) {
-        return [DecimalNumber one];
-    } else {
-        DecimalNumber *factorialOfOneMinus = [[self decimalNumberBySubtractingDecimalNumber:[DecimalNumber one]] factorial];//recursion
-        return [self decimalNumberByMultiplyingByDecimalNumber:factorialOfOneMinus];
+    DecimalNumber *toMultiply = [DecimalNumber two];
+    DecimalNumber *factorial = [DecimalNumber one];
+    while (![self isLessThan:toMultiply]) {//self is greater than or equal to toMultiply
+        factorial = [factorial decimalNumberByMultiplyingByDecimalNumber:toMultiply];
+        
+        [toMultiply addOne];
     }
+    return factorial;
 }
 
 - (DecimalNumber *)eToPower {//uses taylor series
@@ -1085,7 +1352,7 @@ typedef NSUInteger DecimalDigitIndex;
     BOOL negative = positiveExponent.negative;
     positiveExponent.negative=NO;
     DecimalNumber *sum = [DecimalNumber one];
-    for (long long int power=1; power<=30; power++) {
+    for (long long int power=1; power<=20; power++) {
         DecimalNumber *powerNumber = [[DecimalNumber alloc] initWithInt:power];
         DecimalNumber *toPower = [self toIntegerPower:power];
         DecimalNumber *factorial = [powerNumber factorial];
@@ -1098,18 +1365,22 @@ typedef NSUInteger DecimalDigitIndex;
     return sum;
 }
 
-- (DecimalNumber *)naturalLog {
+- (DecimalNumber *)naturalLog {//newton's method
     //g-1+n/e^g=x
+    if ([self isEqualTo:[DecimalNumber e]]) {
+        return [DecimalNumber one];
+    }
     if (![self isZero]) {
+        DecimalNumber *one = [DecimalNumber one];
         DecimalNumber *lowerGuess = [DecimalNumber zero];
         while ([[lowerGuess eToPower] isLessThan:self]) {
-            lowerGuess=[lowerGuess decimalNumberByAddingDecimalNumber:[DecimalNumber one]];
+            lowerGuess=[lowerGuess decimalNumberByAddingDecimalNumber:one];
         }
         DecimalNumber *guess = lowerGuess;
-        for (int n=0; n<=50; n++) {
+        for (int n=0; n<=20; n++) {
             if (!guess.infinite) {
                 DecimalNumber *previousGuess = [guess decimalCopy];
-                guess=[previousGuess decimalNumberBySubtractingDecimalNumber:[DecimalNumber one]];
+                guess=[previousGuess decimalNumberBySubtractingDecimalNumber:one];
                 DecimalNumber *eToPower = [previousGuess eToPower];
                 guess=[guess decimalNumberByAddingDecimalNumber:[self decimalNumberByDividingByDecimalNumber:eToPower]];
             }
@@ -1160,7 +1431,7 @@ typedef NSUInteger DecimalDigitIndex;
     if (self.negative) {
         guess.imaginary=YES;
     }
-    for (int n=0; n<20; n++) {
+    for (int n=0; n<10; n++) {
         DecimalNumber *previousGuess = [guess decimalCopy];
         guess = [positiveRegularSelf decimalNumberByDividingByDecimalNumber:previousGuess];
         guess = [guess decimalNumberByAddingDecimalNumber:previousGuess];
@@ -1189,351 +1460,262 @@ typedef NSUInteger DecimalDigitIndex;
     return guess;
 }
 
-- (DecimalNumber *)square {
-    return [self decimalNumberByMultiplyingByDecimalNumber:self];
-}
+
 
 - (DecimalNumber *)percent {
     return [self decimalNumberByMultiplyingByDecimalNumber:[[DecimalNumber alloc] initWithString:@".01"]];
 }
 
-- (NumberValue *)numberValue {
-    NumberValue *numberValue;
-    if (self.imaginary) {
-        numberValue=[NumberValue value:0];
-        numberValue.imaginary=[self decimalCopy];
-    } else {
-        numberValue = [NumberValue number:[self decimalCopy]];
-    }
-    return numberValue;
-}
 
-#pragma mark - Expression
-
-- (BOOL)isLikeTermsWith:(id<MathExpressionProtocol>)other {
-    return [[Expression expressionType:OperationAdd operand:self additionalOperands:@[other]] niceNumber];
-}
-
-- (id <MathExpressionProtocol>)add:(id<MathExpressionProtocol>)other {
-    if ([self isLikeTermsWith:other]) {
-        return [Expression expressionForValue:[[Expression expressionType:OperationAdd operand:self additionalOperands:@[other]] numberValue]];
-    } else {
-        return nil;
-    }
-}
-
-- (id <MathExpressionProtocol>)secondDerivativeWithRespectTo:(NSString *)variable {
-    return [DecimalNumber zero];
-}
-
-- (DecimalNumber *)monomialDegreeOfVariable:(NSString *)variable {
-    return [DecimalNumber zero];
-}
-
-- (id <MathExpressionProtocol>)monomialCoefficient {
-    return [self copy];
-}
-
-- (RootOneVariable)maximaAndMinimaWithIndependentVariable:(NSString *)variable {//none
-    RootOneVariable maxMin = ^double(double guess, int precision) {
-        return NIL_VALUE;//nil
-    };
-    return maxMin;
-}
-
-- (MaxMinType)typeOfPoint:(double)x forVariable:(NSString *)variable {
-    return TypeNone;
-}
-
-- (NSSet *)variables {//strings
-    return nil;
-}
-
-- (NSString *)independentVariable {
-    return @"x";//just to avoid crashes
-}
-
-- (NSString *)dependentVariable {
-    return @"y";
-}
-
-- (id <MathExpressionProtocol>)partialDerivativeWithRespectTo:(NSString *)independentVariable {
-    return [self derivative];
-}
-
-- (id <MathExpressionProtocol>)derivativeWithRespectTo:(NSString *)variable partial:(BOOL)partial {
-    return [self derivative];
-}
-
-- (id <MathExpressionProtocol>)derivativeWithRespectTo:(NSString *)variable {
-    return [self derivative];
-}
-
-- (Function)slopeWithRespectTo:(NSString *)variable {
-    return [self slope];
-}
-
-- (Function2Inputs)function {
-    double myValue=[self doubleValue];
-    return ^(double x, double y) {
-        return myValue;
-    };
-}
-
-- (Function)slope {
-    double mySlope=0;
-    return ^(double x) {
-        return mySlope;
-    };
-}
-
-- (RootImplicit)rootWithInput:(NSString *)inputVariable andGuess:(NSString *)guessVariable {
-    double myDoubleValue = [self doubleValue];
-    BOOL isARoot = !myDoubleValue;
-    RootImplicit root;
-    if (isARoot) {
-        root = ^(double x, double guess, int precision) {
-            return guess;
-        };
-    } else {
-        root = ^(double x, double guess, int precision) {
-            return NIL_VALUE;
-        };
-    }
-    return root;
-}
-
-- (RootOneVariable)rootWithVariable:(NSString *)variable {
-    double myDoubleValue = [self doubleValue];
-    BOOL isARoot = !myDoubleValue;
-    RootOneVariable root;
-    if (isARoot) {
-        root = ^(double guess, int precision) {
-            return guess;
-        };
-    } else {
-        root = ^(double guess, int precision) {
-            return NIL_VALUE;
-        };
-    }
-    return root;
-}
-
-- (Function)functionWithVariable:(NSString *)variable {
-    double myValue = [self doubleValue];
-    return ^(double x) {
-        return myValue;
-    };
-}
-
-- (Function2Inputs)functionWithVariables:(NSString *)var1 :(NSString *)var2 {
-    double myValue = [self doubleValue];
-    return ^(double x, double y) {
-        return myValue;
-    };
-}
-
-- (id <MathExpressionProtocol>)simplified {
-    return [self copy];
-}
-
-- (id <MathExpressionProtocol>)makeNegative {
-    DecimalNumber *negative = [self decimalCopy];
-    negative.negative=!negative.negative;
-    return negative;
-}
-
-- (id <MathExpressionProtocol>)multiplyBy:(id<MathExpressionProtocol>)other {
-    return [Expression expressionForValue:[[self numberValue] multiplyBy:[other numberValue]]];
-}
-
-- (BOOL)niceNumber {
-    return [self doubleValue]==[self intValue];
-}
-
-- (BOOL)isSquare {
-    double value = [self doubleValue];
-    return floor(sqrt(value))==sqrt(value)&&!self.imaginary;
-}
-
-- (DecimalNumber *)derivative {
-    return [DecimalNumber zero];
-}
-
-- (BOOL)isConstant {
-    return YES;
-}
-
-- (DecimalNumber *)factorOut:(DecimalNumber *)factor {//factor constant out of number
-    DecimalNumber *factoredOut = [self decimalNumberByDividingBy:factor];//divide
-    if (self.imaginary&&factor.imaginary) {
-        factoredOut=[factoredOut decimalNumberByMultiplyingBy:(DecimalNumber *)[DecimalNumber negativeOne]];
-    }
-    return factoredOut;
-}
-
-- (NSSet *)factors {
-    
-    NSMutableSet *factors = [NSMutableSet set];
-    
-    @autoreleasepool {
-        DecimalNumber *positiveSelf = (DecimalNumber *)[self copy];
-        if ([self doubleValue]<0) {
-            [factors addObject:[DecimalNumber number:-1]];
-            positiveSelf=[[DecimalNumber zero] decimalNumberBySubtracting:positiveSelf];
-        }
-        positiveSelf.imaginary=NO;
-        unsigned long long possibleFactor = 2;
-        DecimalNumber *mySqrt = [positiveSelf squareRoot];
-        double maxFactor = [mySqrt doubleValue];
-        while (possibleFactor<maxFactor) {
-            void(^checkFactor)(void) = ^(void) {
-                DecimalNumber *factorNumber = [[DecimalNumber alloc] initWithInt:possibleFactor];
-                DecimalNumber *dividedBy = [positiveSelf decimalNumberByDividingBy:factorNumber];
-                if ([dividedBy intValue]==[dividedBy doubleValue]) {
-                    [factors addObject:factorNumber];
-                    [factors addObject:dividedBy];
-                }
-            };
-            
-            @autoreleasepool {
-                checkFactor();
-            }
-            
-            possibleFactor++;
-        }
-        if ([mySqrt isInteger]) {
-            [factors addObject:mySqrt];
-        }
-        [factors addObject:[self copy]];
-        if (self.imaginary) [factors addObject:[self.class i]];// to factor out i
-    }
-    
-    return [factors copy];
-}
-
-- (id <MathExpressionProtocol>)reciprocal {
-    return [Expression expressionType:OperationReciprocal operand:self additionalOperands:nil];
-}
-
-- (double)value {
-    return [self doubleValue];
-}
-
-- (BOOL)isConstantWithRespectTo:(NSString *)variables, ... NS_REQUIRES_NIL_TERMINATION {
-    return YES;
-}
-
-- (BOOL)isConstantWithRespectToVariables:(NSString *)firstVar :(va_list)variables {
-    return YES;
-}
-
-- (Equation *)equationColored:(id)color {
-    Equation *line = [[FunctionEquation alloc] initWithExpression:self];
-    line.color=color;
-    return line;
-}
-
-- (id <MathExpressionProtocol>)polynomialEstimateAtX:(double)x maxDegree:(unsigned int)degree withVariable:(NSString *)variable {
-    return [self copy];
-}
-
-- (RootOneVariable)solveWhenEqualTo:(id<MathExpressionProtocol>)other {
-    if ([self isEqualTo:other]) {
-        double myNumber = [self doubleValue];
-        return ^double(double x, int precision) {
-            return myNumber;
-        };
-    } else {
-        return ^double(double x, int precision) {
-            return NIL_VALUE;
-        };
-    }
-}
-
-+ (NSSet *)factorsOfDouble:(double)number {//not including 1
-    NSMutableSet *factorSet = [NSMutableSet set];
-    if (number==1) {
-        return [NSSet set];
-    }
-    if (floor(number)==number) {
-        int positiveNumber = number;
-        if (positiveNumber<0) {
-            positiveNumber*=-1;
-        }
-        for (int possibleFactor=2; possibleFactor<=positiveNumber; possibleFactor++) {
-            int remainder = (int)positiveNumber%possibleFactor;
-            if (!remainder) {//is factor because no remainder
-                int factor = possibleFactor;
-                NSNumber *expressionNumber = [NSNumber numberWithDouble:factor];
-                [factorSet addObject:expressionNumber];
-            }
-        }
-    }
-    if (number<0) {
-        number*=-1;
-        [factorSet addObject:[NSNumber numberWithDouble:-1]];//factor out negative
-    }
-    [factorSet addObject:[NSNumber numberWithDouble:number]];//in case not int
-    
-    return [factorSet copy];
-}
-
-- (id <MathExpressionProtocol>)monomialSimplify {
-    return self;
-}
-
-- (id <MathExpressionProtocol>)antiderivativeWithRespectTo:(NSString *)variable {//∫(c)dx = cx
-    Expression *x = [Expression variable:variable];
-    Expression *multiplyByX = [Expression expressionType:OperationMultiply operand:self additionalOperands:@[x]];
-    return multiplyByX;
-}
-
-- (BOOL)isMonomial {
-    return YES;
-}
-
-#define DEFINITE_INTEGRAL 10000
-
-- (Function2Inputs)definiteIntegralWithRespectTo:(NSString *)variable {
-    Function2Inputs definiteIntegral;
-    id <MathExpressionProtocol> antiderivative = [self antiderivativeWithRespectTo:variable];
-    if (antiderivative) {
-        Function antidiff = [antiderivative functionWithVariable:variable];
-        definiteIntegral = ^double (double start, double end) {
-            return antidiff(end)-antidiff(start);
-        };
-    } else {
-        Function myFunction = [self functionWithVariable:variable];
-        definiteIntegral = ^double (double start, double end) {
-            double increment = (end-start)/DEFINITE_INTEGRAL;
-            double sum = 0;
-            if (increment>0) {
-                for (double n = start; n<end; n+=increment) {
-                    double valueAtN = myFunction(n);
-                    double area = valueAtN*increment;
-                    sum+=area;
-                }
-            } else {
-                for (double n = start; n>end; n+=increment) {
-                    double valueAtN = myFunction(n);
-                    double area = valueAtN*increment;
-                    sum+=area;
-                }
-            }
-            return sum;
-        };
-    }
-    return definiteIntegral;
-}
-
-- (Function2Inputs)slopeWithIndependentVariable:(NSString *)var1 andOtherVariable:(NSString *)var2 {
-    id <MathExpressionProtocol> derivative = [self partialDerivativeWithRespectTo:var1];
-    return [derivative functionWithVariables:var1 :var2];
-}
 
 - (id)forwardingTargetForSelector:(SEL)aSelector {
     return [NumberValue number:self];
+}
+
+
+#if CUSTOM_DECIMALNUMBER
+
+#else
+
+- (BOOL)isLessThan:(DecimalNumber *)other {
+    NSComparisonResult result = [self compare:other];
+    return result==NSOrderedAscending;
+}
+
+- (BOOL)isGreaterThan:(DecimalNumber *)other {
+    NSComparisonResult result = [self compare:other];
+    return result==NSOrderedDescending;
+}
+
+- (NSComparisonResult)compare:(DecimalNumber *)other {
+    if (![other isKindOfClass:self.class]) {
+        return NO;
+    }
+    return [self.data compare:other.data];
+}
+
+- (DecimalNumber *)decimalCopy {
+    DecimalNumber *copy = [[self.class alloc] init];
+    copy.data=[self.data copy];
+    copy.imaginary=self.imaginary;
+    copy.infinite=self.infinite;
+    return copy;
+}
+
+- (BOOL)negative {
+    BOOL negative = [self isLessThan:[DecimalNumber zero]];
+    return negative;
+}
+
+- (void)setNegative:(BOOL)negative {
+    if (self.negative!=negative) {//change
+        self.data = [self.data decimalNumberByMultiplyingBy:[NSDecimalNumber decimalNumberWithMantissa:1 exponent:0 isNegative:YES]];
+    }
+}
+
+- (BOOL)isInteger {
+    NSString *string = [self.data stringValue];
+    BOOL decimal = [string containsString:@"."];
+    BOOL exponent = [string containsString:@"E"];
+    if (exponent) {
+        BOOL negativeExponent = [string containsString:@"E-"];//definately not int
+        if (negativeExponent) {
+            return NO;
+        } else {
+            return YES;//positive exponent is an integer
+        }
+    }
+    return !decimal;
+}
+
+- (BOOL)isZero {
+    return [self.data doubleValue]==0;
+}
+
+- (id)init {
+    if (self=[super init]) {
+        self.data = [[NSDecimalNumber alloc] initWithInt:0];
+    }
+    return self;
+}
+
+- (id)initWithDouble:(double)doubleValue {
+    if (self=[self init]) {
+        self.data=[[NSDecimalNumber alloc] initWithDouble:doubleValue];
+    }
+    return self;
+}
+
+- (double)doubleValue {
+    return [self.data doubleValue];
+}
+
+- (id)initWithInt:(long long)intValue {
+    if (self=[self init]) {
+        self.data = [[NSDecimalNumber alloc] initWithLongLong:intValue];
+    }
+    return self;
+}
+
+- (long long)intValue {
+    return [self.data longLongValue];
+}
+
+- (id)initWithString:(NSString *)string {
+    if (self=[self init]) {
+        if ([string hasSuffix:@"i"]) {
+            self.imaginary=YES;
+        }
+        if ([string containsString:@"∞"]) {
+            self.infinite=YES;
+        }
+        self.data = [NSDecimalNumber decimalNumberWithString:string];
+    }
+    return self;
+}
+
+- (NSString *)stringValue {
+    return [self.data description];
+}
+
++ (DecimalNumber *)nsDecimalNumber:(NSDecimalNumber *)decimalNumber {
+    DecimalNumber *result = [[self alloc] init];
+    
+    result.data=decimalNumber;
+    return result;
+}
+
+- (DecimalNumber *)decimalNumberByAddingDecimalNumber:(DecimalNumber *)decimalNumber {
+    DecimalNumber *answer;
+    @try {
+        answer = [self.class nsDecimalNumber:[self.data decimalNumberByAdding:decimalNumber.data]];
+    }
+    @catch (NSException *exception) {
+        answer = [DecimalNumber numberNotANumber];
+    }
+    return answer;
+}
+
+- (DecimalNumber *)decimalNumberBySubtractingDecimalNumber:(DecimalNumber *)decimalNumber {
+    DecimalNumber *answer;
+    @try {
+        answer = [self.class nsDecimalNumber:[self.data decimalNumberBySubtracting:decimalNumber.data]];
+    }
+    @catch (NSException *exception) {
+        answer = [DecimalNumber numberNotANumber];
+    }
+    return answer;
+}
+
+- (DecimalNumber *)decimalNumberByMultiplyingByDecimalNumber:(DecimalNumber *)decimalNumber {
+    DecimalNumber *answer;
+    @try {
+        answer = [self.class nsDecimalNumber:[self.data decimalNumberByMultiplyingBy:decimalNumber.data]];
+    }
+    @catch (NSException *exception) {
+        answer = [DecimalNumber numberNotANumber];
+    }
+    return answer;
+}
+
+- (DecimalNumber *)decimalNumberByDividingByDecimalNumber:(DecimalNumber *)decimalNumber {
+    if ([decimalNumber isZero]) {
+        return [DecimalNumber infinity];
+    }
+    if ([decimalNumber isInfinite]) {
+        return [DecimalNumber zero];
+    }
+    DecimalNumber *answer;
+    @try {
+        answer = [self.class nsDecimalNumber:[self.data decimalNumberByDividingBy:decimalNumber.data]];
+    }
+    @catch (NSException *exception) {
+        answer = [DecimalNumber numberNotANumber];
+    }
+    return answer;
+}
+
+- (BOOL)isEqualTo:(DecimalNumber *)other {
+    if (![other isMemberOfClass:self.class]) {
+        return NO;
+    }
+    return [self compare:other]==NSOrderedSame;
+}
+
+- (DecimalNumber *)toIntegerPower:(long long)integerPower {
+    BOOL negative = integerPower<0;
+    NSUInteger positivePower;
+    if (negative) {
+        positivePower=-1*integerPower;
+    } else {
+        positivePower=integerPower;
+    }
+    DecimalNumber *positiveExponent = [self.class nsDecimalNumber:[self.data decimalNumberByRaisingToPower:positivePower]];
+    DecimalNumber *result;
+    if (negative) {
+        result = [[DecimalNumber one] decimalNumberByDividingByDecimalNumber:positiveExponent];
+    } else {
+        result = positiveExponent;
+    }
+    return result;
+}
+
+- (void)addOne {
+    self.data = [self.data decimalNumberByAdding:[NSDecimalNumber one]];
+}
+
++ (DecimalNumber *)decimalNumberWithString:(NSString *)string {
+    return [[self alloc] initWithString:string];
+}
+
+- (BOOL)numericallyEqualTo:(DecimalNumber *)decimalNumber {
+    double difference = [[self decimalNumberBySubtracting:decimalNumber] doubleValue];
+    return absolute(difference)<.000000001;
+}
+
+- (BOOL)isNotANumber {
+    return self.infinite||[self.data isEqual:[NSDecimalNumber notANumber]];
+}
+
++ (DecimalNumber *)numberNotANumber {
+    return [self nsDecimalNumber:[NSDecimalNumber notANumber]];
+}
+
+- (NSDecimalNumber *)data {
+    if (!_data) {
+        _data = [[NSDecimalNumber alloc] init];
+    }
+    return _data;
+}
+
+- (void)setData:(NSDecimalNumber *)data {
+    if (![data isKindOfClass:[NSDecimalNumber class]]) {
+        if ([data respondsToSelector:@selector(decimalValue)]) {
+            data = [NSDecimalNumber decimalNumberWithDecimal:[data decimalValue]];
+        } else if ([data isKindOfClass:[NSData class]]) {
+            data = [NSDecimalNumber zero];
+        } else {
+            abort();
+        }
+    }
+    _data=data;
+}
+
+@synthesize data=_data;
+
+#endif
+
+- (DecimalNumber *)decimalNumberByAdding:(DecimalNumber *)decimalNumber {
+    return [self decimalNumberByAddingDecimalNumber:decimalNumber];
+}
+- (DecimalNumber *)decimalNumberBySubtracting:(DecimalNumber *)decimalNumber {
+    return [self decimalNumberBySubtractingDecimalNumber:decimalNumber];
+}
+- (DecimalNumber *)decimalNumberByMultiplyingBy:(DecimalNumber *)decimalNumber {
+    return [self decimalNumberByMultiplyingByDecimalNumber:decimalNumber];
+}
+- (DecimalNumber *)decimalNumberByDividingBy:(DecimalNumber *)decimalNumber {
+    return [self decimalNumberByDividingByDecimalNumber:decimalNumber];
 }
 
 @end

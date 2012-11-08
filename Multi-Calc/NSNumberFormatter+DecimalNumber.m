@@ -14,25 +14,14 @@
 @implementation NSNumberFormatter (DecimalNumber)
 
 + (NSString *)stringFromDecimal:(DecimalNumber *)number {
-    if ([number isInfinite]) {
-        return @"∞";
-    }
     if ([number numericallyEqualTo:[DecimalNumber e]]) {
         return @"e";
     }
+    if ([number numericallyEqualTo:[DecimalNumber pi]]) {
+        return @"π";
+    }
     NSString *descriptionUnrounded = [number stringValue];
     NSString *descriptionRounded = [descriptionUnrounded roundDecimalPlaces:(int)[self decimalNumberFormatter].maximumFractionDigits];
-    if (number.imaginary) {
-        if (![descriptionRounded isEqualToString:@"0"]) {
-            descriptionRounded=[descriptionRounded stringByAppendingString:@"i"];
-            if ([descriptionRounded isEqualToString:@"1i"]) {
-                descriptionRounded=@"i";
-            } else if ([descriptionRounded isEqualToString:@"-1i"]) {
-                descriptionRounded = @"-i";
-            }
-        }
-        
-    }
     return descriptionRounded;
 }
 

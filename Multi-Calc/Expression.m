@@ -759,33 +759,45 @@
         NSArray *notConstants = [self filterOperands:^(id <MathExpressionProtocol> object){
             return (BOOL)![object isConstant];
         }];
-        if ([constants count]) {//no constants, uh oh
+        if ([constants count]) {
             if (notConstants.count>1) {//more than one not constant (uh oh)
-                //id <MathExpressionProtocol> notConstantDerivative = [[Expression expressionType:OperationMultiply operand:[notConstants objectAtIndex:0] additionalOperands:[notConstants subarrayWithRange:NSMakeRange(1, notConstants.count-1)]] derivativeWithRespectTo:variable partial:partial];
-                //derivative = [Expression expressionType:OperationMultiply operand:[constants objectAtIndex:0] additionalOperands:[[constants subarrayWithRange:NSMakeRange(1, constants.count-1)] arrayByAddingObject:notConstantDerivative]];
+                id <MathExpressionProtocol> notConstantDerivative = [[Expression expressionType:OperationMultiply allOperands:notConstants] antiderivativeWithRespectTo:variable];
+                antiderivative = [Expression expressionType:OperationMultiply allOperands:[constants  arrayByAddingObject:notConstantDerivative]];
             } else {//good, simple, just factor out constants
-                id <MathExpressionProtocol> notConstantDerivative = [[notConstants lastObject] antiderivativeWithRespectTo:variable];
-                if (notConstantDerivative) {
-                    antiderivative = [Expression expressionType:OperationMultiply operand:[constants objectAtIndex:0] additionalOperands:[[constants subarrayWithRange:NSMakeRange(1, constants.count-1)] arrayByAddingObject:notConstantDerivative]];
+                id <MathExpressionProtocol> notConstantIntegral = [[notConstants lastObject] antiderivativeWithRespectTo:variable];
+                if (notConstantIntegral) {
+                    antiderivative = [Expression expressionType:OperationMultiply allOperands:[constants arrayByAddingObject:notConstantIntegral]];
                 }
                 
             }
-        }/* else {
+        } else {//no constants, uh oh
             if (self.additionalOperands.count>1) {//need to operate on only 2 at a time
                 //expressionsToCompile = self.operands.count-1;
-                derivative = [[self dividedIntoOperationsOfTwoOperands] derivativeWithRespectTo:variable partial:partial];
+                antiderivative = [[self dividedIntoOperationsOfTwoOperands] antiderivativeWithRespectTo:variable];
             } else {//only two operands
                 //derivative of fg is f'g+fg'
-                id <MathExpressionProtocol> secondOperand = [self.additionalOperands lastObject];
-                id <MathExpressionProtocol> firstValue = [Expression expressionType:OperationMultiply operand:[self.operand derivativeWithRespectTo:variable partial:partial] additionalOperands:@[secondOperand]];
-                id <MathExpressionProtocol> secondValue = [Expression expressionType:OperationMultiply operand:self.operand additionalOperands:@[[secondOperand derivativeWithRespectTo:variable partial:partial]]];
-                derivative = [Expression expressionType:OperationAdd operand:firstValue additionalOperands:@[secondValue]];
+                //by parts
+                //∫ f(x)*g'(x) dx = f(x)*g(x) - (∫ f'(x)g(x) dx)
+                
+                id <MathExpressionProtocol> f = self.operand;
+                id <MathExpressionProtocol> gPrime = [self.additionalOperands lastObject];
+                
+                id <MathExpressionProtocol> g = [gPrime antiderivativeWithRespectTo:variable];//might not work
+                id <MathExpressionProtocol> fPrime = [f derivativeWithRespectTo:variable];
+                
+                id <MathExpressionProtocol> product = [Expression expressionType:OperationMultiply operand:f additionalOperands:@[g]];
+                id <MathExpressionProtocol> integral = [[Expression expressionType:OperationMultiply operand:fPrime additionalOperands:@[g]] antiderivativeWithRespectTo:variable];
+                
+                antiderivative = [Expression expressionType:OperationAdd operand:product additionalOperands:@[[integral makeNegative]]];
             }
-        }*/
+        }
     } else if (self.operation==OperationNegative) {
         antiderivative = [Expression expressionType:OperationMultiply operand:[DecimalNumber number:-1] additionalOperands:@[[self.operand antiderivativeWithRespectTo:variable]]];
+    } else if (self.operation==OperationReciprocal) {
+        Expression *toPower = [Expression expressionType:OperationPower operand:[self.operand copy] additionalOperands:@[[DecimalNumber negativeOne]]];
+        antiderivative = [toPower antiderivativeWithRespectTo:variable];
     }
-    id <MathExpressionProtocol> simplified = antiderivative;//[antiderivative simplified];
+    id <MathExpressionProtocol> simplified = [antiderivative simplified];
     NSLog(@"Antiderivative for %@ is %@", self, simplified);
     return simplified;
 }
@@ -1070,6 +1082,14 @@
     return expression;
 }
 
++ (Expression *)expressionType:(Operation)operation allOperands:(NSArray *)allOperands {
+    return [self expressionType:operation operand:[allOperands objectAtIndex:0] additionalOperands:[allOperands subarrayWithRange:NSMakeRange(1, allOperands.count-1)]];
+}
+
++ (Expression *)expressionType:(Operation)operation singleOperand:(id <MathExpressionProtocol>)operand {
+    return [self expressionType:operation operand:operand additionalOperands:nil];
+}
+
 - (id <MathExpressionProtocol>)flattenMultiplicationAndAddition {
     Expression *simplified = [self copy];
     //flatten multiplication and addition (3*5)*2 -> 3*5*2
@@ -1154,7 +1174,7 @@
             if (simplifiedFirst) {
                 simplified=[Expression expressionType:simplified.operation operand:niceValue additionalOperands:notNiceOperands];
             } else {
-                simplified=[Expression expressionType:simplified.operation operand:[notNiceOperands objectAtIndex:0] additionalOperands:[[notNiceOperands subarrayWithRange:NSMakeRange(1, notNiceOperands.count-1)] arrayByAddingObject:niceValue]];
+                simplified=[Expression expressionType:simplified.operation allOperands:[notNiceOperands arrayByAddingObject:niceValue]];
             }
         }
         if (!simplified.additionalOperands.count) {
@@ -1210,7 +1230,14 @@
             DecimalNumber *degree = [self monomialDegreeOfVariable:variable];
             [variableDegrees setObject:degree forKey:variable];
         }
-        id <MathExpressionProtocol> addedCoefficients = [[Expression expressionType:OperationAdd operand:coefficient additionalOperands:@[otherCoefficient]] simplified];
+        BOOL simplify = YES;//prevent infinite recusion
+        if ([coefficient isEqualTo:self]&&[other isEqualTo:otherCoefficient]) {
+            simplify=NO;
+        }
+        id <MathExpressionProtocol> addedCoefficients = [Expression expressionType:OperationAdd operand:coefficient additionalOperands:@[otherCoefficient]];
+        if (simplify) {
+            addedCoefficients = [addedCoefficients simplified];
+        }
         return [Expression monomialWithCoefficient:addedCoefficients andVariableDegrees:[variableDegrees copy]];
     } else {
         return nil;
@@ -1246,6 +1273,9 @@
         
         simplified = [simplified monomialSimplify];
         
+        if (![simplified isMemberOfClass:self.class]) {
+            return simplified;
+        }
         simplified=[simplified flattenMultiplicationAndAddition];
         
         simplified = [simplified combineOperands];
@@ -1488,11 +1518,11 @@
         }];
         if ([constants count]) {
             if (notConstants.count>1) {
-                id <MathExpressionProtocol> notConstantDerivative = [[Expression expressionType:OperationMultiply operand:[notConstants objectAtIndex:0] additionalOperands:[notConstants subarrayWithRange:NSMakeRange(1, notConstants.count-1)]] derivativeWithRespectTo:variable partial:partial];
-                derivative = [Expression expressionType:OperationMultiply operand:[constants objectAtIndex:0] additionalOperands:[[constants subarrayWithRange:NSMakeRange(1, constants.count-1)] arrayByAddingObject:notConstantDerivative]];
+                id <MathExpressionProtocol> notConstantDerivative = [[Expression expressionType:OperationMultiply allOperands:notConstants] derivativeWithRespectTo:variable partial:partial];
+                derivative = [Expression expressionType:OperationMultiply allOperands:[constants arrayByAddingObject:notConstantDerivative]];
             } else {
                 id <MathExpressionProtocol> notConstantDerivative = [[notConstants lastObject] derivativeWithRespectTo:variable partial:partial];
-                derivative = [Expression expressionType:OperationMultiply operand:[constants objectAtIndex:0] additionalOperands:[[constants subarrayWithRange:NSMakeRange(1, constants.count-1)] arrayByAddingObject:notConstantDerivative]];
+                derivative = [Expression expressionType:OperationMultiply allOperands:[constants arrayByAddingObject:notConstantDerivative]];
             }
         } else {
             if (self.additionalOperands.count>1) {//need to operate on only 2 at a time
@@ -1513,7 +1543,7 @@
         derivative = copy;
     } else if (self.operation==OperationPower) {
         if (self.additionalOperands.count>1) {
-            derivative = [[self dividedIntoOperationsOfTwoOperands] derivativeWithRespectTo:variable partial:partial];
+            derivative = [[self dividedIntoOperationsOfTwoOperands] derivativeWithRespectTo:variable partial:partial];//recurse
         } else if ([[self.additionalOperands objectAtIndex:0] isConstant]) {//exponent constant
             NSObject  <MathExpressionProtocol> * base = self.operand;
             NumberValue *exponent = [[self.additionalOperands objectAtIndex:0] numberValue];
@@ -1531,11 +1561,16 @@
             derivative = [Expression expressionType:OperationMultiply operand:exponentExpression additionalOperands:operands];
         } else {//exponent not constant
             id  <MathExpressionProtocol> base = self.operand;
-            id <MathExpressionProtocol> exponent = [self.additionalOperands objectAtIndex:0];
-            if ([base isEqualTo:[DecimalNumber e]]&&[exponent isEqualTo:[Expression variable:variable]]) {//e^x!
-                return [self copy];
+            id <MathExpressionProtocol> exponent = self.additionalOperands[0];//first additional operand (only one)
+            
+            id <MathExpressionProtocol> exponentPrime = [exponent derivativeWithRespectTo:variable partial:partial];
+            
+            id <MathExpressionProtocol> selfCopy = [self copy]; // a^u or e^u
+            
+            if ([base isEqualTo:[DecimalNumber e]]) {
+                derivative = [Expression expressionType:OperationMultiply operand:selfCopy additionalOperands:@[exponentPrime]];
             } else {
-                derivative = [Expression expressionType:OperationMultiply operand:[self copy] additionalOperands:[NSArray arrayWithObjects:[Expression expressionType:OperationLn operand:base additionalOperands:nil], [exponent derivativeWithRespectTo:variable partial:partial], nil]];
+                derivative = [Expression expressionType:OperationMultiply operand:selfCopy additionalOperands:@[[Expression expressionType:OperationLn operand:base additionalOperands:nil], [exponent derivativeWithRespectTo:variable partial:partial]]];
             }
         }
     } else if (self.operation==OperationDivide) {
@@ -1549,11 +1584,11 @@
                 return (BOOL)![object isConstantWithRespectTo:variable, nil];
             }];
             if (notConstants.count>1) {
-                id <MathExpressionProtocol> notConstantDerivative = [[Expression expressionType:OperationDivide operand:[notConstants objectAtIndex:0] additionalOperands:[notConstants subarrayWithRange:NSMakeRange(1, notConstants.count-1)]] derivativeWithRespectTo:variable partial:partial];
-                derivative = [Expression expressionType:OperationDivide operand:[constants objectAtIndex:0] additionalOperands:[[constants subarrayWithRange:NSMakeRange(1, constants.count-1)] arrayByAddingObject:notConstantDerivative]];
+                id <MathExpressionProtocol> notConstantDerivative = [[Expression expressionType:OperationDivide allOperands:notConstants] derivativeWithRespectTo:variable partial:partial];
+                derivative = [Expression expressionType:OperationDivide allOperands:[constants arrayByAddingObject:notConstantDerivative]];
             } else {//onl
                 id <MathExpressionProtocol> notConstantDerivative = [[notConstants lastObject] derivativeWithRespectTo:variable partial:partial];
-                derivative = [Expression expressionType:OperationMultiply operand:[constants objectAtIndex:0] additionalOperands:[[constants subarrayWithRange:NSMakeRange(1, constants.count-1)] arrayByAddingObject:notConstantDerivative]];
+                derivative = [Expression expressionType:OperationMultiply allOperands:[constants arrayByAddingObject:notConstantDerivative]];
             }
         } else {
             if (self.additionalOperands.count>1) {
@@ -1935,6 +1970,8 @@
     } else if (self.operation==OperationMultiply) {
         return YES;
     } else if (self.operation==OperationDivide) {
+        return YES;
+    } else if (self.operation==OperationPower) {
         return YES;
     } else if (self.operation==OperationPermutation) {
         return YES;

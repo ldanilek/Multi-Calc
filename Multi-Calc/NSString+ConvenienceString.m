@@ -583,7 +583,11 @@
 }
 
 - (NSString *)deleteSubstring:(NSString *)substring {
-    return [self stringByReplacingOccurrencesOfString:substring withString:@""];
+    NSString *deleted = self;
+    if (substring) {
+        deleted = [self stringByReplacingOccurrencesOfString:substring withString:[NSString string]];
+    }
+    return deleted;
 }
 
 - (BOOL)isGood {

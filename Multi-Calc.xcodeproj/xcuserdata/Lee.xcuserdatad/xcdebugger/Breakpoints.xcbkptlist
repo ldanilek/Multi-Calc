@@ -72,32 +72,6 @@
          shouldBeEnabled = "No"
          ignoreCount = "0"
          continueAfterRunningActions = "No"
-         filePath = "Multi-Calc/Expression.m"
-         timestampString = "371947736.235188"
-         startingColumnNumber = "9223372036854775807"
-         endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "939"
-         endingLineNumber = "939"
-         landmarkName = "-niceNumber"
-         landmarkType = "5">
-      </FileBreakpoint>
-      <FileBreakpoint
-         shouldBeEnabled = "No"
-         ignoreCount = "0"
-         continueAfterRunningActions = "No"
-         filePath = "Multi-Calc/Expression.m"
-         timestampString = "371947736.235188"
-         startingColumnNumber = "9223372036854775807"
-         endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "940"
-         endingLineNumber = "940"
-         landmarkName = "-niceNumber"
-         landmarkType = "5">
-      </FileBreakpoint>
-      <FileBreakpoint
-         shouldBeEnabled = "No"
-         ignoreCount = "0"
-         continueAfterRunningActions = "No"
          filePath = "Multi-Calc/CalculatorButton.m"
          timestampString = "362722158.588452"
          startingColumnNumber = "9223372036854775807"
@@ -112,25 +86,12 @@
          ignoreCount = "0"
          continueAfterRunningActions = "No"
          filePath = "Multi-Calc/Expression.m"
-         timestampString = "371947736.235188"
+         timestampString = "374038660.208649"
          startingColumnNumber = "9223372036854775807"
          endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "1181"
-         endingLineNumber = "1181"
+         startingLineNumber = "1201"
+         endingLineNumber = "1201"
          landmarkName = "-combineOperands"
-         landmarkType = "5">
-      </FileBreakpoint>
-      <FileBreakpoint
-         shouldBeEnabled = "No"
-         ignoreCount = "0"
-         continueAfterRunningActions = "No"
-         filePath = "Multi-Calc/Expression.m"
-         timestampString = "371947736.235188"
-         startingColumnNumber = "9223372036854775807"
-         endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "1244"
-         endingLineNumber = "1244"
-         landmarkName = "-simplified"
          landmarkType = "5">
       </FileBreakpoint>
       <FileBreakpoint
@@ -150,13 +111,26 @@
          shouldBeEnabled = "No"
          ignoreCount = "0"
          continueAfterRunningActions = "No"
-         filePath = "Multi-Calc/NumberValue.m"
-         timestampString = "371947736.235188"
+         filePath = "Multi-CalcTests/MathTests.m"
+         timestampString = "373936922.707766"
          startingColumnNumber = "9223372036854775807"
          endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "840"
-         endingLineNumber = "840"
-         landmarkName = "-azimuth"
+         startingLineNumber = "659"
+         endingLineNumber = "659"
+         landmarkName = "-antiderivOf:is:withVariable:comment:"
+         landmarkType = "5">
+      </FileBreakpoint>
+      <FileBreakpoint
+         shouldBeEnabled = "Yes"
+         ignoreCount = "0"
+         continueAfterRunningActions = "No"
+         filePath = "Multi-CalcTests/MathTests.m"
+         timestampString = "373937104.476305"
+         startingColumnNumber = "9223372036854775807"
+         endingColumnNumber = "9223372036854775807"
+         startingLineNumber = "473"
+         endingLineNumber = "473"
+         landmarkName = "-testBasicFunctionAnalyzer"
          landmarkType = "5">
       </FileBreakpoint>
    </FileBreakpoints>

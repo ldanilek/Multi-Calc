@@ -1,0 +1,359 @@
+//
+//  DecimalNumber+Expression.m
+//  Multi-Calc
+//
+//  Created by Lee Danilek on 10/24/12.
+//  Copyright (c) 2012 Ship Shape. All rights reserved.
+//
+
+#import "DecimalNumber+Expression.h"
+#import "NumberValue.h"
+#import "Expression.h"
+#import "Equation.h"
+
+@implementation DecimalNumber (Expression)
+
+- (DecimalNumber *)square {
+    return [self decimalNumberByMultiplyingByDecimalNumber:self];
+}
+
+- (BOOL)isPowerOf10 {
+    DecimalNumber *log = [self logBase10];
+    return [log isInteger];
+}
+
+- (NumberValue *)numberValue {
+    NumberValue *numberValue;
+    if (self.imaginary) {
+        numberValue=[NumberValue value:0];
+        numberValue.imaginary=[self decimalCopy];
+    } else {
+        numberValue = [NumberValue number:[self decimalCopy]];
+    }
+    return numberValue;
+}
+
+#pragma mark - Expression
+
+- (BOOL)isLikeTermsWith:(id<MathExpressionProtocol>)other {
+    return [[Expression expressionType:OperationAdd operand:self additionalOperands:@[other]] niceNumber];
+}
+
+- (id <MathExpressionProtocol>)add:(id<MathExpressionProtocol>)other {
+    if ([self isLikeTermsWith:other]) {
+        return [Expression expressionForValue:[[Expression expressionType:OperationAdd operand:self additionalOperands:@[other]] numberValue]];
+    } else {
+        return nil;
+    }
+}
+
+- (id <MathExpressionProtocol>)secondDerivativeWithRespectTo:(NSString *)variable {
+    return [DecimalNumber zero];
+}
+
+- (DecimalNumber *)monomialDegreeOfVariable:(NSString *)variable {
+    return [DecimalNumber zero];
+}
+
+- (id <MathExpressionProtocol>)monomialCoefficient {
+    return [self copy];
+}
+
+- (RootOneVariable)maximaAndMinimaWithIndependentVariable:(NSString *)variable {//none
+    RootOneVariable maxMin = ^double(double guess, int precision) {
+        return NIL_VALUE;//nil
+    };
+    return maxMin;
+}
+
+- (MaxMinType)typeOfPoint:(double)x forVariable:(NSString *)variable {
+    return TypeNone;
+}
+
+- (NSSet *)variables {//strings
+    return nil;
+}
+
+- (NSString *)independentVariable {
+    return @"x";//just to avoid crashes
+}
+
+- (NSString *)dependentVariable {
+    return @"y";
+}
+
+- (id <MathExpressionProtocol>)partialDerivativeWithRespectTo:(NSString *)independentVariable {
+    return [self derivative];
+}
+
+- (id <MathExpressionProtocol>)derivativeWithRespectTo:(NSString *)variable partial:(BOOL)partial {
+    return [self derivative];
+}
+
+- (id <MathExpressionProtocol>)derivativeWithRespectTo:(NSString *)variable {
+    return [self derivative];
+}
+
+- (Function)slopeWithRespectTo:(NSString *)variable {
+    return [self slope];
+}
+
+- (Function2Inputs)function {
+    double myValue=[self doubleValue];
+    return ^(double x, double y) {
+        return myValue;
+    };
+}
+
+- (Function)slope {
+    double mySlope=0;
+    return ^(double x) {
+        return mySlope;
+    };
+}
+
+- (RootImplicit)rootWithInput:(NSString *)inputVariable andGuess:(NSString *)guessVariable {
+    double myDoubleValue = [self doubleValue];
+    BOOL isARoot = !myDoubleValue;
+    RootImplicit root;
+    if (isARoot) {
+        root = ^(double x, double guess, int precision) {
+            return guess;
+        };
+    } else {
+        root = ^(double x, double guess, int precision) {
+            return NIL_VALUE;
+        };
+    }
+    return root;
+}
+
+- (RootOneVariable)rootWithVariable:(NSString *)variable {
+    double myDoubleValue = [self doubleValue];
+    BOOL isARoot = !myDoubleValue;
+    RootOneVariable root;
+    if (isARoot) {
+        root = ^(double guess, int precision) {
+            return guess;
+        };
+    } else {
+        root = ^(double guess, int precision) {
+            return NIL_VALUE;
+        };
+    }
+    return root;
+}
+
+- (Function)functionWithVariable:(NSString *)variable {
+    double myValue = [self doubleValue];
+    return ^(double x) {
+        return myValue;
+    };
+}
+
+- (Function2Inputs)functionWithVariables:(NSString *)var1 :(NSString *)var2 {
+    double myValue = [self doubleValue];
+    return ^(double x, double y) {
+        return myValue;
+    };
+}
+
+- (id <MathExpressionProtocol>)simplified {
+    return [self copy];
+}
+
+- (id <MathExpressionProtocol>)makeNegative {
+    DecimalNumber *negative = [self decimalCopy];
+    negative.negative=!negative.negative;
+    return negative;
+}
+
+- (id <MathExpressionProtocol>)multiplyBy:(id<MathExpressionProtocol>)other {
+    return [Expression expressionForValue:[[self numberValue] multiplyBy:[other numberValue]]];
+}
+
+- (BOOL)niceNumber {
+    return [self doubleValue]==[self intValue];
+}
+
+- (BOOL)isSquare {
+    double value = [self doubleValue];
+    return floor(sqrt(value))==sqrt(value)&&!self.imaginary;
+}
+
+- (DecimalNumber *)derivative {
+    return [DecimalNumber zero];
+}
+
+- (BOOL)isConstant {
+    return YES;
+}
+
+- (DecimalNumber *)factorOut:(DecimalNumber *)factor {//factor constant out of number
+    DecimalNumber *factoredOut = [self decimalNumberByDividingBy:factor];//divide
+    if (self.imaginary&&factor.imaginary) {
+        factoredOut=[factoredOut decimalNumberByMultiplyingBy:(DecimalNumber *)[DecimalNumber negativeOne]];
+    }
+    return factoredOut;
+}
+
+- (NSSet *)factors {
+    
+    NSMutableSet *factors = [NSMutableSet set];
+    
+    @autoreleasepool {
+        DecimalNumber *positiveSelf = (DecimalNumber *)[self copy];
+        if ([self doubleValue]<0) {
+            [factors addObject:[DecimalNumber number:-1]];
+            positiveSelf=[[DecimalNumber zero] decimalNumberBySubtracting:positiveSelf];
+        }
+        positiveSelf.imaginary=NO;
+        unsigned long long possibleFactor = 2;
+        DecimalNumber *mySqrt = [positiveSelf squareRoot];
+        double maxFactor = [mySqrt doubleValue];
+        while (possibleFactor<maxFactor) {
+            
+            @autoreleasepool {
+                DecimalNumber *factorNumber = [[DecimalNumber alloc] initWithInt:possibleFactor];
+                DecimalNumber *dividedBy = [positiveSelf decimalNumberByDividingBy:factorNumber];
+                if ([dividedBy intValue]==[dividedBy doubleValue]) {
+                    [factors addObject:factorNumber];
+                    [factors addObject:dividedBy];
+                }
+            }
+            
+            possibleFactor++;
+        }
+        if ([mySqrt isInteger]) {
+            [factors addObject:mySqrt];
+        }
+        [factors addObject:[self copy]];
+        if (self.imaginary) [factors addObject:[self.class i]];// to factor out i
+    }
+    
+    return [factors copy];
+}
+
+- (id <MathExpressionProtocol>)reciprocal {
+    return [Expression expressionType:OperationReciprocal operand:self additionalOperands:nil];
+}
+
+- (double)value {
+    return [self doubleValue];
+}
+
+- (BOOL)isConstantWithRespectTo:(NSString *)variables, ... NS_REQUIRES_NIL_TERMINATION {
+    return YES;
+}
+
+- (BOOL)isConstantWithRespectToVariables:(NSString *)firstVar :(va_list)variables {
+    return YES;
+}
+
+- (Equation *)equationColored:(id)color {
+    Equation *line = [[FunctionEquation alloc] initWithExpression:self];
+    line.color=color;
+    return line;
+}
+
+- (id <MathExpressionProtocol>)polynomialEstimateAtX:(double)x maxDegree:(unsigned int)degree withVariable:(NSString *)variable {
+    return [self copy];
+}
+
+- (RootOneVariable)solveWhenEqualTo:(id<MathExpressionProtocol>)other {
+    if ([self isEqualTo:other]) {
+        double myNumber = [self doubleValue];
+        return ^double(double x, int precision) {
+            return myNumber;
+        };
+    } else {
+        return ^double(double x, int precision) {
+            return NIL_VALUE;
+        };
+    }
+}
+
++ (NSSet *)factorsOfDouble:(double)number {//not including 1
+    NSMutableSet *factorSet = [NSMutableSet set];
+    if (number==1) {
+        return [NSSet set];
+    }
+    if (floor(number)==number) {
+        int positiveNumber = number;
+        if (positiveNumber<0) {
+            positiveNumber*=-1;
+        }
+        for (int possibleFactor=2; possibleFactor<=positiveNumber; possibleFactor++) {
+            int remainder = (int)positiveNumber%possibleFactor;
+            if (!remainder) {//is factor because no remainder
+                int factor = possibleFactor;
+                NSNumber *expressionNumber = [NSNumber numberWithDouble:factor];
+                [factorSet addObject:expressionNumber];
+            }
+        }
+    }
+    if (number<0) {
+        number*=-1;
+        [factorSet addObject:[NSNumber numberWithDouble:-1]];//factor out negative
+    }
+    [factorSet addObject:[NSNumber numberWithDouble:number]];//in case not int
+    
+    return [factorSet copy];
+}
+
+- (id <MathExpressionProtocol>)monomialSimplify {
+    return self;
+}
+
+- (id <MathExpressionProtocol>)antiderivativeWithRespectTo:(NSString *)variable {//∫(c)dx = cx
+    Expression *x = [Expression variable:variable];
+    Expression *multiplyByX = [Expression expressionType:OperationMultiply operand:self additionalOperands:@[x]];
+    return multiplyByX;
+}
+
+- (BOOL)isMonomial {
+    return YES;
+}
+
+#define DEFINITE_INTEGRAL 10000
+
+- (Function2Inputs)definiteIntegralWithRespectTo:(NSString *)variable {
+    Function2Inputs definiteIntegral;
+    id <MathExpressionProtocol> antiderivative = [self antiderivativeWithRespectTo:variable];
+    if (antiderivative) {
+        Function antidiff = [antiderivative functionWithVariable:variable];
+        definiteIntegral = ^double (double start, double end) {
+            return antidiff(end)-antidiff(start);
+        };
+    } else {
+        Function myFunction = [self functionWithVariable:variable];
+        definiteIntegral = ^double (double start, double end) {
+            double increment = (end-start)/DEFINITE_INTEGRAL;
+            double sum = 0;
+            if (increment>0) {
+                for (double n = start; n<end; n+=increment) {
+                    double valueAtN = myFunction(n);
+                    double area = valueAtN*increment;
+                    sum+=area;
+                }
+            } else {
+                for (double n = start; n>end; n+=increment) {
+                    double valueAtN = myFunction(n);
+                    double area = valueAtN*increment;
+                    sum+=area;
+                }
+            }
+            return sum;
+        };
+    }
+    return definiteIntegral;
+}
+
+- (Function2Inputs)slopeWithIndependentVariable:(NSString *)var1 andOtherVariable:(NSString *)var2 {
+    id <MathExpressionProtocol> derivative = [self partialDerivativeWithRespectTo:var1];
+    return [derivative functionWithVariables:var1 :var2];
+}
+
+
+
+@end

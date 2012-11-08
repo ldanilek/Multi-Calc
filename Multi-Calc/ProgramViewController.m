@@ -10,8 +10,9 @@
 #import "WebViewController.h"
 #import "GraphViewController.h"
 #import "NSArray+Convenience.h"
+#import "Variables.h"
 
-@interface ProgramViewController() <UIAlertViewDelegate, UITextFieldDelegate>
+@interface ProgramViewController() <UIActionSheetDelegate, UIAlertViewDelegate, UITextFieldDelegate>
 
 - (void)resetFrames;
 @property (weak, nonatomic) IBOutlet UIProgressView *progressBar;
@@ -204,18 +205,45 @@
     for (UILabel *output in self.outputs) {
         if (CGRectContainsPoint(output.frame, point)) {
             [self getRidOfKeyboard];
-            NSString *setter = [output.text stringByAppendingString:@"→X?"];
-            UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Set X" message:setter delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
-            [alert show];
+            NSString *setter = output.text;
+            UIActionSheet *alert = [[UIActionSheet alloc] initWithTitle:setter delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:nil otherButtonTitles:@"Copy", @"Store in X", @"Store in Variable", nil];
+            if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+                [alert showFromRect:output.frame inView:self.view animated:YES];
+            } else {
+                [alert showInView:self.view];
+            }
+            
             return;
+        }
+    }
+}
+
+- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
+    if (buttonIndex!=[actionSheet cancelButtonIndex]) {
+        NSString *toStore = actionSheet.title;
+        NSString *buttonTitle = [actionSheet buttonTitleAtIndex:buttonIndex];
+        if ([buttonTitle isEqualToString:@"Copy"]) {
+            copyString(toStore);
+        } else if ([buttonTitle isEqualToString:@"Store in X"]) {
+            [Variables setVariable:@"X" toValue:[toStore analyzeExpression]];
+        } else if ([buttonTitle containsString:@"Variable"]) {
+            UIAlertView *nameOfVariable = [[UIAlertView alloc] initWithTitle:@"Input Variable Name" message:[NSString stringWithFormat:@"Where to store '%@'", toStore] delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Store", nil];//if change message, change interpretation below
+            nameOfVariable.alertViewStyle=UIAlertViewStylePlainTextInput;
+            [nameOfVariable show];
         }
     }
 }
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
     if (buttonIndex!=[alertView cancelButtonIndex]) {
-        [[alertView.message deleteSubstring:@"?"] analyzeVariableSetter];
+        NSString *toStore = [[alertView.message substringFromIndex:16] deleteLastCharacter];
+        NSString *variableName = [alertView textFieldAtIndex:0].text;
+        [Variables setVariable:variableName toValue:[toStore analyzeExpression]];
     }
+}
+
+- (BOOL)alertViewShouldEnableFirstOtherButton:(UIAlertView *)alertView {
+    return [alertView textFieldAtIndex:0].text.length;
 }
 
 @synthesize convert;

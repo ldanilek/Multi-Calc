@@ -95,8 +95,7 @@
 }
 
 - (void)copyString:(NSString *)string {
-    UIPasteboard *pasteboard = [UIPasteboard pasteboardWithName:PASTEBOARD_NAME create:NO];
-    pasteboard.string=string;
+    copyString(string);
 }
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
@@ -531,9 +530,9 @@
 
 - (IBAction)longTapOnExpression:(UIGestureRecognizer *)sender {
     if (!self.didPressDown) {
-        UIPasteboard *pasteboard = [UIPasteboard pasteboardWithName:PASTEBOARD_NAME create:YES];
-        if (pasteboard.string) {
-            [self.brain stringEntered:[NSString stringWithFormat:@"(%@)", pasteboard.string]];
+        NSString *string = pasteString();
+        if (string) {
+            [self.brain stringEntered:[NSString stringWithFormat:@"(%@)", string]];
             [self expressionsChanged];
         }
         self.didPressDown=[NSNumber numberWithBool:YES];

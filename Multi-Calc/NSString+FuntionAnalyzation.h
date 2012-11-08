@@ -11,7 +11,7 @@
 
 #define NEGATIVE_FUNCTION @"–"
 
-#import "DecimalNumber.h"
+#import "DecimalNumber+Expression.h"
 
 @interface NSString (FuntionAnalyzation)
 

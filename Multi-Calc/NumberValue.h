@@ -55,6 +55,7 @@ typedef enum {
 + (NumberValue *)zero;
 + (NumberValue *)one;
 + (NumberValue *)value:(double)value;
++ (NumberValue *)integer:(NSInteger)integer;
 + (NumberValue *)error:(NSString *)error;
 + (NumberValue *)number:(DecimalNumber *)real;
 - (id)initWithRadius:(DecimalNumber *)radius angle:(DecimalNumber *)angle;

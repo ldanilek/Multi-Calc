@@ -26,8 +26,10 @@
         deleteButton.hidden=NO;
     }
     [self.brain newValueForList:self.listIndex];
-    CGRect frame = [self frameForFieldAtIndex:[self.brain listLengthAtIndex:self.listIndex]];
+    NSUInteger n = [self.brain listLengthAtIndex:self.listIndex];
+    CGRect frame = [self frameForFieldAtIndex:n];
     UITextField *newField = [self fieldWithFrame:frame];
+    newField.placeholder=[NSString stringWithFormat:@"%d", n];
     int deleteIndex = [self.brain listLengthAtIndex:self.listIndex]-1;
     UIButton *button = [self deleteButtonAtIndex:deleteIndex];
     self.deleteButtons=[self.deleteButtons arrayByAddingObject:button];
@@ -187,12 +189,24 @@
 }
 
 - (void)updateInfo {
-    self.medianLabel.text=[NSString stringWithFormat:@"Median: %@", [self.brain medianForList:self.listIndex]];
-    self.modeLabel.text=[NSString stringWithFormat:@"Mode: %@", [self.brain modeForList:self.listIndex]];
-    self.arithmeticMeanLabel.text=[NSString stringWithFormat:@"Mean: %@", [self.brain meanForList:self.listIndex]];
-    self.geometricMeanLabel.text=[NSString stringWithFormat:@"Geo Mean: %@", [self.brain geometricMeanForList:self.listIndex]];
-    self.popStandardDeviationLabel.text=[NSString stringWithFormat:@"SD: %@", [self.brain populationStandardDeviationForList:self.listIndex]];
-    self.sampleStandardDeviationLabel.text=[NSString stringWithFormat:@"Sample SD: %@", [self.brain sampleStandardDeviationForList:self.listIndex]];
+    [[[NSOperationQueue alloc] init] addOperationWithBlock:^{
+        NSString *median = [NSString stringWithFormat:@"Median: %@", [self.brain medianForList:self.listIndex]];
+        NSString *mode = [NSString stringWithFormat:@"Mode: %@", [self.brain modeForList:self.listIndex]];
+        NSString *arithmeticMean = [NSString stringWithFormat:@"Mean: %@", [self.brain meanForList:self.listIndex]];
+        NSString *geometricMean = [NSString stringWithFormat:@"Geo Mean: %@", [self.brain geometricMeanForList:self.listIndex]];
+        NSString *pop = [NSString stringWithFormat:@"SD: %@", [self.brain populationStandardDeviationForList:self.listIndex]];
+        NSString *sample = [NSString stringWithFormat:@"Sample SD: %@", [self.brain sampleStandardDeviationForList:self.listIndex]];
+        [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+            self.medianLabel.text=median;
+            self.modeLabel.text=mode;
+            self.arithmeticMeanLabel.text=arithmeticMean;
+            self.geometricMeanLabel.text=geometricMean;
+            self.popStandardDeviationLabel.text=pop;
+            self.sampleStandardDeviationLabel.text=sample;
+        }];
+        
+    }];
+    
 }
 
 - (void)viewDidAppear:(BOOL)animated {
