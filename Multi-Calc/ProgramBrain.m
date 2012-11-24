@@ -255,11 +255,18 @@
 
 - (NSArray *)inputs {//override to provide default inputs
     if (!_inputs) {
-        NSMutableArray *inputsMutable = [[NSMutableArray alloc] initWithCapacity:self.inputTitles.count];
-        for (int n=0; n<self.inputTitles.count; n++) {
-            [inputsMutable addObject:@""];
+        NSArray *storedInputs = [[NSUserDefaults standardUserDefaults] objectForKey:self.name];
+        if (storedInputs) {
+            _inputs = storedInputs;
+            [self compute];
+        } else {
+            NSMutableArray *inputsMutable = [[NSMutableArray alloc] initWithCapacity:self.inputTitles.count];
+            for (int n=0; n<self.inputTitles.count; n++) {
+                [inputsMutable addObject:@""];
+            }
+            _inputs=[inputsMutable copy];
         }
-        _inputs=[inputsMutable copy];
+        
     }
     return _inputs;
 }
@@ -351,6 +358,11 @@
 
 - (NSArray *)equationsForGraphing {
     return nil;
+}
+
+- (void)storeValues {
+    [[NSUserDefaults standardUserDefaults] setObject:self.inputs forKey:self.name];
+    [[NSUserDefaults standardUserDefaults] synchronize];
 }
 
 @end

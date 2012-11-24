@@ -14,6 +14,14 @@
 
 @implementation NumberValue
 
++ (NumberValue *)pi {
+    return [self number:[DecimalNumber pi]];
+}
+
++ (NumberValue *)two {
+    return [self number:[DecimalNumber two]];
+}
+
 - (BOOL)isEqualToNumber:(NumberValue *)number {
     BOOL realSame = [self.real isEqualTo:number.real];
     BOOL imagSame = [self.imaginary isEqualTo:number.imaginary];
@@ -62,6 +70,10 @@
 
 - (NSString *)description {
     return [self display];
+}
+
+- (BOOL)isZero {
+    return [self.real isZero]&&[self.imaginary isZero];
 }
 
 - (DecimalNumber *)theta {//need to check quadrants
@@ -846,18 +858,12 @@
     return [[NumberVector alloc] initWithX:[self.x subtract:vector.x] y:[self.y subtract:vector.y] z:[self.z subtract:vector.z]];
 }
 
-- (void)setX:(NumberValue *)x y:(NumberValue *)y z:(NumberValue *)z {
-    self.x=x;
-    self.y=y;
-    self.z=z;
-}
-
 - (void)setMagnitude:(NumberValue *)magnitude azimuth:(NumberAngle *)azimuth elevation:(NumberAngle *)elevation {
-    NumberValue *z = [[elevation sine] multiplyBy:magnitude];
+    _z = [[elevation sine] multiplyBy:magnitude];
     NumberValue *xyPlane = [[elevation cosine] multiplyBy:magnitude];
-    NumberValue *x = [[azimuth cosine] multiplyBy:xyPlane];
-    NumberValue *y = [[azimuth sine] multiplyBy:xyPlane];
-    [self setX:x y:y z:z];
+    _x = [[azimuth cosine] multiplyBy:xyPlane];
+    _y = [[azimuth sine] multiplyBy:xyPlane];
+    //don't reset data!
 }
 
 - (void)setMagnitude:(NumberValue *)magnitude {
@@ -881,8 +887,20 @@
 
 - (NumberAngle *)azimuth {
     if (!_azimuthAngle) {
-        NumberValue *ratio = [self.y divideBy:self.x];
-        NumberAngle *azimuth =[ratio arctangent];
+        NumberAngle *azimuth;
+        
+        if ([self.x isZero]) {
+            if ([self.y isZero]) {
+                azimuth = [[NumberAngle alloc] initWithNumberValue:[NumberValue zero]];
+            } else if (self.y.real.negative) {
+                azimuth = [[NumberAngle alloc] initWithRadians:[[NumberValue pi] multiplyBy:[NumberValue value:3.0/2.0]]];//pi*2/3
+            } else {//y is positive, pi/2
+                azimuth = [[NumberAngle alloc] initWithRadians:[[NumberValue pi] divideBy:[NumberValue two]]];//pi/2
+            }
+        } else {
+            NumberValue *ratio = [self.y divideBy:self.x];
+            azimuth =[ratio arctangent];
+        }
         if (self.y.imaginaryPart||self.x.imaginaryPart) {
             azimuth.numberValue.error=ERROR_COMPLEX;
         }
@@ -890,6 +908,10 @@
     }
     
     return _azimuthAngle;
+}
+
+- (void)setAzimuthAngle:(NumberAngle *)azimuthAngle {
+    _azimuthAngle=azimuthAngle;
 }
 
 - (void)setAzimuth:(NumberAngle *)azimuth {
@@ -914,8 +936,20 @@
 
 - (NumberAngle *)elevation {
     if (!_elevationAngle) {
-        NumberValue *ratio = [self.z divideBy:[self xyPlaneMagnitude]];
-        NumberAngle *elevation =[ratio arctangent];
+        NumberAngle *elevation;
+        NumberValue *xy = [self xyPlaneMagnitude];
+        if ([xy isZero]) {
+            if ([self.z isZero]) {
+                elevation = [[NumberAngle alloc] initWithNumberValue:[NumberValue zero]];
+            } else if (self.z.real.negative) {
+                elevation = [[NumberAngle alloc] initWithRadians:[[NumberValue pi] multiplyBy:[NumberValue value:3.0/2.0]]];//pi*2/3
+            } else {//z is positive, pi/2
+                elevation = [[NumberAngle alloc] initWithRadians:[[NumberValue pi] divideBy:[NumberValue two]]];//pi/2
+            }
+        } else {
+            NumberValue *ratio = [self.z divideBy:[self xyPlaneMagnitude]];
+            elevation =[ratio arctangent];
+        }
         if (self.y.imaginaryPart||self.x.imaginaryPart) {
             elevation.numberValue.error=ERROR_COMPLEX;
         }

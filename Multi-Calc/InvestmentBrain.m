@@ -96,7 +96,15 @@
         } else {//solve for interest
             self.interest=[[self.principal decimalNumberByMultiplyingBy:self.rate] decimalNumberByMultiplyingBy:self.time];
         }
+    }
+    if ([self.interest doubleValue]&&[self.principal doubleValue]) {
         self.total=[self.interest decimalNumberByAdding:self.principal];
+    }
+    if ([self.total doubleValue]&&[self.principal doubleValue]) {
+        self.interest = [self.total decimalNumberBySubtracting:self.principal];
+    }
+    if ([self.total doubleValue]&&[self.interest doubleValue]) {
+        self.principal = [self.total decimalNumberBySubtracting:self.interest];
     }
     
     if (!self.compoundedContinuously) {
@@ -117,7 +125,7 @@
 - (NSArray *)inputTitles
 {
     if (!_inputTitles){
-        _inputTitles = [NSArray arrayWithObjects:@"Principal", @"rate", @"time (years)", @"n (times/yr)", @"Total", @"Interest", nil];
+        _inputTitles = [NSArray arrayWithObjects:@"Principal", @"rate", @"years", @"n (times/yr)", @"Total", @"Interest", nil];
     }
     return _inputTitles;
 }
@@ -147,6 +155,14 @@
         _formula = @"<p>Use any combination of Principal, rate, time, compounded times per year (n), total, and interest to find all other information.</p><p>n may be ∞ or 0 to signify continuously or never compounded interest.</p>";
     }
     return _formula;
+}
+
+- (NSArray *)quikComputingTitles {
+    return [self.outputTitles copy];
+}
+
+- (NSArray *)quikComputingValues {
+    return [self.outputs copy];
 }
 
 @end

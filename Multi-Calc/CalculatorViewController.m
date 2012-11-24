@@ -187,7 +187,7 @@
 - (void)insertCursor {
     if ([self.expressionTextView respondsToSelector:@selector(setAttributedText:)]) {
         NSMutableAttributedString *newLineText = [[NSMutableAttributedString alloc] initWithAttributedString:self.attributedText];
-        NSAttributedString *cursor = [[NSAttributedString alloc] initWithString:CURSOR attributes:[self.brain defaultAttributes]];
+        NSAttributedString *cursor = [[NSAttributedString alloc] initWithString:CURSOR attributes:[self.brain cursorAttributes]];
         if (self.cursorIndex<=newLineText.length) {
             [newLineText insertAttributedString:cursor atIndex:self.cursorIndex];
             self.attributedText=newLineText;

@@ -270,6 +270,9 @@
 - (BOOL)textFieldShouldBeginEditing:(UITextField *)textField
 {
     self.firstResponding=textField;
+    if ([textField.text isEqualToString:@"0"]) {
+        [textField setText:[NSString string]];
+    }
     if (self.navigationController.navigationBar.barStyle==UIBarStyleDefault) {
         textField.keyboardAppearance=UIKeyboardAppearanceDefault;
     } else {
@@ -717,6 +720,11 @@
 - (void)move:(UIView *)view down:(double)distance
 {
     view.frame = CGRectMake(view.frame.origin.x, view.frame.origin.y+distance, view.frame.size.width, view.frame.size.height);
+}
+
+- (void)viewDidDisappear:(BOOL)animated {
+    [self.programBrain storeValues];
+    [super viewDidDisappear:animated];
 }
 
 - (void)viewDidLoad

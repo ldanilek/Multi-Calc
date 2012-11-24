@@ -141,7 +141,7 @@
 }
 
 - (BOOL)autoCalculate {
-    return YES;
+    return NO;
 }
 
 - (NSArray *)equationsForGraphing {

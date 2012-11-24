@@ -46,6 +46,8 @@ typedef enum{
 @property (strong, nonatomic, readonly) NSArray *quikComputingTitles;
 @property (nonatomic, readonly) BOOL onlyOneInput;
 
+- (void)storeValues;
+
 - (void)compute;
 
 //to be used by subclasses only

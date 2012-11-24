@@ -154,6 +154,10 @@ static BOOL iPad(void) {
     return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont systemFontOfSize:[self fontSize]], NSFontAttributeName, [UIColor blackColor], NSForegroundColorAttributeName, nil];
 }
 
+- (NSDictionary *)cursorAttributes {
+    return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont systemFontOfSize:[self fontSize]], NSFontAttributeName, [UIColor blueColor], NSForegroundColorAttributeName , nil];
+}
+
 - (NSAttributedString *)attributedExpression {
     NSDictionary *defaultAttributes = [self defaultAttributes];
     NSMutableAttributedString *attributedExpression = [[NSMutableAttributedString alloc] initWithString:@"" attributes:defaultAttributes];
@@ -484,9 +488,17 @@ static BOOL iPad(void) {
     NSMutableArray *currentEquations = [NSMutableArray arrayWithArray:[self allEquations]];
     NSDictionary *archive = equationDictionary;//new version
     
+    int startCount = [currentEquations count];
+    
     [currentEquations removeObject:archive];
     
-    [[NSUserDefaults standardUserDefaults] setObject:[currentEquations copy] forKey:EQUATIONS_ARRAY_KEY];
+    if (startCount==[currentEquations count]) {
+        [[NSUserDefaults standardUserDefaults] setObject:nil forKey:EQUATIONS_ARRAY_KEY];
+    } else {
+        [[NSUserDefaults standardUserDefaults] setObject:[currentEquations copy] forKey:EQUATIONS_ARRAY_KEY];
+    }
+    
+    
     [[NSUserDefaults standardUserDefaults] synchronize];
 }
 

@@ -11,7 +11,7 @@
 #import "NSString+MathematicAnalyzation.h"
 #import "Equation.h"
 
-@interface EquationEditViewController () <UIActionSheetDelegate>
+@interface EquationEditViewController () <UIActionSheetDelegate, UIScrollViewDelegate>
 @property (weak, nonatomic) IBOutlet UISegmentedControl *parametricInputControl;
 @property (weak, nonatomic) IBOutlet UISegmentedControl *implicitInputControl;
 
@@ -198,6 +198,7 @@
             newFrame.origin.x+=self.buttonScrollView.bounds.size.width;
             [buttonView setUpButtonPage:n];
         }
+        self.buttonScrollView.delegate=self;
         self.buttonScrollView.pagingEnabled=YES;
         self.buttonScrollView.contentSize = CGSizeMake(self.buttonScrollView.bounds.size.width*3, self.buttonScrollView.bounds.size.height/2);
         self.buttonScrollView.showsHorizontalScrollIndicator=YES;
@@ -306,6 +307,15 @@
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
     [self.buttonScrollView scrollRectToVisible:CGRectMake(self.buttonScrollView.bounds.size.width, 0, self.buttonScrollView.bounds.size.width, self.buttonScrollView.bounds.size.height) animated:YES];
+}
+
+- (void)scrollViewDidScroll:(UIScrollView *)scrollView {
+    CGPoint point = scrollView.contentOffset;
+    CGFloat x = point.x;
+    int page = x/scrollView.bounds.size.width;
+    CGFloat offsetIntoPage = x - (page*scrollView.bounds.size.width);
+    BOOL nextPage = offsetIntoPage>(scrollView.bounds.size.width/2);
+    self.pageControl.currentPage=page+nextPage;
 }
 
 - (void)viewDidLoad

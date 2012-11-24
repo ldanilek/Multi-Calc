@@ -16,7 +16,7 @@
 
 - (void)loadInputs {
     self.variable=[self.inputs objectAtIndex:2];
-    self.equation = [Expression expressionForString:[self.inputs objectAtIndex:0]];
+    self.equation = [Expression expressionForString:[self.inputs objectAtIndex:0] withVariables:@[self.variable]];
     self.x = [[self analyzeExpressionInput:1].real doubleValue];
 }
 
@@ -113,7 +113,7 @@
 }
 
 - (BOOL)autoCalculate {
-    return YES;
+    return NO;
 }
 
 - (NSArray *)equationsForGraphing {

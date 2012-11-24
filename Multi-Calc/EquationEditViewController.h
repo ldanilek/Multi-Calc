@@ -24,6 +24,7 @@
 @property (weak, nonatomic) IBOutlet UIScrollView *buttonScrollView;
 @property (weak, nonatomic) IBOutlet UITextView *equationTextView;
 @property (weak, nonatomic) IBOutlet UIButton *variableButton;
+@property (weak, nonatomic) IBOutlet UIPageControl *pageControl;
 @property (nonatomic) unsigned int cursorIndex;
 
 @property (nonatomic)int oldImplicitValue;

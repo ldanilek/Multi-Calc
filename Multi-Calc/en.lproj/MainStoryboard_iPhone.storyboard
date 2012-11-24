@@ -3257,6 +3257,10 @@
                                     <action selector="implicitValueChanged:" destination="Wcq-SA-IF5" eventType="valueChanged" id="mcz-Si-Vj2"/>
                                 </connections>
                             </segmentedControl>
+                            <pageControl opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" id="qxO-I7-55U">
+                                <rect key="frame" x="112" y="339" width="188" height="36"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </pageControl>
                         </subviews>
                         <color key="backgroundColor" cocoaTouchSystemColor="scrollViewTexturedBackgroundColor"/>
                     </view>
@@ -3271,6 +3275,7 @@
                         <outlet property="buttonScrollView" destination="peO-9h-6MM" id="Bpu-BS-zNd"/>
                         <outlet property="equationTextView" destination="6yw-HY-NXW" id="5Ot-VK-SuL"/>
                         <outlet property="implicitInputControl" destination="3M3-ZA-dtj" id="NFi-wd-Fuw"/>
+                        <outlet property="pageControl" destination="qxO-I7-55U" id="gaQ-A7-rEl"/>
                         <outlet property="parametricInputControl" destination="y5i-l7-OS8" id="kSk-gi-20V"/>
                         <outlet property="variableButton" destination="c9l-7K-pNm" id="Zfd-1v-tpK"/>
                         <segue destination="LTq-av-con" kind="modal" identifier="Pick Variable" id="Yp8-44-1fK"/>
@@ -3445,9 +3450,9 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="1in-xi-t3Z"/>
         <segue reference="iyZ-fg-5io"/>
+        <segue reference="1in-xi-t3Z"/>
+        <segue reference="Yp8-44-1fK"/>
         <segue reference="LGp-AV-KoP"/>
-        <segue reference="S5F-C6-SRl"/>
     </inferredMetricsTieBreakers>
 </document>

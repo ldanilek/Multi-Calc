@@ -65,6 +65,7 @@ typedef struct {
 - (void)moveCursorRight;
 
 - (NSDictionary *)defaultAttributes;
+- (NSDictionary *)cursorAttributes;
 
 - (NumberValue *)lastOperand;
 

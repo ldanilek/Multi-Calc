@@ -2901,6 +2901,10 @@
                                     <action selector="implicitValueChanged:" destination="BOJ-2U-rgJ" eventType="valueChanged" id="sqZ-iZ-sJI"/>
                                 </connections>
                             </segmentedControl>
+                            <pageControl opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" id="CNA-XX-0nf">
+                                <rect key="frame" x="312" y="875" width="436" height="36"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </pageControl>
                         </subviews>
                         <color key="backgroundColor" cocoaTouchSystemColor="scrollViewTexturedBackgroundColor"/>
                     </view>
@@ -2916,6 +2920,7 @@
                         <outlet property="buttonScrollView" destination="r7D-m3-n8e" id="7eF-ca-7Rn"/>
                         <outlet property="equationTextView" destination="foH-lG-Km1" id="nHS-Bx-Dg1"/>
                         <outlet property="implicitInputControl" destination="rpZ-Ai-Vgm" id="uLY-Xo-Ud9"/>
+                        <outlet property="pageControl" destination="CNA-XX-0nf" id="BtZ-wQ-cBi"/>
                         <outlet property="parametricInputControl" destination="ZtG-Rf-K30" id="wrN-TN-dzu"/>
                         <outlet property="variableButton" destination="7Sa-np-M84" id="o61-TY-bwu"/>
                         <segue destination="pJk-Ef-qUj" kind="modal" identifier="Pick Variable" id="5Pf-mh-0b3"/>
@@ -2923,7 +2928,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="aRr-V6-h3r" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="6313" y="-4179"/>
+            <point key="canvasLocation" x="6387" y="-4180"/>
         </scene>
         <!--Program View Controller-->
         <scene sceneID="pkC-Ue-lsx">

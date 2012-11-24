@@ -18,13 +18,17 @@
 @synthesize inputTitles=_inputTitles;
 @synthesize outputTitles=_outputTitles;
 
+@synthesize variable=_variable;
+
 - (BOOL)autoCalculate {
-    return YES;
+    return NO;
 }
 
 - (NSString *)variable {
-    NSString *variable=[self.expression independentVariable];
-    return variable;
+    if (!_variable.length) {
+        return [self.expression independentVariable];
+    }
+    return _variable;
 }
 
 - (NSArray *)equationsForGraphing {
@@ -33,6 +37,7 @@
 }
 
 - (void)loadInputs {
+    self.variable=self.inputs[2];
     self.expression = [Expression expressionForString:[self.inputs objectAtIndex:0]];
     self.guess = [self analyzeExpressionInput:1].value;
 }
@@ -67,7 +72,7 @@
 - (NSArray *)inputTitles
 {
     if (!_inputTitles){
-        _inputTitles = [NSArray arrayWithObjects:@"Expression", @"Guess", nil];
+        _inputTitles = [NSArray arrayWithObjects:@"Expression", @"Guess", @"Variable", nil];
     }
     return _inputTitles;
 }
