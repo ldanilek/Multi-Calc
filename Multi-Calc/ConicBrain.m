@@ -131,8 +131,11 @@
     return [extraEquations copy];
 }
 
+- (BOOL)graph {
+    return YES;
+}
+
 - (NSArray *)equationsForGraphing {
-    [self compute];
     NSArray *conicEquations = [self conicEquations];
     NSArray *extraEquations = [self extraEquationsToGraph];
     return [conicEquations arrayByAddingObjectsFromArray:extraEquations];

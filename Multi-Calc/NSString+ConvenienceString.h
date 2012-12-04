@@ -7,11 +7,16 @@
 //
 
 #import <Foundation/Foundation.h>
-//#import "MultiCalcProtocol.h"
+
+
+#define INFINITY_SYMBOL @"∞"
+#define DECIMAL_POINT @"."
 
 @interface NSString (ConvenienceString)
 
+- (NSString *)significantFigures;
 - (NSString *)roundDecimalPlaces:(unsigned int)decimalPlaces;
+- (NSString *)roundSigFigs:(unsigned int)sigFigs;
 + (NSString *)stringRepresentationOfDouble:(double)value;//every single digit exact, no scientific notation or loss in precision caused by %g or %f
 - (NSString *)letterAtIndex:(unsigned int)index;
 - (NSString *)deleteLastCharacter;

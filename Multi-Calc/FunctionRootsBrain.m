@@ -31,8 +31,11 @@
     return _variable;
 }
 
+- (BOOL)graph {
+    return YES;
+}
+
 - (NSArray *)equationsForGraphing {
-    if (!self.expression)[self compute];
     return @[[self.expression equationColored:[UIColor blueColor]]];
 }
 

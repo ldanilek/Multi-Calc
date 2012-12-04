@@ -144,8 +144,11 @@
     return NO;
 }
 
+- (BOOL)graph {
+    return YES;
+}
+
 - (NSArray *)equationsForGraphing {
-	[self compute];
     Equation *expression = [self.expression equationColored:[UIColor blackColor]];
     NumberCoordinate *onAxis = [[NumberCoordinate alloc] initWithX:self.minMaxValue y:0];
     NumberCoordinate *onFunction = [[NumberCoordinate alloc] initWithX:self.minMaxValue y:self.y];

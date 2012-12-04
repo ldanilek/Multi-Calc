@@ -333,9 +333,9 @@
     return answer;
 }
 
-- (NumberValue *)absoluteValue {//untested
+- (NumberValue *)absoluteValue {
     NumberValue *answer = [self prepareForUnaryOperation];
-    answer.real=[[[self.real decimalNumberByMultiplyingBy:self.real] decimalNumberByAdding:[self.imaginary decimalNumberByMultiplyingBy:self.imaginary]] squareRoot];
+    answer.real=[[[self.real decimalNumberByMultiplyingBy:self.real] decimalNumberBySubtracting:[self.imaginary decimalNumberByMultiplyingBy:self.imaginary]] squareRoot];
     return answer;
 }
 

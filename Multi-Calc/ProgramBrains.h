@@ -41,5 +41,5 @@
 #import "SlopeBrain.h"
 #import "CurveAreaBrain.h"
 #import "MaxMinBrain.h"
-
+#import "FunctionAnalyzeBrain.h"
 

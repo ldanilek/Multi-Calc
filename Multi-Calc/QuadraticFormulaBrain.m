@@ -30,8 +30,11 @@
     return formula;
 }
 
+- (BOOL)graph {
+    return YES;
+}
+
 - (NSArray *)equationsForGraphing {
-    //[self compute];
     Equation *parabola = [[FunctionEquation alloc] initWithFunction:[NSString stringWithFormat:@"%gx^2+%gx+%g", self.a.value, self.b.value, self.c.value]];
     parabola.color=[UIColor colorWithRed:0 green:0 blue:.2 alpha:1];
     return @[parabola];

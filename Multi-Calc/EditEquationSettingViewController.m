@@ -52,7 +52,7 @@
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return 2;
+    return 3;
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
@@ -71,13 +71,17 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"Hi"];
-    cell.textLabel.text = [[NSArray arrayWithObjects:@"Graph", @"Table", nil] objectAtIndex:indexPath.row];
-    if (indexPath.row) {
+    cell.textLabel.text = [[NSArray arrayWithObjects:@"Graph", @"Table", @"Display Info", nil] objectAtIndex:indexPath.row];
+    if (indexPath.row==1) {
         if (self.changedEquation.table) {
             cell.accessoryType=UITableViewCellAccessoryCheckmark;
         }
-    } else {
+    } else if (indexPath.row==0) {
         if (self.changedEquation.graph) {
+            cell.accessoryType=UITableViewCellAccessoryCheckmark;
+        }
+    } else if (indexPath.row==2) {
+        if (self.changedEquation.displayInfo) {
             cell.accessoryType=UITableViewCellAccessoryCheckmark;
         }
     }
@@ -95,10 +99,12 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
-    if (indexPath.row) {//table
+    if (indexPath.row==1) {//table
         self.changedEquation.table=!self.changedEquation.table;
-    } else {
+    } else if (indexPath.row==0) {
         self.changedEquation.graph=!self.changedEquation.graph;
+    } else if (indexPath.row==2) {//display info
+        self.changedEquation.displayInfo=!self.changedEquation.displayInfo;
     }
     if (cell.accessoryType==UITableViewCellAccessoryCheckmark) {
         cell.accessoryType=UITableViewCellAccessoryNone;

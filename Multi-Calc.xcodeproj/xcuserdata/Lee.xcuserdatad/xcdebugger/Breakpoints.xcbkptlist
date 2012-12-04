@@ -21,11 +21,11 @@
          ignoreCount = "0"
          continueAfterRunningActions = "No"
          filePath = "Multi-Calc/GravityBrain.m"
-         timestampString = "369174833.23156"
+         timestampString = "376280482.199575"
          startingColumnNumber = "9223372036854775807"
          endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "52"
-         endingLineNumber = "52"
+         startingLineNumber = "55"
+         endingLineNumber = "55"
          landmarkName = "-equationsForGraphing"
          landmarkType = "5">
       </FileBreakpoint>
@@ -82,28 +82,15 @@
          landmarkType = "5">
       </FileBreakpoint>
       <FileBreakpoint
-         shouldBeEnabled = "No"
-         ignoreCount = "0"
-         continueAfterRunningActions = "No"
-         filePath = "Multi-Calc/Expression.m"
-         timestampString = "375414765.160427"
-         startingColumnNumber = "9223372036854775807"
-         endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "1218"
-         endingLineNumber = "1218"
-         landmarkName = "-combineOperands"
-         landmarkType = "5">
-      </FileBreakpoint>
-      <FileBreakpoint
          shouldBeEnabled = "Yes"
          ignoreCount = "0"
          continueAfterRunningActions = "No"
          filePath = "Multi-Calc/TableViewController.m"
-         timestampString = "369970348.78619"
+         timestampString = "376105408.138035"
          startingColumnNumber = "9223372036854775807"
          endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "72"
-         endingLineNumber = "72"
+         startingLineNumber = "73"
+         endingLineNumber = "73"
          landmarkName = "-equations"
          landmarkType = "5">
       </FileBreakpoint>
@@ -112,25 +99,12 @@
          ignoreCount = "0"
          continueAfterRunningActions = "No"
          filePath = "Multi-CalcTests/MathTests.m"
-         timestampString = "373936922.707766"
+         timestampString = "375747011.428694"
          startingColumnNumber = "9223372036854775807"
          endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "659"
-         endingLineNumber = "659"
+         startingLineNumber = "670"
+         endingLineNumber = "670"
          landmarkName = "-antiderivOf:is:withVariable:comment:"
-         landmarkType = "5">
-      </FileBreakpoint>
-      <FileBreakpoint
-         shouldBeEnabled = "Yes"
-         ignoreCount = "0"
-         continueAfterRunningActions = "No"
-         filePath = "Multi-CalcTests/MathTests.m"
-         timestampString = "373937104.476305"
-         startingColumnNumber = "9223372036854775807"
-         endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "473"
-         endingLineNumber = "473"
-         landmarkName = "-testBasicFunctionAnalyzer"
          landmarkType = "5">
       </FileBreakpoint>
    </FileBreakpoints>

@@ -12,8 +12,11 @@
 
 @implementation DistanceBrain
 
+- (BOOL)graph {
+    return YES;
+}
+
 - (NSArray *)equationsForGraphing {
-    [self compute];
     Equation *equation = [Equation lineFromPointA:self.point1 toPointB:self.point2];
     equation.color=[UIColor brownColor];
     return @[equation];

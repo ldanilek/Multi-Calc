@@ -63,6 +63,7 @@ typedef enum {
 - (RootImplicit)rootWithInput:(NSString *)inputVariable andGuess:(NSString *)guessVariable;//like x+y=5 input x, guess at y
 - (RootOneVariable)rootWithVariable:(NSString *)variable;//like y=x^2-5
 - (Function)slopeWithRespectTo:(NSString *)variable;
+- (Function)concavityWithRespectTo:(NSString *)variable;
 - (Function2Inputs)slopeWithIndependentVariable:(NSString *)var1 andOtherVariable:(NSString *)var2;
 
 - (BOOL)isConstantWithRespectTo:(NSString *)variables, ... NS_REQUIRES_NIL_TERMINATION;//anything but specified variables
@@ -76,6 +77,7 @@ typedef enum {
 
 - (RootOneVariable)maximaAndMinimaWithIndependentVariable:(NSString *)variable;//returns values of independent variable which make math expression a local minimum or maximum
 - (MaxMinType)typeOfPoint:(double)x forVariable:(NSString *)variable;//find out whether it's a max, min, or inflection
+- (RootOneVariable)inflectionPointWithVariable:(NSString *)variable;
 
 - (id <MathExpressionProtocol>)antiderivativeWithRespectTo:(NSString *)variable;
 - (Function2Inputs)definiteIntegralWithRespectTo:(NSString *)variable;

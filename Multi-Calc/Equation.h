@@ -31,6 +31,8 @@
 @property (nonatomic) BOOL table;
 @property (nonatomic, strong) Function function;
 
+@property (nonatomic) BOOL displayInfo;
+
 @property (strong, nonatomic) id color;
 
 //for domain parameters, NIL_VALUE means default

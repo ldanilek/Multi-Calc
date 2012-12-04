@@ -15,7 +15,7 @@
 #import "Graph3DViewController.h"
 #import "GraphView3D.h"
 
-@interface GraphViewController ()
+@interface GraphViewController () <UIActionSheetDelegate>
 @property BOOL fullScreen;
 @end
 
@@ -28,24 +28,50 @@
 - (void)setUpGestures {
     UIPanGestureRecognizer *pangesture = [[UIPanGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(scroll:)];
     UIPinchGestureRecognizer *pinchgesture = [[UIPinchGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(zoom:)];
-    UITapGestureRecognizer *tapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(doubleTap:)];
-    tapGesture.numberOfTapsRequired=2;
+    UITapGestureRecognizer *doubleTap = [[UITapGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(doubleTap:)];
+    doubleTap.numberOfTapsRequired=2;
     UITapGestureRecognizer *zoomOutTapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(doubleTap:)];
     zoomOutTapGesture.numberOfTapsRequired=2;
     zoomOutTapGesture.numberOfTouchesRequired=2;
     [self.graphView addGestureRecognizer:zoomOutTapGesture];
-    [self.graphView addGestureRecognizer:tapGesture];
+    [self.graphView addGestureRecognizer:doubleTap];
     [self.graphView addGestureRecognizer:pangesture];
     [self.graphView addGestureRecognizer:pinchgesture];
     
-    UITapGestureRecognizer *toggleFullScreen = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(toggleFullScreen:)];
-    toggleFullScreen.numberOfTapsRequired=1;
-    toggleFullScreen.numberOfTouchesRequired=1;
-    [toggleFullScreen requireGestureRecognizerToFail:tapGesture];//only single tap when not double tap
-    [self.graphView addGestureRecognizer:toggleFullScreen];
+    UITapGestureRecognizer *singleTap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(tapOptions:)];
+    singleTap.numberOfTapsRequired=1;
+    singleTap.numberOfTouchesRequired=1;
+    [singleTap requireGestureRecognizerToFail:doubleTap];//only <single tap> when not <double tap>
+    [self.graphView addGestureRecognizer:singleTap];
 }
 
-#define DURATION .5
+- (void)tapOptions:(UITapGestureRecognizer *)tap {
+    UIActionSheet *options = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:nil otherButtonTitles:@"Toggle Full Screen", @"Trace", nil];
+    if (self.tabBarController.tabBar) {
+        [options showFromTabBar:self.tabBarController.tabBar];
+    } else {
+        [options showInView:self.view];
+    }
+    
+    self.graphView.tracePoint=[tap locationInView:self.graphView];
+}
+
+- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
+    if (buttonIndex!=actionSheet.cancelButtonIndex) {
+        NSString *titleOfButton = [actionSheet buttonTitleAtIndex:buttonIndex];
+        if ([[titleOfButton lowercaseString] isEqualToString:@"trace"]) {
+            [self trace];
+        } else if ([[titleOfButton lowercaseString] containsString:@"full screen"]) {
+            [self toggleZoom];
+        }
+    }
+}
+
+- (void)trace {
+    
+}
+
+#define DURATION .3
 
 - (void)toggleZoom {
     self.fullScreen=!self.fullScreen;
@@ -61,9 +87,6 @@
 }
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskAll;
-}
-- (void)toggleFullScreen:(UITapGestureRecognizer *)tap {//only want to if tap once
-    [self toggleZoom];
 }
 
 - (IBAction)backToMenu:(id)sender {
@@ -186,9 +209,9 @@
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
     [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
     self.graphView.pointToScaleAround=self.graphView.graphOrigin;
-    if (UIInterfaceOrientationIsLandscape(self.interfaceOrientation)) {
+    if (UIInterfaceOrientationIsLandscape(self.interfaceOrientation)&&UIInterfaceOrientationIsPortrait(fromInterfaceOrientation)) {
         self.graphView.yScale*=SCALE_CHANGE_ON_ROTATE;
-    } else {
+    } else if (UIInterfaceOrientationIsPortrait(self.interfaceOrientation)&&UIInterfaceOrientationIsLandscape(fromInterfaceOrientation)) {
         self.graphView.yScale/=SCALE_CHANGE_ON_ROTATE;
     }
     [self reloadGraph];

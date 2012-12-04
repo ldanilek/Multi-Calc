@@ -17,9 +17,7 @@
 #import "NSString+ConvenienceString.h"
 #import "NSString+MathematicAnalyzation.h"
 
-@interface TableViewController () <UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate, UIAlertViewDelegate>
-
-@property (nonatomic) BOOL typing;
+@interface TableViewController () <UITableViewDelegate, UITableViewDataSource, UITextFieldDelegate, UIAlertViewDelegate, UIActionSheetDelegate>
 
 @end
 
@@ -62,7 +60,10 @@
 
 - (void)reloadEquations {
     self.equations=[self.brain tableEquations];
-    [self.tableViews makeObjectsPerformSelector:@selector(removeFromSuperview)];
+    if (_tableViews) {
+        [self.tableViews makeObjectsPerformSelector:@selector(removeFromSuperview)];
+    }
+    
     self.tableViews=nil;
     [self.tableViews makeObjectsPerformSelector:@selector(reloadData)];
 }
@@ -166,7 +167,7 @@
 - (void)viewDidLoad
 {
     [self.tablesScrollView setDelegate:self];
-    self.tablesScrollView.scrollsToTop=YES;
+    self.tablesScrollView.scrollsToTop=NO;
     self.min=[Setting valueForSettingTitle:@"Table Minimum"];
     self.max=[Setting valueForSettingTitle:@"Table Maximum"];
     self.increment=[Setting valueForSettingTitle:@"Table Increment"];
@@ -299,9 +300,6 @@
             cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"Custom Input Cell"];
             [cell addSubview:self.customInputField];
             cell.textLabel.text=@"";
-            if (self.typing) {
-                [self.customInputField becomeFirstResponder];
-            }
         }
     } else {
         cell.textLabel.text=[self valueStringForEquation:equation atIndex:indexPath.row-1];
@@ -311,16 +309,46 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
-    NSString *setter = [NSString stringWithFormat:@"%@→X?", cell.textLabel.text];
-    UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Set X" message:setter delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"OK", nil];
-    [alert show];
+    [self store:cell];
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
 }
 
-- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
-    if (!buttonIndex==[alertView cancelButtonIndex]) {
-        [[alertView.message deleteFirst:@"?"] analyzeVariableSetter];
+- (void)store:(UITableViewCell *)cell
+{
+    UIActionSheet *alert = [[UIActionSheet alloc] initWithTitle:cell.textLabel.text delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:nil otherButtonTitles:@"Copy", @"Store in X", @"Store in Variable", nil];
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        [alert showFromRect:cell.bounds inView:cell animated:YES];
+    } else {
+        [alert showFromTabBar:self.tabBarController.tabBar];
     }
+}
+
+- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
+    if (buttonIndex!=[actionSheet cancelButtonIndex]) {
+        NSString *toStore = actionSheet.title;
+        NSString *buttonTitle = [actionSheet buttonTitleAtIndex:buttonIndex];
+        if ([buttonTitle isEqualToString:@"Copy"]) {
+            copyString(toStore);
+        } else if ([buttonTitle isEqualToString:@"Store in X"]) {
+            [Variables setVariable:@"X" toValue:[toStore analyzeExpression]];
+        } else if ([buttonTitle containsString:@"Variable"]) {
+            UIAlertView *nameOfVariable = [[UIAlertView alloc] initWithTitle:@"Input Variable Name" message:[NSString stringWithFormat:@"Where to store '%@'", toStore] delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Store", nil];//if change message, change interpretation below
+            nameOfVariable.alertViewStyle=UIAlertViewStylePlainTextInput;
+            [nameOfVariable show];
+        }
+    }
+}
+
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
+    if (buttonIndex!=[alertView cancelButtonIndex]) {
+        NSString *toStore = [[alertView.message substringFromIndex:16] deleteLastCharacter];
+        NSString *variableName = [alertView textFieldAtIndex:0].text;
+        [Variables setVariable:variableName toValue:[toStore analyzeExpression]];
+    }
+}
+
+- (BOOL)alertViewShouldEnableFirstOtherButton:(UIAlertView *)alertView {
+    return [alertView textFieldAtIndex:0].text.length;
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
@@ -328,9 +356,9 @@
     return YES;
 }
 
-- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
+- (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
+    [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
     [self reloadEquations];
-    [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
 }
 
 - (BOOL)shouldAutorotate {
@@ -359,7 +387,6 @@
 }
 
 - (void)customInput:(UITextField *)textField {
-    self.typing=YES;
     self.customIndependent = [textField.text analyzeExpression].value;
     [self reloadFunctions];//not x values
 }
@@ -367,7 +394,6 @@
 - (BOOL)textFieldShouldReturn:(UITextField *)textField {
     [textField resignFirstResponder];
     [self customInput:textField];
-    self.typing=NO;
     return YES;
 }
 

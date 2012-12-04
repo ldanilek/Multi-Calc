@@ -102,6 +102,7 @@
         answer.maxDomain=DEFAULT_EQUATION_BOUNDS_VALUE;
         answer.domainIncrement=DEFAULT_EQUATION_BOUNDS_VALUE;
     }
+    answer.displayInfo = [[dict objectForKey:@"Display Info"] boolValue];
     id <MathExpressionProtocol> expression = [Expression objectForArchive:[dict objectForKey:@"Expression"]];
     answer.expression=expression;
     return answer;
@@ -118,6 +119,7 @@
     [archive setObject:[NSNumber numberWithDouble:self.maxDomain] forKey:@"Max Domain"];
     [archive setObject:[NSNumber numberWithDouble:self.domainIncrement] forKey:@"Domain Increment"];
     [archive setObject:[self.expression archiveCopy] forKey:@"Expression"];
+    [archive setObject:[NSNumber numberWithBool:self.displayInfo] forKey:@"Display Info"];
     return [archive copy];
 }
 
@@ -136,6 +138,7 @@
         self.maxDomain=DEFAULT_EQUATION_BOUNDS_VALUE;
         self.minDomain=DEFAULT_EQUATION_BOUNDS_VALUE;
         self.domainIncrement=DEFAULT_EQUATION_BOUNDS_VALUE;
+        self.displayInfo=NO;
     }
     return self;
 }
@@ -200,10 +203,12 @@
 
 @end
 
+
+
 @implementation FunctionEquation
 
 - (BOOL)fast {
-    return YES;
+    return YES;//!self.displayInfo;
 }
 
 + (NSString *)independentVariableDisplay {
@@ -214,7 +219,17 @@
     return [NSString stringWithFormat:@"Y=%@", self.functionString];
 }
 
+- (id)initWithFunction:(NSString *)function {
+    if (self=[super initWithFunction:function]) {
+        self.displayInfo=NO;
+    }
+    return self;
+}
+
 @end
+
+
+
 
 @implementation ParametricEquation
 

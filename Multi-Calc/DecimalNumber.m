@@ -6,12 +6,7 @@
 //  Copyright (c) 2012 Ship Shape. All rights reserved.
 //
 
-static double absolute(double value) {
-    if (value<0) {
-        return 0-value;
-    }
-    return value;
-}
+#import "NSString+ConvenienceString.h"
 
 #define CUSTOM_DECIMALNUMBER YES
 
@@ -442,12 +437,12 @@ typedef unsigned char Digit;
                 digit=9;
             } else if ([character isEqualToString:@"-"]) {
                 self.negative=!self.negative;
-            } else if ([character isEqualToString:@"."]) {
+            } else if ([character isEqualToString:DECIMAL_POINT]) {
                 self.decimalPointIndex=digitIndex;
                 didInputDecimalPoint=YES;
             } else if ([character isEqualToString:@"i"]) {
                 self.imaginary=!self.imaginary;
-            } else if ([character isEqualToString:@"∞"]) {
+            } else if ([character isEqualToString:INFINITY_SYMBOL]) {
                 self.infinite=YES;
             } else {
                 self.notANumber=YES;
@@ -537,7 +532,7 @@ typedef unsigned char Digit;
 - (NSString *)stringValue {
     if (self.infinite) {
         NSLog(@"it's infinite");
-        return @"∞";
+        return INFINITY_SYMBOL;
     } else if (self.notANumber) {
         return @"NaN";
     }
@@ -550,14 +545,14 @@ typedef unsigned char Digit;
     
     for (DecimalDigitIndex digitIndex=0; digitIndex<self.lengthInDigits; digitIndex++) {
         if (digitIndex==self.decimalPointIndex) {
-            [string appendString:@"."];
+            [string appendString:DECIMAL_POINT];
         }
         Digit digit = [self digitAtIndex:digitIndex];
         int digitInt = digit;
         NSString *digitDisplay = [NSString stringWithFormat:@"%d", digitInt];
         [string appendString:digitDisplay];
     }
-    if ([string hasSuffix:@"."]) {
+    if ([string hasSuffix:DECIMAL_POINT]) {
         [string deleteCharactersInRange:NSMakeRange(string.length-1, 1)];
     }
     if (self.imaginary) {
@@ -571,14 +566,14 @@ typedef unsigned char Digit;
     NSMutableString *string = [NSMutableString string];
     for (DecimalDigitIndex digitIndex=0; digitIndex<self.lengthInDigits; digitIndex++) {
         if (digitIndex==self.decimalPointIndex) {
-            [string appendString:@"."];
+            [string appendString:DECIMAL_POINT];
         }
         Digit digit = [self digitAtIndex:digitIndex];
         int digitInt = digit;
         NSString *digitDisplay = [NSString stringWithFormat:@"%d", digitInt];
         [string appendString:digitDisplay];
     }
-    if ([string hasSuffix:@"."]) {
+    if ([string hasSuffix:DECIMAL_POINT]) {
         [string deleteCharactersInRange:NSMakeRange(string.length-1, 1)];
     }
     return [string copy];
@@ -592,6 +587,10 @@ typedef unsigned char Digit;
 
 - (NSString *)display {
     return [NSNumberFormatter stringFromDecimal:self];
+}
+
+- (NSString *)displayWithSigFigs:(BOOL)sigFigs {
+    return [NSNumberFormatter stringFromDecimal:self withSigFigs:sigFigs];
 }
 
 #pragma mark - Comparing
@@ -1367,7 +1366,7 @@ typedef unsigned char Digit;
 
 - (DecimalNumber *)naturalLog {//newton's method
     //g-1+n/e^g=x
-    if ([self isEqualTo:[DecimalNumber e]]) {
+    if ([self numericallyEqualTo:[DecimalNumber e]]) {
         return [DecimalNumber one];
     }
     if (![self isZero]) {
@@ -1463,7 +1462,7 @@ typedef unsigned char Digit;
 
 
 - (DecimalNumber *)percent {
-    return [self decimalNumberByMultiplyingByDecimalNumber:[[DecimalNumber alloc] initWithString:@".01"]];
+    return [self decimalNumberByDividingBy:[[DecimalNumber alloc] initWithInt:100]];
 }
 
 
@@ -1515,7 +1514,7 @@ typedef unsigned char Digit;
 
 - (BOOL)isInteger {
     NSString *string = [self.data stringValue];
-    BOOL decimal = [string containsString:@"."];
+    BOOL decimal = [string containsString:DECIMAL_POINT];
     BOOL exponent = [string containsString:@"E"];
     if (exponent) {
         BOOL negativeExponent = [string containsString:@"E-"];//definately not int
@@ -1566,9 +1565,10 @@ typedef unsigned char Digit;
         if ([string hasSuffix:@"i"]) {
             self.imaginary=YES;
         }
-        if ([string containsString:@"∞"]) {
+        if ([string containsString:INFINITY_SYMBOL]) {
             self.infinite=YES;
         }
+        self.significantFigures = [[string significantFigures] length];
         self.data = [NSDecimalNumber decimalNumberWithString:string];
     }
     return self;
@@ -1580,7 +1580,7 @@ typedef unsigned char Digit;
         display = [display stringByAppendingString:@"i"];
     }
     if (self.infinite) {
-        return @"∞";
+        return INFINITY_SYMBOL;
     }
     if ([self isNotANumber]) {
         return @"NaN";
@@ -1595,6 +1595,29 @@ typedef unsigned char Digit;
     return result;
 }
 
+- (NSInteger)significantDecimalPlaces {//can be positive or negative, 43000 vs. 430.00
+    return 0;
+    /*//Sig Figs!
+    NSString *myStringWithSigFigs = [self displayWithSigFigs:YES];
+    NSInteger places=0;
+    if ([myStringWithSigFigs containsString:DECIMAL_POINT]) {
+        NSUInteger indexOfDecimalPoint = [myStringWithSigFigs rangeOfString:DECIMAL_POINT].location;
+        NSString *decimalPlaces = [myStringWithSigFigs substringFromIndex:indexOfDecimalPoint+1];
+        places = [decimalPlaces length];
+    } else {
+        while ([myStringWithSigFigs hasSuffix:@"0"]) {
+            myStringWithSigFigs = [myStringWithSigFigs deleteLastCharacter];
+            places--;
+        }
+    }
+    return places;
+     */
+}
+
+- (void)setSignificantDecimalPlaces:(NSInteger)decimalPlaces {
+    
+}
+
 - (DecimalNumber *)decimalNumberByAddingDecimalNumber:(DecimalNumber *)decimalNumber {
     DecimalNumber *answer;
     @try {
@@ -1603,6 +1626,14 @@ typedef unsigned char Digit;
     @catch (NSException *exception) {
         answer = [DecimalNumber numberNotANumber];
     }
+    answer.imaginary=self.imaginary;
+    
+    NSInteger decimalPlacesOfFirst = [self significantDecimalPlaces];
+    NSInteger decimalPlacesOfSecond = [decimalNumber significantDecimalPlaces];
+    NSInteger lessDecimalPlaces = MIN(decimalPlacesOfFirst, decimalPlacesOfSecond);
+    
+    [answer setSignificantDecimalPlaces:lessDecimalPlaces];
+    
     return answer;
 }
 
@@ -1614,6 +1645,14 @@ typedef unsigned char Digit;
     @catch (NSException *exception) {
         answer = [DecimalNumber numberNotANumber];
     }
+    answer.imaginary=self.imaginary;
+    
+    NSInteger decimalPlacesOfFirst = [self significantDecimalPlaces];
+    NSInteger decimalPlacesOfSecond = [decimalNumber significantDecimalPlaces];
+    NSInteger lessDecimalPlaces = MIN(decimalPlacesOfFirst, decimalPlacesOfSecond);
+    
+    [answer setSignificantDecimalPlaces:lessDecimalPlaces];
+    
     return answer;
 }
 
@@ -1625,6 +1664,14 @@ typedef unsigned char Digit;
     @catch (NSException *exception) {
         answer = [DecimalNumber numberNotANumber];
     }
+    answer.imaginary=self.imaginary+decimalNumber.imaginary==YES;
+    if (self.imaginary&&decimalNumber.imaginary) {
+        answer.negative=!answer.negative;
+    }
+    
+    NSUInteger sigFigs = MIN(self.significantFigures, decimalNumber.significantFigures);
+    answer.significantFigures = sigFigs;
+    
     return answer;
 }
 
@@ -1642,6 +1689,14 @@ typedef unsigned char Digit;
     @catch (NSException *exception) {
         answer = [DecimalNumber numberNotANumber];
     }
+    answer.imaginary=self.imaginary+decimalNumber.imaginary==YES;
+    if (self.imaginary&&decimalNumber.imaginary) {
+        answer.negative=!answer.negative;
+    }
+    
+    NSUInteger sigFigs = MIN(self.significantFigures, decimalNumber.significantFigures);
+    answer.significantFigures = sigFigs;
+    
     return answer;
 }
 
@@ -1679,7 +1734,7 @@ typedef unsigned char Digit;
 }
 
 - (BOOL)numericallyEqualTo:(DecimalNumber *)decimalNumber {
-    double difference = [[self decimalNumberBySubtracting:decimalNumber] doubleValue];
+    double difference = [[self.data decimalNumberBySubtracting:decimalNumber.data] doubleValue];
     return absolute(difference)<.000000001;
 }
 

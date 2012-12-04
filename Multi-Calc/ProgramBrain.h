@@ -27,6 +27,7 @@ typedef enum{
 
 - (NSArray *)equationsForGraphing;
 - (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait;
+@property (nonatomic, readonly) BOOL customLayout;
 
 - (void)playSound;
 
@@ -49,6 +50,8 @@ typedef enum{
 - (void)storeValues;
 
 - (void)compute;
+
+- (BOOL)graph;
 
 //to be used by subclasses only
 - (NumberValue *)analyzeExpressionInput:(unsigned int)inputIndex;

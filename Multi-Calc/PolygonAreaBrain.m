@@ -15,6 +15,10 @@
 
 @synthesize equationsForGraphing=_equationsForGraphing;
 
+- (BOOL)graph {
+    return YES;
+}
+
 - (NSMutableArray *)equationsForGraphing {
     if (!_equationsForGraphing) {
         _equationsForGraphing=[[NSMutableArray alloc] initWithCapacity:self.possiblePoints];

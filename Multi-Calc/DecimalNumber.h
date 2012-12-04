@@ -6,7 +6,15 @@
 //  Copyright (c) 2012 Ship Shape. All rights reserved.
 //
 
+
 #import <Foundation/Foundation.h>
+
+static double absolute(double value) {
+    if (value<0) {
+        return 0-value;
+    }
+    return value;
+}
 
 @interface DecimalNumber : NSObject <NSCoding>
 
@@ -14,6 +22,7 @@
 - (BOOL)isGreaterThan:(DecimalNumber *)other;
 
 @property (nonatomic) BOOL imaginary;
+@property (nonatomic) NSUInteger significantFigures;
 - (BOOL)isInteger;
 - (BOOL)isZero;
 

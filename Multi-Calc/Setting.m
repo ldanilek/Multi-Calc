@@ -65,7 +65,7 @@
         setting.value=1;
         setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:@"Table Minimum"]) {
-        setting.value=0;
+        setting.value=1;//custom input is zero to start with
         setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:@"Table Maximum"]) {
         setting.value=100;
@@ -118,7 +118,11 @@
     } else if ([title isEqualToString:GRAPHING3D]) {
         setting.value=0;
         setting.type=SettingTypeBoolean;
-    } else {
+    }
+    else if ([title isEqualToString:SIG_FIGS_SETTING]) {
+        setting.value=0;
+        setting.type=SettingTypeBoolean;
+    }else {
         abort();
     }
     [[NSUserDefaults standardUserDefaults] setObject:[self arrayFromSetting:setting] forKey:title];

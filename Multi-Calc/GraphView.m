@@ -25,9 +25,18 @@
 
 - (void)recalcDrawingValues;
 
+@property (nonatomic, strong) NSMutableDictionary *labels;
+
 @end
 
 @implementation GraphView
+
+- (NSMutableDictionary *)labels {
+    if (!_labels) {
+        _labels = [NSMutableDictionary dictionary];
+    }
+    return _labels;
+}
 
 @synthesize pointToScaleAround=pointToScaleAround;
 
@@ -575,6 +584,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
 
 - (NSSet *)fastGraphs {
     if (!_fastGraphs) {
+        [self.labels removeAllObjects];
         NSMutableSet *mutableGraphs = [NSMutableSet set];
         for (Equation *equation in [self equations]) {
             if ([equation fast]) {
@@ -607,12 +617,191 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     return _slowGraphs;
 }
 
+#define INFO_PRECISION 20
+#define ROOT_RADIUS 3
+
+static BOOL veryClosePoints(double num, double num2) {
+    double diff = absolute(num-num2);
+    return diff<=3;
+}
+
++ (UIFont *)labelFont {
+    return [UIFont systemFontOfSize:9];
+}
+
+- (void)drawString:(NSString *)string atPoint:(CGPoint)point {
+    CGSize size = [string sizeWithFont:[self.class labelFont]];
+    CGRect rect = CGRectMake(point.x, point.y, size.width, size.height);
+    self.labels[rectMake(rect)]=string;
+}
+
+- (NSArray *)displayInfoForExpression:(id <MathExpressionProtocol>)expression {
+    NSMutableArray *paths = [NSMutableArray array];
+    
+    double xMax = self.xMax;
+    double xStep = self.xStep*10;
+    double lineWidth = 1/self.contentScaleFactor;
+    double xAxis = [self yInBoundsFromGraphY:0];
+    NSString *independentVariable = [expression independentVariable];
+    
+    
+    RootOneVariable roots = [expression rootWithVariable:independentVariable];
+    RootOneVariable maxMins = [expression maximaAndMinimaWithIndependentVariable:independentVariable];
+    Function function = [expression functionWithVariable:independentVariable];
+    RootOneVariable inflectionPoints = [expression inflectionPointWithVariable:independentVariable];
+    Function slope = [expression slopeWithRespectTo:independentVariable];
+    
+    double previousRoot = -10;//in bounds units
+    double previousMaxMin = -10;
+    double previousInflectionPoint = -10;
+    
+    UIBezierPath *(^inflectionPointDrawing)(CGPoint, double) = ^(CGPoint point, double slopeAtPoint) {
+        UIBezierPath *path = [UIBezierPath bezierPath];
+        
+#define INFLECTION_POINT_SIZE 10
+        double halfRadius = INFLECTION_POINT_SIZE/2.0;
+        double radius = halfRadius;
+        
+        double angleForSlope = atan(slopeAtPoint);
+        
+        double startAngle = M_PI/2-angleForSlope;
+        double endAngle = startAngle+M_PI;
+        
+        CGPoint circleCenter = CGPointMake(point.x-radius*cos(angleForSlope), point.y+radius*sin(angleForSlope));
+        [path addArcWithCenter:circleCenter radius:radius startAngle:startAngle endAngle:endAngle clockwise:NO];
+        
+        
+        [path moveToPoint:point];
+        circleCenter = CGPointMake(point.x+radius*cos(angleForSlope), point.y-radius*sin(angleForSlope));
+        
+        startAngle = M_PI-angleForSlope;
+        //end angle says same
+        [path addArcWithCenter:circleCenter radius:radius startAngle:startAngle endAngle:endAngle clockwise:YES];
+        
+        [path moveToPoint:point];
+        //start angle doesn't change
+        endAngle=M_PI/2-angleForSlope;
+        [path addArcWithCenter:circleCenter radius:radius startAngle:startAngle endAngle:endAngle clockwise:NO];
+        
+        [path setLineWidth:lineWidth];
+        
+        return path;
+    };
+    
+    UIBezierPath *(^criticalValuePointDrawing)(CGPoint) = ^(CGPoint point) {//slope is zero
+        UIBezierPath *path = [UIBezierPath bezierPath];
+        
+#define CRITICAL_VALUE_POINT_SIZE 8
+#define DISTANCE_BETWEEN_BRACKETS 1.5
+        double halfSize = CRITICAL_VALUE_POINT_SIZE/2.0;
+        
+        CGPoint(^pointByMovingUpRight)(CGFloat, CGFloat) = ^(CGFloat distanceUp, CGFloat distanceRight) {//up being toward top of screen before rotating by slope
+            CGPoint start = [path currentPoint];
+            CGFloat newY = start.y-distanceUp;
+            CGFloat newX = start.x+distanceRight;
+            return CGPointMake(newX, newY);
+        };
+        
+        [path moveToPoint:point];
+        
+        [path moveToPoint:pointByMovingUpRight(0,-.5*DISTANCE_BETWEEN_BRACKETS)];
+        [path addLineToPoint:pointByMovingUpRight(halfSize, 0)];
+        [path addLineToPoint:pointByMovingUpRight(0, -1*halfSize)];
+        [path moveToPoint:pointByMovingUpRight(-1*halfSize, halfSize)];
+        [path addLineToPoint:pointByMovingUpRight(-1*halfSize, 0)];
+        [path addLineToPoint:pointByMovingUpRight(0, -1*halfSize)];
+        [path moveToPoint:pointByMovingUpRight(0, CRITICAL_VALUE_POINT_SIZE+DISTANCE_BETWEEN_BRACKETS)];
+        [path addLineToPoint:pointByMovingUpRight(0, -1*halfSize)];
+        [path addLineToPoint:pointByMovingUpRight(CRITICAL_VALUE_POINT_SIZE, 0)];
+        [path addLineToPoint:pointByMovingUpRight(0, halfSize)];
+        
+        
+        [path setLineWidth:lineWidth];
+        
+        return path;
+    };
+    
+    for (double x=self.xMin; x<=(xMax+xStep); x+=xStep) {
+        
+        //root
+        
+        
+        double rootAtX = roots(x, INFO_PRECISION);
+        if (rootAtX!=NIL_VALUE) {
+            
+            double rootXInBounds = [self xInBoundsFromGraphX:rootAtX];
+            
+            if (!veryClosePoints(rootXInBounds, previousRoot)) {//don't do it if too close to last one
+                UIBezierPath *circleAtRoot = [UIBezierPath bezierPathWithArcCenter:CGPointMake(rootXInBounds, xAxis) radius:ROOT_RADIUS startAngle:0 endAngle:2*M_PI clockwise:YES];
+                [circleAtRoot setLineWidth:lineWidth];
+                [paths addObject:circleAtRoot];
+                previousRoot=rootXInBounds;
+                
+                NSString *coord = [NSString stringWithFormat:@"(%g, 0)", rootAtX];
+                [self drawString:coord atPoint:CGPointMake(rootXInBounds+8, xAxis-12)];
+            }
+            
+            
+        }
+        
+        //max min
+        
+        
+        double maxMinByX = maxMins(x, INFO_PRECISION);
+        if (maxMinByX!=NIL_VALUE) {
+            double maxMinInBounds = [self xInBoundsFromGraphX:maxMinByX];
+            
+            if (!veryClosePoints(maxMinInBounds, previousMaxMin)) {
+                double yInBounds = [self yInBoundsFromGraphY:function(maxMinByX)];
+                
+                UIBezierPath *circleAtMaxMin = criticalValuePointDrawing( CGPointMake(maxMinInBounds, yInBounds));
+                
+                [circleAtMaxMin setLineWidth:lineWidth];
+                [paths addObject:circleAtMaxMin];
+                previousMaxMin=maxMinInBounds;
+                
+                NSString *coord = [NSString stringWithFormat:@"(%g, %g)", maxMinByX, function(maxMinByX)];
+                [self drawString:coord atPoint:CGPointMake(maxMinInBounds+8, yInBounds-5)];
+            }
+            
+            
+        }
+        
+        //Inflection Points
+        double inflectionByX = inflectionPoints(x, INFO_PRECISION);
+        if (inflectionByX!=NIL_VALUE) {
+            double inflectionInBounds = [self xInBoundsFromGraphX:inflectionByX];
+            
+            if (!veryClosePoints(inflectionInBounds, previousInflectionPoint)) {
+                double y = function(inflectionByX);
+                double yInBounds = [self yInBoundsFromGraphY:y];
+                double slopeNum = slope(inflectionByX);
+                
+                UIBezierPath *circleAtInflection = inflectionPointDrawing( CGPointMake(inflectionInBounds, yInBounds) , slopeNum);
+                [paths addObject:circleAtInflection];
+                previousInflectionPoint=inflectionInBounds;
+                
+                NSString *coord = [NSString stringWithFormat:@"(%g, %g)", inflectionByX, y];
+                [self drawString:coord atPoint:CGPointMake(inflectionInBounds+8, yInBounds-5)];
+            }
+            
+            
+        }
+        
+    }
+    
+    return [paths copy];
+}
+
 - (NSArray *)pathsForEquation:(Equation *)equation//equation can have multiple paths (asymptote etc)
 {
     UIBezierPath *path;
     NSMutableArray *paths = [NSMutableArray array];
     if ([equation isKindOfClass:[FunctionEquation class]]) {
         paths=[[self function:equation.function increment:equation.domainIncrement] mutableCopy];
+        if (equation.displayInfo) {
+            [paths addObjectsFromArray:[self displayInfoForExpression:(id <MathExpressionProtocol>)equation.expression]];
+        }
     } else if ([equation isKindOfClass:[ParametricEquation class]]) {
         path=[self parametricX:equation.function Y:[(ParametricEquation *)equation functionY] min:equation.minDomain max:equation.maxDomain increment:equation.domainIncrement];
     } else if ([equation isKindOfClass:[PolarEquation class]]) {
@@ -630,8 +819,14 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     return [paths copy];
 }
 
-// Only override drawRect: if you perform custom drawing.
-// An empty implementation adversely affects performance during animation.
+static CGRect cgrectMake(id rectangle) {
+    return CGRectMake([rectangle[0] doubleValue], [rectangle[1] doubleValue], [rectangle[2] doubleValue], [rectangle[3] doubleValue]);
+}
+
+static id rectMake(CGRect cgrect) {
+    return @[[NSNumber numberWithDouble:cgrect.origin.x], [NSNumber numberWithDouble:cgrect.origin.y], [NSNumber numberWithDouble:cgrect.size.width], [NSNumber numberWithDouble:cgrect.size.height]];
+}
+
 - (void)drawRect:(CGRect)rect
 {
     [self.grid stroke];
@@ -642,6 +837,22 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     }
     for (UIBezierPath *path in self.slowGraphs) {
         [path stroke];
+    }
+    NSMutableArray *rectanglesDrawn = [NSMutableArray array];
+    for (id rectangle in self.labels) {
+        CGRect rect = cgrectMake(rectangle);
+        
+        BOOL shouldDraw = YES;
+        for (id rectangleDrawn in rectanglesDrawn) {
+            CGRect compareRect = cgrectMake(rectangleDrawn);
+            shouldDraw=shouldDraw&&(!CGRectIntersectsRect(compareRect, rect));
+        }
+        
+        if (shouldDraw) {
+            NSString *labelString = [self.labels objectForKey:rectangle];
+            [labelString drawInRect:rect withFont:[self.class labelFont]];
+            [rectanglesDrawn addObject:rectangle];
+        }
     }
 }
 

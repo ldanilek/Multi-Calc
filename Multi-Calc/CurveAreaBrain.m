@@ -102,8 +102,11 @@
 
 #define DENSITY 20.0
 
+- (BOOL)graph {
+    return YES;
+}
+
 - (NSArray *)equationsForGraphing {
-    [self compute];
     NSMutableArray *equations = [NSMutableArray arrayWithCapacity:DENSITY+5];
     
     Equation *curve= [self.curve equationColored:[UIColor blackColor]];

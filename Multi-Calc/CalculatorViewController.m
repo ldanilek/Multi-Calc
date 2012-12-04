@@ -784,9 +784,22 @@ static BOOL orientationsOpposite(UIInterfaceOrientation first, UIInterfaceOrient
             double root2 = implicitRoot(2,4,1);
             NSLog(@"Root : %g", root2);
         } else {
+            
             Function function = equation.function;
             double function2 = function(2);
             NSLog(@"Function: %g", function2);
+            
+            if (equation.displayInfo) {
+                RootOneVariable roots = [equation.expression rootWithVariable:[equation.expression independentVariable]];
+                RootOneVariable minsAndMaxes = [equation.expression maximaAndMinimaWithIndependentVariable:[equation.expression independentVariable]];
+                RootOneVariable inflections = [equation.expression inflectionPointWithVariable:[equation.expression independentVariable]];
+                double root = roots(3, 1);
+                NSLog(@"Root:%g", root);
+                double maxMin = minsAndMaxes(3,1);
+                NSLog(@"Max or Min:%g", maxMin);
+                double inflection = inflections(3,1);
+                NSLog(@"Inflection:%g", inflection);
+            }
         }
     }
 }

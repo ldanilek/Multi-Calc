@@ -17,6 +17,8 @@
 #define DISABLE_AUTO_SLEEP @"Disable Auto-Sleep"
 #define GRAPHING3D @"3D Graph"
 
+#define SIG_FIGS_SETTING @"Significant Figures Setting"
+
 @interface Setting : NSObject
 
 + (void)messUpStuff;

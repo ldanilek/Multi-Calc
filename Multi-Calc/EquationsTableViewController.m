@@ -25,13 +25,13 @@
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
     if (buttonIndex==[alertView cancelButtonIndex]) {
         NSIndexPath *indexPathOfSelectedCell = [self.tableView indexPathForSelectedRow];
-        [self.tableView deselectRowAtIndexPath:indexPathOfSelectedCell animated:YES];
+        
+        if (UIInterfaceOrientationIsPortrait(self.interfaceOrientation)) {
+            [self performSegueWithIdentifier:@"Edit Equation" sender:indexPathOfSelectedCell];
+        } else {
+            [self.tableView deselectRowAtIndexPath:indexPathOfSelectedCell animated:YES];
+        }
     }
-}
-
-- (void)alertViewCancel:(UIAlertView *)alertView {
-    NSIndexPath *indexPathOfSelectedCell = [self.tableView indexPathForSelectedRow];
-    [self.tableView deselectRowAtIndexPath:indexPathOfSelectedCell animated:YES];
 }
 
 @synthesize brain=_brain;
@@ -216,7 +216,7 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    if (self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown||self.interfaceOrientation==UIInterfaceOrientationPortrait||[[[UILabel alloc] init] respondsToSelector:@selector(attributedText)]) {
+    if (self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown||self.interfaceOrientation==UIInterfaceOrientationPortrait) {
         [self performSegueWithIdentifier:@"Edit Equation" sender:indexPath];
     } else {
         [self orientationNotSupportedAlertWithMessage:@"Please turn device upright or upside-down to edit equation"];

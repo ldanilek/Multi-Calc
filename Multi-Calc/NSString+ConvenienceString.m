@@ -11,6 +11,35 @@
 
 @implementation NSString (ConvenienceString)
 
+- (NSString *)roundSigFigs:(unsigned int)sigFigs {
+    //self could be 3, 4, 39, 50, .0006
+    return self;
+    while ([[self significantFigures] length]>sigFigs) {
+        
+    }
+    
+}
+
+- (NSString *)significantFigures {
+    NSString *justSigFigs = [[[self deleteSubstring:@"i"] deleteSubstring:@"-"] deleteSubstring:INFINITY_SYMBOL];
+    if ([justSigFigs containsString:DECIMAL_POINT]) {//has decimal point
+        //example: 5300.0 (5), 00.0520 (3)
+        justSigFigs = [justSigFigs deleteFirst:DECIMAL_POINT];//doesn't matter where it is and will just get in the way
+        while ([justSigFigs hasPrefix:@"0"]) {
+            justSigFigs = [justSigFigs deleteRange:NSMakeRange(0, 1)];
+        }
+    } else {
+        //examples: 535 (3), 502948 (6), 00004444 (4), 33330000 (4), 00055000 (2)
+        while ([justSigFigs hasPrefix:@"0"]) {
+            justSigFigs = [justSigFigs deleteRange:NSMakeRange(0, 1)];//delete first character
+        }
+        while ([justSigFigs hasSuffix:@"0"]) {
+            justSigFigs = [justSigFigs deleteLastCharacter];
+        }
+    }
+    return justSigFigs;
+}
+
 - (NSString *)roundDecimalPlaces:(unsigned int)decimals {
     NSString *rounded = [@"0" stringByAppendingString:self];
     //delete trailing zeros and decimals

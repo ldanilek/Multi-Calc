@@ -116,8 +116,11 @@
     return NO;
 }
 
+- (BOOL)graph {
+    return YES;
+}
+
 - (NSArray *)equationsForGraphing {
-    [self compute];
     Equation *input = [self.equation equationColored:[UIColor blackColor]];
     Equation *derivative = [self.derivative equationColored:[UIColor yellowColor]];
     Equation *tangent = [self.tangent equationColored:[UIColor orangeColor]];

@@ -13,7 +13,11 @@
 
 @implementation NSNumberFormatter (DecimalNumber)
 
-+ (NSString *)stringFromDecimal:(DecimalNumber *)number {
++ (BOOL)preferenceSigFigs {
+    return [Setting valueForSettingTitle:SIG_FIGS_SETTING];
+}
+
++ (NSString *)stringFromDecimal:(DecimalNumber *)number withSigFigs:(BOOL)sigFigs {
     if ([number numericallyEqualTo:[DecimalNumber e]]) {
         return @"e";
     }
@@ -21,8 +25,23 @@
         return @"π";
     }
     NSString *descriptionUnrounded = [number stringValue];
-    NSString *descriptionRounded = [descriptionUnrounded roundDecimalPlaces:(int)[self decimalNumberFormatter].maximumFractionDigits];
+    
+    NSString *descriptionSigFigged = descriptionUnrounded;
+    if (sigFigs) {
+        descriptionSigFigged = [descriptionUnrounded roundSigFigs:(int)number.significantFigures];
+    }
+    
+    NSString *descriptionRounded = [descriptionSigFigged roundDecimalPlaces:(int)[self decimalNumberFormatter].maximumFractionDigits];
+    
+    if (number.imaginary) {
+        descriptionRounded = [descriptionRounded stringByAppendingString:@"i"];
+    }
+    
     return descriptionRounded;
+}
+
++ (NSString *)stringFromDecimal:(DecimalNumber *)number {
+    return [self stringFromDecimal:number withSigFigs:[self preferenceSigFigs]];
 }
 
 + (NSString *)fullStringFromDecimal:(DecimalNumber *)number {

@@ -98,6 +98,10 @@
     return [self slope];
 }
 
+- (Function)concavityWithRespectTo:(NSString *)variable {
+    return [[self secondDerivativeWithRespectTo:variable] functionWithVariable:variable];
+}
+
 - (Function2Inputs)function {
     double myValue=[self doubleValue];
     return ^(double x, double y) {
@@ -248,6 +252,12 @@
 
 - (BOOL)isConstantWithRespectToVariables:(NSString *)firstVar :(va_list)variables {
     return YES;
+}
+
+- (RootOneVariable)inflectionPointWithVariable:(NSString *)variable {
+    return ^double(double x, int precision) {
+        return NIL_VALUE;//never inflecting
+    };
 }
 
 - (Equation *)equationColored:(id)color {

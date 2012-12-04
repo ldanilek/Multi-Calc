@@ -35,8 +35,11 @@
     return equationForGraph;
 }
 
+- (BOOL)graph {
+    return YES;
+}
+
 - (NSArray *)equationsForGraphing {
-    [self compute];
     Equation *equationForDesired;
     if (self.desiredDistance) {
         equationForDesired=[[ParametricEquation alloc] initWithFunction:[NSString stringForDouble:self.desiredDistance] yFunction:@"t"];

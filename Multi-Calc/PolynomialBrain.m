@@ -16,10 +16,11 @@
 @synthesize inputTitles=_inputTitles;
 @synthesize outputTitles=_outputTitles;
 
+- (BOOL)graph {
+    return YES;
+}
+
 - (NSArray *)equationsForGraphing {
-    if (!self.polynomial) {
-        [self compute];
-    }
     return @[[self.inputExpression equationColored:[UIColor blackColor]], [self.polynomial equationColored:[UIColor blueColor]]];
 }
 

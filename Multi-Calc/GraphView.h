@@ -22,6 +22,10 @@
     //float distanceY;
 }
 
+
+
+@property (nonatomic) CGPoint tracePoint;//in bounds units, input from touch, changed from GraphViewController
+
 @property (nonatomic) CGPoint pointToScaleAround;
 - (void)recalcDrawingValues;
 - (void)moveTranslation:(CGPoint)translation;

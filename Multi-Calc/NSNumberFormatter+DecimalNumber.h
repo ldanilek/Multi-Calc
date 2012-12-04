@@ -11,7 +11,8 @@
 
 @interface NSNumberFormatter (DecimalNumber)
 
-+ (NSString *)stringFromDecimal:(DecimalNumber *)number;
++ (NSString *)stringFromDecimal:(DecimalNumber *)number;//uses preference for sig figs
++ (NSString *)stringFromDecimal:(DecimalNumber *)number withSigFigs:(BOOL)sigFigs;
 + (NSNumberFormatter *)decimalNumberFormatter;
 + (NSString *)fullStringFromDecimal:(DecimalNumber *)number;
 

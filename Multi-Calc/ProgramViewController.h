@@ -15,8 +15,11 @@
 #define PROGRAM_NAME_AREA_UNDER_CURVE @"Area Under a Curve"
 #define PROGRAM_NAME_DATA_SET @"Data Set Stats"
 #define PROGRAM_NAME_MIN_MAX @"Maxima and Minima"
+#define PROGRAM_NAME_ANALYZE_FUNCTION @"Analyze Function"
 
 @interface ProgramViewController : UIViewController <UIScrollViewDelegate>
+
+@property (nonatomic) BOOL inputsChanged;
 
 @property (readwrite, nonatomic) NSString *programName;
 
@@ -43,8 +46,9 @@
 
 - (IBAction)clearInputs:(id)sender;
 
-@property (weak) IBOutlet UIScrollView *scrollView;
-@property (weak) IBOutlet UIView *viewToScroll;
+@property (weak) IBOutlet UIScrollView *inputScrollView;
+
+@property (weak) IBOutlet UIScrollView *outputScrollView;
 
 @property (strong, nonatomic) ProgramBrain  *programBrain;
 

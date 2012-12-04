@@ -63,8 +63,11 @@ typedef struct {
     return cartesianCoordinate;
 }
 
+- (BOOL)graph {
+    return YES;
+}
+
 - (NSArray *)equationsForGraphing {
-    [self compute];
     NumberCoordinate *(^coordinateFromCartesian)(Cartesian) = ^(Cartesian point) {
         return [[NumberCoordinate alloc] initWithX:[NumberValue value:point.x] y:[NumberValue value:point.y] z:[NumberValue error:ERROR_BLANKINPUT]];
     };

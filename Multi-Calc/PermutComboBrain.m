@@ -19,6 +19,10 @@ static unsigned long long factorialFunction(long long toFactorial) {
 
 @implementation PermutComboBrain
 
+- (BOOL)customLayout {
+    return YES;
+}
+
 @synthesize comboAnswer=_comboAnswer, r=_r, n=_n, toFactorial=_toFactorial, factorialed=_factorialed, permutAnswer=_permutAnswer, permutN=_permutN, permutR=_permutR;
 
 

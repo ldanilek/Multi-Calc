@@ -147,6 +147,10 @@
     return [mutableComputingValues copy];
 }
 
+- (BOOL)customLayout {
+    return YES;
+}
+
 - (NSArray *)quikComputingTitles {
     NSMutableArray *mutableComputingValues = [[NSMutableArray alloc] initWithCapacity:self.inputs.count+self.outputs.count/3];
     [mutableComputingValues addObject:@"x"];

@@ -445,10 +445,14 @@ static BOOL iPad(void) {
     return [NSArray arrayWithObjects:[xcubed archiveCopy], [tangent archiveCopy], [sidewaysParabola archiveCopy], [circle archiveCopy], [spiral archiveCopy], [ellipse archiveCopy], nil];
 }
 
+- (void)resetDefaultEquations {
+    [[NSUserDefaults standardUserDefaults] setObject:[self.class defaultEquations] forKey:EQUATIONS_ARRAY_KEY];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+}
+
 - (NSArray *)allEquations {
     if (![[NSUserDefaults standardUserDefaults] arrayForKey:EQUATIONS_ARRAY_KEY]) {
-        [[NSUserDefaults standardUserDefaults] setObject:[self.class defaultEquations] forKey:EQUATIONS_ARRAY_KEY];
-        [[NSUserDefaults standardUserDefaults] synchronize];
+        [self resetDefaultEquations];
         return [self.class defaultEquations];
         
     }
@@ -460,6 +464,12 @@ static BOOL iPad(void) {
         NSMutableArray *currentEquations = [NSMutableArray arrayWithArray:[self allEquations]];
         NSDictionary *hashableOldEquation = [oldEquation archiveCopy];
         NSDictionary *hashableNewEquation = [newEquation archiveCopy];
+        if (![currentEquations containsObject:hashableOldEquation]) {//uh oh... compatibility issue
+            [self resetDefaultEquations];
+            [self storeEquation:newEquation];
+#warning BAD
+            abort();//bad bad bad bad bad!
+        }
         int indexOfOld = (int)[currentEquations indexOfObject:hashableOldEquation];
         [currentEquations replaceObjectAtIndex:indexOfOld withObject:hashableNewEquation];
         [[NSUserDefaults standardUserDefaults] setObject:[currentEquations copy] forKey:EQUATIONS_ARRAY_KEY];

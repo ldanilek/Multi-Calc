@@ -13,6 +13,14 @@
 
 @synthesize formula, name;
 
+- (BOOL)customLayout {
+    return YES;
+}
+
+- (BOOL)graph {
+    return YES;
+}
+
 - (NSArray *)equationsForGraphing {
     [self loadInputs];
     //ax+by=c

@@ -2512,7 +2512,7 @@
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
                             <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="bordered" selectedSegmentIndex="0" id="fG6-55-stp">
-                                <rect key="frame" x="20" y="745" width="728" height="44"/>
+                                <rect key="frame" x="20" y="711" width="728" height="44"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                 <segments>
                                     <segment title="Red"/>
@@ -2545,16 +2545,16 @@
                                 </items>
                             </toolbar>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" indicatorStyle="black" dataMode="prototypes" style="grouped" separatorStyle="singleLineEtched" rowHeight="44" sectionHeaderHeight="10" sectionFooterHeight="10" id="Pgl-cn-uZO">
-                                <rect key="frame" x="20" y="802" width="728" height="145"/>
-                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <rect key="frame" x="0.0" y="754" width="768" height="206"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                 <color key="backgroundColor" cocoaTouchSystemColor="scrollViewTexturedBackgroundColor"/>
                                 <color key="separatorColor" red="0.0001937171103" green="0.025558423359999999" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                 <prototypes>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="GraphTable" id="eiN-Sn-fnF">
-                                        <rect key="frame" x="0.0" y="54" width="728" height="46"/>
+                                        <rect key="frame" x="0.0" y="54" width="768" height="46"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
-                                            <rect key="frame" x="45" y="1" width="638" height="43"/>
+                                            <rect key="frame" x="45" y="1" width="678" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                                         </view>
@@ -2943,19 +2943,8 @@
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
                             </progressView>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="Hgy-Zv-LYM">
-                                <rect key="frame" x="0.0" y="4" width="768" height="450"/>
+                                <rect key="frame" x="0.0" y="4" width="289" height="450"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES" flexibleMaxY="YES"/>
-                                <subviews>
-                                    <view contentMode="scaleToFill" id="am8-UV-H8r">
-                                        <rect key="frame" x="0.0" y="0.0" width="768" height="217"/>
-                                        <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
-                                        <color key="backgroundColor" white="1" alpha="0.0" colorSpace="custom" customColorSpace="calibratedWhite"/>
-                                        <gestureRecognizers/>
-                                        <connections>
-                                            <outletCollection property="gestureRecognizers" destination="pfC-Ye-CGE" appends="YES" id="5wp-RX-zkc"/>
-                                        </connections>
-                                    </view>
-                                </subviews>
                                 <connections>
                                     <outlet property="delegate" destination="15u-2g-d6v" id="ZS2-N9-vp0"/>
                                 </connections>
@@ -2986,6 +2975,10 @@
                                 <rect key="frame" x="366" y="461" width="37" height="37"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
                             </activityIndicatorView>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="ZyU-5K-x5C">
+                                <rect key="frame" x="297" y="4" width="471" height="450"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            </scrollView>
                         </subviews>
                         <color key="backgroundColor" red="0.098039217289999994" green="0.098039217289999994" blue="0.43921568989999998" alpha="1" colorSpace="calibratedRGB"/>
                         <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackTranslucent"/>
@@ -2995,10 +2988,10 @@
                     <connections>
                         <outlet property="activityIndicator" destination="Vwb-l2-ioO" id="n82-DM-bJF"/>
                         <outlet property="formulaDisplay" destination="Nbb-ql-fGy" id="8nb-id-wd5"/>
+                        <outlet property="inputScrollView" destination="Hgy-Zv-LYM" id="OwS-nc-AG6"/>
                         <outlet property="leftBarButtonItem" destination="GaW-eK-Hbw" id="tTf-JI-dtz"/>
+                        <outlet property="outputScrollView" destination="ZyU-5K-x5C" id="h2K-MN-Ahh"/>
                         <outlet property="progressBar" destination="qks-cu-xkL" id="IXT-cv-DcH"/>
-                        <outlet property="scrollView" destination="Hgy-Zv-LYM" id="bjJ-yd-lpd"/>
-                        <outlet property="viewToScroll" destination="am8-UV-H8r" id="9VM-UO-bIh"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="LAW-L2-4FU" userLabel="First Responder" sceneMemberID="firstResponder"/>

@@ -102,6 +102,8 @@
         self.programBrain = [[CurveAreaBrain alloc] init];
     } else if ([programName equals:PROGRAM_NAME_MIN_MAX]) {
         self.programBrain = [[MaxMinBrain alloc] init];
+    } else if ([programName equals:PROGRAM_NAME_ANALYZE_FUNCTION]) {
+        self.programBrain = [[FunctionAnalyzeBrain alloc] init];
     } else {
         NSLog(@"Unrecognized program name %@", programName);
         abort();
@@ -109,10 +111,14 @@
 }
 
 - (NSArray *)graphEquations {
+    if (self.inputsChanged) {
+        [self.programBrain compute];
+    }
     return [self.programBrain equationsForGraphing];
 }
 
 - (IBAction)graphEquation {
+    
     NSArray *equations = [self graphEquations];
     if (equations) {
         NSLog(@"Graph %@ Equations:%@", self.title, equations);
@@ -125,21 +131,22 @@
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
     [self resetFrames];
-    [self.scrollView flashScrollIndicators];
+    [self.inputScrollView flashScrollIndicators];
+    [self.outputScrollView flashScrollIndicators];
 }
 
 - (CGRect)formulaFrameIPad:(BOOL)iPad keyboardUp:(BOOL)keyboard portrait:(BOOL)portrait
 {
     CGRect final = self.formulaDisplay.frame;
-    final.origin.x = 10;
+    final.origin.x = 0;
     //double screenHeight = [[UIScreen mainScreen] bounds].size.height;
     double screenWidth = [[UIScreen mainScreen] bounds].size.width;
     if (!portrait) {
         screenWidth = [[UIScreen mainScreen] bounds].size.height;
         //screenHeight = [[UIScreen mainScreen] bounds].size.width;
     }
-    final.size.width=screenWidth-20;
-    CGRect scrollViewFrame = [self scrollViewFrameIPad:iPad keyboardUp:keyboard portrait:portrait];
+    final.size.width=screenWidth;
+    CGRect scrollViewFrame = [self inputScrollViewFrameIPad:iPad keyboardUp:keyboard portrait:portrait];
     final.origin.y=scrollViewFrame.size.height+scrollViewFrame.origin.y;
     UIToolbar *toolbar = [self.view.subviews objectOfClass:[UIToolbar class]];
     double toolbarHeight = toolbar.bounds.size.height;
@@ -147,14 +154,98 @@
     return final;
 }
 
-- (CGRect)scrollViewFrameIPad:(BOOL)iPad keyboardUp:(BOOL)keyboard portrait:(BOOL)portrait
+- (CGRect)inputScrollViewFrameIPad:(BOOL)iPad keyboardUp:(BOOL)keyboard portrait:(BOOL)portrait
 {
-    CGRect final = self.scrollView.frame;
-    final.origin.x = 0;
-    if (portrait) {
-        final.size.width=[[UIScreen mainScreen] bounds].size.width;
+    if ([self.programBrain customLayout]) {
+        CGRect final = self.inputScrollView.frame;
+        final.origin.x = 0;
+        if (portrait) {
+            final.size.width=[[UIScreen mainScreen] bounds].size.width;
+        } else {
+            final.size.width=[[UIScreen mainScreen] bounds].size.height;
+        }
+        final.origin.y=0;
+        if (iPad) {
+            if (portrait) {
+                if (keyboard) {
+                    final.size.height=700;
+                } else {
+                    final.size.height=550;
+                }
+            } else {
+                if (keyboard) {
+                    final.size.height=350;
+                } else {
+                    final.size.height=400;
+                }
+            }
+        } else {//phone
+            if (portrait) {
+                if (keyboard) {
+                    final.size.height=200;
+                } else {
+                    final.size.height=215;
+                }
+            } else {//landscape
+                if (keyboard) {
+                    final.size.height=105;
+                } else {
+                    final.size.height=150;
+                }      
+            }
+        }
+        return final;
     } else {
-        final.size.width=[[UIScreen mainScreen] bounds].size.height;
+        CGRect final = self.inputScrollView.frame;
+        final.origin.x = 0;
+        final.size.width=[[self.inputs lastObject] frame].origin.x+[[self.inputs lastObject] frame].size.width + 5;
+        final.origin.y=0;
+        if (iPad) {
+            if (portrait) {
+                if (keyboard) {
+                    final.size.height=700;
+                } else {
+                    final.size.height=550;
+                }
+            } else {
+                if (keyboard) {
+                    final.size.height=350;
+                } else {
+                    final.size.height=400;
+                }
+            }
+        } else {//phone
+            if (portrait) {
+                if (keyboard) {
+                    final.size.height=200;
+                } else {
+                    final.size.height=215;
+                }
+            } else {//landscape
+                if (keyboard) {
+                    final.size.height=105;
+                } else {
+                    final.size.height=150;
+                }      
+            }
+        }
+        return final;
+    }
+    
+}
+
+- (CGRect)outputScrollViewFrameIPad:(BOOL)iPad keyboardUp:(BOOL)keyboard portrait:(BOOL)portrait
+{
+    if ([self.programBrain customLayout]) {
+        return CGRectZero;
+    }
+    CGRect final = self.outputScrollView.frame;
+    CGRect inputScrollViewFrame = self.inputScrollView.frame;
+    final.origin.x = inputScrollViewFrame.origin.x+inputScrollViewFrame.size.width;
+    if (portrait) {
+        final.size.width=[[UIScreen mainScreen] bounds].size.width-inputScrollViewFrame.size.width;
+    } else {
+        final.size.width=[[UIScreen mainScreen] bounds].size.height-inputScrollViewFrame.size.width;
     }
     final.origin.y=0;
     if (iPad) {
@@ -183,7 +274,7 @@
                 final.size.height=105;
             } else {
                 final.size.height=150;
-            }      
+            }
         }
     }
     return final;
@@ -201,20 +292,25 @@
 
 - (IBAction)saveToX:(UITapGestureRecognizer *)tap
 {
-    CGPoint point = [tap locationInView:self.scrollView];
-    for (UILabel *output in self.outputs) {
-        if (CGRectContainsPoint(output.frame, point)) {
-            [self getRidOfKeyboard];
-            NSString *setter = output.text;
-            UIActionSheet *alert = [[UIActionSheet alloc] initWithTitle:setter delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:nil otherButtonTitles:@"Copy", @"Store in X", @"Store in Variable", nil];
-            if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
-                [alert showFromRect:output.frame inView:self.view animated:YES];
-            } else {
-                [alert showInView:self.view];
-            }
-            
-            return;
+    CGPoint pointInSelf = [tap locationInView:self.view];
+    UILabel *output;
+    for (UILabel *maybeOutput in self.outputs) {
+        CGPoint pointInOutput = [self.view convertPoint:pointInSelf toView:maybeOutput];
+        if (CGRectContainsPoint(maybeOutput.bounds, pointInOutput)) {
+            output = maybeOutput;
         }
+    }
+    if (!output) {
+        return;
+    }
+    
+    [self getRidOfKeyboard];
+    NSString *setter = [output text];
+    UIActionSheet *alert = [[UIActionSheet alloc] initWithTitle:setter delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:nil otherButtonTitles:@"Copy", @"Store in X", @"Store in Variable", nil];
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        [alert showFromRect:output.frame inView:self.view animated:YES];
+    } else {
+        [alert showInView:self.view];
     }
 }
 
@@ -302,6 +398,7 @@
     for (UITextField *inputTextField in self.inputs) {
         inputTextField.frame=[self.programBrain frameForType:ProgramViewTypeInput index:[self.inputs indexOfObject:inputTextField] iPad:UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() orientationPortrait:[self portrait]];
     }
+    [self setScrollViewSize];
 }
 
 - (BOOL)sameRect:(CGRect)first as:(CGRect)second {
@@ -350,9 +447,14 @@
             inputField.returnKeyType=UIReturnKeyNext;
         }
         
-        if (self.programBrain.autoCalculate) {
-            [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(compute) name:UITextFieldTextDidChangeNotification object:inputField];
-        }
+        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyPressed) name:UITextFieldTextDidChangeNotification object:inputField];
+    }
+}
+
+- (void)keyPressed {
+    self.inputsChanged=YES;
+    if (self.programBrain.autoCalculate) {
+        [self compute];
     }
 }
 
@@ -369,13 +471,18 @@
         [newOutputs addObject:outputLabel];
     }
     self.outputs=[newOutputs copy];
+    UIView *superView = self.outputScrollView;
+    if ([self.programBrain customLayout]) {
+        superView=self.inputScrollView;
+    }
     for (UILabel *output in self.outputs) {
-        [self.viewToScroll addSubview:output];
+        [superView addSubview:output];
     }
 }
 
 - (void)loadSubviewsFromBrain {//all subviews
     [self loadInputs];
+    [self setScrollViewSize];
     [self loadFromBrain];
 }
 
@@ -385,6 +492,7 @@
     [self loadOutputTitles];
     [self setScrollViewSize];//sets content size
     [self loadFormula];
+    [self setScrollViewSize];
 }
 
 - (BOOL)portrait {
@@ -416,8 +524,9 @@
 }
 
 - (void)setScrollerFrame {//also sets progress bar
-    self.scrollView.frame=[self scrollViewFrameIPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad keyboardUp:self.keyboardOnScreen portrait:self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown];
-    self.progressBar.frame=self.scrollView.frame;
+    self.inputScrollView.frame=[self inputScrollViewFrameIPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad keyboardUp:self.keyboardOnScreen portrait:self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown];
+    self.outputScrollView.frame=[self outputScrollViewFrameIPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad keyboardUp:self.keyboardOnScreen portrait:self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown];
+    self.progressBar.frame=self.outputScrollView.frame;
 }
 
 - (BOOL)textFieldShouldEndEditing:(UITextField *)textField
@@ -456,11 +565,6 @@
 }
 @synthesize basic;
 
-@synthesize scrollView;
-@synthesize viewToScroll;
-
-@synthesize formulaDisplay;
-
 - (void)getRidOfKeyboard
 {
     for (UILabel *input in self.inputs) {
@@ -486,7 +590,7 @@
 }
 
 - (void)allComputingDone {
-    [self.scrollView flashScrollIndicators];
+    [self.outputScrollView flashScrollIndicators];
     [self.formulaDisplay.scrollView flashScrollIndicators];
     self.progressBar.hidden=YES;
     self.progressBar.progress=0;
@@ -552,6 +656,7 @@
 
 - (void)compute
 {
+    self.inputsChanged=NO;
     if ([self.inputs containsObjectWhichPasses:^(UITextField *input) {
         NSString *manipulated = [[input.text lowercaseString] deleteSubstring:@" "];
         BOOL steve = [manipulated containsString:@"steve"];
@@ -599,14 +704,13 @@
 {
     self.keyboardOnScreen=YES;
     [self resetFrames];
-    [self scrollToLastInput];
 }
 
 - (void)theKeyboardDisappeared:(NSNotification *)notification
 {
     self.keyboardOnScreen=NO;
     [self resetFrames];
-    self.scrollView.contentOffset=CGPointZero;
+    self.inputScrollView.contentOffset=CGPointZero;
 }
 
 #pragma mark - View lifecycle
@@ -636,6 +740,9 @@
             rightMostPoint=fieldRightMostPoint;
         }
     }
+    self.inputScrollView.contentSize=CGSizeMake(rightMostPoint, lowestPoint);
+    rightMostPoint=0;
+    lowestPoint=0;
     for (UILabel *output in self.outputs) {
         double outputLowestPoint = output.frame.size.height+output.frame.origin.y;
         double outputRightMostPoint = output.frame.size.width+output.frame.origin.x;
@@ -656,8 +763,45 @@
             rightMostPoint = outputTitleRightMostPoint;
         }
     }
-    self.scrollView.contentSize = CGSizeMake(rightMostPoint, lowestPoint);
-    self.viewToScroll.frame=CGRectMake(0, 0, rightMostPoint, lowestPoint);
+    self.outputScrollView.contentSize = CGSizeMake(rightMostPoint, lowestPoint);
+    
+    if ([self.programBrain customLayout]) {
+        double lowestPoint = 0;
+        double rightMostPoint = 0;
+        for (UITextField *field in self.inputs) {
+            double fieldLowestPoint = field.frame.size.height+field.frame.origin.y;
+            double fieldRightMostPoint = field.frame.size.width+field.frame.origin.x;
+            if (fieldLowestPoint > lowestPoint) {
+                lowestPoint=fieldLowestPoint;
+            }
+            if (fieldRightMostPoint > rightMostPoint) {
+                rightMostPoint=fieldRightMostPoint;
+            }
+        }
+        for (UILabel *output in self.outputs) {
+            double outputLowestPoint = output.frame.size.height+output.frame.origin.y;
+            double outputRightMostPoint = output.frame.size.width+output.frame.origin.x;
+            if (outputLowestPoint > lowestPoint) {
+                lowestPoint = outputLowestPoint;
+            }
+            if (outputRightMostPoint > rightMostPoint) {
+                rightMostPoint = outputRightMostPoint;
+            }
+        }
+        for (UILabel *outputTitle in self.outputTitles) {
+            double outputTitleLowestPoint = outputTitle.frame.size.height+outputTitle.frame.origin.y;
+            double outputTitleRightMostPoint = outputTitle.frame.size.width+outputTitle.frame.origin.x;
+            if (outputTitleLowestPoint > lowestPoint) {
+                lowestPoint = outputTitleLowestPoint;
+            }
+            if (outputTitleRightMostPoint > rightMostPoint) {
+                rightMostPoint = outputTitleRightMostPoint;
+            }
+        }
+        self.inputScrollView.contentSize = CGSizeMake(rightMostPoint, lowestPoint);
+    }
+    [self.inputScrollView flashScrollIndicators];
+    [self.outputScrollView flashScrollIndicators];
 }
 
 - (NSArray *)outputTitles {
@@ -669,26 +813,21 @@
             [array addObject:outputTitle];
         }
         _outputTitles=[NSArray arrayWithArray:array];
+        UIView *superView = self.outputScrollView;
+        if ([self.programBrain customLayout]) {
+            superView=self.inputScrollView;
+        }
         for (UILabel *outputTitle in _outputTitles) {
-            [self.scrollView addSubview:outputTitle];
+            [superView addSubview:outputTitle];
         }
     }
     return _outputTitles;
 }
 
-- (void)scrollToLastInput {
-    for (UILabel *input in self.inputs) {
-        if (input.isFirstResponder) {
-            [self.scrollView scrollRectToVisible:input.frame animated:NO];//if animated, will jump to top and scroll down, now just jump down
-            [self.scrollView flashScrollIndicators];
-        }
-    }
-}
-
 - (UITextField *)newInput {
     UITextField *input = [[UITextField alloc] init];
     input.delegate=self;
-    [self.scrollView addSubview:input];
+    [self.inputScrollView addSubview:input];
     return input;
 }
 
@@ -711,8 +850,12 @@
             [array addObject:output];
         }
         _outputs = [NSArray arrayWithArray:array];
+        UIView *superView = self.outputScrollView;
+        if ([self.programBrain customLayout]) {
+            superView=self.inputScrollView;
+        }
         for (UILabel *output in _outputs) {
-            [self.scrollView addSubview:output];
+            [superView addSubview:output];
         }
     }
     return _outputs;
@@ -732,13 +875,8 @@
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(theKeyboardAppeared:) name:UIKeyboardDidShowNotification object:self.view.window];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(theKeyboardDisappeared:) name:UIKeyboardDidHideNotification object:self.view.window];
     [super viewDidLoad];
-}
-
-@synthesize keyboardOnScreen=_keyboardOnScreen;
-
-- (void)viewWillAppear:(BOOL)animated
-{
-    if ([self graphEquations]) {
+    
+    if (self.programBrain.graph) {
         self.leftBarButtonItem.target=self;
         self.leftBarButtonItem.action=@selector(graphEquation);
         self.leftBarButtonItem.title=@"Graph";
@@ -759,14 +897,14 @@
     
     if (!self.programBrain.onlyOneInput){
         UITapGestureRecognizer *tapSaveToX = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(saveToX:)];
-        [self.viewToScroll addGestureRecognizer:tapSaveToX];
+        [[[self.outputs lastObject] superview] addGestureRecognizer:tapSaveToX];
     }
     
     UIBarButtonItem *barButton = [[UIBarButtonItem alloc] initWithTitle:@"Compute" style:UIBarButtonItemStyleDone target:self action:@selector(computeFromButton)];
     self.navigationItem.rightBarButtonItem=barButton;
-    
-    [super viewWillAppear:animated];
 }
+
+@synthesize keyboardOnScreen=_keyboardOnScreen;
 
 - (IBAction)clearInputs:(id)sender {
     for (UITextField *field in self.inputs) {

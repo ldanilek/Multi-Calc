@@ -13,8 +13,11 @@
 
 @property (strong, nonatomic) id <MathExpressionProtocol> expression;
 @property (nonatomic) double guess;
-@property (nonatomic) double root;
+
 @property (nonatomic) NSString *variable;
+
+@property (nonatomic) double root;
+
 @property (nonatomic, strong) RootOneVariable rootFinder;
 
 @end

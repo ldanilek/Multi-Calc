@@ -507,7 +507,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                     if (power==NIL_VALUE) {
                         return NIL_VALUE;
                     }
-                    if (power==floor(power)) {//int exponent, do multiplication
+                    if ((power==floor(power))&&(power<1000)) {//int exponent, do multiplication
                         BOOL inverse=NO;
                         if (power<0) {
                             inverse=YES;
@@ -704,6 +704,11 @@ static ExpressionType expressionNegative(ExpressionType operand) {
     return ^(double x) {
         return twoInputs(x, 0);
     };
+}
+
+
+- (Function)concavityWithRespectTo:(NSString *)variable {
+    return [[self secondDerivativeWithRespectTo:variable] functionWithVariable:variable];
 }
 
 - (Function2Inputs)slopeWithIndependentVariable:(NSString *)var1 andOtherVariable:(NSString *)var2 {
@@ -1233,6 +1238,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         simplified.operand=[newOperands objectAtIndex:0];
         simplified.additionalOperands=[newOperands subarrayWithRange:NSMakeRange(1, newOperands.count-1)];
     }
+    simplified.additionalOperands=[simplified.additionalOperands copy];//make sure it's not mutable
     
     return simplified;
 }
@@ -1268,7 +1274,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
 }
 
 - (BOOL)shouldStoreData {
-    return [self.additionalOperands isMemberOfClass:[NSArray class]];
+    return ![self.additionalOperands isKindOfClass:[NSMutableArray class]];
 }
 
 - (ExpressionType)simplified {
@@ -1635,14 +1641,14 @@ static ExpressionType expressionNegative(ExpressionType operand) {
     else if (self.operation==OperationSine) {
         derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[[Expression expressionType:OperationCosine operand:operand additionalOperands:nil]]];
     } else if (self.operation==OperationCosine) {
-        derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:[NSArray arrayWithObjects:[Expression expressionType:OperationSine operand:operand additionalOperands:nil], [DecimalNumber decimalNumberWithString:@"-1"], nil]];
+        derivative = [Expression expressionType:OperationNegative singleOperand:[Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[[Expression expressionType:OperationSine singleOperand:operand]]]];
     } else if (self.operation==OperationTangent) {
         Expression *secantSquared = [Expression expressionType:OperationPower operand:[Expression expressionType:OperationSecant operand:operand additionalOperands:nil] additionalOperands:@[[DecimalNumber two]]];
         derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[secantSquared]];
     } else if (self.operation==OperationCotangent) {
         derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[[Expression expressionType:OperationSecant operand:operand additionalOperands:nil], [Expression expressionType:OperationTangent operand:operand additionalOperands:nil]]];
     } else if (self.operation==OperationCosecant) {
-        derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:[NSArray arrayWithObjects:[DecimalNumber negativeOne], [Expression expressionType:OperationCosecant operand:operand additionalOperands:nil], [Expression expressionType:OperationCotangent operand:operand additionalOperands:nil], nil]];
+        derivative = [Expression expressionType:OperationNegative singleOperand:[Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:[NSArray arrayWithObjects:[Expression expressionType:OperationCosecant operand:operand additionalOperands:nil], [Expression expressionType:OperationCotangent operand:operand additionalOperands:nil], nil]]];
     } else if (self.operation==OperationSecant) {
         derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:[NSArray arrayWithObjects:[Expression expressionType:OperationSecant operand:operand additionalOperands:nil], expressionTangent(operand), nil]];
     } else if (self.operation==OperationArcSine) {//f'/sqrt(1-f^2)
@@ -2016,6 +2022,9 @@ static ExpressionType expressionNegative(ExpressionType operand) {
 }
 
 - (void)setAdditionalOperands:(NSArray *)additionalOperands {
+    if ([additionalOperands respondsToSelector:@selector(addObject:)]) {
+        NSLog(@"Mutable");
+    }
     if ([additionalOperands allObjectsConformToProtocol:@protocol(MathExpressionProtocol)]) {
         _additionalOperands=additionalOperands;
     } else if (!additionalOperands) {
@@ -2500,6 +2509,27 @@ static ExpressionType expressionNegative(ExpressionType operand) {
     if (convertFromDegreesToRadians) doubleNumber=[doubleNumber convertFromDegreesToRadians];
     
     return doubleNumber;
+}
+
+- (RootOneVariable)inflectionPointWithVariable:(NSString *)variable {
+    ExpressionType secondDeriv = [self secondDerivativeWithRespectTo:variable];
+    ExpressionType thirdDeriv = [secondDeriv derivativeWithRespectTo:variable];
+    Function thirdDerivFunciton = [thirdDeriv functionWithVariable:variable];
+    BOOL(^isInflectionPoint)(double) = ^(double x) {//called to check whenever 2nd deriv = 0; checks to make sure 3rd deriv is not zero
+        double thirdDerivitaveNumber = thirdDerivFunciton(x);
+        BOOL thirdDerivIsNotZero = thirdDerivitaveNumber!=0;
+        return thirdDerivIsNotZero;
+    };
+    RootOneVariable secondDerivRoots = [secondDeriv rootWithVariable:variable];
+    return ^double(double x, int precision) {
+        double secondDerivZero = secondDerivRoots(x, precision);
+        double inflectionPoint = NIL_VALUE;
+        BOOL thirdDerivNotZero = isInflectionPoint(secondDerivZero);
+        if (secondDerivZero!=NIL_VALUE && thirdDerivNotZero) {
+            inflectionPoint=secondDerivZero;
+        }
+        return inflectionPoint;
+    };
 }
 
 - (void)reverseAllOperands {
