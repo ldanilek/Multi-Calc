@@ -16,6 +16,9 @@
 @synthesize inputTitles=_inputTitles;
 @synthesize outputTitles=_outputTitles;
 
+
+#define INTERVALS 10//intervals to each side of guess interval
+
 - (NSString *)variable {
     if (!_variable.length) {
         return [self.expression independentVariable];
@@ -75,135 +78,293 @@
 #define LESS_PRECISION 15
 #define TIMES_TO_GET_CLOSE 10
 
+- (double *)concavityIntervalEnds {
+    if (!_concavityIntervalEnds) {
+        _concavityIntervalEnds=malloc((2*INTERVALS+1)*sizeof(double));
+    }
+    return _concavityIntervalEnds;
+}
+
+- (double *)concavityIntervalStarts {
+    if (!_concavityIntervalStarts) {
+        _concavityIntervalStarts=malloc((2*INTERVALS+1)*sizeof(double));
+    }
+    return _concavityIntervalStarts;
+}
+
+- (double *)directionIntervalEnds {
+    if (!_directionIntervalEnds) {
+        _directionIntervalEnds=malloc((2*INTERVALS+1)*sizeof(double));
+    }
+    return _directionIntervalEnds;
+}
+
+- (double *)directionIntervalStarts {
+    if (!_directionIntervalStarts) {
+        _directionIntervalStarts=malloc((2*INTERVALS+1)*sizeof(double));
+    }
+    return _directionIntervalStarts;
+}
+
+- (void)directionInterval:(unsigned int)index from:(double)start to:(double)end {
+    double *startPtr = self.directionIntervalStarts+index;//pointer addition
+    double *endPtr = self.directionIntervalEnds+index;
+    
+    *startPtr = start;
+    *endPtr = end;
+}
+
+- (void)concavityInterval:(unsigned int)index from:(double)start to:(double)end {
+    double *startPtr = self.concavityIntervalStarts+index;//pointer addition
+    double *endPtr = self.concavityIntervalEnds+index;
+    
+    *startPtr = start;
+    *endPtr = end;
+}
+
+#define POSITIVE_INFINITY 1238387
+#define NEGATIVE_INFINITY -1238387
+
+
+static int indexForStorageOfValueAtCreationIndex(int creationIndex) {//created in middle first, then ten going right and ten going left from middle
+    if (!creationIndex) {
+        return INTERVALS;
+    } else if (creationIndex<=INTERVALS) {//from 1 to 10
+        return creationIndex+INTERVALS;
+    } else {//from 11 to 20, convert to 9 to 0
+        //now going backward, gets complicated
+        //c-20=-1(i-0)
+        return 2*INTERVALS-creationIndex;
+    }
+}
+
 - (void)setConcaveUp:(BOOL)concaveUp {
     _concaveUp=concaveUp;
     
-    //now find interval
-    BOOL foundStart=NO;
-    BOOL foundEnd=NO;
+    self.concavityIntervalOutputTitles=nil;
+    self.concavityIntervalOutputs=nil;
+    
+    //new intervals
+    self.concavityIntervalStarts=nil;
+    self.concavityIntervalEnds=nil;
     
     RootOneVariable inflectionFinder = self.inflectionFinder;
     
     double inputGuess = self.guess;
     double guess=inputGuess;
-    int count=0;
-    while (!(foundStart&&foundEnd)||count<TIMES_TO_GET_CLOSE) {//find the interval's beginning and end
-        count++;
-        double inflectionPoint = inflectionFinder(guess, LESS_PRECISION);
-        if (inflectionPoint==NIL_VALUE) {
-            inflectionPoint=inflectionFinder(guess+.1, LESS_PRECISION);
+    double firstIntervalStart;
+    
+    double concavityIntervalStart;
+    double concavityIntervalEnd;
+    for (int intervalIndex=0; intervalIndex<21; intervalIndex++) {//one time around input guess
+        
+        //now find interval
+        BOOL foundStart=NO;
+        BOOL foundEnd=NO;
+        
+        BOOL shouldCalculate = YES;//will be no if found end
+        
+        if (intervalIndex&&intervalIndex<INTERVALS+1) {//move forward
+            if (concavityIntervalEnd==POSITIVE_INFINITY||concavityIntervalEnd==NIL_VALUE) {
+                shouldCalculate=NO;
+            }
+            inputGuess = concavityIntervalEnd+.1;
+        } else if (intervalIndex==INTERVALS+1) {//move backward
+            if (firstIntervalStart==NEGATIVE_INFINITY||firstIntervalStart==NIL_VALUE) {
+                shouldCalculate=NO;
+            }
+            inputGuess = firstIntervalStart-.1;
+        } else if (intervalIndex>INTERVALS+1) {
+            if (concavityIntervalStart==NEGATIVE_INFINITY||concavityIntervalStart==NIL_VALUE) {
+                shouldCalculate=NO;
+            }
+            inputGuess=concavityIntervalStart-.1;
         }
-        if (inflectionPoint!=NIL_VALUE) {
-            if ((inflectionPoint<=inputGuess)) {
-                //start!
-                if (!foundStart) {
-                    foundStart=YES;
-                    self.concavityIntervalStart = inflectionPoint;
-                } else {
-                    //check if closer to guess than other
-                    if (absolute(inflectionPoint-inputGuess)<absolute(self.concavityIntervalStart-inputGuess)) {
-                        self.concavityIntervalStart=inflectionPoint;
+        guess=inputGuess;
+        
+        if (shouldCalculate) {
+            int count=0;
+            while (!(foundStart&&foundEnd)||count<TIMES_TO_GET_CLOSE) {//find the interval's beginning and end
+                count++;
+                double inflectionPoint = inflectionFinder(guess, LESS_PRECISION);
+                if (inflectionPoint==NIL_VALUE) {
+                    inflectionPoint=inflectionFinder(guess+.1, LESS_PRECISION);
+                }
+                if (inflectionPoint!=NIL_VALUE) {
+                    if ((inflectionPoint<=inputGuess)) {
+                        //start!
+                        if (!foundStart) {
+                            foundStart=YES;
+                            concavityIntervalStart = inflectionPoint;
+                        } else {
+                            //check if closer to guess than other
+                            if (absolute(inflectionPoint-inputGuess)<absolute(concavityIntervalStart-inputGuess)) {
+                                concavityIntervalStart=inflectionPoint;
+                            }
+                        }
+                    } else if (inflectionPoint>inputGuess) {
+                        //end!
+                        if (!foundEnd) {
+                            foundEnd=YES;
+                            concavityIntervalEnd = inflectionPoint;
+                        } else {
+                            //check if closer to guess
+                            if (absolute(inflectionPoint-inputGuess)<absolute(concavityIntervalEnd-inputGuess)) {
+                                concavityIntervalEnd=inflectionPoint;
+                            }
+                        }
+                        
                     }
                 }
-            } else if (inflectionPoint>inputGuess) {
-                //end!
-                if (!foundEnd) {
-                    foundEnd=YES;
-                    self.concavityIntervalEnd = inflectionPoint;
+                if (foundStart) {
+                    //look for end
+                    guess+=INCREMENT_TO_SEARCH;
                 } else {
-                    //check if closer to guess
-                    if (absolute(inflectionPoint-inputGuess)<absolute(self.concavityIntervalEnd-inputGuess)) {
-                        self.concavityIntervalEnd=inflectionPoint;
-                    }
+                    //look for start
+                    guess-=INCREMENT_TO_SEARCH;
                 }
                 
+                if (count>100) {
+                    if (!foundEnd) {
+                        foundEnd=YES;
+                        concavityIntervalEnd=POSITIVE_INFINITY;
+                    }
+                    if (!foundStart) {
+                        foundStart = YES;
+                        concavityIntervalStart=NEGATIVE_INFINITY;
+                    }
+                    //break out of infinite loop resulting from infinite or negatively infinite concavity
+                }
+                if (!intervalIndex) {
+                    //store start interval
+                    firstIntervalStart=concavityIntervalStart;
+                }
             }
-        }
-        if (foundStart) {
-            //look for end
-            guess+=INCREMENT_TO_SEARCH;
         } else {
-            //look for start
-            guess-=INCREMENT_TO_SEARCH;
+            concavityIntervalStart=NIL_VALUE;
+            concavityIntervalEnd=NIL_VALUE;
         }
         
-#define POSITIVE_INFINITY 1238387
-#define NEGATIVE_INFINITY -1238387
-        if (count>100) {
-            if (!foundEnd) {
-                foundEnd=YES;
-                self.concavityIntervalEnd=POSITIVE_INFINITY;
-            }
-            if (!foundStart) {
-                foundStart = YES;
-                self.concavityIntervalStart=NEGATIVE_INFINITY;
-            }
-            //break out of infinite loop resulting from infinite or negatively infinite concavity
-        }
+        [self concavityInterval:indexForStorageOfValueAtCreationIndex(intervalIndex) from:concavityIntervalStart to:concavityIntervalEnd];
     }
+    
 }
 
 - (void)setIncreasing:(BOOL)increasing {
     _increasing=increasing;
     
-    //now find interval
-    BOOL foundStart=NO;
-    BOOL foundEnd=NO;
+    self.directionIntervalOutputs=nil;
+    self.directionIntervalOutputTitles=nil;
+    self.directionIntervalEnds=nil;
+    self.directionIntervalStarts=nil;
     
-    double guess=self.guess;
-    int count=0;
-    while (!(foundStart&&foundEnd)||count<TIMES_TO_GET_CLOSE) {//find the interval's beginning and end
-        count++;
-        double criticalPoint = self.minMaxFinder(guess, LESS_PRECISION);
-        if (criticalPoint==NIL_VALUE) {
-            criticalPoint=self.minMaxFinder(guess+.1, LESS_PRECISION);
+    RootOneVariable criticalFinder = self.minMaxFinder;
+    
+    double inputGuess = self.guess;
+    double guess=inputGuess;
+    double firstIntervalStart;
+    
+    double directionIntervalStart;
+    double directionIntervalEnd;
+    for (int intervalIndex=0; intervalIndex<21; intervalIndex++) {
+        //now find interval
+        BOOL foundStart=NO;
+        BOOL foundEnd=NO;
+        
+        BOOL shouldCalculate = YES;//will be no if found end
+        
+        //first at guess, then indexes 1-10 go forward, then indices 11 to 20 go backward
+        if (intervalIndex&&intervalIndex<=INTERVALS) {//move forward
+            if (directionIntervalEnd==POSITIVE_INFINITY||directionIntervalEnd==NIL_VALUE) {
+                shouldCalculate=NO;
+            }
+            inputGuess = directionIntervalEnd+.1;
+            foundStart=YES;
+            directionIntervalStart = directionIntervalEnd;
+        } else if (intervalIndex==INTERVALS+1) {//move backward at eleven
+            if (firstIntervalStart==NEGATIVE_INFINITY||firstIntervalStart==NIL_VALUE) {
+                shouldCalculate=NO;
+            }
+            inputGuess = firstIntervalStart-.1;
+            foundEnd=YES;
+            directionIntervalEnd = firstIntervalStart;
+        } else if (intervalIndex>INTERVALS+1) {
+            if (directionIntervalStart==NEGATIVE_INFINITY||directionIntervalStart==NIL_VALUE) {
+                shouldCalculate=NO;
+            }
+            inputGuess=directionIntervalStart-.1;
+            foundEnd=YES;
+            directionIntervalEnd = directionIntervalStart;
         }
-        if (criticalPoint!=NIL_VALUE) {
-            if ((criticalPoint<=self.guess)) {
-                //start!
-                if (!foundStart) {
-                    foundStart=YES;
-                    self.directionIntervalStart = criticalPoint;
-                } else {
-                    //check if closer to guess than other
-                    if (absolute(criticalPoint-self.guess)<absolute(self.directionIntervalStart-self.guess)) {
-                        self.directionIntervalStart=criticalPoint;
+        guess=inputGuess;
+        
+        int count=0;
+        
+        if (shouldCalculate) {
+            while (!(foundStart&&foundEnd)||count<TIMES_TO_GET_CLOSE) {//find the interval's beginning and end
+                count++;
+                double criticalPoint = criticalFinder(guess, LESS_PRECISION);
+                if (criticalPoint==NIL_VALUE) {
+                    criticalPoint=criticalFinder(guess+.1, LESS_PRECISION);
+                }
+                if (criticalPoint!=NIL_VALUE) {
+                    if ((criticalPoint<=inputGuess)) {
+                        //start!
+                        if (!foundStart) {
+                            foundStart=YES;
+                            directionIntervalStart = criticalPoint;
+                        } else {
+                            //check if closer to guess than other
+                            if (absolute(criticalPoint-inputGuess)<absolute(directionIntervalStart-inputGuess)) {
+                                directionIntervalStart=criticalPoint;
+                            }
+                        }
+                    } else if ((criticalPoint>self.guess)) {
+                        //end!
+                        if (!foundEnd) {
+                            foundEnd=YES;
+                            directionIntervalEnd = criticalPoint;
+                        } else {
+                            //check if closer to guess
+                            if (absolute(criticalPoint-inputGuess)<absolute(directionIntervalEnd-inputGuess)) {
+                                directionIntervalEnd=criticalPoint;
+                            }
+                        }
                     }
                 }
-            } else if ((criticalPoint>self.guess)) {
-                //end!
-                if (!foundEnd) {
-                    foundEnd=YES;
-                    self.directionIntervalEnd = criticalPoint;
+                
+                if (foundStart) {
+                    //look for end
+                    guess+=INCREMENT_TO_SEARCH;
                 } else {
-                    //check if closer to guess
-                    if (absolute(criticalPoint-self.guess)<absolute(self.directionIntervalEnd-self.guess)) {
-                        self.directionIntervalEnd=criticalPoint;
+                    //look for start
+                    guess-=INCREMENT_TO_SEARCH;
+                }
+                
+                if (count>100) {
+                    if (!foundEnd) {
+                        foundEnd=YES;
+                        directionIntervalEnd=POSITIVE_INFINITY;
                     }
+                    if (!foundStart) {
+                        foundStart = YES;
+                        directionIntervalStart=NEGATIVE_INFINITY;
+                    }
+                    //break out of infinite loop resulting from infinite or negatively infinite interval
+                }
+                
+                if (!intervalIndex) {
+                    //store start interval
+                    firstIntervalStart=directionIntervalStart;
                 }
             }
-        }
-        
-        if (foundStart) {
-            //look for end
-            guess+=INCREMENT_TO_SEARCH;
         } else {
-            //look for start
-            guess-=INCREMENT_TO_SEARCH;
+            directionIntervalEnd=NIL_VALUE;
+            directionIntervalStart=NIL_VALUE;
         }
-        
-        if (count>100) {
-            if (!foundEnd) {
-                foundEnd=YES;
-                self.directionIntervalEnd=POSITIVE_INFINITY;
-            }
-            if (!foundStart) {
-                foundStart = YES;
-                self.directionIntervalStart=NEGATIVE_INFINITY;
-            }
-            //break out of infinite loop resulting from infinite or negatively infinite interval
-        }
+        [self directionInterval:indexForStorageOfValueAtCreationIndex(intervalIndex) from:directionIntervalStart to:directionIntervalEnd];
     }
+    
 }
 
 - (void)setMinMaxValue:(double)minMaxValue {
@@ -231,6 +392,175 @@
     [self loadOutputs];
 }
 
+static NSString *display(double value) {
+    NSString *disp;
+    if (value==POSITIVE_INFINITY) {
+        disp=INFINITY_SYMBOL;
+    } else if (value==NEGATIVE_INFINITY) {
+        disp = [@"-" stringByAppendingString:INFINITY_SYMBOL];
+    } else {
+        disp = [NSString displayOfDouble:value];
+    }
+    return disp;
+}
+
+- (NSArray *)concavityIntervalOutputs {
+    if (!_concavityIntervalOutputs) {
+        NSMutableArray *outputs = [NSMutableArray array];
+        
+        __block int intervalIndex = 0;
+        NSString *(^concavityMaker)(void) = ^ {
+            NSString *concavity = [NSString stringWithFormat:@"(%@, %@)", display(*(self.concavityIntervalStarts+intervalIndex)), display(*(self.concavityIntervalEnds+intervalIndex))];
+            intervalIndex++;
+            if ([concavity containsString:@"Invalid"]) {
+                concavity=nil;
+            }
+            return concavity;
+        };
+        
+        for (int index=0; index<(2*INTERVALS+1); index++) {
+            NSString *string = concavityMaker();
+            if (string) {
+                [outputs addObject:string];
+            }
+        }
+        _concavityIntervalOutputs = [outputs copy];
+    }
+    return _concavityIntervalOutputs;
+}
+
+- (NSArray *)concavityIntervalOutputTitles {
+    if (!self.expression) {
+        return @[@"Concave"];
+    }
+    if (!_concavityIntervalOutputTitles) {
+        NSMutableArray *outputTitles= [NSMutableArray array];
+        Function secondDeriv = [[self.expression secondDerivativeWithRespectTo:self.variable] functionWithVariable:self.variable];
+        int count = [self concavityIntervalOutputs].count;
+        int realIndex = 0;
+        for (int index=0; index<count; index++) {
+            
+            double start = *(self.concavityIntervalStarts+realIndex);
+            double end = *(self.concavityIntervalEnds+realIndex);
+            
+            while (start==NIL_VALUE) {
+                realIndex++;
+                start = *(self.concavityIntervalStarts+realIndex);
+                end = *(self.concavityIntervalEnds+realIndex);
+            }
+            while (end==NIL_VALUE) {
+                realIndex++;
+                start = *(self.concavityIntervalStarts+realIndex);
+                end = *(self.concavityIntervalEnds+realIndex);
+            }
+            if (start==NEGATIVE_INFINITY) {
+                start = end-2;
+            }
+            if (end==POSITIVE_INFINITY) {
+                end = start+2;
+            }
+            
+            double average = (start+end)/2;
+            double concativity = secondDeriv(average);
+            BOOL concaveUp = concativity>0;
+            
+            NSString *concavity = @"Concave↓:";
+            if (concaveUp) {
+                concavity=@"Concave↑:";
+            }
+            [outputTitles addObject:concavity];
+            realIndex++;
+        }
+        _concavityIntervalOutputTitles = [outputTitles copy];
+    }
+    return _concavityIntervalOutputTitles;
+}
+
+- (NSArray *)directionIntervalOutputs {
+    if (!_directionIntervalOutputs) {
+        NSMutableArray *outputs = [NSMutableArray array];
+        
+        __block int intervalIndex = 0;
+        NSString *(^directionMaker)(void) = ^ {
+            NSString *startSymbol = @"[";
+            NSString *endSymbol = @"]";
+            
+            NSString *start = display(*(self.directionIntervalStarts+intervalIndex));
+            NSString *end = display(*(self.directionIntervalEnds+intervalIndex));
+            
+            if ([start containsString:INFINITY_SYMBOL]) {
+                startSymbol=@"(";
+            }
+            if ([end containsString:INFINITY_SYMBOL]) {
+                endSymbol=@")";
+            }
+            
+            NSString *direction = [NSString stringWithFormat:@"%@%@, %@%@", startSymbol, start, end, endSymbol];
+            intervalIndex++;
+            if ([direction containsString:@"Invalid"]) {
+                direction=nil;
+            }
+            return direction;
+        };
+        
+        for (int index=0; index<(2*INTERVALS+1); index++) {
+            NSString *string = directionMaker();
+            if (string) {
+                [outputs addObject:string];
+            }
+        }
+        _directionIntervalOutputs = [outputs copy];
+    }
+    return _directionIntervalOutputs;
+}
+
+- (NSArray *)directionIntervalOutputTitles {
+    if (!self.expression) {
+        return @[@"Increasing"];
+    }
+    if (!_directionIntervalOutputTitles) {
+        NSMutableArray *outputTitles= [NSMutableArray array];
+        Function deriv = [[self.expression derivativeWithRespectTo:self.variable] functionWithVariable:self.variable];
+        int count = [self directionIntervalOutputs].count;
+        int realIndex = 0;
+        for (int index=0; index<count; index++) {
+            
+            double start = *(self.directionIntervalStarts+realIndex);
+            double end = *(self.directionIntervalEnds+realIndex);
+            
+            while (start==NIL_VALUE) {
+                realIndex++;
+                start = *(self.directionIntervalStarts+realIndex);
+                end = *(self.directionIntervalEnds+realIndex);
+            }
+            while (end==NIL_VALUE) {
+                realIndex++;
+                start = *(self.directionIntervalStarts+realIndex);
+                end = *(self.directionIntervalEnds+realIndex);
+            }
+            if (start==NEGATIVE_INFINITY) {
+                start = end-2;
+            }
+            if (end==POSITIVE_INFINITY) {
+                end = start+2;
+            }
+            
+            double average = (start+end)/2;
+            double slope = deriv(average);
+            BOOL slopeUp = slope>0;
+            
+            NSString *directionString = @"Decreasing↓:";
+            if (slopeUp) {
+                directionString=@"Increasing↑:";
+            }
+            [outputTitles addObject:directionString];
+            realIndex++;
+        }
+        _directionIntervalOutputTitles = [outputTitles copy];
+    }
+    return _directionIntervalOutputTitles;
+}
+
 - (void)loadOutputs {
     
     NSString *valueDisplay = [NSString displayOfDouble:self.minMaxValue];
@@ -247,21 +577,13 @@
     if (self.inflectionPoint==NIL_VALUE) {
         inflection=@"None";
     }
-    NSString *(^display)(double) = ^(double value) {
-        NSString *disp;
-        if (value==POSITIVE_INFINITY) {
-            disp=INFINITY_SYMBOL;
-        } else if (value==NEGATIVE_INFINITY) {
-            disp = [@"-" stringByAppendingString:INFINITY_SYMBOL];
-        } else {
-            disp = [NSString displayOfDouble:value];
-        }
-        return disp;
-    };
-    NSString *concavity = [NSString stringWithFormat:@"(%@, %@)", display(self.concavityIntervalStart), display(self.concavityIntervalEnd)];
-    NSString *direction = [NSString stringWithFormat:@"[%@, %@]", display(self.directionIntervalStart), display(self.directionIntervalEnd)];
     
-    self.outputs=[NSArray arrayWithObjects:root, critical, inflection, direction, concavity, [[self.expression derivativeWithRespectTo:self.variable] display], [[self.expression secondDerivativeWithRespectTo:self.variable] display], nil];
+    self.outputs=[NSArray arrayWithObjects:root, critical, inflection, nil];
+    
+    self.outputs = [self.outputs arrayByAddingObjectsFromArray:[self directionIntervalOutputs]];
+    self.outputs = [self.outputs arrayByAddingObjectsFromArray:[self concavityIntervalOutputs]];
+    
+    self.outputs = [self.outputs arrayByAddingObjectsFromArray:@[[[self.expression derivativeWithRespectTo:self.variable] display], [[self.expression secondDerivativeWithRespectTo:self.variable] display]]];
 }
 
 
@@ -278,7 +600,7 @@
     NSString *typeString;
     switch (self.minMaxType) {
         case TypeInflection:
-            typeString=@"Infl:";
+            typeString=@"Critical Inflect:";
             break;
             
         case TypeMaximum:
@@ -293,15 +615,11 @@
             typeString=@"Critical:";
             break;
     }
-    NSString *concavity = @"Concave ↓:";
-    if (self.concaveUp) {
-        concavity=@"Concave ↑:";
-    }
-    NSString *direction = @"Decreasing:";
-    if (self.increasing) {
-        direction=@"Increasing:";
-    }
-    return [NSArray arrayWithObjects:@"root:", typeString, @"Inflection:", direction, concavity, @"Derivative", @"2nd Derivative", nil];
+    NSArray *outputs = @[@"Root:", typeString, @"Inflection:"];
+    outputs = [outputs arrayByAddingObjectsFromArray:[self directionIntervalOutputTitles]];
+    outputs = [outputs arrayByAddingObjectsFromArray:[self concavityIntervalOutputTitles]];
+    outputs = [outputs arrayByAddingObjectsFromArray:@[@"Derivative:", @"2nd Derivative:"]];
+    return outputs;
 }
 
 @synthesize formula=_formula;
@@ -309,8 +627,8 @@
 
 - (NSString *)name
 {
-    if (!_name){
-        _name = @"Analyze Function";
+    if (!_name) {
+        _name = @"Function";
     }
     return _name;
 }

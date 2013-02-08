@@ -85,9 +85,6 @@ static double angleForXY(double x, double y) {
     [self setTime:newTime spentInOption:option];
 }
 
-@synthesize easterEggSwipeCount=_easterEggSwipeCount;
-
-
 #pragma mark - Shake
 @synthesize currentViewController=_currentViewController;
 
@@ -571,15 +568,9 @@ static double angleForXY(double x, double y) {
     [self presentModalViewController:navcontroller animated:YES];
 }
 
-- (void)lifeSwipe:(UISwipeGestureRecognizer *)gesture {
+- (void)rotate:(UIRotationGestureRecognizer *)gesture {
     if (gesture.state==UIGestureRecognizerStateEnded) {
-        self.easterEggSwipeCount++;
-        NSLog(@"Swipe %d", self.easterEggSwipeCount);
-        if (self.easterEggSwipeCount>2) {
-            NSLog(@"Swipe");
-            [self randomInfo];
-            self.easterEggSwipeCount=0;
-        }
+        [self randomInfo];
     }
 }
 
@@ -594,24 +585,28 @@ static double angleForXY(double x, double y) {
     [self.conwayLifeView reLoadLife];
 }
 
+#define SPEED_FACTOR 2
+
+- (void)swipeOnLife:(UISwipeGestureRecognizer *)swipe {
+    if (swipe.direction==UISwipeGestureRecognizerDirectionUp) {
+        NSLog(@"Speed Up");
+        self.conwayLifeView.framesPerSecond*=SPEED_FACTOR;
+    } else if (swipe.direction==UISwipeGestureRecognizerDirectionDown) {
+        NSLog(@"Slow Down");
+        self.conwayLifeView.framesPerSecond/=SPEED_FACTOR;
+    }
+}
+
 - (void)backgroundViewAdd {
-    UISwipeGestureRecognizer *(^gestureForDirection)(UISwipeGestureRecognizerDirection) = ^(UISwipeGestureRecognizerDirection direction) {
-        UISwipeGestureRecognizer *gesture = [[UISwipeGestureRecognizer alloc] initWithTarget:self action:@selector(lifeSwipe:)];
-        gesture.direction=direction;
-        return gesture;
-    };
-    [self.view addGestureRecognizer:gestureForDirection(UISwipeGestureRecognizerDirectionDown)];
-    [self.view addGestureRecognizer:gestureForDirection(UISwipeGestureRecognizerDirectionLeft)];
-    [self.view addGestureRecognizer:gestureForDirection(UISwipeGestureRecognizerDirectionRight)];
-    [self.view addGestureRecognizer:gestureForDirection(UISwipeGestureRecognizerDirectionUp)];
+    [self.view addGestureRecognizer:[[UIRotationGestureRecognizer alloc] initWithTarget:self action:@selector(rotate:)]];
+    
     if ([Setting valueForSettingTitle:LIFEBACKGROUNDACTIVATED]) {
         CGRect frame = [[UIScreen mainScreen] bounds];
         frame.size.height-=20;
-        ConwayDrawView *myLifeView=[[ConwayDrawView alloc] initWithFrame:frame width:LIFEWIDTH height:LIFEHEIGHT framesPerSecond:100];//3:4 good ratio
+        ConwayDrawView *myLifeView=[[ConwayDrawView alloc] initWithFrame:frame width:LIFEWIDTH height:LIFEHEIGHT framesPerSecond:50];//3:4 good ratio
         myLifeView.userInteractionEnabled=NO;
         myLifeView.liveColor=[UIColor blackColor];
         myLifeView.backgroundColor=[UIColor colorWithRed:0 green:0 blue:.5 alpha:1];
-        myLifeView.wraps=[Setting valueForSettingTitle:CONWAYWRAPS];
         [self.view addGestureRecognizer:[self tapForReloadingWithFingers:1]];
         [self.view addGestureRecognizer:[self tapForReloadingWithFingers:2]];
         [self.view addGestureRecognizer:[self tapForReloadingWithFingers:3]];
@@ -619,6 +614,13 @@ static double angleForXY(double x, double y) {
         [myLifeView go];
         [self.view addSubview:myLifeView];
         self.conwayLifeView=myLifeView;
+        
+        UISwipeGestureRecognizer *swipeUp = [[UISwipeGestureRecognizer alloc] initWithTarget:self action:@selector(swipeOnLife:)];
+        swipeUp.direction=UISwipeGestureRecognizerDirectionUp;
+        UISwipeGestureRecognizer *swipeDown = [[UISwipeGestureRecognizer alloc] initWithTarget:self action:@selector(swipeOnLife:)];
+        swipeDown.direction = UISwipeGestureRecognizerDirectionDown;
+        [self.view addGestureRecognizer:swipeDown];
+        [self.view addGestureRecognizer:swipeUp];
     }
 }
 

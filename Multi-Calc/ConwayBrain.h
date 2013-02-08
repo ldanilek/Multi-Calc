@@ -10,11 +10,11 @@
 
 @interface ConwayBrain : NSObject
 
-- (id)initWithWidth:(unsigned int)width height:(unsigned int)height;
-@property (nonatomic) unsigned int width;
-@property (nonatomic) unsigned int height;
-- (BOOL)displayAliveX:(int)x Y:(int)y;
+- (id)initWithWidth:(unsigned short)width height:(unsigned short)height;
+@property (nonatomic) unsigned short width;
+@property (nonatomic) unsigned short height;
+- (BOOL)displayAliveX:(short)x Y:(short)y;
 - (void)update;
-@property (nonatomic)BOOL wrap;
+@property (nonatomic) unsigned int generation;
 
 @end

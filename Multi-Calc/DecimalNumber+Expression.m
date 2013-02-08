@@ -10,6 +10,7 @@
 #import "NumberValue.h"
 #import "Expression.h"
 #import "Equation.h"
+#import "NSSet+Expression.h"
 
 @implementation DecimalNumber (Expression)
 
@@ -231,8 +232,12 @@
         if ([mySqrt isInteger]) {
             [factors addObject:mySqrt];
         }
-        [factors addObject:[self copy]];
+        
         if (self.imaginary) [factors addObject:[self.class i]];// to factor out i
+        
+        if (![factors containsExpression:self]) {
+            [factors addObject:[self copy]];
+        }
     }
     
     return [factors copy];
@@ -364,6 +369,11 @@
     return [derivative functionWithVariables:var1 :var2];
 }
 
-
+- (id <MathExpressionProtocol>)substituteSubexpression:(id <MathExpressionProtocol>)expressionToSubstitute forSubexpression:(id <MathExpressionProtocol>)expressionToReplace {
+    if ([self isEqualTo:expressionToReplace]) {
+        return [expressionToSubstitute copy];
+    }
+    return [self copy];
+}
 
 @end

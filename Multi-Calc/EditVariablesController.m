@@ -8,6 +8,7 @@
 
 #import "EditVariablesController.h"
 #import "ProgramBrain.h"
+#import "UIView+Drawing.h"
 
 @implementation EditVariablesController
 
@@ -44,7 +45,24 @@
     self.variableValue.text=self.oldValue;
     self.variableName.clearsOnBeginEditing=NO;
     self.variableValue.clearsOnBeginEditing=NO;
+    
+    if (UIInterfaceOrientationIsLandscape(self.interfaceOrientation)) { //landscape issues
+        if (UIUserInterfaceIdiomPhone==UI_USER_INTERFACE_IDIOM()) {
+            CGPoint translation = CGPointMake(0, 50);
+            [self translateAllInputs:translation];
+        } else {//ipad issues
+            [self translateAllInputs:CGPointMake(0, -70)];
+        }
+    }
+    
     [super viewWillAppear:animated];
+}
+
+- (void)translateAllInputs:(CGPoint)translation {
+    [self.variableName translate:translation];
+    [self.variableValue translate:translation];
+    [self.nameLabel translate:translation];
+    [self.valueLabel translate:translation];
 }
 
 #pragma mark - View lifecycle
@@ -70,7 +88,7 @@
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
 {
-    return YES;
+    return NO;
 }
 
 @end

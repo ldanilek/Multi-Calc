@@ -97,20 +97,36 @@ typedef double(^ImplicitFunctionDifference)(double x, double y);
     return toReturn;
 }
 
-+ (NSArray *)parenthesisPrefixes {
-    return [NSArray arrayWithObjects:@"–", @"(", @"sqrt", @"sin", @"cos", @"tan", @"sec", @"csc", @"cot", @"asin", @"acos", @"atan", @"asec", @"acsc", @"acot", @"ln", @"log", @"abs", @"int", @"cis", nil];
++ (NSSet *)parenthesisPrefixes {
+    static NSSet *prefixes;
+    if (!prefixes) {
+        prefixes = [NSSet setWithObjects:@"–", @"(", @"sqrt", @"sin", @"cos", @"tan", @"sec", @"csc", @"cot", @"asin", @"acos", @"atan", @"asec", @"acsc", @"acot", @"sinh", @"cosh", @"tanh", @"sech", @"csch", @"coth", @"asinh", @"acosh", @"atanh", @"asech", @"acsch", @"acoth", @"ln", @"log", @"abs", @"int", @"cis", nil];
+    }
+    return prefixes;
 }
 
-+ (NSArray *)replacements {
-    return [NSArray arrayWithObjects:PLUS_IN_PARENTHESIS, MINUS_IN_PARENTHESIS, TIMES_IN_PARENTHESIS, DIVIDE_IN_PARENTHESIS, POWER_IN_PARENTHESIS, nil];
++ (NSSet *)replacements {
+    static NSSet *replacements;
+    if (!replacements) {
+        replacements = [NSSet setWithObjects:PLUS_IN_PARENTHESIS, MINUS_IN_PARENTHESIS, TIMES_IN_PARENTHESIS, DIVIDE_IN_PARENTHESIS, POWER_IN_PARENTHESIS, nil];
+    }
+    return replacements;
 }
 
-+ (NSArray *)operationsBeforeParenthesis {
-    return [[[self parenthesisPrefixes] arrayByAddingObjectsFromArray:[NSString replacements]] arrayByAddingObjectsFromArray:[NSArray arrayWithObjects:@"*", @"/", @"+", @"-", @"^", nil]];
++ (NSSet *)operationsBeforeParenthesis {
+    static NSSet *operations;
+    if (!operations) {
+        operations = [[[self parenthesisPrefixes] setByAddingObjectsFromSet:[self replacements]] setByAddingObjectsFromSet:[NSSet setWithObjects:@"*", @"/", @"+", @"-", @"^", nil]];
+    }
+    return operations;
 }
 
-+ (NSArray *)operationsAfterParenthesis {
-    return [[NSString replacements] arrayByAddingObjectsFromArray:[NSArray arrayWithObjects:@")", @"*", @"-", @"/", @"+", @"^", nil]];
++ (NSSet *)operationsAfterParenthesis {
+    static NSSet *operations;
+    if (!operations) {
+        operations = [[NSString replacements] setByAddingObjectsFromSet:[NSSet setWithObjects:@")", @"*", @"-", @"/", @"+", @"^", nil]];
+    }
+    return operations;
 }
 
 - (NSString *)phantomMultiplication {
@@ -121,7 +137,7 @@ typedef double(^ImplicitFunctionDifference)(double x, double y);
         if ([ending hasPrefix:@")"]) {//end of parenthetical expression
             NSString *after = [phantomString substringFromIndex:index+1];
             if (after.length) {
-                BOOL hasOperationAfter = [[NSString operationsAfterParenthesis] containsObjectWhichPasses:^(NSString *string) {
+                BOOL hasOperationAfter = [[[NSString operationsAfterParenthesis] allObjects] containsObjectWhichPasses:^(NSString *string) {
                     return [after hasPrefix:string];
                 }];
                 if (!hasOperationAfter) {
@@ -129,7 +145,7 @@ typedef double(^ImplicitFunctionDifference)(double x, double y);
                     phantomString=[NSString stringWithFormat:@"%@*%@", before, after];
                 }
             }
-        } else if ([[NSString parenthesisPrefixes] containsObjectWhichPasses:^(NSString *prefix) {
+        } else if ([[[NSString parenthesisPrefixes] allObjects] containsObjectWhichPasses:^(NSString *prefix) {
             BOOL isPrefix = [ending hasPrefix:prefix];
             BOOL parenthesisAfter = NO;
             if (prefix.length<ending.length) {
@@ -145,10 +161,10 @@ typedef double(^ImplicitFunctionDifference)(double x, double y);
         }]) {//looks funny!
             
             NSString *before = [phantomString substringToIndex:index];
-            BOOL hasOperationBefore = [[NSString operationsBeforeParenthesis] containsObjectWhichPasses:^(NSString *string){
+            BOOL hasOperationBefore = [[[NSString operationsBeforeParenthesis] allObjects] containsObjectWhichPasses:^(NSString *string){
                 return [before hasSuffix:string];
             }];
-            BOOL endingHasTrigFunction = [@[@"sin", @"cos", @"tan", @"csc", @"sec", @"cot"] containsObjectWhichPasses:^BOOL(NSString *trig) {
+            BOOL endingHasTrigFunction = [@[@"sin", @"cos", @"tan", @"csc", @"sec", @"cot", @"sinh", @"cosh", @"tanh", @"csch", @"sech", @"coth",] containsObjectWhichPasses:^BOOL(NSString *trig) {
                 return [ending hasPrefix:trig];
             }];
             BOOL falseAlarmBecauseOfInverseTrig = [before hasSuffix:@"a"]&&endingHasTrigFunction;
@@ -232,7 +248,11 @@ typedef double(^ImplicitFunctionDifference)(double x, double y);
 }
 
 + (NSSet *)relationshipSigns {
-    return [NSSet setWithObjects:@">", @"<", @"≤", @"≥", @"=", nil];
+    static NSSet *signs;
+    if (!signs) {
+        signs = [NSSet setWithObjects:@">", @"<", @"≤", @"≥", @"=", nil];
+    }
+    return signs;
 }
 
 - (ImplicitFunction)analyzeImplicitFunctionForVariable:(NSString *)one andVariable:(NSString *)other {

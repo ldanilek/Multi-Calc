@@ -75,6 +75,8 @@ typedef enum {
 - (id <MathExpressionProtocol>)derivativeWithRespectTo:(NSString *)variable;
 - (id <MathExpressionProtocol>)secondDerivativeWithRespectTo:(NSString *)variable;
 
+- (id <MathExpressionProtocol>)substituteSubexpression:(id <MathExpressionProtocol>)expressionToSubstitute forSubexpression:(id <MathExpressionProtocol>)expressionToReplace;
+
 - (RootOneVariable)maximaAndMinimaWithIndependentVariable:(NSString *)variable;//returns values of independent variable which make math expression a local minimum or maximum
 - (MaxMinType)typeOfPoint:(double)x forVariable:(NSString *)variable;//find out whether it's a max, min, or inflection
 - (RootOneVariable)inflectionPointWithVariable:(NSString *)variable;

@@ -13,6 +13,8 @@
 
 @property (weak) VectorBrain *brain;
 
+@property (weak) IBOutlet UIScrollView *scrollView;
+
 @property (weak) IBOutlet UITextField *fieldX;
 @property (weak) IBOutlet UITextField *fieldY;
 @property (weak) IBOutlet UITextField *fieldZ;

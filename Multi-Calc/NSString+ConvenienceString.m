@@ -42,6 +42,8 @@
 
 - (NSString *)roundDecimalPlaces:(unsigned int)decimals {
     NSString *rounded = [@"0" stringByAppendingString:self];
+    BOOL imaginary = [self hasSuffix:@"i"];
+    rounded = [rounded deleteSubstring:@"i"];
     //delete trailing zeros and decimals
     if ([rounded containsString:@"."]) {
         while ([[rounded lastCharacter] equals:@"0"]) {
@@ -137,6 +139,9 @@
     }
     if ([[rounded substringToIndex:1] isEqualToString:@"0"]) {
         rounded = [rounded stringByReplacingCharactersInRange:NSMakeRange(0, 1) withString:@""];
+    }
+    if (imaginary) {
+        rounded = [rounded stringByAppendingString:@"i"];
     }
     return rounded;
 }
@@ -502,22 +507,38 @@
 
 + (NSSet *)bad
 {
-    return [NSSet setWithObjects:@"BillGates", @"Gates", @"billgates", @"gates", @"microsoft", @"Microsoft", @"Windows", @"windows", @"cancer", @"Cancer", @"Pancreatic Cancer", @"pancreaticcancer", @"Android", @"android", @"Kindle", @"kindle", nil];
+    static NSSet *bad;
+    if (!bad) {
+        bad = [NSSet setWithObjects:@"BillGates", @"Gates", @"billgates", @"gates", @"microsoft", @"Microsoft", @"Windows", @"windows", @"cancer", @"Cancer", @"Pancreatic Cancer", @"pancreaticcancer", @"Android", @"android", @"Kindle", @"kindle", nil];
+    }
+    return bad;
 }
 
 + (NSSet *)good
 {
-    return [NSSet setWithObjects:@"Apple", @"Jobs", @"Steve", @"Myst", @"iPhone", @"Mac", @"iOS", @"iPad", @"iPod", @"Lion", @"Get Smart", @"Max", @"Smart", nil];
+    static NSSet *good;
+    if (!good) {
+        good = [NSSet setWithObjects:@"Apple", @"Jobs", @"Steve", @"Myst", @"iPhone", @"Mac", @"iOS", @"iPad", @"iPod", @"Lion", @"Get Smart", @"Max", @"Smart", nil];
+    }
+    return good;
 }
 
 + (NSSet *)swearBad
 {
-    return [NSSet setWithObjects:@"fuck", @"shit", @"bitch", @"sex", @"nigger", @"nuts", @"poo", @"bum", @"crap", @"hell", @"wtf", @"wth", @"shutup", @"btch", @"nerd", @"vagi", @"whore", @"jerk", @"idiot", @"id10t", @"fag", @"homo", @"honkey", @"hump", @"ass", @"arse", @"bastard", @"blow", @"butt", @"cock", @"dick", @"douche",  @"fat", @"shut", @"fudge", @"gay", @"damn", @"dammit", @"damit", @"hoe", @"cunt", @"dyke", @"les", @"balls", @"sack", @"penis", @"piss", @"slut", @"testicle", @"WTF", @"bugger", nil];
+    static NSSet *swear;
+    if (!swear) {
+        swear = [NSSet setWithObjects:@"fuck", @"shit", @"bitch", @"sex", @"nigger", @"nuts", @"poo", @"bum", @"crap", @"hell", @"wtf", @"wth", @"shutup", @"btch", @"nerd", @"vagi", @"whore", @"jerk", @"idiot", @"id10t", @"fag", @"homo", @"honkey", @"hump", @"ass", @"arse", @"bastard", @"blow", @"butt", @"cock", @"dick", @"douche",  @"fat", @"shut", @"fudge", @"gay", @"damn", @"dammit", @"damit", @"hoe", @"cunt", @"dyke", @"les", @"balls", @"sack", @"penis", @"piss", @"slut", @"testicle", @"WTF", @"bugger", nil];
+    }
+    return swear;
 }
 
 + (NSSet *)drugBad
 {
-    return [NSSet setWithObjects:@"meth", @"ecstacy", @"marijuana", @"cig", @"smoke", @"joint", @"heroin", @"opium", @"opiod", @"alcohol", @"booze", @"drink", @"binge", @"keg", @"rohypnol", @"ghb", @"GHB", @"inhalant", @"ketamine", @"dui", @"DUI", @"DWI", @"dwi", @"rave", nil];
+    static NSSet *drug;
+    if (!drug) {
+        drug = [NSSet setWithObjects:@"meth", @"ecstacy", @"marijuana", @"cig", @"smoke", @"joint", @"heroin", @"opium", @"opiod", @"alcohol", @"booze", @"drink", @"binge", @"keg", @"rohypnol", @"ghb", @"GHB", @"inhalant", @"ketamine", @"dui", @"DUI", @"DWI", @"dwi", @"rave", nil];
+    }
+    return drug;
 }
 
 - (BOOL)isBad {
@@ -536,43 +557,47 @@
 
 + (NSArray *)numbersAndAlphabetValues
 {
-    NSMutableArray *diction = [[NSMutableArray alloc] init];
-    [diction addObject:@"0"];
-    [diction addObject:@"1"];
-    [diction addObject:@"2"];
-    [diction addObject:@"3"];
-    [diction addObject:@"4"];
-    [diction addObject:@"5"];
-    [diction addObject:@"6"];
-    [diction addObject:@"7"];
-    [diction addObject:@"8"];
-    [diction addObject:@"9"];
-    [diction addObject:@"a"];
-    [diction addObject:@"b"];
-    [diction addObject:@"c"];
-    [diction addObject:@"d"];
-    [diction addObject:@"e"];
-    [diction addObject:@"f"];
-    [diction addObject:@"g"];
-    [diction addObject:@"h"];
-    [diction addObject:@"i"];
-    [diction addObject:@"j"];
-    [diction addObject:@"k"];
-    [diction addObject:@"l"];
-    [diction addObject:@"m"];
-    [diction addObject:@"n"];
-    [diction addObject:@"o"];
-    [diction addObject:@"p"];
-    [diction addObject:@"q"];
-    [diction addObject:@"r"];
-    [diction addObject:@"s"];
-    [diction addObject:@"t"];
-    [diction addObject:@"u"];
-    [diction addObject:@"v"];
-    [diction addObject:@"w"];
-    [diction addObject:@"x"];
-    [diction addObject:@"y"];
-    [diction addObject:@"z"];
+    static NSMutableArray *diction;
+    if (!diction) {
+        diction = [[NSMutableArray alloc] init];
+        [diction addObject:@"0"];
+        [diction addObject:@"1"];
+        [diction addObject:@"2"];
+        [diction addObject:@"3"];
+        [diction addObject:@"4"];
+        [diction addObject:@"5"];
+        [diction addObject:@"6"];
+        [diction addObject:@"7"];
+        [diction addObject:@"8"];
+        [diction addObject:@"9"];
+        [diction addObject:@"a"];
+        [diction addObject:@"b"];
+        [diction addObject:@"c"];
+        [diction addObject:@"d"];
+        [diction addObject:@"e"];
+        [diction addObject:@"f"];
+        [diction addObject:@"g"];
+        [diction addObject:@"h"];
+        [diction addObject:@"i"];
+        [diction addObject:@"j"];
+        [diction addObject:@"k"];
+        [diction addObject:@"l"];
+        [diction addObject:@"m"];
+        [diction addObject:@"n"];
+        [diction addObject:@"o"];
+        [diction addObject:@"p"];
+        [diction addObject:@"q"];
+        [diction addObject:@"r"];
+        [diction addObject:@"s"];
+        [diction addObject:@"t"];
+        [diction addObject:@"u"];
+        [diction addObject:@"v"];
+        [diction addObject:@"w"];
+        [diction addObject:@"x"];
+        [diction addObject:@"y"];
+        [diction addObject:@"z"];
+    }
+    
     return diction;
 }
 

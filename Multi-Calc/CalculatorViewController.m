@@ -41,7 +41,7 @@
         UINavigationController *destination = segue.destinationViewController;
         VariablePickerTableViewController *picker = (VariablePickerTableViewController *)destination.visibleViewController;
         picker.delegate=self;
-    } else if ([segue.identifier isEqualToString:@"Landscape"]) {
+    } else if ([segue.identifier isEqualToString:[self.class landscapeIndentifier]]) {
         CalculatorViewController *calculator = segue.destinationViewController;
         calculator.brain=self.brain;
         calculator.landscape=YES;
@@ -87,6 +87,17 @@
         [self expressionsChanged];
     } else {
         [self performSelector:@selector(tryToDifferentiate:) withObject:expressionNumber afterDelay:.1];
+    }
+}
+
+- (void)tryToAntidifferentiate:(NSNumber *)expressionNumber {
+    int expressionIndex = [expressionNumber intValue];
+    if ([self.brain antiderivativeAtIndex:expressionIndex]) {//happens asynchronously so might not be done simplifying yet.
+        [self.brain antidifferentiateExpressionAtIndex:expressionIndex];
+        [[self.navigationController.navigationBar.subviews objectOfClass:[UIActivityIndicatorView class]] removeFromSuperview];
+        [self expressionsChanged];
+    } else {
+        [self performSelector:@selector(tryToAntidifferentiate:) withObject:expressionNumber afterDelay:.1];
     }
 }
 
@@ -138,6 +149,14 @@
             [activityIndicator startAnimating];
         }
         [self tryToDifferentiate:[NSNumber numberWithInt:expressionIndex]];
+    } else if ([titleOfButton containsString:@"Integrate"]||[titleOfButton containsString:@"Antid"]) {
+        if (![self.brain antiderivativeAtIndex:expressionIndex]) {
+            UIActivityIndicatorView *activityIndicator = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleWhiteLarge];
+            activityIndicator.center=[self.navigationController.navigationBar center];
+            [self.navigationController.navigationBar addSubview:activityIndicator];
+            [activityIndicator startAnimating];
+        }
+        [self tryToAntidifferentiate:[NSNumber numberWithInt:expressionIndex]];
     } else if ([titleOfButton containsString:@"Copy"]) {
         [self copyString:title];
     }
@@ -280,7 +299,11 @@
 #pragma mark - Display
 
 + (NSSet *)operationsWhichNeedArgumentBefore {
-    return [[NSSet alloc] initWithObjects:@"+", @"*", @"/", @"^", @"²", @"→", @"!", nil];
+    static NSSet *operations;
+    if (!operations) {
+        operations = [[NSSet alloc] initWithObjects:@"+", @"*", @"/", @"^", @"²", @"→", @"!", nil];
+    }
+    return operations;
 }
 
 - (void)scrollToLastExpression {
@@ -330,6 +353,8 @@
         }
         self.buttonScrollView.pagingEnabled=YES;
         self.buttonScrollView.contentSize = CGSizeMake(self.buttonScrollView.bounds.size.width*3, self.buttonScrollView.bounds.size.height);
+        //self.expressionTextView.inputView=self.buttonScrollView; //this leads to very odd looks, but it could work
+        self.expressionTextView.userInteractionEnabled=YES;
         [self scrollToButtonView:3 animated:NO];
     }
 }
@@ -422,7 +447,7 @@
     } else {
         BOOL isInconsistentExpression = [self.brain inconsistentExpressionAtIndex:indexOfExpressionSelected.row];
         if (isInconsistentExpression) {
-            actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Differentiate", @"Insert Expression", @"Simplify", @"Copy", nil];
+            actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Differentiate", @"Integrate", @"Insert Expression", @"Simplify", @"Copy", nil];
         } else {
             actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Insert Expression", @"Simplify", @"Copy", nil];
         }
@@ -443,7 +468,7 @@
     } else {
         BOOL isInconsistentAnswer = [self.brain inconsistentExpressionAtIndex:indexOfExpressionSelected.row];
         if (isInconsistentAnswer) {
-            actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Differentiate", @"Copy", nil];
+            actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Differentiate", @"Integrate", @"Copy", nil];
         } else {
             actionSheet = [[UIActionSheet alloc] initWithTitle:title delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:@"Delete Expression" otherButtonTitles:@"Insert Answer", @"Store Answer in X", @"Copy", nil];
         }
@@ -463,7 +488,7 @@
 
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
     if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
-        return 70;
+        return 40;
     } else {
         return 35;
     }
@@ -638,13 +663,29 @@ static BOOL orientationsOpposite(UIInterfaceOrientation first, UIInterfaceOrient
     return portrait||landscape;
 }
 
+static BOOL fourInchScreen(void) {
+    return [[UIScreen mainScreen] bounds].size.height>480 && UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPhone; //phone with screen height greater than 480 must be 4-inch screen
+}
+
++ (NSString *)landscapeIndentifier {
+    static NSString * identifier;
+    if (!identifier) {
+        if (fourInchScreen()) {
+            identifier = @"Landscape4\"";
+        } else {
+            identifier = @"Landscape";
+        }
+    }
+    return identifier;
+}
+
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
     [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
     
     if (!orientationsOpposite(fromInterfaceOrientation, self.interfaceOrientation)) {
         if (UIInterfaceOrientationIsLandscape(self.interfaceOrientation)) {
             @try {
-                [self performSegueWithIdentifier:@"Landscape" sender:nil];
+                [self performSegueWithIdentifier:[self.class landscapeIndentifier] sender:nil];
             }
             @catch (NSException *exception) {
                 
@@ -658,14 +699,23 @@ static BOOL orientationsOpposite(UIInterfaceOrientation first, UIInterfaceOrient
 }
 /*
 - (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
-    if (toInterfaceOrientation==UIInterfaceOrientationLandscapeLeft||toInterfaceOrientation==UIInterfaceOrientationLandscapeRight) {
-        [self performSegueWithIdentifier:@"Landscape" sender:nil];
-    } else {
-        [self.navigationController popToRootViewControllerAnimated:NO];
+    if (!orientationsOpposite(toInterfaceOrientation, self.interfaceOrientation)) {
+        if (UIInterfaceOrientationIsLandscape(toInterfaceOrientation)) {
+            @try {
+                [self performSegueWithIdentifier:@"Landscape" sender:nil];
+            }
+            @catch (NSException *exception) {
+                ;
+            }
+        } else {
+            [self.navigationController popToRootViewControllerAnimated:NO];
+        }
     }
+    
     [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
 }
-
+*/
+/*
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
     
@@ -753,7 +803,7 @@ static BOOL orientationsOpposite(UIInterfaceOrientation first, UIInterfaceOrient
     } else {
         if (self.interfaceOrientation==UIInterfaceOrientationLandscapeLeft||self.interfaceOrientation==UIInterfaceOrientationLandscapeRight) {
             @try {
-                [self performSegueWithIdentifier:@"Landscape" sender:nil];
+                [self performSegueWithIdentifier:[self.class landscapeIndentifier] sender:nil];
             }
             @catch (NSException *exception) {
                 NSLog(@"Didn't work: %@", exception);
@@ -835,7 +885,7 @@ static BOOL orientationsOpposite(UIInterfaceOrientation first, UIInterfaceOrient
 }
 
 - (BOOL)shouldAutorotate {
-    return YES;
+    return NO;
 }
 - (NSUInteger)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskAll;

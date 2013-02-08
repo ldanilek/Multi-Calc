@@ -52,8 +52,6 @@ static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* curren
 
 - (void)resetRandom;
 
-@property int easterEggSwipeCount;
-
 @property (strong, nonatomic) CMMotionManager *motionManager;
 
 @property (weak, nonatomic) NSTimer *popularityTimer;

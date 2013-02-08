@@ -20,6 +20,8 @@
 
 @property (strong, nonatomic) IBOutlet UITextField *variableValue;
 @property (strong, nonatomic) IBOutlet UITextField *variableName;
+@property (strong, nonatomic) IBOutlet UILabel *valueLabel;
+@property (strong, nonatomic) IBOutlet UILabel *nameLabel;
 @property (weak, nonatomic) id <EditVariableDelegateProtocol> delegate;
 
 @property (strong, nonatomic) NSString *oldVariable;

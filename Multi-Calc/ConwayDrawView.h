@@ -10,7 +10,6 @@
 
 @interface ConwayDrawView : UIView
 
-@property (nonatomic) BOOL wraps;
 @property (nonatomic) double width;
 @property (nonatomic) double height;
 @property (nonatomic) double framesPerSecond;

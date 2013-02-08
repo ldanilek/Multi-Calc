@@ -19,7 +19,7 @@
 - (NSString *)replaceOperationsInParenthesis;
 - (NSString *)replaceOperationsInParenthesisBack;
 - (NSString *)insideParenthesis;
-+ (NSArray *)parenthesisPrefixes;
++ (NSSet *)parenthesisPrefixes;
 - (NSString *)phantomMultiplication;
 - (Function)analyzeFunctionForVariable:(NSString *)independentVariable;//all inputs and outputs in radians
 

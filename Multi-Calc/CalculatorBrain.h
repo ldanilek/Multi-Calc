@@ -42,11 +42,13 @@ typedef struct {
 - (NSString *)answerAtIndex:(int)index;
 - (NSString *)simplifiedAtIndex:(int)index;
 - (NSString *)derivativeAtIndex:(int)index;
+- (NSString *)antiderivativeAtIndex:(int)index;
 - (void)simplifyExpressionAtIndex:(int)index;
 - (void)storeAnswerInX:(int)index;
 
 - (BOOL)inconsistentExpressionAtIndex:(int)index;
 - (void)differentiateExpressionAtIndex:(int)index;
+- (void)antidifferentiateExpressionAtIndex:(int)index;
 
 - (NSString *)expressionToDisplay;
 - (int)expressionCursorIndex;

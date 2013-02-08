@@ -124,15 +124,15 @@
     
     double constant = self.f;
     
-    if (leadingCoefficientName==@"f") {
+    if ([leadingCoefficientName isEqual:@"f"]) {
         if (self.f) {
             NSLog(@"something went wrong");
             //[factors addObject:[NSString displayOfValue:value(42)]];
         }
-    } else if (leadingCoefficientName==@"e") {//1 degree (division)
+    } else if ([leadingCoefficientName isEqual:@"e"]) {//1 degree (division)
         [factors addObject:[[NumberValue value:((-1*constant/self.e))] display]];
         
-    } else if (leadingCoefficientName == @"d") {//2 degree (quadratic formula)
+    } else if ([leadingCoefficientName isEqual: @"d"]) {//2 degree (quadratic formula)
         double realdiscriminant=square(self.e)-4*self.d*constant;
         NumberValue *discriminant = [[NumberValue value:realdiscriminant] squareRoot];
         NumberValue *negativeB = [[NumberValue value:-1] multiplyBy:[NumberValue value:self.e]];
@@ -142,7 +142,7 @@
         [factors addObject:[first display]];
         [factors addObject:[second display]];
         
-    } else if ((leadingCoefficientName == @"c") && !(forceRationalRoot)) {//3 degree (cubic formula)
+    } else if (([leadingCoefficientName isEqual: @"c"]) && !(forceRationalRoot)) {//3 degree (cubic formula)
         double(^cbrt)(double) = ^(double cubed) {
             return pow(cubed, 1/3);
         };

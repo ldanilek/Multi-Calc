@@ -50,6 +50,20 @@ typedef enum {
     
     OperationCis,//for backwards compatibility, add new operations to bottom for archived expressions
     
+    OperationHyperbolicArcCosine,
+    OperationHyperbolicArcSine,
+    OperationHyperbolicArcTangent,
+    OperationHyperbolicArcCosecant,
+    OperationHyperbolicArcCotangent,
+    OperationHyperbolicArcSecant,
+    
+    OperationHyperbolicCosine,
+    OperationHyperbolicSine,
+    OperationHyperbolicTangent,
+    OperationHyperbolicCosecant,
+    OperationHyperbolicCotangent,
+    OperationHyperbolicSecant,
+    
 } Operation;
 
 #import "DecimalNumber+Expression.h"

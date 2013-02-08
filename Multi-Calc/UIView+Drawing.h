@@ -17,4 +17,10 @@ typedef BOOL(^ConditionalDraw)(double,double);
 @property (strong, nonatomic) PointColor colorBlock;
 - (NSSet *)rect:(CGRect)rect withColor:(PointColor)pointColor if:(ConditionalDraw)condition;//x irrelevant, vertical gradient. paths as keys, colors as objects
 
+- (void)translate:(CGPoint)translation;
+- (void)changeSize:(CGSize)sizeChange;
+- (void)setSize:(CGSize)size;
+
+- (CGSize)bottomRight;
+
 @end

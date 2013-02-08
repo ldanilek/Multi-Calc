@@ -19,13 +19,20 @@
 }
 
 + (NSSet *)colors {
-    NSArray *allColors = [[self colorNames] allValues];
-    allColors =[allColors mixUp];
+    static NSSet *colors;
+    if (!colors) {
+        colors = [[self colorNames] allValues];
+    }
+    NSArray *allColors =[colors mixUp];
     return [allColors set];
 }
 
 + (NSDictionary *)colorNames {
-    return [NSDictionary dictionaryWithObjectsAndKeys:[UIColor blueColor], @"Blue", [NSColor redColor], @"Red", [NSColor purpleColor], @"Purple", [NSColor greenColor], @"Green", [NSColor orangeColor], @"Orange", [NSColor yellowColor], @"Yellow", [NSColor blackColor], @"Black", [NSColor grayColor], @"Gray", nil];
+    static NSDictionary *colorNames;
+    if (!colorNames) {
+        [NSDictionary dictionaryWithObjectsAndKeys:[UIColor blueColor], @"Blue", [NSColor redColor], @"Red", [NSColor purpleColor], @"Purple", [NSColor greenColor], @"Green", [NSColor orangeColor], @"Orange", [NSColor yellowColor], @"Yellow", [NSColor blackColor], @"Black", [NSColor grayColor], @"Gray", nil];
+    }
+    return colorNames;
 }
 
 + (UIColor *)colorForName:(NSString *)colorName {
@@ -81,13 +88,20 @@
 }
 
 + (NSSet *)colors {
-    NSArray *allColors = [[self colorNames] allValues];
-    allColors =[allColors mixUp];
+    static NSArray *colors;
+    if (!colors) {
+        colors = [[self colorNames] allValues];
+    }
+    NSArray *allColors =[colors mixUp];
     return [allColors set];
 }
 
 + (NSDictionary *)colorNames {
-    return [NSDictionary dictionaryWithObjectsAndKeys:[UIColor blueColor], @"Blue", [UIColor redColor], @"Red", [UIColor purpleColor], @"Purple", [UIColor greenColor], @"Green", [UIColor orangeColor], @"Orange", [UIColor yellowColor], @"Yellow", [UIColor blackColor], @"Black", [UIColor grayColor], @"Gray", nil];
+    static NSDictionary *colorNames;
+    if (!colorNames) {
+        colorNames = [NSDictionary dictionaryWithObjectsAndKeys:[UIColor blueColor], @"Blue", [UIColor redColor], @"Red", [UIColor purpleColor], @"Purple", [UIColor greenColor], @"Green", [UIColor orangeColor], @"Orange", [UIColor yellowColor], @"Yellow", [UIColor blackColor], @"Black", [UIColor grayColor], @"Gray", nil];
+    }
+    return colorNames;
 }
 
 + (UIColor *)colorForName:(NSString *)colorName {

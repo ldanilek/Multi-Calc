@@ -66,6 +66,9 @@
     NSMutableArray *mutableLists = [self.lists mutableCopy];
     NumberList *movingList = [mutableLists objectAtIndex:fromIndex];
     [mutableLists removeObjectAtIndex:fromIndex];
+    if (toIndex>mutableLists.count) {
+        toIndex=mutableLists.count;
+    }
     [mutableLists insertObject:movingList atIndex:toIndex];
     self.lists=[mutableLists copy];
 }

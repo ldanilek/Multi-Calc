@@ -20,6 +20,69 @@
 
 @implementation MathTests
 
+- (void)test2x2Matrix {
+    NumberMatrix *matrix = [[NumberMatrix alloc] initWithColumns:2 rows:2];
+    matrix.topLeft=[NumberValue value:1];
+    matrix.topRight=[NumberValue value:2];
+    matrix.bottomLeft=[NumberValue value:3];
+    matrix.bottomRight=[NumberValue value:4];
+    
+    NumberMatrix *inverse = [matrix inverse];
+    STAssertTrue([inverse.topLeft isEqualToNumber:[NumberValue value:-2]], @"top left");
+    STAssertTrue([inverse.topRight isEqualToNumber:[NumberValue value:1]], @"top right");
+    STAssertTrue([inverse.bottomLeft isEqualToNumber:[NumberValue value:3.0/2]], @"bottom left");
+    STAssertTrue([inverse.bottomRight isEqualToNumber:[NumberValue value:-1/2.0]], @"bottom right");
+}
+
+- (void)test3x3Matrix {
+    NumberMatrix *matrix = [[NumberMatrix alloc] initWithColumns:3 rows:3];
+    [matrix setValues:[@[[NumberValue value:1], [NumberValue value:2], [NumberValue value:3], [NumberValue value:0], [NumberValue value:4], [NumberValue value:5], [NumberValue value:1], [NumberValue value:0], [NumberValue value:6]] mutableCopy]];
+    
+    //test cofactor matrix
+    NumberMatrix *cofactorMatrix = [matrix cofactorMatrix];
+    STAssertTrue([[cofactorMatrix valueAtColumn:1 row:2] isEqualToNumber:[NumberValue value:-12]], @"Cofactor matrices");
+    STAssertTrue([[cofactorMatrix valueAtColumn:3 row:3] isEqualToNumber:[NumberValue value:4]], @"Cofactor");
+    
+    //test determinant
+    NumberValue *determinant = [matrix determinant];
+    STAssertTrue([determinant isEqualToNumber:[NumberValue value:22]], @"Determinant of 3x3");
+    NumberValue *cofactorDeterminant = [cofactorMatrix determinant];
+    STAssertTrue([cofactorDeterminant isEqualToNumber:[NumberValue value:484]], @"Determinant of bigger 3x3");
+    
+    //test transpose
+    NumberMatrix *transpose = [matrix transpose];
+    STAssertTrue([[transpose valueAtColumn:1 row:2] isEqualToNumber:[NumberValue value:2]], @"Transposed");
+    STAssertTrue([[transpose valueAtColumn:3 row:1] isEqualToNumber:[NumberValue value:1]], @"Transposed");
+    
+    //test adjoint
+    NumberMatrix *adjoint = [matrix adjoint];
+    STAssertTrue([[adjoint valueAtColumn:1 row:1] isEqualToNumber:[NumberValue value:24]], @"Adjointed");
+    STAssertTrue([[adjoint valueAtColumn:3 row:2] isEqualToNumber:[NumberValue value:-5]], @"Adjoint");
+    
+    //test inverse
+    NumberMatrix  *inverse = [matrix inverse];
+    STAssertTrue([[inverse valueAtColumn:2 row:2] looksLikeNumber:[NumberValue number:[[DecimalNumber number:3] decimalNumberByDividingBy:[DecimalNumber number:22]]]], @"Inverse");
+    STAssertTrue([[inverse valueAtColumn:2 row:3] looksLikeNumber:[NumberValue value:1.0/11]], @"Inverse");
+    STAssertTrue([[inverse valueAtColumn:3 row:1] looksLikeNumber:[NumberValue value:-1.0/11]], @"Inverse");
+}
+
+- (void)testAugmentedMatrix {
+    NumberMatrix *matrix = [[NumberMatrix alloc] initWithColumns:4 rows:3];
+    [matrix setValues:[@[[NumberValue value:1], [NumberValue value:1], [NumberValue value:1], [NumberValue value:3], [NumberValue value:2], [NumberValue value:3], [NumberValue value:7], [NumberValue value:0], [NumberValue value:1], [NumberValue value:3], [NumberValue value:-2], [NumberValue value:17]] mutableCopy]];
+    
+    NumberMatrix *solved = [matrix solvedAugmentedMatrix];
+    
+    STAssertTrue([[solved valueAtColumn:4 row:1] looksLikeNumber:[NumberValue value:1]], @"Solved for x");
+    STAssertTrue([[solved valueAtColumn:4 row:2] looksLikeNumber:[NumberValue value:4]], @"solved for y");
+    STAssertTrue([[solved valueAtColumn:4 row:3] looksLikeNumber:[NumberValue value:-2]], @"solved for z");
+    
+    matrix = [[NumberMatrix alloc] initWithColumns:3 rows:2];
+    [matrix setValues:[@[[NumberValue value:0], [NumberValue value:7], [NumberValue value:-14], [NumberValue value:3], [NumberValue value:8], [NumberValue value:-4]] mutableCopy]];
+    
+    solved = [matrix solvedAugmentedMatrix];
+    NSLog(@"Solved:%@",solved);
+}
+
 - (void)testSigFigs {
     
     void(^testSigFigCount)(NSString *, int) = ^(NSString *number, int sigFigTest) {
@@ -31,9 +94,16 @@
     testSigFigCount(@"50.3", 3);
     testSigFigCount(@"-34990i", 4);
     
-    [self temporarilySetSetting:SIG_FIGS_SETTING toValue:YES];
-    STAssertEqualObjects([[@"50*2.34" analyzeExpression] display], @"100", @"Sig Figs");
+    //[self temporarilySetSetting:SIG_FIGS_SETTING toValue:YES];
+    //STAssertEqualObjects([[@"50*2.34" analyzeExpression] display], @"100", @"Sig Figs");
     
+}
+
+- (void)testPartialDerivatives {
+    id <MathExpressionProtocol> expression = [Expression expressionForString:@"x^3+y^3-9xy"];
+    id <MathExpressionProtocol> partial = [expression partialDerivativeWithRespectTo:@"y"];
+    id <MathExpressionProtocol> shouldBe = [Expression expressionForString:@"(-9)x+3y^2"];
+    STAssertTrue([partial isEqualTo:shouldBe], @"Partial derivatives");
 }
 
 - (void)testSimplifying {
@@ -131,6 +201,32 @@
     sleep(3);
 }
 
+- (void)testAngles {
+    NumberAngle *angle = [NumberAngle value:(M_PI/3)*14];//14pi/3 = 12pi/3 + 2pi/3 = 2*(2pi) + 2pi/3
+    NumberAngle *simplified = [angle simplified];
+    STAssertEqualsWithAccuracy(simplified.value, 2*M_PI/3, .0001, @"Simplify angle");
+    NumberValue *sine = [angle sine];
+    STAssertEqualsWithAccuracy(sine.value, sqrt(3)/2, .0001, @"Sine of angle");
+    NumberValue *cosine = [angle cosine];
+    STAssertEqualsWithAccuracy(cosine.value, -.5, .0001, @"Cosine of angle");
+    NumberValue *tangent = [angle tangent];
+    STAssertEqualsWithAccuracy(tangent.value, -sqrt(3), .0001, @"Tangent of angle");
+}
+
+- (void)testSquareRoots {
+    NumberValue *abi = [[NumberValue value:5] add:[[NumberValue i] multiplyBy:[NumberValue value:3]]];
+    NumberValue *sqrt = [abi squareRoot];
+    NumberValue *sqrtSquared = [sqrt square];
+    STAssertTrue([sqrtSquared looksLikeNumber:abi], @"Sqrt of complex");
+    
+    abi = [[NumberValue i] multiplyBy:[NumberValue value:7]];
+    sqrt = [abi squareRoot];
+    sqrtSquared = [sqrt square];
+    STAssertTrue([sqrtSquared looksLikeNumber:abi], @"Sqrt if i");
+    STAssertEqualsWithAccuracy(sqrt.value, 1.8708, .001, @"Sqrt of i");
+    STAssertEqualsWithAccuracy(sqrt.imaginaryPart, 1.8708, .001, @"Sqrt of i");
+}
+
 - (void)testSingleVariableRoots {
     Expression *cubic = [Expression expressionForString:@"x^3+2x+5)"];
     double root = [cubic rootWithVariable:@"x"](-3, 20);
@@ -176,6 +272,8 @@
 - (void)testRoots {
     DecimalNumber *negativeCubeRootOf27 = [[[DecimalNumber alloc] initWithInt:27] integerRoot:[[DecimalNumber alloc] initWithInt:-3]];
     STAssertEqualsWithAccuracy([negativeCubeRootOf27 doubleValue], .333333333, .001, @"Test negative roots");
+    DecimalNumber *seventhRootOf800 = [[DecimalNumber number:800] integerRoot:[DecimalNumber number:7]];
+    STAssertEqualsWithAccuracy([seventhRootOf800 doubleValue], 2.5985, .01, @"seventh root of 800");
 }
 
 - (void)testExplicitSequencesFunctions {
@@ -831,11 +929,11 @@
     
     STAssertEqualObjects([[[[DecimalNumber alloc] initWithInt:5] factorial] stringValue], @"120", @"test factorial");
     
-    DecimalNumber *threeHundredFactorial = [[[DecimalNumber alloc] initWithInt:300] factorial];
-    DecimalNumber *twoNinetyNineFactorial = [[[DecimalNumber alloc] initWithInt:299] factorial];
-    DecimalNumber *realThreeHundred = [[DecimalNumber alloc] initWithInt:300];
-    DecimalNumber *calculatedThreeHundredFactorial = [twoNinetyNineFactorial decimalNumberByMultiplyingBy:realThreeHundred];
-    STAssertEqualObjects([calculatedThreeHundredFactorial stringValue], [threeHundredFactorial stringValue], @"Multiply big numbers");
+    //DecimalNumber *threeHundredFactorial = [[[DecimalNumber alloc] initWithInt:300] factorial];
+    //DecimalNumber *twoNinetyNineFactorial = [[[DecimalNumber alloc] initWithInt:299] factorial];
+    //DecimalNumber *realThreeHundred = [[DecimalNumber alloc] initWithInt:300];
+    //DecimalNumber *calculatedThreeHundredFactorial = [twoNinetyNineFactorial decimalNumberByMultiplyingBy:realThreeHundred];
+    //STAssertEqualObjects([calculatedThreeHundredFactorial stringValue], [threeHundredFactorial stringValue], @"Multiply big numbers");
     //DecimalNumber *threeHundred = [threeHundredFactorial decimalNumberByDividingByDecimalNumber:twoNinetyNineFactorial];
     //STAssertEquals((long long)300, [threeHundred intValue], @"Divide Factorial");
 }

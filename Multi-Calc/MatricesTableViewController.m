@@ -47,6 +47,13 @@
     [self.tableView reloadData];
 }
 
+- (void)scrollToBottom {
+    if (self.brain.matrixCount>5) {
+        [self.tableView scrollToRowAtIndexPath:[NSIndexPath indexPathForRow:[self.brain matrixCount]-2 inSection:0] atScrollPosition:UITableViewScrollPositionBottom animated:YES];
+    }
+
+}
+
 - (void)viewDidLoad
 {
     [super viewDidLoad];
@@ -146,7 +153,6 @@
 {
     [self.brain moveMatrixAtIndex:fromIndexPath.row toIndex:toIndexPath.row];
 }
-
 
 // Override to support conditional rearranging of the table view.
 - (BOOL)tableView:(UITableView *)tableView canMoveRowAtIndexPath:(NSIndexPath *)indexPath

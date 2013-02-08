@@ -35,6 +35,7 @@ typedef enum{
 //+ (Cartesian)cartesianCoordinateFromPolarCoordinate:(Polar)polar;
 + (double)round:(double)toRound toDecimals:(int)decimalPlaces;
 + (int)randomBetweenMin:(int)min andMax:(int)max;
++ (NSArray *)randomlyOrderedNumbersBetweenMin:(int)min andMax:(int)max;
 @property (nonatomic, readonly) BOOL autoCalculate;
 
 @property (retain, nonatomic) NSArray *inputs;//strings

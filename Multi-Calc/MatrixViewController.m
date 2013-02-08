@@ -11,7 +11,7 @@
 #import "NSArray+Convenience.h"
 #import "MatricesTableViewController.h"
 
-@interface MatrixViewController () <UIAlertViewDelegate>
+@interface MatrixViewController () <UIAlertViewDelegate, UIActionSheetDelegate>
 
 @property (strong, nonatomic) NSArray *possibleOperatorMatricesNames;
 @property (nonatomic) BOOL adding;
@@ -63,13 +63,123 @@
     [self.navigationController popViewControllerAnimated:YES];
 }
 
+#define SCROLL_VIEW_LANDSCAPE_HEIGHT 106
+#define SCROLL_VIEW_PORTRAIT_HEIGHT 200
+
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    if (UIUserInterfaceIdiomPhone==UI_USER_INTERFACE_IDIOM()) {
+        if (UIInterfaceOrientationIsLandscape(self.interfaceOrientation)) {
+            if (self.scrollView.frame.size.height==SCROLL_VIEW_PORTRAIT_HEIGHT) {//still has height for vertical
+                self.scrollView.frame=CGRectMake(self.scrollView.frame.origin.x, self.scrollView.frame.origin.y, self.scrollView.frame.size.width, SCROLL_VIEW_LANDSCAPE_HEIGHT);
+            }
+        } else {
+            if (self.scrollView.frame.size.height==SCROLL_VIEW_LANDSCAPE_HEIGHT) {
+                self.scrollView.frame=CGRectMake(self.scrollView.frame.origin.x, self.scrollView.frame.origin.y, self.scrollView.frame.size.width, SCROLL_VIEW_PORTRAIT_HEIGHT);
+            }
+        }
+    }
+    [self.scrollView flashScrollIndicators];
+}
+
+#define OPTION_INVERT @"Invert"
+#define OPTION_SOLVE_AUGMENTED @"Solve as Augmented Matrix"
+#define OPTION_COFACTOR @"Cofactor"
+#define OPTION_ADJOINT @"Adjoint"
+#define OPTION_TRANSPOSE @"Transpose"
+
+- (IBAction)moreOptions:(UIButton *)sender {
+    NSString *firstOption;
+    NSString *secondOption;
+    NSString *thirdOption;
+    NSString *fourthOption;
+    NSString *fifthOption;
+    if ([self.brain canInvertMatrix:self.matrixIndex]) {
+        firstOption=OPTION_INVERT;
+    }
+    if ([self.brain canSolveAugmentedMatrix:self.matrixIndex]) {
+        if (!firstOption) {
+            firstOption=OPTION_SOLVE_AUGMENTED;
+        } else {
+            secondOption=OPTION_SOLVE_AUGMENTED;
+        }
+    }
+    if ([self.brain canCofactorMatrix:self.matrixIndex]) {
+        if (!firstOption) {
+            firstOption=OPTION_COFACTOR;
+        } else if (!secondOption) {
+            secondOption=OPTION_COFACTOR;
+        } else {
+            thirdOption=OPTION_COFACTOR;
+        }
+    }
+    if ([self.brain canAdjointMatrix:self.matrixIndex]) {
+        if (!firstOption) {
+            firstOption=OPTION_ADJOINT;
+        } else if (!secondOption) {
+            secondOption=OPTION_ADJOINT;
+        } else if (!thirdOption) {
+            thirdOption=OPTION_ADJOINT;
+        } else {
+            fourthOption=OPTION_ADJOINT;
+        }
+    }
+    if (!firstOption) {
+        firstOption=OPTION_TRANSPOSE;
+    } else if (!secondOption) {
+        secondOption=OPTION_TRANSPOSE;
+    } else if (!thirdOption) {
+        thirdOption=OPTION_TRANSPOSE;
+    } else if (!fourthOption) {
+        fourthOption=OPTION_TRANSPOSE;
+    } else {
+        fifthOption=OPTION_TRANSPOSE;
+    }
+    
+    UIActionSheet *optionsSheet = [[UIActionSheet alloc] initWithTitle:@"Matrix Options" delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:nil otherButtonTitles:firstOption, secondOption, thirdOption, fourthOption, fifthOption, nil];
+    
+    [optionsSheet showFromRect:sender.frame inView:self.view animated:YES];
+}
+
+- (void)scrollToBottom {
+    //this is really hacky
+}
+
+- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
+    NSString *buttonTitle = [actionSheet buttonTitleAtIndex:buttonIndex];
+    if ([buttonTitle isEqualToString:OPTION_TRANSPOSE]) {
+        [self.brain transposeMatrix:self.matrixIndex];
+    } else if ([buttonTitle isEqualToString:OPTION_ADJOINT]) {
+        [self.brain adjointMatrix:self.matrixIndex];
+    } else if ([buttonTitle isEqualToString:OPTION_COFACTOR]) {
+        [self.brain cofactorMatrix:self.matrixIndex];
+    } else if ([buttonTitle isEqualToString:OPTION_INVERT]) {
+        [self.brain invertMatrix:self.matrixIndex];
+    } else if ([buttonTitle isEqualToString:OPTION_SOLVE_AUGMENTED]) {
+        [self.brain solveAugmentedMatrix:self.matrixIndex];
+    }
+    
+    if (buttonIndex!=actionSheet.cancelButtonIndex) {
+        for (id controller in [self.navigationController viewControllers]) {
+            if ([controller respondsToSelector:@selector(scrollToBottom)]) {
+                [controller scrollToBottom];
+            }
+        
+        }
+        
+        [self.navigationController popViewControllerAnimated:YES];
+        
+    }
+
+}
+
 - (IBAction)multiply:(UIView *)sender {
     self.adding=NO;
     self.possibleOperatorMatricesNames=[self.brain matrixNamesForMultiplyingBy:self.matrixIndex];
     
     MatricesTableViewController <MatrixPicker> *picker = (MatricesTableViewController <MatrixPicker> *)[[MatricesTableViewController alloc] init];
     picker.dataSource=self;
-    picker.title=@"Multiply by";
+    picker.title=@"Multiply by:";
     if (UIUserInterfaceIdiomPad==[[UIDevice currentDevice] userInterfaceIdiom]) {
         picker.contentSizeForViewInPopover=CGSizeMake(400, 500);
         UIPopoverController *popover = [[UIPopoverController alloc] initWithContentViewController:picker];
@@ -90,7 +200,7 @@
     
     MatricesTableViewController <MatrixPicker> *picker = (MatricesTableViewController <MatrixPicker> *)[[MatricesTableViewController alloc] init];
     picker.dataSource=self;
-    picker.title=@"Multiply by";
+    picker.title=@"Add Matrix:";
     if (UIUserInterfaceIdiomPad==[[UIDevice currentDevice] userInterfaceIdiom]) {
         picker.contentSizeForViewInPopover=CGSizeMake(400, 500);
         UIPopoverController *popover = [[UIPopoverController alloc] initWithContentViewController:picker];
@@ -109,6 +219,7 @@
     self.adding=NO;
     UIAlertView *scalarQuestion = [[UIAlertView alloc] initWithTitle:@"Input Scalar:" message:nil delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Enter", nil];
     scalarQuestion.alertViewStyle=UIAlertViewStylePlainTextInput;
+    [scalarQuestion textFieldAtIndex:0].keyboardType=UIKeyboardTypeNumbersAndPunctuation;
     [scalarQuestion show];
 }
 

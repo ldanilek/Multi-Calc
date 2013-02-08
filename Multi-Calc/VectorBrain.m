@@ -41,6 +41,9 @@
     
     NumberVector *vector = [self vector:vectorIndex];
     [vectors removeObjectAtIndex:vectorIndex];
+    if (newPlace>vectors.count) {
+        newPlace=vectors.count;
+    }
     [vectors insertObject:vector atIndex:newPlace];
     
     self.vectors=[vectors copy];

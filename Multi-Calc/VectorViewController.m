@@ -10,6 +10,7 @@
 #import "VectorBrain.h"
 #import "VectorTableViewController.h"
 
+#import "UIView+Drawing.h"
 
 @interface VectorViewController () <UITextFieldDelegate, VectorPickerDelegate>
 
@@ -58,7 +59,7 @@
     else if (textField==self.fieldMagnitude) type=VectorTypeMagnitude;
     else if (textField==self.fieldX) type=VectorTypeX;
     else if (textField==self.fieldY) type=VectorTypeY;
-    else if (textField==self.fieldZ) type=VectorTypeZ;
+    else type=VectorTypeZ; //only z is left
     
     [[NSNotificationCenter defaultCenter] addObserverForName:UITextFieldTextDidChangeNotification object:textField queue:[NSOperationQueue mainQueue] usingBlock:^(NSNotification *note) {
         [self.brain input:[note.object text] type:type forVector:self.vectorIndex];
@@ -84,6 +85,24 @@
     return self;
 }
 
+#define PORTRAIT_HEIGHT 160
+#define LANDSCAPE_HEIGHT 120
+
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    if (UIUserInterfaceIdiomPhone==UI_USER_INTERFACE_IDIOM()) {
+        if (UIInterfaceOrientationIsLandscape(self.interfaceOrientation)) {
+            if (self.scrollView.frame.size.height==PORTRAIT_HEIGHT) {
+                [self.scrollView setSize:CGSizeMake(self.scrollView.frame.size.width, LANDSCAPE_HEIGHT)];
+            }
+        } else {
+            if (self.scrollView.frame.size.height==LANDSCAPE_HEIGHT) {
+                [self.scrollView setSize:CGSizeMake(self.scrollView.frame.size.width, PORTRAIT_HEIGHT)];
+            }
+        }
+    }
+}
+
 - (void)viewWillAppear:(BOOL)animated {
     self.title=[self.brain nameOfVector:self.vectorIndex];
     [self updatePrimaryOutputs];
@@ -92,6 +111,7 @@
 
 - (void)viewDidLoad
 {
+    self.scrollView.contentSize = [self.fieldElevation bottomRight];
     [super viewDidLoad];
     
 	// Do any additional setup after loading the view.

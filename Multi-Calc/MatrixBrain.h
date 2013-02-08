@@ -32,4 +32,16 @@
 - (void)removeMatrix:(unsigned int)matrixIndex row:(unsigned int)rowIndex;
 - (void)removeMatrix:(unsigned int)matrixIndex column:(unsigned int)columnIndex;
 
+//more options
+- (BOOL)canCofactorMatrix:(unsigned int)matrixIndex;
+- (BOOL)canInvertMatrix:(unsigned int)matrixIndex;
+- (BOOL)canSolveAugmentedMatrix:(unsigned int)matrixIndex;
+- (BOOL)canAdjointMatrix:(unsigned int)matrixIndex;
+
+- (void)transposeMatrix:(unsigned int)matrixIndex;
+- (void)cofactorMatrix:(unsigned int)matrixIndex;
+- (void)invertMatrix:(unsigned int)matrixIndex;
+- (void)solveAugmentedMatrix:(unsigned int)matrixIndex;
+- (void)adjointMatrix:(unsigned int)matrixIndex;
+
 @end

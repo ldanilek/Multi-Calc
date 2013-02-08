@@ -19,12 +19,18 @@
 
 + (NSString *)stringFromDecimal:(DecimalNumber *)number withSigFigs:(BOOL)sigFigs {
     if ([number numericallyEqualTo:[DecimalNumber e]]) {
+        if (number.imaginary) {
+            return @"ei";
+        }
         return @"e";
     }
     if ([number numericallyEqualTo:[DecimalNumber pi]]) {
+        if (number.imaginary) {
+            return @"πi";
+        }
         return @"π";
     }
-    NSString *descriptionUnrounded = [number stringValue];
+    NSString *descriptionUnrounded = [number stringValue]; //already has negative and imaginary included
     
     NSString *descriptionSigFigged = descriptionUnrounded;
     if (sigFigs) {
@@ -32,10 +38,6 @@
     }
     
     NSString *descriptionRounded = [descriptionSigFigged roundDecimalPlaces:(int)[self decimalNumberFormatter].maximumFractionDigits];
-    
-    if (number.imaginary) {
-        descriptionRounded = [descriptionRounded stringByAppendingString:@"i"];
-    }
     
     return descriptionRounded;
 }
@@ -53,9 +55,12 @@
 }
 
 + (NSNumberFormatter *)decimalNumberFormatter {
-    NSNumberFormatter *formatter = [[NSNumberFormatter alloc] init];
-    formatter.maximumFractionDigits=[Setting valueForSettingTitle:@"Decimal Place Value"];
-    formatter.generatesDecimalNumbers=YES;
+    static NSNumberFormatter *formatter;
+    if (!formatter) {
+        formatter = [[NSNumberFormatter alloc] init];
+        formatter.maximumFractionDigits=[Setting valueForSettingTitle:@"Decimal Place Value"];
+        formatter.generatesDecimalNumbers=YES;
+    }
     return formatter;
 }
 

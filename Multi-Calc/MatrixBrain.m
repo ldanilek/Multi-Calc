@@ -40,6 +40,63 @@
     return (BOOL)valueDouble;
 }
 
+- (BOOL)canSolveAugmentedMatrix:(unsigned int)matrixIndex {
+    NumberMatrix *matrix = [self.matrices objectAtIndex:matrixIndex];
+    NumberMatrix *solved = [matrix solvedAugmentedMatrix];
+    return solved!=nil;
+}
+
+- (BOOL)canAdjointMatrix:(unsigned int)matrixIndex {
+    NumberMatrix *matrix = [self.matrices objectAtIndex:matrixIndex];
+    NumberMatrix *adjoint = [matrix adjoint];
+    return adjoint!=nil;
+}
+
+- (BOOL)canInvertMatrix:(unsigned int)matrixIndex {
+    NumberMatrix *matrix = [self.matrices objectAtIndex:matrixIndex];
+    NumberMatrix *inverse = [matrix inverse];
+    return inverse!=nil;
+}
+
+- (BOOL)canCofactorMatrix:(unsigned int)matrixIndex {
+    NumberMatrix *matrix = [self.matrices objectAtIndex:matrixIndex];
+    NumberMatrix *cofactor = [matrix cofactorMatrix];
+    return cofactor!=nil;
+}
+
+- (void)transposeMatrix:(unsigned int)matrixIndex {
+    NumberMatrix *matrix = [self.matrices objectAtIndex:matrixIndex];
+    NumberMatrix *transpose = [matrix transpose];
+    self.matrices = [self.matrices arrayByAddingObject:transpose];
+}
+
+- (void)solveAugmentedMatrix:(unsigned int)matrixIndex {
+    NumberMatrix *matrix = [self.matrices objectAtIndex:matrixIndex];
+    NumberMatrix *solved = [matrix solvedAugmentedMatrix];
+    self.matrices=[self.matrices arrayByAddingObject:solved];
+}
+
+- (void)adjointMatrix:(unsigned int)matrixIndex {
+    NumberMatrix *matrix = [self.matrices objectAtIndex:matrixIndex];
+    NumberMatrix *adjoint = [matrix adjoint];
+    self.matrices=[self.matrices arrayByAddingObject:adjoint];
+}
+
+- (void)invertMatrix:(unsigned int)matrixIndex {
+    NumberMatrix *matrix = [self.matrices objectAtIndex:matrixIndex];
+    NumberMatrix *inverse = [matrix inverse];
+    self.matrices=[self.matrices arrayByAddingObject:inverse];
+}
+
+- (void)cofactorMatrix:(unsigned int)matrixIndex {
+    NumberMatrix *matrix = [self.matrices objectAtIndex:matrixIndex];
+    NumberMatrix *cofactor = [matrix cofactorMatrix];
+    self.matrices=[self.matrices arrayByAddingObject:cofactor];
+}
+
+
+
+
 - (void)multiplyMatrix:(unsigned int)matrixIndex byScalarInput:(NSString *)scalarInput {
     NumberMatrix *matrix = [self.matrices objectAtIndex:matrixIndex];
     NumberValue *scalar = [scalarInput analyzeExpression];
@@ -129,6 +186,10 @@
     NSMutableArray *mutableMatrices = [self.matrices mutableCopy];
     id matrix = [mutableMatrices objectAtIndex:fromIndex];
     [mutableMatrices removeObjectAtIndex:fromIndex];
+    //toIndex might be past the range of the matrix array, if a matrix has been dragged below "New Matrix" cell.
+    if (toIndex>mutableMatrices.count) {
+        toIndex=mutableMatrices.count;
+    }
     [mutableMatrices insertObject:matrix atIndex:toIndex];
     self.matrices=[mutableMatrices copy];
 }

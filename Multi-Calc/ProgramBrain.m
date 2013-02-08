@@ -64,8 +64,8 @@
 #define IPHONE_PORTRAIT_OUTPUT_WIDTH 200
 #define IPHONE_LANDSCAPE_OUTPUT_WIDTH 250
 
-#define IPAD_PORTRAIT_OUTPUT_WIDTH 250
-#define IPAD_LANDSCAPE_OUTPUT_WIDTH 300
+#define IPAD_PORTRAIT_OUTPUT_WIDTH 500
+#define IPAD_LANDSCAPE_OUTPUT_WIDTH 600
 
 #define CONVERT_TITLE_OFFSET 10
 #define CONVERT_TITLE_FROM_SIDE 10
@@ -155,7 +155,7 @@
                     }
                 }
                 final.size.width=screenWidth-final.origin.x;
-            } else {
+            } else { //not convert
                 if (iPad) {
                     final.origin.x=0;
                     if (portrait) {
@@ -257,7 +257,8 @@
         NSArray *storedInputs = [[NSUserDefaults standardUserDefaults] objectForKey:self.name];
         if (storedInputs) {
             _inputs = storedInputs;
-            [self compute];
+            //don't compute, because might crash, and will certainly hold up thread
+            //[self compute];
         } else {
             NSMutableArray *inputsMutable = [[NSMutableArray alloc] initWithCapacity:self.inputTitles.count];
             for (int n=0; n<self.inputTitles.count; n++) {
@@ -353,6 +354,19 @@
         randomNumber = min;
     }
     return randomNumber;
+}
+
++ (NSArray *)randomlyOrderedNumbersBetweenMin:(int)min andMax:(int)max {
+    int range = max-min+1;
+    NSMutableArray *mutableNumbers = [NSMutableArray arrayWithCapacity:range];
+    while ([mutableNumbers count]<range) { //not full
+        int random = [self randomBetweenMin:min andMax:max];
+        NSNumber *randomNumber = [NSNumber numberWithInt:random];
+        if (![mutableNumbers containsObject:randomNumber]) {
+            [mutableNumbers addObject:randomNumber];
+        }
+    }
+    return [mutableNumbers copy];
 }
 
 - (NSArray *)equationsForGraphing {

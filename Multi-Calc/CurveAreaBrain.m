@@ -90,7 +90,7 @@
 }
 
 - (BOOL)autoCalculate {
-    return YES;
+    return NO; //don't autocalculate! antiderivatives might be slow or impossible
 }
 
 - (NSString *)variable {

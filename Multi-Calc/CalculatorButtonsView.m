@@ -45,7 +45,7 @@
 @synthesize calculatorViewController=_calculatorViewController;
 
 + (NSArray *)operationsWithParenthesisValue {
-    return [NSArray arrayWithObjects:@"sqrt", @"log", @"ln", @"cos", @"acos", @"tan", @"atan", @"sin", @"asin", @"abs", @"int", @"√", @"csc", @"acsc", @"cot", @"acot", @"sec", @"asec", @"cis", nil];
+    return [NSArray arrayWithObjects:@"sqrt", @"log", @"ln", @"cos", @"acos", @"tan", @"atan", @"sin", @"asin", @"abs", @"int", @"√", @"csc", @"acsc", @"cot", @"acot", @"sec", @"asec", @"cis", @"cosh", @"acosh", @"sech", @"asech", @"tanh", @"atanh", @"coth", @"acoth", @"sinh", @"asinh", @"csch", @"acsch", nil];
 }
 
 - (CGFloat)randFraction {
@@ -82,7 +82,7 @@
 }
 
 - (NSDictionary *)inputsForTrigButtons {
-    return @{@"tangent" : @"tan", @"inverse tangent" : @"atan", @"cotangent" : @"cot", @"inverse cotangent" : @"acot", @"cosine" : @"cos", @"inverse cosine" : @"acos", @"secant" : @"sec", @"inverse secant" : @"asec", @"sine" : @"sin", @"inverse sine" : @"asin", @"cosecant" : @"csc", @"inverse cosecant" : @"acsc"};
+    return @{@"tangent" : @"tan", @"inverse tangent" : @"atan", @"cotangent" : @"cot", @"inverse cotangent" : @"acot", @"cosine" : @"cos", @"inverse cosine" : @"acos", @"secant" : @"sec", @"inverse secant" : @"asec", @"sine" : @"sin", @"inverse sine" : @"asin", @"cosecant" : @"csc", @"inverse cosecant" : @"acsc", @"hyperbolic sine" : @"sinh", @"hyperbolic cosecant":@"csch", @"inverse hyperbolic sine":@"asinh", @"inverse hyperbolic cosecant":@"acsch", @"hyperbolic cosine":@"cosh", @"inverse hyperbolic cosine":@"acosh", @"hyperbolic secant":@"sech", @"inverse hyperbolic secant":@"asech", @"hyperbolic tangent":@"tanh", @"inverse hyperbolic tangent":@"atanh", @"hyperbolic cotangent":@"coth", @"inverse hyperbolic cotangent":@"acoth"};
 }
 
 - (NSString *)inputForTrigButtonTitle:(NSString *)buttonTitle {
@@ -108,9 +108,12 @@
     NSString *(^button)(NSString *) = ^(NSString *function) {
         return [self trigButtonForFunction:function];
     };
-    //add tanh when I figure out what it means
+    NSString *hyperbolicFunction = [function stringByAppendingString:@"h"];
+    NSString *inverseHyperbolicFunction = [@"a" stringByAppendingString:hyperbolicFunction];
+    NSString *hyperbolicReciprocal = [recipocal stringByAppendingString:@"h"];
+    NSString *inverseHyperbolicReciprocal = [@"a" stringByAppendingString:hyperbolicReciprocal];
     NSString *reciprocalInverse = [@"a" stringByAppendingString:recipocal];
-    UIActionSheet *choices = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:button(function) otherButtonTitles:button(inverseFunction), button(recipocal), button(reciprocalInverse), nil];
+    UIActionSheet *choices = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:button(function) otherButtonTitles:button(inverseFunction), button(recipocal), button(reciprocalInverse), button(hyperbolicFunction), button(inverseHyperbolicFunction), button(hyperbolicReciprocal), button(inverseHyperbolicReciprocal), nil];
     if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
         [choices showFromRect:sender.frame inView:self animated:YES];
     } else {

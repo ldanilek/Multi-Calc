@@ -31,7 +31,7 @@
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Table Minimum", @"Table Maximum", @"Table Increment", nil], @"Display", [NSArray arrayWithObjects:@"Round Decimal Place", nil], @"Values", nil];
         
     } else if ([group isEqualToString:@"Life"]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:@[LIFEBACKGROUNDACTIVATED], @"General", @[CONWAYWRAPS], @"Dimensions", nil];
+        return [NSDictionary dictionaryWithObjectsAndKeys:@[LIFEBACKGROUNDACTIVATED], @"General", nil];
     } else if ([group equals:@"Calculator"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Reverse Polish Notation", nil], @"Type", nil];
     } else {
@@ -150,7 +150,7 @@
     self.transitioning=YES;
     [self presentViewController:uselessViewController animated:NO completion:^{
         [self dismissViewControllerAnimated:NO completion:^{
-            UIPageViewController *pager = [[UIPageViewController alloc] initWithTransitionStyle:UIPageViewControllerTransitionStylePageCurl navigationOrientation:UIPageViewControllerNavigationDirectionForward options:nil];
+            UIPageViewController *pager = [[UIPageViewController alloc] initWithTransitionStyle:UIPageViewControllerTransitionStylePageCurl navigationOrientation:UIPageViewControllerNavigationOrientationVertical options:nil];
             pager.delegate=self;
             pager.dataSource=self;
             AppHelpViewController *firstHelpViewController = [self.class viewControllerForHelpPage:0];

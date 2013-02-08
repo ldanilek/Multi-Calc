@@ -84,6 +84,7 @@ static double absolute(double value) {
 - (DecimalNumber *)decimalNumberByDividingBy:(DecimalNumber *)decimalNumber;
 
 + (DecimalNumber *)number:(double)value;
++ (DecimalNumber *)integer:(long long)value;
 - (BOOL)isNotANumber;
 @property (nonatomic) BOOL negative;
 @property (nonatomic, getter = isInfinite) BOOL infinite;

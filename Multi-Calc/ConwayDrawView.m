@@ -31,14 +31,11 @@
 
 @synthesize lifeTimer=_lifeTimer;
 
-@synthesize wraps=_wraps;
-
 @synthesize brain=_brain;
 
 - (ConwayBrain *)brain {
     if (!_brain) {
         _brain=[[ConwayBrain alloc] initWithWidth:self.width height:self.height];
-        _brain.wrap=self.wraps;
     }
     return _brain;
 }
@@ -57,11 +54,6 @@
     return self;
 }
 
-- (void)setWraps:(BOOL)wraps {
-    self.brain.wrap=wraps;
-    _wraps=wraps;
-}
-
 @synthesize unitWidth=_unitWidth;
 @synthesize unitHeight=_unitHeight;
 
@@ -74,6 +66,7 @@
 
 - (void)stop {
     [self.lifeTimer invalidate];
+    self.lifeTimer=nil;
 }
 
 - (void)life:(NSTimer *)timer {
@@ -81,7 +74,25 @@
 }
 
 - (void)go {
-    self.lifeTimer = [NSTimer scheduledTimerWithTimeInterval:1/self.framesPerSecond target:self selector:@selector(life:) userInfo:nil repeats:YES];
+    [self stop];
+    double pause = 1.0/self.framesPerSecond;
+    NSLog(@"Pause: %g", pause);
+    self.lifeTimer = [NSTimer scheduledTimerWithTimeInterval:pause target:self selector:@selector(life:) userInfo:nil repeats:YES];
+}
+
+- (void)setFramesPerSecond:(double)framesPerSecond {
+    if (framesPerSecond!=_framesPerSecond) {
+        if (framesPerSecond>100) {
+            framesPerSecond=100;
+        }
+        if (framesPerSecond<.25) {
+            framesPerSecond=.25;
+        }
+        _framesPerSecond=framesPerSecond;
+        if (self.lifeTimer) {
+            [self go];//go at a different speed
+        }
+    }
 }
 
 - (UIBezierPath *)path {

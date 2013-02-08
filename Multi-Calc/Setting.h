@@ -12,7 +12,6 @@
 #define LIFEBACKGROUNDACTIVATED @"Background Present"
 #define LIFEWIDTH 60
 #define LIFEHEIGHT 80
-#define CONWAYWRAPS @"Wraps Over Edges"
 #define GO_TO_POPULAR_OPTION @"Load Most-Used Calc"
 #define DISABLE_AUTO_SLEEP @"Disable Auto-Sleep"
 #define GRAPHING3D @"3D Graph"

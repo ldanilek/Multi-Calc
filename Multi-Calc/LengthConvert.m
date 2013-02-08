@@ -70,6 +70,9 @@
     double inchesInTermsOfFeet = feetAndInches-feet;//in feet
     double inches = ( inchesInTermsOfFeet * 12 );
     NSString *inchesDisplay = [[NSString stringForDouble:inches] roundDecimalPlaces:2];
+    if ([inchesDisplay isEqualToString:@"0"]) {//no inches
+        return [NSString stringWithFormat:@"%d", feet];
+    }
     NSString *display = [NSString stringWithFormat:@"%d' %@\"", feet, inchesDisplay];
     return display;
 }

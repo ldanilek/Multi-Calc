@@ -746,11 +746,32 @@ static ExpressionType expressionNegative(ExpressionType operand) {
     }
 }
 
++ (ExpressionType)multipliedOperands:(NSArray *)operands {
+    if (operands.count==1) {
+        return [operands lastObject];
+    }
+    return [self expressionType:OperationMultiply allOperands:operands];
+}
+
+- (ExpressionType)substituteSubexpression:(ExpressionType)expressionToSubstitute forSubexpression:(ExpressionType)expressionToReplace {
+    if ([self isEqualTo:expressionToReplace]) {
+        return [expressionToSubstitute copy];
+    }
+    if (self.operation==OperationVariable) {
+        return [self copy];
+    }
+    return [self replacedAllOperandsWith:^id(ExpressionType toReplace) {
+        ExpressionType substituted = [toReplace substituteSubexpression:expressionToSubstitute forSubexpression:expressionToReplace];
+        return substituted;
+    }];
+}
+
 - (ExpressionType)antiderivativeWithRespectTo:(NSString *)variable {
     ExpressionType antiderivative;
 #warning ANTIDIFFERENTIATE
+    Expression *variableExpression = [Expression variable:variable];//ok to use without copying, unless used twice
     if ([self isConstant]) {
-        antiderivative=[Expression expressionType:OperationMultiply operand:[self copy] additionalOperands:@[[Expression variable:variable]]];
+        antiderivative=[Expression expressionType:OperationMultiply operand:[self copy] additionalOperands:@[variableExpression]];
     } else if (self.operation==OperationVariable) {
         if ([self.variable equals:variable]) {
             antiderivative=[Expression expressionType:OperationMultiply operand:[DecimalNumber oneHalf] additionalOperands:@[[self square]]];//f'(x^2/2)=x; ∫(x)dx = x^2/2
@@ -761,18 +782,69 @@ static ExpressionType expressionNegative(ExpressionType operand) {
             return replaced;
         }];
     } else if (self.operation==OperationPower) {
-        if ([self.operand isKindOfClass:[Expression class]]&&([(Expression *)self.operand operation]==OperationVariable)) {//operand is variable
-            Expression *base = self.operand;
-            if (self.additionalOperands.count==1) {//only one exponent
-                ExpressionType exponent = [self.additionalOperands lastObject];
-                if ([exponent isConstant]) {//exponent is constant
-                    ExpressionType oneMoreThanExponent = [Expression expressionType:OperationAdd operand:exponent additionalOperands:@[[DecimalNumber one]]];
+        Expression *base = self.operand;
+        NSArray *exponents = self.additionalOperands;
+        
+        while ([base respondsToSelector:@selector(operation)]&&[base operation]==OperationPower) {//operand is power like (x^2)^-1
+            exponents = [exponents arrayByAddingObjectsFromArray:base.additionalOperands];//append to exponents
+            base = [base operand];//like x
+        }
+        ExpressionType exponent = [Expression multipliedOperands:exponents];
+        
+        if ([base isEqualTo:variableExpression]) {//operand is the variable x^u
+            if ([exponent isConstant]) {//exponent is constant, x^n
+                if ([exponent isEqualTo:[DecimalNumber negativeOne]]) {
+                    antiderivative = [Expression expressionType:OperationLn singleOperand:[Expression expressionType:OperationAbs singleOperand:base]];
+                } else { // not direct reciprocal, x^n
+                    ExpressionType oneMoreThanExponent = [Expression expressionType:OperationAdd operand:exponent additionalOperands:@[[DecimalNumber one]]];//n+1
                     if ([exponent respondsToSelector:@selector(decimalNumberByAdding:)]) {
                         oneMoreThanExponent = [(DecimalNumber *)exponent decimalNumberByAdding:[DecimalNumber one]];
                     }
                     antiderivative = [Expression expressionType:OperationMultiply operand:[Expression expressionType:OperationPower operand:base additionalOperands:@[oneMoreThanExponent]] additionalOperands:@[[oneMoreThanExponent reciprocal]]];
                 }
+                
             }
+        } else if ([self.operand isEqualTo:[DecimalNumber e]]) {//e^f(x)
+            ExpressionType u = [Expression multipliedOperands:self.additionalOperands];
+            
+            if ([u isEqualTo:variableExpression]) {
+                return [self copy];
+            }
+            //exponent is not constant
+            //∫e^f(x)dx
+            //like ∫e^(sqrt(x))dx
+            //u=f(x)
+            //like u=sqrt(x)
+            //like x=u^2
+            
+            //du/dx=f'(x)
+            //dx/du
+            //like du/dx=1/(2sqrt(x))
+            //like du/dx = 1/(2u)
+            //like dx/du=2u
+            //dx = du/f'(x)
+            //like dx=du*(2u)
+            //∫e^u*dx/du*du
+            //like ∫e^u*2u*du
+            //e^u*dx/du - ∫e^u*d/du(dx/du)*du ?
+            //like e^u*2u - ∫e^u*2 du
+            ExpressionType duOverDx = [u derivativeWithRespectTo:variable];
+            NSString *substitutedVariable = @"u";
+            if ([substitutedVariable isEqualToString:variable]) {
+                substitutedVariable=@"v";
+            }
+            ExpressionType duOverDxInTermsOfU = [duOverDx substituteSubexpression:[Expression variable:substitutedVariable] forSubexpression:u];
+            ExpressionType eToTheU = [Expression expressionType:OperationPower operand:[DecimalNumber e] additionalOperands:@[[Expression variable:substitutedVariable]]];
+            ExpressionType dxOverDu = [duOverDxInTermsOfU reciprocal];
+            ExpressionType dOverDuOfDxOverDu = [dxOverDu derivativeWithRespectTo:substitutedVariable];
+            ExpressionType insideIntegral = [Expression expressionType:OperationMultiply operand:[eToTheU copy] additionalOperands:@[dOverDuOfDxOverDu]];
+            ExpressionType integral = [insideIntegral antiderivativeWithRespectTo:substitutedVariable];
+            ExpressionType firstPart = [Expression expressionType:OperationMultiply operand:[eToTheU copy] additionalOperands:@[dxOverDu]];
+            ExpressionType negativeIntegral = [Expression expressionType:OperationNegative singleOperand:integral];
+            ExpressionType added = [Expression expressionType:OperationAdd allOperands:@[firstPart, negativeIntegral]];
+            ExpressionType substituteBack = [added substituteSubexpression:u forSubexpression:[Expression variable:substitutedVariable]];
+            antiderivative=substituteBack;
+            NSLog(@"Substitute");
         }
     } else if (self.operation==OperationMultiply) {
         NSArray *constants = [self filterOperands:^(ExpressionType object){
@@ -784,7 +856,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         if ([constants count]) {
             if (notConstants.count>1) {//more than one not constant (uh oh)
                 ExpressionType notConstantDerivative = [[Expression expressionType:OperationMultiply allOperands:notConstants] antiderivativeWithRespectTo:variable];
-                antiderivative = [Expression expressionType:OperationMultiply allOperands:[constants  arrayByAddingObject:notConstantDerivative]];
+                antiderivative = [Expression expressionType:OperationMultiply allOperands:[constants arrayByAddingObject:notConstantDerivative]];
             } else {//good, simple, just factor out constants
                 ExpressionType notConstantIntegral = [[notConstants lastObject] antiderivativeWithRespectTo:variable];
                 if (notConstantIntegral) {
@@ -808,7 +880,8 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                 ExpressionType fPrime = [f derivativeWithRespectTo:variable];
                 
                 ExpressionType product = [Expression expressionType:OperationMultiply operand:f additionalOperands:@[g]];
-                ExpressionType integral = [[Expression expressionType:OperationMultiply operand:fPrime additionalOperands:@[g]] antiderivativeWithRespectTo:variable];
+                ExpressionType inIntegral = [Expression expressionType:OperationMultiply operand:fPrime additionalOperands:@[g]];
+                ExpressionType integral = [inIntegral antiderivativeWithRespectTo:variable];
                 
                 antiderivative = [Expression expressionType:OperationAdd operand:product additionalOperands:@[[integral makeNegative]]];
             }
@@ -818,9 +891,79 @@ static ExpressionType expressionNegative(ExpressionType operand) {
     } else if (self.operation==OperationReciprocal) {
         Expression *toPower = [Expression expressionType:OperationPower operand:[self.operand copy] additionalOperands:@[[DecimalNumber negativeOne]]];
         antiderivative = [toPower antiderivativeWithRespectTo:variable];
+    } else {//unary operation
+        if (self.additionalOperands.count) {
+            NSLog(@"Should be unary");
+            abort();
+        }
+        
+        if ([self.operand isEqualTo:variableExpression]) {//f(x)
+            ExpressionType operand = self.operand;
+            
+            switch (self.operation) {
+                case OperationCosine:
+                    antiderivative = [Expression expressionType:OperationSine singleOperand:operand];
+                    break;
+                    
+                case OperationSine:
+                    antiderivative = [Expression expressionType:OperationNegative singleOperand:[Expression expressionType:OperationCosine singleOperand:operand]];
+                    break;
+                    /*
+                case <#constant#>:
+                    <#statements#>
+                    break;
+                    
+                case <#constant#>:
+                    <#statements#>
+                    break;
+                    
+                case <#constant#>:
+                    <#statements#>
+                    break;
+                    */
+                default:
+                    NSLog(@"Unidentified operation: %d", self.operation);
+                    return nil;
+            }
+        } else {
+            
+            //f(u)
+            
+            NSString *substitutedVariable = @"u";
+            if ([substitutedVariable isEqualToString:variable]) {
+                substitutedVariable=@"v";
+            }
+            
+            ExpressionType u = self.operand;
+            ExpressionType fOfU = [self substituteSubexpression:[Expression variable:substitutedVariable] forSubexpression:u];;
+            
+            //substitute u(x)
+            //∫f(u)dx
+            //find dx/du (in terms of u)
+            ExpressionType duDx = [u derivativeWithRespectTo:variable];
+            ExpressionType duDxInTermsOfU = [duDx substituteSubexpression:[Expression variable:substitutedVariable] forSubexpression:u];
+            ExpressionType dxDu = [duDxInTermsOfU reciprocal];
+            ExpressionType inIntegral = [Expression expressionType:OperationMultiply operand:dxDu additionalOperands:@[fOfU]];
+            
+            //∫f(u) dx/du du
+            
+            
+            ExpressionType evaluatedIntegral = [inIntegral antiderivativeWithRespectTo:substitutedVariable];
+            
+            ExpressionType substituteBack = [evaluatedIntegral substituteSubexpression:u forSubexpression:[Expression variable:substitutedVariable]];
+            
+            antiderivative = substituteBack;
+        }
     }
+    
+    if (!antiderivative) {
+        antiderivative=[Expression expressionType:OperationIntegral singleOperand:[self copy]];
+        [(Expression *)antiderivative setVariable:variable];
+    }
+    
     ExpressionType simplified = [antiderivative simplified];
     NSLog(@"Antiderivative for %@ is %@", self, simplified);
+    
     return simplified;
 }
 
@@ -900,16 +1043,20 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         double reallyLow = -1*reallyBig;
         double reallySmall = 1/reallyBig;
         double reallySmallNegative = -1*reallySmall;
-        BOOL(^tooBigOrTooSmall)(double value) = ^(double value) {
-            BOOL toReturn = NO;
+        BOOL(^tooBig)(double value) = ^(double value) {
+            BOOL toReturn=NO;
             if (value>reallyBig) {
-                toReturn=YES;
-            } else if ((value<reallySmall)&&(value>reallySmallNegative)) {
                 toReturn=YES;
             } else if (value<reallyLow) {
                 toReturn=YES;
             }
             return toReturn;
+        };
+        BOOL(^tooSmall)(double) = ^(double value) {
+            return (BOOL)((value<reallySmall)&&(value>reallySmallNegative));
+        };
+        BOOL(^tooBigOrTooSmall)(double value) = ^(double value) {
+            return (BOOL)(tooBig(value)||tooSmall(value));
         };
         reallySmall= pow(10, -1.5);
         reallySmallNegative= -1*reallySmall;
@@ -930,15 +1077,16 @@ static ExpressionType expressionNegative(ExpressionType operand) {
             for (int n=0; n<precision; n++) {
                 double slope = mySlope(guess, x);
                 double function = myFunction(guess, x);
-                if (tooBigOrTooSmall(slope)) {
-                    if (!(slope||function)) {//if slope and function are zero, root at inflectionpoint
-                        break;
+                if (tooBigOrTooSmall(slope)) {//slope is too big or too small
+                    BOOL rootAtInflectionPoint = tooSmall(function); //there is a root at inflection point
+                    if (!rootAtInflectionPoint) {
+                        guess=NIL_VALUE;//don't do this if slope and function are zero, because then you are at a root
                     }
-                    if ((!tooBigOrTooSmall(function))||!slope) {
-                        guess=NIL_VALUE;
-                        break;
-                    }
+                    break;
+                } else if (tooBig(function)) {//function is too big, like inf or -inf
+                    break;//use previous guess, don't want to make guess nan
                 }
+                
                 guess= guess - function/slope;
             }
             //at this point domain restrictions (like in x-y^2=0) may mean that guess is not actually a root
@@ -976,7 +1124,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
 }
 
 - (BOOL)operandIsAngle {
-    return self.operation==OperationSine||self.operation==OperationCosine||self.operation==OperationTangent||self.operation==OperationCosecant||self.operation==OperationSecant||self.operation==OperationCotangent||self.operation==OperationCis;
+    return self.operation==OperationSine||self.operation==OperationCosine||self.operation==OperationTangent||self.operation==OperationCosecant||self.operation==OperationSecant||self.operation==OperationCotangent||self.operation==OperationHyperbolicSine||self.operation==OperationHyperbolicCosine||self.operation==OperationHyperbolicTangent||self.operation==OperationHyperbolicCosecant||self.operation==OperationHyperbolicSecant||self.operation==OperationHyperbolicCotangent||self.operation==OperationCis;
 }
 
 - (ExpressionType)multiplyBy:(ExpressionType)other {
@@ -1034,7 +1182,10 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         }
         if (self.operation==OperationSquareRoot) {
             numberValue=[numberValue squareRoot];
-        } else if (self.operation==OperationSine) {
+        }
+        
+        
+        else if (self.operation==OperationSine) {
             numberValue=[(NumberAngle *)numberValue sine];
         } else if (self.operation==OperationCosine) {
             numberValue=[(NumberAngle *)numberValue cosine];
@@ -1058,7 +1209,36 @@ static ExpressionType expressionNegative(ExpressionType operand) {
             numberValue=(NumberValue *)[numberValue arcsecant];
         } else if (self.operation==OperationArcCotangent) {
             numberValue=(NumberValue *)[numberValue arccotangent];
-        } else if (self.operation==OperationCis) {
+        }
+        
+        else if (self.operation==OperationHyperbolicSine) {
+            numberValue=[(NumberAngle *)numberValue hyperbolicSine];
+        } else if (self.operation==OperationHyperbolicCosine) {
+            numberValue=[(NumberAngle *)numberValue hyperbolicCosine];
+        } else if (self.operation==OperationHyperbolicTangent) {
+            numberValue=[(NumberAngle *)numberValue hyperbolicTangent];
+        } else if (self.operation==OperationHyperbolicCosecant) {
+            numberValue=[(NumberAngle *)numberValue hyperbolicCosecant];
+        } else if (self.operation==OperationHyperbolicSecant) {
+            numberValue=[(NumberAngle *)numberValue hyperbolicSecant];
+        } else if (self.operation==OperationHyperbolicCotangent) {
+            numberValue=[(NumberAngle *)numberValue hyperbolicCotangent];
+        } else if (self.operation==OperationHyperbolicArcSine) {
+            numberValue=(NumberValue *)[numberValue hyperbolicArcsine];
+        } else if (self.operation==OperationHyperbolicArcCosine) {
+            numberValue=(NumberValue *)[numberValue hyperbolicArccosine];
+        } else if (self.operation==OperationHyperbolicArcTangent) {
+            numberValue=(NumberValue *)[numberValue hyperbolicArctangent];
+        } else if (self.operation==OperationHyperbolicArcCosecant) {
+            numberValue=(NumberValue *)[numberValue hyperbolicArccosecant];
+        } else if (self.operation==OperationHyperbolicArcSecant) {
+            numberValue=(NumberValue *)[numberValue hyperbolicArcsecant];
+        } else if (self.operation==OperationHyperbolicArcCotangent) {
+            numberValue=(NumberValue *)[numberValue hyperbolicArccotangent];
+        }
+        
+        
+        else if (self.operation==OperationCis) {
             numberValue=[(NumberAngle *)numberValue cis];
         } else if (self.operation==OperationLog) {
             numberValue=[numberValue logBase10];
@@ -1299,7 +1479,10 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         if (![simplified isMemberOfClass:self.class]) {
             return simplified;
         }
-        simplified=[simplified flattenMultiplicationAndAddition];
+        
+        if (simplified.operation==OperationAdd||simplified.operation==OperationMultiply) {
+            simplified=[simplified flattenMultiplicationAndAddition];
+        }
         
         simplified = [simplified combineOperands];
         
@@ -1319,10 +1502,13 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         
         //find factors which cancel and remove them
         if (simplified.operation==OperationMultiply) {//factors multiply to 1
-#warning NOTE_NOTHING_CAN_CANCEL_ITSELF
             NSSet *factors = [simplified.factors copy];//find factors which cancel
             for (ExpressionType factor in factors) {
                 for (ExpressionType checkFactor in factors) {
+                    if (factor==checkFactor) {
+                        //same exact variable
+                        break;//breaks out of loop, goes to next checkFactor
+                    }
                     if (![factor isEqualTo:[DecimalNumber one]]&&![factor isEqualTo:[DecimalNumber negativeOne]]) {
                         NumberValue *multiplied = [[factor multiplyBy:checkFactor] numberValue];
                         if (multiplied.value==1&&multiplied.imaginaryPart==0) {
@@ -1331,6 +1517,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                                 ExpressionType simplifiedWithOneFactored = [simplified factorOut:factor];
                                 if ([simplifiedWithOneFactored.factors containsExpression:checkFactor]) {
                                     simplified=[simplifiedWithOneFactored factorOut:checkFactor];
+                                    simplified = [simplified simplifyOperands];//if some factor cancels to 1*x, now cancel the 1
                                 }
                                 NSLog(@"Into %@", simplified);
                                 if (![simplified isKindOfClass:[self class]]) {
@@ -1344,9 +1531,12 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                     }
                 }
             }
+            BOOL(^isOne)(ExpressionType) = ^BOOL(ExpressionType expression) {
+                return [expression isEqualTo:[DecimalNumber one]]||[[expression display] isEqualToString:@"1"];//rounds something like .9999999999999
+            };
             for (int index=0; index<simplified.additionalOperands.count; index++) {
                 ExpressionType additionalOperandMayBe1 = [simplified.additionalOperands objectAtIndex:index];
-                if ([additionalOperandMayBe1 isEqualTo:[DecimalNumber one]]) {
+                if (isOne(additionalOperandMayBe1)) {
                     NSMutableArray *mutating = [NSMutableArray arrayWithArray:simplified.additionalOperands];
                     [mutating removeObject:additionalOperandMayBe1];
                     simplified.additionalOperands=[mutating copy];
@@ -1355,9 +1545,8 @@ static ExpressionType expressionNegative(ExpressionType operand) {
             if (!simplified.additionalOperands.count) {
                 return simplified.operand;
             }
-            if ([simplified.operand isEqualTo:[DecimalNumber one]]) {
-                simplified.operand=[simplified.additionalOperands objectAtIndex:0];
-                simplified.additionalOperands=[simplified.additionalOperands subarrayWithRange:NSMakeRange(1, simplified.additionalOperands.count-1)];
+            if (isOne(simplified.operand)) {
+                simplified=[Expression expressionType:simplified.operation allOperands:simplified.additionalOperands];
             }
             if (!simplified.additionalOperands.count) {
                 return simplified.operand;
@@ -1368,7 +1557,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
             for (ExpressionType operandFactor in operand.factors) {
                 if ([operandFactor isKindOfClass:[DecimalNumber class]]) {
                     DecimalNumber *numberFactor = (DecimalNumber *)operandFactor;
-                    if ([numberFactor doubleValue]<0) {
+                    if ([numberFactor doubleValue]<0) { // sqrt(-a)
                         DecimalNumber *i = [DecimalNumber imaginaryNumber:1];
                         Expression *positiveSquareRoot = [Expression expressionType:OperationSquareRoot operand:[operand factorOut:[DecimalNumber decimalNumberWithString:@"-1"]] additionalOperands:nil];
                         simplified=[[Expression expressionType:OperationMultiply operand:positiveSquareRoot additionalOperands:@[i]] simplified];
@@ -1377,7 +1566,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                 
                 if ([operandFactor isSquare]) {
                     ExpressionType squareRoot = [operandFactor squareRoot];
-                    Expression *simplifiedSquareRoot = [simplified factorOut:squareRoot];
+                    Expression *simplifiedSquareRoot = [simplified factorOut:squareRoot];//√27 becomes √3
                     BOOL factorOutSucceeded = ![simplifiedSquareRoot isEqualTo:simplified];
                     if (factorOutSucceeded) {
                         ExpressionType factoredOutNumber = squareRoot;
@@ -1387,7 +1576,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                 }
             }
             if (takenOut.count) {
-                simplified=[[Expression expressionType:OperationMultiply operand:simplified additionalOperands:takenOut] simplified];
+                simplified=[[Expression expressionType:OperationMultiply allOperands:[takenOut arrayByAddingObject:simplified]] simplified];
             }
         } else if (simplified.operation==OperationLog) {
             ExpressionType operand = simplified.operand;
@@ -1517,6 +1706,17 @@ static ExpressionType expressionNegative(ExpressionType operand) {
     
     ExpressionType operand = self.operand;
     ExpressionType operandDerivative = [operand derivativeWithRespectTo:variable partial:partial];
+    
+    BOOL(^constant)(ExpressionType) = ^(ExpressionType expression) {
+        BOOL isConstant;
+        if (partial) {
+            isConstant = [expression isConstantWithRespectTo:variable, nil];
+        } else {
+            isConstant = [expression isConstant];
+        }
+        return isConstant;
+    };
+    
     if (self.operation==OperationVariable) {
         if ([self.variable equals:variable]) {
             return [DecimalNumber one];
@@ -1530,14 +1730,14 @@ static ExpressionType expressionNegative(ExpressionType operand) {
             return derivativePlaceholder;
         }
         
-    } else if ([self isConstant]||([self isConstantWithRespectTo:variable, nil]&&partial)) {//if partial, only independent variable matters. If not partial, every variable matters. d/dx (lny) is not 0
+    } else if (constant(self)) {//if partial, only independent variable matters. If not partial, every variable matters. d/dx (lny) is not 0
         derivative = [DecimalNumber zero];
     } else if (self.operation==OperationMultiply) {
         NSArray *constants = [self filterOperands:^(ExpressionType object){
-            return [object isConstantWithRespectTo:variable, nil];
+            return constant(object);
         }];
         NSArray *notConstants = [self filterOperands:^(ExpressionType object){
-            return (BOOL)![object isConstantWithRespectTo:variable, nil];
+            return (BOOL)!constant(object);
         }];
         if ([constants count]) {
             if (notConstants.count>1) {
@@ -1567,7 +1767,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
     } else if (self.operation==OperationPower) {
         if (self.additionalOperands.count>1) {
             derivative = [[self dividedIntoOperationsOfTwoOperands] derivativeWithRespectTo:variable partial:partial];//recurse
-        } else if ([[self.additionalOperands objectAtIndex:0] isConstant]) {//exponent constant
+        } else if (constant([self.additionalOperands objectAtIndex:0])) {//exponent constant
             NSObject  <MathExpressionProtocol> * base = self.operand;
             NumberValue *exponent = [[self.additionalOperands objectAtIndex:0] numberValue];
             ExpressionType powerDecreased = [Expression expressionForValue:[exponent subtract:[NumberValue number:[DecimalNumber one]]]];
@@ -1600,11 +1800,11 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         
         
         NSArray *constants = [self.additionalOperands filter:^(ExpressionType object){
-            return [object isConstantWithRespectTo:variable, nil];
+            return constant(object);
         }];
         if (NO/*[constants count]*/) {
             NSArray *notConstants = [self.additionalOperands filter:^(ExpressionType object){
-                return (BOOL)![object isConstantWithRespectTo:variable, nil];
+                return (BOOL)!constant(object);
             }];
             if (notConstants.count>1) {
                 ExpressionType notConstantDerivative = [[Expression expressionType:OperationDivide allOperands:notConstants] derivativeWithRespectTo:variable partial:partial];
@@ -1628,7 +1828,9 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         
         
     } else if (self.operation == OperationSquareRoot) {
-        derivative = [[Expression expressionType:OperationPower operand:self.operand additionalOperands:@[[DecimalNumber decimalNumberWithString:@".5"]]] derivativeWithRespectTo:variable partial:partial];
+        ExpressionType twoSqrtX = [Expression expressionType:OperationMultiply operand:[DecimalNumber two] additionalOperands:@[[self copy]]];
+        derivative = [Expression expressionType:OperationMultiply operand:[self.operand derivativeWithRespectTo:variable partial:partial] additionalOperands:@[[twoSqrtX reciprocal]]];
+        [[Expression expressionType:OperationPower operand:self.operand additionalOperands:@[[DecimalNumber decimalNumberWithString:@".5"]]] derivativeWithRespectTo:variable partial:partial];
     } else if (self.operation==OperationLog) {//log g -> g'/(ln10*g)
         DecimalNumber *naturalLogOfTen = [[DecimalNumber decimalNumberWithString:@"10"] naturalLog];
         Expression *denominator = [Expression expressionType:OperationMultiply operand:naturalLogOfTen additionalOperands:@[operand]];
@@ -1861,6 +2063,10 @@ static ExpressionType expressionNegative(ExpressionType operand) {
 }
 
 - (NSString *)unaryOperationDisplay:(NSString *)unary {
+    //uncomment this to make ln|x| look good, but ln|x| cannot be computed
+    //if ([self.operand respondsToSelector:@selector(operation)] && [(Expression *)self.operand operation]==OperationAbs) {
+    //    return [unary stringByAppendingString:self.operand.display];//%@|%@|, like ln|x|
+    //}
     return [NSString stringWithFormat:@"%@(%@)", unary, self.operand.display];
 }
 
@@ -1959,6 +2165,34 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         } else if (self.operation==OperationArcSecant) {
             display = [self unaryOperationDisplay:@"asec"];
         }
+        //now the hyperbolic trig
+        else if (self.operation==OperationHyperbolicCosine) {
+            display = [self unaryOperationDisplay:@"cosh"];
+        } else if (self.operation==OperationHyperbolicSine) {
+            display = [self unaryOperationDisplay:@"sinh"];
+        } else if (self.operation==OperationHyperbolicTangent) {
+            display = [self unaryOperationDisplay:@"tanh"];
+        } else if (self.operation==OperationHyperbolicCotangent) {
+            display = [self unaryOperationDisplay:@"coth"];
+        } else if (self.operation==OperationHyperbolicCosecant) {
+            display = [self unaryOperationDisplay:@"csch"];
+        } else if (self.operation==OperationHyperbolicSecant) {
+            display = [self unaryOperationDisplay:@"sech"];
+        }
+        //now the inverse hyperbolic trig
+        else if (self.operation==OperationHyperbolicArcCosine) {
+            display = [self unaryOperationDisplay:@"acosh"];
+        } else if (self.operation==OperationHyperbolicArcSine) {
+            display = [self unaryOperationDisplay:@"asinh"];
+        } else if (self.operation==OperationHyperbolicArcTangent) {
+            display = [self unaryOperationDisplay:@"atanh"];
+        } else if (self.operation==OperationHyperbolicArcCotangent) {
+            display = [self unaryOperationDisplay:@"acoth"];
+        } else if (self.operation==OperationHyperbolicArcCosecant) {
+            display = [self unaryOperationDisplay:@"acsch"];
+        } else if (self.operation==OperationHyperbolicArcSecant) {
+            display = [self unaryOperationDisplay:@"asech"];
+        }
         
         else if (self.operation==OperationCis) {
             display = [self unaryOperationDisplay:@"cis"];
@@ -2022,18 +2256,19 @@ static ExpressionType expressionNegative(ExpressionType operand) {
 }
 
 - (void)setAdditionalOperands:(NSArray *)additionalOperands {
-    if ([additionalOperands respondsToSelector:@selector(addObject:)]) {
-        NSLog(@"Mutable");
-    }
-    if ([additionalOperands allObjectsConformToProtocol:@protocol(MathExpressionProtocol)]) {
-        _additionalOperands=additionalOperands;
-    } else if (!additionalOperands) {
-        _additionalOperands=nil;
-    } else {
-        _additionalOperands=[additionalOperands filter:^(id object) {
+    
+    BOOL mutableAndEmpty = [additionalOperands respondsToSelector:@selector(addObject:)]&&(!additionalOperands.count);
+    BOOL shouldFilter = ![additionalOperands allObjectsConformToProtocol:@protocol(MathExpressionProtocol)];
+    if (mutableAndEmpty) shouldFilter = NO;
+    
+    if (shouldFilter) {//this might make a copy, so pointers might not work
+        additionalOperands = [additionalOperands filter:^(id object) { //filter additional operands to only add the ones which conform to the protocol
             return [object conformsToProtocol:@protocol(MathExpressionProtocol)];
-        }];
+        }];//also, setting to nil still works
     }
+    
+    _additionalOperands = additionalOperands;
+    
     [self hasChanged];
 }
 
@@ -2224,8 +2459,10 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         if ([factor isKindOfClass:[DecimalNumber class]]&&([(DecimalNumber *)factor doubleValue]<0)) {
             
             factored.operand = [[factored.operand makeNegative] factorOut:[factor makeNegative]];
+        } else {
+            factored.operand=[factored.operand factorOut:factor];
         }
-        factored.operand=[factored.operand factorOut:factor];
+        
     } else {
         NSLog(@"Operation factoring unsupported");
     }
@@ -2260,10 +2497,10 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         unaryOperationExpression.operation=OperationTangent;
     } else if ([operation equals:@"sin"]) {
         unaryOperationExpression.operation=OperationSine;
-    } else if ([operation equals:@"cis"]) {
-        unaryOperationExpression.operation=OperationCis;
     } else if ([operation equals:@"cos"]) {
         unaryOperationExpression.operation=OperationCosine;
+    } else if ([operation equals:@"cis"]) {
+        unaryOperationExpression.operation=OperationCis;
     } else if ([operation equals:@"log"]) {
         unaryOperationExpression.operation=OperationLog;
     } else if ([operation equals:@"ln"]) {
@@ -2274,7 +2511,36 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         unaryOperationExpression.operation=OperationInt;
     } else if ([operation equals:NEGATIVE_FUNCTION]) {
         unaryOperationExpression.operation=OperationNegative;
-    } else {
+    }
+    
+    //hyperbolic functions
+    else if ([operation equals:@"acosh"]) {
+        unaryOperationExpression.operation=OperationHyperbolicArcCosine;
+    } else if ([operation equals:@"atanh"]) {
+        unaryOperationExpression.operation=OperationHyperbolicArcTangent;
+    } else if ([operation equals:@"asinh"]) {
+        unaryOperationExpression.operation=OperationHyperbolicArcSine;
+    } else if ([operation equals:@"csch"]) {
+        unaryOperationExpression.operation=OperationHyperbolicCosecant;
+    } else if ([operation equals:@"sech"]) {
+        unaryOperationExpression.operation=OperationHyperbolicSecant;
+    } else if ([operation equals:@"coth"]) {
+        unaryOperationExpression.operation=OperationHyperbolicCotangent;
+    } else if ([operation equals:@"acsch"]) {
+        unaryOperationExpression.operation=OperationHyperbolicArcCosecant;
+    } else if ([operation equals:@"asech"]) {
+        unaryOperationExpression.operation=OperationHyperbolicArcSecant;
+    } else if ([operation equals:@"acoth"]) {
+        unaryOperationExpression.operation=OperationHyperbolicArcCotangent;
+    } else if ([operation equals:@"tanh"]) {
+        unaryOperationExpression.operation=OperationHyperbolicTangent;
+    } else if ([operation equals:@"sinh"]) {
+        unaryOperationExpression.operation=OperationHyperbolicSine;
+    } else if ([operation equals:@"cosh"]) {
+        unaryOperationExpression.operation=OperationHyperbolicCosine;
+    }
+    
+    else {
         NSLog(@"Unrecognized operation");
         abort();
     }
@@ -2316,7 +2582,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
     expression.additionalOperands=[NSArray array];
     
     if ([functionString containsString:@"("]) {
-        int farthestToGo=4;//farthest index to search
+        int farthestToGo=5;//farthest index to search. greatest length of a prefix is 5
         if (functionString.length-3<farthestToGo) {
             farthestToGo=(int)functionString.length-3;
         }
@@ -2369,7 +2635,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         }
         functionString=[@"0" stringByAppendingString:functionString];
     }
-    if ([functionString containsString:@"-"]) {
+    if ([functionString containsString:@"-"] && [functionString occurancesOfString:@"-"]>[functionString occurancesOfString:@"e-"]) {
         
         NSArray *stringsToSubtract = [functionString componentsSeparatedByString:@"-"];
         expression.operation=OperationAdd;
@@ -2490,6 +2756,8 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         return number;
     } else if ([functionString equals:@"e"]) {
         return [Expression expressionForString:[functionString preRenderForCalculation] withVariables:variables];
+    } else if ([functionString containsString:@"e-"]) {
+        return [DecimalNumber decimalNumberWithString:functionString];
     }
     functionString=[functionString stringByReplacingOccurrencesOfString:NEGATIVE_FUNCTION withString:@"-"];
     functionString=[functionString stringByReplacingOccurrencesOfString:NEGATIVE withString:@"-"];

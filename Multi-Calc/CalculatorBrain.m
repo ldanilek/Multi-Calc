@@ -350,6 +350,10 @@ static BOOL iPad(void) {
     return [(id <MathExpressionProtocol>)[[self.expressions objectAtIndex:index] objectForKey:ANALYZEDERIVATIVE] display];
 }
 
+- (NSString *)antiderivativeAtIndex:(int)index {
+    return [(id <MathExpressionProtocol>)[[self.expressions objectAtIndex:index] objectForKey:ANALYZEANTIDERIVATIVE] display];
+}
+
 - (void)unSimplifyAtIndex:(NSNumber *)indexNumber {
     int index = [indexNumber intValue];
     id <MathExpressionProtocol> simplified = [[self.expressions objectAtIndex:index] objectForKey:ANALYZESIMPLIFIED];
@@ -374,6 +378,13 @@ static BOOL iPad(void) {
     id differentiated = [[self.expressions objectAtIndex:index] objectForKey:ANALYZEDERIVATIVE];
     NSMutableDictionary *mutableExpression = [[NSMutableDictionary alloc] initWithDictionary:[self.expressions objectAtIndex:index]];
     [mutableExpression setObject:differentiated forKey:ANALYZEANSWER];
+    [self.expressions replaceObjectAtIndex:index withObject:[mutableExpression copy]];
+}
+
+- (void)antidifferentiateExpressionAtIndex:(int)index {
+    id antidifferentiated = [[self.expressions objectAtIndex:index] objectForKey:ANALYZEANTIDERIVATIVE];
+    NSMutableDictionary *mutableExpression = [[NSMutableDictionary alloc] initWithDictionary:[self.expressions objectAtIndex:index]];
+    [mutableExpression setObject:antidifferentiated forKey:ANALYZEANSWER];
     [self.expressions replaceObjectAtIndex:index withObject:[mutableExpression copy]];
 }
 

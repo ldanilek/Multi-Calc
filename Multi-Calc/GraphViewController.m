@@ -46,7 +46,7 @@
 }
 
 - (void)tapOptions:(UITapGestureRecognizer *)tap {
-    UIActionSheet *options = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:nil otherButtonTitles:@"Toggle Full Screen", @"Trace", nil];
+    UIActionSheet *options = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:nil otherButtonTitles:@"Toggle Full Screen", nil];
     if (self.tabBarController.tabBar) {
         [options showFromTabBar:self.tabBarController.tabBar];
     } else {

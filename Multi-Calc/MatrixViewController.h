@@ -49,4 +49,6 @@
 @property (nonatomic, strong) NSArray *rowDeleteButtons;
 @property (nonatomic, strong) NSArray *columnDeleteButtons;
 
+- (IBAction)moreOptions:(UIButton *)sender;
+
 @end

@@ -10,117 +10,113 @@
 
 @interface ConwayBrain()
 
-- (BOOL)unitShouldBeAliveAtX:(int)x Y:(int)y;
-- (BOOL)isAliveX:(int)x Y:(int)y;
-
-@property (strong, nonatomic) NSMutableArray *lifeValues;//array x y (Booleans reading left to right top to bototm like a book
-@property (strong, nonatomic) NSMutableArray *updatingLifeValues;
+@property (strong, nonatomic) NSMutableArray *lifeValues;//array x y (Booleans reading left to right top to bottom like a book)
+@property (strong, nonatomic) NSMutableArray *neighborCounts;//array of ints indicating neighbor counts
 
 @end
 
 @implementation ConwayBrain
 
+- (void)setGeneration:(unsigned int)generation {
+    while (_generation<self.generation) {
+        [self update];
+    }
+    _generation = generation;
+}
+
 @synthesize height=_height;
 @synthesize width=_width;
 
-- (id)initWithWidth:(unsigned int)width height:(unsigned int)height {
+- (id)initWithWidth:(unsigned short)width height:(unsigned short)height {
     if (self=[super init]) {
         self.width=width;
         self.height=height;
-        NSMutableArray *mutable=[[NSMutableArray alloc] initWithCapacity:width*height];
+        self.lifeValues = [[NSMutableArray alloc] initWithCapacity:width*height];
         for (int coord=0; coord<width*height; coord++) {
-            [mutable addObject:[NSNumber numberWithBool:rand()%2]];
+            [self.lifeValues addObject:[NSNumber numberWithBool:rand()%2]];
         }
-        self.lifeValues=[mutable mutableCopy];
-        self.updatingLifeValues=[mutable mutableCopy];
     }
     return self;
 }
-@synthesize wrap=_wrap;
 
 @synthesize lifeValues=_lifeValues;
-@synthesize updatingLifeValues=_updatingLifeValues;
+@synthesize neighborCounts=_neighborCounts;
 
-- (NSNumber *)lifeValuesX:(int)x Y:(int)y {
-    int index=y*_width+x;
-    return [_lifeValues objectAtIndex:index];
+- (BOOL)livingAtX:(int)x Y:(int)y {
+    int index=[self indexForX:x y:y];
+    return [[_lifeValues objectAtIndex:index] boolValue];
 }
 
-- (BOOL)isAliveX:(int)x Y:(int)y {
-    if (_wrap) {
-        if (x<0) {
-            x=self.width-1;
-        } else if (x>=self.width) {
-            x=0;
-        }
-        if (y<0) {
-            y=self.height-1;
-        } else if (y>=self.height) {
-            y=0;
-        }
-    } else {
-        if (x<0) {
-            return NO;
-        } else if (x>=self.width) {
-            return NO;
-        }
-        if (y<0) {
-            return NO;
-        } else if (y>=self.height) {
-            return NO;
-        }
+- (BOOL)displayAliveX:(short)x Y:(short)y {
+    return [self livingAtX:x Y:y];
+}
+
+- (unsigned short)indexForX:(short)x y:(short)y {
+    return y*_width+x;
+}
+
+- (void)coordForIndex:(unsigned short)index x:(short *)x y:(short *)y {
+    *x = index%_width;
+    *y = index/_width;
+}
+
+static int wrapMod(short x, short n) {
+    int mod = x % n;
+    while (mod<0) {
+        mod+=n;
     }
-    
-    return [[self lifeValuesX:x Y:y] boolValue];
+    return mod;
 }
 
-- (BOOL)displayAliveX:(int)x Y:(int)y {
-    return [[self lifeValuesX:x Y:y] boolValue];
-}
 - (void)update {
+    
+    self.generation++;
+    
+    _neighborCounts = [NSMutableArray arrayWithCapacity:_width*_height];
     for (int coord=0; coord<_width*_height; coord++) {
-        int y=floor(coord/_width);
-        int x=coord-y*_width;
-        [_updatingLifeValues replaceObjectAtIndex:coord withObject:[NSNumber numberWithBool:[self unitShouldBeAliveAtX:x Y:y]]];
+        if ([[_lifeValues objectAtIndex:coord] boolValue]) {
+            short x;
+            short y;
+            [self coordForIndex:coord x:&x y:&y];
+            short up = wrapMod(y-1, _height);
+            short down = wrapMod(y+1, _height);
+            short left = wrapMod(x-1, _width);
+            short right = wrapMod(x+1, _width);
+            
+            [self incrementNeighborCountAtX:left y:up];
+            [self incrementNeighborCountAtX:x y:up];
+            [self incrementNeighborCountAtX:right y:up];
+            [self incrementNeighborCountAtX:left y:y];
+            [self incrementNeighborCountAtX:right y:y];
+            [self incrementNeighborCountAtX:left y:down];
+            [self incrementNeighborCountAtX:x y:down];
+            [self incrementNeighborCountAtX:right y:down];
+        }
     }
-    self.lifeValues=[self.updatingLifeValues mutableCopy];
+    
+    NSNumber *dead = [NSNumber numberWithBool:NO];
+    NSNumber *alive = [NSNumber numberWithBool:YES];
+    
+    for (int coord = 0; coord<_width*_height; coord++) {
+        if (_neighborCounts.count>coord) {
+            unsigned short neighbors = [[_neighborCounts objectAtIndex:coord] unsignedShortValue];
+            if (neighbors<=1 || neighbors>=4) {
+                [_lifeValues replaceObjectAtIndex:coord withObject:dead];
+            } else if (neighbors==3) {
+                [_lifeValues replaceObjectAtIndex:coord withObject:alive];
+            }
+        }
+    }
 }
 
-- (BOOL)unitShouldBeAliveAtX:(int)x Y:(int)y {
-    
-    int surrounding = 0;
-    
-    if ([self isAliveX:x-1 Y:y-1])surrounding++;
-    if ([self isAliveX:x Y:y-1])surrounding++;
-    if ([self isAliveX:x+1 Y:y-1])surrounding++;
-    if ([self isAliveX:x-1 Y:y])surrounding++;
-    if (surrounding==4) return NO;
-    if ([self isAliveX:x+1 Y:y])surrounding++;
-    if (surrounding==4) return NO;
-    if ([self isAliveX:x-1 Y:y+1])surrounding++;
-    if (surrounding==4) return NO;
-    
-    BOOL currentUnitAlive = [self isAliveX:x Y:y];
-    
-    if (currentUnitAlive) {
-        if ([self isAliveX:x Y:y+1])surrounding++;
-        if (surrounding==0) return NO;
-        if (surrounding==4) return NO;
-        if ([self isAliveX:x+1 Y:y+1])surrounding++;
-        if (surrounding==1) return NO;
-        if (surrounding==4) return NO;
-        return YES;
-    } else {
-        if (surrounding==0) return NO;
-        if ([self isAliveX:x Y:y+1])surrounding++;
-        if (surrounding==1) return NO;
-        if (surrounding==4) return NO;
-        if ([self isAliveX:x+1 Y:y+1])surrounding++;
-        if (surrounding==3) return YES;
-        return NO;
+- (void)incrementNeighborCountAtX:(short)x y:(short)y {
+    int index = [self indexForX:x y:y];
+    while (index>=[_neighborCounts count]) {
+        [_neighborCounts addObject:[NSNumber numberWithUnsignedShort:0]];
     }
-    NSLog(@"Something went wrong");
-    [NSException raise:NSInvalidSendPortException format:@"Hi there!"];
+    NSNumber *current = [_neighborCounts objectAtIndex:index];
+    NSNumber *new = [NSNumber numberWithUnsignedShort:[current unsignedShortValue]+1];
+    [_neighborCounts replaceObjectAtIndex:index withObject:new];
 }
 
 @end

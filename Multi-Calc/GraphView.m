@@ -536,7 +536,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
         CGPoint point = CGPointMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y]);
         [implicitPath moveToPoint:point];
         CGPoint nextPoint=point;
-        nextPoint.x+=pixel;//much faster, doesn't look as nice
+        nextPoint.x+=pixel;//much faster than rectangle, doesn't look as nice
         [implicitPath addLineToPoint:nextPoint];
     };
     double xMax = self.xMax;
@@ -550,8 +550,8 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
         for (double guess=yMin; guess<=maxY; guess+=yStep) {
             double y = implicit(x, guess, precision);
             if (y!=NIL_VALUE) {
-                if (y>=_yMin) {
-                    if (y<=_yMax) {
+                if (y>=yMin) {
+                    if (y<=maxY) {
                         drawPixel(x,y);
                     }
                 }
@@ -626,7 +626,11 @@ static BOOL veryClosePoints(double num, double num2) {
 }
 
 + (UIFont *)labelFont {
-    return [UIFont systemFontOfSize:9];
+    static UIFont *font;
+    if (!font) {
+        font = [UIFont systemFontOfSize:9];
+    }
+    return font;
 }
 
 - (void)drawString:(NSString *)string atPoint:(CGPoint)point {

@@ -24,43 +24,55 @@
 }
 
 + (NSDictionary *)constants {
-    NSMutableDictionary *constantDictionary = [[NSMutableDictionary alloc] init];
-    void(^addValueForConstant)(NSString *, NSString *) = ^(NSString *number, NSString *constant) {
-        [constantDictionary setValue:number forKey:constant];
-    };
-    addValueForConstant(@"3.141592653589793238462643383279503", @"pi");
-    addValueForConstant(@"2.71828182845904523536028747135266249", @"e");
-    addValueForConstant(@"6.02214129*10^23", @"Avagadro");
-    addValueForConstant(@"4.184", @"specific");
-    addValueForConstant(@"1.618033988749894848204586834365638117720309", @"phi");
-    addValueForConstant(@"12", @"dozen");
-    addValueForConstant(@"144", @"gross");
-    addValueForConstant(@"6.626*10^-34", @"Planck");
-    addValueForConstant(@"299792458", @"light");
-    addValueForConstant(@"6.67384*10^-11", @"gravity");
-    addValueForConstant(@"8.314", @"gas");
-    addValueForConstant(@"1.3806488*10^-23", @"boltzmann");
-    addValueForConstant(@"1.6*10^-19", @"electroncharge");
-    return [constantDictionary copy];
+    static NSDictionary *constantDictionary;
+    if (!constantDictionary) {
+        NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] init];
+        void(^addValueForConstant)(NSString *, NSString *) = ^(NSString *number, NSString *constant) {
+            [dictionary setValue:number forKey:constant];
+        };
+        addValueForConstant(@"3.141592653589793238462643383279503", @"pi");
+        addValueForConstant(@"2.71828182845904523536028747135266249", @"e");
+        addValueForConstant(@"6.02214129*10^23", @"Avagadro");
+        addValueForConstant(@"4.184", @"specific");
+        addValueForConstant(@"1.618033988749894848204586834365638117720309", @"phi");
+        addValueForConstant(@"12", @"dozen");
+        addValueForConstant(@"144", @"gross");
+        addValueForConstant(@"6.626*10^-34", @"Planck");
+        addValueForConstant(@"299792458", @"light");
+        addValueForConstant(@"6.67384*10^-11", @"gravity");
+        addValueForConstant(@"8.314", @"gas");
+        addValueForConstant(@"1.3806488*10^-23", @"boltzmann");
+        addValueForConstant(@"1.6*10^-19", @"electroncharge");
+        
+        constantDictionary = [dictionary copy];
+    }
+    
+    return constantDictionary;
 }
 
 + (NSDictionary *)hiddenConstants {//non-useful, just fun
-    NSMutableDictionary *hiddenConstants = [[NSMutableDictionary alloc] init];
-    void(^addValueForHiddenConstant)(NSString *, NSString *) = ^(NSString * value, NSString *hiddenConstant) {
-        [hiddenConstants setValue:value forKey:hiddenConstant];
-    };
-    addValueForHiddenConstant(@"42",@"apple");//hee hee
-    addValueForHiddenConstant(@"911",@"HELP");
-    addValueForHiddenConstant(@"5",@"Riven");
-    addValueForHiddenConstant(@"3",@"charm");
-    addValueForHiddenConstant(@"10*10^100",@"googol");
-    addValueForHiddenConstant(@"11235813213455",@"Fibonacci");
-    addValueForHiddenConstant(@"12374218.75",@"calculator");
-    addValueForHiddenConstant(@"13",@"bakersdozen");
-    addValueForHiddenConstant(@"7",@"magic");
-    addValueForHiddenConstant(@"86", @"Smart");
+    static NSDictionary *hiddens;
     
-    return [hiddenConstants copy];
+    if (!hiddens) {
+        NSMutableDictionary *hiddenConstants = [[NSMutableDictionary alloc] init];
+        void(^addValueForHiddenConstant)(NSString *, NSString *) = ^(NSString * value, NSString *hiddenConstant) {
+            [hiddenConstants setValue:value forKey:hiddenConstant];
+        };
+        addValueForHiddenConstant(@"42",@"apple");//hee hee
+        addValueForHiddenConstant(@"911",@"HELP");
+        addValueForHiddenConstant(@"5",@"Riven");
+        addValueForHiddenConstant(@"3",@"charm");
+        addValueForHiddenConstant(@"10*10^100",@"googol");
+        addValueForHiddenConstant(@"11235813213455",@"Fibonacci");
+        addValueForHiddenConstant(@"12374218.75",@"calculator");
+        addValueForHiddenConstant(@"13",@"bakersdozen");
+        addValueForHiddenConstant(@"7",@"magic");
+        addValueForHiddenConstant(@"86", @"Smart");
+        
+        hiddens = [hiddenConstants copy];
+    }
+    
+    return hiddens;
 }
 
 #define VARIABLE_TYPE_KEY @"Key for variable type"

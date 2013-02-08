@@ -26,8 +26,7 @@
 
 - (NSString *)formula
 {
-    formula= [NSString stringWithFormat:@"<p>Generic equation:ax²+bx+c=0</p><p> Y=ax²+bx+c passes through the points: (x,0), Vertex, (x,0)<br />x=%@<br />x=%@</p><p>D=b²-4ac</p><p>x=(-b±√(D))/(2a)</p>", self.expressionX1, self.expressionX2];
-    return formula;
+    return [NSString stringWithFormat:@"<p>Generic equation:ax²+bx+c=0</p><p> Y=ax²+bx+c passes through the points: (x,0), Vertex, (x,0)</p><p>x=%@</p><p>x=%@</p><p>D=b²-4ac</p><p>x=(-b±√D)/(2a)</p>", self.expressionX1, self.expressionX2];
 }
 
 - (BOOL)graph {

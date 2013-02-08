@@ -71,4 +71,28 @@ static char const *colorBlockKey = "Color block storage key";
     return [pixels copy];
 }
 
+- (void)translate:(CGPoint)translation {
+    CGRect frame = self.frame;
+    frame.origin.x+=translation.x;
+    frame.origin.y+=translation.y;
+    self.frame=frame;
+}
+
+- (void)setSize:(CGSize)size {
+    CGRect frame = self.frame;
+    frame.size=size;
+    self.frame=frame;
+}
+
+- (void)changeSize:(CGSize)sizeChange {
+    CGRect frame = self.frame;
+    frame.size.height+=sizeChange.height;
+    frame.size.width+=sizeChange.width;
+    self.frame=frame;
+}
+
+- (CGSize)bottomRight {
+    return CGSizeMake(self.frame.origin.x+self.frame.size.width, self.frame.origin.y+self.frame.size.height);
+}
+
 @end

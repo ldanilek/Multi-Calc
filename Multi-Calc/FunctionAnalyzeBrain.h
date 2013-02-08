@@ -33,13 +33,17 @@
 
 
 #pragma mark - INCREASE/DECREASE INTERVAL
-@property (nonatomic) double directionIntervalStart;
-@property (nonatomic) double directionIntervalEnd;
+@property (nonatomic) double *directionIntervalStarts;
+@property (nonatomic) double *directionIntervalEnds;
 @property (nonatomic) BOOL increasing;//if no, decreasing
+@property (nonatomic, strong) NSArray *directionIntervalOutputTitles;
+@property (nonatomic, strong) NSArray *directionIntervalOutputs;
 
 #pragma mark - CONCAVITY INTERVAL
 @property (nonatomic) BOOL concaveUp;//if no, concave down
-@property (nonatomic) double concavityIntervalStart;
-@property (nonatomic) double concavityIntervalEnd;
+@property (nonatomic) double *concavityIntervalStarts;//data length ten
+@property (nonatomic) double *concavityIntervalEnds;
+@property (nonatomic, strong) NSArray *concavityIntervalOutputTitles;
+@property (nonatomic, strong) NSArray *concavityIntervalOutputs;
 
 @end

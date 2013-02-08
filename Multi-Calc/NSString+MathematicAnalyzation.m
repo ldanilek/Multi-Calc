@@ -20,7 +20,11 @@
 }
 
 + (NSSet *)operations {
-    return [NSSet setWithObjects:@"+", @"-", @"*", @"/", @"^", nil];
+    static NSSet *operations;
+    if (!operations) {
+        operations = [NSSet setWithObjects:@"+", @"-", @"*", @"/", @"^", nil];
+    }
+    return operations;
 }
 
 - (BOOL)hasOperationSuffix {
@@ -293,6 +297,11 @@
         }
         if (derivative)[analyzedData setObject:derivative forKey:ANALYZEDERIVATIVE];
         NSLog(@"Derivative:%@", derivative);
+        
+        id <MathExpressionProtocol> antiderivative;
+        antiderivative = [expression antiderivativeWithRespectTo:independentVariable];
+        if (antiderivative)[analyzedData setObject:antiderivative forKey:ANALYZEANTIDERIVATIVE];
+        NSLog(@"Antiderivative:%@", antiderivative);
         
         Function2Inputs function = [expression functionWithVariables:independentVariable :dependentVariable];
         if (function)[analyzedData setObject:function forKey:ANALYZEFUNCTION];

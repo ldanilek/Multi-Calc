@@ -526,6 +526,10 @@ typedef unsigned char Digit;
     return real;
 }
 
++ (DecimalNumber *)integer:(long long)value {
+    return [(DecimalNumber *)[self alloc] initWithInt:value];
+}
+
 #pragma mark - Display
 
 #if CUSTOM_DECIMALNUMBER
@@ -771,9 +775,12 @@ typedef unsigned char Digit;
 }
 
 + (DecimalNumber *)numberNotANumber {
-    DecimalNumber *result = [[DecimalNumber alloc] initWithDouble:NIL_VALUE];
-    result.notANumber=YES;
-    return result;
+    static DecimalNumber *number;
+    if (!number) {
+        number = [[DecimalNumber alloc] initWithDouble:NIL_VALUE];
+        number.notANumber=YES;
+    }
+    return number;
 }
 
 + (void)equalize:(DecimalNumber *)first and:(DecimalNumber *)second {//pads with zeros
@@ -1193,25 +1200,32 @@ typedef unsigned char Digit;
 #endif
 
 #pragma mark - Constants
+//constants are static because they don't change and take a while to calculate
 
 + (DecimalNumber *)infinity {
-    DecimalNumber *infinity = [[DecimalNumber alloc] initWithDouble:NIL_VALUE];
-    infinity.infinite=YES;
+    static DecimalNumber *infinity;
+    if (!infinity) {
+        infinity = [[DecimalNumber alloc] initWithDouble:NIL_VALUE];
+        infinity.infinite=YES;
+    }
     return infinity;
 }
 
 + (DecimalNumber *)one {
-    return [[DecimalNumber alloc] initWithInt:1];
+    return [[DecimalNumber alloc] initWithInt:1]; //does not work with statics
 }
 
 + (DecimalNumber *)i {
-    DecimalNumber *i = [DecimalNumber one];
-    i.imaginary=YES;
+    static DecimalNumber *i;
+    if (!i) {
+        i = [DecimalNumber one];
+        i.imaginary=YES;
+    }
     return i;
 }
 
 + (DecimalNumber *)oneHalf {
-    return [[DecimalNumber alloc] initWithString:@".5"];
+    return [[DecimalNumber alloc] initWithString:@".5"];;
 }
 
 + (DecimalNumber *)zero {
@@ -1219,17 +1233,26 @@ typedef unsigned char Digit;
 }
 
 + (DecimalNumber *)imaginaryZero {
-    DecimalNumber *zero = [self zero];
-    zero.imaginary=YES;
-    return zero;
+    DecimalNumber * imaginaryZero = [self zero];
+    imaginaryZero.imaginary=YES;
+    return imaginaryZero;
 }
 
 + (DecimalNumber *)e {
-    return [[DecimalNumber alloc] initWithString:@"2.71828182845904523536028747135266249"];
+    static DecimalNumber *e;
+    if (!e) {
+        e = [[DecimalNumber alloc] initWithString:@"2.71828182845904523536028747135266249"];
+    }
+    
+    return e;
 }
 
 + (DecimalNumber *)pi {
-    return [[DecimalNumber alloc] initWithString:@"3.14159265358979323846264338327950288"];
+    static DecimalNumber *pi;
+    if (!pi) {
+        pi = [[DecimalNumber alloc] initWithString:@"3.14159265358979323846264338327950288"];
+    }
+    return pi;
 }
 
 + (DecimalNumber *)two {
@@ -1237,11 +1260,19 @@ typedef unsigned char Digit;
 }
 
 + (DecimalNumber *)twoPi {
-    return [[DecimalNumber pi] decimalNumberByMultiplyingByDecimalNumber:[DecimalNumber two]];
+    static DecimalNumber *twoPi;
+    if (!twoPi) {
+        twoPi = [[DecimalNumber pi] decimalNumberByMultiplyingByDecimalNumber:[DecimalNumber two]];
+    }
+    return twoPi;
 }
 
 + (DecimalNumber *)negativeOne {
-    return [[DecimalNumber alloc] initWithInt:-1];
+    static DecimalNumber *negativeOne;
+    if (!negativeOne) {
+        negativeOne = [[DecimalNumber alloc] initWithInt:-1];
+    }
+    return negativeOne;
 }
 
 #pragma mark - Advanced Functions
@@ -1393,20 +1424,35 @@ typedef unsigned char Digit;
 }
 
 - (DecimalNumber *)integerRoot:(DecimalNumber *)integerRoot {
+    //newton's method of y=x^m-n
+    //f'(x)=m*x^(m-1)
+    //mth root of n
+    //x=g-(g^m-n)/((m-1)g^(m-1))
     //x=g-g/m+n/(mg^(m-1))
+    
+    long long root = [integerRoot intValue];
+    double testValue = [self doubleValue];
+    
+    BOOL(^works)(DecimalNumber *) = ^BOOL(DecimalNumber *possibleAnswer) {
+        DecimalNumber *toPower = [possibleAnswer toIntegerPower:absolute(root)];
+        double difference = absolute(testValue-[toPower doubleValue]);
+        return difference<0.00001;
+    };
+    
     BOOL negativeRoot = integerRoot.negative;
     if (negativeRoot) {
         integerRoot.negative=NO;
     }
-    long long mMinus1 = [integerRoot intValue]-1;
-    DecimalNumber *guess = [DecimalNumber one];
-    for (int n=0; n<=20; n++) {
+    long long mMinus1 = absolute(root)-1;
+    DecimalNumber *guess = [self copy];
+    while (!works(guess)) {
         DecimalNumber *previousGuess = guess;
         guess = [previousGuess decimalNumberBySubtractingDecimalNumber:[previousGuess decimalNumberByDividingByDecimalNumber:integerRoot]];
         DecimalNumber *toPower = [previousGuess toIntegerPower:mMinus1];
         DecimalNumber *intermediateStep = [integerRoot decimalNumberByMultiplyingByDecimalNumber:toPower];
         guess = [guess decimalNumberByAddingDecimalNumber:[self decimalNumberByDividingByDecimalNumber:intermediateStep]];
         //guess = [self decimalNumberByDividingBy:toPower];
+        
     }
     if (negativeRoot) {
         guess=[[DecimalNumber one] decimalNumberByDividingByDecimalNumber:guess];
@@ -1415,28 +1461,41 @@ typedef unsigned char Digit;
     return guess;
 }
 
+//returns the distance from (0, 0i) on the complex plane. Essentially, strips a number of negativity and imaginary-ness.
 - (DecimalNumber *)absoluteValue {
     DecimalNumber *negative = [self decimalCopy];
     negative.negative=NO;
+    negative.imaginary=NO;
     return negative;
 }
 
-#warning squareRootOfi
-- (DecimalNumber *)squareRoot {
-    DecimalNumber *half = [[DecimalNumber one] decimalNumberByDividingByDecimalNumber:[DecimalNumber two]];
+- (DecimalNumber *)squareRoot { //uses newton's method
+    //x = sqrt(n)
+    //f(x) = x^2 - n
+    //x = g-f(g)/f'(g)
+    //x = g - (g^2-n)/(2g)
+    //x = g - g/2 + n/2g
+    //x = n/(2g) + g/2
+    //x = (n/g + g)/2
+    DecimalNumber *half = [DecimalNumber oneHalf];
     DecimalNumber *guess = [[[self absoluteValue] decimalNumberByAddingDecimalNumber:[DecimalNumber one]] decimalNumberByMultiplyingByDecimalNumber:half];
     DecimalNumber *squareRoot;
-    DecimalNumber *positiveRegularSelf = [self absoluteValue];
+    DecimalNumber *positiveRealSelf = [self absoluteValue]; //not imaginary nor negative
     if (self.negative) {
         guess.imaginary=YES;
     }
-    for (int n=0; n<10; n++) {
+    if (self.imaginary) {
+        //multiply by sqrt(i), which is a complex number. It cannot be expressed by a single DecimalNumber
+        return nil;
+    }
+    for (int n=0; n<15; n++) {
         DecimalNumber *previousGuess = [guess decimalCopy];
-        guess = [positiveRegularSelf decimalNumberByDividingByDecimalNumber:previousGuess];
+        guess = [positiveRealSelf decimalNumberByDividingByDecimalNumber:previousGuess];
         guess = [guess decimalNumberByAddingDecimalNumber:previousGuess];
         guess = [guess decimalNumberByMultiplyingByDecimalNumber:half];
     }
     squareRoot = guess;
+    
     return [squareRoot absoluteValue];
 }
 
@@ -1577,6 +1636,7 @@ typedef unsigned char Digit;
 - (NSString *)stringValue {
     NSString *display = [self.data description];
     if (self.imaginary) {
+        if ([display isEqualToString:@"1"]) display = [NSString string]; //display should not be 1i
         display = [display stringByAppendingString:@"i"];
     }
     if (self.infinite) {
@@ -1684,7 +1744,8 @@ typedef unsigned char Digit;
     }
     DecimalNumber *answer;
     @try {
-        answer = [self.class nsDecimalNumber:[self.data decimalNumberByDividingBy:decimalNumber.data]];
+        NSDecimalNumber *answerNumber = [self.data decimalNumberByDividingBy:decimalNumber.data];
+        answer = [self.class nsDecimalNumber:answerNumber];
     }
     @catch (NSException *exception) {
         answer = [DecimalNumber numberNotANumber];
@@ -1703,6 +1764,9 @@ typedef unsigned char Digit;
 - (BOOL)isEqualTo:(DecimalNumber *)other {
     if (![other isMemberOfClass:self.class]) {
         return NO;
+    }
+    if (self.imaginary!=other.imaginary) {//one is imaginary and one's not. Therefore not the same
+        return NO; //unless both are zero, I guess
     }
     return [self compare:other]==NSOrderedSame;
 }
@@ -1743,7 +1807,11 @@ typedef unsigned char Digit;
 }
 
 + (DecimalNumber *)numberNotANumber {
-    return [self nsDecimalNumber:[NSDecimalNumber notANumber]];
+    static DecimalNumber *number;
+    if (!number) {
+        number = [self nsDecimalNumber:[NSDecimalNumber notANumber]];
+    }
+    return number;
 }
 
 - (NSDecimalNumber *)data {

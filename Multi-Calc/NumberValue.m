@@ -11,15 +11,65 @@
 #import "NSString+MathematicAnalyzation.h"
 #import "DecimalNumber.h"
 #import "NSNumberFormatter+DecimalNumber.h"
+#import "NSArray+Convenience.h"
+#import "ProgramBrain.h"
+
+static long long factorial(int x) {
+    long long multiplied = 1;
+    for (int n=2; n<=x; n++) {
+        multiplied*=n;
+    }
+    return multiplied;
+}
 
 @implementation NumberValue
 
+- (id)init {
+    if (self=[super init]) {
+        self.real=[DecimalNumber zero];
+        self.imaginary = [DecimalNumber imaginaryZero];
+    }
+    return self;
+}
+
 + (NumberValue *)pi {
-    return [self number:[DecimalNumber pi]];
+    static NumberValue *pi;
+    if (!pi) {
+        pi = [self number:[DecimalNumber pi]];
+    }
+    return pi;
+}
+
++ (NumberValue *)e {
+    static NumberValue *e;
+    if (!e) {
+        e = [self number:[DecimalNumber e]];
+    }
+    return e;
 }
 
 + (NumberValue *)two {
-    return [self number:[DecimalNumber two]];
+    static NumberValue *two; //two will always be constant
+    if (!two) {
+        two = [self number:[DecimalNumber two]];
+    }
+    return two;
+}
+
++ (NumberValue *)negativeOne {
+    static NumberValue *negativeOne;
+    if (!negativeOne) {
+        negativeOne = [self number:[DecimalNumber negativeOne]];
+    }
+    return negativeOne;
+}
+
+- (void)roundToZeroIfClose {
+    double absoluteDiff = absolute([[self absoluteValue] value]);
+    if (absoluteDiff < pow(10, -30)) {
+        self.real=[DecimalNumber zero];
+        self.imaginary=[DecimalNumber imaginaryZero];
+    }
 }
 
 - (BOOL)isEqualToNumber:(NumberValue *)number {
@@ -28,6 +78,10 @@
     BOOL errorSame = [self.error isEqualToString:number.error];
     BOOL noError = !(self.error||number.error);
     return realSame&&imagSame&&(errorSame||noError);
+}
+
+- (BOOL)looksLikeNumber:(NumberValue *)number {
+    return [self.display isEqualToString:number.display];
 }
 
 #define NUMBER_REAL @"Real number"
@@ -76,6 +130,10 @@
     return [self.real isZero]&&[self.imaginary isZero];
 }
 
+- (BOOL)nonZero {//useful, for example, when calling [number nonZero]: tells if number exists and is nonzero
+    return ![self isZero];
+}
+
 - (DecimalNumber *)theta {//need to check quadrants
     DecimalNumber *ratio = [[self.imaginary absoluteValue] decimalNumberByDividingByDecimalNumber:[self.real absoluteValue]];
     ratio.imaginary=NO;
@@ -101,7 +159,7 @@
 }
 
 - (id)initWithRadius:(DecimalNumber *)radius angle:(DecimalNumber *)angle {
-    if (self=[super init]) {
+    if (self=[self init]) {
         DecimalNumber *cosine = [(id)angle cosine].real;
         self.real = [radius decimalNumberByMultiplyingByDecimalNumber:cosine];
         DecimalNumber *sine = [(NumberAngle *)angle sine].real;
@@ -130,12 +188,25 @@
     return [[NumberValue alloc] initWithRadius:self.radius angle:newAngle];
 }
 
-+ (NumberValue *)zero {
++ (NumberValue *)zero {//static storage does not work here
     return [self number:[DecimalNumber zero]];
 }
 
 + (NumberValue *)one {
-    return [self number:[DecimalNumber one]];
+    static NumberValue *one;
+    if (!one) {
+        one = [self number:[DecimalNumber one]];
+    }
+    return one;
+}
+
++ (NumberValue *)i {
+    static NumberValue *i;
+    if (!i) {
+        i = [[NumberValue alloc] init];
+        i.imaginary = [DecimalNumber i];
+    }
+    return i;
 }
 
 + (NumberValue *)arithmeticMeanOfNumbers:(NumberValue *)numbersToAverage, ... NS_REQUIRES_NIL_TERMINATION {
@@ -165,7 +236,7 @@
 }
 
 - (void)setValue:(double)value {
-    DecimalNumber *number= [DecimalNumber decimalNumberWithString:[NSString stringWithFormat:@"%g", value]];
+    DecimalNumber *number= [DecimalNumber number:value];
     self.real=number;
 }
 
@@ -243,7 +314,7 @@
 - (NumberValue *)multiplyBy:(NumberValue *)number {
     NumberValue *answer = [self prepareForBasicOperationWith:number];
     if (!answer.error) {
-        answer.real=[[self.real decimalNumberByMultiplyingBy:number.real] decimalNumberBySubtracting:[self.imaginary decimalNumberByMultiplyingBy:number.imaginary]];
+        answer.real=[[self.real decimalNumberByMultiplyingBy:number.real] decimalNumberByAdding:[self.imaginary decimalNumberByMultiplyingBy:number.imaginary]];
         DecimalNumber *imaginary  =[[self.real decimalNumberByMultiplyingBy:number.imaginary] decimalNumberByAdding:[self.imaginary decimalNumberByMultiplyingBy:number.real]];
         imaginary.imaginary=YES;
         answer.imaginary=imaginary;
@@ -321,32 +392,72 @@
             answer=[answer multiplyBy:baseNumber];
         }
         
-    } else {
+    } else { //not whole number exponents
         answer=[NumberValue number:[self.real toPower:exponent.real]];
     }
     return answer;
 }
 
+//returns a zero, with the same error as the receiver
 - (NumberValue *)prepareForUnaryOperation {
-    NumberValue *answer = [NumberValue value:0];
+    NumberValue *answer = [NumberValue zero];
     answer.error=self.error;
     return answer;
 }
 
-- (NumberValue *)absoluteValue {
+- (NumberValue *)absoluteValue {//distance from zero on complex plane
     NumberValue *answer = [self prepareForUnaryOperation];
-    answer.real=[[[self.real decimalNumberByMultiplyingBy:self.real] decimalNumberBySubtracting:[self.imaginary decimalNumberByMultiplyingBy:self.imaginary]] squareRoot];
+    if ([self.imaginary isZero]||!self.imaginary) {
+        answer.real = [self.real absoluteValue];
+    } else {
+        answer.real=[[[self.real decimalNumberByMultiplyingBy:self.real] decimalNumberBySubtracting:[self.imaginary decimalNumberByMultiplyingBy:self.imaginary]] squareRoot];
+    }
     return answer;
+}
+
+- (NumberValue *)negate {
+    return [self multiplyBy:[NumberValue negativeOne]];
+}
+
+- (NumberValue *)reciprocal {
+    return [[NumberValue number:[DecimalNumber one]] divideBy:self];
 }
 
 - (NumberValue *)squareRoot {
     NumberValue *answer = [self prepareForUnaryOperation];
-    if (self.imaginaryPart) {
-        return [NumberValue error:ERROR_COMPLEX];//!deal with sqrt(i) here!
+    if (![self.imaginary isZero]) { //imaginary is nonzero! Untested
+        //deal with sqrt(i) here
+        if (![self.real isZero]) { //real is nonzero!
+            //sqrt(a+bi)
+            //equation from http://www.physicsforums.com/showthread.php?t=303777
+            DecimalNumber *abs = [self absoluteValue].real; //sqrt(a^2+b^2)
+            DecimalNumber *half = [DecimalNumber oneHalf];
+            DecimalNumber *real = [[half decimalNumberByMultiplyingBy:[abs decimalNumberByAdding:self.real]] squareRoot];
+            DecimalNumber *imaginary = [[half decimalNumberByMultiplyingBy:[abs decimalNumberBySubtracting:self.real]] squareRoot];
+            imaginary.imaginary=YES;
+            
+            answer.real = real;
+            answer.imaginary=imaginary;
+            
+        } else { //real is zero
+            //sqrt(bi)
+            NumberValue *sqrti = [[[NumberValue one] add:[NumberValue i]] divideBy:[NumberValue number:[[DecimalNumber two] squareRoot]]]; //from http://www.wolframalpha.com/input/?i=sqrt(i)&incTime=true, sqrt(i) = (1+i)/sqrt(2)
+            NumberValue *negativeMultiplier = [NumberValue one]; //multiply by 1 if nonnegative, i if negative
+            if (self.imaginary.negative) {
+                negativeMultiplier = [NumberValue i];
+            }
+            DecimalNumber *absoluteValue = [self.imaginary absoluteValue]; //real, positive number
+            NumberValue *sqrtAbsoluteValue = [NumberValue number:[absoluteValue squareRoot]];
+            NumberValue *sqrt = [[sqrti multiplyBy:negativeMultiplier] multiplyBy:sqrtAbsoluteValue];
+            
+            answer.real = sqrt.real;
+            answer.imaginary=sqrt.imaginary;
+        }
+        
     } else {
-        if (self.value<0) {
+        if ([self.real negative]) {
             answer.imaginary=[self.real squareRoot];
-        } else if (self.value>0) {
+        } else { //positive
             answer.real=[self.real squareRoot];
         }
     }
@@ -357,40 +468,60 @@
     return [self multiplyBy:self];
 }
 
-- (NumberAngle *)inverseCosine {
-    NumberAngle *angle = [[NumberAngle alloc] init];
-    angle.value=acos(self.value);
+- (NumberAngle *)arcsine {
+    NumberAngle *angle = [[NumberAngle alloc] initWithValue:asin(self.value)];
+    angle.numberValue.error = self.error;
     return angle;
 }
-
-- (NumberAngle *)arcsine {
-    return [[NumberAngle alloc] initWithValue:asin(self.value)];
-}
 - (NumberAngle *)arccosine {
-    return [[NumberAngle alloc] initWithValue:acos(self.value)];
+    NumberAngle *angle = [[NumberAngle alloc] initWithValue:acos(self.value)];
+    angle.numberValue.error = self.error;
+    return angle;
 }
 - (NumberAngle *)arctangent {
-    return [[NumberAngle alloc] initWithValue:atan(self.value)];
+    NumberAngle *angle = [[NumberAngle alloc] initWithValue:atan(self.value)];
+    angle.numberValue.error = self.error;
+    return angle;
 }
 - (NumberAngle *)arccosecant {
-    NumberAngle *angle = [[NumberAngle alloc] initWithValue:asin(1/self.value)];
-    if (!self.value) {
-        angle.numberValue.error=@"Divide By Zero";
-    }
+    NumberAngle *angle = [[self reciprocal] arcsine];
     return angle;
 }
 - (NumberAngle *)arcsecant {
-    NumberAngle *angle = [[NumberAngle alloc] initWithValue:acos(1/self.value)];
-    if (!self.value) {
-        angle.numberValue.error=@"Divide By Zero";
-    }
+    NumberAngle *angle = [[self reciprocal] arccosine];
     return angle;
 }
 - (NumberAngle *)arccotangent {
-    NumberAngle *angle = [[NumberAngle alloc] initWithValue:atan(1/self.value)];
-    if (!self.value) {
-        angle.numberValue.error=@"Divide By Zero";
-    }
+    NumberAngle *angle = [[self reciprocal] arctangent];
+    return angle;
+}
+
+//inverse hyperbolic trig!
+- (NumberAngle *)hyperbolicArcsine {
+    NumberAngle *angle = [[NumberAngle alloc] initWithValue:asinh(self.value)];
+    angle.numberValue.error = self.error;
+    return angle;
+}
+- (NumberAngle *)hyperbolicArccosine {
+    NumberAngle *angle = [[NumberAngle alloc] initWithValue:acosh(self.value)];
+    angle.numberValue.error = self.error;
+    return angle;
+}
+- (NumberAngle *)hyperbolicArctangent {
+    NumberAngle *angle = [[NumberAngle alloc] initWithValue:atanh(self.value)];
+    angle.numberValue.error = self.error;
+    return angle;
+}
+- (NumberAngle *)hyperbolicArccosecant {
+    NumberAngle *angle = [[self reciprocal] hyperbolicArcsine];
+    return angle;
+}
+- (NumberAngle *)hyperbolicArcsecant {
+    NumberAngle *angle = [[self reciprocal] hyperbolicArccosine];
+    return angle;
+}
+- (NumberAngle *)hyperbolicArccotangent {
+    NumberAngle *angle = [[self reciprocal] hyperbolicArctangent];
     return angle;
 }
 
@@ -423,26 +554,27 @@
     if (self.error) {
         return self.error;
     }
-    BOOL(^substantialDouble)(double) = ^(double value) {
+    BOOL(^substantialDouble)(double) = ^BOOL(double value) {
         double minimum=-1*pow(10,-50);
         double maximum=pow(10, -50);
-        BOOL big = !((minimum<value)&&(value<maximum));
-        return big;
+        BOOL small = (minimum<value)&&(value<maximum);
+        return !small;
     };
     NSString *(^realimagDisplay)(DecimalNumber *, DecimalNumber *) = ^NSString *(DecimalNumber * realDecimal, DecimalNumber * imagDecimal) {
         NSString *displayString;
+        //get double values, but only use them to determine whether to display real or imag parts
         double imag = [imagDecimal doubleValue];
-        double real=[realDecimal doubleValue];
+        double real = [realDecimal doubleValue];
         if (substantialDouble(imag)) {
             BOOL imaginaryPartIsNegative = imag<0;
             if (imaginaryPartIsNegative) {
-                imagDecimal = [imagDecimal decimalNumberByMultiplyingBy:[DecimalNumber number:-1]];
+                imagDecimal = [imagDecimal decimalNumberByMultiplyingBy:[[DecimalNumber alloc]  initWithInt:-1]];
                 imag*=-1;
             }
-            NSString *imagDisplay=[NSNumberFormatter stringFromDecimal:imagDecimal];
-            if (imag==1) imagDisplay=@"i";
+            NSString *imagDisplay=[NSNumberFormatter stringFromDecimal:imagDecimal]; //display of decimal number
+            if ([imagDisplay isEqualToString:@"1i"]) imagDisplay=@"i"; //if the imaginary is 1i, display i
             if (substantialDouble(real)) {
-                NSString *realDisplay = [NSNumberFormatter stringFromDecimal:realDecimal];
+                NSString *realDisplay = [NSNumberFormatter stringFromDecimal:realDecimal];//display of decimal number
                 if (imaginaryPartIsNegative) {
                     displayString = [NSString stringWithFormat:@"%@-%@", realDisplay, imagDisplay];
                 } else {
@@ -589,7 +721,7 @@
 
 - (id)init {
     if (self=[super init]) {
-        self.numberValue=[NumberValue value:0];
+        self.numberValue=[NumberValue zero];
     }
     return self;
 }
@@ -613,47 +745,123 @@
     }
 }
 
-- (NumberValue *)sine {
-#warning USE_TAYLOR_SERIES
-    double sine = sin(self.value);
-    if ((sine>pow(10, -14))||(sine<-1*pow(10, -14))) {
-        
-        return [NumberValue value:sine];
-    } else {
-        return [NumberValue value:0];
+- (id)copy {
+    NumberAngle *angle = [[NumberAngle alloc] initWithNumberValue:[self.numberValue copy]];
+    return angle;
+}
+
+//from 0 to 2π
+- (NumberAngle *)simplified {
+    NumberValue *number = [self.numberValue copy];
+    NumberValue *twoPi = [NumberValue number:[DecimalNumber twoPi]];
+    while (number.value>2*M_PI) {
+        number = [number subtract:twoPi];
     }
+    while (number.value<0) {
+        number = [number add:twoPi];
+    }
+    return [[NumberAngle alloc] initWithRadians:number];
 }
 
 - (double)value {
     return [[self numberValue] value];
 }
 
+#define SINE_POWER 25
+- (NumberValue *)sine {
+    //uses taylor series
+    //x-x^3/6+x^5/120...
+    NumberAngle *simplified = [self simplified];
+    DecimalNumber *x = simplified.numberValue.real;
+    DecimalNumber *answer = [x decimalCopy];
+    BOOL add = NO;
+    for (int power = 3; power<=SINE_POWER; power+=2) {
+        DecimalNumber *toPower = [x toIntegerPower:power];
+        DecimalNumber *factorialNumber = [DecimalNumber integer:factorial(power)];
+        DecimalNumber *term = [toPower decimalNumberByDividingBy:factorialNumber];
+        if (add) {
+            answer = [answer decimalNumberByAdding:term];
+        } else {
+            answer = [answer decimalNumberBySubtracting:term];
+        }
+        add = !add;
+    }
+    return [NumberValue number:answer];
+}
+
+#define COSINE_POWER 25
 - (NumberValue *)cosine {
-    return [NumberValue value:cos(self.value)];
+    //uses taylor series
+    //1-x^2/2+x^4/24...
+    NumberAngle *simplified = [self simplified];
+    DecimalNumber *x = simplified.numberValue.real;
+    DecimalNumber *answer = [DecimalNumber one];
+    BOOL add = NO;
+    for (int power = 2; power<=COSINE_POWER; power+=2) {
+        DecimalNumber *toPower = [x toIntegerPower:power];
+        DecimalNumber *factorialNumber = [DecimalNumber integer:factorial(power)];
+        DecimalNumber *term = [toPower decimalNumberByDividingBy:factorialNumber];
+        if (add) {
+            answer = [answer decimalNumberByAdding:term];
+        } else {
+            answer = [answer decimalNumberBySubtracting:term];
+        }
+        add=!add;
+    }
+    return [NumberValue number:answer];
 }
 - (NumberValue *)tangent {
-    return [NumberValue value:tan(self.value)];
+    //divides sin/cos
+    
+    return [[self sine] divideBy:[self cosine]];
 }
 - (NumberValue *)cosecant {
-    NumberValue *csc = [NumberValue value:1/sin(self.value)];
-    if (!sin(self.value)) {
-        csc.error=@"Divide By Zero";
-    }
-    return csc;
+    // reciprocal of sine
+    return [[self sine] reciprocal];
 }
 - (NumberValue *)secant {
-    NumberValue *csc = [NumberValue value:1/cos(self.value)];
-    if (!cos(self.value)) {
-        csc.error=@"Divide By Zero";
-    }
-    return csc;
+    // reciprocal of cosine
+    return [[self cosine] reciprocal];
 }
 - (NumberValue *)cotangent {
-    NumberValue *csc = [NumberValue value:1/tan(self.value)];
-    if (!tan(self.value)) {
-        csc.error=@"Divide By Zero";
-    }
-    return csc;
+    // reciprocal of tangent
+    return [[self cosine] divideBy:[self sine]];
+}
+
+- (NumberValue *)hyperbolicSine {
+    //sinhx = (e^x-e^-x)/2
+    NumberAngle *simplified = [self simplified];
+    NumberValue *x = simplified.numberValue;
+    NumberValue *eToThe = [[NumberValue e] toPower:x]; //need to make this always work, even for imaginary x
+    NumberValue *eToTheNegative = [eToThe reciprocal];//e^-x = 1/e^x
+    NumberValue *result = [[eToThe subtract:eToTheNegative] divideBy:[NumberValue two]];
+    return result;
+}
+
+- (NumberValue *)hyperbolicCosine {
+    //coshx = (e^x-e^-x)/2
+    NumberAngle *simplified = [self simplified];
+    NumberValue *x = simplified.numberValue;
+    NumberValue *eToThe = [[NumberValue e] toPower:x]; //need to make this always work, even for imaginary x
+    NumberValue *eToTheNegative = [eToThe reciprocal];//e^-x = 1/e^x
+    NumberValue *result = [[eToThe add:eToTheNegative] divideBy:[NumberValue two]];
+    return result;
+}
+
+- (NumberValue *)hyperbolicTangent {
+    return [[self hyperbolicSine] divideBy:[self hyperbolicCosine]];
+}
+
+- (NumberValue *)hyperbolicCotangent {
+    return [[self hyperbolicCosine] divideBy:[self hyperbolicSine]];
+}
+
+- (NumberValue *)hyperbolicSecant {
+    return [[self hyperbolicCosine] reciprocal];
+}
+
+- (NumberValue *)hyperbolicCosecant {
+    return [[self hyperbolicSine] reciprocal];
 }
 
 - (NumberValue *)cis {
@@ -771,7 +979,11 @@
 }
 
 + (NumberCoordinate *)blankCoordinate {
-    return [[NumberCoordinate alloc] initWithX:[NumberValue error:ERROR_BLANKINPUT] y:[NumberValue error:ERROR_BLANKINPUT] z:[NumberValue error:ERROR_BLANKINPUT]];
+    static NumberCoordinate *blankCoordinate;
+    if (!blankCoordinate) {
+        blankCoordinate = [[NumberCoordinate alloc] initWithX:[NumberValue error:ERROR_BLANKINPUT] y:[NumberValue error:ERROR_BLANKINPUT] z:[NumberValue error:ERROR_BLANKINPUT]];
+    }
+    return blankCoordinate;
 }
 
 - (id)copy {
@@ -843,11 +1055,15 @@
     NumberValue *magnitude2= [vector magnitude];
     NumberValue *denominator=[magnitude1 multiplyBy:magnitude2];
     NumberValue *cosinetheta=[numerator divideBy:denominator];
-    return [cosinetheta inverseCosine];
+    return [cosinetheta arccosine];
 }
 
 + (NumberVector *)blankVector {
-    return [[NumberVector alloc] initWithX:[NumberValue error:ERROR_BLANKINPUT] y:[NumberValue error:ERROR_BLANKINPUT] z:[NumberValue error:ERROR_BLANKINPUT]];
+    static NumberVector *vector;
+    if (!vector) {
+        vector = [[NumberVector alloc] initWithX:[NumberValue error:ERROR_BLANKINPUT] y:[NumberValue error:ERROR_BLANKINPUT] z:[NumberValue error:ERROR_BLANKINPUT]];
+    }
+    return vector;
 }
 
 - (NumberVector *)sumWithVector:(NumberVector *)vector {
@@ -1032,6 +1248,8 @@
 
 @end
 
+#pragma mark - Matrices
+
 @interface NumberMatrix ()
 
 @property (nonatomic, strong) NSMutableArray *values;//array of numbervalues read like a book
@@ -1067,13 +1285,14 @@
 }
 
 - (void)deleteColumn:(unsigned int)column {
-    for (int row = self.rows; row>=1; row--) {
+    for (int row = self.rows; row>=1; row--) {//must go backward to keep the ordering straight
         int indexToDelete = [self indexOfColumn:column row:row];
         [self.values removeObjectAtIndex:indexToDelete];
     }
     self.columns--;
 }
 
+//function returns the size of a matrix, like 3 for a 3x3, or 0 if matrix is not square
 - (unsigned int)squareSize {
     if (self.rows==self.columns) {
         return self.rows;
@@ -1082,8 +1301,14 @@
 }
 
 + (NumberValue *)defaultValue {
-    return [NumberValue value:0];
+    static NumberValue *defaultValue;
+    if (!defaultValue) {
+        defaultValue = [[NumberValue alloc] init];
+    }
+    return defaultValue;
 }
+
+@synthesize values=_values;
 
 - (NSMutableArray *)values {
     if (!_values) {
@@ -1095,18 +1320,28 @@
     return _values;
 }
 
-- (int)indexOfColumn:(int)column row:(int)row {
+- (int)indexOfColumn:(int)column row:(int)row {//column and row start at 1 and go to [matrix].columns and [matrix].rows
     return (row-1)*self.columns+(column-1);//reads like book
 }
 
+//column and row start at 1 and go to [matrix].columns and [matrix].rows
 - (NumberValue *)valueAtColumn:(int)column row:(int)row {
     int index = [self indexOfColumn:column row:row];
     return [self.values objectAtIndex:index];
 }
 
+//column and row start at 1 and go to [matrix].columns and [matrix].rows
 - (void)setValue:(NumberValue *)value atColumn:(int)column row:(int)row {
     int index = [self indexOfColumn:column row:row];
     [self.values replaceObjectAtIndex:index withObject:value];
+}
+
+- (void)setValues:(NSArray *)values {
+    if ([values allObjectsAreOfClass:[NumberValue class]]) {
+        if (values.count==self.rows*self.columns) {
+            _values=[values mutableCopy];
+        }
+    }
 }
 
 - (NumberValue *)topLeft {
@@ -1141,12 +1376,30 @@
     [self setValue:bottomRight atColumn:self.columns row:self.rows];
 }
 
+- (NSString *)description { //for logging
+    return [NSString stringWithFormat:@"%dx%d Matrix with values:%@", self.rows, self.columns, self.values];
+}
+
++ (void)invalidCreationWithColumns:(int)columns rows:(int)rows {
+    [NSException raise:@"NumberMatrix Creation Exception" format:@"NumberMatrix must be created with positive row and column counts. Rows:%d and Columns:%d are invalid", rows, columns];
+}
+
 - (id)initWithColumns:(int)columns rows:(int)rows {
+    if (columns<1 || rows<1) {
+        [self.class invalidCreationWithColumns:columns rows:rows];
+        return nil;
+    }
+    
     if (self=[super init]) {
         self.rows=rows;
         self.columns=columns;
     }
     return self;
+}
+
+- (id)init {
+    [self.class invalidCreationWithColumns:0 rows:0];
+    return nil;
 }
 
 - (NumberMatrix *)copy {
@@ -1168,20 +1421,22 @@
         //alternate + - + along top row
         NumberValue *sum = [NumberValue value:0];
         
-        BOOL positive = YES;
         for (int column = 1; column<=self.columns; column++) {
-            int positiveOrNegative = (((int)positive)*2)-1;
-            NumberValue *multiplier = [NumberValue value:positiveOrNegative];//1 or -1
-            NumberValue *coefficient = [[self valueAtColumn:column row:1] multiplyBy:multiplier];//go along top with + and -
+            int row = 1; // go across the top
+            BOOL subtract = (column+row)%2;//negative if column+row is odd
+            NumberValue *coefficient = [self valueAtColumn:column row:row];
             
             NumberMatrix *minorMatrix = [self copy];
-            [minorMatrix deleteRow:1];
+            [minorMatrix deleteRow:row];
             [minorMatrix deleteColumn:column];
             NumberValue *minorDeterminant = [minorMatrix determinant];
             NumberValue *term = [coefficient multiplyBy:minorDeterminant];
-            sum = [sum add:term];
-            
-            positive=!positive;//alternate
+            //go along top with + and -
+            if (subtract) {
+                sum = [sum subtract:term];
+            } else {//add
+                sum = [sum add:term];
+            }
         }
         
         determinant=sum;
@@ -1261,6 +1516,217 @@
     }
     sum.name=[NSString stringWithFormat:@"%@ + %@", self.name, matrix.name];
     return sum;
+}
+
+//creates the cofactor matrix. returns nil if reciever is not square
+- (NumberMatrix *)cofactorMatrix {
+    unsigned int matrixSize = [self squareSize];
+    NumberMatrix *cofactorMatrix;
+    if (matrixSize) {
+        cofactorMatrix = [[NumberMatrix alloc] initWithColumns:matrixSize rows:matrixSize];
+        
+        for (int column = 1; column<=self.columns; column++) {
+            for (int row = 1; row<=self.rows; row++) {
+                NumberMatrix *cofactorElementMatrix = [self copy];//cofactor element matrix is the original matrix with the row and column of the element deleted
+                [cofactorElementMatrix deleteColumn:column];
+                [cofactorElementMatrix deleteRow:row];
+                NumberValue *cofactorElement = [cofactorElementMatrix determinant];
+                BOOL negativeInSignMatrix = (row+column)%2; //if row+column is odd, sign matrix is negative
+                if (negativeInSignMatrix) {
+                    cofactorElement = [cofactorElement negate];
+                }
+                
+                [cofactorMatrix setValue:cofactorElement atColumn:column row:row];
+            }
+        }
+    }
+    cofactorMatrix.name=[NSString stringWithFormat:@"Cofactor(%@)", self.name];
+    return cofactorMatrix;
+}
+
+//flips rows and columns
+- (NumberMatrix *)transpose {
+    NumberMatrix *transpose = [[NumberMatrix alloc] initWithColumns:self.rows rows:self.columns];//flipped intentionally
+    
+    for (int row=1; row<=self.rows; row++) {
+        for (int column=1; column<=self.columns; column++) {
+            NumberValue *element = [[self valueAtColumn:column row:row] copy];
+            [transpose setValue:element atColumn:row row:column];//this are flipped
+        }
+    }
+    transpose.name=[NSString stringWithFormat:@"T(%@)", self.name];
+    return transpose;
+}
+
+//transpose of cofactor matrix
+- (NumberMatrix *)adjoint {
+    NumberMatrix *adjoint = [[self cofactorMatrix] transpose];
+    adjoint.name = [NSString stringWithFormat:@"Adjoint(%@)", self.name];
+    return adjoint;
+}
+
+#define INVERSE_BY_ADJOINT_METHOD 1 //either 1 or 0 work, I don't know which is faster. 1 seems more exact.
+
+//inverse of a matrix! the return value, multiplied by the reciever, should yield the identity matrix
+- (NumberMatrix *)inverse {
+    NumberMatrix *inverse;
+    NumberValue *determinant = [self determinant]; //for self to be invertible, determinant must exist and be nonzero
+    if ([determinant nonZero]) {//determinant exists (square matrix) and is nonzero (invertible)
+#if INVERSE_BY_ADJOINT_METHOD
+         if ([self squareSize]==1) {
+             //inverse of 1x1 matrix is 1/value because inverse*value=1
+             inverse = [[NumberMatrix alloc] initWithColumns:1 rows:1];
+             inverse.topLeft=[self.topLeft reciprocal];
+         } else {
+             //inverse of A is 1/|A| * adjoint(A)
+             NumberMatrix *adjoint = [self adjoint];
+             NumberValue *reciprocalOfDeterminant = [determinant reciprocal];
+             inverse = [adjoint scalarMultiply:reciprocalOfDeterminant];
+         }
+#else
+        
+        NumberMatrix *augmentedMatrix = [self copy];
+        for (int column = 1; column<=self.columns; column++) {
+            [augmentedMatrix appendColumn];
+            [augmentedMatrix setValue:[NumberValue one] atColumn:column+self.columns row:column];
+        }
+        NumberMatrix *solved = [augmentedMatrix solvedAugmentedMatrix];
+        for (int column = 1; column<=self.columns; column++) {
+            [solved deleteColumn:1];
+        }
+        inverse = solved;
+#endif
+    }
+    inverse.name = [NSString stringWithFormat:@"1/(%@)", self.name];
+    return inverse;
+}
+
+- (BOOL)diagonalIsNonZero {
+    BOOL nonZero = YES;
+    for (int column = 1; column<self.rows; column++) {
+        nonZero = nonZero && [[self valueAtColumn:column row:column] nonZero];
+    }
+    return nonZero;
+}
+
+- (int)randomRowIndexWhereColumnIsNonZero:(int)column { //if there is not one, returns 0
+    NSArray *randomRows = [ProgramBrain randomlyOrderedNumbersBetweenMin:1 andMax:self.rows];
+    for (NSNumber *rowNumber in randomRows) {
+        int row = [rowNumber intValue];
+        if ([[self valueAtColumn:column row:row] nonZero]) {
+            return row;
+        }
+    }
+    return 0;
+}
+
+- (NSMutableArray *)rowsWhereColumnIsNonZero:(int)column {
+    NSMutableArray *rows = [NSMutableArray arrayWithCapacity:self.rows];
+    for (int row = 1; row<=self.rows; row++) {
+        if ([[self valueAtColumn:column row:row] nonZero]) {
+            [rows addObject:[NSNumber numberWithInt:row]];
+        }
+    }
+    return rows;
+}
+
+- (void)makeDiagonalNonZero { //untested
+    int index = 0;//don't let index get above 30 (making diagonal not zero would be impossible)
+    while (![self diagonalIsNonZero] && index<30) {
+        
+        /*
+        NSMutableDictionary *possibleRowsForColumns = [NSMutableDictionary dictionaryWithCapacity:self.rows];
+        NSMutableDictionary *rowForColumn = [NSMutableDictionary dictionaryWithCapacity:self.rows];
+        for (int column = 1; column<=self.rows; column++) {
+            NSMutableArray *possibleRows = [self rowsWhereColumnIsNonZero:column];
+            [possibleRowsForColumns setObject:possibleRows forKey:[NSNumber numberWithInt:column]];
+        }
+        for (int iteration = 0; iteration<10; iteration++) {//do this a few times
+            
+            for (int column = 1; column<=self.rows; column++) {
+                NSNumber *columnNumber = [NSNumber numberWithInt:column];
+                NSMutableArray *possibleRows = [possibleRowsForColumns objectForKey:columnNumber];
+                if (![possibleRows count]) return; //impossible, no possible rows
+                if ([possibleRows count]==1) {
+                    [rowForColumn setObject:[possibleRows objectAtIndex:0] forKey:columnNumber];
+                }
+            }
+        }
+        NSLog(@"Taken Rows");
+         */
+        
+        for (int column = 1; column<=self.rows; column++) {
+            int rowToSwap = [self randomRowIndexWhereColumnIsNonZero:column];
+            if (rowToSwap) { //otherwise, will not work, because there is not row where the column has any value
+                [self swapRow:column withRow:rowToSwap];
+            } else {
+                return;
+            }
+        }
+        
+        
+        index++;
+    }
+}
+
+//solves an augmented matrix. The left partition of an augmented matrix is a square.
+- (NumberMatrix *)solvedAugmentedMatrix {
+    NumberMatrix *augmented;
+    if (self.rows<self.columns) {//rows must be fewer than columns
+        augmented = [self copy];//work with copy
+        [augmented makeDiagonalNonZero];
+        for (int column = 1; column<=self.rows; column++) {//go through every column in the left partition
+            
+            //first make a 1 where row==column, on diagonal
+            NumberValue *currentValue = [augmented valueAtColumn:column row:column];
+            [augmented multiplyRow:column byScalar:[currentValue reciprocal]];
+            
+            for (int row=1; row<=self.rows; row++) {//go through rows, skipping the diagonal
+                if (row!=column) {//skip the diagonal
+                    
+                    currentValue = [augmented valueAtColumn:column row:row]; //must become 0
+                    //not on diagonal, value should be zero
+                    NumberValue *multiplier = [currentValue negate]; // x add to 1 multiplied by negative x to get 0
+                    //multiply row on diagonal by negative of currentvalue, then add to current value and store in current row
+                    [augmented multiplyRow:column byScalar:multiplier thenAddToAndStoreInRow:row];
+                }
+            }
+        }
+    
+    }
+    augmented.name = [NSString stringWithFormat:@"Solve(%@)", self.name];
+    return augmented;
+}
+
+//row operations
+- (void)multiplyRow:(int)row byScalar:(NumberValue *)scalar {
+    for (int column = 1; column<=self.columns; column++) {
+        NumberValue *currentValue = [self valueAtColumn:column row:row];
+        NumberValue *multiplied = [currentValue multiplyBy:scalar];
+        [self setValue:multiplied atColumn:column row:row];
+    }
+}
+
+- (void)multiplyRow:(int)row byScalar:(NumberValue *)scalar thenAddToAndStoreInRow:(int)destinationRow { //probably trying to get a zero
+    for (int column = 1; column<=self.columns; column++) {
+        NumberValue *valueInMultipliedRow = [self valueAtColumn:column row:row];
+        NumberValue *multiplied = [valueInMultipliedRow multiplyBy:scalar];
+        NumberValue *valueInDestinationRow = [self valueAtColumn:column row:destinationRow];
+        NumberValue *added = [valueInDestinationRow add:multiplied];
+        
+        [added roundToZeroIfClose];//if really close to zero, become zero
+        
+        [self setValue:added atColumn:column row:destinationRow];
+    }
+}
+
+- (void)swapRow:(int)row1 withRow:(int)row2 {
+    for (int column = 1; column<=self.columns; column++) {
+        NumberValue *in1 = [self valueAtColumn:column row:row1];
+        NumberValue *in2 = [self valueAtColumn:column row:row2];
+        [self setValue:in1 atColumn:column row:row2];
+        [self setValue:in2 atColumn:column row:row1];
+    }
 }
 
 #pragma mark - Archiving
@@ -1371,14 +1837,21 @@
 }
 
 - (NumberValue *)geometricMean {
-    NumberValue *product = [NumberValue value:1];
-    for (NumberValue *value in self.listValues) {
-        product=[product multiplyBy:value];
+    //geometric mean of a list is the length's root of the product of all values
+    //for example, geometric mean of three numbers is cube root of the product of the three numbers
+    //described here: http://en.wikipedia.org/wiki/Geometric_mean
+    //can also be calculated by taking the product of the length's root of each number
+    
+    DecimalNumber *root = [[DecimalNumber alloc] initWithInt:self.length];
+    
+    DecimalNumber *product = [[DecimalNumber alloc] initWithInt:1];//start at one and multiply from here
+    for (NumberValue *value in self.listValues) {//for every list value
+        DecimalNumber *realNumber = value.real;//this decreases functionality, for example, geometric mean of i*i*i*i will no longer work
+        DecimalNumber *rootedNumber = [realNumber integerRoot:root];//take the root
+        NSLog(@"%@ root of %@ is %@", root, realNumber, rootedNumber);
+        product=[product decimalNumberByMultiplyingBy:rootedNumber];
     }
-    DecimalNumber *number = product.real;
-    DecimalNumber *root = [DecimalNumber number:self.length];
-    DecimalNumber *geometric = [number integerRoot:root];
-    NumberValue *geoMean = [NumberValue number:geometric];
+    NumberValue *geoMean = [NumberValue number:product];
     return geoMean;
 }
 

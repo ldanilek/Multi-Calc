@@ -43,6 +43,7 @@ typedef enum {
 + (NumberValue *)arithmeticMeanOfNumbers:(NumberValue *)numbersToAverage, ... NS_REQUIRES_NIL_TERMINATION;
 
 - (BOOL)isEqualToNumber:(NumberValue *)number;
+- (BOOL)looksLikeNumber:(NumberValue *)number; //compares display strings. like approximately equal to method
 
 @property (nonatomic, strong) DecimalNumber *real;
 @property (nonatomic, strong) DecimalNumber *imaginary;
@@ -53,9 +54,12 @@ typedef enum {
 @property (nonatomic, strong) NSString * error;//nil if no error
 
 + (NumberValue *)zero;
++ (NumberValue *)i;
 + (NumberValue *)one;
++ (NumberValue *)negativeOne;
 + (NumberValue *)two;
 + (NumberValue *)pi;
++ (NumberValue *)e;
 + (NumberValue *)value:(double)value;
 + (NumberValue *)integer:(NSInteger)integer;
 + (NumberValue *)error:(NSString *)error;
@@ -63,9 +67,12 @@ typedef enum {
 - (id)initWithRadius:(DecimalNumber *)radius angle:(DecimalNumber *)angle;
 
 - (BOOL)isZero;
+- (BOOL)nonZero;
 
 - (BOOL)goodNumber;
 - (BOOL)goodAndNotBlank;
+
+- (void)roundToZeroIfClose;
 
 //for cis and re^thetai notation
 @property (nonatomic,readonly) DecimalNumber *radius;
@@ -79,6 +86,8 @@ typedef enum {
 - (NumberValue *)absoluteValue;
 - (NumberValue *)squareRoot;
 - (NumberValue *)square;
+- (NumberValue *)negate;
+- (NumberValue *)reciprocal;
 
 - (NumberAngle *)arcsine;
 - (NumberAngle *)arccosine;
@@ -86,6 +95,13 @@ typedef enum {
 - (NumberAngle *)arccosecant;
 - (NumberAngle *)arcsecant;
 - (NumberAngle *)arccotangent;
+
+- (NumberAngle *)hyperbolicArcsine;
+- (NumberAngle *)hyperbolicArccosine;
+- (NumberAngle *)hyperbolicArctangent;
+- (NumberAngle *)hyperbolicArccosecant;
+- (NumberAngle *)hyperbolicArcsecant;
+- (NumberAngle *)hyperbolicArccotangent;
 
 - (NumberValue *)integer;
 - (NumberValue *)logBase10;
@@ -100,16 +116,16 @@ typedef enum {
 
 @interface NumberAngle : NSObject <NumberWrapper>
 
-- (id)initWithRadians:(NumberValue *)radians;
+- (id)initWithRadians:(NumberValue *)radians; //input must be radians
 
 - (void)moveToQuadrant:(int)quadrant;
 
-- (id)initWithNumberValue:(NumberValue *)value;
-- (id)initWithValue:(double)value;
+- (id)initWithNumberValue:(NumberValue *)value; //input default, radians or degrees. Input will be converted into and stored in radians
+- (id)initWithValue:(double)value; //input radians
 
 @property (nonatomic, strong) NumberValue *numberValue;//in radians, setting and retrieving
 - (BOOL)good;
-@property (nonatomic) double value;//determined by radians setting
+@property (nonatomic) double value;// radians retrieving, default setting?
 @property (nonatomic, readonly) double radianValue;//in radians, setting and retrieving
 
 + (NumberAngle *)value:(double)value;
@@ -122,7 +138,17 @@ typedef enum {
 - (NumberValue *)secant;
 - (NumberValue *)cotangent;
 
+- (NumberValue *)hyperbolicSine;
+- (NumberValue *)hyperbolicCosine;
+- (NumberValue *)hyperbolicTangent;
+- (NumberValue *)hyperbolicCosecant;
+- (NumberValue *)hyperbolicSecant;
+- (NumberValue *)hyperbolicCotangent;
+
 - (NumberValue *)cis;
+
+//between 0 and 2π radians
+- (NumberAngle *)simplified;
 
 @end
 
@@ -180,14 +206,18 @@ typedef enum {
 
 @property (nonatomic) int columns;
 @property (nonatomic) int rows;
+
 - (NumberValue *)valueAtColumn:(int)column row:(int)row;
 - (void)setValue:(NumberValue *)value atColumn:(int)column row:(int)row;
+
 @property (nonatomic) NumberValue * topLeft;
 @property (nonatomic) NumberValue * topRight;
 @property (nonatomic) NumberValue * bottomLeft;
 @property (nonatomic) NumberValue * bottomRight;
-- (id)initWithColumns:(int)columns rows:(int)rows;
-- (NumberValue *)determinant;//not completely done
+
+- (id)initWithColumns:(int)columns rows:(int)rows; //designated initializer. Must use.
+- (void)setValues:(NSMutableArray *)values; //input is checked and copied before storage
+
 - (void)appendRow;
 - (void)appendColumn;
 - (void)deleteRow:(unsigned int)row;
@@ -198,6 +228,18 @@ typedef enum {
 - (NumberMatrix *)multiplyBy:(NumberMatrix *)matrix;
 - (NumberMatrix *)scalarMultiply:(NumberValue *)scalar;
 - (NumberMatrix *)addMatrix:(NumberMatrix *)matrix;
+
+- (NumberValue *)determinant;
+- (NumberMatrix *)cofactorMatrix;
+- (NumberMatrix *)transpose;
+- (NumberMatrix *)adjoint;
+- (NumberMatrix *)inverse;
+
+- (NumberMatrix *)solvedAugmentedMatrix;
+
+//row operations
+- (void)multiplyRow:(int)row byScalar:(NumberValue *)scalar;
+- (void)multiplyRow:(int)row byScalar:(NumberValue *)scalar thenAddToAndStoreInRow:(int)destinationRow;
 
 @end
 

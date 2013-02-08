@@ -8,8 +8,11 @@
 
 #import "ListViewController.h"
 #import "ListBrain.h"
+#import "UIView+Drawing.h"
 
 @interface ListViewController () <UITextFieldDelegate>
+
+@property (weak, nonatomic) IBOutlet UIScrollView *outputScrollView;
 
 @end
 
@@ -193,8 +196,8 @@
         NSString *median = [NSString stringWithFormat:@"Median: %@", [self.brain medianForList:self.listIndex]];
         NSString *mode = [NSString stringWithFormat:@"Mode: %@", [self.brain modeForList:self.listIndex]];
         NSString *arithmeticMean = [NSString stringWithFormat:@"Mean: %@", [self.brain meanForList:self.listIndex]];
-        NSString *geometricMean = [NSString stringWithFormat:@"Geo Mean: %@", [self.brain geometricMeanForList:self.listIndex]];
-        NSString *pop = [NSString stringWithFormat:@"SD: %@", [self.brain populationStandardDeviationForList:self.listIndex]];
+        NSString *geometricMean = [NSString stringWithFormat:@"Geometric Mean: %@", [self.brain geometricMeanForList:self.listIndex]];
+        NSString *pop = [NSString stringWithFormat:@"Population SD: %@", [self.brain populationStandardDeviationForList:self.listIndex]];
         NSString *sample = [NSString stringWithFormat:@"Sample SD: %@", [self.brain sampleStandardDeviationForList:self.listIndex]];
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
             self.medianLabel.text=median;
@@ -212,6 +215,31 @@
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
     [self.scrollView flashScrollIndicators];
+    
+    self.outputScrollView.contentSize=[self.sampleStandardDeviationLabel bottomRight];
+    [self.outputScrollView flashScrollIndicators];
+}
+
+#define PORTRAIT_HEIGHTS 200
+#define LANDSCAPE_HEIGHTS 106
+
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    if (UIUserInterfaceIdiomPhone==UI_USER_INTERFACE_IDIOM()) {//phone layout bug
+        if (UIInterfaceOrientationIsLandscape(self.interfaceOrientation)) {
+            if (self.scrollView.frame.size.height==PORTRAIT_HEIGHTS) { // landscape, but still portrait height
+                [self.scrollView setSize:CGSizeMake(self.scrollView.frame.size.width, LANDSCAPE_HEIGHTS)];
+                [self.outputScrollView setSize:CGSizeMake(self.outputScrollView.frame.size.width, LANDSCAPE_HEIGHTS)];
+            }
+        } else {
+            if (self.scrollView.frame.size.height==LANDSCAPE_HEIGHTS) {
+                [self.scrollView setSize:CGSizeMake(self.scrollView.frame.size.width, PORTRAIT_HEIGHTS)];
+                [self.outputScrollView setSize:CGSizeMake(self.outputScrollView.frame.size.width, PORTRAIT_HEIGHTS)];
+            }
+        }
+    }
+    [self.scrollView flashScrollIndicators];
+    [self.outputScrollView flashScrollIndicators];
 }
 
 - (void)viewDidLoad
@@ -234,4 +262,8 @@
     return YES;
 }
 
+- (void)viewDidUnload {
+    [self setOutputScrollView:nil];
+    [super viewDidUnload];
+}
 @end

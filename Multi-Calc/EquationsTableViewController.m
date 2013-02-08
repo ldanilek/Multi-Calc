@@ -37,7 +37,11 @@
 @synthesize brain=_brain;
 
 + (NSArray *)arrayOfKindsOfEquations {
-    return [NSArray arrayWithObjects:@"Function", @"Parametric", @"Polar", @"Implicit", nil];
+    static NSArray *kinds;
+    if (!kinds) {
+        kinds = [NSArray arrayWithObjects:@"Function", @"Parametric", @"Polar", @"Implicit", nil];
+    }
+    return kinds;
 }
 
 //#define SHOULD_NOT_RELOAD_EQUATIONS @"don't reload equations"
