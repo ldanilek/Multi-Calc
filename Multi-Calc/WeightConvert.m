@@ -19,7 +19,7 @@
     ton = [[self.inputs objectAtIndex:4] analyzeExpression].value;
     metricTon = [[self.inputs objectAtIndex:5] analyzeExpression].value;
     
-	if ((gram==NIL_VALUE)||(ounce==NIL_VALUE)||(pound==NIL_VALUE)||(kilogram==NIL_VALUE)||(ton==NIL_VALUE)||(metricTon==NIL_VALUE)) {
+	if (isnan(gram)||isnan(ounce)||isnan(pound)||isnan(kilogram)||isnan(ton)||isnan(metricTon)) {
         self.outputs=[NSArray arrayWithObjects:@"Bad", @"Input", @"", @"", @"", @"", nil];
         return;
     }

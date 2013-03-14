@@ -74,7 +74,7 @@
     self.distance1=[[NumberCoordinate alloc] initWithX:[NumberValue value:0] y:[NumberValue value:0] z:[NumberValue error:ERROR_BLANKINPUT]];
     self.distance2=[[NumberCoordinate alloc] initWithX:[NumberValue value:0] y:[NumberValue value:0] z:[NumberValue error:ERROR_BLANKINPUT]];
     
-    if ((velocity==NIL_VALUE)||(angle==NIL_VALUE)||(desiredDistance==NIL_VALUE)||(desiredHeight==NIL_VALUE)||(gravity==NIL_VALUE)||(initialX==NIL_VALUE)||(initialY==NIL_VALUE)) {
+    if (isnan(velocity)||isnan(angle)||isnan(desiredDistance)||isnan(desiredHeight)||isnan(gravity)||isnan(initialX)||isnan(initialY)) {
         self.outputs=[NSArray arrayWithObjects:@"Bad", @"Input", @"Try", @"Again", @"", @"", @"", nil];
         return;
     }

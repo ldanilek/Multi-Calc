@@ -10,6 +10,9 @@
 #import "ProgramBrain.h"
 
 static double factorial(double n) {
+    if (isnan(n)) {
+        return n;
+    }
     if (n<=1) {
         return 1;
     } else {

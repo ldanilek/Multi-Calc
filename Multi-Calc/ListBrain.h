@@ -23,8 +23,10 @@
 
 - (NSString *)medianForList:(unsigned int)listIndex;
 - (NSString *)modeForList:(unsigned int)listIndex;
-- (NSString *)meanForList:(unsigned int)listIndex;
+- (NSString *)arithmeticMeanForList:(unsigned int)listIndex;
 - (NSString *)geometricMeanForList:(unsigned int)listIndex;
+- (NSString *)harmonicMeanForList:(unsigned int)listIndex;
+- (NSString *)sumForList:(unsigned int)listIndex;
 - (NSString *)populationStandardDeviationForList:(unsigned int)listIndex;
 - (NSString *)sampleStandardDeviationForList:(unsigned int)listIndex;
 

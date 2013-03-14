@@ -46,7 +46,7 @@
     milepersecond = [[self.inputs objectAtIndex:7] analyzeExpression].value;
     light = [[self.inputs objectAtIndex:8] analyzeExpression].value;
     
-    if ((miperhour==NIL_VALUE)||(kmperhour==NIL_VALUE)||(ftpersecond==NIL_VALUE)||(mpersecond==NIL_VALUE)||(knots==NIL_VALUE)||(mileperminute==NIL_VALUE)||(mach==NIL_VALUE)||(milepersecond==NIL_VALUE)||(light==NIL_VALUE)) {
+    if (isnan(miperhour)||isnan(kmperhour)||isnan(ftpersecond)||isnan(mpersecond)||isnan(knots)||isnan(mileperminute)||isnan(mach)||isnan(milepersecond)||isnan(light)) {
         self.outputs=@[@"Invalid"];
         return;
     }

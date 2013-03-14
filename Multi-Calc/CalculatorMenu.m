@@ -490,43 +490,7 @@ static double angleForXY(double x, double y) {
     [self addPicture:@"HelpIcon.png" highlighted:@"SecondHelpIcon.png"toButton:_settingsHelpButton];
     [self labelWithTitle:@"Settings/Help" button:_settingsHelpButton];
 }
-#pragma mark - Life
 
-@synthesize conwayLifeView = _conwayLifeView;
-
-- (void)dismissModalViewControllerAnimated:(BOOL)animated {
-    @try {
-        [super dismissModalViewControllerAnimated:animated];
-    }
-    @catch (NSException *exception) {
-        [self.currentViewController performSegueWithIdentifier:@"Settings" sender:nil];
-    }
-    @finally {
-        
-    }
-    
-    [self.popularityTimer invalidate];
-}
-/*
-- (BOOL)coveredByButtonRect:(CGRect)lifeUnitViewFrame
-{
-    double unitWidth = self.view.bounds.size.width/([self valueForSettingTitle:LIFEWIDTH])-SPACE_WIDTH;
-    double unitHeight = self.view.bounds.size.height/([self valueForSettingTitle:LIFEHEIGHT])-SPACE_WIDTH;
-    for (int row=0; row<=3; row++) {
-        for (int column = 0; column<=1; column++) {
-            CGRect buttonFrame = [self buttonFrameForColumn:column Row:row];
-            CGRect shrunk = buttonFrame;
-            shrunk.origin.x+=unitWidth;
-            shrunk.origin.y+=unitHeight;
-            shrunk.size.width-=(unitWidth+unitWidth);
-            shrunk.size.height-=(unitHeight+unitHeight);
-            if (CGRectContainsRect(shrunk, lifeUnitViewFrame)) {
-                return YES;
-            }
-        }
-    }
-    return NO;
-}*/
 - (void)randomInfo {
     int randomint = rand()%10;
     WebViewController *controller = [[WebViewController alloc] init];
@@ -547,7 +511,7 @@ static double angleForXY(double x, double y) {
         case 3:
             fileName=@"SteveJobs.html";
             break;
-        
+            
         case 4:
             fileName=@"Description.rtf";
             break;
@@ -574,6 +538,27 @@ static double angleForXY(double x, double y) {
     }
 }
 
+- (void)dismissModalViewControllerAnimated:(BOOL)animated {
+    @try {
+        [super dismissModalViewControllerAnimated:animated];
+    }
+    @catch (NSException *exception) {
+        [self.currentViewController performSegueWithIdentifier:@"Settings" sender:nil];
+    }
+    @finally {
+        
+    }
+    
+    [self.popularityTimer invalidate];
+}
+
+
+#pragma mark - Conway's game of Life
+
+@synthesize conwayLifeView = _conwayLifeView;
+
+#pragma mark - Conways Game of Life
+
 - (UIGestureRecognizer *)tapForReloadingWithFingers:(unsigned int)touches {
     UITapGestureRecognizer *reloadGesture = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(reloadLife:)];
     reloadGesture.numberOfTapsRequired=2;
@@ -597,13 +582,23 @@ static double angleForXY(double x, double y) {
     }
 }
 
+static int heightForWidth(width) {
+    CGSize screenSize = [[UIScreen mainScreen] bounds].size;
+    screenSize.height-=20;
+    int height = width/screenSize.width * screenSize.height;
+    return height;
+}
+
+#define LIFE_WIDTH 50
+#define LIFE_HEIGHT heightForWidth(LIFE_WIDTH)
+
 - (void)backgroundViewAdd {
     [self.view addGestureRecognizer:[[UIRotationGestureRecognizer alloc] initWithTarget:self action:@selector(rotate:)]];
     
     if ([Setting valueForSettingTitle:LIFEBACKGROUNDACTIVATED]) {
         CGRect frame = [[UIScreen mainScreen] bounds];
         frame.size.height-=20;
-        ConwayDrawView *myLifeView=[[ConwayDrawView alloc] initWithFrame:frame width:LIFEWIDTH height:LIFEHEIGHT framesPerSecond:50];//3:4 good ratio
+        ConwayDrawView *myLifeView=[[ConwayDrawView alloc] initWithFrame:frame width:LIFE_WIDTH height:LIFE_HEIGHT framesPerSecond:50];//3:4 good ratio
         myLifeView.userInteractionEnabled=NO;
         myLifeView.liveColor=[UIColor blackColor];
         myLifeView.backgroundColor=[UIColor colorWithRed:0 green:0 blue:.5 alpha:1];
@@ -624,6 +619,8 @@ static double angleForXY(double x, double y) {
     }
 }
 
+//the following method takes one millisecond to complete (on the simulator)
+//this method makes the rand() start producing random numbers (not the same ones every time the app runs).
 - (void)resetRandom {
     NSTimeInterval veryRandomInterval = [[NSDate date] timeIntervalSince1970];
     int randint = veryRandomInterval;

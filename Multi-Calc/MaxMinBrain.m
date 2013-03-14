@@ -43,7 +43,7 @@
             self.minMaxValue=0;
         }
     }
-    if (self.minMaxValue==NIL_VALUE) {
+    if (isnan(self.minMaxValue)) {
         self.minMaxValue=self.minMaxFinder(guess+1, PRECISION);//if exact, won't work, so move by 1
     }
 }
@@ -89,7 +89,7 @@
     }
     NSString *valueDisplay = [NSString displayOfDouble:self.minMaxValue];
     NSString *yDisplay;
-    if (self.minMaxValue == NIL_VALUE) {
+    if (isnan(self.minMaxValue)) {
         valueDisplay=@"None";
         yDisplay=@"None";
         typeString=@"None";
@@ -150,6 +150,8 @@
 
 - (NSArray *)equationsForGraphing {
     Equation *expression = [self.expression equationColored:[UIColor blackColor]];
+    expression.displayInfo=YES;
+    
     NumberCoordinate *onAxis = [[NumberCoordinate alloc] initWithX:self.minMaxValue y:0];
     NumberCoordinate *onFunction = [[NumberCoordinate alloc] initWithX:self.minMaxValue y:self.y];
     
@@ -159,7 +161,9 @@
     Expression *firstDeriv = [self.expression derivativeWithRespectTo:self.variable];
     Expression *secondDeriv = [self.expression secondDerivativeWithRespectTo:self.variable];
     Equation *first = [firstDeriv equationColored:[UIColor greenColor]];
+    first.displayInfo = YES;
     Equation *second = [secondDeriv equationColored:[UIColor yellowColor]];
+    second.displayInfo=YES;
     
     return @[expression, minMaxLine, first, second];
 }

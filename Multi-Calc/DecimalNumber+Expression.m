@@ -62,7 +62,7 @@
 
 - (RootOneVariable)maximaAndMinimaWithIndependentVariable:(NSString *)variable {//none
     RootOneVariable maxMin = ^double(double guess, int precision) {
-        return NIL_VALUE;//nil
+        return nan("constant has no max or min");//error
     };
     return maxMin;
 }
@@ -127,7 +127,7 @@
         };
     } else {
         root = ^(double x, double guess, int precision) {
-            return NIL_VALUE;
+            return nan("nonzero constant has no roots");
         };
     }
     return root;
@@ -143,7 +143,7 @@
         };
     } else {
         root = ^(double guess, int precision) {
-            return NIL_VALUE;
+            return nan("nonzero constant has no root");
         };
     }
     return root;
@@ -261,7 +261,7 @@
 
 - (RootOneVariable)inflectionPointWithVariable:(NSString *)variable {
     return ^double(double x, int precision) {
-        return NIL_VALUE;//never inflecting
+        return nan("constant never inflects");//never inflecting
     };
 }
 
@@ -283,7 +283,7 @@
         };
     } else {
         return ^double(double x, int precision) {
-            return NIL_VALUE;
+            return nan("constant cannot be made equal to anything");
         };
     }
 }

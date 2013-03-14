@@ -32,11 +32,17 @@
     return self;
 }
 
+- (IBAction)refresh:(UIRefreshControl *)sender {
+    [self.tableView reloadData];
+    [sender endRefreshing];
+}
+
 - (void)viewDidLoad
 {
     self.title=@"Lists";
     [super viewDidLoad];
     self.navigationItem.rightBarButtonItem = self.editButtonItem;
+    [self.refreshControl addTarget:self action:@selector(refresh:) forControlEvents:UIControlEventValueChanged];
 }
 
 - (void)didReceiveMemoryWarning

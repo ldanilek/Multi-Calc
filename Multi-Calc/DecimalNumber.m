@@ -40,7 +40,7 @@ typedef unsigned char Digit;
 @end
 #else
 
-@interface DecimalNumber ()
+@interface DecimalNumber () <NSCopying>
 
 @property (nonatomic, strong) NSDecimalNumber *data;
 
@@ -48,6 +48,10 @@ typedef unsigned char Digit;
 #endif
 
 @implementation DecimalNumber
+
+- (id)copyWithZone:(NSZone *)zone {
+    return [self decimalCopy];
+}
 
 #pragma mark - Internal Storage
 #if CUSTOM_DECIMALNUMBER
@@ -257,11 +261,11 @@ typedef unsigned char Digit;
     [aCoder encodeBool:self.infinite forKey:DECIMAL_INFINITE];
     [aCoder encodeBool:self.negative forKey:DECIMAL_NEGATIVE];
     [aCoder encodeBool:self.notANumber forKey:DECIMAL_NAN];
-    [aCoder encodeBool:self.imaginary forKey:DECIMAL_IMAGINARY];
+    [aCoder encodeBool:self.isImaginary forKey:DECIMAL_IMAGINARY];
 }
 
 - (id)archiveCopy {
-    return @{DECIMAL_NUMBER_DATA_KEY : self.digitData, DECIMAL_INDEX_KEY:[NSNumber numberWithInteger:self.decimalPointIndex], DECIMAL_LENGTH_KEY:[NSNumber numberWithInteger:self.lengthInDigits], DECIMAL_INFINITE:[NSNumber numberWithBool:self.infinite], DECIMAL_NEGATIVE:[NSNumber numberWithBool:self.negative], DECIMAL_NAN:[NSNumber numberWithBool:self.notANumber], DECIMAL_IMAGINARY:[NSNumber numberWithBool:self.imaginary]};
+    return @{DECIMAL_NUMBER_DATA_KEY : self.digitData, DECIMAL_INDEX_KEY:[NSNumber numberWithInteger:self.decimalPointIndex], DECIMAL_LENGTH_KEY:[NSNumber numberWithInteger:self.lengthInDigits], DECIMAL_INFINITE:[NSNumber numberWithBool:self.infinite], DECIMAL_NEGATIVE:[NSNumber numberWithBool:self.negative], DECIMAL_NAN:[NSNumber numberWithBool:self.notANumber], DECIMAL_IMAGINARY:[NSNumber numberWithBool:self.isImaginary]};
 }
 
 + (id <MathExpressionProtocol>)objectForArchive:(id)archive {
@@ -282,6 +286,9 @@ typedef unsigned char Digit;
 - (id)initWithCoder:(NSCoder *)aDecoder {
     if (self=[self init]) {
         self.data=[aDecoder decodeObjectForKey:DECIMAL_NUMBER_DATA_KEY];
+        if (self.data.doubleValue==BACKWARDS_COMPATIBLE_NIL_VALUE) {
+            self.data = [NSDecimalNumber notANumber];
+        }
         self.infinite = [aDecoder decodeBoolForKey:DECIMAL_INFINITE];
         self.negative = [aDecoder decodeBoolForKey:DECIMAL_NEGATIVE];
         self.imaginary = [aDecoder decodeBoolForKey:DECIMAL_IMAGINARY];
@@ -294,11 +301,11 @@ typedef unsigned char Digit;
     
     [aCoder encodeBool:self.infinite forKey:DECIMAL_INFINITE];
     [aCoder encodeBool:self.negative forKey:DECIMAL_NEGATIVE];
-    [aCoder encodeBool:self.imaginary forKey:DECIMAL_IMAGINARY];
+    [aCoder encodeBool:self.isImaginary forKey:DECIMAL_IMAGINARY];
 }
 
 - (id)archiveCopy {
-    return @{DECIMAL_NUMBER_DATA_KEY : self.data, DECIMAL_INFINITE:[NSNumber numberWithBool:self.infinite], DECIMAL_NEGATIVE:[NSNumber numberWithBool:self.negative], DECIMAL_IMAGINARY:[NSNumber numberWithBool:self.imaginary]};
+    return @{DECIMAL_NUMBER_DATA_KEY : self.data, DECIMAL_INFINITE:[NSNumber numberWithBool:self.infinite], DECIMAL_NEGATIVE:[NSNumber numberWithBool:self.negative], DECIMAL_IMAGINARY:[NSNumber numberWithBool:self.isImaginary]};
 }
 
 + (id <MathExpressionProtocol>)objectForArchive:(id)archive {
@@ -328,7 +335,7 @@ typedef unsigned char Digit;
     copy.decimalPointIndex=self.decimalPointIndex;
     copy.infinite=self.infinite;
     copy.notANumber=self.notANumber;
-    copy.imaginary=self.imaginary;
+    copy.imaginary=self.isImaginary;
     return copy;
 }
 
@@ -441,7 +448,7 @@ typedef unsigned char Digit;
                 self.decimalPointIndex=digitIndex;
                 didInputDecimalPoint=YES;
             } else if ([character isEqualToString:@"i"]) {
-                self.imaginary=!self.imaginary;
+                self.imaginary=!self.isImaginary;
             } else if ([character isEqualToString:INFINITY_SYMBOL]) {
                 self.infinite=YES;
             } else {
@@ -559,7 +566,7 @@ typedef unsigned char Digit;
     if ([string hasSuffix:DECIMAL_POINT]) {
         [string deleteCharactersInRange:NSMakeRange(string.length-1, 1)];
     }
-    if (self.imaginary) {
+    if (self.isImaginary) {
         [string appendString:@"i"];
     }
     
@@ -777,7 +784,7 @@ typedef unsigned char Digit;
 + (DecimalNumber *)numberNotANumber {
     static DecimalNumber *number;
     if (!number) {
-        number = [[DecimalNumber alloc] initWithDouble:NIL_VALUE];
+        number = [[DecimalNumber alloc] initWithDouble:nan("")];
         number.notANumber=YES;
     }
     return number;
@@ -815,7 +822,7 @@ typedef unsigned char Digit;
     if (self.infinite||decimalNumber.infinite) {
         return [DecimalNumber infinity];
     }
-    if (decimalNumber.imaginary!=self.imaginary) {
+    if (decimalNumber.isImaginary!=self.isImaginary) {
         abort();//shouldn't be adding them
     }
     
@@ -898,7 +905,7 @@ typedef unsigned char Digit;
         sum.decimalPlaces = decimalNumber.decimalPlaces;
     }
     sum.negative=makeSumNegative;
-    sum.imaginary=self.imaginary;
+    sum.imaginary=self.isImaginary;
     [sum deletePrecedingZeros];
     
     return sum;
@@ -908,7 +915,7 @@ typedef unsigned char Digit;
     if (self.infinite||decimalNumber.infinite) {
         return [DecimalNumber infinity];
     }
-    if (self.imaginary!=decimalNumber.imaginary) {
+    if (self.isImaginary!=decimalNumber.isImaginary) {
         abort();
     }
     
@@ -1058,9 +1065,9 @@ typedef unsigned char Digit;
     
     product.decimalPlaces=self.decimalPlaces+decimalNumber.decimalPlaces;
     [product deletePrecedingZeros];//also deletes trailing zeros
-    product.imaginary = (self.imaginary!=decimalNumber.imaginary);
+    product.imaginary = (self.isImaginary!=decimalNumber.isImaginary);
     product.negative = (self.negative != decimalNumber.negative);
-    if (self.imaginary&&decimalNumber.imaginary) {
+    if (self.isImaginary&&decimalNumber.isImaginary) {
         product.negative=(!product.negative);
     }
     
@@ -1094,7 +1101,7 @@ typedef unsigned char Digit;
     if (self.infinite!=number.infinite) {
         return NO;
     }
-    BOOL imaginarySame = self.imaginary == number.imaginary;
+    BOOL imaginarySame = self.isImaginary == number.isImaginary;
     BOOL greater = [self isGreaterThan:number];
     BOOL less = [self isLessThan:number];
     return imaginarySame && !greater && !less;
@@ -1158,8 +1165,8 @@ typedef unsigned char Digit;
     decimalNumber.negative=otherShouldBeNegative;
     
     quotient.negative=self.negative!=decimalNumber.negative;
-    if (self.imaginary) {
-        if (!decimalNumber.imaginary) {//if both imaginary, cancel out
+    if (self.isImaginary) {
+        if (!decimalNumber.isImaginary) {//if both imaginary, cancel out
             quotient.imaginary=YES;//if only imaginary on top, leave it there
         }
     } else if (decimalNumber.imaginary) {//multiply by complex conjugate
@@ -1205,7 +1212,7 @@ typedef unsigned char Digit;
 + (DecimalNumber *)infinity {
     static DecimalNumber *infinity;
     if (!infinity) {
-        infinity = [[DecimalNumber alloc] initWithDouble:NIL_VALUE];
+        infinity = [[DecimalNumber alloc] initWithDouble:nan("infinity")];
         infinity.infinite=YES;
     }
     return infinity;
@@ -1222,6 +1229,14 @@ typedef unsigned char Digit;
         i.imaginary=YES;
     }
     return i;
+}
+
++ (DecimalNumber *)oneHundred {
+    static DecimalNumber *oneHundred;
+    if (!oneHundred) {
+        oneHundred=[[DecimalNumber alloc] initWithInt:100];
+    }
+    return oneHundred;
 }
 
 + (DecimalNumber *)oneHalf {
@@ -1278,7 +1293,7 @@ typedef unsigned char Digit;
 #pragma mark - Advanced Functions
 
 - (DecimalNumber *)convertFromDegreesToRadians {
-    DecimalNumber *conversion = [[DecimalNumber pi] decimalNumberByDividingBy:[[DecimalNumber alloc] initWithInt:180]];
+    DecimalNumber *conversion = [NumberAngle conversionDegreesToRadians];
     return [self decimalNumberByMultiplyingBy:conversion];
 }
 
@@ -1367,6 +1382,16 @@ typedef unsigned char Digit;
 }
 
 - (DecimalNumber *)factorial {
+    static NSMutableDictionary *storedFactorials = nil;
+    if (!storedFactorials) {
+        storedFactorials = [[NSMutableDictionary alloc] init];
+    }
+    for (DecimalNumber *key in storedFactorials) {
+        if ([self isEqualTo:key]) {
+            return [storedFactorials objectForKey:key];
+        }
+    }
+    
     DecimalNumber *toMultiply = [DecimalNumber two];
     DecimalNumber *factorial = [DecimalNumber one];
     while (![self isLessThan:toMultiply]) {//self is greater than or equal to toMultiply
@@ -1374,10 +1399,24 @@ typedef unsigned char Digit;
         
         [toMultiply addOne];
     }
+    [storedFactorials setObject:factorial forKey:self];
     return factorial;
 }
 
 - (DecimalNumber *)eToPower {//uses taylor series
+    static NSMutableDictionary *storedPowers = nil;
+    if (!storedPowers) {
+        storedPowers = [[NSMutableDictionary alloc] init];
+    }
+    for (DecimalNumber *key in storedPowers) {
+        if ([self isEqualTo:key]) {
+            DecimalNumber *result = [storedPowers objectForKey:key];
+            if (result) {
+                return result;
+            }
+        }
+    }
+    
     DecimalNumber *positiveExponent = [self decimalCopy];
     BOOL negative = positiveExponent.negative;
     positiveExponent.negative=NO;
@@ -1392,10 +1431,21 @@ typedef unsigned char Digit;
     if (negative) {
         sum = [[DecimalNumber one] decimalNumberByDividingByDecimalNumber:sum];
     }
+    [storedPowers setObject:sum forKey:self];
     return sum;
 }
 
 - (DecimalNumber *)naturalLog {//newton's method
+    static NSMutableDictionary *storedLns = nil;
+    if (!storedLns) {
+        storedLns = [[NSMutableDictionary alloc] init];
+    }
+    for (DecimalNumber *key in storedLns) {
+        if ([self isEqualTo:key]) {
+            return [storedLns objectForKey:key];
+        }
+    }
+    
     //g-1+n/e^g=x
     if ([self numericallyEqualTo:[DecimalNumber e]]) {
         return [DecimalNumber one];
@@ -1417,6 +1467,7 @@ typedef unsigned char Digit;
             
         }
         NSLog(@"ln(%@)=%@", [self stringValue], [guess stringValue]);
+        [storedLns setObject:guess forKey:self];
         return guess;
     } else {
         return [DecimalNumber infinity];
@@ -1444,7 +1495,7 @@ typedef unsigned char Digit;
         integerRoot.negative=NO;
     }
     long long mMinus1 = absolute(root)-1;
-    DecimalNumber *guess = [self copy];
+    DecimalNumber *guess = (DecimalNumber *)[self copy];
     while (!works(guess)) {
         DecimalNumber *previousGuess = guess;
         guess = [previousGuess decimalNumberBySubtractingDecimalNumber:[previousGuess decimalNumberByDividingByDecimalNumber:integerRoot]];
@@ -1477,6 +1528,20 @@ typedef unsigned char Digit;
     //x = g - g/2 + n/2g
     //x = n/(2g) + g/2
     //x = (n/g + g)/2
+    
+    static NSMutableDictionary *storedRoots = nil;
+    if (!storedRoots) {
+        storedRoots = [[NSMutableDictionary alloc] init];
+    }
+    for (DecimalNumber *key in storedRoots) {
+        if ([self isEqualTo:key]) {
+            DecimalNumber *value = [storedRoots objectForKey:key];
+            if (value) {
+                return value;
+            }
+        }
+    }
+    
     DecimalNumber *half = [DecimalNumber oneHalf];
     DecimalNumber *guess = [[[self absoluteValue] decimalNumberByAddingDecimalNumber:[DecimalNumber one]] decimalNumberByMultiplyingByDecimalNumber:half];
     DecimalNumber *squareRoot;
@@ -1484,7 +1549,7 @@ typedef unsigned char Digit;
     if (self.negative) {
         guess.imaginary=YES;
     }
-    if (self.imaginary) {
+    if (self.isImaginary) {
         //multiply by sqrt(i), which is a complex number. It cannot be expressed by a single DecimalNumber
         return nil;
     }
@@ -1495,14 +1560,34 @@ typedef unsigned char Digit;
         guess = [guess decimalNumberByMultiplyingByDecimalNumber:half];
     }
     squareRoot = guess;
+    squareRoot.imaginary=self.negative;
     
-    return [squareRoot absoluteValue];
+    [storedRoots setObject:squareRoot forKey:self];
+    
+    return squareRoot;
 }
 
 - (DecimalNumber *)logBase10 {
     //x=g-1/ln(10)+n/(ln10*10^g)
-    DecimalNumber *ten = [[DecimalNumber alloc] initWithInt:10];
-    DecimalNumber *naturalLog10 = [ten naturalLog];
+    
+    static NSMutableDictionary *storedLogs = nil;
+    if (!storedLogs) {
+        storedLogs = [[NSMutableDictionary alloc] init];
+    }
+    for (DecimalNumber *key in storedLogs) {
+        if ([self isEqualTo:key]) {
+            return [storedLogs objectForKey:key];
+        }
+    }
+    
+    static DecimalNumber *ten = nil;
+    static DecimalNumber *naturalLog10 = nil;
+    if (!ten) {
+        ten = [[DecimalNumber alloc] initWithInt:10];
+    }
+    if (!naturalLog10) {
+        naturalLog10 = [ten naturalLog];
+    }
     DecimalNumber *lowerGuess = [DecimalNumber zero];
     while ([[[[DecimalNumber alloc] initWithInt:10] toIntegerPower:[lowerGuess intValue]] isLessThan:self]) {
         lowerGuess=[lowerGuess decimalNumberByAddingDecimalNumber:[DecimalNumber one]];
@@ -1515,13 +1600,14 @@ typedef unsigned char Digit;
         guess=[guess decimalNumberByAddingDecimalNumber:[self decimalNumberByDividingByDecimalNumber:ln10TimesTenToPowerPreviousGuess]];
     }
     NSLog(@"log(%@)=%@", self, guess);
+    [storedLogs setObject:guess forKey:self];
     return guess;
 }
 
 
 
 - (DecimalNumber *)percent {
-    return [self decimalNumberByDividingBy:[[DecimalNumber alloc] initWithInt:100]];
+    return [self decimalNumberByDividingBy:[DecimalNumber oneHundred]];
 }
 
 
@@ -1555,8 +1641,9 @@ typedef unsigned char Digit;
 - (DecimalNumber *)decimalCopy {
     DecimalNumber *copy = [[self.class alloc] init];
     copy.data=[self.data copy];
-    copy.imaginary=self.imaginary;
+    copy.imaginary=self.isImaginary;
     copy.infinite=self.infinite;
+    copy.significantFigures=self.significantFigures;
     return copy;
 }
 
@@ -1566,7 +1653,7 @@ typedef unsigned char Digit;
 }
 
 - (void)setNegative:(BOOL)negative {
-    if (self.negative!=negative) {//change
+    if (![self isNotANumber] && self.negative!=negative) {//should be changed
         self.data = [self.data decimalNumberByMultiplyingBy:[NSDecimalNumber decimalNumberWithMantissa:1 exponent:0 isNegative:YES]];
     }
 }
@@ -1590,16 +1677,20 @@ typedef unsigned char Digit;
     return [self.data doubleValue]==0;
 }
 
+//assume exact
 - (id)init {
     if (self=[super init]) {
-        self.data = [[NSDecimalNumber alloc] initWithInt:0];
+        self.data = [NSDecimalNumber zero];
+        self.significantFigures=NSUIntegerMax;
     }
     return self;
 }
 
+//assume exact
 - (id)initWithDouble:(double)doubleValue {
     if (self=[self init]) {
         self.data=[[NSDecimalNumber alloc] initWithDouble:doubleValue];
+        self.significantFigures=NSUIntegerMax;
     }
     return self;
 }
@@ -1608,9 +1699,11 @@ typedef unsigned char Digit;
     return [self.data doubleValue];
 }
 
+//exact number
 - (id)initWithInt:(long long)intValue {
     if (self=[self init]) {
         self.data = [[NSDecimalNumber alloc] initWithLongLong:intValue];
+        self.significantFigures=NSUIntegerMax;
     }
     return self;
 }
@@ -1635,7 +1728,7 @@ typedef unsigned char Digit;
 
 - (NSString *)stringValue {
     NSString *display = [self.data description];
-    if (self.imaginary) {
+    if (self.isImaginary) {
         if ([display isEqualToString:@"1"]) display = [NSString string]; //display should not be 1i
         display = [display stringByAppendingString:@"i"];
     }
@@ -1655,30 +1748,69 @@ typedef unsigned char Digit;
     return result;
 }
 
-- (NSInteger)significantDecimalPlaces {//can be positive or negative, 43000 vs. 430.00
-    return 0;
-    /*//Sig Figs!
-    NSString *myStringWithSigFigs = [self displayWithSigFigs:YES];
-    NSInteger places=0;
-    if ([myStringWithSigFigs containsString:DECIMAL_POINT]) {
-        NSUInteger indexOfDecimalPoint = [myStringWithSigFigs rangeOfString:DECIMAL_POINT].location;
-        NSString *decimalPlaces = [myStringWithSigFigs substringFromIndex:indexOfDecimalPoint+1];
-        places = [decimalPlaces length];
-    } else {
-        while ([myStringWithSigFigs hasSuffix:@"0"]) {
-            myStringWithSigFigs = [myStringWithSigFigs deleteLastCharacter];
-            places--;
-        }
+//placeValue does integer logarithm (base 10). 2919->3. 0.000323->-4. 0->precise. 1.12->0
+- (NSInteger)placeValue {
+    if ([self isZero]) {
+        return NSIntegerMax;
     }
-    return places;
-     */
+    NSDecimalNumber *number = [self absoluteValue].data;//absolute value is always positive and not imaginary
+    NSInteger placeValue;
+    NSInteger intValue = [number integerValue];
+    if (intValue) {//number is >=1. placevalue is >=0
+        placeValue=-1;//start at negative one
+        do {//condition must be true the first time. don't check
+            intValue/=10;//integer division, moves down one place value
+            placeValue++;
+        } while (intValue);
+    } else {//number is <1. Placevalue is <0
+        double doubleValue = [number doubleValue];//can be really small, with negative exponents. Precision doesn't matter, just place value, so conversion to double doesn't matter
+        placeValue=0;
+        do {//condition must be true the first time, don't check
+            doubleValue*=10;
+            placeValue--;
+        } while ((int)doubleValue==0);//continue while doubleValue is <1
+    }
+    return placeValue;
+}
+
+- (NSInteger)significantDecimalPlaces {//can be positive or negative, 43000 vs. 430.00
+    //Use sigfigs to determine how many decimal places are significant
+    NSInteger placeValue = [self placeValue];
+    if (placeValue==NSIntegerMax) {
+        return placeValue;
+    }
+    //example: 1234.4321
+    //place value: 3. sigfigs: 8. decimalplaces:4
+    //another: .000032
+    //placevalue: -5. sigfigs: 2. decimalplaces:6
+    return self.significantFigures-placeValue-1;
+}
+
+- (void)setSignificantFigures:(NSUInteger)significantFigures {
+    if (!significantFigures) {
+        significantFigures=NSUIntegerMax;
+    }
+    _significantFigures=significantFigures;
 }
 
 - (void)setSignificantDecimalPlaces:(NSInteger)decimalPlaces {
-    
+    NSInteger placeValue = [self placeValue];
+    if (placeValue==NSIntegerMax) {
+        return;
+    }
+    //see -significantDecimalPlaces for equation, here inverted
+    self.significantFigures = placeValue+decimalPlaces+1;
 }
 
 - (DecimalNumber *)decimalNumberByAddingDecimalNumber:(DecimalNumber *)decimalNumber {
+    
+    if ([self isNotANumber]) {
+        return self;
+    }
+    if ([decimalNumber isNotANumber]) {
+        return decimalNumber;
+    }
+    
     DecimalNumber *answer;
     @try {
         answer = [self.class nsDecimalNumber:[self.data decimalNumberByAdding:decimalNumber.data]];
@@ -1686,7 +1818,7 @@ typedef unsigned char Digit;
     @catch (NSException *exception) {
         answer = [DecimalNumber numberNotANumber];
     }
-    answer.imaginary=self.imaginary;
+    answer.imaginary=self.isImaginary;
     
     NSInteger decimalPlacesOfFirst = [self significantDecimalPlaces];
     NSInteger decimalPlacesOfSecond = [decimalNumber significantDecimalPlaces];
@@ -1698,6 +1830,12 @@ typedef unsigned char Digit;
 }
 
 - (DecimalNumber *)decimalNumberBySubtractingDecimalNumber:(DecimalNumber *)decimalNumber {
+    if ([self isNotANumber]) {
+        return self;
+    }
+    if ([decimalNumber isNotANumber]) {
+        return decimalNumber;
+    }
     DecimalNumber *answer;
     @try {
         answer = [self.class nsDecimalNumber:[self.data decimalNumberBySubtracting:decimalNumber.data]];
@@ -1705,7 +1843,7 @@ typedef unsigned char Digit;
     @catch (NSException *exception) {
         answer = [DecimalNumber numberNotANumber];
     }
-    answer.imaginary=self.imaginary;
+    answer.imaginary=self.isImaginary;
     
     NSInteger decimalPlacesOfFirst = [self significantDecimalPlaces];
     NSInteger decimalPlacesOfSecond = [decimalNumber significantDecimalPlaces];
@@ -1717,6 +1855,13 @@ typedef unsigned char Digit;
 }
 
 - (DecimalNumber *)decimalNumberByMultiplyingByDecimalNumber:(DecimalNumber *)decimalNumber {
+    
+    if ([self isNotANumber]) {
+        return self;
+    }
+    if ([decimalNumber isNotANumber]) {
+        return decimalNumber;
+    }
     DecimalNumber *answer;
     @try {
         answer = [self.class nsDecimalNumber:[self.data decimalNumberByMultiplyingBy:decimalNumber.data]];
@@ -1724,8 +1869,8 @@ typedef unsigned char Digit;
     @catch (NSException *exception) {
         answer = [DecimalNumber numberNotANumber];
     }
-    answer.imaginary=self.imaginary+decimalNumber.imaginary==YES;
-    if (self.imaginary&&decimalNumber.imaginary) {
+    answer.imaginary=self.isImaginary+decimalNumber.isImaginary==YES;
+    if (self.isImaginary&&decimalNumber.isImaginary) {
         answer.negative=!answer.negative;
     }
     
@@ -1736,11 +1881,18 @@ typedef unsigned char Digit;
 }
 
 - (DecimalNumber *)decimalNumberByDividingByDecimalNumber:(DecimalNumber *)decimalNumber {
+    
     if ([decimalNumber isZero]) {
         return [DecimalNumber infinity];
     }
     if ([decimalNumber isInfinite]) {
         return [DecimalNumber zero];
+    }
+    if ([self isNotANumber]) {
+        return self;
+    }
+    if ([decimalNumber isNotANumber]) {
+        return decimalNumber;
     }
     DecimalNumber *answer;
     @try {
@@ -1750,8 +1902,8 @@ typedef unsigned char Digit;
     @catch (NSException *exception) {
         answer = [DecimalNumber numberNotANumber];
     }
-    answer.imaginary=self.imaginary+decimalNumber.imaginary==YES;
-    if (self.imaginary&&decimalNumber.imaginary) {
+    answer.imaginary=self.isImaginary+decimalNumber.isImaginary==YES;
+    if (self.isImaginary&&decimalNumber.isImaginary) {
         answer.negative=!answer.negative;
     }
     
@@ -1765,7 +1917,7 @@ typedef unsigned char Digit;
     if (![other isMemberOfClass:self.class]) {
         return NO;
     }
-    if (self.imaginary!=other.imaginary) {//one is imaginary and one's not. Therefore not the same
+    if (self.isImaginary!=other.isImaginary) {//one is imaginary and one's not. Therefore not the same
         return NO; //unless both are zero, I guess
     }
     return [self compare:other]==NSOrderedSame;

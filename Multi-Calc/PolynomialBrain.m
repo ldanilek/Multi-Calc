@@ -21,7 +21,13 @@
 }
 
 - (NSArray *)equationsForGraphing {
-    return @[[self.inputExpression equationColored:[UIColor blackColor]], [self.polynomial equationColored:[UIColor blueColor]]];
+    Equation *input = [self.inputExpression equationColored:[UIColor blackColor]];
+    input.displayInfo=YES;
+    
+    Equation *polynomial = [self.polynomial equationColored:[UIColor blueColor]];
+    polynomial.displayInfo=YES;
+    
+    return @[input, polynomial];
 }
 
 - (void)loadInputs {
@@ -135,7 +141,7 @@
 }
 
 - (BOOL)autoCalculate {
-    return YES;
+    return NO;//way too slow and lagging
 }
 
 @end

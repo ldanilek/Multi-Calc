@@ -184,6 +184,9 @@
 
 - (void)moveMatrixAtIndex:(unsigned int)fromIndex toIndex:(unsigned int)toIndex {
     NSMutableArray *mutableMatrices = [self.matrices mutableCopy];
+    if (fromIndex>mutableMatrices.count-1) {
+        fromIndex=mutableMatrices.count-1;
+    }
     id matrix = [mutableMatrices objectAtIndex:fromIndex];
     [mutableMatrices removeObjectAtIndex:fromIndex];
     //toIndex might be past the range of the matrix array, if a matrix has been dragged below "New Matrix" cell.

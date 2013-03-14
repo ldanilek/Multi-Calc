@@ -36,7 +36,9 @@
 }
 
 - (NSArray *)equationsForGraphing {
-    return @[[self.expression equationColored:[UIColor blueColor]]];
+    Equation *equation = [self.expression equationColored:[UIColor blueColor]];
+    equation.displayInfo=YES;
+    return @[equation];
 }
 
 - (void)loadInputs {

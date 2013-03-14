@@ -63,7 +63,7 @@
     self.month = [[self.inputs objectAtIndex:5] analyzeExpression].value;
     self.year = [[self.inputs objectAtIndex:6] analyzeExpression].value;
     
-    if ((second==NIL_VALUE)||(minute==NIL_VALUE)||(hour==NIL_VALUE)||(day==NIL_VALUE)||(week==NIL_VALUE)||(month==NIL_VALUE)||(year==NIL_VALUE)) {
+    if (isnan(second)||isnan(minute)||isnan(hour)||isnan(day)||isnan(week)||isnan(month)||isnan(year)) {
         self.outputs=@[@"Invalid"];
         return;
     }

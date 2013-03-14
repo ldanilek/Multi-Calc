@@ -102,7 +102,7 @@ typedef enum {
 
 - (id <MathExpressionProtocol>)polynomialEstimateAtX:(double)x maxDegree:(unsigned int)degree withVariable:(NSString *)variable;
 
-- (Equation *)equationColored:(id)color;
+- (Equation *)equationColored:(id)color; //returns a FunctionEquation, regardless of independent variable
 - (BOOL)isConstantWithRespectToVariables:(NSString *)firstVar :(va_list)variables;
 
 @property (nonatomic, readonly) double value;

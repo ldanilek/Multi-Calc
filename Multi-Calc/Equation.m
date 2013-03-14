@@ -201,6 +201,21 @@
     return [NSString stringWithFormat:@"r=%@", self.functionString];
 }
 
+- (ParametricEquation *)parametricEquationRepresentation {
+    //x = f(x)*cos(x)
+    //y =
+    Expression *variable = [Expression variable:self.variable];
+    Expression *cosine = [Expression expressionType:OperationCosine operand:variable additionalOperands:nil];
+    Expression *sine = [Expression expressionType:OperationSine operand:variable additionalOperands:nil];
+    ParametricEquation *parametric = [[ParametricEquation alloc] initWithExpression:[Expression expressionType:OperationMultiply operand:self.expression additionalOperands:@[cosine]]];
+    parametric.expressionY = [Expression expressionType:OperationMultiply operand:self.expression additionalOperands:@[sine]];
+    return parametric;
+}
+
+- (Function)slope {
+    return [[self parametricEquationRepresentation] slope];
+}
+
 @end
 
 
@@ -226,12 +241,23 @@
     return self;
 }
 
+- (Function)slope {
+    return [self.expression slopeWithRespectTo:self.variable];
+}
+
 @end
 
 
 
 
 @implementation ParametricEquation
+
+- (Function)slope {
+    Expression *dxOverDt = [self.expression derivativeWithRespectTo:self.variable];
+    Expression *dyOverDt = [self.expressionY derivativeWithRespectTo:self.variable];
+    Expression *divided = [Expression expressionType:OperationMultiply operand:dyOverDt additionalOperands:@[[dxOverDt reciprocal]]];
+    return [divided slopeWithRespectTo:self.variable];
+}
 
 - (id <MathExpressionProtocol>)expressionY {//parametric only
     if (!_expressionY) {
@@ -316,6 +342,10 @@
 
 @implementation ImplicitEquation
 
+- (Function2Inputs)slope {
+    return [self.expression slopeWithIndependentVariable:@"x" andOtherVariable:self.variable];
+}
+
 @synthesize expression=_implicitExpression;
 
 - (id <MathExpressionProtocol>)expression {
@@ -359,7 +389,7 @@
 @implementation StatPlotEquation
 
 - (NSDictionary *)archiveCopy {
-    
+    return nil;
 }
 
 @end

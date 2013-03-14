@@ -93,7 +93,7 @@ typedef struct {
         return;
     }
     if (self.a.error&&self.b.error&&self.c.error) {
-        return;
+        return; //all are blank
     }
     if (!self.c.value){
         self.c = [[[a multiplyBy:a] add:[b multiplyBy:b]] squareRoot];
@@ -104,7 +104,7 @@ typedef struct {
     if (!self.a.value){
         self.a = [[[c multiplyBy:c] subtract:[b multiplyBy:b]] squareRoot];
     }
-    self.outputs=[NSArray arrayWithObjects:[self.a display], [self.b display], [self.c display], nil];
+    self.outputs=@[[self.a display], [self.b display], [self.c display]];
 }
 
 @synthesize inputTitles=_inputTitles;

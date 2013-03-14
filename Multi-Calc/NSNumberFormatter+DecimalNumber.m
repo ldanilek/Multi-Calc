@@ -18,6 +18,9 @@
 }
 
 + (NSString *)stringFromDecimal:(DecimalNumber *)number withSigFigs:(BOOL)sigFigs {
+    if ([number isNotANumber]) {
+        return @"Invalid";
+    }
     if ([number numericallyEqualTo:[DecimalNumber e]]) {
         if (number.imaginary) {
             return @"ei";

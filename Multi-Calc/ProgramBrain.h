@@ -43,7 +43,7 @@ typedef enum{
 @property (nonatomic, strong, readonly) NSArray *inputTitles;
 @property (nonatomic, strong, readonly) NSArray *outputTitles;
 @property (retain, nonatomic, readonly) NSString *formula;
-@property (retain, nonatomic, readonly) NSString *name;//Must be short (navigation controller)
+@property (retain, nonatomic, readonly) NSString *name;//Must be short (navigation controller). must be unique.
 @property (retain, nonatomic, readonly) NSArray *quikComputingValues;
 @property (strong, nonatomic, readonly) NSArray *quikComputingTitles;
 @property (nonatomic, readonly) BOOL onlyOneInput;

@@ -110,8 +110,10 @@
     NSMutableArray *equations = [NSMutableArray arrayWithCapacity:DENSITY+5];
     
     Equation *curve= [self.curve equationColored:[UIColor blackColor]];
+    curve.displayInfo=YES;
     [equations addObject:curve];
     Equation *antiderivative = [self.antidifferentiated equationColored:[UIColor yellowColor]];
+    antiderivative.displayInfo=YES;
     if (antiderivative) [equations addObject:antiderivative];
     
     Function function = [self.curve functionWithVariable:[self.curve independentVariable]];

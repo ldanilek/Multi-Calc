@@ -11,13 +11,37 @@
 
 @implementation NSString (ConvenienceString)
 
-- (NSString *)roundSigFigs:(unsigned int)sigFigs {
+- (NSString *)roundSigFigs:(NSUInteger)sigFigs {
     //self could be 3, 4, 39, 50, .0006
-    return self;
-    while ([[self significantFigures] length]>sigFigs) {
-        
+    if (sigFigs>=NSIntegerMax) {
+        return [self copy];
     }
-    
+    NSMutableString *rounded = [NSMutableString string];
+    NSInteger index = 0;
+    while ([[rounded significantFigures] length]<sigFigs) {
+        if (index>=self.length) {//append zeros
+            if ([rounded containsString:@"."]) {
+                [rounded appendString:@"0"];
+            } else {
+                [rounded appendString:@"."];
+            }
+        } else {
+            [rounded appendString:[self substringWithRange:NSMakeRange(index, 1)]];
+            index+=1;
+        }
+    }
+    NSInteger necessaryCharacters = [self length];//minimum characters, for example 100 has 3 minimum characters
+    NSRange rangeOfDecimal = [self rangeOfString:@"."];
+    if (rangeOfDecimal.length==1) {//contains decimal
+        necessaryCharacters = [self substringToIndex:rangeOfDecimal.location].length;
+    }
+    while ([rounded length]<necessaryCharacters) {
+        [rounded appendString:@"0"];
+    }
+    if ([self hasSuffix:@"i"]) {
+        [rounded appendString:@"i"];
+    }
+    return [rounded copy];
 }
 
 - (NSString *)significantFigures {
@@ -41,7 +65,10 @@
 }
 
 - (NSString *)roundDecimalPlaces:(unsigned int)decimals {
-    NSString *rounded = [@"0" stringByAppendingString:self];
+    NSString *rounded = [NSString stringWithString:self];
+    BOOL negative = [self hasPrefix:@"-"];
+    rounded = [rounded deleteSubstring:@"-"];
+    rounded = [@"0" stringByAppendingString:rounded];
     BOOL imaginary = [self hasSuffix:@"i"];
     rounded = [rounded deleteSubstring:@"i"];
     //delete trailing zeros and decimals
@@ -142,6 +169,9 @@
     }
     if (imaginary) {
         rounded = [rounded stringByAppendingString:@"i"];
+    }
+    if (negative) {
+        rounded = [@"-" stringByAppendingString:rounded];
     }
     return rounded;
 }

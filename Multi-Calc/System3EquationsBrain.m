@@ -46,7 +46,7 @@
     self.j = [[self.inputs objectAtIndex:9] analyzeExpression].value;
     self.k = [[self.inputs objectAtIndex:10] analyzeExpression].value;
     self.l = [[self.inputs objectAtIndex:11] analyzeExpression].value;
-    if ((a==NIL_VALUE)||(b==NIL_VALUE)||(c==NIL_VALUE)||(d==NIL_VALUE)||(e==NIL_VALUE)||(f==NIL_VALUE)||(g==NIL_VALUE)||(h==NIL_VALUE)||(i==NIL_VALUE)||(j==NIL_VALUE)||(k==NIL_VALUE)||(l==NIL_VALUE)) {
+    if (isnan(a)||isnan(b)||isnan(c)||isnan(d)||isnan(e)||isnan(f)||isnan(g)||isnan(h)||isnan(i)||isnan(j)||isnan(k)||isnan(l)) {
         self.outputs=[NSArray arrayWithObjects:@"(?)", @"(?)", @"(?)", nil];
         return;
     }

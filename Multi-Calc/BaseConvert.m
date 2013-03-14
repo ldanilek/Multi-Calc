@@ -41,7 +41,7 @@
         return;
     }
     
-    if ((self.decimal==NIL_VALUE)||(self.base==NIL_VALUE)||(self.desiredBase==NIL_VALUE)) {
+    if (isnan(self.decimal)||isnan(self.base)||isnan(self.desiredBase)) {
         self.outputs=[NSArray arrayWithObjects:@"Invalid", @"Input", nil];
         return;
     }

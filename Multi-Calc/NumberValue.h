@@ -26,9 +26,8 @@
 #define ERROR_DOMAIN @"Domain Error"
 #define ERROR_INVALIDINPUT @"Invalid Input"
 
+#define BACKWARDS_COMPATIBLE_NIL_VALUE 12374218.75
 
-
-#define NIL_VALUE 12374218.75
 /*
 typedef enum {
     NumberTypePlain,
@@ -78,6 +77,7 @@ typedef enum {
 @property (nonatomic,readonly) DecimalNumber *radius;
 @property (nonatomic, readonly)DecimalNumber *theta;
 
+//none of the following mathematical formulae changes the receiver.
 - (NumberValue *)multiplyBy:(NumberValue *)number;
 - (NumberValue *)divideBy:(NumberValue *)number;
 - (NumberValue *)add:(NumberValue *)number;
@@ -114,6 +114,7 @@ typedef enum {
 
 @end
 
+//responds to NumberValue methods with default-setting numbervalue (30º is a numbervalue)
 @interface NumberAngle : NSObject <NumberWrapper>
 
 - (id)initWithRadians:(NumberValue *)radians; //input must be radians
@@ -148,7 +149,12 @@ typedef enum {
 - (NumberValue *)cis;
 
 //between 0 and 2π radians
+//a copy
 - (NumberAngle *)simplified;
+
+//these constants are static, don't change them
++ (DecimalNumber *)conversionRadiansToDegrees;
++ (DecimalNumber *)conversionDegreesToRadians;
 
 @end
 
@@ -204,6 +210,9 @@ typedef enum {
 
 @interface NumberMatrix : NSObject <NumberWrapper>
 
+//create an identity matrix with the given size
++ (NumberMatrix *)identityWithSize:(unsigned int)matrixSize;
+
 @property (nonatomic) int columns;
 @property (nonatomic) int rows;
 
@@ -243,6 +252,8 @@ typedef enum {
 
 @end
 
+//also responds to NSArray methods, which are passed to the NSArray of NumberValues
+//also responds to NumberValue methods, which are passed to the list's sum
 @interface NumberList : NSObject <NumberWrapper>
 
 - (NumberValue *)valueAtIndex:(unsigned int)index;//starting at 0
@@ -253,11 +264,13 @@ typedef enum {
 - (id)initWithLength:(unsigned int)length;
 - (void)deleteIndex:(unsigned int)index;
 
-- (NumberValue *)mean;
+- (NumberValue *)arithmeticMean;
 - (NumberValue *)populationStandardDeviation;
 - (NumberValue *)sampleStandardDeviation;
 - (NSSet *)modes;
 - (NumberValue *)geometricMean;
 - (NumberValue *)median;
+- (NumberValue *)sum;
+- (NumberValue *)harmonicMean;
 
 @end

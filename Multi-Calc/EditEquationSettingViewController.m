@@ -71,7 +71,8 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     UITableViewCell *cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"Hi"];
-    cell.textLabel.text = [[NSArray arrayWithObjects:@"Graph", @"Table", @"Display Info", nil] objectAtIndex:indexPath.row];
+    NSString *displayInfoString = @"Display Special Points";//can be anything
+    cell.textLabel.text = [[NSArray arrayWithObjects:@"Graph", @"Table", displayInfoString, nil] objectAtIndex:indexPath.row];
     if (indexPath.row==1) {
         if (self.changedEquation.table) {
             cell.accessoryType=UITableViewCellAccessoryCheckmark;

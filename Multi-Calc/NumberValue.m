@@ -247,7 +247,7 @@ static long long factorial(int x) {
 }
 
 - (void)setImaginary:(DecimalNumber *)imaginary {
-    BOOL isImaginary = imaginary.imaginary;
+    BOOL isImaginary = imaginary.isImaginary;
     if (!isImaginary) {
         NSLog(@"Setting imaginary to real number");
         imaginary.imaginary=YES;
@@ -265,7 +265,7 @@ static long long factorial(int x) {
 }
 
 + (NumberValue *)error:(NSString *)error {
-    NumberValue *output = [NumberValue value:NIL_VALUE];
+    NumberValue *output = [NumberValue value:nan([error cStringUsingEncoding:NSUTF8StringEncoding])];
     if ([error isEqual:ERROR_BLANKINPUT]) {
         output.real=[DecimalNumber zero];
     }
@@ -286,19 +286,19 @@ static long long factorial(int x) {
 }
 
 - (BOOL)goodNumber {
-    if (self.error) {
+    if (![self goodAndNotBlank]) {
         if (![self.error isEqualToString:ERROR_BLANKINPUT]) {//if not blank, not good
             return NO;
         }
     }
-    if (self.value==NIL_VALUE) {
+    if (isnan(self.value)) {
         return NO;
     }
     return YES;
 }
 
 - (BOOL)goodAndNotBlank {
-    return !self.error;
+    return !self.error && !self.real.isNotANumber && !self.imaginary.isNotANumber;
 }
 
 - (NumberValue *)prepareForBasicOperationWith:(NumberValue *)other {
@@ -372,7 +372,7 @@ static long long factorial(int x) {
 
 - (NumberValue *)toPower:(NumberValue *)exponent {
     if ([exponent.real isZero]) {
-        return [NumberValue value:1];
+        return [NumberValue one];
     }
     NumberValue *answer = [self prepareForBasicOperationWith:exponent];
     answer.real=self.real;
@@ -382,7 +382,7 @@ static long long factorial(int x) {
     }
     if ([exponent.real isInteger]) {//whole number exponent
         if (exponent.real.negative) {
-            answer=[[NumberValue integer:1] divideBy:self];
+            answer=[[NumberValue one] divideBy:[self toPower:[exponent negate]]];
         }
         NumberValue *baseNumber= [answer copy];
         
@@ -555,9 +555,8 @@ static long long factorial(int x) {
         return self.error;
     }
     BOOL(^substantialDouble)(double) = ^BOOL(double value) {
-        double minimum=-1*pow(10,-50);
         double maximum=pow(10, -50);
-        BOOL small = (minimum<value)&&(value<maximum);
+        BOOL small = ABS(value)<maximum;
         return !small;
     };
     NSString *(^realimagDisplay)(DecimalNumber *, DecimalNumber *) = ^NSString *(DecimalNumber * realDecimal, DecimalNumber * imagDecimal) {
@@ -568,7 +567,7 @@ static long long factorial(int x) {
         if (substantialDouble(imag)) {
             BOOL imaginaryPartIsNegative = imag<0;
             if (imaginaryPartIsNegative) {
-                imagDecimal = [imagDecimal decimalNumberByMultiplyingBy:[[DecimalNumber alloc]  initWithInt:-1]];
+                imagDecimal = [imagDecimal decimalNumberByMultiplyingBy:[DecimalNumber negativeOne]];
                 imag*=-1;
             }
             NSString *imagDisplay=[NSNumberFormatter stringFromDecimal:imagDecimal]; //display of decimal number
@@ -601,7 +600,7 @@ static long long factorial(int x) {
         _real=real;
     } else if ([real isKindOfClass:[NSDecimalNumber class]]) {
         _real = [DecimalNumber nsDecimalNumber:(NSDecimalNumber *)real];
-        } else {
+    } else {
         NSLog(@"Bad real setting");
     }
 }
@@ -652,7 +651,11 @@ static long long factorial(int x) {
 
 - forwardingTargetForSelector:(SEL)aSelector {
     if ([self.numberValue respondsToSelector:aSelector]) {
-        return [self defaultSettingNumberValue];//for example 3*30° uses degrees not radians
+        if (![self.numberValue goodAndNotBlank]) { //invalid number, don't bother converting
+            return self.numberValue;
+        } else {
+            return [self defaultSettingNumberValue];//for example 3*30° uses degrees not radians
+        }
     }
     return nil;
 }
@@ -661,12 +664,30 @@ static long long factorial(int x) {
     return self.numberValue.value;
 }
 
+//this class method return a static object, so don't change it
++ (DecimalNumber *)conversionRadiansToDegrees {
+    static DecimalNumber *conversionRadiansToDegrees = nil;
+    if (!conversionRadiansToDegrees) {
+        DecimalNumber *pi = [DecimalNumber pi];
+        conversionRadiansToDegrees = [[DecimalNumber decimalNumberWithString:@"180"] decimalNumberByDividingBy:pi];
+    }
+    return conversionRadiansToDegrees;
+}
+
+//this class method returns a static object. cannot be changed
++ (DecimalNumber *)conversionDegreesToRadians {
+    static DecimalNumber *conversionDegreesToRadians = nil;
+    if (!conversionDegreesToRadians) {
+        DecimalNumber *pi = [DecimalNumber pi];
+        conversionDegreesToRadians = [pi decimalNumberByDividingBy:[DecimalNumber decimalNumberWithString:@"180"]];
+    }
+    return conversionDegreesToRadians;
+}
+
 - (NumberValue *)defaultSettingNumberValue {
     NumberValue *value = [self.numberValue copy];
     if (![self settingRadians]) {
-        DecimalNumber *pi = [DecimalNumber pi];
-        DecimalNumber *conversionRadiansToDegrees = [[DecimalNumber decimalNumberWithString:@"180"] decimalNumberByDividingBy:pi];
-        
+        DecimalNumber *conversionRadiansToDegrees = [self.class conversionRadiansToDegrees];
         value.real = [self.numberValue.real decimalNumberByMultiplyingBy:conversionRadiansToDegrees];
         value.imaginary = [self.numberValue.imaginary decimalNumberByMultiplyingBy:conversionRadiansToDegrees];
     }
@@ -677,8 +698,7 @@ static long long factorial(int x) {
     if (self=[super init]) {
         if (![self settingRadians]) {//convert to radians from degrees
             
-            DecimalNumber *pi = [DecimalNumber pi];
-            DecimalNumber *conversionDegreesToRadians = [pi decimalNumberByDividingBy:[DecimalNumber decimalNumberWithString:@"180"]];
+            DecimalNumber *conversionDegreesToRadians = [self.class conversionDegreesToRadians];
             
             value=[value multiplyBy:[NumberValue number:conversionDegreesToRadians]];
         }
@@ -727,14 +747,16 @@ static long long factorial(int x) {
 }
 
 - (NSString *)display {
-    if ([(id)self error]) {
-        return (NSString *)[(id)self error];
+    if ([self.numberValue error]) {
+        return [self.numberValue error];
+    }
+    if (self.numberValue.real.isNotANumber||self.numberValue.imaginary.isNotANumber) {
+        return self.numberValue.display;
     }
     if ([self settingRadians]) {
         return [self.numberValue display];
     } else {
-        DecimalNumber *pi = [DecimalNumber pi];
-        DecimalNumber *conversionRadiansToDegrees = [[DecimalNumber decimalNumberWithString:@"180"] decimalNumberByDividingBy:pi];
+        DecimalNumber *conversionRadiansToDegrees = [self.class conversionRadiansToDegrees];
         
         NumberValue *degreesNumber = [[NumberValue alloc] init];
         degreesNumber.real = [self.numberValue.real decimalNumberByMultiplyingBy:conversionRadiansToDegrees];
@@ -751,6 +773,7 @@ static long long factorial(int x) {
 }
 
 //from 0 to 2π
+//returns a copy. the receiver does not change
 - (NumberAngle *)simplified {
     NumberValue *number = [self.numberValue copy];
     NumberValue *twoPi = [NumberValue number:[DecimalNumber twoPi]];
@@ -877,7 +900,7 @@ static long long factorial(int x) {
 }
 
 + (NumberAngle *)error:(NSString *)error {
-    NumberAngle *output = [NumberAngle value:NIL_VALUE];
+    NumberAngle *output = [NumberAngle value:nan([error cStringUsingEncoding:NSUTF8StringEncoding])];
     if ([error isEqualToString:ERROR_BLANKINPUT]) {
         output.numberValue.real=[DecimalNumber number:0];
     }
@@ -1258,6 +1281,15 @@ static long long factorial(int x) {
 
 @implementation NumberMatrix
 
++ (NumberMatrix *)identityWithSize:(unsigned int)matrixSize {
+    NumberMatrix *identity = [[NumberMatrix alloc] initWithColumns:matrixSize rows:matrixSize]; //will raise exception if size is 0
+    NumberValue *one = [NumberValue one];
+    for (int diagonalIndex=1; diagonalIndex<=matrixSize; diagonalIndex++) {
+        [identity setValue:one atColumn:diagonalIndex row:diagonalIndex];
+    }
+    return identity;
+}
+
 - (NSString *)display {
     return [NSString stringWithFormat:@"Matrix (%d rows, %d columns) : %@", self.rows, self.columns, self.values];
 }
@@ -1310,6 +1342,7 @@ static long long factorial(int x) {
 
 @synthesize values=_values;
 
+//lazy instantiation creates matrix of zeros
 - (NSMutableArray *)values {
     if (!_values) {
         _values=[NSMutableArray arrayWithCapacity:self.columns*self.rows];
@@ -1522,7 +1555,10 @@ static long long factorial(int x) {
 - (NumberMatrix *)cofactorMatrix {
     unsigned int matrixSize = [self squareSize];
     NumberMatrix *cofactorMatrix;
-    if (matrixSize) {
+    if (matrixSize==1) {
+        //cofactor matrix of 1x1 matrix is the 1x1 identity matrix
+        cofactorMatrix = [NumberMatrix identityWithSize:matrixSize];
+    } else if (matrixSize) {
         cofactorMatrix = [[NumberMatrix alloc] initWithColumns:matrixSize rows:matrixSize];
         
         for (int column = 1; column<=self.columns; column++) {
@@ -1755,6 +1791,9 @@ static long long factorial(int x) {
 
 @end
 
+
+#pragma mark - Lists
+
 @interface NumberList ()
 
 @property (nonatomic, strong) NSArray *listValues;
@@ -1795,7 +1834,7 @@ static long long factorial(int x) {
 }
 
 - (void)appendObject {
-    self.listValues=[self.listValues arrayByAddingObject:[NumberValue value:0]];
+    self.listValues=[self.listValues arrayByAddingObject:[NumberValue zero]];
 }
 
 - (NumberValue *)valueAtIndex:(unsigned int)index {
@@ -1823,17 +1862,14 @@ static long long factorial(int x) {
     self.listValues=[values copy];
 }
 
-- (NumberValue *)mean {
-    NumberValue *sum = [NumberValue value:0];
-    for (NumberValue *value in self.listValues) {
-        sum = [sum add:value];
-    }
-    NumberValue *divideByCount = [sum divideBy:[NumberValue value:self.length]];
-    return divideByCount;
+- (NumberValue *)arithmeticMean {
+    NumberValue *sum = [self sum];
+    NumberValue *dividedByCount = [sum divideBy:[NumberValue value:self.length]];
+    return dividedByCount;
 }
 
 - (NSString *)description {
-    return [NSString stringWithFormat:@"List with values: %@", self.listValues];
+    return [self display];
 }
 
 - (NumberValue *)geometricMean {
@@ -1844,7 +1880,7 @@ static long long factorial(int x) {
     
     DecimalNumber *root = [[DecimalNumber alloc] initWithInt:self.length];
     
-    DecimalNumber *product = [[DecimalNumber alloc] initWithInt:1];//start at one and multiply from here
+    DecimalNumber *product = [DecimalNumber one];//start at one and multiply from here
     for (NumberValue *value in self.listValues) {//for every list value
         DecimalNumber *realNumber = value.real;//this decreases functionality, for example, geometric mean of i*i*i*i will no longer work
         DecimalNumber *rootedNumber = [realNumber integerRoot:root];//take the root
@@ -1855,6 +1891,24 @@ static long long factorial(int x) {
     return geoMean;
 }
 
+- (BOOL)containsZero {
+    return [self.listValues containsObjectWhichPasses:^BOOL(NumberValue *value) {
+        return [value isZero];
+    }];
+}
+
+- (NumberValue *)harmonicMean {
+    //explained at http://www.wolframalpha.com/input/?i=harmonic+mean
+    //1/H = sum from i=1 to i=count of 1/object at count
+    if ([self containsZero]) {
+        return [NumberValue zero];
+    }
+    NumberValue *sumOfReciprocals = [self sumOfReciprocals];
+    NumberValue *mean = [[NumberValue integer:self.length] divideBy:sumOfReciprocals];
+    return mean;
+}
+
+//returns modes of list. Modes of 5,4,3 are 5,4,3. Modes of 5,4,4 are (is) 4. Modes of 5, 5, 4, 4, 3 are 5, 4
 - (NSSet *)modes {
     NSMutableSet *modes = [NSMutableSet setWithCapacity:self.length];
     NSArray *sorted = [self sortedValues];
@@ -1892,9 +1946,11 @@ static long long factorial(int x) {
     }];
 }
 
+//number in the middle, when sorted
+//if the count is 
 - (NumberValue *)median {
     NSArray *sorted = [self sortedValues];
-    int length = sorted.count;
+    int length = self.length;
     NumberValue *median;
     int index = length/2;
     if (length%2) {//odd, find middle
@@ -1909,11 +1965,14 @@ static long long factorial(int x) {
 }
 
 - (NumberValue *)populationStandardDeviation {
+    if (self.listValues.count<2) {
+        return [NumberValue zero];
+    }
     
-    NumberValue *mean = [self mean];
+    NumberValue *mean = [self arithmeticMean];
     
     //standardDeviation
-    NumberValue *sum = [NumberValue value:0];
+    NumberValue *sum = [NumberValue zero];
     for (NumberValue *value in self.listValues) {
         NumberValue *valueMinusMean = [value subtract:mean];
         NumberValue *valueMinusMeanSquared = [valueMinusMean square];
@@ -1926,7 +1985,11 @@ static long long factorial(int x) {
 }
 
 - (NumberValue *)sampleStandardDeviation {
-    NumberValue *mean = [self mean];
+    if (self.listValues.count<2) {//list values does not exist, or it has 0 or one items
+        return [NumberValue zero];
+    }
+    
+    NumberValue *mean = [self arithmeticMean];
     
     //standardDeviation
     NumberValue *sum = [NumberValue value:0];
@@ -1939,6 +2002,34 @@ static long long factorial(int x) {
     sum = [sum divideBy:oneLessThanAmount];
     NumberValue *sample = [sum squareRoot];
     return sample;
+}
+
+- (id)forwardingTargetForSelector:(SEL)aSelector {
+    if ([self.listValues respondsToSelector:aSelector]) {
+        return self.listValues;
+    }
+    NumberValue *sum = [self sum];
+    if ([sum respondsToSelector:aSelector]) {
+        return sum;
+    }
+    return nil;
+}
+
+- (NumberValue *)sum {
+    NumberValue *sum = [NumberValue zero];
+    for (NumberValue *value in self.listValues) {
+        sum = [sum add:value];
+    }
+    return sum;
+}
+
+//sum of 1/x for every value x in list
+- (NumberValue *)sumOfReciprocals {
+    NumberValue *sum = [NumberValue zero];
+    for (NumberValue *value in self.listValues) {
+        sum = [sum add:[value reciprocal]];
+    }
+    return sum;
 }
 
 @end

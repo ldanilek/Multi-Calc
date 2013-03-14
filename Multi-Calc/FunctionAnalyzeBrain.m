@@ -58,13 +58,13 @@
     self.concaveUp=concavity>0;
     self.increasing=slope>0;
     
-    if (self.minMaxValue==NIL_VALUE) {
+    if (isnan(self.minMaxValue)) {
         self.minMaxValue=self.minMaxFinder(guess+.1, PRECISION);//if exact, won't work, so move by .1
     }
-    if (self.root==NIL_VALUE) {
+    if (isnan(self.root)) {
         self.root=self.rootFinder(guess+.1, PRECISION);
     }
-    if (self.inflectionPoint==NIL_VALUE) {
+    if (isnan(self.inflectionPoint)) {
         self.inflectionPoint=self.inflectionFinder(guess+.1, PRECISION);
     }
     if (self.minMaxValue<pow(10, -10)) {
@@ -165,17 +165,17 @@ static int indexForStorageOfValueAtCreationIndex(int creationIndex) {//created i
         BOOL shouldCalculate = YES;//will be no if found end
         
         if (intervalIndex&&intervalIndex<INTERVALS+1) {//move forward
-            if (concavityIntervalEnd==POSITIVE_INFINITY||concavityIntervalEnd==NIL_VALUE) {
+            if (concavityIntervalEnd==POSITIVE_INFINITY||isnan(concavityIntervalEnd)) {
                 shouldCalculate=NO;
             }
             inputGuess = concavityIntervalEnd+.1;
         } else if (intervalIndex==INTERVALS+1) {//move backward
-            if (firstIntervalStart==NEGATIVE_INFINITY||firstIntervalStart==NIL_VALUE) {
+            if (firstIntervalStart==NEGATIVE_INFINITY||isnan(firstIntervalStart)) {
                 shouldCalculate=NO;
             }
             inputGuess = firstIntervalStart-.1;
         } else if (intervalIndex>INTERVALS+1) {
-            if (concavityIntervalStart==NEGATIVE_INFINITY||concavityIntervalStart==NIL_VALUE) {
+            if (concavityIntervalStart==NEGATIVE_INFINITY||isnan(concavityIntervalStart)) {
                 shouldCalculate=NO;
             }
             inputGuess=concavityIntervalStart-.1;
@@ -187,10 +187,10 @@ static int indexForStorageOfValueAtCreationIndex(int creationIndex) {//created i
             while (!(foundStart&&foundEnd)||count<TIMES_TO_GET_CLOSE) {//find the interval's beginning and end
                 count++;
                 double inflectionPoint = inflectionFinder(guess, LESS_PRECISION);
-                if (inflectionPoint==NIL_VALUE) {
+                if (isnan(inflectionPoint)) {
                     inflectionPoint=inflectionFinder(guess+.1, LESS_PRECISION);
                 }
-                if (inflectionPoint!=NIL_VALUE) {
+                if (!isnan(inflectionPoint)) {
                     if ((inflectionPoint<=inputGuess)) {
                         //start!
                         if (!foundStart) {
@@ -241,8 +241,8 @@ static int indexForStorageOfValueAtCreationIndex(int creationIndex) {//created i
                 }
             }
         } else {
-            concavityIntervalStart=NIL_VALUE;
-            concavityIntervalEnd=NIL_VALUE;
+            concavityIntervalStart=nan("interval not started");
+            concavityIntervalEnd=nan("interval not ended");
         }
         
         [self concavityInterval:indexForStorageOfValueAtCreationIndex(intervalIndex) from:concavityIntervalStart to:concavityIntervalEnd];
@@ -275,21 +275,21 @@ static int indexForStorageOfValueAtCreationIndex(int creationIndex) {//created i
         
         //first at guess, then indexes 1-10 go forward, then indices 11 to 20 go backward
         if (intervalIndex&&intervalIndex<=INTERVALS) {//move forward
-            if (directionIntervalEnd==POSITIVE_INFINITY||directionIntervalEnd==NIL_VALUE) {
+            if (directionIntervalEnd==POSITIVE_INFINITY||isnan(directionIntervalEnd)) {
                 shouldCalculate=NO;
             }
             inputGuess = directionIntervalEnd+.1;
             foundStart=YES;
             directionIntervalStart = directionIntervalEnd;
         } else if (intervalIndex==INTERVALS+1) {//move backward at eleven
-            if (firstIntervalStart==NEGATIVE_INFINITY||firstIntervalStart==NIL_VALUE) {
+            if (firstIntervalStart==NEGATIVE_INFINITY||isnan(firstIntervalStart)) {
                 shouldCalculate=NO;
             }
             inputGuess = firstIntervalStart-.1;
             foundEnd=YES;
             directionIntervalEnd = firstIntervalStart;
         } else if (intervalIndex>INTERVALS+1) {
-            if (directionIntervalStart==NEGATIVE_INFINITY||directionIntervalStart==NIL_VALUE) {
+            if (directionIntervalStart==NEGATIVE_INFINITY||isnan(directionIntervalStart)) {
                 shouldCalculate=NO;
             }
             inputGuess=directionIntervalStart-.1;
@@ -304,10 +304,10 @@ static int indexForStorageOfValueAtCreationIndex(int creationIndex) {//created i
             while (!(foundStart&&foundEnd)||count<TIMES_TO_GET_CLOSE) {//find the interval's beginning and end
                 count++;
                 double criticalPoint = criticalFinder(guess, LESS_PRECISION);
-                if (criticalPoint==NIL_VALUE) {
+                if (isnan(criticalPoint)) {
                     criticalPoint=criticalFinder(guess+.1, LESS_PRECISION);
                 }
-                if (criticalPoint!=NIL_VALUE) {
+                if (!isnan(criticalPoint)) {
                     if ((criticalPoint<=inputGuess)) {
                         //start!
                         if (!foundStart) {
@@ -359,8 +359,8 @@ static int indexForStorageOfValueAtCreationIndex(int creationIndex) {//created i
                 }
             }
         } else {
-            directionIntervalEnd=NIL_VALUE;
-            directionIntervalStart=NIL_VALUE;
+            directionIntervalEnd=nan("interval not ended");
+            directionIntervalStart=nan("interval not started");
         }
         [self directionInterval:indexForStorageOfValueAtCreationIndex(intervalIndex) from:directionIntervalStart to:directionIntervalEnd];
     }
@@ -443,12 +443,12 @@ static NSString *display(double value) {
             double start = *(self.concavityIntervalStarts+realIndex);
             double end = *(self.concavityIntervalEnds+realIndex);
             
-            while (start==NIL_VALUE) {
+            while (isnan(start)) {
                 realIndex++;
                 start = *(self.concavityIntervalStarts+realIndex);
                 end = *(self.concavityIntervalEnds+realIndex);
             }
-            while (end==NIL_VALUE) {
+            while (isnan(end)) {
                 realIndex++;
                 start = *(self.concavityIntervalStarts+realIndex);
                 end = *(self.concavityIntervalEnds+realIndex);
@@ -528,12 +528,12 @@ static NSString *display(double value) {
             double start = *(self.directionIntervalStarts+realIndex);
             double end = *(self.directionIntervalEnds+realIndex);
             
-            while (start==NIL_VALUE) {
+            while (isnan(start)) {
                 realIndex++;
                 start = *(self.directionIntervalStarts+realIndex);
                 end = *(self.directionIntervalEnds+realIndex);
             }
-            while (end==NIL_VALUE) {
+            while (isnan(end)) {
                 realIndex++;
                 start = *(self.directionIntervalStarts+realIndex);
                 end = *(self.directionIntervalEnds+realIndex);
@@ -566,15 +566,15 @@ static NSString *display(double value) {
     NSString *valueDisplay = [NSString displayOfDouble:self.minMaxValue];
     NSString *yDisplay=[NSString displayOfDouble:self.y];
     NSString *critical = [NSString stringWithFormat:@"(%@, %@)", valueDisplay, yDisplay];
-    if (self.minMaxValue == NIL_VALUE) {
+    if (isnan(self.minMaxValue)) {
         critical=@"None";
     }
     NSString *root = [NSString stringWithFormat:@"(%@, 0)",[NSString displayOfDouble:self.root]];
-    if (self.root==NIL_VALUE) {
+    if (isnan(self.root)) {
         root=@"None";
     }
     NSString *inflection = [NSString stringWithFormat:@"(%@, %@)", [NSString displayOfDouble:self.inflectionPoint], [NSString displayOfDouble:self.inflectionY]];
-    if (self.inflectionPoint==NIL_VALUE) {
+    if (isnan(self.inflectionPoint)) {
         inflection=@"None";
     }
     

@@ -326,7 +326,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
         polarCoordinate.theta=theta;
         Cartesian cartesian = [self cartesianCoordinateFromPolarCoordinate:polarCoordinate];
         CGPoint point = CGPointMake([self xInBoundsFromGraphX:cartesian.x], [self yInBoundsFromGraphY:cartesian.y]);
-        BOOL badRadius = (r==NIL_VALUE)||(previousR==NIL_VALUE);
+        BOOL badRadius = isnan(r)||isnan(previousR);
         CGRect betweenPoints = rectFromPoints(point, previousPoint);
         BOOL notInBounds = !CGRectIntersectsRect(betweenPoints, myBounds);
         if (badRadius||notInBounds) {
@@ -377,7 +377,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     [functionPath moveToPoint:CGPointMake([self xInBoundsFromGraphX:minDomain], [self yInBoundsFromGraphY:previousY])];
     for (double x=minDomain; x<=maxDomain+domainIncrement; x+=domainIncrement) {
         double y=function(x);
-        BOOL badValue = previousY==NIL_VALUE||y==NIL_VALUE;
+        BOOL badValue = isnan(previousY)||isnan(y);
         BOOL tooFarToDraw = tooFarAway(y, previousY);
         CGPoint point = CGPointMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y]);
         CGRect betweenPoints = rectFromPoints(point, previousPoint);
@@ -425,7 +425,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     for (double t=minDomain; t<=maxDomain+domainIncrement; t+=domainIncrement) {
         double x=xFunction(t);
         double y=yFunction(t);
-        BOOL badPoint=(x==NIL_VALUE)||(previousX==NIL_VALUE)||(y==NIL_VALUE)||(previousY==NIL_VALUE);
+        BOOL badPoint=isnan(x)||isnan(previousX)||isnan(y)||isnan(previousY);
         CGPoint point = CGPointMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y]);
         CGRect betweenPoints = rectFromPoints(point, previousPoint);
         BOOL notInBounds = !CGRectIntersectsRect(betweenPoints, myBounds);
@@ -549,7 +549,7 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     for (double x = _xMin; x<=xMax; x+=xStep) {
         for (double guess=yMin; guess<=maxY; guess+=yStep) {
             double y = implicit(x, guess, precision);
-            if (y!=NIL_VALUE) {
+            if (!isnan(y)) {
                 if (y>=yMin) {
                     if (y<=maxY) {
                         drawPixel(x,y);
@@ -731,7 +731,7 @@ static BOOL veryClosePoints(double num, double num2) {
         
         
         double rootAtX = roots(x, INFO_PRECISION);
-        if (rootAtX!=NIL_VALUE) {
+        if (!isnan(rootAtX)) {
             
             double rootXInBounds = [self xInBoundsFromGraphX:rootAtX];
             
@@ -752,7 +752,7 @@ static BOOL veryClosePoints(double num, double num2) {
         
         
         double maxMinByX = maxMins(x, INFO_PRECISION);
-        if (maxMinByX!=NIL_VALUE) {
+        if (!isnan(maxMinByX)) {
             double maxMinInBounds = [self xInBoundsFromGraphX:maxMinByX];
             
             if (!veryClosePoints(maxMinInBounds, previousMaxMin)) {
@@ -773,7 +773,7 @@ static BOOL veryClosePoints(double num, double num2) {
         
         //Inflection Points
         double inflectionByX = inflectionPoints(x, INFO_PRECISION);
-        if (inflectionByX!=NIL_VALUE) {
+        if (!isnan(inflectionByX)) {
             double inflectionInBounds = [self xInBoundsFromGraphX:inflectionByX];
             
             if (!veryClosePoints(inflectionInBounds, previousInflectionPoint)) {

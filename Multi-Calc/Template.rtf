@@ -41,7 +41,7 @@
 \
 - (BOOL)inputsGood \{\
 	\cf4 if\cf0  (![self.<#input#> good]||![self.<#input#> good]) \{\
-        self.outputs=[NSArray arrayWithObjects:<#ErrorMessage#>];\
+        self.outputs=@[<#ErrorMessage#>];\
         \cf4 return NO\cf0 ;\
     \}\
 	return YES;\

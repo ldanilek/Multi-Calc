@@ -44,6 +44,7 @@
     NSString *string = [NSString stringWithFormat:@"%gx^4+%gx^3+%gx^2+%gx+%g", self.a, self.b, self.c, self.d, self.e];
     Equation *equation = [[FunctionEquation alloc] initWithFunction:string];
     equation.color=[UIColor redColor];
+    equation.displayInfo = YES;
     return @[equation];
 }
 
@@ -56,8 +57,8 @@
     NumberCoordinate * point = [[self.inputs objectAtIndex:4] analyzePoint];
     self.h = point.x.value;
     self.k = point.y.value;
-    if ((x1==NIL_VALUE)||(x2==NIL_VALUE)||(x3==NIL_VALUE)||(x4==NIL_VALUE)||(h==NIL_VALUE)||(k==NIL_VALUE)) {
-        self.outputs = [NSArray arrayWithObjects:@"Invalid", @"", @"", @"", @"", nil];
+    if (isnan(x1)||isnan(x2)||isnan(x3)||isnan(x4)||isnan(h)||isnan(k)) {
+        self.outputs = @[@"Invalid"];
         return;
     }
     //add programming stuff

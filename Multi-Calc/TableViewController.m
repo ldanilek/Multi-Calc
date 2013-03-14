@@ -36,8 +36,9 @@
     return length+1;//add one to accomidate index change to counting numbers
 }
 
-- (double)xForIndex:(unsigned int)index {
-    if (index==(int)NIL_VALUE) {
+//if negative, custom independent variable
+- (double)xForIndex:(int)index {
+    if (index<0) {
         return self.customIndependent;
     }
     return self.min+index*self.increment;
@@ -237,6 +238,9 @@
     [numberformatter setNotANumberSymbol:@"Invalid"];
     double x= [self xForIndex:index];
     double value = equation.function(x);
+    if (isnan(value)) {
+        return @"Invalid";
+    }
     if ([equation isKindOfClass:[ImplicitEquation class]]) {
         ImplicitEquation *theEquation = (ImplicitEquation *)equation;
         value = theEquation.implicitValues(x, 2, 25);//if guess zero, doesn't always work. Have to make precision large when root is zero multiplicity 2
@@ -244,22 +248,18 @@
     if ([equation isKindOfClass:[ParametricEquation class]]) {
         ParametricEquation *parametricEquation = (ParametricEquation *)equation;
         double yValue = parametricEquation.functionY(x);
-        if (value==NIL_VALUE||yValue==NIL_VALUE) {
+        if (isnan(yValue)) {
             return @"Invalid";
         } else {
             return [NSString stringWithFormat:@"(%@, %@)", [numberformatter stringFromNumber:[NSNumber numberWithDouble:value]], [numberformatter stringFromNumber:[NSNumber numberWithDouble:yValue]]];
         }
     } else {
-        if (value==NIL_VALUE) {
-            return @"Invalid";
-        } else {
-            return [numberformatter stringFromNumber:[NSNumber numberWithDouble:value]];
-        }
+        return [numberformatter stringFromNumber:[NSNumber numberWithDouble:value]];
     }
 }
 
 - (NSString *)customEquationOutput:(Equation *)equation {
-    return [self valueStringForEquation:equation atIndex:(int)NIL_VALUE];
+    return [self valueStringForEquation:equation atIndex:-1];
 }
 
 - (UITextField *)customInputField {

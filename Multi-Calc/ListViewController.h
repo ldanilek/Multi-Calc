@@ -19,8 +19,10 @@
 @property (nonatomic, weak) IBOutlet UILabel *modeLabel;
 @property (nonatomic, weak) IBOutlet UILabel *arithmeticMeanLabel;
 @property (nonatomic, weak) IBOutlet UILabel *geometricMeanLabel;
+@property (nonatomic, weak) IBOutlet UILabel *harmonicMeanLabel;
 @property (nonatomic, weak) IBOutlet UILabel *popStandardDeviationLabel;
 @property (nonatomic, weak) IBOutlet UILabel *sampleStandardDeviationLabel;
+@property (nonatomic, weak) IBOutlet UILabel *sumLabel;
 @property (nonatomic, strong) ListBrain *brain;
 
 @end

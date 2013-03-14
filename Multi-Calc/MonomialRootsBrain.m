@@ -101,7 +101,7 @@
 - (NSString *)name
 {
     if (!_name){
-        _name = @"Roots";
+        _name = @"Monomial";
     }
     return _name;
 }

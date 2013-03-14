@@ -85,6 +85,8 @@
 
 - (void)testSigFigs {
     
+    Setting *previous = [self setSetting:SIG_FIGS_SETTING toValue:YES];
+    
     void(^testSigFigCount)(NSString *, int) = ^(NSString *number, int sigFigTest) {
         DecimalNumber *decimalnumber = [DecimalNumber decimalNumberWithString:number];
         NSUInteger sigFigsInNumber = decimalnumber.significantFigures;
@@ -94,15 +96,18 @@
     testSigFigCount(@"50.3", 3);
     testSigFigCount(@"-34990i", 4);
     
-    //[self temporarilySetSetting:SIG_FIGS_SETTING toValue:YES];
-    //STAssertEqualObjects([[@"50*2.34" analyzeExpression] display], @"100", @"Sig Figs");
+    STAssertEqualObjects([[@"50*2.34" analyzeExpression] display], @"100", @"Sig Figs");
     
+    STAssertEquals([DecimalNumber decimalNumberWithString:@"1234.4321"].significantDecimalPlaces, (NSInteger)4, @"Significant decimal places");
+    STAssertEqualObjects([[@"1234.4321+234.43" analyzeExpression] display], @"1468.86", @"Decimal places");
+    
+    [self setSettingBack:previous];
 }
 
 - (void)testPartialDerivatives {
     id <MathExpressionProtocol> expression = [Expression expressionForString:@"x^3+y^3-9xy"];
     id <MathExpressionProtocol> partial = [expression partialDerivativeWithRespectTo:@"y"];
-    id <MathExpressionProtocol> shouldBe = [Expression expressionForString:@"(-9)x+3y^2"];
+    id <MathExpressionProtocol> shouldBe = [Expression expressionForString:@"3y^2-9x"];
     STAssertTrue([partial isEqualTo:shouldBe], @"Partial derivatives");
 }
 
@@ -430,16 +435,18 @@
     //STAssertTrue([additionWithPlusExpession isEqualTo:parenthesisExpression],@"Parenthesis, nested expressions");
 }
 
-- (void)setSettingBack:(Setting *)setting {
-    [Setting setSetting:setting];
+- (void)setSettingBack:(Setting *)original {
+    [Setting setSetting:original];
 }
 
-- (void)temporarilySetSetting:(NSString *)setting toValue:(double)value {
+//make sure to reverse when done
+//return value is setting to reverse
+- (Setting *)setSetting:(NSString *)setting toValue:(double)value {
     Setting *original = [Setting settingForTitle:setting];
     Setting *changing = [Setting settingForTitle:setting];
     changing.value=value;
     [Setting setSetting:changing];
-    [self performSelector:@selector(setSettingBack:) withObject:original afterDelay:.2];
+    return original;
 }
 
 - (void)testMonomialRoots {
@@ -512,7 +519,7 @@
     test3=functionSquareRoot(3);
     testNegative2=functionSquareRoot(-2);
     STAssertEquals(test3, sqrt(3), @"Parenthesis Prefix");
-    STAssertEquals(testNegative2, NIL_VALUE, @"Negative Square Root undefined");
+    STAssertTrue(isnan(testNegative2), @"Negative Square Root undefined");
     
     Function functionSin = [@"sin(x)" analyzeFunctionForVariable:@"x"];
     test3=functionSin(3);
@@ -524,14 +531,14 @@
     test3=functionLog(3);
     testNegative2=functionLog(-2);
     STAssertEqualsWithAccuracy(test3, .477121254, .0001,@"test log");
-    STAssertEquals(testNegative2, NIL_VALUE, @"test negative log");
+    STAssertTrue(isnan(testNegative2), @"test negative log");
     
     Function convolutedFunction = [@"log(x)x^2-5/4cos(x)x" analyzeFunctionForVariable:@"x"];
     test3=convolutedFunction(3);
     testNegative2=convolutedFunction(-2);
     double x=3;
     STAssertEquals(test3, log10(x)*9.0-15.0/4.0*cos(x), @"Test convoluted");
-    STAssertEquals(testNegative2, NIL_VALUE, @"Test negative convoluted");
+    STAssertTrue(isnan(testNegative2), @"Test negative convoluted");
 }
 
 - (void)testIntRoots {
@@ -570,6 +577,8 @@
 }
 */
 - (void)testBasicFunctionAnalyzer {
+    Setting *previous = [self setSetting:SIG_FIGS_SETTING toValue:NO];
+    
     STAssertEquals([[[DecimalNumber decimalNumberWithString:@"72"] decimalNumberByAdding:[DecimalNumber decimalNumberWithString:@"36"]] intValue], (long long)108, @"Add");
     //STAssertEquals([(id)[DecimalNumber decimalNumberWithString:@"240"] simpleDivide:[DecimalNumber decimalNumberWithString:@"36"]], (unsigned char)6, @"Simple Divide");
     STAssertEqualObjects([[[[DecimalNumber decimalNumberWithString:@"6"] decimalNumberByDividingBy:[DecimalNumber decimalNumberWithString:@"36"]] stringValue] roundDecimalPlaces:23], @"0.16666666666666666666667", @"Divide");
@@ -684,6 +693,8 @@
     testNegative2=functionNegativeX(-2);
     STAssertEquals(test3, -10.0,@"Negative parenthesis");
     STAssertEquals(testNegative2, -60.0,@"Negative parenthesis");
+    
+    [self setSettingBack:previous];
 }
 
 - (void)testExpressionAnalyzer {
@@ -705,17 +716,21 @@
 }
 
 - (void)testTriangleSolver {
+    
+    Setting *previous = [self setSetting:@"Radians" toValue:0];
+    
     CosinesBrain *cosineBrain=[[CosinesBrain alloc] init];
     cosineBrain.inputs = [[NSMutableArray alloc] initWithObjects:@"7", @"9", @"8", @"", @"", @"", nil];
-    [self temporarilySetSetting:@"Radians" toValue:0];
+    
     [cosineBrain compute];
     //NSArray *sss = [NSArray arrayWithObjects:@"7", @"9", @"8", @"48.1897°", @"73.3985°", @"58.4119°", @"26.8328157299", nil];
     //STAssertEqualObjects(sss, cosineBrain.outputs,@"SSS");
     cosineBrain.inputs = [[NSMutableArray alloc] initWithObjects:@"5", @"6", @"", @"", @"", @"25.4", nil];
-    [self temporarilySetSetting:@"Radians" toValue:0];
     [cosineBrain compute];
     //NSArray *sas = [NSArray arrayWithObjects:@"5", @"6", @"2.6076584186", @"55.3311°", @"99.2689°", @"25.4°", @"6.434027001", nil];
     //STAssertEqualObjects(sas, cosineBrain.outputs,@"ASA");
+    
+    [self setSettingBack:previous];
 }
 
 - (void)testPolynomialSimplifying {
@@ -765,17 +780,17 @@
     Expression *derivative = [Expression expressionForString:expression];
     Expression *anti = [derivative antiderivativeWithRespectTo:variable];
     Expression *shouldBe = [Expression expressionForString:other];
-    STAssertTrue([anti isEqualTo:shouldBe], comment);
+    STAssertTrue([anti.display isEqualToString:shouldBe.display], comment);
 }
 
 - (void)testAntiderivative {
     [self antiderivOf:@"3x^2" is:@"x^3" withVariable:@"x" comment:@"power rule and cancelling"];
     
-    [self antiderivOf:@"4x^2+3x+1" is:@"4/3x^3+3*0.5*x^2+x" withVariable:@"x" comment:@"Addition"];
+    [self antiderivOf:@"4x^2+3x+1" is:@"4/3x^3+3/2*x^2+x" withVariable:@"x" comment:@"Addition"];
     
-    [self antiderivOf:@"3x" is:@"3*.5*x^2" withVariable:@"x" comment:@"Glitch"];
+    [self antiderivOf:@"3x" is:@"3/2*x^2" withVariable:@"x" comment:@"Glitch"];
     
-    [self antiderivOf:@"x/2" is:@"1/2*.5*x^2" withVariable:@"x" comment:@"Division by constant"];
+    [self antiderivOf:@"x/2" is:@"1/2/2*x^2" withVariable:@"x" comment:@"Division by constant"];
 }
 
 - (void)testSimplifyMore {
@@ -936,6 +951,16 @@
     //STAssertEqualObjects([calculatedThreeHundredFactorial stringValue], [threeHundredFactorial stringValue], @"Multiply big numbers");
     //DecimalNumber *threeHundred = [threeHundredFactorial decimalNumberByDividingByDecimalNumber:twoNinetyNineFactorial];
     //STAssertEquals((long long)300, [threeHundred intValue], @"Divide Factorial");
+}
+
+- (void)testEquationSlopes {
+    PolarEquation *polar = [[PolarEquation alloc] initWithFunction:THETA];
+    ParametricEquation *parametric = [polar parametricEquationRepresentation];
+    NSLog(@"Parametric:%@", parametric);
+    Function slope = [polar slope];
+    NSLog(@"Slope at 2:%g", slope(2));
+    NSLog(@"Slope at π:%g", slope(M_PI));
+    NSLog(@"Sope at 8:%g", slope(8));
 }
 
 @end

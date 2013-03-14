@@ -77,7 +77,7 @@
 - (NSString *)formula
 {
     if (!_formula){
-        _formula = @"Sequences and series are very important. They can be defined explicitly or recursively.";
+        _formula = @"Sequences and series can be defined explicitly or recursively.";
     }
     return _formula;
 }

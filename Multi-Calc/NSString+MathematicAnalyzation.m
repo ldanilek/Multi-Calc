@@ -480,7 +480,7 @@
 + (NSString *)displayOfDouble:(double)doubleNumber {
     if (doubleNumber==-1*0) {//get rid of -0?
         doubleNumber=0;
-    } else if (doubleNumber==NIL_VALUE) {
+    } else if (isnan(doubleNumber)) {
         return @"Invalid";
     }
     NSString *display = [NSString stringRepresentationOfDouble:doubleNumber];

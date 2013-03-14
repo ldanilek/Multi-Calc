@@ -150,7 +150,7 @@
     self.transitioning=YES;
     [self presentViewController:uselessViewController animated:NO completion:^{
         [self dismissViewControllerAnimated:NO completion:^{
-            UIPageViewController *pager = [[UIPageViewController alloc] initWithTransitionStyle:UIPageViewControllerTransitionStylePageCurl navigationOrientation:UIPageViewControllerNavigationOrientationVertical options:nil];
+            UIPageViewController *pager = [[UIPageViewController alloc] initWithTransitionStyle:UIPageViewControllerTransitionStylePageCurl navigationOrientation:UIPageViewControllerNavigationOrientationHorizontal options:nil];
             pager.delegate=self;
             pager.dataSource=self;
             AppHelpViewController *firstHelpViewController = [self.class viewControllerForHelpPage:0];

@@ -32,7 +32,8 @@
 - (void)viewDidAppear:(BOOL)animated {
     [self resetFrame];
     [super viewDidAppear:animated];
-    [self performSelector:@selector(resetFrame) withObject:nil afterDelay:0];//ha ha
+    [self performSelector:@selector(resetFrame) withObject:nil afterDelay:0];
+    [self.helpView.scrollView flashScrollIndicators];
 }
 
 - (void)viewDidLoad

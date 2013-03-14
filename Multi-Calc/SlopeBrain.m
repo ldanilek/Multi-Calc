@@ -32,8 +32,8 @@
 
 - (void)setEquation:(id<MathExpressionProtocol>)equation {
     _equation=equation;
-    self.slope=[equation slopeWithRespectTo:self.variable];
-    self.derivative=[equation derivativeWithRespectTo:self.variable];
+    self.slope=[equation slopeWithRespectTo:self.variable]; //this uses partial derivative
+    self.derivative=[equation derivativeWithRespectTo:self.variable]; //this uses implicit differentiation
 }
 
 - (void)setX:(double)x {
@@ -50,6 +50,13 @@
         id <MathExpressionProtocol> slope = [[DecimalNumber alloc] initWithDouble:self.slopeAtX];
         id <MathExpressionProtocol> perpendicularSlope = [[DecimalNumber alloc] initWithDouble:self.perpendicularSlopeAtX];
         double pointY = [self.equation functionWithVariable:self.variable](self.x);//value at 0
+        if (isnan(pointY)) {
+            //value, and therefore slope, should not exist
+            self.tangent = [DecimalNumber numberNotANumber];
+            self.perpendicular = [DecimalNumber numberNotANumber];
+            self.slopeAtX=nan("no slope");
+            return;
+        }
         double x1TimesSlope = -1*self.x*self.slopeAtX;
         double perpX1TimesSlope = -1*self.x*self.perpendicularSlopeAtX;
         id <MathExpressionProtocol> constant = [[DecimalNumber alloc] initWithDouble:x1TimesSlope+pointY];
@@ -122,13 +129,17 @@
 
 - (NSArray *)equationsForGraphing {
     Equation *input = [self.equation equationColored:[UIColor blackColor]];
+    input.displayInfo=YES;
+    
     Equation *derivative = [self.derivative equationColored:[UIColor yellowColor]];
+    derivative.displayInfo=YES;
+    
     Equation *tangent = [self.tangent equationColored:[UIColor orangeColor]];
     Equation *perpendicular = [self.perpendicular equationColored:[UIColor orangeColor]];
     
     Function function = [self.equation functionWithVariable:[self.equation independentVariable]];
     double y=0;
-    if (function)y=function(self.x);
+    if (function) y=function(self.x);
     NumberCoordinate *onXAxis = [[NumberCoordinate alloc] initWithX:[NumberValue value:self.x] y:[NumberValue value:0] z:[NumberValue error:ERROR_BLANKINPUT]];
     NumberCoordinate *onLine = [[NumberCoordinate alloc] initWithX:[NumberValue value:self.x] y:[NumberValue value:y] z:[NumberValue error:ERROR_BLANKINPUT]];
     Equation *xLine = [Equation lineFromPointA:onXAxis toPointB:onLine];

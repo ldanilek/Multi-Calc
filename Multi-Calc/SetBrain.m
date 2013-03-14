@@ -32,7 +32,7 @@
     for (NSString *value in self.inputs) {
         if (value.length) {
             double valueDouble = [value analyzeExpression].value;
-            if (valueDouble==NIL_VALUE) {
+            if (isnan(valueDouble)) {
                 self.outputs=[NSArray arrayWithObjects:@"Invalid", @"Input", @"Try", @"Again", nil];
                 return;
             }

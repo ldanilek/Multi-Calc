@@ -38,7 +38,9 @@
 
 - (void)moveVector:(unsigned int)vectorIndex toIndex:(unsigned int)newPlace {
     NSMutableArray *vectors = [self.vectors mutableCopy];
-    
+    if (vectorIndex>vectors.count-1) {
+        vectorIndex=vectors.count-1;
+    }
     NumberVector *vector = [self vector:vectorIndex];
     [vectors removeObjectAtIndex:vectorIndex];
     if (newPlace>vectors.count) {

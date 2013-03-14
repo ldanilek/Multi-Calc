@@ -127,10 +127,10 @@ static ExpressionType expressionNegative(ExpressionType operand) {
 
 - (Equation *)equationColored:(id)color {
     Equation *equation;
-    if ([self.independentVariable isEqualToString:THETA]) {
+    if ([self.independentVariable isEqualToString:THETA]) { //if it's theta, it should probably be polar
         equation = [[PolarEquation alloc] initWithExpression:self];
-    } else if ([self.independentVariable isEqualToString:@"t"]) {
-        equation = [[ParametricEquation alloc] initWithExpression:self];
+    //} else if ([self.independentVariable isEqualToString:@"t"]) {//if it's t, it might still be a function
+    //    equation = [[ParametricEquation alloc] initWithExpression:self];
     } else {
         equation = [[FunctionEquation alloc] initWithExpression:self];
     }
@@ -447,10 +447,10 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                 
                 myFunction = ^(double x, double y) {
                     double first = previousFunction(x,y);
-                    if (first==NIL_VALUE){ return NIL_VALUE;}
+                    if (isnan(first)){ return first;}
                     
                     double second = operandsFunction(x,y);
-                    if (second==NIL_VALUE){ return NIL_VALUE;}
+                    if (isnan(second)){ return second;}
                     
                     return first+second;
                 };
@@ -462,8 +462,8 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                 myFunction = ^(double x,double y) {
                     double first = previousFunction(x,y);
                     double second = operandsFunction(x,y);
-                    if (first==NIL_VALUE||second==NIL_VALUE) {
-                        return NIL_VALUE;
+                    if (isnan(first)||isnan(second)) {
+                        return nan("subtracting non-numbers");
                     }
                     return first-second;
                 };
@@ -475,8 +475,8 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                 myFunction = ^(double x, double y) {
                     double first = previousFunction(x,y);
                     double second = operandsFunction(x,y);
-                    if (first==NIL_VALUE||second==NIL_VALUE) {
-                        return NIL_VALUE;
+                    if (isnan(first)||isnan(second)) {
+                        return nan("multiplying non-numbers");
                     }
                     return first*second;
                 };
@@ -488,8 +488,8 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                 myFunction = ^(double x,double y) {
                     double first = previousFunction(x,y);
                     double second = operandsFunction(x,y);
-                    if (first==NIL_VALUE||second==NIL_VALUE) {
-                        return NIL_VALUE;
+                    if (isnan(first)||isnan(second)) {
+                        return nan("dividing non-numbers");
                     }
                     return first / second;
                 };
@@ -501,11 +501,11 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                 myFunction = ^(double x,double y) {
                     double base = previousFunction(x,y);
                     double power = operandFunction(x,y);
-                    if (base==NIL_VALUE) {
-                        return NIL_VALUE;
+                    if (isnan(base)) {
+                        return base;
                     }
-                    if (power==NIL_VALUE) {
-                        return NIL_VALUE;
+                    if (isnan(power)) {
+                        return power;
                     }
                     if ((power==floor(power))&&(power<1000)) {//int exponent, do multiplication
                         BOOL inverse=NO;
@@ -533,8 +533,8 @@ static ExpressionType expressionNegative(ExpressionType operand) {
             myFunction=^(double x, double y) {
                 double first = previousFunction(x,y);
                 double second = secondOperandFunction(x,y);
-                if (first==NIL_VALUE||second==NIL_VALUE) {
-                    return NIL_VALUE;
+                if (isnan(first)||isnan(second)) {
+                    return nan("permuting non-numbers");
                 }
                 return permutation(first, second);
             };
@@ -544,8 +544,8 @@ static ExpressionType expressionNegative(ExpressionType operand) {
             myFunction=^(double x, double y) {
                 double first = previousFunction(x,y);
                 double second = secondOperandFunction(x,y);
-                if (first==NIL_VALUE||second==NIL_VALUE) {
-                    return NIL_VALUE;
+                if (isnan(first)||isnan(second)) {
+                    return nan("combining non-numbers");
                 }
                 return combination(first, second);
             };
@@ -570,121 +570,301 @@ static ExpressionType expressionNegative(ExpressionType operand) {
             if (myOperation==OperationAbs) {
                 myFunction=^(double x, double y) {
                     double answer = operandFunction(x,y);
-                    if (answer<0) {
-                        answer*=-1;
+                    if (isnan(answer)) {
+                        return answer;
                     }
-                    return answer;
+                    return ABS(answer);//built in abs function
                 };
             } else if (myOperation==OperationLog) {
                 myFunction=^(double x,double y) {
                     double value = operandFunction(x,y);
-                    if (value<=0) {
-                        return NIL_VALUE;
+                    if (value<=0||isnan(value)) {
+                        return nan("log of negative or non-number");
                     }
                     return log10(value);
                 };
             } else if (myOperation==OperationLn) {
                 myFunction=^(double x,double y) {
                     double value = operandFunction(x,y);
-                    if (value<=0) {
-                        return NIL_VALUE;
+                    if (value<=0||isnan(value)) {
+                        return nan("ln of negative or non-number");
                     }
                     return log(operandFunction(x,y));
                 };
             } else if (myOperation==OperationSquareRoot) {
                 myFunction=^(double x,double y) {
                     double value = operandFunction(x,y);
-                    if (value<0) {
-                        return NIL_VALUE;
+                    if (value<0||isnan(value)) {
+                        return nan("sqrt or negative or non-number");
                     }
                     return sqrt(value);
                 };
             } else if (myOperation==OperationReciprocal) {
                 myFunction=^(double x, double y) {
                     double value = operandFunction(x,y);
-                    if (!value) {
-                        return NIL_VALUE;
+                    if (!value || isnan(value)) {
+                        return nan("divide by zero or non-number");
                     }
                     return 1.0/value;
                 };
             } else if (myOperation==OperationNegative) {
                 myFunction = ^(double x, double y) {
                     double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
                     return -1.0*value;
                 };
-            } else if (myOperation==OperationSine) {
+            }
+            else if (myOperation==OperationFactorial) {
                 myFunction=^(double x,double y) {
-                    return sin(operandFunction(x,y));
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    return factorial(value);
+                };
+            } else if (myOperation==OperationInt) {
+                myFunction=^(double x,double y) {
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    return floor(value);
+                };
+            } else if (myOperation==OperationCis) { //real part of cis is cos
+                myFunction=^(double x, double y) {
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    return cos(value);
+                };
+            }
+            
+            //trig
+            else if (myOperation==OperationSine) {
+                myFunction=^(double x,double y) {
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    return sin(value);
                 };
             } else if (myOperation==OperationCosine) {
                 myFunction=^(double x,double y) {
-                    return cos(operandFunction(x,y));
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    return cos(value);
                 };
             } else if (myOperation==OperationTangent) {
                 myFunction=^(double x,double y) {
                     double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
                     return tan(value);
                 };
             } else if (myOperation==OperationSecant) {
                 myFunction=^(double x,double y) {
-                    double cosine = cos(operandFunction(x,y));
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    double cosine = cos(value);
                     if (!cosine) {
-                        return NIL_VALUE;
+                        return nan("secant undefined");
                     }
                     return 1/cosine;
                 };
             } else if (myOperation==OperationCosecant) {
                 myFunction=^(double x,double y) {
-                    double sine = sin(operandFunction(x,y));
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    double sine = sin(value);
                     if (!sine) {
-                        return NIL_VALUE;
+                        return nan("cosecant undefined");
                     }
                     return 1/sine;
                 };
             } else if (myOperation==OperationCotangent) {
                 myFunction=^(double x,double y) {
                     double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
                     double tangent = tan(value);
                     if (!tangent) {
-                        return NIL_VALUE;
+                        return nan("cotangent undefined");
                     }
                     return 1/tangent;
                 };
-            } else if (myOperation==OperationArcSine) {
+            }
+            //inverse trig
+            else if (myOperation==OperationArcSine) {
                 myFunction=^(double x,double y) {
-                    return asin(operandFunction(x,y));
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    return asin(value);
                 };
             } else if (myOperation==OperationArcCosine) {
                 myFunction=^(double x,double y) {
-                    return acos(operandFunction(x,y));
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    return acos(value);
                 };
             } else if (myOperation==OperationArcTangent) {
                 myFunction=^(double x,double y) {
-                    return atan(operandFunction(x,y));
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    return atan(value);
                 };
             } else if (myOperation==OperationArcCosecant) {
                 myFunction=^(double x,double y) {
-                    return asin(1/operandFunction(x,y));
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    return asin(1/value);
                 };
             } else if (myOperation==OperationArcSecant) {
                 myFunction=^(double x,double y) {
-                    return acos(1/operandFunction(x,y));
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    return acos(1/value);
                 };
             } else if (myOperation==OperationArcCotangent) {
                 myFunction=^(double x,double y) {
-                    return atan(1/operandFunction(x,y));
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    return atan(1/value);
                 };
-            } else if (myOperation==OperationFactorial) {
+            }
+            
+            //hyperbolictrig
+            else if (myOperation==OperationHyperbolicSine) {
                 myFunction=^(double x,double y) {
-                    return factorial(operandFunction(x,y));
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    return sinh(value);
                 };
-            } else if (myOperation==OperationInt) {
+            } else if (myOperation==OperationHyperbolicCosine) {
                 myFunction=^(double x,double y) {
-                    return floor(operandFunction(x,y));
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    return cosh(value);
                 };
-            } else if (myOperation==OperationCis) {
-                myFunction=^(double x, double y) {
-                    return cos(operandFunction(x,y));
+            } else if (myOperation==OperationHyperbolicTangent) {
+                myFunction=^(double x,double y) {
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    return tanh(value);
+                };
+            } else if (myOperation==OperationHyperbolicSecant) {
+                myFunction=^(double x,double y) {
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    double cosine = cosh(value);
+                    if (!cosine) {
+                        return nan("sech undefined");
+                    }
+                    return 1/cosine;
+                };
+            } else if (myOperation==OperationHyperbolicCosecant) {
+                myFunction=^(double x,double y) {
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    double sine = sinh(value);
+                    if (!sine) {
+                        return nan("csch undefined");
+                    }
+                    return 1/sine;
+                };
+            } else if (myOperation==OperationHyperbolicCotangent) {
+                myFunction=^(double x,double y) {
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    double tangent = tanh(value);
+                    if (!tangent) {
+                        return nan("coth undefined");
+                    }
+                    return 1/tangent;
+                };
+            }
+            //inverse hyperbolic trig
+            else if (myOperation==OperationHyperbolicArcSine) {
+                myFunction=^(double x,double y) {
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    return asinh(value);
+                };
+            } else if (myOperation==OperationHyperbolicArcCosine) {
+                myFunction=^(double x,double y) {
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    return acosh(value);
+                };
+            } else if (myOperation==OperationHyperbolicArcTangent) {
+                myFunction=^(double x,double y) {
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    return atanh(value);
+                };
+            } else if (myOperation==OperationHyperbolicArcCosecant) {
+                myFunction=^(double x,double y) {
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    return asinh(1/value);
+                };
+            } else if (myOperation==OperationHyperbolicArcSecant) {
+                myFunction=^(double x,double y) {
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    return acosh(1/value);
+                };
+            } else if (myOperation==OperationHyperbolicArcCotangent) {
+                myFunction=^(double x,double y) {
+                    double value = operandFunction(x,y);
+                    if (isnan(value)) {
+                        return value;
+                    }
+                    return atanh(1/value);
                 };
             }
         }
@@ -774,7 +954,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         antiderivative=[Expression expressionType:OperationMultiply operand:[self copy] additionalOperands:@[variableExpression]];
     } else if (self.operation==OperationVariable) {
         if ([self.variable equals:variable]) {
-            antiderivative=[Expression expressionType:OperationMultiply operand:[DecimalNumber oneHalf] additionalOperands:@[[self square]]];//f'(x^2/2)=x; ∫(x)dx = x^2/2
+            antiderivative=[Expression expressionType:OperationMultiply operand:[self square] additionalOperands:@[[[DecimalNumber two] reciprocal]]];//f'(x^2/2)=x; ∫(x)dx = x^2/2
         }
     } else if (self.operation==OperationAdd||self.operation==OperationSubtract) {
         antiderivative = [self replacedAllOperandsWith:^id(id<MathExpressionProtocol> operand) {
@@ -794,6 +974,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         if ([base isEqualTo:variableExpression]) {//operand is the variable x^u
             if ([exponent isConstant]) {//exponent is constant, x^n
                 if ([exponent isEqualTo:[DecimalNumber negativeOne]]) {
+                    //1/x -> ln|x|
                     antiderivative = [Expression expressionType:OperationLn singleOperand:[Expression expressionType:OperationAbs singleOperand:base]];
                 } else { // not direct reciprocal, x^n
                     ExpressionType oneMoreThanExponent = [Expression expressionType:OperationAdd operand:exponent additionalOperands:@[[DecimalNumber one]]];//n+1
@@ -888,9 +1069,6 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         }
     } else if (self.operation==OperationNegative) {
         antiderivative = [Expression expressionType:OperationMultiply operand:[DecimalNumber number:-1] additionalOperands:@[[self.operand antiderivativeWithRespectTo:variable]]];
-    } else if (self.operation==OperationReciprocal) {
-        Expression *toPower = [Expression expressionType:OperationPower operand:[self.operand copy] additionalOperands:@[[DecimalNumber negativeOne]]];
-        antiderivative = [toPower antiderivativeWithRespectTo:variable];
     } else {//unary operation
         if (self.additionalOperands.count) {
             NSLog(@"Should be unary");
@@ -901,12 +1079,26 @@ static ExpressionType expressionNegative(ExpressionType operand) {
             ExpressionType operand = self.operand;
             
             switch (self.operation) {
-                case OperationCosine:
+                case OperationCosine://sine
                     antiderivative = [Expression expressionType:OperationSine singleOperand:operand];
                     break;
                     
-                case OperationSine:
+                case OperationSine://-cos
                     antiderivative = [Expression expressionType:OperationNegative singleOperand:[Expression expressionType:OperationCosine singleOperand:operand]];
+                    break;
+                    
+                case OperationAbs://antiderivative of x * derivative of abs(x) = x^3/(2|x|)
+                {
+                    ExpressionType denominator = [Expression expressionType:OperationMultiply operand:[DecimalNumber two] additionalOperands:@[[self copy]]];
+                    antiderivative = [Expression expressionType:OperationMultiply operand:[Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber integer:3]]] additionalOperands:@[[denominator reciprocal]]];
+                }
+                    break;
+                    
+                case OperationReciprocal:
+                {
+                    //1/x -> ln|x|
+                    antiderivative = [Expression expressionType:OperationLn singleOperand:[Expression expressionType:OperationAbs singleOperand:operand]];
+                }
                     break;
                     /*
                 case <#constant#>:
@@ -922,7 +1114,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                     break;
                     */
                 default:
-                    NSLog(@"Unidentified operation: %d", self.operation);
+                    NSLog(@"Unidentified operation for antidifferentiating: %d", self.operation);
                     return nil;
             }
         } else {
@@ -1021,7 +1213,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
 - (ExpressionType)partialDerivativeWithRespectTo:(NSString *)variable {
     ExpressionType alreadyCalculated = [self.partialDerivatives objectForKey:variable];
     if (!alreadyCalculated) {
-        ExpressionType justCalculated = [self derivativeWithRespectTo:variable partial:YES];
+        ExpressionType justCalculated = [self.class storedDerivativeOfExpression:self withRespectTo:variable partial:YES];
         if ([self shouldStoreData]) {
             [self.partialDerivatives setObject:justCalculated forKey:variable];
         }
@@ -1080,7 +1272,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                 if (tooBigOrTooSmall(slope)) {//slope is too big or too small
                     BOOL rootAtInflectionPoint = tooSmall(function); //there is a root at inflection point
                     if (!rootAtInflectionPoint) {
-                        guess=NIL_VALUE;//don't do this if slope and function are zero, because then you are at a root
+                        guess=nan("no root");//don't do this if slope and function are zero, because then you are at a root
                     }
                     break;
                 } else if (tooBig(function)) {//function is too big, like inf or -inf
@@ -1094,7 +1286,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
             double rootApprox = guess;
             double checkAnswer = myFunction(guess,x);//should be 0
             if (notCloseToZero(checkAnswer)) {
-                rootApprox=NIL_VALUE;
+                rootApprox=nan("no root");
             }
             return rootApprox;
         };
@@ -1701,11 +1893,33 @@ static ExpressionType expressionNegative(ExpressionType operand) {
     return compiledOperations;
 }
 
++ (ExpressionType)storedDerivativeOfExpression:(ExpressionType)expression withRespectTo:(NSString *)variable partial:(BOOL)partial { //retrieves, creates, and stores derivatives in a non-permanent way
+    if (!expression) {
+        return nil;
+    }
+    
+    static NSMutableDictionary *stored;
+    if (!stored) {
+        stored = [NSMutableDictionary dictionary];
+    }
+    NSArray *key = @[[expression display], variable, [NSNumber numberWithBool:partial]];
+    ExpressionType storedValue = [stored objectForKey:key];
+    if (!storedValue) {
+        storedValue = [expression derivativeWithRespectTo:variable partial:partial];
+        [stored setObject:storedValue forKey:key];
+    }
+    return storedValue;
+}
+
 - (ExpressionType)derivativeWithRespectTo:(NSString *)variable partial:(BOOL)partial {
     ExpressionType derivative;
     
     ExpressionType operand = self.operand;
-    ExpressionType operandDerivative = [operand derivativeWithRespectTo:variable partial:partial];
+    ExpressionType operandDerivative = [self.class storedDerivativeOfExpression:operand withRespectTo:variable partial:partial];
+    
+    ExpressionType(^differentiateSubexpression)(ExpressionType) = ^(ExpressionType subexpression) {
+        return [Expression storedDerivativeOfExpression:subexpression withRespectTo:variable partial:partial];
+    };
     
     BOOL(^constant)(ExpressionType) = ^(ExpressionType expression) {
         BOOL isConstant;
@@ -1741,42 +1955,41 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         }];
         if ([constants count]) {
             if (notConstants.count>1) {
-                ExpressionType notConstantDerivative = [[Expression expressionType:OperationMultiply allOperands:notConstants] derivativeWithRespectTo:variable partial:partial];
+                ExpressionType notConstantDerivative = differentiateSubexpression([Expression expressionType:OperationMultiply allOperands:notConstants]);
                 derivative = [Expression expressionType:OperationMultiply allOperands:[constants arrayByAddingObject:notConstantDerivative]];
             } else {
-                ExpressionType notConstantDerivative = [[notConstants lastObject] derivativeWithRespectTo:variable partial:partial];
+                ExpressionType notConstantDerivative = differentiateSubexpression([notConstants lastObject]);
                 derivative = [Expression expressionType:OperationMultiply allOperands:[constants arrayByAddingObject:notConstantDerivative]];
             }
         } else {
             if (self.additionalOperands.count>1) {//need to operate on only 2 at a time
                 //expressionsToCompile = self.operands.count-1;
-                derivative = [[self dividedIntoOperationsOfTwoOperands] derivativeWithRespectTo:variable partial:partial];
+                derivative = differentiateSubexpression([self dividedIntoOperationsOfTwoOperands]);
             } else {//only two operands
                 //derivative of fg is f'g+fg'
                 ExpressionType secondOperand = [self.additionalOperands lastObject];
-                ExpressionType firstValue = [Expression expressionType:OperationMultiply operand:[self.operand derivativeWithRespectTo:variable partial:partial] additionalOperands:@[secondOperand]];
-                ExpressionType secondValue = [Expression expressionType:OperationMultiply operand:self.operand additionalOperands:@[[secondOperand derivativeWithRespectTo:variable partial:partial]]];
+                ExpressionType firstValue = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[secondOperand]];
+                ExpressionType secondValue = [Expression expressionType:OperationMultiply operand:operand additionalOperands:@[differentiateSubexpression(secondOperand)]];
                 derivative = [Expression expressionType:OperationAdd operand:firstValue additionalOperands:@[secondValue]];
             }
         }
     } else if (self.operation==OperationAdd||self.operation==OperationSubtract) {
         Expression *copy = [self replacedAllOperandsWith:^id(ExpressionType object) {
-            return [object derivativeWithRespectTo:variable partial:partial];
+            return differentiateSubexpression(object);
         }];
         derivative = copy;
     } else if (self.operation==OperationPower) {
         if (self.additionalOperands.count>1) {
-            derivative = [[self dividedIntoOperationsOfTwoOperands] derivativeWithRespectTo:variable partial:partial];//recurse
-        } else if (constant([self.additionalOperands objectAtIndex:0])) {//exponent constant
-            NSObject  <MathExpressionProtocol> * base = self.operand;
-            NumberValue *exponent = [[self.additionalOperands objectAtIndex:0] numberValue];
+            derivative = differentiateSubexpression([self dividedIntoOperationsOfTwoOperands]);//recurse
+        } else if (constant([Expression multipliedOperands:self.additionalOperands])) {//exponents constant
+            NumberValue *exponent = [[Expression multipliedOperands:self.additionalOperands] numberValue];
             ExpressionType powerDecreased = [Expression expressionForValue:[exponent subtract:[NumberValue number:[DecimalNumber one]]]];
-            ExpressionType toTheDecreasedPower = [Expression expressionType:OperationPower operand:base additionalOperands:@[powerDecreased]];
+            ExpressionType toTheDecreasedPower = [Expression expressionType:OperationPower operand:operand additionalOperands:@[powerDecreased]];
             if ([powerDecreased isEqualTo:[DecimalNumber one]]) {
-                toTheDecreasedPower=base;
+                toTheDecreasedPower=operand;
             }
             ExpressionType exponentExpression = [Expression expressionForValue:exponent];
-            ExpressionType baseDerivative = [base derivativeWithRespectTo:variable partial:partial];
+            ExpressionType baseDerivative = operandDerivative;
             NSArray *operands = [NSArray arrayWithObjects:toTheDecreasedPower, baseDerivative, nil];
             if ([baseDerivative isEqualTo:[DecimalNumber one]]) {
                 operands = @[toTheDecreasedPower];
@@ -1784,16 +1997,16 @@ static ExpressionType expressionNegative(ExpressionType operand) {
             derivative = [Expression expressionType:OperationMultiply operand:exponentExpression additionalOperands:operands];
         } else {//exponent not constant
             id  <MathExpressionProtocol> base = self.operand;
-            ExpressionType exponent = self.additionalOperands[0];//first additional operand (only one)
+            ExpressionType exponent = [self.class multipliedOperands:self.additionalOperands];
             
-            ExpressionType exponentPrime = [exponent derivativeWithRespectTo:variable partial:partial];
+            ExpressionType exponentPrime = differentiateSubexpression(exponent);
             
             ExpressionType selfCopy = [self copy]; // a^u or e^u
             
             if ([base isEqualTo:[DecimalNumber e]]) {
                 derivative = [Expression expressionType:OperationMultiply operand:selfCopy additionalOperands:@[exponentPrime]];
             } else {
-                derivative = [Expression expressionType:OperationMultiply operand:selfCopy additionalOperands:@[[Expression expressionType:OperationLn operand:base additionalOperands:nil], [exponent derivativeWithRespectTo:variable partial:partial]]];
+                derivative = [Expression expressionType:OperationMultiply operand:selfCopy additionalOperands:@[[Expression expressionType:OperationLn singleOperand:base], exponentPrime]];
             }
         }
     } else if (self.operation==OperationDivide) {
@@ -1825,87 +2038,153 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                 derivative = [Expression expressionType:OperationMultiply operand:numerator additionalOperands:@[[denominator reciprocal]]];
             }
         }
-        
-        
-    } else if (self.operation == OperationSquareRoot) {
-        ExpressionType twoSqrtX = [Expression expressionType:OperationMultiply operand:[DecimalNumber two] additionalOperands:@[[self copy]]];
-        derivative = [Expression expressionType:OperationMultiply operand:[self.operand derivativeWithRespectTo:variable partial:partial] additionalOperands:@[[twoSqrtX reciprocal]]];
-        [[Expression expressionType:OperationPower operand:self.operand additionalOperands:@[[DecimalNumber decimalNumberWithString:@".5"]]] derivativeWithRespectTo:variable partial:partial];
-    } else if (self.operation==OperationLog) {//log g -> g'/(ln10*g)
-        DecimalNumber *naturalLogOfTen = [[DecimalNumber decimalNumberWithString:@"10"] naturalLog];
-        Expression *denominator = [Expression expressionType:OperationMultiply operand:naturalLogOfTen additionalOperands:@[operand]];
-        Expression *numerator = operandDerivative;
-        derivative = [Expression expressionType:OperationMultiply operand:numerator additionalOperands:@[[denominator reciprocal]]];
-    } else if (self.operation==OperationLn) {
-        derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[[operand reciprocal]]];
-    }
-    //trig
-    else if (self.operation==OperationSine) {
-        derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[[Expression expressionType:OperationCosine operand:operand additionalOperands:nil]]];
-    } else if (self.operation==OperationCosine) {
-        derivative = [Expression expressionType:OperationNegative singleOperand:[Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[[Expression expressionType:OperationSine singleOperand:operand]]]];
-    } else if (self.operation==OperationTangent) {
-        Expression *secantSquared = [Expression expressionType:OperationPower operand:[Expression expressionType:OperationSecant operand:operand additionalOperands:nil] additionalOperands:@[[DecimalNumber two]]];
-        derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[secantSquared]];
-    } else if (self.operation==OperationCotangent) {
-        derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[[Expression expressionType:OperationSecant operand:operand additionalOperands:nil], [Expression expressionType:OperationTangent operand:operand additionalOperands:nil]]];
-    } else if (self.operation==OperationCosecant) {
-        derivative = [Expression expressionType:OperationNegative singleOperand:[Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:[NSArray arrayWithObjects:[Expression expressionType:OperationCosecant operand:operand additionalOperands:nil], [Expression expressionType:OperationCotangent operand:operand additionalOperands:nil], nil]]];
-    } else if (self.operation==OperationSecant) {
-        derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:[NSArray arrayWithObjects:[Expression expressionType:OperationSecant operand:operand additionalOperands:nil], expressionTangent(operand), nil]];
-    } else if (self.operation==OperationArcSine) {//f'/sqrt(1-f^2)
-        ExpressionType operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
-        ExpressionType inSqrt = [Expression expressionType:OperationAdd operand:[DecimalNumber one] additionalOperands:@[[operandSquared makeNegative]]];
-        ExpressionType denominator = expressionSqrt(inSqrt);
-        derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[[denominator reciprocal]]];
-    } else if (self.operation==OperationArcCosine) {//-f'/sqrt(1-f^2)
-        ExpressionType operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
-        ExpressionType inSqrt = [Expression expressionType:OperationAdd operand:[DecimalNumber one] additionalOperands:@[[operandSquared makeNegative]]];
-        ExpressionType denominator = [Expression expressionType:OperationSquareRoot operand:inSqrt additionalOperands:nil];
-        ExpressionType divided = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[[denominator reciprocal]]];
-        derivative=[Expression expressionType:OperationNegative operand:divided additionalOperands:nil];
-    } else if (self.operation==OperationArcTangent) {//f'/(1+f^2)
-        ExpressionType operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
-        ExpressionType onePlus = [Expression expressionType:OperationAdd operand:[DecimalNumber one] additionalOperands:@[operandSquared]];
-        derivative=[Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[[onePlus reciprocal]]];
-    } else if (self.operation==OperationArcCotangent) {//-f'/(1+f^2)
-        ExpressionType operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
-        ExpressionType onePlus = [Expression expressionType:OperationAdd operand:[DecimalNumber one] additionalOperands:@[operandSquared]];
-        ExpressionType divided =[Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[[onePlus reciprocal]]];
-        derivative=[Expression expressionType:OperationNegative operand:divided additionalOperands:nil];
-    } else if (self.operation==OperationArcSecant) {//f'/(|f|sqrt(f^2-1))
-        ExpressionType operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
-        ExpressionType inSqrt = [Expression expressionType:OperationAdd operand:operandSquared additionalOperands:@[[DecimalNumber negativeOne]]];
-        ExpressionType denominator = [Expression expressionType:OperationMultiply operand:[Expression expressionType:OperationAbs operand:operand additionalOperands:nil] additionalOperands:@[[Expression expressionType:OperationSquareRoot operand:inSqrt additionalOperands:nil]]];
-        ExpressionType divided = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[[denominator reciprocal]]];
-        derivative=divided;
-    } else if (self.operation==OperationArcCosecant) {//-f'/(|f|sqrt(f^2-1))
-        ExpressionType operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
-        ExpressionType inSqrt = [Expression expressionType:OperationAdd operand:operandSquared additionalOperands:@[[DecimalNumber negativeOne]]];
-        ExpressionType denominator = [Expression expressionType:OperationMultiply operand:[Expression expressionType:OperationAbs operand:operand additionalOperands:nil] additionalOperands:@[[Expression expressionType:OperationSquareRoot operand:inSqrt additionalOperands:nil]]];
-        ExpressionType divided = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[[denominator reciprocal]]];
-        derivative=[Expression expressionType:OperationNegative singleOperand:divided];
-    } else if (self.operation==OperationCis) {//f'(icos(f)-sin(f))
-        ExpressionType negativeSine = expressionNegative(expressionSine(operand));
-        ExpressionType icos = [Expression expressionType:OperationMultiply operand:[DecimalNumber i] additionalOperands:@[expressionCosine(operand)]];
-        ExpressionType deriv = [Expression expressionType:OperationAdd allOperands:@[icos, negativeSine]];
-        derivative = [Expression expressionType:OperationMultiply allOperands:@[operandDerivative, deriv]];
-    }
-    
-    else if (self.operation==OperationReciprocal) {
-        return [[Expression expressionType:OperationDivide operand:[DecimalNumber one] additionalOperands:@[self.operand]] derivativeWithRespectTo:variable partial:partial];
-    } else if (self.operation==OperationNegative) {
-        return [[Expression expressionType:OperationMultiply operand:[DecimalNumber decimalNumberWithString:@"-1"] additionalOperands:@[self.operand]] derivativeWithRespectTo:variable partial:partial];
-    }
-    
-    else if (self.operation==OperationAbs) {//f = |g| = sqrt(g^2), f' = g'*(g/sqrt(g^2))
-        Expression *sqrtSquared = expressionSqrt([Expression expressionType:OperationPower operand:self.operand additionalOperands:@[[DecimalNumber number:2]]]);
-        Expression *absDeriv = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[operand, [sqrtSquared reciprocal]]];
-        derivative = absDeriv;
     } else {
-        NSLog(@"Derivative not supported yet for this type %@", self);
-        derivative=[Expression derivativeOf:[self copy] withVariable:variable];
+        
+        
+        //begin unary operations
+        ExpressionType derivativeOfOutside;
+        
+        if (self.operation == OperationSquareRoot) {
+            ExpressionType twoSqrtX = [Expression expressionType:OperationMultiply operand:[DecimalNumber two] additionalOperands:@[[self copy]]];
+            derivativeOfOutside = [twoSqrtX reciprocal];
+        } else if (self.operation==OperationLog) {//log g -> 1/(ln10*g)
+            DecimalNumber *naturalLogOfTen = [[DecimalNumber decimalNumberWithString:@"10"] naturalLog];
+            Expression *denominator = [Expression expressionType:OperationMultiply operand:naturalLogOfTen additionalOperands:@[operand]];
+            derivativeOfOutside = [denominator reciprocal];
+        } else if (self.operation==OperationLn) {
+            derivativeOfOutside = [operand reciprocal];
+        }
+        
+        //trig
+        else if (self.operation==OperationSine) {//cos
+            derivativeOfOutside = [Expression expressionType:OperationCosine singleOperand:operand];
+        } else if (self.operation==OperationCosine) {//-sin
+            derivativeOfOutside = [Expression expressionType:OperationNegative singleOperand:[Expression expressionType:OperationSine singleOperand:operand]];
+        } else if (self.operation==OperationTangent) {//sec^2
+            derivativeOfOutside = [Expression expressionType:OperationPower operand:[Expression expressionType:OperationSecant singleOperand:operand] additionalOperands:@[[DecimalNumber two]]];
+        } else if (self.operation==OperationCotangent) {//-csc^2
+            derivativeOfOutside = expressionNegative([Expression expressionType:OperationPower operand:[Expression expressionType:OperationCosecant singleOperand:operand] additionalOperands:@[[DecimalNumber two]]]);
+        } else if (self.operation==OperationCosecant) {//-csc cot
+            derivativeOfOutside = [Expression expressionType:OperationNegative singleOperand:[Expression expressionType:OperationMultiply allOperands:@[[Expression expressionType:OperationCosecant singleOperand:operand], [Expression expressionType:OperationCotangent singleOperand:operand]]]];
+        } else if (self.operation==OperationSecant) {//sec tan
+            derivativeOfOutside = [Expression expressionType:OperationMultiply allOperands:@[[Expression expressionType:OperationSecant singleOperand:operand], expressionTangent(operand)]];
+        }
+        //inverse trig
+        else if (self.operation==OperationArcSine) {//1/sqrt(1-f^2)
+            ExpressionType operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
+            ExpressionType inSqrt = [Expression expressionType:OperationAdd operand:[DecimalNumber one] additionalOperands:@[[operandSquared makeNegative]]];
+            ExpressionType denominator = expressionSqrt(inSqrt);
+            derivativeOfOutside = [denominator reciprocal];
+        } else if (self.operation==OperationArcCosine) {//-1/sqrt(1-f^2)
+            ExpressionType operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
+            ExpressionType inSqrt = [Expression expressionType:OperationAdd operand:[DecimalNumber one] additionalOperands:@[[operandSquared makeNegative]]];
+            ExpressionType denominator = [Expression expressionType:OperationSquareRoot singleOperand:inSqrt];
+            ExpressionType divided = [denominator reciprocal];
+            derivativeOfOutside=[Expression expressionType:OperationNegative singleOperand:divided];
+            
+        } else if (self.operation==OperationArcTangent) {//1/(1+f^2)
+            ExpressionType operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
+            ExpressionType onePlus = [Expression expressionType:OperationAdd operand:[DecimalNumber one] additionalOperands:@[operandSquared]];
+            derivativeOfOutside=[onePlus reciprocal];
+        } else if (self.operation==OperationArcCotangent) {//-1/(1+f^2)
+            ExpressionType operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
+            ExpressionType onePlus = [Expression expressionType:OperationAdd operand:[DecimalNumber one] additionalOperands:@[operandSquared]];
+            ExpressionType divided = [onePlus reciprocal];
+            derivativeOfOutside=[Expression expressionType:OperationNegative singleOperand:divided];
+        } else if (self.operation==OperationArcSecant) {//1/(|f|sqrt(f^2-1))
+            ExpressionType operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
+            ExpressionType inSqrt = [Expression expressionType:OperationAdd operand:operandSquared additionalOperands:@[[DecimalNumber negativeOne]]];
+            ExpressionType denominator = [Expression expressionType:OperationMultiply operand:[Expression expressionType:OperationAbs singleOperand:operand] additionalOperands:@[[Expression expressionType:OperationSquareRoot singleOperand:inSqrt]]];
+            ExpressionType divided = [denominator reciprocal];
+            derivativeOfOutside=divided;
+        } else if (self.operation==OperationArcCosecant) {//-1/(|f|sqrt(f^2-1))
+            ExpressionType operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
+            ExpressionType inSqrt = [Expression expressionType:OperationAdd operand:operandSquared additionalOperands:@[[DecimalNumber negativeOne]]];
+            ExpressionType denominator = [Expression expressionType:OperationMultiply operand:[Expression expressionType:OperationAbs operand:operand additionalOperands:nil] additionalOperands:@[[Expression expressionType:OperationSquareRoot operand:inSqrt additionalOperands:nil]]];
+            ExpressionType divided = [denominator reciprocal];
+            derivativeOfOutside=[Expression expressionType:OperationNegative singleOperand:divided];
+        }
+        
+        //hyperbolic trig
+        else if (self.operation==OperationHyperbolicSine) {//cosh
+            derivativeOfOutside = [Expression expressionType:OperationHyperbolicCosine singleOperand:operand];
+        } else if (self.operation==OperationHyperbolicCosine) {//sinh
+            derivativeOfOutside = [Expression expressionType:OperationHyperbolicSine singleOperand:operand];
+        } else if (self.operation==OperationHyperbolicTangent) {//1-tanh^2, sech^2
+            derivativeOfOutside = [Expression expressionType:OperationPower operand:[Expression expressionType:OperationHyperbolicSecant singleOperand:operand] additionalOperands:@[[DecimalNumber two]]];
+        } else if (self.operation==OperationHyperbolicCotangent) {//1-coth^2, -csch^2
+            derivativeOfOutside = expressionNegative([Expression expressionType:OperationPower operand:[Expression expressionType:OperationHyperbolicCosecant singleOperand:operand] additionalOperands:@[[DecimalNumber two]]]);
+        } else if (self.operation==OperationHyperbolicCosecant) {//-csch coth
+            derivativeOfOutside = [Expression expressionType:OperationNegative singleOperand:[Expression expressionType:OperationMultiply allOperands:@[[Expression expressionType:OperationHyperbolicCosecant singleOperand:operand], [Expression expressionType:OperationHyperbolicCotangent singleOperand:operand]]]];
+        } else if (self.operation==OperationHyperbolicSecant) {//-sech tanh
+            derivativeOfOutside = expressionNegative([Expression expressionType:OperationMultiply allOperands:@[[Expression expressionType:OperationHyperbolicSecant singleOperand:operand], [Expression expressionType:OperationHyperbolicTangent singleOperand:operand]]]);
+        }
+        //inverse hyperbolic trig
+        else if (self.operation==OperationHyperbolicArcSine) {//1/sqrt(1+f^2)
+            ExpressionType operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
+            ExpressionType inSqrt = [Expression expressionType:OperationAdd operand:[DecimalNumber one] additionalOperands:@[operandSquared]];
+            ExpressionType denominator = expressionSqrt(inSqrt);
+            derivativeOfOutside = [denominator reciprocal];
+        } else if (self.operation==OperationHyperbolicArcCosine) {//1/sqrt(f^2-1)
+            ExpressionType operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
+            ExpressionType inSqrt = [Expression expressionType:OperationAdd operand:operandSquared additionalOperands:@[[DecimalNumber negativeOne]]];
+            ExpressionType denominator = [Expression expressionType:OperationSquareRoot singleOperand:inSqrt];
+            ExpressionType divided = [denominator reciprocal];
+            derivativeOfOutside=[Expression expressionType:OperationNegative singleOperand:divided];
+            
+        } else if (self.operation==OperationHyperbolicArcTangent||self.operation==OperationHyperbolicArcCotangent) {//1/(1-f^2) Same for both tangent and cotangent
+            ExpressionType operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
+            ExpressionType onePlus = [Expression expressionType:OperationAdd operand:[DecimalNumber one] additionalOperands:@[[operandSquared makeNegative]]];
+            derivativeOfOutside=[onePlus reciprocal];
+        }
+        else if (self.operation==OperationHyperbolicArcSecant) {//-1/(|f|sqrt(f^2+1))
+            ExpressionType operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
+            ExpressionType inSqrt = [Expression expressionType:OperationAdd operand:operandSquared additionalOperands:@[[DecimalNumber one]]];
+            ExpressionType denominator = [Expression expressionType:OperationMultiply operand:[Expression expressionType:OperationAbs singleOperand:operand] additionalOperands:@[[Expression expressionType:OperationSquareRoot singleOperand:inSqrt]]];
+            ExpressionType divided = [[denominator reciprocal] makeNegative];
+            derivativeOfOutside=divided;
+        } else if (self.operation==OperationHyperbolicArcCosecant) {//-1/(f*sqrt(1-f^2))
+            ExpressionType operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
+            ExpressionType inSqrt = [Expression expressionType:OperationAdd operand:[DecimalNumber one] additionalOperands:@[[operandSquared makeNegative]]];
+            ExpressionType denominator = [Expression expressionType:OperationMultiply operand:operand additionalOperands:@[[Expression expressionType:OperationSquareRoot singleOperand:inSqrt]]];
+            ExpressionType divided = [denominator reciprocal];
+            derivativeOfOutside=[Expression expressionType:OperationNegative singleOperand:divided];
+        }
+        
+        else if (self.operation==OperationCis) {//f'(icos(f)-sin(f))
+            ExpressionType negativeSine = expressionNegative(expressionSine(operand));
+            ExpressionType icos = [Expression expressionType:OperationMultiply operand:[DecimalNumber i] additionalOperands:@[expressionCosine(operand)]];
+            ExpressionType deriv = [Expression expressionType:OperationAdd allOperands:@[icos, negativeSine]];
+            derivativeOfOutside = deriv;
+        }
+        
+        else if (self.operation==OperationReciprocal) {
+            //d/dx(x^-1) = -1*x^-2 = -(1/x^2)
+            ExpressionType operandSquared = [Expression expressionType:OperationPower operand:operand additionalOperands:@[[DecimalNumber two]]];
+            derivativeOfOutside = expressionNegative([operandSquared reciprocal]);
+        } else if (self.operation==OperationNegative) {
+            return expressionNegative(operandDerivative);
+        }
+        
+        else if (self.operation==OperationAbs) {//f = |g| = sqrt(g^2), f' = g/|g|
+            Expression *sqrtSquared = [self copy];
+            Expression *absDeriv = [Expression expressionType:OperationMultiply allOperands:@[operand, [sqrtSquared reciprocal]]];
+            derivativeOfOutside = absDeriv;
+        } else {
+            NSLog(@"Derivative not supported yet for this type %@", self);
+            derivative=[Expression derivativeOf:[self copy] withVariable:variable];
+        }
+        
+        //chain rule
+        if (derivativeOfOutside) {
+            derivative = [Expression expressionType:OperationMultiply operand:operandDerivative additionalOperands:@[derivativeOfOutside]];
+        }
+        
+        
+        //end of unary operations
     }
+    
+    
     ExpressionType simplified = [derivative simplified];
     NSLog(@"Derivative %@", simplified);
     return simplified;
@@ -2791,9 +3070,9 @@ static ExpressionType expressionNegative(ExpressionType operand) {
     RootOneVariable secondDerivRoots = [secondDeriv rootWithVariable:variable];
     return ^double(double x, int precision) {
         double secondDerivZero = secondDerivRoots(x, precision);
-        double inflectionPoint = NIL_VALUE;
+        double inflectionPoint = nan("no inflection point");
         BOOL thirdDerivNotZero = isInflectionPoint(secondDerivZero);
-        if (secondDerivZero!=NIL_VALUE && thirdDerivNotZero) {
+        if (!isnan(secondDerivZero) && thirdDerivNotZero) {
             inflectionPoint=secondDerivZero;
         }
         return inflectionPoint;

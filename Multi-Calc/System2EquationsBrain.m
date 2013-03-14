@@ -73,7 +73,7 @@
 - (void)compute
 {
     [self loadInputs];
-    if ((a==NIL_VALUE)||(b==NIL_VALUE)||(c==NIL_VALUE)||(d==NIL_VALUE)||(e==NIL_VALUE)||(f==NIL_VALUE)) {
+    if (isnan(a)||isnan(b)||isnan(c)||isnan(d)||isnan(e)||isnan(f)) {
         self.outputs=[NSArray arrayWithObjects:@"(?)", @"(?)", nil];
         return;
     }

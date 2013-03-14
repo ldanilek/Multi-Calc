@@ -144,7 +144,7 @@
     variance = [[self.inputs objectAtIndex:3] analyzeExpression].value;
     if (!variance) variance=2;
     BOOL inputClearText = ![clearText isEqualToString:@""];
-	if ((type==NIL_VALUE)||(variance==NIL_VALUE)) {
+	if (isnan(type)||isnan(variance)) {
         self.outputs=@[@"Invalid"];
         return;
     }

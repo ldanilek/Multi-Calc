@@ -11,7 +11,8 @@
 #import "DecimalNumber.h"
 @class NumberCoordinate;
 
-#define DEFAULT_EQUATION_BOUNDS_VALUE NIL_VALUE
+//equation bound used for min, max, and increment
+#define DEFAULT_EQUATION_BOUNDS_VALUE 12374218.75
 
 @interface Equation : NSObject <NSCopying> //for use in dictionary
 
@@ -35,7 +36,7 @@
 
 @property (strong, nonatomic) id color;
 
-//for domain parameters, NIL_VALUE means default
+//for domain parameters, DEFAULT_EQUATION_BOUNDS_VALUE means default
 @property (nonatomic) double minDomain;//ignored in function
 @property (nonatomic) double maxDomain;//ignored in function
 @property (nonatomic) double domainIncrement;//for functions, this is in pixels per point graphed
@@ -46,15 +47,24 @@
 
 @end
 
+@class ParametricEquation;
 @interface PolarEquation : Equation
+
+- (Function)slope; //input theta
+
+- (ParametricEquation *)parametricEquationRepresentation;
 
 @end
 
 @interface FunctionEquation : Equation
 
+- (Function)slope; //input x
+
 @end
 
 @interface ParametricEquation : Equation
+
+- (Function)slope; //input t
 
 @property (nonatomic, strong) id <MathExpressionProtocol> expressionY;
 @property (nonatomic, strong) Function functionY;
@@ -70,6 +80,9 @@
 
 @property (nonatomic, strong) ImplicitFunction implicitFunction;//only if implicit
 @property (nonatomic, strong) RootImplicit implicitValues;
+
+//only if implicit equality
+- (Function2Inputs)slope; //input x and y
 
 @end
 

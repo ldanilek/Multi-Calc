@@ -116,7 +116,7 @@
     self.nauticalMile = [[self.inputs objectAtIndex:6] analyzeExpression].value;
     self.mile = [[self.inputs objectAtIndex:7] analyzeExpression].value;
     
-    if ((centimeter==NIL_VALUE)||(inch==NIL_VALUE)||(foot==NIL_VALUE)||(yard==NIL_VALUE)||(meter==NIL_VALUE)||(kilometer==NIL_VALUE)||(nauticalMile==NIL_VALUE)||(mile==NIL_VALUE)) {
+    if (isnan(centimeter)||isnan(inch)||isnan(foot)||isnan(yard)||isnan(meter)||isnan(kilometer)||isnan(nauticalMile)||isnan(mile)) {
         self.outputs=@[@"Invalid"];
         return;
     }

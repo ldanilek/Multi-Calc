@@ -34,7 +34,8 @@
 }
 
 - (NSString *)listDisplayAtIndex:(unsigned int)index {
-    return [NSString stringWithFormat:@"List %@", [[self.lists objectAtIndex:index] name]];
+    id list = [self.lists objectAtIndex:index];
+    return [NSString stringWithFormat:@"List %@: %d terms", [list name], [list count]];
 }
 
 - (void)newList {
@@ -64,6 +65,9 @@
 
 - (void)moveListAtIndex:(unsigned int)fromIndex toIndex:(unsigned int)toIndex {
     NSMutableArray *mutableLists = [self.lists mutableCopy];
+    if (fromIndex>mutableLists.count-1) {
+        fromIndex=mutableLists.count-1;
+    }
     NumberList *movingList = [mutableLists objectAtIndex:fromIndex];
     [mutableLists removeObjectAtIndex:fromIndex];
     if (toIndex>mutableLists.count) {
@@ -157,14 +161,24 @@
     return display;
 }
 
-- (NSString *)meanForList:(unsigned int)listIndex {
-    NumberValue *mean = [[self.lists objectAtIndex:listIndex] mean];
+- (NSString *)arithmeticMeanForList:(unsigned int)listIndex {
+    NumberValue *mean = [[self.lists objectAtIndex:listIndex] arithmeticMean];
     return [mean display];
 }
 
 - (NSString *)geometricMeanForList:(unsigned int)listIndex {
     NumberValue *geomean = [[self.lists objectAtIndex:listIndex] geometricMean];
     return [geomean display];
+}
+
+- (NSString *)harmonicMeanForList:(unsigned int)listIndex {
+    NumberValue *harmonicMean = [[self.lists objectAtIndex:listIndex] harmonicMean];
+    return [harmonicMean display];
+}
+
+- (NSString *)sumForList:(unsigned int)listIndex {
+    NumberValue *sum = [[self.lists objectAtIndex:listIndex] sum];
+    return [sum display];
 }
 
 - (NSString *)populationStandardDeviationForList:(unsigned int)listIndex {

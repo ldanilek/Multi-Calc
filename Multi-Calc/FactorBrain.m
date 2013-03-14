@@ -49,7 +49,7 @@
 {
     self.multiple = (int)[self analyzeExpressionInput:0].value;
     self.other = (int)[self analyzeExpressionInput:1].value;
-    if ((multiple==NIL_VALUE)||(other==NIL_VALUE)) {
+    if (isnan(multiple)||isnan(other)) {
         self.outputs=[NSArray arrayWithObjects:@"Invalid", nil];
         [self updateOutputTitles];
         return;

@@ -598,7 +598,7 @@
             spinner.frame=finalFrame;
         }
     } else {
-        if (self.view.bounds.size.height<370) {
+        if (self.view.bounds.size.height<370) { //iphone landscape?
             self.answersTable.frame=CGRectMake(167, 10, 146, 118);
             self.expressions.frame = CGRectMake(7, 10, 160, 118);
         }
@@ -684,15 +684,20 @@ static BOOL fourInchScreen(void) {
     
     if (!orientationsOpposite(fromInterfaceOrientation, self.interfaceOrientation)) {
         if (UIInterfaceOrientationIsLandscape(self.interfaceOrientation)) {
-            @try {
-                [self performSegueWithIdentifier:[self.class landscapeIndentifier] sender:nil];
-            }
-            @catch (NSException *exception) {
-                
+            if ([[self navigationController] viewControllers].count==1) {
+                @try {
+                    [self performSegueWithIdentifier:[self.class landscapeIndentifier] sender:nil];
+                }
+                @catch (NSException *exception) {
+                    
+                }
+                @finally {
+                    
+                }
+            
             }
         } else {
             [self.navigationController popToRootViewControllerAnimated:NO];
-            
         }
     }
     
