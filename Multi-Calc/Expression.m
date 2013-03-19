@@ -1100,6 +1100,11 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                     antiderivative = [Expression expressionType:OperationLn singleOperand:[Expression expressionType:OperationAbs singleOperand:operand]];
                 }
                     break;
+                    
+                case OperationSquareRoot:
+                    //sqrt(x) -> 2/3*x^(3/2)
+                    antiderivative = [Expression expressionType:OperationMultiply allOperands:@[[DecimalNumber integer:2], [[DecimalNumber integer:3] reciprocal], [Expression expressionType:OperationPower operand:operand additionalOperands:@[[Expression expressionType:OperationMultiply allOperands:@[[DecimalNumber integer:3], [[DecimalNumber integer:2] reciprocal]]]]]]];
+                    break;
                     /*
                 case <#constant#>:
                     <#statements#>
@@ -1135,9 +1140,15 @@ static ExpressionType expressionNegative(ExpressionType operand) {
             ExpressionType duDx = [u derivativeWithRespectTo:variable];
             ExpressionType duDxInTermsOfU = [duDx substituteSubexpression:[Expression variable:substitutedVariable] forSubexpression:u];
             ExpressionType dxDu = [duDxInTermsOfU reciprocal];
-            ExpressionType inIntegral = [Expression expressionType:OperationMultiply operand:dxDu additionalOperands:@[fOfU]];
+            if ([duDxInTermsOfU isConstantWithRespectTo:variable, substitutedVariable, nil]) {
+                dxDu = [[DecimalNumber one] decimalNumberByDividingBy:[duDxInTermsOfU numberValue].real];
+            }
+            ExpressionType inIntegral = fOfU;
+            if (![dxDu isEqualTo:[DecimalNumber one]]) {
+                inIntegral = [Expression expressionType:OperationMultiply operand:dxDu additionalOperands:@[fOfU]];
+            }
             
-            //∫f(u) dx/du du
+            //∫f(u) (dx/du) du
             
             
             ExpressionType evaluatedIntegral = [inIntegral antiderivativeWithRespectTo:substitutedVariable];
@@ -2229,6 +2240,28 @@ static ExpressionType expressionNegative(ExpressionType operand) {
 
 #define DEFINITE_INTEGRAL 10000
 
+- (Function2Inputs)numericalDefiniteIntegralWithRespectTo:(NSString *)variable {
+    Function myFunction = [self functionWithVariable:variable];
+    return ^double (double start, double end) {
+        double increment = (end-start)/DEFINITE_INTEGRAL;
+        double sum = 0;
+        if (increment>0) {
+            for (double n = start; n<end; n+=increment) {
+                double valueAtN = myFunction(n);
+                double area = valueAtN*increment;
+                sum+=area;
+            }
+        } else {
+            for (double n = start; n>end; n+=increment) {
+                double valueAtN = myFunction(n);
+                double area = valueAtN*increment;
+                sum+=area;
+            }
+        }
+        return sum;
+    };
+}
+
 - (Function2Inputs)definiteIntegralWithRespectTo:(NSString *)variable {
     Function2Inputs definiteIntegral;
     ExpressionType antiderivative = [self antiderivativeWithRespectTo:variable];
@@ -2238,25 +2271,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
             return antidiff(end)-antidiff(start);
         };
     } else {
-        Function myFunction = [self functionWithVariable:variable];
-        definiteIntegral = ^double (double start, double end) {
-            double increment = (end-start)/DEFINITE_INTEGRAL;
-            double sum = 0;
-            if (increment>0) {
-                for (double n = start; n<end; n+=increment) {
-                    double valueAtN = myFunction(n);
-                    double area = valueAtN*increment;
-                    sum+=area;
-                }
-            } else {
-                for (double n = start; n>end; n+=increment) {
-                    double valueAtN = myFunction(n);
-                    double area = valueAtN*increment;
-                    sum+=area;
-                }
-            }
-            return sum;
-        };
+        definiteIntegral = [self numericalDefiniteIntegralWithRespectTo:variable];
     }
     return definiteIntegral;
 }

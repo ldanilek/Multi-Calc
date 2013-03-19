@@ -151,11 +151,11 @@ static int indexForStorageOfValueAtCreationIndex(int creationIndex) {//created i
     RootOneVariable inflectionFinder = self.inflectionFinder;
     
     double inputGuess = self.guess;
-    double guess=inputGuess;
+    double guess;
     double firstIntervalStart;
     
-    double concavityIntervalStart;
-    double concavityIntervalEnd;
+    double concavityIntervalStart = 0;
+    double concavityIntervalEnd = 0;
     for (int intervalIndex=0; intervalIndex<21; intervalIndex++) {//one time around input guess
         
         //now find interval
@@ -198,7 +198,7 @@ static int indexForStorageOfValueAtCreationIndex(int creationIndex) {//created i
                             concavityIntervalStart = inflectionPoint;
                         } else {
                             //check if closer to guess than other
-                            if (absolute(inflectionPoint-inputGuess)<absolute(concavityIntervalStart-inputGuess)) {
+                            if (ABS(inflectionPoint-inputGuess)<ABS(concavityIntervalStart-inputGuess)) {
                                 concavityIntervalStart=inflectionPoint;
                             }
                         }
@@ -209,7 +209,7 @@ static int indexForStorageOfValueAtCreationIndex(int creationIndex) {//created i
                             concavityIntervalEnd = inflectionPoint;
                         } else {
                             //check if closer to guess
-                            if (absolute(inflectionPoint-inputGuess)<absolute(concavityIntervalEnd-inputGuess)) {
+                            if (ABS(inflectionPoint-inputGuess)<ABS(concavityIntervalEnd-inputGuess)) {
                                 concavityIntervalEnd=inflectionPoint;
                             }
                         }
@@ -261,11 +261,11 @@ static int indexForStorageOfValueAtCreationIndex(int creationIndex) {//created i
     RootOneVariable criticalFinder = self.minMaxFinder;
     
     double inputGuess = self.guess;
-    double guess=inputGuess;
+    double guess;
     double firstIntervalStart;
     
-    double directionIntervalStart;
-    double directionIntervalEnd;
+    double directionIntervalStart = 0;
+    double directionIntervalEnd = 0;
     for (int intervalIndex=0; intervalIndex<21; intervalIndex++) {
         //now find interval
         BOOL foundStart=NO;
@@ -410,7 +410,9 @@ static NSString *display(double value) {
         
         __block int intervalIndex = 0;
         NSString *(^concavityMaker)(void) = ^ {
-            NSString *concavity = [NSString stringWithFormat:@"(%@, %@)", display(*(self.concavityIntervalStarts+intervalIndex)), display(*(self.concavityIntervalEnds+intervalIndex))];
+            double concavityStart = *(self.concavityIntervalStarts+intervalIndex);
+            double concavityEnd = *(self.concavityIntervalEnds+intervalIndex);
+            NSString *concavity = [NSString stringWithFormat:@"(%@, %@)", display(concavityStart), display(concavityEnd)];
             intervalIndex++;
             if ([concavity containsString:@"Invalid"]) {
                 concavity=nil;

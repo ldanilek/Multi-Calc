@@ -332,6 +332,28 @@
 
 #define DEFINITE_INTEGRAL 10000
 
+- (Function2Inputs)numericalDefiniteIntegralWithRespectTo:(NSString *)variable {
+    Function myFunction = [self functionWithVariable:variable];
+    return ^double (double start, double end) {
+        double increment = (end-start)/DEFINITE_INTEGRAL;
+        double sum = 0;
+        if (increment>0) {
+            for (double n = start; n<end; n+=increment) {
+                double valueAtN = myFunction(n);
+                double area = valueAtN*increment;
+                sum+=area;
+            }
+        } else {
+            for (double n = start; n>end; n+=increment) {
+                double valueAtN = myFunction(n);
+                double area = valueAtN*increment;
+                sum+=area;
+            }
+        }
+        return sum;
+    };
+}
+
 - (Function2Inputs)definiteIntegralWithRespectTo:(NSString *)variable {
     Function2Inputs definiteIntegral;
     id <MathExpressionProtocol> antiderivative = [self antiderivativeWithRespectTo:variable];
@@ -341,25 +363,7 @@
             return antidiff(end)-antidiff(start);
         };
     } else {
-        Function myFunction = [self functionWithVariable:variable];
-        definiteIntegral = ^double (double start, double end) {
-            double increment = (end-start)/DEFINITE_INTEGRAL;
-            double sum = 0;
-            if (increment>0) {
-                for (double n = start; n<end; n+=increment) {
-                    double valueAtN = myFunction(n);
-                    double area = valueAtN*increment;
-                    sum+=area;
-                }
-            } else {
-                for (double n = start; n>end; n+=increment) {
-                    double valueAtN = myFunction(n);
-                    double area = valueAtN*increment;
-                    sum+=area;
-                }
-            }
-            return sum;
-        };
+        definiteIntegral = [self numericalDefiniteIntegralWithRespectTo:variable];
     }
     return definiteIntegral;
 }

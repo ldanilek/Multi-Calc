@@ -61,7 +61,8 @@
     
     //test inverse
     NumberMatrix  *inverse = [matrix inverse];
-    STAssertTrue([[inverse valueAtColumn:2 row:2] looksLikeNumber:[NumberValue number:[[DecimalNumber number:3] decimalNumberByDividingBy:[DecimalNumber number:22]]]], @"Inverse");
+    DecimalNumber *threeOver22 = [[DecimalNumber number:3] decimalNumberByDividingBy:[DecimalNumber number:22]];
+    STAssertTrue([[inverse valueAtColumn:2 row:2] looksLikeNumber:[NumberValue number:threeOver22]], @"Inverse");
     STAssertTrue([[inverse valueAtColumn:2 row:3] looksLikeNumber:[NumberValue value:1.0/11]], @"Inverse");
     STAssertTrue([[inverse valueAtColumn:3 row:1] looksLikeNumber:[NumberValue value:-1.0/11]], @"Inverse");
 }
@@ -89,9 +90,9 @@
     
     void(^testSigFigCount)(NSString *, int) = ^(NSString *number, int sigFigTest) {
         DecimalNumber *decimalnumber = [DecimalNumber decimalNumberWithString:number];
-        NSUInteger sigFigsInNumber = decimalnumber.significantFigures;
+        NSInteger sigFigsInNumber = decimalnumber.significantFigures;
         NSString *error = [NSString stringWithFormat:@"Number:%@ should have %d sig figs", number, sigFigTest];
-        STAssertEquals((NSUInteger)sigFigTest, sigFigsInNumber, error);
+        STAssertEquals((NSInteger)sigFigTest, sigFigsInNumber, error);
     };
     testSigFigCount(@"50.3", 3);
     testSigFigCount(@"-34990i", 4);
@@ -776,21 +777,54 @@
     STAssertEquals(intermediate, equalTo,@"Test point on circle");
 }
 
+- (void)testRounding {
+    STAssertEqualObjects([@"39" roundDecimalPlaces:0], @"39", @"Don't round");
+    STAssertEqualObjects([@"39" roundDecimalPlaces:-1], @"40", @"Round up");
+    STAssertEqualObjects([@"196" roundDecimalPlaces:-1], @"200", @"Round up twice");
+    STAssertEqualObjects([@"950" roundDecimalPlaces:-2], @"1000", @"Round up far");
+    STAssertEqualObjects([@"348.97" roundDecimalPlaces:1], @"349", @"Round up decimals");
+    STAssertEqualObjects([@"343.53" roundDecimalPlaces:1], @"343.5", @"Round simple decimal");
+    STAssertEqualObjects([@"19.5839952" roundDecimalPlaces:5], @"19.584", @"Round imprecise");
+    STAssertEqualObjects([@"19.5839952" roundDecimalPlaces:5 precise:YES], @"19.58400", @"Round precise");
+    STAssertEqualObjects([@"987654321" roundDecimalPlaces:-3 precise:YES], @"987654000", @"Negative decimal places precise");
+    STAssertEqualObjects([@"4321.0" roundDecimalPlaces:4 precise:YES], @"4321.0000", @"Increase precision");
+    STAssertEqualObjects([@"-32.84" roundDecimalPlaces:3 precise:YES], @"-32.840", @"Transfer negative");
+    STAssertEqualObjects([@"300" roundDecimalPlaces:-1 precise:YES], @"3.0×10^2", @"Round sig figs uses scientific notation");
+    STAssertEqualObjects([@"300" roundDecimalPlaces:0 precise:YES], @"300.", @"Round to 0");
+    
+    NSLog(@"End rounding");
+}
+
+- (void)testRoundSigFigs {
+    Setting *previous = [self setSetting:SIG_FIGS_SETTING toValue:1];
+    
+    DecimalNumber *number = [DecimalNumber decimalNumberWithString:@"370"];
+    number.significantFigures=1;
+    STAssertEqualObjects([number display], @"400", @"Sig figs round away");
+    
+    [self setSettingBack:previous];
+}
+
 - (void)antiderivOf:(NSString *)expression is:(NSString *)other withVariable:(NSString *)variable comment:(NSString *)comment {
     Expression *derivative = [Expression expressionForString:expression];
     Expression *anti = [derivative antiderivativeWithRespectTo:variable];
     Expression *shouldBe = [Expression expressionForString:other];
-    STAssertTrue([anti.display isEqualToString:shouldBe.display], comment);
+    STAssertEqualObjects(anti.display, shouldBe.display, [comment stringByAppendingFormat:@" %@ ≠ %@", anti.display, shouldBe.display]);
 }
 
 - (void)testAntiderivative {
+    
     [self antiderivOf:@"3x^2" is:@"x^3" withVariable:@"x" comment:@"power rule and cancelling"];
     
     [self antiderivOf:@"4x^2+3x+1" is:@"4/3x^3+3/2*x^2+x" withVariable:@"x" comment:@"Addition"];
     
-    [self antiderivOf:@"3x" is:@"3/2*x^2" withVariable:@"x" comment:@"Glitch"];
+    [self antiderivOf:@"3 x" is:@"3/2*x^2" withVariable:@"x" comment:@"Glitch"];
     
     [self antiderivOf:@"x/2" is:@"1/2/2*x^2" withVariable:@"x" comment:@"Division by constant"];
+    
+    [self antiderivOf:@"1/(x+1)" is:@"ln(abs(x+1))" withVariable:@"x" comment:@"Substitution"];
+    
+    [self antiderivOf:@"3sqrt(x)" is:@"2x^1.5" withVariable:@"x" comment:@"Square root"];
 }
 
 - (void)testSimplifyMore {

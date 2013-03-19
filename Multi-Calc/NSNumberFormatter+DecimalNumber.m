@@ -34,13 +34,23 @@
         return @"π";
     }
     NSString *descriptionUnrounded = [number stringValue]; //already has negative and imaginary included
+    int settingDecimals = [self decimalNumberFormatter].maximumFractionDigits;
+    NSString *descriptionRounded;
     
-    NSString *descriptionSigFigged = descriptionUnrounded;
-    if (sigFigs) {
-        descriptionSigFigged = [descriptionUnrounded roundSigFigs:(int)number.significantFigures];
+    if (sigFigs) {//use sig figs, not rounding
+        NSInteger decimals = number.significantDecimalPlaces;
+        if (decimals<NSIntegerMax) {//not exact. if exact, ignore sig figs
+            NSString *descriptionSigFigged = [descriptionUnrounded roundDecimalPlaces:decimals precise:YES];//round precisely
+            descriptionRounded = descriptionSigFigged;
+        }
     }
     
-    NSString *descriptionRounded = [descriptionSigFigged roundDecimalPlaces:(int)[self decimalNumberFormatter].maximumFractionDigits];
+    if (!descriptionRounded) {
+        //no sig figs, just round
+        descriptionRounded = [descriptionUnrounded roundDecimalPlaces:settingDecimals];
+    }
+    
+    
     
     return descriptionRounded;
 }

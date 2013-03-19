@@ -11,6 +11,7 @@
 
 @implementation NSString (ConvenienceString)
 
+/*
 - (NSString *)roundSigFigs:(NSUInteger)sigFigs {
     //self could be 3, 4, 39, 50, .0006
     if (sigFigs>=NSIntegerMax) {
@@ -42,7 +43,7 @@
         [rounded appendString:@"i"];
     }
     return [rounded copy];
-}
+}*/
 
 - (NSString *)significantFigures {
     NSString *justSigFigs = [[[self deleteSubstring:@"i"] deleteSubstring:@"-"] deleteSubstring:INFINITY_SYMBOL];
@@ -64,13 +65,121 @@
     return justSigFigs;
 }
 
-- (NSString *)roundDecimalPlaces:(unsigned int)decimals {
-    NSString *rounded = [NSString stringWithString:self];
+//round not precise
+- (NSString *)roundDecimalPlaces:(NSInteger)decimalPlaces {
+    return [self roundDecimalPlaces:decimalPlaces precise:NO];
+}
+
+- (NSString *)roundDecimalPlaces:(NSInteger)decimals precise:(BOOL)precise {
+    NSMutableString *rounded = [NSMutableString stringWithString:self];
     BOOL negative = [self hasPrefix:@"-"];
-    rounded = [rounded deleteSubstring:@"-"];
-    rounded = [@"0" stringByAppendingString:rounded];
+    if (negative) {
+        [rounded deleteCharactersInRange:NSMakeRange(0, 1)];//delete first character
+    }
     BOOL imaginary = [self hasSuffix:@"i"];
-    rounded = [rounded deleteSubstring:@"i"];
+    if (imaginary) {
+        [rounded deleteCharactersInRange:NSMakeRange(rounded.length-1, 1)];//delete last character
+    }
+    
+    NSRange decimalRange = [rounded rangeOfString:DECIMAL_POINT];
+    NSInteger decimalIndex = decimalRange.location;
+    if (decimalRange.length==1) {//decimal is in string
+        [rounded deleteCharactersInRange:decimalRange];
+    } else {
+        decimalIndex=rounded.length;
+    }
+    
+    NSInteger indexToRoundTo = decimalIndex+decimals;
+    
+    //now rounded is a string of digits
+    if (indexToRoundTo<0) {//round to a negative index.
+        if (indexToRoundTo==-1) {//result will either be 1000... or 0, DEPENDing on first digit
+            unsigned short firstDigit = [[rounded firstCharacter] intValue];
+            if (firstDigit<5) {
+                //will be 0
+                [rounded setString:@"0"];
+            } else {
+                //will be 10000000...
+                [rounded setString:@"1"];
+                while (rounded.length<decimalIndex+1) {
+                    [rounded appendString:@"0"];
+                }
+            }
+        } else {//rounding more than one decimal place
+            //result must be 0
+            [rounded setString:@"0"];
+        }
+        
+    } else {//index to round to is non-negative
+        
+        //delete last digits, rounding up if necessary
+        //check if rounding is necessary
+        if (rounded.length>indexToRoundTo) {
+            
+            unsigned short mostSignificantDeletedDigit = [[rounded substringWithRange:NSMakeRange(indexToRoundTo, 1)] intValue];
+            if (mostSignificantDeletedDigit>=5) {//round up
+                //increase previous digit
+                NSInteger indexToRoundUp = indexToRoundTo-1;
+                unsigned short newDigit = [[rounded substringWithRange:NSMakeRange(indexToRoundUp, 1)] intValue]+1;//increase previous digit by 1
+                while (newDigit==10) {
+                    [rounded replaceCharactersInRange:NSMakeRange(indexToRoundUp, 1) withString:@"0"];//replace with 0.
+                    indexToRoundUp--;
+                    if (indexToRoundUp<0) {//ran off of number with 999, for example
+                        return [self roundDecimalPlaces:-1*(rounded.length+1)];
+                    }
+                    newDigit = [[rounded substringWithRange:NSMakeRange(indexToRoundUp, 1)] intValue]+1;
+                }
+                [rounded setString:[rounded substringToIndex:indexToRoundTo]];
+                
+                //newdigit now holds the digit to go into indexToRoundUp. all digits afterwards should be 0
+                [rounded replaceCharactersInRange:NSMakeRange(indexToRoundUp, 1) withString:[NSString stringWithFormat:@"%d", newDigit]];
+                
+            } else {//round down
+                [rounded setString:[rounded substringToIndex:indexToRoundTo]];//lop off the end
+            }
+        }
+        
+        //delete trailing zeros
+        while ([[rounded lastCharacter] isEqualToString:@"0"]) {
+            [rounded deleteCharactersInRange:NSMakeRange(rounded.length-1, 1)];
+        }
+        
+        //put zeros back in if needed.
+        //If imprecise, keep size of number (500 not shortened to 5)
+        //If precise, precision (50.0 not shortened to 50) or size (430 with 2 sig figs is not 4.3*10^2)
+        while ((!precise&&rounded.length<decimalIndex) || (precise && rounded.length<indexToRoundTo)) {
+            [rounded appendString:@"0"];
+        }
+        
+        //(if precise and) if the last significant character is zero, make sure there is a decimal point to keep it significant
+        BOOL lastCharacterIsZero = precise && [[rounded lastCharacter] isEqualToString:@"0"];
+        
+        //if precise and scientific notation is not needed, add zeros for size
+        if (precise && !lastCharacterIsZero) {
+            while (rounded.length<decimalIndex) {
+                [rounded appendString:@"0"];
+            }
+        }
+        
+        //add in a decimal point if necessary
+        if (rounded.length>decimalIndex) {//there should be a decimal point no matter what
+            [rounded insertString:DECIMAL_POINT atIndex:decimalIndex];
+            
+        } else if (lastCharacterIsZero && rounded.length<decimalIndex) {
+            //use scientific notation, like using sigfigs to display 3000 as 3.00×10^3
+            //3000 rounded to -1 is now 300. should be 3.00×10^3
+            //3000 rounded to -2 is now 30. should be 3.0×10^3
+            int exponent = decimalIndex-1;
+            [rounded appendFormat:@"×10^%d", exponent];
+            [rounded insertString:DECIMAL_POINT atIndex:1];
+            
+        } else if (lastCharacterIsZero && rounded.length==decimalIndex) {//like rounding 3000 to 0 places. Should be "3000."
+            [rounded appendString:DECIMAL_POINT];
+        }
+    }
+    
+    /*
+    
     //delete trailing zeros and decimals
     if ([rounded containsString:@"."]) {
         while ([[rounded lastCharacter] equals:@"0"]) {
@@ -164,14 +273,15 @@
             rounded=[rounded stringByAppendingFormat:@"×10^%d", placeValue];
         }
     }
-    if ([[rounded substringToIndex:1] isEqualToString:@"0"]) {
+    if ([[rounded firstCharacter] isEqualToString:@"0"]) {
         rounded = [rounded stringByReplacingCharactersInRange:NSMakeRange(0, 1) withString:@""];
     }
+     */
     if (imaginary) {
-        rounded = [rounded stringByAppendingString:@"i"];
+        [rounded appendString:@"i"];
     }
     if (negative) {
-        rounded = [@"-" stringByAppendingString:rounded];
+        [rounded insertString:@"-" atIndex:0];
     }
     return rounded;
 }

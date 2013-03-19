@@ -1681,7 +1681,7 @@ typedef unsigned char Digit;
 - (id)init {
     if (self=[super init]) {
         self.data = [NSDecimalNumber zero];
-        self.significantFigures=NSUIntegerMax;
+        self.significantFigures=NSIntegerMax;
     }
     return self;
 }
@@ -1690,7 +1690,6 @@ typedef unsigned char Digit;
 - (id)initWithDouble:(double)doubleValue {
     if (self=[self init]) {
         self.data=[[NSDecimalNumber alloc] initWithDouble:doubleValue];
-        self.significantFigures=NSUIntegerMax;
     }
     return self;
 }
@@ -1703,7 +1702,6 @@ typedef unsigned char Digit;
 - (id)initWithInt:(long long)intValue {
     if (self=[self init]) {
         self.data = [[NSDecimalNumber alloc] initWithLongLong:intValue];
-        self.significantFigures=NSUIntegerMax;
     }
     return self;
 }
@@ -1753,7 +1751,10 @@ typedef unsigned char Digit;
     if ([self isZero]) {
         return NSIntegerMax;
     }
-    NSDecimalNumber *number = [self absoluteValue].data;//absolute value is always positive and not imaginary
+    NSDecimalNumber *number = self.data;
+    if ([number compare:[NSNumber numberWithShort:0]]==NSOrderedAscending) {//negative
+        number=[number decimalNumberByMultiplyingBy:[NSDecimalNumber decimalNumberWithMantissa:1 exponent:0 isNegative:YES]];
+    }
     NSInteger placeValue;
     NSInteger intValue = [number integerValue];
     if (intValue) {//number is >=1. placevalue is >=0
@@ -1775,6 +1776,10 @@ typedef unsigned char Digit;
 
 - (NSInteger)significantDecimalPlaces {//can be positive or negative, 43000 vs. 430.00
     //Use sigfigs to determine how many decimal places are significant
+    //if exact number, return sigfigs
+    if (self.significantFigures>=NSIntegerMax) {
+        return self.significantFigures;
+    }
     NSInteger placeValue = [self placeValue];
     if (placeValue==NSIntegerMax) {
         return placeValue;
@@ -1786,9 +1791,9 @@ typedef unsigned char Digit;
     return self.significantFigures-placeValue-1;
 }
 
-- (void)setSignificantFigures:(NSUInteger)significantFigures {
-    if (!significantFigures) {
-        significantFigures=NSUIntegerMax;
+- (void)setSignificantFigures:(NSInteger)significantFigures {
+    if (significantFigures<0) {//significant figures may be 0 or negative, if numbers are added to NSIntegerMax
+        significantFigures=NSIntegerMax;
     }
     _significantFigures=significantFigures;
 }
@@ -1798,7 +1803,7 @@ typedef unsigned char Digit;
     if (placeValue==NSIntegerMax) {
         return;
     }
-    //see -significantDecimalPlaces for equation, here inverted
+    //see -()significantDecimalPlaces for equation, here inverted
     self.significantFigures = placeValue+decimalPlaces+1;
 }
 
@@ -1874,7 +1879,7 @@ typedef unsigned char Digit;
         answer.negative=!answer.negative;
     }
     
-    NSUInteger sigFigs = MIN(self.significantFigures, decimalNumber.significantFigures);
+    NSInteger sigFigs = MIN(self.significantFigures, decimalNumber.significantFigures);
     answer.significantFigures = sigFigs;
     
     return answer;
@@ -1902,12 +1907,12 @@ typedef unsigned char Digit;
     @catch (NSException *exception) {
         answer = [DecimalNumber numberNotANumber];
     }
-    answer.imaginary=self.isImaginary+decimalNumber.isImaginary==YES;
+    answer.imaginary=((self.isImaginary+decimalNumber.isImaginary)==YES);
     if (self.isImaginary&&decimalNumber.isImaginary) {
         answer.negative=!answer.negative;
     }
     
-    NSUInteger sigFigs = MIN(self.significantFigures, decimalNumber.significantFigures);
+    NSInteger sigFigs = MIN(self.significantFigures, decimalNumber.significantFigures);
     answer.significantFigures = sigFigs;
     
     return answer;
@@ -1925,7 +1930,7 @@ typedef unsigned char Digit;
 
 - (DecimalNumber *)toIntegerPower:(long long)integerPower {
     BOOL negative = integerPower<0;
-    NSUInteger positivePower;
+    NSInteger positivePower;
     if (negative) {
         positivePower=-1*integerPower;
     } else {

@@ -22,7 +22,7 @@
         return [NSDictionary dictionaryWithObjectsAndKeys:/*@[GRAPHING3D], @"Graph Type", */@[@"T Min", @"T Max"], @"Parametric", @[@"Min θ", @"Max θ"], @"Polar",  @[@"T Increment", @"θ Increment"], @"Precision", nil];
         
     } else if ([group isEqualToString:@"Units"]) {
-        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Radians", @"Metric", nil], @"Input type", [NSArray arrayWithObjects:@"Decimal Place Value", nil], @"Rounding", nil];
+        return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Radians", @"Metric", nil], @"Input type", [NSArray arrayWithObjects:@"Decimal Place Value", SIG_FIGS_SETTING, nil], @"Rounding", nil];
         
     } else if ([group isEqualToString:@"System"]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[NSArray arrayWithObjects:@"Shake for Settings", GO_TO_POPULAR_OPTION, nil], @"Shortcuts",[NSArray arrayWithObjects:@"Shake Sensitivity", DISABLE_AUTO_SLEEP, nil], @"Device", nil];

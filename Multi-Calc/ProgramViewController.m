@@ -618,7 +618,7 @@
         if ([input isEqual:self.firstResponding]) {
             [programInputs addObject:input.text];
         } else {
-            [programInputs addObject:@""];
+            [programInputs addObject:[NSString string]];
         }
     }
     __weak ProgramViewController *weakSelf=self;
@@ -637,18 +637,33 @@
             [weakSelf loadFromBrain];
         }
     };
-    [self performComputation:computation andThenUpdateUIWith:updater];
+    [self performComputation:computation slow:nil andThenUpdateUIWith:updater];
 }
 
-- (void)performComputation:(void(^)(void))computation andThenUpdateUIWith:(void(^)(void))updater {
+//compute with computation first, then update ui then slowcomputation, then update ui again
+- (void)performComputation:(void(^)(void))computation slow:(void(^)(void))slowComputation andThenUpdateUIWith:(void(^)(void))updater {
     NSOperationQueue *queue = [[NSOperationQueue alloc] init];
     self.computationIndex++;//ui will only be updated if no new computation has been called since computation started
     int computationIndex = self.computationIndex;
     __weak ProgramViewController * weakSelf = self;
+    
     void(^combinedBlock)(void) = ^(void) {
         computation();
         if (weakSelf.computationIndex==computationIndex) {
-            [[NSOperationQueue mainQueue] addOperationWithBlock:updater];
+            if (slowComputation) {//update, then do slow computation, then update again
+                [[NSOperationQueue mainQueue] addOperationWithBlock:^{
+                    updater();
+                    [queue addOperationWithBlock:^{
+                        slowComputation();
+                        if (weakSelf.computationIndex==computationIndex) {
+                            [[NSOperationQueue mainQueue] addOperationWithBlock:updater];
+                        }
+                    }];
+                }];
+            }
+            else {//just update
+                [[NSOperationQueue mainQueue] addOperationWithBlock:updater];
+            }
         }
     };
     [queue addOperationWithBlock:combinedBlock];
@@ -692,7 +707,11 @@
         [self.programBrain compute];
     };
     
-    [self performComputation:computeBlock andThenUpdateUIWith:updateUIBlock];
+    void(^slowCompute)(void) = ^(void) {
+        [self.programBrain slowCompute];
+    };
+    
+    [self performComputation:computeBlock slow:slowCompute andThenUpdateUIWith:updateUIBlock];
     [self.activityIndicator startAnimating];
 }
 

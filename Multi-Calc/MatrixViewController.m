@@ -251,13 +251,17 @@
 
 - (void)textChanged:(NSNotification *)note {
     UITextField *field = [note object];
-    unsigned int row;
-    unsigned int column;
+    unsigned int row = 0;//default values to check if field has been found
+    unsigned int column = 0;
     for (NSMutableArray *rowArray in self.textFieldRows) {
         if ([rowArray containsObject:field]) {
             row = [self.textFieldRows indexOfObject:rowArray]+1;
             column = [rowArray indexOfObject:field]+1;
         }
+    }
+    //check if field has not been found
+    if (!row||!column) {
+        return;//text may have changed, but not in any text field I care about
     }
     if (row>self.rows) {
         [self appendRow];

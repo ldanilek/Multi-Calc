@@ -626,8 +626,7 @@ static int heightForWidth(width) {
     int randint = veryRandomInterval;
     int veryRandom = randint%500;
     for (int n=0; n<veryRandom; n++) {
-        int uselessRandom = rand();
-        uselessRandom/=5;//do something so no warning
+        rand();//don't need the number, just need to run the function a few times
     }
 }
 

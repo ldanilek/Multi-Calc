@@ -296,7 +296,11 @@
 }
 
 - (void)compute {
-    //Must Override!
+    [NSException raise:@"ProgramBrain does not now how to compute" format:nil];
+}
+
+- (void)slowCompute {
+    //don't do anything
 }
 
 - (NSString *)description {

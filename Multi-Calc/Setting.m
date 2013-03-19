@@ -130,7 +130,7 @@
 {
     static NSArray *titles;
     if (!titles) {
-        titles = [NSArray arrayWithObjects:@"Radians", @"Metric", @"Table Increment", @"Table Maximum", @"Table Minimum", @"Round Decimal Place", @"Decimal Place Value", @"T Min", @"T Max", @"T Increment", @"Min θ", @"Max θ", @"θ Increment", @"Shake for Settings", LIFEBACKGROUNDACTIVATED, @"Reverse Polish Notation", GO_TO_POPULAR_OPTION, DISABLE_AUTO_SLEEP, nil];
+        titles = [NSArray arrayWithObjects:@"Radians", @"Metric", @"Table Increment", @"Table Maximum", @"Table Minimum", @"Round Decimal Place", @"Decimal Place Value", @"T Min", @"T Max", @"T Increment", @"Min θ", @"Max θ", @"θ Increment", @"Shake for Settings", LIFEBACKGROUNDACTIVATED, @"Reverse Polish Notation", GO_TO_POPULAR_OPTION, DISABLE_AUTO_SLEEP, SIG_FIGS_SETTING, nil];
     }
     return titles;
 }

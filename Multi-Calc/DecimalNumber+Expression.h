@@ -83,6 +83,7 @@ typedef enum {
 
 - (id <MathExpressionProtocol>)antiderivativeWithRespectTo:(NSString *)variable;
 - (Function2Inputs)definiteIntegralWithRespectTo:(NSString *)variable;
+- (Function2Inputs)numericalDefiniteIntegralWithRespectTo:(NSString *)variable;
 
 //for getting variables
 - (NSSet *)variables;

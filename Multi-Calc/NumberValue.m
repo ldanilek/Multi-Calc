@@ -568,7 +568,7 @@ static long long factorial(int x) {
             BOOL imaginaryPartIsNegative = imag<0;
             if (imaginaryPartIsNegative) {
                 imagDecimal = [imagDecimal decimalNumberByMultiplyingBy:[DecimalNumber negativeOne]];
-                imag*=-1;
+                //imag*=-1; (not necessary because it will never be read)
             }
             NSString *imagDisplay=[NSNumberFormatter stringFromDecimal:imagDecimal]; //display of decimal number
             if ([imagDisplay isEqualToString:@"1i"]) imagDisplay=@"i"; //if the imaginary is 1i, display i

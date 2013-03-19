@@ -17,8 +17,9 @@
 //returns string with significant figures. For example, @"00123.01"->@"123.01" and @"3200"->@"32"
 - (NSString *)significantFigures;
 
-- (NSString *)roundDecimalPlaces:(unsigned int)decimalPlaces;
-- (NSString *)roundSigFigs:(unsigned int)sigFigs;
+- (NSString *)roundDecimalPlaces:(NSInteger)decimalPlaces;//rounds to decimal place count. not precise, so 123.95 rounded to 1 -> 124
+- (NSString *)roundDecimalPlaces:(NSInteger)decimalPlaces precise:(BOOL)precise;//rounds. If precise, 123.95 rounded to 1 -> 124.0
+
 + (NSString *)stringRepresentationOfDouble:(double)value;//every single digit exact, no scientific notation or loss in precision caused by %g or %f
 - (NSString *)letterAtIndex:(unsigned int)index;
 - (NSString *)deleteLastCharacter;

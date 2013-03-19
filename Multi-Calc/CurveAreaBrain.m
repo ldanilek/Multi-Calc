@@ -17,12 +17,16 @@
 
 - (void)setCurve:(id<MathExpressionProtocol>)curve {
     _curve=curve;
-    self.antidifferentiated=[curve antiderivativeWithRespectTo:self.variable];
 }
 
 - (void)calculateArea {
     Function2Inputs antidiff = [self.curve definiteIntegralWithRespectTo:self.variable];
     self.area=antidiff(self.start, self.end);
+}
+
+- (void)numericallyCalculateArea {
+    Function2Inputs fnInt = [self.curve numericalDefiniteIntegralWithRespectTo:self.variable];
+    self.area=fnInt(self.start, self.end);
 }
 
 - (void)loadInputs {
@@ -47,12 +51,20 @@
 	[self loadInputs];
     //add programming stuff
     
-    [self calculateArea];
+    [self numericallyCalculateArea];
     
+    self.outputs=[NSArray arrayWithObjects:[NSString displayOfDouble:self.area], @"Please wait...", nil];
+}
+
+- (void)slowCompute { //uses indefinite integrals
+    self.antidifferentiated=[self.curve antiderivativeWithRespectTo:self.variable];
     NSString *antiderivativeDisplay = [[self.antidifferentiated display] stringByAppendingString:@"+c"];
     if (!antiderivativeDisplay) {
-        antiderivativeDisplay=@"Coming Soon";
+        antiderivativeDisplay=@"Difficult integral. Updates will fix.";
     }
+    
+    [self calculateArea];
+    
     self.outputs=[NSArray arrayWithObjects:[NSString displayOfDouble:self.area], antiderivativeDisplay, nil];
 }
 

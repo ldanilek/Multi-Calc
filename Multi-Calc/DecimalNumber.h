@@ -22,7 +22,7 @@ static double absolute(double value) {
 - (BOOL)isGreaterThan:(DecimalNumber *)other;
 
 @property (nonatomic, getter = isImaginary) BOOL imaginary;
-@property (nonatomic) NSUInteger significantFigures;//stored. transfered through calculations but not interfering with calculations. just display. NSUIntegerMax means exact number, like counting number
+@property (nonatomic) NSInteger significantFigures;//stored. transfered through calculations but not interfering with calculations. just display. NSIntegerMax means exact number, like counting number
 @property (nonatomic) NSInteger significantDecimalPlaces;//not stored
 - (BOOL)isInteger;
 - (BOOL)isZero;

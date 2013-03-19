@@ -51,6 +51,7 @@ typedef enum{
 - (void)storeValues;
 
 - (void)compute;
+- (void)slowCompute;
 
 - (BOOL)graph;
 

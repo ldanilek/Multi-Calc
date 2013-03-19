@@ -162,7 +162,6 @@ static BOOL iPad(void) {
     NSDictionary *defaultAttributes = [self defaultAttributes];
     NSMutableAttributedString *attributedExpression = [[NSMutableAttributedString alloc] initWithString:@"" attributes:defaultAttributes];
     for (NSString *operandOrOperation in self.enteredOperandsAndOperations) {
-        NSAttributedString *operandOrOperationAttributed = [[NSAttributedString alloc] initWithString:operandOrOperation attributes:defaultAttributes];
         BOOL operand = [operandOrOperation intValue]||[operandOrOperation equals:@"0"]||[operandOrOperation equals:@"."];
         BOOL function = ([operandOrOperation length]>1)&&([operandOrOperation hasSuffix:@"("]);
         NSDictionary *attributes=defaultAttributes;
@@ -171,9 +170,9 @@ static BOOL iPad(void) {
         } else if (function) {
             attributes=[self functionAttributes];
         }
-        operandOrOperationAttributed = [[NSMutableAttributedString alloc] initWithString:operandOrOperation attributes:attributes];
+        NSMutableAttributedString *operandOrOperationAttributed = [[NSMutableAttributedString alloc] initWithString:operandOrOperation attributes:attributes];
         if (function) {
-            [(NSMutableAttributedString *)operandOrOperationAttributed addAttributes:defaultAttributes range:NSMakeRange(operandOrOperation.length-1, 1)];
+            [operandOrOperationAttributed addAttributes:defaultAttributes range:NSMakeRange(operandOrOperation.length-1, 1)];
         }
         [attributedExpression appendAttributedString:operandOrOperationAttributed];
     }
@@ -478,7 +477,7 @@ static BOOL iPad(void) {
         if (![currentEquations containsObject:hashableOldEquation]) {//uh oh... compatibility issue
             [self resetDefaultEquations];
             [self storeEquation:newEquation];
-#warning BAD
+//#warning BAD
             abort();//bad bad bad bad bad!
         }
         int indexOfOld = (int)[currentEquations indexOfObject:hashableOldEquation];
