@@ -60,17 +60,16 @@
     } else if ([self.compoundedTimesPerYear doubleValue]) {//A=P(1+r/n)^(nt)
         if ([self.total doubleValue]) {
             if ([self.principal doubleValue]) {
-                if ([self.total doubleValue]) {
-                    if ([self.rate doubleValue]) {
-                        //solve for time
-                        DecimalNumber *logBase = [[DecimalNumber one] decimalNumberByAdding:[self.rate decimalNumberByDividingBy:self.compoundedTimesPerYear]];
-                        DecimalNumber *log = [[[self.total decimalNumberByDividingBy:self.principal] naturalLog] decimalNumberByDividingBy:[logBase naturalLog]];
-                        self.time=[log decimalNumberByDividingBy:self.compoundedTimesPerYear];
-                    } else {//solve for rate
-                        self.rate = [[[[DecimalNumber number:pow([self.total doubleValue], [[[DecimalNumber one] decimalNumberByDividingBy:[self.compoundedTimesPerYear decimalNumberByMultiplyingBy:self.time]] doubleValue])] decimalNumberByDividingBy:self.principal] decimalNumberBySubtracting:[DecimalNumber one]] decimalNumberByMultiplyingBy:self.compoundedTimesPerYear];
-                    }
-                } else {//solve for total
-                    self.total = [self.principal decimalNumberByMultiplyingBy:[[[DecimalNumber one] decimalNumberByAdding:[self.rate decimalNumberByDividingBy:self.compoundedTimesPerYear]] toPower:[self.compoundedTimesPerYear decimalNumberByMultiplyingBy:self.time]]];
+                if ([self.rate doubleValue]) {
+                    //solve for time
+                    DecimalNumber *logBase = [[DecimalNumber one] decimalNumberByAdding:[self.rate decimalNumberByDividingBy:self.compoundedTimesPerYear]];
+                    DecimalNumber *log = [[[self.total decimalNumberByDividingBy:self.principal] naturalLog] decimalNumberByDividingBy:[logBase naturalLog]];
+                    self.time=[log decimalNumberByDividingBy:self.compoundedTimesPerYear];
+                } else {//solve for rate
+                    static DecimalNumber *one;
+                    if (!one) one = [DecimalNumber one];
+                    DecimalNumber *power = [one decimalNumberByDividingBy:[self.compoundedTimesPerYear decimalNumberByMultiplyingBy:self.time]];
+                    self.rate = [[[[self.total decimalNumberByDividingBy:self.principal] toPower:power] decimalNumberBySubtracting:one] decimalNumberByMultiplyingBy:self.compoundedTimesPerYear];
                 }
             } else {//solve for principal
                 self.principal=[self.total decimalNumberByDividingBy:[[[DecimalNumber one] decimalNumberByAdding:[self.rate decimalNumberByDividingBy:self.compoundedTimesPerYear]] toPower:[self.compoundedTimesPerYear decimalNumberByMultiplyingBy:self.time]]];
@@ -78,7 +77,7 @@
         } else {//solve for total
             self.total = [self.principal decimalNumberByMultiplyingBy:[[[DecimalNumber one] decimalNumberByAdding:[self.rate decimalNumberByDividingBy:self.compoundedTimesPerYear]] toPower:[self.compoundedTimesPerYear decimalNumberByMultiplyingBy:self.time]]];
         }
-    } else {//I=Prt
+    } else {//I=Prt Never compounded
         if ([self.total doubleValue]&&[self.principal doubleValue]) {
             self.interest = [self.total decimalNumberBySubtracting:self.principal];
         }

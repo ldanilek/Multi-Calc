@@ -1752,19 +1752,17 @@ typedef unsigned char Digit;
         return NSIntegerMax;
     }
     NSDecimalNumber *number = self.data;
-    if ([number compare:[NSNumber numberWithShort:0]]==NSOrderedAscending) {//negative
-        number=[number decimalNumberByMultiplyingBy:[NSDecimalNumber decimalNumberWithMantissa:1 exponent:0 isNegative:YES]];
-    }
     NSInteger placeValue;
-    NSInteger intValue = [number integerValue];
-    if (intValue) {//number is >=1. placevalue is >=0
+    double doubleValue = ABS([number doubleValue]);//doubles can get really big
+    //Precision doesn't matter, just place value, so conversion to double doesn't matter
+    if ((int)doubleValue) {//number is >=1. placevalue is >=0
         placeValue=-1;//start at negative one
         do {//condition must be true the first time. don't check
-            intValue/=10;//integer division, moves down one place value
+            doubleValue/=10;//integer division (sort of), moves down one place value
             placeValue++;
-        } while (intValue);
+        } while ((int)doubleValue);
     } else {//number is <1. Placevalue is <0
-        double doubleValue = [number doubleValue];//can be really small, with negative exponents. Precision doesn't matter, just place value, so conversion to double doesn't matter
+        //can be really small, with negative exponents. 
         placeValue=0;
         do {//condition must be true the first time, don't check
             doubleValue*=10;

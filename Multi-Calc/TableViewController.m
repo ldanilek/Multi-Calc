@@ -117,7 +117,7 @@
         
         xTableView.delegate=self;
         xTableView.dataSource=self;
-        //xTableView.showsVerticalScrollIndicator=NO;
+        xTableView.showsVerticalScrollIndicator=NO;
         [self.view addSubview:xTableView];
         
         [tableViews addObject:xTableView];

@@ -791,6 +791,9 @@
     STAssertEqualObjects([@"-32.84" roundDecimalPlaces:3 precise:YES], @"-32.840", @"Transfer negative");
     STAssertEqualObjects([@"300" roundDecimalPlaces:-1 precise:YES], @"3.0×10^2", @"Round sig figs uses scientific notation");
     STAssertEqualObjects([@"300" roundDecimalPlaces:0 precise:YES], @"300.", @"Round to 0");
+    STAssertEqualObjects([@"4500000000000000000000" roundDecimalPlaces:0], @"4.5×10^21", @"Scientific notation");
+    STAssertEqualObjects([@"0.000000000000000000045" roundDecimalPlaces:30], @"4.5×10^-20", @"Negative Scientific notation");
+    STAssertEqualObjects([@"0.000000000000000000045" roundDecimalPlaces:30 precise:YES], @"4.5000000000×10^-20", @"Precise negative Scientific notation");
     
     NSLog(@"End rounding");
 }
@@ -801,6 +804,8 @@
     DecimalNumber *number = [DecimalNumber decimalNumberWithString:@"370"];
     number.significantFigures=1;
     STAssertEqualObjects([number display], @"400", @"Sig figs round away");
+    NSString *tenToThe24TimesTenToTheNegative13 = [[@"10^24*10^-13" analyzeExpression] display];
+    STAssertEqualObjects(tenToThe24TimesTenToTheNegative13, @"1×10^11", @"Multiply with sig figs");
     
     [self setSettingBack:previous];
 }

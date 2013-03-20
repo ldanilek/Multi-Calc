@@ -10,6 +10,7 @@
 #import "ProgramBrain.h"
 #import "NSArray+Convenience.h"
 #import "UIBezierPath+ColorPath.h"
+#import "MathExpressionProtocol.h"
 
 #import "Equation.h"
 

@@ -599,6 +599,7 @@
 		9BB0F9AB158164B20051374F /* NSObject+Convenience.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSObject+Convenience.h"; sourceTree = "<group>"; };
 		9BB0F9AC158164B20051374F /* NSObject+Convenience.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSObject+Convenience.m"; sourceTree = "<group>"; };
 		9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MultiCalcProtocol.h; sourceTree = "<group>"; };
+		9BB5D4CB16F8D9E3007DFA67 /* MathExpressionProtocol.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MathExpressionProtocol.h; sourceTree = "<group>"; };
 		9BB9E2C41664475D003F142C /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x.png"; sourceTree = "<group>"; };
 		9BBAE365166BF5D200BCA6A3 /* FunctionAnalyzeBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FunctionAnalyzeBrain.h; sourceTree = "<group>"; };
 		9BBAE366166BF5D200BCA6A3 /* FunctionAnalyzeBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FunctionAnalyzeBrain.m; sourceTree = "<group>"; };
@@ -1192,6 +1193,7 @@
 				9B5388AB1512A3D00063F2F6 /* NSString+FuntionAnalyzation.m */,
 				9B5C2F73160E7A980029889B /* DecimalNumber.h */,
 				9B5C2F74160E7A980029889B /* DecimalNumber.m */,
+				9BB5D4CB16F8D9E3007DFA67 /* MathExpressionProtocol.h */,
 				9BFD91831638755F00157F51 /* DecimalNumber+Expression.h */,
 				9BFD91841638755F00157F51 /* DecimalNumber+Expression.m */,
 			);

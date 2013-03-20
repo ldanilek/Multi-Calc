@@ -110,6 +110,9 @@ static ExpressionType expressionNegative(ExpressionType operand) {
     if (self.operand) {
         isConstantSoFar = isConstantSoFar&&[self.operand isConstantWithRespectToVariables:firstVar :variables];
     }
+    if (self.variable) {
+        isConstantSoFar = isConstantSoFar&&[[Expression variable:self.variable] isConstantWithRespectToVariables:firstVar :variables];
+    }
     
     return isConstantSoFar;
 }
@@ -866,6 +869,8 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                     }
                     return atanh(1/value);
                 };
+            } else {
+                [NSException raise:@"Invalid Operation Exception" format:@"Operation:%d cannot be used as a function", myOperation];
             }
         }
         return myFunction;
@@ -1058,13 +1063,16 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                 ExpressionType gPrime = [self.additionalOperands lastObject];
                 
                 ExpressionType g = [gPrime antiderivativeWithRespectTo:variable];//might not work
-                ExpressionType fPrime = [f derivativeWithRespectTo:variable];
-                
-                ExpressionType product = [Expression expressionType:OperationMultiply operand:f additionalOperands:@[g]];
-                ExpressionType inIntegral = [Expression expressionType:OperationMultiply operand:fPrime additionalOperands:@[g]];
-                ExpressionType integral = [inIntegral antiderivativeWithRespectTo:variable];
-                
-                antiderivative = [Expression expressionType:OperationAdd operand:product additionalOperands:@[[integral makeNegative]]];
+                //if f is not in terms of variable, this doesn't work well
+                if (![f isConstantWithRespectTo:variable, nil]||[f isConstant]) {
+                    ExpressionType fPrime = [f derivativeWithRespectTo:variable];
+                    
+                    ExpressionType product = [Expression expressionType:OperationMultiply operand:f additionalOperands:@[g]];
+                    ExpressionType inIntegral = [Expression expressionType:OperationMultiply operand:fPrime additionalOperands:@[g]];
+                    ExpressionType integral = [inIntegral antiderivativeWithRespectTo:variable];
+                    
+                    antiderivative = [Expression expressionType:OperationAdd operand:product additionalOperands:@[[integral makeNegative]]];
+                }
             }
         }
     } else if (self.operation==OperationNegative) {
@@ -1150,12 +1158,14 @@ static ExpressionType expressionNegative(ExpressionType operand) {
             
             //∫f(u) (dx/du) du
             
-            
             ExpressionType evaluatedIntegral = [inIntegral antiderivativeWithRespectTo:substitutedVariable];
             
             ExpressionType substituteBack = [evaluatedIntegral substituteSubexpression:u forSubexpression:[Expression variable:substitutedVariable]];
             
-            antiderivative = substituteBack;
+            //if answer doesn't have a u, it's good.
+            if ([substituteBack isConstantWithRespectTo:substitutedVariable, nil]) {
+                antiderivative = substituteBack;
+            }
         }
     }
     
@@ -2265,7 +2275,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
 - (Function2Inputs)definiteIntegralWithRespectTo:(NSString *)variable {
     Function2Inputs definiteIntegral;
     ExpressionType antiderivative = [self antiderivativeWithRespectTo:variable];
-    if (antiderivative) {
+    if (!([antiderivative respondsToSelector:@selector(operation)] && [(Expression *)antiderivative operation]==OperationIntegral)) {//not an integral
         Function antidiff = [antiderivative functionWithVariable:variable];
         definiteIntegral = ^double (double start, double end) {
             return antidiff(end)-antidiff(start);
@@ -2568,7 +2578,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
 
 - (BOOL)isEqualTo:(Expression *)expression {
     if ([expression isKindOfClass:[self class]]) {
-        if (self.variable) {
+        if (self.operation==OperationVariable && expression.operation==OperationVariable) {
             return [self.variable isEqualToString:expression.variable];
         }
         BOOL sameOperands = self.additionalOperands.count==expression.additionalOperands.count;
@@ -2858,7 +2868,8 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         return [DecimalNumber zero];
     }
     NSString *functionString = expressionString;
-    functionString = [functionString stringByReplacingOccurrencesOfString:@"tan(" withString:@"†å˜("];
+    functionString = [functionString stringByReplacingOccurrencesOfString:@"tan(" withString:@"†å˜("];//don't want to accidentally say that tan has variable t (or a)
+    functionString = [functionString deleteSubstring:@" "];//spaces get in the way
     for (NSString *variable in variables) {
         if ([variable isKindOfClass:[NSString class]]) {
             functionString = [functionString stringByReplacingOccurrencesOfString:variable withString:[NSString stringWithFormat:@"(%@)", variable]];

@@ -8,6 +8,7 @@
 
 #import <Foundation/Foundation.h>
 @class NumberValue;
+#import "MathExpressionProtocol.h"
 
 typedef enum {
     OperationAdd,

@@ -12,6 +12,7 @@
 #import "UIViewController+Convenience.h"
 #import "NSArray+Convenience.h"
 #import "MultiCalcProtocol.h"
+#import "MathExpressionProtocol.h"
 
 #import "CalculatorBrain.h"
 #import "CalculatorButtonsView.h"
