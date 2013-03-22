@@ -12,7 +12,7 @@
 
 @interface PolynomialBrain : ProgramBrain
 
-@property id <MathExpressionProtocol> inputExpression;
+@property ExpressionType inputExpression;
 @property Expression * polynomial;
 @property (nonatomic, strong) NSString *variable;
 @property unsigned int degree;

@@ -11,6 +11,7 @@
 #import "Expression.h"
 #import "Equation.h"
 #import "NSSet+Expression.h"
+#import "MCCancel.h"
 
 @implementation DecimalNumber (Expression)
 
@@ -40,7 +41,7 @@
     return [[Expression expressionType:OperationAdd operand:self additionalOperands:@[other]] niceNumber];
 }
 
-- (id <MathExpressionProtocol>)add:(id<MathExpressionProtocol>)other {
+- (ExpressionType)add:(id<MathExpressionProtocol>)other cancel:(MCCancel *)cancel {
     if ([self isLikeTermsWith:other]) {
         return [Expression expressionForValue:[[Expression expressionType:OperationAdd operand:self additionalOperands:@[other]] numberValue]];
     } else {
@@ -48,7 +49,7 @@
     }
 }
 
-- (id <MathExpressionProtocol>)secondDerivativeWithRespectTo:(NSString *)variable {
+- (ExpressionType)secondDerivativeWithRespectTo:(NSString *)variable {
     return [DecimalNumber zero];
 }
 
@@ -56,7 +57,11 @@
     return [DecimalNumber zero];
 }
 
-- (id <MathExpressionProtocol>)monomialCoefficient {
+- (ExpressionType)monomialCoefficient {
+    return [self monomialCoefficient:nil];
+}
+
+- (ExpressionType)monomialCoefficient:(MCCancel *)cancel {
     return [self copy];
 }
 
@@ -83,15 +88,15 @@
     return @"y";
 }
 
-- (id <MathExpressionProtocol>)partialDerivativeWithRespectTo:(NSString *)independentVariable {
+- (ExpressionType)partialDerivativeWithRespectTo:(NSString *)independentVariable {
     return [self derivative];
 }
 
-- (id <MathExpressionProtocol>)derivativeWithRespectTo:(NSString *)variable partial:(BOOL)partial {
+- (ExpressionType)derivativeWithRespectTo:(NSString *)variable partial:(BOOL)partial {
     return [self derivative];
 }
 
-- (id <MathExpressionProtocol>)derivativeWithRespectTo:(NSString *)variable {
+- (ExpressionType)derivativeWithRespectTo:(NSString *)variable {
     return [self derivative];
 }
 
@@ -163,17 +168,21 @@
     };
 }
 
-- (id <MathExpressionProtocol>)simplified {
+- (ExpressionType)simplified {
+    return [self simplified:nil];
+}
+
+- (ExpressionType)simplified:(MCCancel *)cancel {
     return [self copy];
 }
 
-- (id <MathExpressionProtocol>)makeNegative {
+- (ExpressionType)makeNegative {
     DecimalNumber *negative = [self decimalCopy];
     negative.negative=!negative.negative;
     return negative;
 }
 
-- (id <MathExpressionProtocol>)multiplyBy:(id<MathExpressionProtocol>)other {
+- (ExpressionType)multiplyBy:(id<MathExpressionProtocol>)other {
     return [Expression expressionForValue:[[self numberValue] multiplyBy:[other numberValue]]];
 }
 
@@ -203,6 +212,22 @@
 }
 
 - (NSSet *)factors {
+    return [self factors:nil];
+}
+
+- (NSSet *)factors:(MCCancel *)cancel {
+    
+    //store factors of all factored numbers
+    static NSMutableDictionary *stored;
+    if (!stored) {
+        stored=[[NSMutableDictionary alloc] init];
+    }
+    for (DecimalNumber *key in stored) {
+        if ([self isEqualTo:key]) {
+            id value = [stored objectForKey:key];
+            if (value) return value;
+        }
+    }
     
     NSMutableSet *factors = [NSMutableSet set];
     
@@ -217,7 +242,7 @@
         DecimalNumber *mySqrt = [positiveSelf squareRoot];
         double maxFactor = [mySqrt doubleValue];
         while (possibleFactor<maxFactor) {
-            
+            if (cancel.cancelled) return factors;
             @autoreleasepool {
                 DecimalNumber *factorNumber = [[DecimalNumber alloc] initWithInt:possibleFactor];
                 DecimalNumber *dividedBy = [positiveSelf decimalNumberByDividingBy:factorNumber];
@@ -240,10 +265,12 @@
         }
     }
     
+    [stored setObject:factors forKey:self];
+    
     return [factors copy];
 }
 
-- (id <MathExpressionProtocol>)reciprocal {
+- (ExpressionType)reciprocal {
     return [Expression expressionType:OperationReciprocal operand:self additionalOperands:nil];
 }
 
@@ -271,7 +298,7 @@
     return line;
 }
 
-- (id <MathExpressionProtocol>)polynomialEstimateAtX:(double)x maxDegree:(unsigned int)degree withVariable:(NSString *)variable {
+- (ExpressionType)polynomialEstimateAtX:(double)x maxDegree:(unsigned int)degree withVariable:(NSString *)variable {
     return [self copy];
 }
 
@@ -316,11 +343,11 @@
     return [factorSet copy];
 }
 
-- (id <MathExpressionProtocol>)monomialSimplify {
+- (ExpressionType)monomialSimplify:(MCCancel *)cancel {
     return self;
 }
 
-- (id <MathExpressionProtocol>)antiderivativeWithRespectTo:(NSString *)variable {//∫(c)dx = cx
+- (ExpressionType)antiderivativeWithRespectTo:(NSString *)variable {//∫(c)dx = cx
     Expression *x = [Expression variable:variable];
     Expression *multiplyByX = [Expression expressionType:OperationMultiply operand:self additionalOperands:@[x]];
     return multiplyByX;
@@ -356,7 +383,7 @@
 
 - (Function2Inputs)definiteIntegralWithRespectTo:(NSString *)variable {
     Function2Inputs definiteIntegral;
-    id <MathExpressionProtocol> antiderivative = [self antiderivativeWithRespectTo:variable];
+    ExpressionType antiderivative = [self antiderivativeWithRespectTo:variable];
     if (antiderivative) {
         Function antidiff = [antiderivative functionWithVariable:variable];
         definiteIntegral = ^double (double start, double end) {
@@ -369,11 +396,11 @@
 }
 
 - (Function2Inputs)slopeWithIndependentVariable:(NSString *)var1 andOtherVariable:(NSString *)var2 {
-    id <MathExpressionProtocol> derivative = [self partialDerivativeWithRespectTo:var1];
+    ExpressionType derivative = [self partialDerivativeWithRespectTo:var1];
     return [derivative functionWithVariables:var1 :var2];
 }
 
-- (id <MathExpressionProtocol>)substituteSubexpression:(id <MathExpressionProtocol>)expressionToSubstitute forSubexpression:(id <MathExpressionProtocol>)expressionToReplace {
+- (ExpressionType)substituteSubexpression:(ExpressionType)expressionToSubstitute forSubexpression:(ExpressionType)expressionToReplace {
     if ([self isEqualTo:expressionToReplace]) {
         return [expressionToSubstitute copy];
     }

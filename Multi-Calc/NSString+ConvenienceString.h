@@ -14,6 +14,9 @@
 
 @interface NSString (ConvenienceString)
 
+- (NSArray *)characters;//O(n)
+- (NSString *)rightJustifyWithDigits:(unsigned int)digits pad:(NSString *)pad;
+
 //returns string with significant figures. For example, @"00123.01"->@"123.01" and @"3200"->@"32"
 - (NSString *)significantFigures;
 
@@ -23,7 +26,7 @@
 + (NSString *)stringRepresentationOfDouble:(double)value;//every single digit exact, no scientific notation or loss in precision caused by %g or %f
 - (NSString *)letterAtIndex:(unsigned int)index;
 - (NSString *)deleteLastCharacter;
-+ (NSArray *)numbersAndAlphabetValues;
++ (NSArray *)numbersAndAlphabetValues;//upper case!
 - (NSString *)lastCharacter;
 - (NSString *)firstCharacter;
 - (int)valueOfLetter;

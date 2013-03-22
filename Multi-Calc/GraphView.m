@@ -640,7 +640,7 @@ static BOOL veryClosePoints(double num, double num2) {
     self.labels[rectMake(rect)]=string;
 }
 
-- (NSArray *)displayInfoForExpression:(id <MathExpressionProtocol>)expression {
+- (NSArray *)displayInfoForExpression:(ExpressionType)expression {
     NSMutableArray *paths = [NSMutableArray array];
     
     double xMax = self.xMax;
@@ -805,7 +805,7 @@ static BOOL veryClosePoints(double num, double num2) {
     if ([equation isKindOfClass:[FunctionEquation class]]) {
         paths=[[self function:equation.function increment:equation.domainIncrement] mutableCopy];
         if (equation.displayInfo) {
-            [paths addObjectsFromArray:[self displayInfoForExpression:(id <MathExpressionProtocol>)equation.expression]];
+            [paths addObjectsFromArray:[self displayInfoForExpression:(ExpressionType)equation.expression]];
         }
     } else if ([equation isKindOfClass:[ParametricEquation class]]) {
         path=[self parametricX:equation.function Y:[(ParametricEquation *)equation functionY] min:equation.minDomain max:equation.maxDomain increment:equation.domainIncrement];

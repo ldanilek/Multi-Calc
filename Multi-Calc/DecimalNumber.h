@@ -9,6 +9,9 @@
 
 #import <Foundation/Foundation.h>
 
+//immutable (for use in static variables)
+@protocol MathExpressionProtocol;
+
 static double absolute(double value) {
     if (value<0) {
         return 0-value;
@@ -16,7 +19,7 @@ static double absolute(double value) {
     return value;
 }
 
-@interface DecimalNumber : NSObject <NSCoding>
+@interface DecimalNumber : NSObject <NSCoding, NSCopying>
 
 - (BOOL)isLessThan:(DecimalNumber *)other;
 - (BOOL)isGreaterThan:(DecimalNumber *)other;
@@ -43,20 +46,20 @@ static double absolute(double value) {
 - (DecimalNumber *)decimalNumberByMultiplyingByDecimalNumber:(DecimalNumber *)decimalNumber;
 - (DecimalNumber *)decimalNumberByDividingByDecimalNumber:(DecimalNumber *)decimalNumber;
 
-- (BOOL)isEqualTo:(DecimalNumber *)other;
+- (BOOL)isEqualTo:(id <MathExpressionProtocol>)other;
 
 - (DecimalNumber *)absoluteValue;
 - (DecimalNumber *)squareRoot;
 + (DecimalNumber *)imaginaryNumber:(double)value;
 - (DecimalNumber *)integerRoot:(DecimalNumber *)integerRoot;
 - (DecimalNumber *)toPower:(DecimalNumber *)power;
+- (DecimalNumber *)eToPower;
 - (DecimalNumber *)naturalLog;
 - (DecimalNumber *)logBase10;
 - (DecimalNumber *)toIntegerPower:(long long int)integerPower;
 - (DecimalNumber *)factorial;
 - (DecimalNumber *)percent;
 - (DecimalNumber *)convertFromDegreesToRadians;
-- (void)addOne;
 
 
 #pragma mark - Constants
@@ -73,6 +76,7 @@ static double absolute(double value) {
 + (DecimalNumber *)twoPi;
 + (DecimalNumber *)two;
 + (DecimalNumber *)i;
++ (DecimalNumber *)negativeI;//-i
 
 #pragma mark - Copying NSDecimalNumber Methods
 

@@ -64,17 +64,18 @@ static long long factorial(int x) {
     return negativeOne;
 }
 
-- (void)roundToZeroIfClose {
-    double absoluteDiff = absolute([[self absoluteValue] value]);
-    if (absoluteDiff < pow(10, -30)) {
-        self.real=[DecimalNumber zero];
-        self.imaginary=[DecimalNumber imaginaryZero];
+- (NumberValue *)roundedToZeroIfClose {
+    double absolute = ABS([[self absoluteValue] value]);
+    if (absolute < pow(10, -30)) {
+        return [NumberValue zero];
+    } else {
+        return self;
     }
 }
 
 - (BOOL)isEqualToNumber:(NumberValue *)number {
-    BOOL realSame = [self.real isEqualTo:number.real];
-    BOOL imagSame = [self.imaginary isEqualTo:number.imaginary];
+    BOOL realSame = [self.real isEqualTo:(ExpressionType)number.real];
+    BOOL imagSame = [self.imaginary isEqualTo:(ExpressionType)number.imaginary];
     BOOL errorSame = [self.error isEqualToString:number.error];
     BOOL noError = !(self.error||number.error);
     return realSame&&imagSame&&(errorSame||noError);
@@ -111,6 +112,10 @@ static long long factorial(int x) {
 - (id)copyWithZone:(NSZone *)zone {
     NumberValue *copy = [self copy];
     return copy;
+}
+
+- (BOOL)respondsToSelector:(SEL)aSelector {
+    return [super respondsToSelector:aSelector]||[[[NumberAngle alloc] init] respondsToSelector:aSelector];
 }
 
 - (id)forwardingTargetForSelector:(SEL)aSelector {
@@ -189,7 +194,11 @@ static long long factorial(int x) {
 }
 
 + (NumberValue *)zero {//static storage does not work here
-    return [self number:[DecimalNumber zero]];
+    static NumberValue *zero;
+    if (!zero) {
+        zero = [self number:[[DecimalNumber alloc] init]];
+    }
+    return zero;
 }
 
 + (NumberValue *)one {
@@ -257,8 +266,7 @@ static long long factorial(int x) {
 
 + (NumberValue *)value:(double)value {
     NumberValue *output = [[NumberValue alloc] init];
-    DecimalNumber *imaginary = [DecimalNumber zero];
-    imaginary.imaginary=YES;
+    DecimalNumber *imaginary = [DecimalNumber imaginaryZero];
     output.imaginary=imaginary;
     output.real=[[DecimalNumber alloc] initWithDouble:value];
     return output;
@@ -351,18 +359,14 @@ static long long factorial(int x) {
 - (NumberValue *)add:(NumberValue *)number {
     NumberValue *answer = [self prepareForBasicOperationWith:number];
     answer.real=[self.real decimalNumberByAdding:number.real];
-    DecimalNumber *imaginary = [self.imaginary decimalNumberByAdding:number.imaginary];
-    imaginary.imaginary=YES;
-    answer.imaginary=imaginary;
+    answer.imaginary=[self.imaginary decimalNumberByAdding:number.imaginary];//will be imaginary;
     return answer;
 }
 
 - (NumberValue *)subtract:(NumberValue *)number {
     NumberValue *answer = [self prepareForBasicOperationWith:number];
     answer.real=[self.real decimalNumberBySubtracting:number.real];
-    DecimalNumber *imaginary =[self.imaginary decimalNumberBySubtracting:number.imaginary];
-    imaginary.imaginary=YES;
-    answer.imaginary=imaginary;
+    answer.imaginary=[self.imaginary decimalNumberBySubtracting:number.imaginary];//will be imaginary
     return answer;
 }
 
@@ -400,7 +404,7 @@ static long long factorial(int x) {
 
 //returns a zero, with the same error as the receiver
 - (NumberValue *)prepareForUnaryOperation {
-    NumberValue *answer = [NumberValue zero];
+    NumberValue *answer = [[NumberValue zero] copy];
     answer.error=self.error;
     return answer;
 }
@@ -427,7 +431,7 @@ static long long factorial(int x) {
     NumberValue *answer = [self prepareForUnaryOperation];
     if (![self.imaginary isZero]) { //imaginary is nonzero! Untested
         //deal with sqrt(i) here
-        if (![self.real isZero]) { //real is nonzero!
+        if (![self.real isZero]) { //real is nonzero!. We are now doing the sqrt of a complex number
             //sqrt(a+bi)
             //equation from http://www.physicsforums.com/showthread.php?t=303777
             DecimalNumber *abs = [self absoluteValue].real; //sqrt(a^2+b^2)
@@ -741,7 +745,7 @@ static long long factorial(int x) {
 
 - (id)init {
     if (self=[super init]) {
-        self.numberValue=[NumberValue zero];
+        self.numberValue=[[NumberValue alloc] init];
     }
     return self;
 }
@@ -1750,7 +1754,7 @@ static long long factorial(int x) {
         NumberValue *valueInDestinationRow = [self valueAtColumn:column row:destinationRow];
         NumberValue *added = [valueInDestinationRow add:multiplied];
         
-        [added roundToZeroIfClose];//if really close to zero, become zero
+        added = [added roundedToZeroIfClose];//if really close to zero, become zero
         
         [self setValue:added atColumn:column row:destinationRow];
     }

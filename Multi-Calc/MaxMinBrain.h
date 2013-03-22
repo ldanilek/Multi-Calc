@@ -11,7 +11,7 @@
 
 @interface MaxMinBrain : ProgramBrain
 
-@property (nonatomic, strong) id <MathExpressionProtocol> expression;
+@property (nonatomic, strong) ExpressionType expression;
 @property (nonatomic) double guess;
 
 @property (nonatomic, strong) RootOneVariable minMaxFinder;

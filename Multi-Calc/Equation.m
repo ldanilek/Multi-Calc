@@ -33,7 +33,7 @@
 
 @synthesize expression=_expression;
 
-- (id <MathExpressionProtocol>)expression {
+- (ExpressionType)expression {
     if (!_expression) {
         _expression = [Expression expressionForString:self.functionString withVariables:@[self.variable]];
     }
@@ -103,7 +103,7 @@
         answer.domainIncrement=DEFAULT_EQUATION_BOUNDS_VALUE;
     }
     answer.displayInfo = [[dict objectForKey:@"Display Info"] boolValue];
-    id <MathExpressionProtocol> expression = [Expression objectForArchive:[dict objectForKey:@"Expression"]];
+    ExpressionType expression = [Expression objectForArchive:[dict objectForKey:@"Expression"]];
     answer.expression=expression;
     return answer;
 }
@@ -143,7 +143,7 @@
     return self;
 }
 
-- initWithExpression:(id <MathExpressionProtocol>)expression {
+- initWithExpression:(ExpressionType)expression {
     if (self=[self initWithFunction:[expression display]]) {
         if (!expression) return nil;
         self.expression=expression;
@@ -259,7 +259,7 @@
     return [divided slopeWithRespectTo:self.variable];
 }
 
-- (id <MathExpressionProtocol>)expressionY {//parametric only
+- (ExpressionType)expressionY {//parametric only
     if (!_expressionY) {
         _expressionY=[Expression expressionForString:self.functionYString withVariables:@[self.variable]];
     }
@@ -348,7 +348,7 @@
 
 @synthesize expression=_implicitExpression;
 
-- (id <MathExpressionProtocol>)expression {
+- (ExpressionType)expression {
     if (!_implicitExpression) {
         NSString *relationship = [self.functionString relationshipString];
         if (!self.functionString.length) {
@@ -398,7 +398,7 @@
 
 @synthesize expression=_expression3D;
 
-- (id <MathExpressionProtocol>)expression {
+- (ExpressionType)expression {
     if (!_expression3D) {
         _expression3D = [Expression expressionForString:self.functionString withVariables:@[@"x", @"y"]];
     }

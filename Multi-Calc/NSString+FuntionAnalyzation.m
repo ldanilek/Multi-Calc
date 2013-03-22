@@ -227,7 +227,7 @@ typedef double(^ImplicitFunctionDifference)(double x, double y);
     if (first) {[vars addObject:first];}
     else if (second){[vars addObject:second];}
     else {vars=nil;}
-    id <MathExpressionProtocol> expression = [Expression expressionForString:self withVariables:vars];
+    ExpressionType expression = [Expression expressionForString:self withVariables:vars];
     
     Function2Inputs function = [expression functionWithVariables:first :second];
     return function;

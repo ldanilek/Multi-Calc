@@ -7,7 +7,7 @@
 //
 
 #import "ProgramBrain.h"
-#import "DecimalNumber.h"
+@class DecimalNumber;
 
 @interface InvestmentBrain : ProgramBrain
 

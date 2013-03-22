@@ -11,6 +11,7 @@
 #import "GraphViewController.h"
 #import "NSArray+Convenience.h"
 #import "Variables.h"
+#import "MCCancel.h"
 
 @interface ProgramViewController() <UIActionSheetDelegate, UIAlertViewDelegate, UITextFieldDelegate>
 
@@ -622,9 +623,10 @@
         }
     }
     __weak ProgramViewController *weakSelf=self;
-    void(^computation)(void) = ^{
+    
+    void(^computation)(MCCancel *) = ^(MCCancel *cancel){
         weakSelf.programBrain.inputs=[programInputs copy];
-        [weakSelf.programBrain compute];
+        [weakSelf.programBrain compute:cancel];
     };
     void(^updater)(void) = ^(void) {
         if (weakSelf.firstResponding.text.length) {
@@ -641,20 +643,25 @@
 }
 
 //compute with computation first, then update ui then slowcomputation, then update ui again
-- (void)performComputation:(void(^)(void))computation slow:(void(^)(void))slowComputation andThenUpdateUIWith:(void(^)(void))updater {
+- (void)performComputation:(void(^)(MCCancel *))computation slow:(void(^)(MCCancel *))slowComputation andThenUpdateUIWith:(void(^)(void))updater {
+    self.cancel.cancelled=YES;//cancel all previous operations
     NSOperationQueue *queue = [[NSOperationQueue alloc] init];
     self.computationIndex++;//ui will only be updated if no new computation has been called since computation started
     int computationIndex = self.computationIndex;
     __weak ProgramViewController * weakSelf = self;
     
+    MCCancel *cancel = [[MCCancel alloc] init];
+    cancel.cancelled=NO;
+    self.cancel=cancel;
+    
     void(^combinedBlock)(void) = ^(void) {
-        computation();
+        computation(cancel);
         if (weakSelf.computationIndex==computationIndex) {
             if (slowComputation) {//update, then do slow computation, then update again
                 [[NSOperationQueue mainQueue] addOperationWithBlock:^{
                     updater();
                     [queue addOperationWithBlock:^{
-                        slowComputation();
+                        slowComputation(cancel);
                         if (weakSelf.computationIndex==computationIndex) {
                             [[NSOperationQueue mainQueue] addOperationWithBlock:updater];
                         }
@@ -703,12 +710,12 @@
         [self allComputingDone];
     };
 
-    void(^computeBlock)(void) = ^{
-        [self.programBrain compute];
+    void(^computeBlock)(MCCancel *) = ^(MCCancel *cancel){
+        [self.programBrain compute:cancel];
     };
     
-    void(^slowCompute)(void) = ^(void) {
-        [self.programBrain slowCompute];
+    void(^slowCompute)(MCCancel *) = ^(MCCancel *cancel) {
+        [self.programBrain slowCompute:cancel];
     };
     
     [self performComputation:computeBlock slow:slowCompute andThenUpdateUIWith:updateUIBlock];
@@ -886,6 +893,7 @@
 
 - (void)viewDidDisappear:(BOOL)animated {
     [self.programBrain storeValues];
+    self.cancel.cancelled=YES;
     [super viewDidDisappear:animated];
 }
 

@@ -14,8 +14,6 @@
 @end
 
 #import <Foundation/Foundation.h>
-#import "MultiCalcProtocol.h"
-
 #import "DecimalNumber.h"
 
 #define ERROR_INCONSTANT @"Inconstant"
@@ -71,7 +69,7 @@ typedef enum {
 - (BOOL)goodNumber;
 - (BOOL)goodAndNotBlank;
 
-- (void)roundToZeroIfClose;
+- (NumberValue *)roundedToZeroIfClose;
 
 //for cis and re^thetai notation
 @property (nonatomic,readonly) DecimalNumber *radius;

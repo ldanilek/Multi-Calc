@@ -23,7 +23,8 @@
 */
 - (void)testStringConvenience {
     STAssertFalse([@"NotHere" equals:@"HiThere"],@"Test equivalence string convenience method");
-    STAssertTrue([[NSString numbersAndAlphabetValues] containsObject:[[NSString randomString] substringToIndex:1]], @"All letters should work");
+    NSString *letter = [[NSString randomString] substringToIndex:1];
+    STAssertTrue([[NSString numbersAndAlphabetValues] containsObject:letter], @"All letters should work");
     STAssertFalse([@"NotSwear" containsSwear],@"Swears work");
     STAssertTrue([@"cigarette" containsDrug],@"Drugs work");
     STAssertTrue([@"android" isBad], @"Bad works");

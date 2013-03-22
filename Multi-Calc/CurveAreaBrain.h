@@ -11,8 +11,8 @@
 
 @interface CurveAreaBrain : ProgramBrain
 
-@property (nonatomic, strong) id <MathExpressionProtocol> curve;
-@property (nonatomic, strong) id <MathExpressionProtocol> antidifferentiated;
+@property (nonatomic, strong) ExpressionType curve;
+@property (nonatomic, strong) ExpressionType antidifferentiated;
 @property (nonatomic) double start;
 @property (nonatomic) double end;
 @property (nonatomic) double area;

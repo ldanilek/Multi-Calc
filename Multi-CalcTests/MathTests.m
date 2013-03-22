@@ -106,9 +106,9 @@
 }
 
 - (void)testPartialDerivatives {
-    id <MathExpressionProtocol> expression = [Expression expressionForString:@"x^3+y^3-9xy"];
-    id <MathExpressionProtocol> partial = [expression partialDerivativeWithRespectTo:@"y"];
-    id <MathExpressionProtocol> shouldBe = [Expression expressionForString:@"3y^2-9x"];
+    ExpressionType expression = [Expression expressionForString:@"x^3+y^3-9xy"];
+    ExpressionType partial = [expression partialDerivativeWithRespectTo:@"y"];
+    ExpressionType shouldBe = [Expression expressionForString:@"3y^2-9x"];
     STAssertTrue([partial isEqualTo:shouldBe], @"Partial derivatives");
 }
 
@@ -124,6 +124,9 @@
     Expression *threeXCubedOver3 = [Expression expressionForString:@"3*x³/3"];
     Expression *simplified = [threeXCubedOver3 simplified];
     STAssertTrue([simplified isEqualTo:[Expression expressionForString:@"x^3"]], @"Cancel 3");
+    
+    Expression *xOverX = [Expression expressionForString:@"x/x"];
+    STAssertEqualObjects([xOverX simplified].display, @"1", @"cancel x");
 }
 
 - (void)testPower {
@@ -170,6 +173,10 @@
     derivative=[lotsOfMultiply derivativeWithRespectTo:@"x"];
     shouldBe=[Expression expressionForString:@"8x^3"];
     STAssertTrue([derivative isEqualTo:shouldBe], @"Multiply and simplify");
+    
+    Expression *xToTheX = [Expression expressionForString:@"x^x"];
+    derivative = [xToTheX derivativeWithRespectTo:@"x"];
+    STAssertEqualObjects(derivative.display, @"x^x(ln(x)+1)", @"x^x deriv");
 }
 
 - (void)testImplicitDerivative {
@@ -830,6 +837,13 @@
     [self antiderivOf:@"1/(x+1)" is:@"ln(abs(x+1))" withVariable:@"x" comment:@"Substitution"];
     
     [self antiderivOf:@"3sqrt(x)" is:@"2x^1.5" withVariable:@"x" comment:@"Square root"];
+}
+
+- (void)testBaseConversion {
+    NSString *converted = [@"F80B" convertBase:16 toBase:2];
+    STAssertEqualObjects(converted, @"1111100000001011", @"convert base");
+    converted = [@"680B" convertBase:16 toBase:2];
+    STAssertEqualObjects(converted, @"110100000001011", @"convert");
 }
 
 - (void)testSimplifyMore {

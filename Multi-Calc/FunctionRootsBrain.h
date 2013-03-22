@@ -11,7 +11,7 @@
 
 @interface FunctionRootsBrain : ProgramBrain
 
-@property (strong, nonatomic) id <MathExpressionProtocol> expression;
+@property (strong, nonatomic) ExpressionType expression;
 @property (nonatomic) double guess;
 
 @property (nonatomic) NSString *variable;

@@ -320,7 +320,7 @@ static BOOL iPad(void) {
 
 - (NSString *)expressionAtIndex:(int)index {
     if (!self.rpn) {
-        return [(id <MathExpressionProtocol>)[[self.expressions objectAtIndex:index] objectForKey:ANALYZEEXPRESSION] display];
+        return [(ExpressionType)[[self.expressions objectAtIndex:index] objectForKey:ANALYZEEXPRESSION] display];
     } else {
         return nil;
     }
@@ -328,9 +328,9 @@ static BOOL iPad(void) {
 
 - (NSString *)answerAtIndex:(int)index {
     if (!self.rpn) {
-        return [(id <MathExpressionProtocol>)[[self.expressions objectAtIndex:index] objectForKey:ANALYZEANSWER] display];
+        return [(ExpressionType)[[self.expressions objectAtIndex:index] objectForKey:ANALYZEANSWER] display];
     } else {
-        return [(id <MathExpressionProtocol>)[self.operandStack objectAtIndex:index] display];
+        return [(ExpressionType)[self.operandStack objectAtIndex:index] display];
     }
 }
 
@@ -343,20 +343,20 @@ static BOOL iPad(void) {
 }
 
 - (NSString *)simplifiedAtIndex:(int)index {
-    return [(id <MathExpressionProtocol>)[[self.expressions objectAtIndex:index] objectForKey:ANALYZESIMPLIFIED] display];
+    return [(ExpressionType)[[self.expressions objectAtIndex:index] objectForKey:ANALYZESIMPLIFIED] display];
 }
 
 - (NSString *)derivativeAtIndex:(int)index {
-    return [(id <MathExpressionProtocol>)[[self.expressions objectAtIndex:index] objectForKey:ANALYZEDERIVATIVE] display];
+    return [(ExpressionType)[[self.expressions objectAtIndex:index] objectForKey:ANALYZEDERIVATIVE] display];
 }
 
 - (NSString *)antiderivativeAtIndex:(int)index {
-    return [(id <MathExpressionProtocol>)[[self.expressions objectAtIndex:index] objectForKey:ANALYZEANTIDERIVATIVE] display];
+    return [(ExpressionType)[[self.expressions objectAtIndex:index] objectForKey:ANALYZEANTIDERIVATIVE] display];
 }
 
 - (void)unSimplifyAtIndex:(NSNumber *)indexNumber {
     int index = [indexNumber intValue];
-    id <MathExpressionProtocol> simplified = [[self.expressions objectAtIndex:index] objectForKey:ANALYZESIMPLIFIED];
+    ExpressionType simplified = [[self.expressions objectAtIndex:index] objectForKey:ANALYZESIMPLIFIED];
     NSMutableDictionary *mutableExpression = [[NSMutableDictionary alloc] initWithDictionary:[self.expressions objectAtIndex:index]];
     [mutableExpression setObject:[[self.expressions objectAtIndex:index] objectForKey:ANALYZEEXPRESSION] forKey:ANALYZESIMPLIFIED];
     [mutableExpression setObject:simplified forKey:ANALYZEEXPRESSION];
@@ -364,7 +364,7 @@ static BOOL iPad(void) {
 }
 
 - (void)simplifyExpressionAtIndex:(int)index {
-    id <MathExpressionProtocol> simplified = [[self.expressions objectAtIndex:index] objectForKey:ANALYZESIMPLIFIED];
+    ExpressionType simplified = [[self.expressions objectAtIndex:index] objectForKey:ANALYZESIMPLIFIED];
     NSMutableDictionary *mutableExpression = [[NSMutableDictionary alloc] initWithDictionary:[self.expressions objectAtIndex:index]];
     [mutableExpression setObject:[[self.expressions objectAtIndex:index] objectForKey:ANALYZEEXPRESSION] forKey:ANALYZESIMPLIFIED];
     [mutableExpression setObject:simplified forKey:ANALYZEEXPRESSION];

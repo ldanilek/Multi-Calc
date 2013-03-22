@@ -109,7 +109,7 @@
 - (NSString *)formula
 {
     if (!_formula){
-        _formula = @"Input numbers in decimal, binary, or hexadecimal and get the conversion into the other two and a base of your choice. Input a value and a base to convert to decimal, binary, hexadecimal, and a new base. Unfortunately, due to the nature of bases which use letters, syntax is not as lenient as usual. Letters mustn't be captialized and no operations are supported, except in decimal, base, and new base.";
+        _formula = @"Input numbers in decimal, binary, or hexadecimal and get the conversion into the other two and a base of your choice. Input a value and a base to convert to decimal, binary, hexadecimal, and a new base. Unfortunately, due to the nature of bases which use letters, syntax is not as lenient as usual. Letters must be captialized and no operations are supported, except in decimal, base, and new base.";
     }
     return _formula;
 }

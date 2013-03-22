@@ -271,6 +271,8 @@
 		9BD3C5821516938F00FB603C /* NSArray+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD3C5811516938F00FB603C /* NSArray+Convenience.m */; };
 		9BD3C58515169FAF00FB603C /* EquationEditViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD3C58415169FAF00FB603C /* EquationEditViewController.m */; };
 		9BD3C5881516A2EA00FB603C /* EditEquationSettingViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD3C5871516A2EA00FB603C /* EditEquationSettingViewController.m */; };
+		9BD7414016FA43BE00099994 /* MCCancel.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BD7413E16FA43BE00099994 /* MCCancel.h */; };
+		9BD7414116FA43BE00099994 /* MCCancel.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD7413F16FA43BE00099994 /* MCCancel.m */; };
 		9BDCB6E5162A0BD90071F52B /* VectorTableViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BDCB6E3162A0BD90071F52B /* VectorTableViewController.h */; };
 		9BDCB6E6162A0BD90071F52B /* VectorTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BDCB6E4162A0BD90071F52B /* VectorTableViewController.m */; };
 		9BDCB6EE162A1DDB0071F52B /* VectorViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BDCB6EC162A1DDA0071F52B /* VectorViewController.h */; };
@@ -613,6 +615,8 @@
 		9BD3C58415169FAF00FB603C /* EquationEditViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = EquationEditViewController.m; sourceTree = "<group>"; };
 		9BD3C5861516A2E900FB603C /* EditEquationSettingViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EditEquationSettingViewController.h; sourceTree = "<group>"; };
 		9BD3C5871516A2EA00FB603C /* EditEquationSettingViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = EditEquationSettingViewController.m; sourceTree = "<group>"; };
+		9BD7413E16FA43BE00099994 /* MCCancel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MCCancel.h; sourceTree = "<group>"; };
+		9BD7413F16FA43BE00099994 /* MCCancel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MCCancel.m; sourceTree = "<group>"; };
 		9BDCB6E3162A0BD90071F52B /* VectorTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VectorTableViewController.h; sourceTree = "<group>"; };
 		9BDCB6E4162A0BD90071F52B /* VectorTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VectorTableViewController.m; sourceTree = "<group>"; };
 		9BDCB6EC162A1DDA0071F52B /* VectorViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VectorViewController.h; sourceTree = "<group>"; };
@@ -1183,6 +1187,8 @@
 			children = (
 				9B639C71155C8C4B0001F45C /* Expression.h */,
 				9B639C72155C8C4B0001F45C /* Expression.m */,
+				9BD7413E16FA43BE00099994 /* MCCancel.h */,
+				9BD7413F16FA43BE00099994 /* MCCancel.m */,
 				9B89CDDC1561ECA900447497 /* NumberValue.h */,
 				9B89CDDD1561ECA900447497 /* NumberValue.m */,
 				9B9B2CF9156C46A4005265BC /* NSNumberFormatter+DecimalNumber.h */,
@@ -1303,6 +1309,7 @@
 				9BDCB6EE162A1DDB0071F52B /* VectorViewController.h in Headers */,
 				9BFD91851638755F00157F51 /* DecimalNumber+Expression.h in Headers */,
 				9BBAE367166BF5D200BCA6A3 /* FunctionAnalyzeBrain.h in Headers */,
+				9BD7414016FA43BE00099994 /* MCCancel.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1719,6 +1726,7 @@
 				9BDCB6EF162A1DDB0071F52B /* VectorViewController.m in Sources */,
 				9BFD91861638755F00157F51 /* DecimalNumber+Expression.m in Sources */,
 				9BBAE368166BF5D200BCA6A3 /* FunctionAnalyzeBrain.m in Sources */,
+				9BD7414116FA43BE00099994 /* MCCancel.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

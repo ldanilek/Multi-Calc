@@ -11,6 +11,26 @@
 
 @implementation NSString (ConvenienceString)
 
+- (NSString *)rightJustifyWithDigits:(unsigned int)digits pad:(NSString *)pad {
+    NSMutableString *copy = [self mutableCopy];
+    while (copy.length<digits) {
+        [copy insertString:pad atIndex:0];
+    }
+    while (copy.length>digits) {
+        [copy deleteCharactersInRange:NSMakeRange(0, 1)];
+    }
+    return [copy copy];
+}
+
+- (NSArray *)characters {
+    NSMutableArray *characters = [NSMutableArray arrayWithCapacity:self.length];
+    for (int location=0; location<self.length; location++) {
+        NSString *character = [self substringWithRange:NSMakeRange(location, 1)];
+        [characters addObject:character];
+    }
+    return [characters copy];
+}
+
 - (NSString *)significantFigures {
     NSString *justSigFigs = [[[self deleteSubstring:@"i"] deleteSubstring:@"-"] deleteSubstring:INFINITY_SYMBOL];
     if ([justSigFigs containsString:DECIMAL_POINT]) {//has decimal point
@@ -416,6 +436,19 @@
     }
 }
 
+- (BOOL)isBetweenCharacters:(NSString *)min :(NSString *)max {
+    unsigned short character = [self characterAtIndex:0];
+    return [self length]==1 && [max characterAtIndex:0]>=character && character>=[min characterAtIndex:0];
+}
+
+- (BOOL)isCapital {//one capital letter
+    return [self isBetweenCharacters:@"A" :@"Z"];
+}
+
+- (BOOL)isDigit {
+    return [self isBetweenCharacters:@"0" :@"9"];
+}
+
 + (NSString *)randomLetter
 {
     int (^randomBetween)(int, int) = ^(int lower, int higher) {
@@ -428,8 +461,14 @@
         }
         return randomNumber;
     };
-    int random = randomBetween(1,26);
-    return [self letter:random];
+    int random;
+    NSString *letter;
+    NSArray *alphabet = [self numbersAndAlphabetValues];
+    do {
+        random = randomBetween(0,alphabet.count-1);
+        letter = [alphabet objectAtIndex:random];
+    } while (![letter isCapital]);
+    return letter;
 }
 
 + (NSString *)randomString
@@ -446,7 +485,6 @@
     };
     NSMutableString *random = [NSMutableString string];
     int letters = randomBetween(4,10);
-    [random setString:@""];
     for (int n=0; n<=letters; n++) {
         [random appendString:[self randomLetter]];
     }
@@ -597,42 +635,13 @@
     static NSMutableArray *diction;
     if (!diction) {
         diction = [[NSMutableArray alloc] init];
-        [diction addObject:@"0"];
-        [diction addObject:@"1"];
-        [diction addObject:@"2"];
-        [diction addObject:@"3"];
-        [diction addObject:@"4"];
-        [diction addObject:@"5"];
-        [diction addObject:@"6"];
-        [diction addObject:@"7"];
-        [diction addObject:@"8"];
-        [diction addObject:@"9"];
-        [diction addObject:@"a"];
-        [diction addObject:@"b"];
-        [diction addObject:@"c"];
-        [diction addObject:@"d"];
-        [diction addObject:@"e"];
-        [diction addObject:@"f"];
-        [diction addObject:@"g"];
-        [diction addObject:@"h"];
-        [diction addObject:@"i"];
-        [diction addObject:@"j"];
-        [diction addObject:@"k"];
-        [diction addObject:@"l"];
-        [diction addObject:@"m"];
-        [diction addObject:@"n"];
-        [diction addObject:@"o"];
-        [diction addObject:@"p"];
-        [diction addObject:@"q"];
-        [diction addObject:@"r"];
-        [diction addObject:@"s"];
-        [diction addObject:@"t"];
-        [diction addObject:@"u"];
-        [diction addObject:@"v"];
-        [diction addObject:@"w"];
-        [diction addObject:@"x"];
-        [diction addObject:@"y"];
-        [diction addObject:@"z"];
+        unichar character = [@"0" characterAtIndex:0];
+        unichar endCharacter = [@"F" characterAtIndex:0];
+        while (character<=endCharacter) {
+            NSString *thecharacter = [NSString stringWithCharacters:&character length:1];
+            if ([thecharacter isCapital] || [thecharacter isDigit]) [diction addObject:thecharacter];
+            character++;
+        }
     }
     
     return diction;

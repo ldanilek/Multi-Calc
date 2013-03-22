@@ -11,7 +11,7 @@
 
 @interface FunctionAnalyzeBrain : ProgramBrain
 
-@property (nonatomic, strong) id <MathExpressionProtocol> expression;
+@property (nonatomic, strong) ExpressionType expression;
 @property (nonatomic, strong) Function function;
 @property (nonatomic) double guess;
 @property (nonatomic, strong) NSString *variable;

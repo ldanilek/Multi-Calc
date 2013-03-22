@@ -142,6 +142,15 @@
 }
 
 - (NSSet *)pathsNotPressed {
+    CGRect rect=self.bounds;
+    NSString *rectString = NSStringFromCGRect(rect);
+    static NSMutableDictionary *storedPaths;
+    if (!storedPaths) {
+        storedPaths=[NSMutableDictionary dictionary];
+    }
+    id paths = [storedPaths objectForKey:rectString];
+    if (paths) return paths;
+    
     if (!_pathsNotPressed) {
         
         CGRect rect=self.bounds;
@@ -180,13 +189,23 @@
                 return draw;
             })];
     }
+    [storedPaths setObject:_pathsNotPressed forKey:rectString];
+    
     return _pathsNotPressed;
 }
 
 - (NSSet *)pathsPressed {
+    CGRect rect=self.bounds;
+    NSString *rectString = NSStringFromCGRect(rect);
+    static NSMutableDictionary *storedPaths;
+    if (!storedPaths) {
+        storedPaths=[NSMutableDictionary dictionary];
+    }
+    id paths = [storedPaths objectForKey:rectString];
+    if (paths) return paths;
+    
     if (!_pathsPressed) {
         
-        CGRect rect=self.bounds;
         int min = 10;
         if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
             min=20;
@@ -223,6 +242,8 @@
             return draw;
         })];
     }
+    [storedPaths setObject:_pathsPressed forKey:rectString];
+    
     return _pathsPressed;
 }
 

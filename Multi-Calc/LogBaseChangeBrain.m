@@ -65,3 +65,19 @@
 }
 
 @end
+
+@implementation DecimalNumber (LogBaseChange)
+
+- (DecimalNumber *)logBase:(DecimalNumber *)base {
+    return [[self naturalLog] decimalNumberByDividingBy:[base naturalLog]];
+}
+
+@end
+
+@implementation NumberValue (LogBaseChange)
+
+- (NumberValue *)logBase:(NumberValue *)base {
+    return [[self logNatural] divideBy:[base logNatural]];
+}
+
+@end

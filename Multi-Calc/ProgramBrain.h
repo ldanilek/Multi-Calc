@@ -11,6 +11,8 @@
 #import "MultiCalcProtocol.h"
 #import "NSString+ConvenienceString.h"
 #import "NSString+MathematicAnalyzation.h"
+#import "MathExpressionProtocol.h"
+@class MCCancel;
 
 #ifdef MULTICALC_MAC
 #define UIColor NSColor
@@ -51,7 +53,9 @@ typedef enum{
 - (void)storeValues;
 
 - (void)compute;
+- (void)compute:(MCCancel *)cancel;
 - (void)slowCompute;
+- (void)slowCompute:(MCCancel *)cancel;
 
 - (BOOL)graph;
 

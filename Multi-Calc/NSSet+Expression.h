@@ -7,10 +7,11 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "DecimalNumber+Expression.h"
 @protocol MathExpressionProtocol;
 
 @interface NSSet (Expression)
 
-- (BOOL)containsExpression:(id <MathExpressionProtocol>)expression;
+- (BOOL)containsExpression:(ExpressionType)expression;
 
 @end

@@ -299,8 +299,16 @@
     [NSException raise:@"ProgramBrain does not now how to compute" format:nil];
 }
 
+- (void)compute:(MCCancel *)cancel {//if this is not implemented in subclass, call compute instead
+    [self compute];
+}
+
 - (void)slowCompute {
     //don't do anything
+}
+
+- (void)slowCompute:(MCCancel *)cancel {
+    [self slowCompute];
 }
 
 - (NSString *)description {

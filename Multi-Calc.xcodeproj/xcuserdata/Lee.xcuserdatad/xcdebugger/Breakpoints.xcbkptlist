@@ -60,11 +60,11 @@
          ignoreCount = "0"
          continueAfterRunningActions = "No"
          filePath = "Multi-Calc/Expression.m"
-         timestampString = "385412709.673672"
+         timestampString = "385504732.843096"
          startingColumnNumber = "9223372036854775807"
          endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "392"
-         endingLineNumber = "392"
+         startingLineNumber = "395"
+         endingLineNumber = "395"
          landmarkName = "-setOperand:"
          landmarkType = "5">
       </FileBreakpoint>
@@ -98,25 +98,12 @@
          shouldBeEnabled = "No"
          ignoreCount = "0"
          continueAfterRunningActions = "No"
-         filePath = "Multi-Calc/Expression.m"
-         timestampString = "385413569.739237"
-         startingColumnNumber = "9223372036854775807"
-         endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "1687"
-         endingLineNumber = "1687"
-         landmarkName = "-simplified"
-         landmarkType = "5">
-      </FileBreakpoint>
-      <FileBreakpoint
-         shouldBeEnabled = "No"
-         ignoreCount = "0"
-         continueAfterRunningActions = "No"
          filePath = "Multi-Calc/DecimalNumber.m"
-         timestampString = "385427482.603924"
+         timestampString = "385684222.432629"
          startingColumnNumber = "9223372036854775807"
          endingColumnNumber = "9223372036854775807"
-         startingLineNumber = "1855"
-         endingLineNumber = "1855"
+         startingLineNumber = "1893"
+         endingLineNumber = "1893"
          landmarkName = "-decimalNumberBySubtractingDecimalNumber:"
          landmarkType = "5">
       </FileBreakpoint>

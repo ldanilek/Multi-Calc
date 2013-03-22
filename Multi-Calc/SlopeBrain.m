@@ -47,8 +47,8 @@
         Expression *variable = [[Expression alloc] init];
         variable.variable=self.variable;
         variable.operation=OperationVariable;
-        id <MathExpressionProtocol> slope = [[DecimalNumber alloc] initWithDouble:self.slopeAtX];
-        id <MathExpressionProtocol> perpendicularSlope = [[DecimalNumber alloc] initWithDouble:self.perpendicularSlopeAtX];
+        ExpressionType slope = [[DecimalNumber alloc] initWithDouble:self.slopeAtX];
+        ExpressionType perpendicularSlope = [[DecimalNumber alloc] initWithDouble:self.perpendicularSlopeAtX];
         double pointY = [self.equation functionWithVariable:self.variable](self.x);//value at 0
         if (isnan(pointY)) {
             //value, and therefore slope, should not exist
@@ -59,15 +59,15 @@
         }
         double x1TimesSlope = -1*self.x*self.slopeAtX;
         double perpX1TimesSlope = -1*self.x*self.perpendicularSlopeAtX;
-        id <MathExpressionProtocol> constant = [[DecimalNumber alloc] initWithDouble:x1TimesSlope+pointY];
-        id <MathExpressionProtocol> perpConstant = [[DecimalNumber alloc] initWithDouble:perpX1TimesSlope+pointY];
+        ExpressionType constant = [[DecimalNumber alloc] initWithDouble:x1TimesSlope+pointY];
+        ExpressionType perpConstant = [[DecimalNumber alloc] initWithDouble:perpX1TimesSlope+pointY];
         Expression *slopeTimesVariable = [Expression expressionType:OperationMultiply operand:slope additionalOperands:@[variable]];
         Expression *perpSlopeTimesVariable = [Expression expressionType:OperationMultiply operand:perpendicularSlope additionalOperands:@[variable]];
         self.tangent = [[Expression expressionType:OperationAdd operand:slopeTimesVariable additionalOperands:@[constant]] simplified];
         self.perpendicular=[[Expression expressionType:OperationAdd operand:perpSlopeTimesVariable additionalOperands:@[perpConstant]] simplified];
     } else {
         double pointY = [self.equation functionWithVariable:self.variable](self.x);//value at 0
-        id <MathExpressionProtocol> constant = [[DecimalNumber alloc] initWithDouble:pointY];
+        ExpressionType constant = [[DecimalNumber alloc] initWithDouble:pointY];
         self.tangent = constant;
         self.perpendicular=[Expression expressionForString:@"0"];
     }

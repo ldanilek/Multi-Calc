@@ -15,5 +15,18 @@
 @property NumberValue *y;
 @property NumberValue *x;
 
+@end
+
+//categories to do logbase conversion directly on data types
+
+@interface DecimalNumber (LogBaseChange)
+
+- (DecimalNumber *)logBase:(DecimalNumber *)base;
+
+@end
+
+@interface NumberValue (LogBaseChange)
+
+- (NumberValue *)logBase:(NumberValue *)base;
 
 @end

@@ -54,4 +54,6 @@
 
 @property (weak, nonatomic) IBOutlet UIActivityIndicatorView *activityIndicator;
 
+@property (atomic) MCCancel *cancel;
+
 @end

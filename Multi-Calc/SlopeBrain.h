@@ -11,15 +11,15 @@
 
 @interface SlopeBrain : ProgramBrain
 
-@property (strong, nonatomic) id <MathExpressionProtocol> equation;
+@property (strong, nonatomic) ExpressionType equation;
 @property (nonatomic) double x;
 
 @property (nonatomic, strong) NSString *variable;
 @property (strong, nonatomic) Function slope;
 @property (nonatomic) double slopeAtX;
 @property (nonatomic) double perpendicularSlopeAtX;
-@property (strong) id <MathExpressionProtocol> tangent;
-@property (strong) id <MathExpressionProtocol> perpendicular;
-@property (strong) id <MathExpressionProtocol> derivative;
+@property (strong) ExpressionType tangent;
+@property (strong) ExpressionType perpendicular;
+@property (strong) ExpressionType derivative;
 
 @end

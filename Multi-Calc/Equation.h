@@ -41,9 +41,9 @@
 @property (nonatomic) double maxDomain;//ignored in function
 @property (nonatomic) double domainIncrement;//for functions, this is in pixels per point graphed
 
-@property (nonatomic, strong) id <MathExpressionProtocol> expression;
+@property (nonatomic, strong) ExpressionType expression;
 
-- initWithExpression:(id <MathExpressionProtocol>)expression;
+- initWithExpression:(ExpressionType)expression;
 
 @end
 
@@ -66,7 +66,7 @@
 
 - (Function)slope; //input t
 
-@property (nonatomic, strong) id <MathExpressionProtocol> expressionY;
+@property (nonatomic, strong) ExpressionType expressionY;
 @property (nonatomic, strong) Function functionY;
 @property (nonatomic, strong) NSString *functionYString;
 
@@ -76,7 +76,7 @@
 
 @interface ImplicitEquation : Equation
 
-//@property (nonatomic, strong) id <MathExpressionProtocol> expression;
+//@property (nonatomic, strong) ExpressionType expression;
 
 @property (nonatomic, strong) ImplicitFunction implicitFunction;//only if implicit
 @property (nonatomic, strong) RootImplicit implicitValues;

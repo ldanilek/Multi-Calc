@@ -69,7 +69,7 @@
         return [self pad];
     }
     NSString *preRendered = [self pad];
-    preRendered=[preRendered replaceSymbols];
+    
     for (NSString *variable in [Variables variables]) {
         if ([preRendered containsString:variable]) {
             NSString *value = [[Variables variable:variable] display];
@@ -79,6 +79,7 @@
             preRendered=[preRendered replaceText:variable withValue:value];
         }
     }
+    preRendered=[preRendered replaceSymbols];//replace greek letters
     for (NSString *constant in [Variables constants]) {
         if ([preRendered containsString:constant]) {
             NSString *value = [[[Variables constants] objectForKey:constant] description];
@@ -289,7 +290,7 @@
         NSString *independentVariable=[expression independentVariable];
         NSString *dependentVariable=[expression dependentVariable];
         
-        id <MathExpressionProtocol> derivative;
+        ExpressionType derivative;
         if (![answer.error isEqualToString:ERROR_INCONSTANT]) {
             derivative=[DecimalNumber zero];
         } else {
@@ -298,7 +299,7 @@
         if (derivative)[analyzedData setObject:derivative forKey:ANALYZEDERIVATIVE];
         NSLog(@"Derivative:%@", derivative);
         
-        id <MathExpressionProtocol> antiderivative;
+        ExpressionType antiderivative;
         antiderivative = [expression antiderivativeWithRespectTo:independentVariable];
         if (antiderivative)[analyzedData setObject:antiderivative forKey:ANALYZEANTIDERIVATIVE];
         NSLog(@"Antiderivative:%@", antiderivative);
@@ -431,12 +432,41 @@
     return NO;
 }
 
+//base must be a power of newbase
+//for example, go from 434 hexadec to 010000110100 by expanding each digit
+- (NSString *)expandFromBase:(int)base toBase:(int)newBase power:(int)power {
+    NSMutableString *expanded = [NSMutableString string];
+    BOOL first=YES;
+    for (NSString *letter in [self characters]) {
+        NSString *subPart = [letter convertBase:base toBase:newBase];
+        if (!first) {
+            subPart = [subPart rightJustifyWithDigits:power pad:@"0"];
+        } else first=NO;
+        [expanded appendString:subPart];
+    }
+    return [expanded copy];
+}
 
 - (NSString *)convertBase:(int)base toBase:(int)newBase
 {
-    if (newBase==1) return @"";
+    if (newBase==1||newBase==0) return @"";
+    
+    if (self.length>1) {
+        //if >1 letter, and base is a power of newbase, do it differently
+        //example: newbase=2, base=8
+        int exponent = 1;
+        int power = 0;
+        while (exponent<base) {
+            exponent*=newBase;
+            power++;
+        }
+        if (exponent==base) {
+            return [self expandFromBase:base toBase:newBase power:power];
+        }
+    }
+    
     double inDecimal = 0;
-    //!convert to Decimal
+    //convert to Decimal
     double startingPlaceValue = 1;
     NSString *mutatingSelf = [NSString stringWithString:self];
     if ([mutatingSelf containsString:@"."]) {

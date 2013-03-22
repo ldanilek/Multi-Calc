@@ -10,6 +10,7 @@
 #import "Expression.h"
 #import "DecimalNumber.h"
 #import "Equation.h"
+#import "MCCancel.h"
 
 @implementation PolynomialBrain
 
@@ -65,35 +66,17 @@
 - (void)compute
 {
 	[self loadInputs];
-    NSDate *startTime = [NSDate date];
     
 	if (![self inputsGood]) return;
     //add programming stuff
     
     self.polynomial=[self.inputExpression polynomialEstimateAtX:self.x maxDegree:self.degree withVariable:self.variable];
     
-    NSOperationQueue *queue = [[NSOperationQueue alloc] init];
-    NSBlockOperation *simplifyOperation = [NSBlockOperation blockOperationWithBlock:^{
-        @autoreleasepool {
-            self.polynomial=[self.polynomial simplified];
-        }
-    }];
-    [queue addOperation:simplifyOperation];
-    
-    BOOL(^shortTime)(void) = ^(void) {
-        NSDate *now = [NSDate date];
-        NSTimeInterval interval = [now timeIntervalSinceDate:startTime];
-        return (BOOL)(interval<MAX_TIME_SIMPLIFYING);
-    };
-    while (shortTime()&&queue.operationCount) {//it hasn't been too long and simplifying isn't finished
-        sleep(.2);
-        //do nothing
-    }
-    if (queue.operationCount) {
-        [simplifyOperation cancel];//how to get this to work?
-        if (queue.operationCount)[queue cancelAllOperations];//does this do everything to cancel it?
-    }
-    
+    self.outputs=[NSArray arrayWithObject:[self.polynomial display]];
+}
+
+- (void)slowCompute:(MCCancel *)cancel {
+    self.polynomial=[self.polynomial simplified:cancel];
     self.outputs=[NSArray arrayWithObject:[self.polynomial display]];
 }
 
@@ -137,7 +120,7 @@
 
 - (NSString *)formula
 {
-    return [NSString stringWithFormat:@"<p>Polynomial estimate of %@ is %@.</p><p>Input any expression, like (x+3)^2, and it will be simplified (in this case to x^2+6x+9). Sometimes the answer can't be exact, so it makes a good approximation. For example, check out the graph when you type cos(x). The second input is for the max degree. This must be small for performance reasons (probably under 30). The maximum computation time is 10 seconds.<p>", [[self.inputs objectAtIndex:0] pad], [[self.outputs objectAtIndex:0] stringByReplacingOccurrencesOfString:@"+" withString:@" + "]];
+    return [NSString stringWithFormat:@"<p>Polynomial estimate of %@ is %@.</p><p>Input any expression, like (x+3)^2, and it will be simplified (in this case to x^2+6x+9). Sometimes the answer can't be exact, so it makes a good approximation. For example, check out the graph when you type cos(x). The second input is for the max degree. This must be small for performance reasons (probably under 30).<p>", [[self.inputs objectAtIndex:0] pad], [[self.outputs objectAtIndex:0] stringByReplacingOccurrencesOfString:@"+" withString:@" + "]];
 }
 
 - (BOOL)autoCalculate {

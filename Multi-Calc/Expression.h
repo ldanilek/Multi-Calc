@@ -72,23 +72,23 @@ typedef enum {
 @interface Expression : NSObject <MathExpressionProtocol>
 
 @property (nonatomic) Operation operation;
-@property (strong, nonatomic) id <MathExpressionProtocol> operand;
+@property (strong, nonatomic) ExpressionType operand;
 @property (strong, nonatomic) NSArray *additionalOperands;
 @property (strong, nonatomic) NSString *variable;
 
-+ (id <MathExpressionProtocol>)expressionForString:(NSString *)expressionString;//can be input text, uses variables x and y
-+ (id <MathExpressionProtocol>)expressionForString:(NSString *)expressionString withVariables:(NSArray *)variables;//only works with "good" expressions, so must [string pad] input
++ (ExpressionType)expressionForString:(NSString *)expressionString;//can be input text, uses variables x and y
++ (ExpressionType)expressionForString:(NSString *)expressionString withVariables:(NSArray *)variables;//only works with "good" expressions, so must [string pad] input
 
-+ (Expression *)expressionType:(Operation)operation operand:(id <MathExpressionProtocol>)operand additionalOperands:(NSArray *)additionalOperands;
++ (Expression *)expressionType:(Operation)operation operand:(ExpressionType)operand additionalOperands:(NSArray *)additionalOperands;
 
-+ (id <MathExpressionProtocol>)expressionForValue:(NumberValue *)number;
++ (ExpressionType)expressionForValue:(NumberValue *)number;
 
 - (void)reverseAllOperands;
 
 + (Expression *)variable:(NSString *)variable;
-+ (Expression *)derivativeOf:(id <MathExpressionProtocol>)expression withVariable:(NSString *)variable;
++ (Expression *)derivativeOf:(ExpressionType)expression withVariable:(NSString *)variable;
 
-+ (id <MathExpressionProtocol>)monomialWithCoefficient:(id <MathExpressionProtocol>)coefficient andVariableDegrees:(NSDictionary *)variableDegrees;
++ (ExpressionType)monomialWithCoefficient:(ExpressionType)coefficient andVariableDegrees:(NSDictionary *)variableDegrees;
 
 - (void)arrangeOperandsByDegree;
 
