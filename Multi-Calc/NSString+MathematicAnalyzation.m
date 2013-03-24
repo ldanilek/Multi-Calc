@@ -310,7 +310,7 @@
         //Function2Inputs slope = [expression slope];
         //[analyzedData setObject:slope forKey:ANALYZESLOPE];
         
-        RootImplicit roots = [expression rootWithInput:independentVariable andGuess:dependentVariable];
+        ImplicitValue roots = [expression implicitValueWithInput:independentVariable andGuess:dependentVariable];
         if (roots)[analyzedData setObject:roots forKey:ANALYZEROOTS];
     }];
     [dispatchQueue addOperation:simplify];
@@ -432,8 +432,10 @@
     return NO;
 }
 
+#define MAX_DIGITS 20
+
 //base must be a power of newbase
-//for example, go from 434 hexadec to 010000110100 by expanding each digit
+//for example, go from 434 hexadec to 10000110100 by expanding each digit
 - (NSString *)expandFromBase:(int)base toBase:(int)newBase power:(int)power {
     NSMutableString *expanded = [NSMutableString string];
     BOOL first=YES;
@@ -447,12 +449,28 @@
     return [expanded copy];
 }
 
+//are decimal points allowed?
+//newbase must be a power of base
+//for example, go from 10000110100 to 434 by contracting each digit
+- (NSString *)contractFromBase:(int)base toBase:(int)newBase power:(int)power {
+    NSMutableString *contracted = [NSMutableString string];
+    NSString *padded = [self rightJustifyWithDigits:ceil(((double)self.length)/power)*power pad:@"0"];
+    
+    for (int location=0; location<padded.length; location+=power) {
+        NSString *digitsToContract = [padded substringWithRange:NSMakeRange(location, power)];
+        [contracted appendString:[[digitsToContract convertBase:base toBase:newBase] rightJustifyWithDigits:1 pad:@"0"]];
+    }
+    return [contracted copy];
+}
+
+
+//convert between bases
 - (NSString *)convertBase:(int)base toBase:(int)newBase
 {
     if (newBase==1||newBase==0) return @"";
     
     if (self.length>1) {
-        //if >1 letter, and base is a power of newbase, do it differently
+        //if base is a power of newbase, do it differently
         //example: newbase=2, base=8
         int exponent = 1;
         int power = 0;
@@ -463,42 +481,60 @@
         if (exponent==base) {
             return [self expandFromBase:base toBase:newBase power:power];
         }
-    }
-    
-    double inDecimal = 0;
-    //convert to Decimal
-    double startingPlaceValue = 1;
-    NSString *mutatingSelf = [NSString stringWithString:self];
-    if ([mutatingSelf containsString:@"."]) {
-        int decimalPlaces = (int)[mutatingSelf substringFromIndex:(int)[mutatingSelf rangeOfString:@"."].location+1].length;
-        startingPlaceValue = 1/pow(base, decimalPlaces);
-        mutatingSelf = [mutatingSelf deleteSubstring:@"."];
-    }
-    double placeValue = startingPlaceValue;
-    NSArray *values = [NSString numbersAndAlphabetValues];
-    for (int n=(int)mutatingSelf.length-1; n>=0; n--) {
-        NSString *letter = [mutatingSelf substringWithRange:NSMakeRange(n, 1)];
-        if ([letter isEqual:@"-"]) {
-            inDecimal*=-1;
-        } else {
-            int valueOfLetter = (int)[values indexOfObject:letter];
-            inDecimal += valueOfLetter*placeValue;
-            placeValue *= base;
+        
+        //maybe contract
+        exponent=1;
+        power=0;
+        while (exponent<newBase) {
+            exponent*=base;
+            power++;
+        }
+        if (exponent==newBase && self.length>power && ![self containsString:@"."]) {//for recursion, don't recurse if length<=power
+            return [self contractFromBase:base toBase:newBase power:power];
         }
     }
-    //inDecimal=inDecimal;
+    
+    NSArray *values = [NSString numbersAndAlphabetValues];
+    
+    double inDecimal = 0;
+    if (base==inDecimal) {
+        inDecimal = [self doubleValue];
+    } else {
+        //convert to Decimal
+        double startingPlaceValue = 1;
+        NSString *mutatingSelf = [NSString stringWithString:self];
+        if ([mutatingSelf containsString:@"."]) {
+            int decimalPlaces = (int)[mutatingSelf substringFromIndex:(int)[mutatingSelf rangeOfString:@"."].location+1].length;
+            startingPlaceValue = 1/pow(base, decimalPlaces);
+            mutatingSelf = [mutatingSelf deleteSubstring:@"."];
+        }
+        double placeValue = startingPlaceValue;
+        NSArray *values = [NSString numbersAndAlphabetValues];
+        for (int n=(int)mutatingSelf.length-1; n>=0; n--) {
+            NSString *letter = [mutatingSelf substringWithRange:NSMakeRange(n, 1)];
+            if ([letter isEqual:@"-"]) {
+                inDecimal*=-1;
+            } else {
+                int valueOfLetter = (int)[values indexOfObject:letter];
+                inDecimal += valueOfLetter*placeValue;
+                placeValue *= base;
+            }
+        }
+    }
+    
+    //now inDecimal is good
     NSMutableString *stringAnswer = [[NSMutableString alloc] initWithString:@""];
-    double thePlaceValue = pow(newBase, 10);
+    double thePlaceValue = pow(newBase, MAX_DIGITS);
     BOOL firstPlaceValueFound = NO;
     while (thePlaceValue>=1) {
         int fullTimesItGoesIntoDecimal = floor(inDecimal/thePlaceValue);
         if (fullTimesItGoesIntoDecimal) firstPlaceValueFound=YES;
-        int times = floor(inDecimal/thePlaceValue);
+        int times = fullTimesItGoesIntoDecimal;
         int toSubtract = times*thePlaceValue;
         inDecimal -= toSubtract;
         
         if (firstPlaceValueFound) [stringAnswer appendString:[values objectAtIndex:fullTimesItGoesIntoDecimal]];
-        //}
+        
         thePlaceValue /= newBase;
     }
     

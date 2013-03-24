@@ -12,12 +12,6 @@
 
 #ifdef MULTICALC_MAC
 
-+ (NSColor *)anyColor {
-    NSSet *allColors = [self colors];
-    NSColor *color = [allColors anyObject];
-    return color;
-}
-
 + (NSSet *)colors {
     static NSSet *colors;
     if (!colors) {
@@ -77,15 +71,6 @@
 #else
 
 @implementation UIColor (Convenience)
-
-
-+ (UIColor *)anyColor {
-    NSSet *allColors = [self colors];
-    NSArray *arrayOfColors = [allColors allObjects];
-    int randomIndex = rand()%arrayOfColors.count;
-    UIColor *color = [arrayOfColors objectAtIndex:randomIndex];
-    return color;
-}
 
 + (NSSet *)colors {
     static NSArray *colors;

@@ -32,11 +32,15 @@ typedef enum {
 } Relationship;//to test for
 
 typedef double(^Function)(double);
-typedef NumberRelationship(^ImplicitFunction)(double, double, double error);
 typedef double(^Function2Inputs)(double x, double y);
+typedef double(^Function3Inputs)(double x, double y, double z);
+typedef double(^Root)(double guess, int precision);//gives the root of a function given a guess and a precision
 
-typedef double(^RootImplicit)(double x, double guess, int precision);
-typedef double(^RootOneVariable)(double guess, int precision);
+typedef NumberRelationship(^ImplicitFunction)(double, double, double error);
+typedef double(^ImplicitValue)(double x, double guess, int precision);//gives the y-value of an implicit equation given x and a y-guess
+typedef double(^ImplicitValue2)(double x, double y, double guess, int precision);//gives the y-value of an implicit equation given 2 constants and a y-guess
+typedef double(^ImplicitRoot)(double guessX, double guessToZero, int precision);//guess x and y, output root of implicit equation (returns x where y is 0)
+typedef double(^ImplicitRoot2)(double guessX, double guessY, double guessToZero, int precision);//guess x and y and z, output root of implicit equation (returns x and y where z is 0)
 
 typedef enum {
     TypeNone,
@@ -65,28 +69,41 @@ typedef enum {
 
 - (BOOL)isPowerOf10;
 
-- (Function2Inputs)functionWithVariables:(NSString *)var1 :(NSString *)var2;//just colon okay, like x+y
+- (Function2Inputs)functionWithVariables:(NSString *)var1 :(NSString *)var2;
+- (Function3Inputs)functionWithVariables:(NSString *)var1 :(NSString *)var2 :(NSString *)var3;
 - (Function)functionWithVariable:(NSString *)variable;//like x+5
-- (RootImplicit)rootWithInput:(NSString *)inputVariable andGuess:(NSString *)guessVariable;//like x+y=5 input x, guess at y
-- (RootOneVariable)rootWithVariable:(NSString *)variable;//like y=x^2-5
+
+- (ImplicitValue2)implicitValueWithInputs:(NSString *)inputVariable :(NSString *)otherInputVariable andGuess:(NSString *)guessVariable;//for 2 constants and one guess to solve for
+- (ImplicitValue)implicitValueWithInput:(NSString *)inputVariable andGuess:(NSString *)guessVariable;//like x+y=5 input x, guess at y
+- (ImplicitRoot)implicitRootWithGuess:(NSString *)guess toBeZero:(NSString *)toBeZero;//finds where the value of otherGuess is zero. Starts with value of guess and implied value of otherGuess.
+- (ImplicitRoot)implicitSlopeWithGuesses:(NSString *)guess :(NSString *)otherGuess;//finds the slope of an implicit equation. does not use partial derivatives
+- (ImplicitRoot)implicitExtremaWithGuesses:(NSString *)guess :(NSString *)otherGuess;//extrema of implicit expression
+- (ImplicitRoot)implicitInflectionsWithGuesses:(NSString *)guess :(NSString *)otherGuess;//inflection points of implicit equation
+- (ImplicitRoot)rootWithVariable:(NSString *)variable constants:(NSString *)const1 :(NSString *)const2;//guesses zero. used in finding slopes
+- (ImplicitRoot)solvedForDerivativeOf:(NSString *)independent withRespectTo:(NSString *)dependent;
+- (ImplicitValue)rootsOfDerivativeOf:(NSString *)independent withRespectTo:(NSString *)dependent;
+- (ImplicitRoot2)implicitRootWithGuesses:(NSString *)guess constant:(NSString *)constantVariable toBeZero:(NSString *)toBeZero;
+
+- (Root)rootWithVariable:(NSString *)variable;//like y=x^2-5. solve for y=0
 - (Function)slopeWithRespectTo:(NSString *)variable;
 - (Function)concavityWithRespectTo:(NSString *)variable;
-- (Function2Inputs)slopeWithIndependentVariable:(NSString *)var1 andOtherVariable:(NSString *)var2;
 
-- (BOOL)isConstantWithRespectTo:(NSString *)variables, ... NS_REQUIRES_NIL_TERMINATION;//anything but specified variables
+- (Function2Inputs)slopeWithIndependentVariable:(NSString *)var1 andOtherVariable:(NSString *)var2;//does partial derivative! other variable is constant
+
+- (BOOL)isConstantWithRespectTo:(NSString *)variables, ... NS_REQUIRES_NIL_TERMINATION;//anything but specified variables are allowed
 
 - (ExpressionType)multiplyBy:(ExpressionType)other;
 - (ExpressionType)add:(ExpressionType)other cancel:(MCCancel *)cancel ;//for like terms
-- (RootOneVariable)solveWhenEqualTo:(ExpressionType)other;
+- (Root)solveWhenEqualTo:(ExpressionType)other;
 
 - (ExpressionType)derivativeWithRespectTo:(NSString *)variable;
 - (ExpressionType)secondDerivativeWithRespectTo:(NSString *)variable;
 
 - (ExpressionType)substituteSubexpression:(ExpressionType)expressionToSubstitute forSubexpression:(ExpressionType)expressionToReplace;
 
-- (RootOneVariable)maximaAndMinimaWithIndependentVariable:(NSString *)variable;//returns values of independent variable which make math expression a local minimum or maximum
+- (Root)maximaAndMinimaWithIndependentVariable:(NSString *)variable;//returns values of independent variable which make math expression a local minimum or maximum
 - (MaxMinType)typeOfPoint:(double)x forVariable:(NSString *)variable;//find out whether it's a max, min, or inflection
-- (RootOneVariable)inflectionPointWithVariable:(NSString *)variable;
+- (Root)inflectionPointWithVariable:(NSString *)variable;
 
 - (ExpressionType)antiderivativeWithRespectTo:(NSString *)variable;
 - (Function2Inputs)definiteIntegralWithRespectTo:(NSString *)variable;

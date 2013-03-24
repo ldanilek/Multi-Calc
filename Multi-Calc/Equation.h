@@ -16,6 +16,18 @@
 
 @interface Equation : NSObject <NSCopying> //for use in dictionary
 
+@property (nonatomic, strong) Root roots;
+@property (nonatomic, strong) Root extrema;
+@property (nonatomic, strong) Root inflectionPoints;
+@property (nonatomic, strong) Function slopes;
+
+//to be implemented by subclasses, not accessed
+- (Function)calculatedFunction;
+- (Root)calculatedRoots;
+- (Root)calculatedExtrema;
+- (Root)calculatedInflectionPoints;
+- (Function)calculatedSlopes;
+
 + (Class)classForTitle:(NSString *)title;
 
 - (BOOL)fast;
@@ -50,7 +62,7 @@
 @class ParametricEquation;
 @interface PolarEquation : Equation
 
-- (Function)slope; //input theta
+//slope and function inputs are theta
 
 - (ParametricEquation *)parametricEquationRepresentation;
 
@@ -58,13 +70,9 @@
 
 @interface FunctionEquation : Equation
 
-- (Function)slope; //input x
-
 @end
 
 @interface ParametricEquation : Equation
-
-- (Function)slope; //input t
 
 @property (nonatomic, strong) ExpressionType expressionY;
 @property (nonatomic, strong) Function functionY;
@@ -78,11 +86,15 @@
 
 //@property (nonatomic, strong) ExpressionType expression;
 
-@property (nonatomic, strong) ImplicitFunction implicitFunction;//only if implicit
-@property (nonatomic, strong) RootImplicit implicitValues;
+@property (nonatomic, strong) ImplicitFunction implicitFunction;//only if implicit equality
+@property (nonatomic, strong) ImplicitValue implicitValues;
 
 //only if implicit equality
-- (Function2Inputs)slope; //input x and y
+//notice different function names and return values. do not call -slopes, -extrema, etc.
+- (ImplicitRoot)implicitSlopes; //input x and y
+- (ImplicitRoot)implicitExtrema;
+- (ImplicitRoot)implicitInflectionPoints;//input x, guess y
+- (ImplicitRoot)implicitRoots;//input x, guess y
 
 @end
 

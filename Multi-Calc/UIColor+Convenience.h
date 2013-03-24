@@ -10,7 +10,6 @@
 
 @interface NSColor (Convenience)
 
-+ (NSColor *)anyColor;
 + (NSColor *)colorForName:(NSString *)colorName;
 - (NSString *)name;
 - (BOOL)equalToColor:(NSColor *)color;
@@ -26,7 +25,6 @@
 
 @interface UIColor (Convenience)
 
-+ (UIColor *)anyColor;
 + (UIColor *)colorForName:(NSString *)colorName;
 - (NSString *)name;
 - (BOOL)equalToColor:(UIColor *)color;

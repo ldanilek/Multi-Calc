@@ -94,7 +94,7 @@
 
 - (void)editEquationViewController:(id)editViewController changedEquation:(Equation *)oldEquation toEquation:(Equation *)newEquation {
     if (!oldEquation.functionString.length) {
-        newEquation.color=[UIColor anyColor];
+        newEquation.color=[UIColor blackColor];//start black
     }
     [self.brain replaceEquation:oldEquation withEquation:newEquation];
     if ([self presentedViewController]) {

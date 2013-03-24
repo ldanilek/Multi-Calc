@@ -836,7 +836,7 @@ static BOOL fourInchScreen(void) {
     for (Equation *equation in self.brain.equations) {
         if ([equation isKindOfClass:[ImplicitEquation class]]) {
             ImplicitEquation *implicitEquation = (ImplicitEquation *)equation;
-            RootImplicit implicitRoot = implicitEquation.implicitValues;
+            ImplicitValue implicitRoot = implicitEquation.implicitValues;
             double root2 = implicitRoot(2,4,1);
             NSLog(@"Root : %g", root2);
         } else {
@@ -846,9 +846,9 @@ static BOOL fourInchScreen(void) {
             NSLog(@"Function: %g", function2);
             
             if (equation.displayInfo) {
-                RootOneVariable roots = [equation.expression rootWithVariable:[equation.expression independentVariable]];
-                RootOneVariable minsAndMaxes = [equation.expression maximaAndMinimaWithIndependentVariable:[equation.expression independentVariable]];
-                RootOneVariable inflections = [equation.expression inflectionPointWithVariable:[equation.expression independentVariable]];
+                Root roots = [equation.expression rootWithVariable:[equation.expression independentVariable]];
+                Root minsAndMaxes = [equation.expression maximaAndMinimaWithIndependentVariable:[equation.expression independentVariable]];
+                Root inflections = [equation.expression inflectionPointWithVariable:[equation.expression independentVariable]];
                 double root = roots(3, 1);
                 NSLog(@"Root:%g", root);
                 double maxMin = minsAndMaxes(3,1);

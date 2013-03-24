@@ -237,15 +237,19 @@
     numberformatter.maximumFractionDigits=decimalPlaces;
     [numberformatter setNotANumberSymbol:@"Invalid"];
     double x= [self xForIndex:index];
-    double value = equation.function(x);
-    if (isnan(value)) {
-        return @"Invalid";
-    }
+    double value;
+    
     if ([equation isKindOfClass:[ImplicitEquation class]]) {
         ImplicitEquation *theEquation = (ImplicitEquation *)equation;
         value = theEquation.implicitValues(x, 2, 25);//if guess zero, doesn't always work. Have to make precision large when root is zero multiplicity 2
+    } else {
+        value = equation.function(x);
+    }
+    if (isnan(value)) {
+        return @"Invalid";
     }
     if ([equation isKindOfClass:[ParametricEquation class]]) {
+        double value = equation.function(x);
         ParametricEquation *parametricEquation = (ParametricEquation *)equation;
         double yValue = parametricEquation.functionY(x);
         if (isnan(yValue)) {

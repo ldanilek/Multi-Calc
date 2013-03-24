@@ -14,7 +14,7 @@
 @property (nonatomic, strong) ExpressionType expression;
 @property (nonatomic) double guess;
 
-@property (nonatomic, strong) RootOneVariable minMaxFinder;
+@property (nonatomic, strong) Root minMaxFinder;
 @property (nonatomic) double minMaxValue;
 @property (nonatomic) double y;
 @property (nonatomic) MaxMinType minMaxType;

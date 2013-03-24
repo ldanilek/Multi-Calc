@@ -17,19 +17,19 @@
 @property (nonatomic, strong) NSString *variable;
 
 #pragma mark - CRITICAL_VALUE
-@property (nonatomic, strong) RootOneVariable minMaxFinder;
+@property (nonatomic, strong) Root minMaxFinder;
 @property (nonatomic) double minMaxValue;
 @property (nonatomic) double y;
 @property (nonatomic) MaxMinType minMaxType;
 
 #pragma mark - ROOT
 @property (nonatomic) double root;
-@property (nonatomic, strong) RootOneVariable rootFinder;
+@property (nonatomic, strong) Root rootFinder;
 
 #pragma mark - INFLECTION_POINT
 @property (nonatomic) double inflectionPoint;
 @property (nonatomic) double inflectionY;
-@property (nonatomic, strong) RootOneVariable inflectionFinder;
+@property (nonatomic, strong) Root inflectionFinder;
 
 
 #pragma mark - INCREASE/DECREASE INTERVAL

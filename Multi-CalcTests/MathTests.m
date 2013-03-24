@@ -306,55 +306,55 @@
     double slopex1 = parabolaSlope(1);
     STAssertEquals(functionx1y2, 5.0,@"Function of Expression");
     STAssertEquals(slopex1, -2.0, @"Slope of expression");
-    RootImplicit parabolaRoot = [parabola rootWithInput:@"x" andGuess:@"y"];
+    ImplicitValue parabolaRoot = [parabola implicitValueWithInput:@"x" andGuess:@"y"];
     double rootx1yclose2 = parabolaRoot(1,2,10);
     STAssertEquals(rootx1yclose2, -3.0,@"Root of expression");
     Expression *sidewaysParabola = [Expression expressionForString:@"3x+2-y^2"];
-    double yAtPoint462 = [sidewaysParabola rootWithInput:@"x" andGuess:@"y"](.462,2,10);
+    double yAtPoint462 = [sidewaysParabola implicitValueWithInput:@"x" andGuess:@"y"](.462,2,10);
     STAssertEqualsWithAccuracy(yAtPoint462, 1.8401, .00001,@"Test root of expression");
-    double negativeYAtPoint462 = [sidewaysParabola rootWithInput:@"x" andGuess:@"y"](.462,-2,10);
+    double negativeYAtPoint462 = [sidewaysParabola implicitValueWithInput:@"x" andGuess:@"y"](.462,-2,10);
     STAssertEqualsWithAccuracy(negativeYAtPoint462, -1.8401, .0001,@"Test multiple roots");
     
     Expression *ellipse = [Expression expressionForString:@"(3x^2-2xy+5y^2-3x+10y)-(-4)"];//imitating how implicit grapher will work
-    double point6329 = [ellipse rootWithInput:@"x" andGuess:@"y"](.6329,1,15);
+    double point6329 = [ellipse implicitValueWithInput:@"x" andGuess:@"y"](.6329,1,15);
     STAssertEqualsWithAccuracy(point6329, -.5536, .0001, @"complicated expression roots");
     
     Expression *parabolaShifted = [Expression expressionForString:@"(x)-((y-1)^2)"];
-    double point6743 = [parabolaShifted rootWithInput:@"x" andGuess:@"y"](.6743, 5, 15);
+    double point6743 = [parabolaShifted implicitValueWithInput:@"x" andGuess:@"y"](.6743, 5, 15);
     STAssertEqualsWithAccuracy(point6743, 1.8212, .001,@"Simplified glitch");
-    double lowerPoint6743=[parabolaShifted rootWithInput:@"x" andGuess:@"y"](.6743,0,15);
+    double lowerPoint6743=[parabolaShifted implicitValueWithInput:@"x" andGuess:@"y"](.6743,0,15);
     STAssertEqualsWithAccuracy(.18, lowerPoint6743, .01,@"Lower");
     
     Expression *unitEllipseSimple = [Expression expressionForString:@"((x-1)^2+(y-1)^2)-(1)"];
-    double unitEllipseSimpleLower = [unitEllipseSimple rootWithInput:@"x" andGuess:@"y"](1.8621, 0, 15);
+    double unitEllipseSimpleLower = [unitEllipseSimple implicitValueWithInput:@"x" andGuess:@"y"](1.8621, 0, 15);
     STAssertEqualsWithAccuracy(unitEllipseSimpleLower, .4933, .001,@"Unit Ellipse");
-    double unitEllipseSimpleUpper = [unitEllipseSimple rootWithInput:@"x" andGuess:@"y"](1.8413, 10, 15);
+    double unitEllipseSimpleUpper = [unitEllipseSimple implicitValueWithInput:@"x" andGuess:@"y"](1.8413, 10, 15);
     STAssertEqualsWithAccuracy(unitEllipseSimpleUpper, 1.5405, .001,@"Unit ellipse");
     
     Expression *lineDivision = [Expression expressionForString:@"x-(y/1)"];
-    double linePoint = [lineDivision rootWithInput:@"x" andGuess:@"y"](1.343, 4, 15);
+    double linePoint = [lineDivision implicitValueWithInput:@"x" andGuess:@"y"](1.343, 4, 15);
     STAssertEqualsWithAccuracy(linePoint, 1.343, .01,@"Check very simple division");
     
     Expression *parabolaShiftedComplex = [Expression expressionForString:@"(x)-((y-1)^2/1)"];
-    double parabolaComplexHigh = [parabolaShiftedComplex rootWithInput:@"x" andGuess:@"y"](.6743, 5, 15);
+    double parabolaComplexHigh = [parabolaShiftedComplex implicitValueWithInput:@"x" andGuess:@"y"](.6743, 5, 15);
     STAssertEqualsWithAccuracy(parabolaComplexHigh, 1.8212, .001,@"Simplified glitch");
-    double parabolaComplexLow=[parabolaShiftedComplex rootWithInput:@"x" andGuess:@"y"](.6743,0,15);
+    double parabolaComplexLow=[parabolaShiftedComplex implicitValueWithInput:@"x" andGuess:@"y"](.6743,0,15);
     STAssertEqualsWithAccuracy(.18, parabolaComplexLow, .01,@"Lower");
     
     Expression *unitEllipse = [Expression expressionForString:@"((x-1)^2/1+(y-1)^2/1)-(1)"];
-    double unitEllipseLower = [unitEllipse rootWithInput:@"x" andGuess:@"y"](1.8621, 0, 15);
+    double unitEllipseLower = [unitEllipse implicitValueWithInput:@"x" andGuess:@"y"](1.8621, 0, 15);
     STAssertEqualsWithAccuracy(unitEllipseLower, .4933, .001,@"Unit Ellipse");
-    double unitEllipseUpper = [unitEllipse rootWithInput:@"x" andGuess:@"y"](1.8413, 10, 15);
+    double unitEllipseUpper = [unitEllipse implicitValueWithInput:@"x" andGuess:@"y"](1.8413, 10, 15);
     STAssertEqualsWithAccuracy(unitEllipseUpper, 1.5405, .001,@"Unit ellipse");
     
     Expression *ellipseGlitch = [Expression expressionForString:@"((x-5)^2/4+(y-4)^2/9)-(1)"];
-    double x3point5112 = [ellipseGlitch rootWithInput:@"x" andGuess:@"y"](3.5112, 1, 15);
+    double x3point5112 = [ellipseGlitch implicitValueWithInput:@"x" andGuess:@"y"](3.5112, 1, 15);
     STAssertEqualsWithAccuracy(x3point5112, 1.9968, .0001,@"Check glitch control");
-    double highPointEllipse = [ellipseGlitch rootWithInput:@"x" andGuess:@"y"](4.103, 10, 15);
+    double highPointEllipse = [ellipseGlitch implicitValueWithInput:@"x" andGuess:@"y"](4.103, 10, 15);
     STAssertEqualsWithAccuracy(6.6814, highPointEllipse, .01,@"Glitch");
     
     Expression *yEqualsLogX = [Expression expressionForString:@"(y)-(log(x))"];
-    double point2 = [yEqualsLogX rootWithInput:@"x" andGuess:@"y"](.2,1,15);
+    double point2 = [yEqualsLogX implicitValueWithInput:@"x" andGuess:@"y"](.2,1,15);
     STAssertEqualsWithAccuracy(point2, -.6989, .01, @"Log precision");
 }
 
@@ -844,6 +844,10 @@
     STAssertEqualObjects(converted, @"1111100000001011", @"convert base");
     converted = [@"680B" convertBase:16 toBase:2];
     STAssertEqualObjects(converted, @"110100000001011", @"convert");
+    
+    //reverse
+    converted = [@"110100000001011" convertBase:2 toBase:16];
+    STAssertEqualObjects(converted, @"680B", @"convert");
 }
 
 - (void)testSimplifyMore {
@@ -871,7 +875,7 @@
 
 - (void)testImplicitStuff {
     Expression *cubic = [Expression expressionForString:@"x^3+y^3-9xy"];
-    RootImplicit function = [cubic rootWithInput:@"x" andGuess:@"y"];
+    ImplicitValue function = [cubic implicitValueWithInput:@"x" andGuess:@"y"];
     double value = function(1.7390, .3, 40);
     STAssertEqualsWithAccuracy(.3385, value, .001, @"Cubic");
 }
@@ -1010,10 +1014,52 @@
     PolarEquation *polar = [[PolarEquation alloc] initWithFunction:THETA];
     ParametricEquation *parametric = [polar parametricEquationRepresentation];
     NSLog(@"Parametric:%@", parametric);
-    Function slope = [polar slope];
+    Function slope = [polar slopes];
     NSLog(@"Slope at 2:%g", slope(2));
     NSLog(@"Slope at π:%g", slope(M_PI));
     NSLog(@"Sope at 8:%g", slope(8));
+}
+
+- (void)testFunction3Inputs {
+    ExpressionType expression = [Expression expressionForString:@"x+y+z"];
+    Function3Inputs function = [expression functionWithVariables:@"x" :@"y" :@"z"];
+    double value = function(3, 4, 5);
+    STAssertEqualsWithAccuracy(value, 12.0, .00001, nil);
+    STAssertFalse(isnan(value), nil);
+}
+
+- (void)testImplicitSlope {
+    ExpressionType expression = [Expression expressionForString:@"x^2+y^2-25"];
+    ImplicitRoot slope = [expression implicitSlopeWithGuesses:@"x" :@"y"];
+    double aslope =slope(5/sqrt(2),5/sqrt(2),100);
+    STAssertFalse(isnan(aslope), @"nan");
+    STAssertEqualsWithAccuracy(aslope, -1.0, .0001, @"Slope of implicit");
+    aslope = slope(5/sqrt(2),-5/sqrt(2), 100);
+    STAssertFalse(isnan(aslope), @"nan");
+    STAssertEqualsWithAccuracy(aslope, 1.0, .0001, @"Slope");
+}
+
+- (void)testImplicitRoots {
+    ImplicitRoot rootFinder = [[Expression expressionForString:@"x+y-5"] implicitRootWithGuess:@"x" toBeZero:@"y"];
+    double root = rootFinder(8, 4, 100);
+    STAssertFalse(isnan(root), @"nan");
+    STAssertEqualsWithAccuracy(root, 5.0, .0001, @"root of implicit");
+    rootFinder = [[Expression expressionForString:@"y-x^2+4"] implicitRootWithGuess:@"x" toBeZero:@"y"];
+    root = rootFinder(4, 4, 100);
+    STAssertFalse(isnan(root), @"nan");
+    STAssertEqualsWithAccuracy(root, 2., 0.00001, nil);
+}
+
+- (void)testImplicitExtrema {
+    ImplicitValue extrema = [[Expression expressionForString:@"y-x^2+4"] implicitExtremaWithGuesses:@"x" :@"y"];
+    double extreme = extrema(4, 4, 100);
+    STAssertFalse(isnan(extreme), @"nan");
+    STAssertEqualsWithAccuracy(extreme, 0.0, .00001, @"Extreme of parabola");
+    
+    extrema = [[Expression expressionForString:@"(x-9)^2/4+(y-9)^2/9-1"] implicitExtremaWithGuesses:@"x" :@"y"];
+    extreme = extrema(8, 11.5, 100);
+    STAssertFalse(isnan(extreme), @"Shouldn't be nan");
+    STAssertEqualsWithAccuracy(extreme, 9.0, .0001, @"Extreme finding");
 }
 
 @end

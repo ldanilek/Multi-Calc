@@ -252,9 +252,13 @@
     return [mutableComputingValues copy];
 }
 
+- (NSString *)uniqueIdentifier {//use this to identify each program uniquely
+    return NSStringFromClass([self class]);
+}
+
 - (NSArray *)inputs {//override to provide default inputs
     if (!_inputs) {
-        NSArray *storedInputs = [[NSUserDefaults standardUserDefaults] objectForKey:self.name];
+        NSArray *storedInputs = [[NSUserDefaults standardUserDefaults] objectForKey:self.uniqueIdentifier];
         if (storedInputs) {
             _inputs = storedInputs;
             //don't compute, because might crash, and will certainly hold up thread
@@ -386,7 +390,7 @@
 }
 
 - (void)storeValues {
-    [[NSUserDefaults standardUserDefaults] setObject:self.inputs forKey:self.name];
+    [[NSUserDefaults standardUserDefaults] setObject:self.inputs forKey:self.uniqueIdentifier];
     [[NSUserDefaults standardUserDefaults] synchronize];
 }
 

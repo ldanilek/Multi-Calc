@@ -114,7 +114,7 @@
 - (NSString *)formula
 {
     if (!_formula){
-        _formula = @"Different units of volume to change between. Useful for everyday kitchen work.";
+        _formula = @"Convert between different units of volume.";
     }
     return _formula;
 }

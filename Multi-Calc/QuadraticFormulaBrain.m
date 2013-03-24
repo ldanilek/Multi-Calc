@@ -78,7 +78,7 @@
     NumberValue *(^square)(NumberValue *) = ^(NumberValue *toSquare) {
         return [toSquare multiplyBy:toSquare];
     };
-    NumberValue *underSQRT = [NumberValue value:0];
+    NumberValue *underSQRT = [NumberValue zero];
     if (a.value) {
         underSQRT = [square(b) subtract:[[[NumberValue value:4] multiplyBy:a] multiplyBy:c]];
         NumberValue *discriminant = [underSQRT squareRoot];
@@ -95,14 +95,19 @@
         self.k=c;
         self.h=[NumberValue value:0];
     }
-    id x1Expression = [[Expression expressionForString:[NSString stringWithFormat:@"(%g+sqrt(%@^2-4*%@*%@))/(2*%@)", -1*self.b.value, self.b, self.a, self.c, self.a]] simplified];
-    id x2Expression = [[Expression expressionForString:[NSString stringWithFormat:@"(%g-sqrt(%@^2-4*%@*%@))/(2*%@)", -1*self.b.value, self.b, self.a, self.c, self.a]] simplified];
+    id x1Expression = [Expression expressionForString:[NSString stringWithFormat:@"(%g+sqrt(%@^2-4*%@*%@))/(2*%@)", -1*self.b.value, self.b, self.a, self.c, self.a]];
+    id x2Expression = [Expression expressionForString:[NSString stringWithFormat:@"(%g-sqrt(%@^2-4*%@*%@))/(2*%@)", -1*self.b.value, self.b, self.a, self.c, self.a]];
     NSLog(@"X1 is %@", x1Expression);
     NSLog(@"X2 is %@", x2Expression);
     self.expressionX1=x1Expression;
     self.expressionX2=x2Expression;
     
     self.outputs=[NSArray arrayWithObjects:[self.x1 display], [self.x2 display], [NSString stringWithFormat:@"(%@, %@)", [self.h display], [self.k display]], [underSQRT display], nil];
+}
+
+- (void)slowCompute:(MCCancel *)cancel {
+    self.expressionX1 = [self.expressionX1 simplified:cancel];
+    self.expressionX2 = [self.expressionX2 simplified:cancel];
 }
 
 @synthesize inputTitles=_inputTitles, outputTitles=_outputTitles;

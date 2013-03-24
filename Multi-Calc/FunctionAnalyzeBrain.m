@@ -148,7 +148,7 @@ static int indexForStorageOfValueAtCreationIndex(int creationIndex) {//created i
     self.concavityIntervalStarts=nil;
     self.concavityIntervalEnds=nil;
     
-    RootOneVariable inflectionFinder = self.inflectionFinder;
+    Root inflectionFinder = self.inflectionFinder;
     
     double inputGuess = self.guess;
     double guess;
@@ -258,7 +258,7 @@ static int indexForStorageOfValueAtCreationIndex(int creationIndex) {//created i
     self.directionIntervalEnds=nil;
     self.directionIntervalStarts=nil;
     
-    RootOneVariable criticalFinder = self.minMaxFinder;
+    Root criticalFinder = self.minMaxFinder;
     
     double inputGuess = self.guess;
     double guess;

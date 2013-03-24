@@ -65,8 +65,8 @@
     return [self copy];
 }
 
-- (RootOneVariable)maximaAndMinimaWithIndependentVariable:(NSString *)variable {//none
-    RootOneVariable maxMin = ^double(double guess, int precision) {
+- (Root)maximaAndMinimaWithIndependentVariable:(NSString *)variable {//none
+    Root maxMin = ^double(double guess, int precision) {
         return nan("constant has no max or min");//error
     };
     return maxMin;
@@ -122,10 +122,84 @@
     };
 }
 
-- (RootImplicit)rootWithInput:(NSString *)inputVariable andGuess:(NSString *)guessVariable {
+//derivative is always 0
+- (ImplicitRoot)rootsOfDerivativeOf:(NSString *)independent withRespectTo:(NSString *)dependent {
+    return ^double(double guessX, double guessY, int precision) {
+        return guessX;
+    };
+}
+
+//no inflection points
+- (ImplicitRoot)implicitInflectionsWithGuesses:(NSString *)guess :(NSString *)otherGuess {
+    return ^double(double guessX, double guessY, int precision) {
+        return nan("constant has no inflections");
+    };
+}
+
+//no extrema
+- (ImplicitRoot)implicitExtremaWithGuesses:(NSString *)guess :(NSString *)otherGuess {
+    return ^double(double guessX, double guessY, int precision) {
+        return nan("constant has no extremes");
+    };
+}
+
+- (ImplicitRoot2)implicitRootWithGuesses:(NSString *)guess constant:(NSString *)constantVariable toBeZero:(NSString *)toBeZero {
     double myDoubleValue = [self doubleValue];
     BOOL isARoot = !myDoubleValue;
-    RootImplicit root;
+    ImplicitRoot2 root;
+    if (isARoot) {
+        root = ^double(double guessX, double guessY, double guessZ, int precision) {
+            return guessX;
+        };
+    } else {
+        root = ^double(double guessX, double guessY, double guessZ, int precision) {
+            return nan("nonzero constant has no roots");
+        };
+    }
+    return root;
+}
+
+//slope of constant is zero
+- (ImplicitRoot)implicitSlopeWithGuesses:(NSString *)guess :(NSString *)otherGuess {
+    return ^double(double guessX, double guessY, int precision) {
+        return 0.0;
+    };
+}
+
+//slope iof constant is zero
+- (ImplicitRoot2)implicitSlopeWithIndependent:(NSString *)independent constant:(NSString *)constant dependent:(NSString *)dependent {
+    return ^double(double guessX, double guessY, double guessZ, int precision) {
+        return 0.0;
+    };
+}
+
+- (ImplicitRoot)implicitRootWithGuess:(NSString *)guess toBeZero:(NSString *)toBeZero {
+    double myDoubleValue = [self doubleValue];
+    BOOL isARoot = !myDoubleValue;
+    ImplicitRoot root;
+    if (isARoot) {
+        root = ^double(double guessX, double guessY, int precision) {
+            return guessX;
+        };
+    } else {
+        root = ^double(double guessX, double guessY, int precision) {
+            return nan("nonzero constant has no roots");
+        };
+    }
+    return root;
+}
+
+- (ImplicitRoot)solvedForDerivativeOf:(NSString *)independent withRespectTo:(NSString *)dependent {
+    //slope is zero
+    return ^(double x, double y, int precision) {
+        return 0.0;
+    };
+}
+
+- (ImplicitValue)implicitValueWithInputs:(NSString *)inputVariable :(NSString *)otherInputVariable andGuess:(NSString *)guessVariable {
+    double myDoubleValue = [self doubleValue];
+    BOOL isARoot = !myDoubleValue;
+    ImplicitValue root;
     if (isARoot) {
         root = ^(double x, double guess, int precision) {
             return guess;
@@ -138,10 +212,26 @@
     return root;
 }
 
-- (RootOneVariable)rootWithVariable:(NSString *)variable {
+- (ImplicitValue)implicitValueWithInput:(NSString *)inputVariable andGuess:(NSString *)guessVariable {
     double myDoubleValue = [self doubleValue];
     BOOL isARoot = !myDoubleValue;
-    RootOneVariable root;
+    ImplicitValue root;
+    if (isARoot) {
+        root = ^(double x, double guess, int precision) {
+            return guess;
+        };
+    } else {
+        root = ^(double x, double guess, int precision) {
+            return nan("nonzero constant has no roots");
+        };
+    }
+    return root;
+}
+
+- (Root)rootWithVariable:(NSString *)variable {
+    double myDoubleValue = [self doubleValue];
+    BOOL isARoot = !myDoubleValue;
+    Root root;
     if (isARoot) {
         root = ^(double guess, int precision) {
             return guess;
@@ -166,6 +256,29 @@
     return ^(double x, double y) {
         return myValue;
     };
+}
+
+- (Function3Inputs)functionWithVariables:(NSString *)var1 :(NSString *)var2 :(NSString *)var3 {
+    double myValue = [self doubleValue];
+    return ^(double x, double y, double z) {
+        return myValue;
+    };
+}
+
+- (ImplicitRoot)rootWithVariable:(NSString *)variable constants:(NSString *)const1 :(NSString *)const2 {
+    double myDoubleValue = [self doubleValue];
+    BOOL isARoot = !myDoubleValue;
+    ImplicitValue root;
+    if (isARoot) {
+        root = ^(double x, double guess, int precision) {
+            return guess;
+        };
+    } else {
+        root = ^(double x, double guess, int precision) {
+            return nan("nonzero constant has no roots");
+        };
+    }
+    return root;
 }
 
 - (ExpressionType)simplified {
@@ -286,7 +399,7 @@
     return YES;
 }
 
-- (RootOneVariable)inflectionPointWithVariable:(NSString *)variable {
+- (Root)inflectionPointWithVariable:(NSString *)variable {
     return ^double(double x, int precision) {
         return nan("constant never inflects");//never inflecting
     };
@@ -302,7 +415,7 @@
     return [self copy];
 }
 
-- (RootOneVariable)solveWhenEqualTo:(id<MathExpressionProtocol>)other {
+- (Root)solveWhenEqualTo:(id<MathExpressionProtocol>)other {
     if ([self isEqualTo:other]) {
         double myNumber = [self doubleValue];
         return ^double(double x, int precision) {

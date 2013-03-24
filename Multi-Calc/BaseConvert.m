@@ -49,26 +49,21 @@
     
     if (![self.value equals:@""]&&!self.base) self.base=10;
     
-    for (int n=0; n<8; n++) {
-        if (self.decimal) {
-            self.binary=[[NSString stringWithFormat:@"%g", self.decimal] convertBase:10 toBase:2];
-            NSLog(@"Binary is %@", self.binary);
+    //hexadecimal is most compact. use that as the underlying base
+    for (int n=0; n<4; n++) {//repeat a few times
+        if (self.decimal && !self.hexadecimal.length) {
             self.hexadecimal=[[NSString stringWithFormat:@"%g", self.decimal] convertBase:10 toBase:16];
-            NSLog(@"Hex is %@", self.hexadecimal);
-            self.finalValue=[[NSString stringWithFormat:@"%g", self.decimal] convertBase:10 toBase:self.desiredBase];
-            NSLog(@"Other is %@", self.finalValue);
         }
-        if (![self.binary isEqual:@""]) {
-            self.decimal=[[self.binary convertBase:2 toBase:10] doubleValue];
-            NSLog(@"Decimal is %@", [NSString stringWithFormat:@"%g", self.decimal]);
+        if (self.binary.length && !self.hexadecimal.length) {
+            self.hexadecimal=[self.binary convertBase:2 toBase:16];//this should be very fast (it isn't, but it could be)
         }
-        if (![self.hexadecimal isEqual:@""]) {
+        if (self.hexadecimal.length) {
             self.decimal=[[self.hexadecimal convertBase:16 toBase:10] doubleValue];
-            NSLog(@"Decimal is %@", [NSString stringWithFormat:@"%g", self.decimal]);
+            self.binary=[self.hexadecimal convertBase:16 toBase:2];//this should be very fast
+            self.finalValue=[self.hexadecimal convertBase:16 toBase:self.desiredBase];
         }
-        if (self.base) {
-            self.decimal=[[self.value convertBase:self.base toBase:10] doubleValue];
-            NSLog(@"Decimal is %@", [NSString stringWithFormat:@"%g", self.decimal]);
+        if (self.base && !self.hexadecimal.length) {
+            self.hexadecimal=[self.value convertBase:self.base toBase:16];
         }
     }
     if (!self.finalValue) {

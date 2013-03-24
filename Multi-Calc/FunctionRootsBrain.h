@@ -18,6 +18,6 @@
 
 @property (nonatomic) double root;
 
-@property (nonatomic, strong) RootOneVariable rootFinder;
+@property (nonatomic, strong) Root rootFinder;
 
 @end

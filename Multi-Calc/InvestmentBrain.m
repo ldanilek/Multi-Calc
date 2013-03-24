@@ -90,7 +90,7 @@
         Expression *x = [Expression variable:@"x"];
         Expression *base = [Expression expressionType:OperationAdd operand:one additionalOperands:@[[Expression expressionType:OperationMultiply operand:self.rate additionalOperands:@[[x reciprocal]]]]];//1+r/x
         Expression *expression = [Expression expressionType:OperationPower operand:base additionalOperands:@[x]];
-        RootOneVariable root = [expression solveWhenEqualTo:otherSide];
+        Root root = [expression solveWhenEqualTo:otherSide];
         double answer = root(.1, 100);//guess .1 because graph works best with newton's method this way. Any guess >1 might make guess go negative, which would take value into imaginary territory
         //it works! I really don't know how.
         self.compoundedTimesPerYear = [DecimalNumber number:answer];
