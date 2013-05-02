@@ -1513,8 +1513,8 @@ typedef unsigned char Digit;
     double testValue = [self doubleValue];
     
     BOOL(^works)(DecimalNumber *) = ^BOOL(DecimalNumber *possibleAnswer) {
-        DecimalNumber *toPower = [possibleAnswer toIntegerPower:absolute(root)];
-        double difference = absolute(testValue-[toPower doubleValue]);
+        DecimalNumber *toPower = [possibleAnswer toIntegerPower:ABS(root)];
+        double difference = ABS(testValue-[toPower doubleValue]);
         return difference<0.00001;
     };
     
@@ -1522,7 +1522,7 @@ typedef unsigned char Digit;
     if (negativeRoot) {
         integerRoot.negative=NO;
     }
-    long long mMinus1 = absolute(root)-1;
+    long long mMinus1 = ABS(root)-1;
     DecimalNumber *guess = (DecimalNumber *)[self copy];
     while (!works(guess)) {
         DecimalNumber *previousGuess = guess;

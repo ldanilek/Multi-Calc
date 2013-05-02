@@ -17,16 +17,20 @@
 @interface Equation : NSObject <NSCopying> //for use in dictionary
 
 @property (nonatomic, strong) Root roots;
+@property (nonatomic, strong) Root yIntercepts;
 @property (nonatomic, strong) Root extrema;
 @property (nonatomic, strong) Root inflectionPoints;
 @property (nonatomic, strong) Function slopes;
+@property (nonatomic, strong) Root xExtrema;
 
 //to be implemented by subclasses, not accessed
 - (Function)calculatedFunction;
 - (Root)calculatedRoots;
 - (Root)calculatedExtrema;
+- (Root)calculatedXExtrema;
 - (Root)calculatedInflectionPoints;
 - (Function)calculatedSlopes;
+- (Root)calculatedYIntercepts;
 
 + (Class)classForTitle:(NSString *)title;
 
@@ -66,6 +70,10 @@
 
 - (ParametricEquation *)parametricEquationRepresentation;
 
+//input theta, output x or y
+- (Function)xFunction;
+- (Function)yFunction;
+
 @end
 
 @interface FunctionEquation : Equation
@@ -91,10 +99,9 @@
 
 //only if implicit equality
 //notice different function names and return values. do not call -slopes, -extrema, etc.
-- (ImplicitRoot)implicitSlopes; //input x and y
-- (ImplicitRoot)implicitExtrema;
-- (ImplicitRoot)implicitInflectionPoints;//input x, guess y
-- (ImplicitRoot)implicitRoots;//input x, guess y
+- (ImplicitValue2)implicitSlopes; //input x and y, guess slope
+- (ImplicitValue)implicitExtrema;
+- (ImplicitValue)implicitInflectionPoints;//input x, guess y
 
 @end
 

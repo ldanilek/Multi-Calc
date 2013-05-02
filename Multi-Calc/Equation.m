@@ -169,6 +169,11 @@
     return _function;
 }
 
+- (Root)yIntercepts {
+    if (!_yIntercepts) _yIntercepts = [self calculatedYIntercepts];
+    return _yIntercepts;
+}
+
 - (Root)roots {
     if (!_roots) _roots = [self calculatedRoots];
     return _roots;
@@ -189,11 +194,18 @@
     return _slopes;
 }
 
+- (Root)xExtrema {
+    if (!_xExtrema) _xExtrema = [self calculatedXExtrema];
+    return _xExtrema;
+}
+
 - (Function)calculatedFunction {return nil;}
 - (Function)calculatedSlopes {return nil;}
 - (Root)calculatedInflectionPoints {return nil;}
 - (Root)calculatedExtrema {return nil;}
+- (Root)calculatedXExtrema {return nil;}
 - (Root)calculatedRoots {return nil;}
+- (Root)calculatedYIntercepts {return nil;}
 
 + (NSString *)independentVariableDisplay {
     return nil;
@@ -222,7 +234,22 @@
 
 @end
 
+
+
+
 @implementation PolarEquation
+
+- (Function)xFunction {
+    return ^(double theta) {
+        return cos(theta)*self.function(theta);
+    };
+}
+
+- (Function)yFunction {
+    return ^(double theta) {
+        return sin(theta)*self.function(theta);
+    };
+}
 
 + (NSString *)independentVariableDisplay {
     return THETA;
@@ -247,6 +274,10 @@
     return [[self parametricEquationRepresentation] calculatedRoots];
 }
 
+- (Root)calculatedYIntercepts {
+    return [[self parametricEquationRepresentation] calculatedYIntercepts];
+}
+
 - (Root)calculatedExtrema {
     return [[self parametricEquationRepresentation] calculatedExtrema];
 }
@@ -261,6 +292,10 @@
 
 - (Function)calculatedFunction {
     return [self.expression functionWithVariable:self.variable];
+}
+
+- (Root)calculatedXExtrema {
+    return [[self parametricEquationRepresentation] xExtrema];
 }
 
 @end
@@ -300,6 +335,13 @@
     return [self.expression rootWithVariable:self.variable];
 }
 
+- (Root)calculatedYIntercepts {
+    Function function = [self function];
+    return ^double(double guess, Precision precision) {
+        return function(0);
+    };
+}
+
 - (Root)calculatedExtrema {
     return [self.expression maximaAndMinimaWithIndependentVariable:self.variable];
 }
@@ -320,14 +362,57 @@
 @implementation ParametricEquation
 
 - (Function)calculatedSlopes {
-    Expression *dxOverDt = [self.expression derivativeWithRespectTo:self.variable];
-    Expression *dyOverDt = [self.expressionY derivativeWithRespectTo:self.variable];
-    Expression *divided = [Expression expressionType:OperationMultiply operand:dyOverDt additionalOperands:@[[dxOverDt reciprocal]]];
-    return [divided slopeWithRespectTo:self.variable];
+    return [[self dydx] functionWithVariable:self.variable];
+}
+//dy/dt
+- (ExpressionType)dydt {
+    return [self.expressionY derivativeWithRespectTo:self.variable];
+}
+//dx/dt
+- (ExpressionType)dxdt {
+    return [self.expression derivativeWithRespectTo:self.variable];
 }
 
-- (Function)calculatedFunction {
+//this is dy/dx, in terms of t
+- (ExpressionType)dydx {
+    Expression *dxOverDt = [self dxdt];
+    Expression *dyOverDt = [self dydt];
+    Expression *divided = [Expression expressionType:OperationMultiply operand:dyOverDt additionalOperands:@[[dxOverDt reciprocal]]];
+    return divided;
+}
+
+//this is dx/dy, in terms of t
+- (ExpressionType)dxdy {
+    Expression *dxOverDt = [self dxdt];
+    Expression *dyOverDt = [self dydt];
+    Expression *divided = [Expression expressionType:OperationMultiply operand:dxOverDt additionalOperands:@[[dyOverDt reciprocal]]];
+    return divided;
+}
+
+- (Function)calculatedFunction {//for graphing
     return [self.expression functionWithVariable:self.variable];
+}
+
+- (Root)calculatedExtrema {
+    return [[self dydx] rootWithVariable:self.variable];
+}
+
+- (Root)calculatedXExtrema {
+    return [[self dxdy] rootWithVariable:self.variable];
+}
+
+//y must be equal to 0
+- (Root)calculatedRoots {
+    return [self.expressionY rootWithVariable:self.variable];
+}
+
+//x must be equal to 0
+- (Root)calculatedYIntercepts {
+    return [self.expression rootWithVariable:self.variable];
+}
+
+- (Root)calculatedInflectionPoints {
+    return [[[self dydx] derivativeWithRespectTo:self.variable] rootWithVariable:self.variable];
 }
 
 @synthesize expressionY=_expressionY;
@@ -339,7 +424,7 @@
 }
 - (void)setExpressionY:(ExpressionType)expressionY {
     _expressionY=expressionY;
-    if (expressionY && ![[expressionY display] isEqualToString:self.functionYString]) {
+    if ((expressionY && ![[expressionY display] isEqualToString:self.functionYString])||(!expressionY && !self.functionYString.length)) {
         self.functionYString=nil;
     }
 }
@@ -401,7 +486,9 @@
 
 - (void)setFunctionYString:(NSString *)functionYString {
     _functionYString=functionYString;
-    self.expressionY=nil;
+    if (functionYString && ![functionYString isEqualToString:[self.expressionY display]]) {
+        self.expressionY=nil;
+    }
 }
 
 + (NSString *)independentVariableDisplay {
@@ -422,6 +509,10 @@
 }
 
 @end
+
+
+
+
 
 @implementation ImplicitEquation
 
@@ -462,20 +553,24 @@
     return self.functionString;
 }
 
-- (ImplicitRoot)implicitSlopes {
+- (ImplicitValue2)implicitSlopes {
     return [self.expression implicitSlopeWithGuesses:@"x" :self.variable];
 }
 
-- (ImplicitRoot)implicitExtrema {
+- (ImplicitValue)implicitExtrema {
     return [self.expression implicitExtremaWithGuesses:@"x" :self.variable];
 }
 
-- (ImplicitRoot)implicitInflectionPoints {
+- (ImplicitValue)implicitInflectionPoints {
     return [self.expression implicitInflectionsWithGuesses:@"x" :self.variable];
 }
 
-- (ImplicitRoot)implicitRoots {
+- (Root)calculatedRoots {
     return [self.expression implicitRootWithGuess:@"x" toBeZero:self.variable];
+}
+
+- (Root)calculatedYIntercepts {
+    return [self.expression implicitRootWithGuess:self.variable toBeZero:@"x"];
 }
 
 + (NSString *)independentVariableDisplay {

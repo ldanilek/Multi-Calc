@@ -31,16 +31,20 @@ typedef enum {
     isLessThanOrEqualTo
 } Relationship;//to test for
 
+typedef unsigned short Precision;
+
 typedef double(^Function)(double);
 typedef double(^Function2Inputs)(double x, double y);
 typedef double(^Function3Inputs)(double x, double y, double z);
-typedef double(^Root)(double guess, int precision);//gives the root of a function given a guess and a precision
+typedef double(^Root)(double guess, Precision precision);//gives the root of a function given a guess and a precision
 
 typedef NumberRelationship(^ImplicitFunction)(double, double, double error);
-typedef double(^ImplicitValue)(double x, double guess, int precision);//gives the y-value of an implicit equation given x and a y-guess
-typedef double(^ImplicitValue2)(double x, double y, double guess, int precision);//gives the y-value of an implicit equation given 2 constants and a y-guess
-typedef double(^ImplicitRoot)(double guessX, double guessToZero, int precision);//guess x and y, output root of implicit equation (returns x where y is 0)
-typedef double(^ImplicitRoot2)(double guessX, double guessY, double guessToZero, int precision);//guess x and y and z, output root of implicit equation (returns x and y where z is 0)
+
+typedef double(^ImplicitValue)(double x, double guess, Precision precision);//gives the y-value of an implicit equation given x and a y-guess
+typedef double(^ImplicitValue2)(double x, double y, double guess, Precision precision);//gives z of implicit equation given x and y and zguess
+//systems are just like implicit values, but inputs change
+typedef double(^ImplicitSystem)(ImplicitValue valueInput, double input, double guess, Precision precision);
+typedef double(^ImplicitSystem2)(ImplicitValue valueInput1, double input1, ImplicitValue valueInput2, double input2, double guess, Precision precision);//used for systems of implicit equations. valueinputs depend on changing value of guess
 
 typedef enum {
     TypeNone,
@@ -67,22 +71,24 @@ typedef enum {
 - (ExpressionType)simplified:(MCCancel *)cancel;//when *cancel is set to YES, stop simplifying
 - (NumberValue *)numberValue;
 
+- (BOOL)containsSubexpression:(ExpressionType)subexpression;
+
 - (BOOL)isPowerOf10;
 
 - (Function2Inputs)functionWithVariables:(NSString *)var1 :(NSString *)var2;
 - (Function3Inputs)functionWithVariables:(NSString *)var1 :(NSString *)var2 :(NSString *)var3;
 - (Function)functionWithVariable:(NSString *)variable;//like x+5
 
-- (ImplicitValue2)implicitValueWithInputs:(NSString *)inputVariable :(NSString *)otherInputVariable andGuess:(NSString *)guessVariable;//for 2 constants and one guess to solve for
 - (ImplicitValue)implicitValueWithInput:(NSString *)inputVariable andGuess:(NSString *)guessVariable;//like x+y=5 input x, guess at y
-- (ImplicitRoot)implicitRootWithGuess:(NSString *)guess toBeZero:(NSString *)toBeZero;//finds where the value of otherGuess is zero. Starts with value of guess and implied value of otherGuess.
-- (ImplicitRoot)implicitSlopeWithGuesses:(NSString *)guess :(NSString *)otherGuess;//finds the slope of an implicit equation. does not use partial derivatives
-- (ImplicitRoot)implicitExtremaWithGuesses:(NSString *)guess :(NSString *)otherGuess;//extrema of implicit expression
-- (ImplicitRoot)implicitInflectionsWithGuesses:(NSString *)guess :(NSString *)otherGuess;//inflection points of implicit equation
-- (ImplicitRoot)rootWithVariable:(NSString *)variable constants:(NSString *)const1 :(NSString *)const2;//guesses zero. used in finding slopes
-- (ImplicitRoot)solvedForDerivativeOf:(NSString *)independent withRespectTo:(NSString *)dependent;
-- (ImplicitValue)rootsOfDerivativeOf:(NSString *)independent withRespectTo:(NSString *)dependent;
-- (ImplicitRoot2)implicitRootWithGuesses:(NSString *)guess constant:(NSString *)constantVariable toBeZero:(NSString *)toBeZero;
+- (Root)implicitRootWithGuess:(NSString *)guess toBeZero:(NSString *)toBeZero;//finds where the value of otherGuess is zero. Starts with value of guess and implied value of otherGuess.
+- (ImplicitValue2)implicitSlopeWithGuesses:(NSString *)guess :(NSString *)otherGuess;//finds the slope of an implicit equation. does not use partial derivatives
+- (ImplicitValue)implicitExtremaWithGuesses:(NSString *)guess :(NSString *)otherGuess;//extrema of implicit expression
+- (ImplicitValue)implicitInflectionsWithGuesses:(NSString *)guess :(NSString *)otherGuess;//inflection points of implicit equation
+- (ImplicitValue2)rootWithVariable:(NSString *)variable constants:(NSString *)const1 :(NSString *)const2;
+
+- (ImplicitSystem2)systemWithVariable:(NSString *)variable inputs:(NSString *)input1 :(NSString *)input2;
+- (ImplicitSystem)systemWithVariable:(NSString *)variable input:(NSString *)input;
+- (ImplicitValue2)solvedForDerivativeOf:(NSString *)independent withRespectTo:(NSString *)dependent;
 
 - (Root)rootWithVariable:(NSString *)variable;//like y=x^2-5. solve for y=0
 - (Function)slopeWithRespectTo:(NSString *)variable;

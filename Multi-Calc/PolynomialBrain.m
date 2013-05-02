@@ -22,6 +22,9 @@
 }
 
 - (NSArray *)equationsForGraphing {
+    if (!self.inputExpression) {
+        [self compute];
+    }
     Equation *input = [self.inputExpression equationColored:[UIColor blackColor]];
     input.displayInfo=YES;
     
@@ -113,7 +116,7 @@
 - (NSString *)name
 {
     if (!_name){
-        _name = @"Polynomial";
+        _name = @"Approximation";
     }
     return _name;
 }

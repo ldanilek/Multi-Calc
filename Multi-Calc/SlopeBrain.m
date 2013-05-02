@@ -128,6 +128,9 @@
 }
 
 - (NSArray *)equationsForGraphing {
+    if (!self.equation) {
+        [self compute];
+    }
     Equation *input = [self.equation equationColored:[UIColor blackColor]];
     input.displayInfo=YES;
     

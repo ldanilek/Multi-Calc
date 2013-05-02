@@ -46,14 +46,16 @@
 }
 
 - (void)tapOptions:(UITapGestureRecognizer *)tap {
-    UIActionSheet *options = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:nil otherButtonTitles:@"Toggle Full Screen", nil];
-    if (self.tabBarController.tabBar) {
-        [options showFromTabBar:self.tabBarController.tabBar];
-    } else {
-        [options showInView:self.view];
+    if (!self.navigationController) {
+        UIActionSheet *options = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:nil otherButtonTitles:@"Toggle Full Screen", nil];
+        if (self.tabBarController.tabBar) {
+            [options showFromTabBar:self.tabBarController.tabBar];
+        } else {
+            [options showInView:self.view];
+        }
+        
+        self.graphView.tracePoint=[tap locationInView:self.graphView];
     }
-    
-    self.graphView.tracePoint=[tap locationInView:self.graphView];
 }
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {

@@ -1030,22 +1030,22 @@
 
 - (void)testImplicitSlope {
     ExpressionType expression = [Expression expressionForString:@"x^2+y^2-25"];
-    ImplicitRoot slope = [expression implicitSlopeWithGuesses:@"x" :@"y"];
-    double aslope =slope(5/sqrt(2),5/sqrt(2),100);
+    ImplicitValue2 slope = [expression implicitSlopeWithGuesses:@"x" :@"y"];
+    double aslope =slope(5/sqrt(2),5/sqrt(2),0,100);
     STAssertFalse(isnan(aslope), @"nan");
     STAssertEqualsWithAccuracy(aslope, -1.0, .0001, @"Slope of implicit");
-    aslope = slope(5/sqrt(2),-5/sqrt(2), 100);
+    aslope = slope(5/sqrt(2),-5/sqrt(2),0, 100);
     STAssertFalse(isnan(aslope), @"nan");
     STAssertEqualsWithAccuracy(aslope, 1.0, .0001, @"Slope");
 }
 
 - (void)testImplicitRoots {
-    ImplicitRoot rootFinder = [[Expression expressionForString:@"x+y-5"] implicitRootWithGuess:@"x" toBeZero:@"y"];
-    double root = rootFinder(8, 4, 100);
+    Root rootFinder = [[Expression expressionForString:@"x+y-5"] implicitRootWithGuess:@"x" toBeZero:@"y"];
+    double root = rootFinder(8, 100);
     STAssertFalse(isnan(root), @"nan");
     STAssertEqualsWithAccuracy(root, 5.0, .0001, @"root of implicit");
     rootFinder = [[Expression expressionForString:@"y-x^2+4"] implicitRootWithGuess:@"x" toBeZero:@"y"];
-    root = rootFinder(4, 4, 100);
+    root = rootFinder(4, 100);
     STAssertFalse(isnan(root), @"nan");
     STAssertEqualsWithAccuracy(root, 2., 0.00001, nil);
 }
@@ -1060,6 +1060,11 @@
     extreme = extrema(8, 11.5, 100);
     STAssertFalse(isnan(extreme), @"Shouldn't be nan");
     STAssertEqualsWithAccuracy(extreme, 9.0, .0001, @"Extreme finding");
+    
+    extrema = [[Expression expressionForString:@"x^3+y^3-9xy"] implicitExtremaWithGuesses:@"x" :@"y"];
+    extreme = extrema(4, 5, 100);
+    STAssertFalse(isnan(extreme), nil);
+    STAssertEqualsWithAccuracy(3.78, extreme, .01, @"Extreme of implicit");
 }
 
 @end

@@ -409,16 +409,8 @@ static ExpressionType expressionNegative(ExpressionType operand) {
 
 - (Root)rootWithVariable:(NSString *)variable {
     ImplicitValue implicitRoot = [self implicitValueWithInput:nil andGuess:variable];
-    Root root = ^double(double guess, int precision) {
+    Root root = ^double(double guess, Precision precision) {
         return implicitRoot(0,guess,precision);
-    };
-    return root;
-}
-
-- (ImplicitRoot)rootWithVariable:(NSString *)variable constants:(NSString *)const1 :(NSString *)const2 {
-    ImplicitValue2 implicitRoot = [self implicitValueWithInputs:const1 :const2 andGuess:variable];
-    ImplicitRoot root = ^double(double guessX, double guessY, int precision) {
-        return implicitRoot(guessX, guessY, 0, precision);
     };
     return root;
 }
@@ -502,26 +494,6 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                 myFunction = ^(double x,double y,double z) {
                     double base = previousFunction(x,y,z);
                     double power = operandFunction(x,y,z);
-                    if (isnan(base)) return base;
-                    if (isnan(power)) return power;
-                    
-                    if ((power==floor(power))&&(power<1000)) {//int exponent, do multiplication
-                        BOOL inverse=NO;
-                        if (power<0) {
-                            inverse=YES;
-                            power*=-1;
-                        } else if (!power) {
-                            return 1.0;//a^0 = 1 (not 0)
-                        }
-                        double answer = base;
-                        for (int n=2; n<=power; n++) {
-                            answer *= base;
-                        }
-                        if (inverse) {
-                            answer=1/answer;
-                        }
-                        return answer;
-                    }
                     return pow(base,power);
                 };
             }
@@ -568,294 +540,142 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                 };
             } else if (myOperation==OperationLog) {
                 myFunction=^(double x,double y,double z) {
-                    double value = operandFunction(x,y,z);
-                    if (value<=0||isnan(value)) {
-                        return nan("log of negative or non-number");
-                    }
-                    return log10(value);
+                    return log10(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationLn) {
                 myFunction=^(double x,double y,double z) {
-                    double value = operandFunction(x,y,z);
-                    if (value<=0||isnan(value)) {
-                        return nan("ln of negative or non-number");
-                    }
                     return log(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationSquareRoot) {
                 myFunction=^(double x,double y, double z) {
-                    double value = operandFunction(x,y,z);
-                    if (value<0||isnan(value)) {
-                        return nan("sqrt or negative or non-number");
-                    }
-                    return sqrt(value);
+                    return sqrt(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationReciprocal) {
                 myFunction=^(double x, double y, double z) {
-                    double value = operandFunction(x,y,z);
-                    if (!value || isnan(value)) {
-                        return nan("divide by zero or non-number");
-                    }
-                    return 1.0/value;
+                    return 1.0/operandFunction(x,y,z);
                 };
             } else if (myOperation==OperationNegative) {
                 myFunction = ^(double x, double y, double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return -1.0*value;
+                    return -1.0*operandFunction(x,y,z);
                 };
             }
             else if (myOperation==OperationFactorial) {
                 myFunction=^(double x,double y, double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return factorial(value);
+                    return factorial(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationInt) {
                 myFunction=^(double x,double y,double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return floor(value);
+                    return floor(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationCis) { //real part of cis is cos
                 myFunction=^(double x, double y, double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return cos(value);
+                    return cos(operandFunction(x,y,z));
                 };
             }
             
             //trig
             else if (myOperation==OperationSine) {
                 myFunction=^(double x,double y,double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return sin(value);
+                    return sin(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationCosine) {
                 myFunction=^(double x,double y, double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return cos(value);
+                    return cos(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationTangent) {
                 myFunction=^(double x,double y,double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return tan(value);
+                    return tan(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationSecant) {
                 myFunction=^(double x,double y, double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    double cosine = cos(value);
-                    if (!cosine) {
-                        return nan("secant undefined");
-                    }
-                    return 1/cosine;
+                    return 1/cos(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationCosecant) {
                 myFunction=^(double x,double y,double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    double sine = sin(value);
-                    if (!sine) {
-                        return nan("cosecant undefined");
-                    }
-                    return 1/sine;
+                    return 1/sin(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationCotangent) {
                 myFunction=^(double x,double y,double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    double tangent = tan(value);
-                    if (!tangent) {
-                        return nan("cotangent undefined");
-                    }
-                    return 1/tangent;
+                    return 1/tan(operandFunction(x,y,z));
                 };
             }
             //inverse trig
             else if (myOperation==OperationArcSine) {
                 myFunction=^(double x,double y,double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return asin(value);
+                    return asin(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationArcCosine) {
                 myFunction=^(double x,double y, double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return acos(value);
+                    return acos(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationArcTangent) {
                 myFunction=^(double x,double y,double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return atan(value);
+                    return atan(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationArcCosecant) {
                 myFunction=^(double x,double y,double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return asin(1/value);
+                    return asin(1/operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationArcSecant) {
                 myFunction=^(double x,double y,double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return acos(1/value);
+                    return acos(1/operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationArcCotangent) {
                 myFunction=^(double x,double y, double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return atan(1/value);
+                    return atan(1/operandFunction(x,y,z));
                 };
             }
             
             //hyperbolictrig
             else if (myOperation==OperationHyperbolicSine) {
                 myFunction=^(double x,double y, double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return sinh(value);
+                    return sinh(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationHyperbolicCosine) {
                 myFunction=^(double x,double y,double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return cosh(value);
+                    return cosh(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationHyperbolicTangent) {
                 myFunction=^(double x,double y,double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return tanh(value);
+                    return tanh(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationHyperbolicSecant) {
                 myFunction=^(double x,double y,double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    double cosine = cosh(value);
-                    if (!cosine) {
-                        return nan("sech undefined");
-                    }
-                    return 1/cosine;
+                    return 1/cosh(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationHyperbolicCosecant) {
                 myFunction=^(double x,double y,double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    double sine = sinh(value);
-                    if (!sine) {
-                        return nan("csch undefined");
-                    }
-                    return 1/sine;
+                    return 1/sinh(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationHyperbolicCotangent) {
                 myFunction=^(double x,double y,double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    double tangent = tanh(value);
-                    if (!tangent) {
-                        return nan("coth undefined");
-                    }
-                    return 1/tangent;
+                    return 1/tanh(operandFunction(x,y,z));
                 };
             }
             //inverse hyperbolic trig
             else if (myOperation==OperationHyperbolicArcSine) {
                 myFunction=^(double x,double y, double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return asinh(value);
+                    return asinh(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationHyperbolicArcCosine) {
                 myFunction=^(double x,double y,double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return acosh(value);
+                    return acosh(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationHyperbolicArcTangent) {
                 myFunction=^(double x,double y,double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return atanh(value);
+                    return atanh(operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationHyperbolicArcCosecant) {
                 myFunction=^(double x,double y, double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return asinh(1/value);
+                    return asinh(1/operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationHyperbolicArcSecant) {
                 myFunction=^(double x,double y,double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return acosh(1/value);
+                    return acosh(1/operandFunction(x,y,z));
                 };
             } else if (myOperation==OperationHyperbolicArcCotangent) {
                 myFunction=^(double x,double y,double z) {
-                    double value = operandFunction(x,y,z);
-                    if (isnan(value)) {
-                        return value;
-                    }
-                    return atanh(1/value);
+                    return atanh(1/operandFunction(x,y,z));
                 };
             } else {
                 [NSException raise:@"Invalid Operation Exception" format:@"Operation:%d cannot be used as a function", myOperation];
@@ -931,6 +751,18 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         return [operands lastObject];
     }
     return [self expressionType:OperationMultiply allOperands:operands];
+}
+
+- (BOOL)containsSubexpression:(ExpressionType)subexpression {
+    if ([self isEqualTo:subexpression]) {
+        return YES;
+    }
+    for (ExpressionType expression in [self allOperands]) {
+        if ([expression containsSubexpression:subexpression]) {
+            return YES;
+        }
+    }
+    return NO;
 }
 
 - (ExpressionType)substituteSubexpression:(ExpressionType)expressionToSubstitute forSubexpression:(ExpressionType)expressionToReplace {
@@ -1245,14 +1077,52 @@ static ExpressionType expressionNegative(ExpressionType operand) {
 }
 
 //return value takes input "guess", and guess at "otherguess"
-- (ImplicitValue)implicitExtremaWithGuesses:(NSString *)guess :(NSString *)otherGuess {
+//receiver is something like x^3+y^3-9xy
+//second example: y-x^2+4
+//receiver is equal to zero. Find its extrema, where d(otherguess)/d(guess)=0
+- (ImplicitValue)implicitExtremaWithGuesses:(NSString *)independent :(NSString *)dependent {
+    static NSMutableDictionary *storedExtrema;
+    if (!storedExtrema) {
+        storedExtrema=[NSMutableDictionary dictionary];
+    }
+    NSArray *myKey = @[[self display], independent, dependent];
+    id objectForKey = [storedExtrema objectForKey:myKey];
+    if (objectForKey) {
+        return objectForKey;
+    }
     //find zeros of derivative
-    ExpressionType deriv = [self derivativeWithRespectTo:guess partial:NO];
-    return [deriv rootsOfDerivativeOf:guess withRespectTo:otherGuess];
+    //derivative must be 0, in other words, partial derivative
+    ExpressionType deriv = [self derivativeWithRespectTo:independent partial:YES];
+    //example: deriv is 3x^2-9y
+    //2nd example: deriv is -2x
+    if (![deriv containsSubexpression:[Expression variable:dependent]]) {//no y in deriv
+        //return roots of deriv
+        Root root = [deriv rootWithVariable:independent];
+        ImplicitValue value = ^double(double input, double guess, Precision precision) {
+            return root(guess, precision);
+        };
+        [storedExtrema setObject:value forKey:myKey];
+        return value;
+    }
+    //now I need to solve the system of equations, substituted and self are both equal to zero
+    //use substitution: solve for x
+    
+    //I swapped self and derivative in the value/system, because newton's method was consistently failing (value was creating a value which made the slope 0)
+    ImplicitValue yInTermsOfX = [self implicitValueWithInput:independent andGuess:dependent];//this is y in terms of x
+    //example: y is (numerically) equal to x^2/3
+    //I want to plug it back into self, like x^2+(x^2/3)^3-9x(x^2/3), and solve for x
+    //to do this I need to solve for x in terms of y, in self
+    ImplicitSystem xInTermsOfY = [deriv systemWithVariable:independent input:dependent];
+    ImplicitValue root = ^double(double y, double guessX, Precision precision) {
+        return xInTermsOfY(yInTermsOfX, y, guessX, precision);
+    };
+    [storedExtrema setObject:root forKey:myKey];
+    return root;
 }
 
-- (ImplicitRoot)implicitInflectionsWithGuesses:(NSString *)guess :(NSString *)otherGuess {
-    return ^(double x, double y, int precision) {
+#warning Inflections
+- (ImplicitValue)implicitInflectionsWithGuesses:(NSString *)guess :(NSString *)otherGuess {
+    return ^(double x, double y, Precision precision) {
         return nan("all done");
     };
     //find zeros of second derivative
@@ -1261,20 +1131,8 @@ static ExpressionType expressionNegative(ExpressionType operand) {
 }
 
 //if receiver is 2x+2y*dy/dx=25, independent is x and dependent is y,
-//root takes input of dependent, guess at independent. returns roots of dy/dx
-- (ImplicitValue)rootsOfDerivativeOf:(NSString *)independent withRespectTo:(NSString *)dependent {
-    ExpressionType zero = [DecimalNumber zero];//dy/dx must be 0. Now use x to solve for y.
-    ExpressionType derivative = [Expression derivativeOf:[Expression variable:dependent] withVariable:independent];
-    ExpressionType substituted = [self substituteSubexpression:zero forSubexpression:derivative];
-    //substituted is like 2x+2y*z=25
-    //I want z to be 0
-    ImplicitValue value = [substituted implicitValueWithInput:dependent andGuess:independent];//solves for substituted=0
-    return value;
-}
-
-//if receiver is 2x+2y*dy/dx=25, independent is x and dependent is y,
 //root takes input of x and y and returns dy/dx
-- (ImplicitRoot)solvedForDerivativeOf:(NSString *)independent withRespectTo:(NSString *)dependent {
+- (ImplicitValue2)solvedForDerivativeOf:(NSString *)independent withRespectTo:(NSString *)dependent {
     NSMutableArray *possibleSubs = [@[@"x", @"y", @"z"] mutableCopy]; [possibleSubs removeObject:independent]; [possibleSubs removeObject:dependent];
     NSString *substitutedVariable = [possibleSubs lastObject];
     ExpressionType derivative = [Expression derivativeOf:[Expression variable:dependent] withVariable:independent];
@@ -1284,15 +1142,40 @@ static ExpressionType expressionNegative(ExpressionType operand) {
     return [substituted rootWithVariable:substitutedVariable constants:independent :dependent];
 }
 
-//finds the slope of an implicit equation: dy/dx where y is otherGuess and x is guess
-- (ImplicitRoot)implicitSlopeWithGuesses:(NSString *)guess :(NSString *)otherGuess {
-    ExpressionType derivative = [self derivativeWithRespectTo:guess partial:NO];
-    //solve for dy/dx
-    return [derivative solvedForDerivativeOf:guess withRespectTo:otherGuess];
+- (ImplicitValue)implicitValueWithInput:(NSString *)inputVariable andGuess:(NSString *)guessVariable {
+    ImplicitValue2 value = [self rootWithVariable:guessVariable constants:inputVariable :nil];
+    return ^(double x, double guess, Precision precision) {
+        return value(x, 0, guess, precision);
+    };
 }
 
-//finds the root of an implicit equation like x+y-5
-- (ImplicitRoot)implicitRootWithGuess:(NSString *)guess toBeZero:(NSString *)toBeZero {
+//finds the slope of an implicit equation: dy/dx where y is otherGuess and x is guess
+- (ImplicitValue2)implicitSlopeWithGuesses:(NSString *)guess :(NSString *)otherGuess {
+    id myKey = @[[self display], guess, otherGuess];
+    static NSMutableDictionary *storedSlopes;
+    if (!storedSlopes) storedSlopes=[NSMutableDictionary dictionary];
+    id object = [storedSlopes objectForKey:myKey];
+    if (object) return object;
+    ExpressionType derivative = [self derivativeWithRespectTo:guess partial:NO];
+    //solve for dy/dx
+    ImplicitValue2 solved = [derivative solvedForDerivativeOf:guess withRespectTo:otherGuess];
+    [storedSlopes setObject:solved forKey:myKey];
+    return solved;
+}
+
++ (Root)rootsOfFunction:(Function)function {
+    return [self rootWithSlope:[self derivativeOfFunction:function] value:function];
+}
+
+//numerical derivative
++ (Function)derivativeOfFunction:(Function)f {
+#define h .0000001
+    return ^double(double x) {
+        return (f(x+h)-f(x))/h;
+    };
+}
+
++ (Root)rootWithSlope:(Function)slopes value:(Function)values {
     double reallyBig = pow(10, 15);
     double reallyLow = -1*reallyBig;
     double reallySmall = 1/reallyBig;
@@ -1324,19 +1207,15 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         return toReturn;
     };
     
-    //function in terms of x, y, and z. y must be constant
-    ImplicitRoot slope = [self implicitSlopeWithGuesses:guess :toBeZero];
-    ImplicitValue implicitValue = [self implicitValueWithInput:guess andGuess:toBeZero];
-    
-    ImplicitRoot root = ^double(double guessX, double guessY, int precision) {
-        guessY = implicitValue(guessX, guessY, precision);//find y for x
+    Root root = ^double(double guessX, Precision precision) {
+        double guessY = values(guessX);//find y for x
         //newton's method
         for (int n=0; n<precision; n++) {
             double value = guessY;
             if (value==0) {//all done
                 break;
             }
-            double slopeValue = slope(guessX, guessY, precision);
+            double slopeValue = slopes(guessX);
             if (tooBigOrTooSmall(slopeValue)) {
                 BOOL atRoot = tooSmall(value);//no slope at root
                 if (!atRoot) guessX = nan("no root");
@@ -1347,7 +1226,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
             
             guessX = guessX - value/slopeValue;
             //imply where guessY is
-            guessY=implicitValue(guessX, guessY, precision);
+            guessY=values(guessX);
         }
         
         //at this point domain restrictions may mean that guess is not actually a root
@@ -1362,8 +1241,28 @@ static ExpressionType expressionNegative(ExpressionType operand) {
     return root;
 }
 
-//x and y are constant. solves for z
-- (ImplicitValue2)implicitValueWithInputs:(NSString *)inputVariable :(NSString *)otherInputVariable andGuess:(NSString *)guessVariable {
+//finds the root of an implicit equation like x+y-5. set y to 0
+- (Root)implicitRootWithGuess:(NSString *)guess toBeZero:(NSString *)toBeZero {
+    //function in terms of x, and y. set y to 0
+    ExpressionType substituted = [self substituteSubexpression:[DecimalNumber zero] forSubexpression:[Expression variable:toBeZero]];
+    return [substituted rootWithVariable:guess];
+}
+
+- (ImplicitValue2)rootWithVariable:(NSString *)variable constants:(NSString *)const1 :(NSString *)const2 {
+    ImplicitSystem2 system = [self systemWithVariable:variable inputs:const1 :const2];
+    return ^double(double input1, double input2, double guess, Precision precision) {
+        return system(^(double x, double guessvar, Precision precision){return guessvar;}, input1, ^(double x, double guessvar, Precision precision){return guessvar;}, input2, guess, precision);
+    };
+}
+
+- (ImplicitSystem)systemWithVariable:(NSString *)variable input:(NSString *)input {
+    ImplicitSystem2 system = [self systemWithVariable:variable inputs:input :nil];
+    return ^double(ImplicitValue values, double input, double guess, Precision precision) {
+        return system(values, input, ^(double x, double guessvar, Precision precision){return guessvar;}, 0, guess, precision);
+    };
+}
+
+- (ImplicitSystem2)systemWithVariable:(NSString *)guessVariable inputs:(NSString *)input1 :(NSString *)input2 {
     double reallyBig = pow(10, 15);
     double reallyLow = -1*reallyBig;
     double reallySmall = 1/reallyBig;
@@ -1396,10 +1295,10 @@ static ExpressionType expressionNegative(ExpressionType operand) {
     };
     
     
-    Function3Inputs myFunction = [self functionWithVariables:guessVariable :inputVariable :otherInputVariable];//guess first, then input
-    Function3Inputs mySlope = [self slopeWithIndependentVariable:guessVariable andOtherVariables:inputVariable :otherInputVariable];//actually derivative
+    Function3Inputs myFunction = [self functionWithVariables:guessVariable :input1 :input2];//guess first, then input
+    Function3Inputs mySlope = [self slopeWithIndependentVariable:guessVariable andOtherVariables:input1 :input2];//actually derivative
     //Function mySlope = [self slopeWithRespectTo:guessVariable];
-    ImplicitValue2 root = ^ (double x, double y, double guess, int precision) {//newton's method
+    ImplicitSystem2 root = ^ (ImplicitValue xValues, double x, ImplicitValue yValues, double y, double guess, Precision precision) {//newton's method
         //x(n+1) = xn - f(xn)/f'(xn)
         for (int n=0; n<precision; n++) {
             double slope = mySlope(guess, x, y);
@@ -1415,6 +1314,10 @@ static ExpressionType expressionNegative(ExpressionType operand) {
             }
             
             guess= guess - function/slope;
+            
+            //guess has changed inputs might need to have different values.
+            x = xValues(guess, x, precision);
+            y = yValues(guess, y, precision);
         }
         //at this point domain restrictions (like in x-y^2=0) may mean that guess is not actually a root
         //check here
@@ -1426,13 +1329,6 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         return rootApprox;
     };
     return root;
-}
-
-- (ImplicitValue)implicitValueWithInput:(NSString *)inputVariable andGuess:(NSString *)guessVariable {
-    ImplicitValue2 value = [self implicitValueWithInputs:inputVariable :nil andGuess:guessVariable];
-    return ^(double x, double guess, int precision) {
-        return value(x, 0, guess, precision);
-    };
 }
 
 - (BOOL)isPowerOf10 {
@@ -1998,12 +1894,14 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         if ([self shouldStoreData]) {
             _simplified=simplified;
         }
-    
     }
     return simplified;
 }
 
 - (ExpressionType)makeNegative {
+    if (self.operation==OperationNegative) {//negative of negative is positive
+        return [self.operand copy];
+    }
     Expression *negative = [[Expression alloc] init];
     negative.operand = [self copy];
     negative.operation=OperationNegative;
@@ -3275,7 +3173,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         return thirdDerivIsNotZero;
     };
     Root secondDerivRoots = [secondDeriv rootWithVariable:variable];
-    return ^double(double x, int precision) {
+    return ^double(double x, Precision precision) {
         double secondDerivZero = secondDerivRoots(x, precision);
         double inflectionPoint = nan("no inflection point");
         BOOL thirdDerivNotZero = isInflectionPoint(secondDerivZero);

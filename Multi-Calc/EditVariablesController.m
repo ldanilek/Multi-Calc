@@ -54,6 +54,7 @@
             [self translateAllInputs:CGPointMake(0, -70)];
         }
     }
+    [self.variableValue becomeFirstResponder];
     
     [super viewWillAppear:animated];
 }

@@ -135,14 +135,6 @@ static BOOL iPad(void) {
     }
 }
 
-- (int)superscript {
-    if (iPad()) {
-        return 20;
-    } else {
-        return 10;
-    }
-}
-
 - (NSDictionary *)digitAttributes {
     return [NSDictionary dictionaryWithObjectsAndKeys:[UIFont boldSystemFontOfSize:[self fontSize]], NSFontAttributeName, [UIColor redColor], NSForegroundColorAttributeName, nil];
 }
@@ -590,9 +582,5 @@ static BOOL iPad(void) {
     }
     return self;
 }
-
-#pragma mark - Matrices
-
-
 
 @end

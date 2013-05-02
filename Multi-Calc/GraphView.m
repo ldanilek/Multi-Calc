@@ -618,12 +618,16 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     return _slowGraphs;
 }
 
-#define INFO_PRECISION 20
+#define INFO_PRECISION 6
 #define ROOT_RADIUS 3
 
+#define GUESS_INCREMENT 30 //only guesses once every (GUESS_INCREMENTs of independent variable)
+
+#define CLOSE_MINIMUM 15 //roots/inflections/extrema cannot be this close together (in pixels)
+
 static BOOL veryClosePoints(double num, double num2) {
-    double diff = absolute(num-num2);
-    return diff<=3;
+    double diff = ABS(num-num2);
+    return diff<=CLOSE_MINIMUM;
 }
 
 + (UIFont *)labelFont {
@@ -643,31 +647,59 @@ static BOOL veryClosePoints(double num, double num2) {
 //returns array of UIBezierPaths
 - (NSArray *)displayInfoForEquation:(Equation *)equation {
     
+    BOOL isParametric = [equation isMemberOfClass:[ParametricEquation class]];
+    BOOL isPolar = [equation isMemberOfClass:[PolarEquation class]];
+    BOOL isImplicit = [equation isMemberOfClass:[ImplicitEquation class]];
+    BOOL isFunction = [equation isMemberOfClass:[FunctionEquation class]];
+    
+    ImplicitEquation *implicitEquation;
+    if (isImplicit) implicitEquation = (ImplicitEquation *)equation;
+    ParametricEquation *parametricEquation;
+    if (isParametric) parametricEquation = (ParametricEquation *)equation;
+    PolarEquation *polarEquation;
+    if (isPolar) polarEquation = (PolarEquation *)equation;
+    FunctionEquation *functionEquation;
+    if (isFunction) functionEquation = (FunctionEquation *)equation;
+    
     NSMutableArray *paths = [NSMutableArray array];
     
-    double xMax = self.xMax;
-    double xStep = self.xStep*10;
     double lineWidth = 1/self.contentScaleFactor;
     double xAxis = [self yInBoundsFromGraphY:0];
-    double yCenter = (self.yMin+self.yMax)/2;//for implicit guesses
+    double yAxis = [self xInBoundsFromGraphX:0];
+    
+    double start = self.xMin; double end = self.xMax; double increment = self.xStep*GUESS_INCREMENT;
+    if (isParametric) {start = self.tMin; end = self.tMax; increment  = self.tStep*GUESS_INCREMENT;}
+    if (isPolar) {start = self.thetaMin; end = self.thetaMax; increment = self.thetaStep*GUESS_INCREMENT;}
+    double secondStart = 0; double secondEnd = 0; double secondIncrement = 1;
+    if (isImplicit) {secondStart=self.yMin; secondEnd=self.yMax; secondIncrement = (secondEnd-secondStart)/5;}
+    
+    Function xForIndependent = ^(double x){return x;};
+    Function yForIndependent = [equation function];
+    if (isParametric){ xForIndependent = [parametricEquation function]; yForIndependent = [parametricEquation functionY];}
+    if (isPolar){ xForIndependent = [polarEquation xFunction]; yForIndependent = [polarEquation yFunction];}
     
     Root roots = [equation roots];
+    Root yIntercepts = [equation yIntercepts];
     Root maxMins = [equation extrema];
-    Function function = [equation function];
+    Root xExtrema = [polarEquation xExtrema];
+    if (isParametric) xExtrema=[parametricEquation xExtrema];
     Root inflectionPoints = [equation inflectionPoints];
     Function slope = [equation slopes];
     
-    ImplicitEquation *implicitEquation;
-    if ([equation isMemberOfClass:[ImplicitEquation class]]) implicitEquation = (ImplicitEquation *)equation;
     ImplicitValue implicitValues = [implicitEquation implicitValues];
-    ImplicitRoot implicitRoots = [implicitEquation implicitRoots];
-    ImplicitRoot implicitInflections = [implicitEquation implicitInflectionPoints];
-    ImplicitRoot implicitExtrema = [implicitEquation implicitExtrema];
-    ImplicitRoot implicitSlopes = [implicitEquation implicitSlopes];
+    ImplicitValue implicitInflections = [implicitEquation implicitInflectionPoints];
+    ImplicitValue implicitExtrema = [implicitEquation implicitExtrema];
+    ImplicitValue2 implicitSlopes = [implicitEquation implicitSlopes];
     
-    double previousRoot = -10;//in bounds units
-    double previousMaxMin = -10;
-    double previousInflectionPoint = -10;
+    //in bounds units, to insure no duplication (drawing points on top of each other)
+    double previousRoot = -10;
+    double previousYIntercept = -10;
+    double previousMaxMinX = -10;
+    double previousMaxMinY = -10;
+    double previousInflectionPointX = -10;
+    double previousInflectionPointY = -10;
+    
+    CGRect bounds = [self bounds];
     
     UIBezierPath *(^inflectionPointDrawing)(CGPoint, double) = ^(CGPoint point, double slopeAtPoint) {
         UIBezierPath *path = [UIBezierPath bezierPath];
@@ -702,133 +734,196 @@ static BOOL veryClosePoints(double num, double num2) {
         return path;
     };
     
-    UIBezierPath *(^criticalValuePointDrawing)(CGPoint) = ^(CGPoint point) {//slope is zero
+    UIBezierPath *(^criticalValuePointDrawing)(CGPoint, BOOL) = ^(CGPoint point, BOOL horizontal) {//if horizontal, dy/dx is 0, if vertical dx/dy is 0
         UIBezierPath *path = [UIBezierPath bezierPath];
         
 #define CRITICAL_VALUE_POINT_SIZE 8
 #define DISTANCE_BETWEEN_BRACKETS 1.5
         double halfSize = CRITICAL_VALUE_POINT_SIZE/2.0;
         
-        CGPoint(^pointByMovingUpRight)(CGFloat, CGFloat) = ^(CGFloat distanceUp, CGFloat distanceRight) {//up being toward top of screen before rotating by slope
-            CGPoint start = [path currentPoint];
-            CGFloat newY = start.y-distanceUp;
-            CGFloat newX = start.x+distanceRight;
-            return CGPointMake(newX, newY);
-        };
+        //create path centered at 0,0 as if horizontal (works with horizontal line)
+        //then rotate if needed to horizontal
+        //then translate to point
         
-        [path moveToPoint:point];
+        [path moveToPoint:CGPointMake(.5*DISTANCE_BETWEEN_BRACKETS, halfSize)];
+        [path addLineToPoint:CGPointMake(.5*DISTANCE_BETWEEN_BRACKETS, -halfSize)];
+        [path addLineToPoint:CGPointMake(.5*DISTANCE_BETWEEN_BRACKETS+halfSize, -halfSize)];
+        [path moveToPoint:CGPointMake(.5*DISTANCE_BETWEEN_BRACKETS, halfSize)];
+        [path addLineToPoint:CGPointMake(.5*DISTANCE_BETWEEN_BRACKETS+halfSize, halfSize)];
         
-        [path moveToPoint:pointByMovingUpRight(0,-.5*DISTANCE_BETWEEN_BRACKETS)];
-        [path addLineToPoint:pointByMovingUpRight(halfSize, 0)];
-        [path addLineToPoint:pointByMovingUpRight(0, -1*halfSize)];
-        [path moveToPoint:pointByMovingUpRight(-1*halfSize, halfSize)];
-        [path addLineToPoint:pointByMovingUpRight(-1*halfSize, 0)];
-        [path addLineToPoint:pointByMovingUpRight(0, -1*halfSize)];
-        [path moveToPoint:pointByMovingUpRight(0, CRITICAL_VALUE_POINT_SIZE+DISTANCE_BETWEEN_BRACKETS)];
-        [path addLineToPoint:pointByMovingUpRight(0, -1*halfSize)];
-        [path addLineToPoint:pointByMovingUpRight(CRITICAL_VALUE_POINT_SIZE, 0)];
-        [path addLineToPoint:pointByMovingUpRight(0, halfSize)];
+        [path moveToPoint:CGPointMake(-.5*DISTANCE_BETWEEN_BRACKETS, halfSize)];
+        [path addLineToPoint:CGPointMake(-.5*DISTANCE_BETWEEN_BRACKETS, -halfSize)];
+        [path addLineToPoint:CGPointMake(-.5*DISTANCE_BETWEEN_BRACKETS-halfSize, -halfSize)];
+        [path moveToPoint:CGPointMake(-.5*DISTANCE_BETWEEN_BRACKETS, halfSize)];
+        [path addLineToPoint:CGPointMake(-.5*DISTANCE_BETWEEN_BRACKETS-halfSize, halfSize)];
         
+        if (!horizontal) {
+            [path applyTransform:CGAffineTransformMakeRotation(M_PI/2)];
+        }
+        [path applyTransform:CGAffineTransformMakeTranslation(point.x, point.y)];
         
         [path setLineWidth:lineWidth];
         
         return path;
     };
     
-    UIBezierPath *(^rootDrawing)(double) = ^(double rootXInBounds) {
-        UIBezierPath *circleAtRoot = [UIBezierPath bezierPathWithArcCenter:CGPointMake(rootXInBounds, xAxis) radius:ROOT_RADIUS startAngle:0 endAngle:2*M_PI clockwise:YES];
+    UIBezierPath *(^rootDrawing)(double, BOOL) = ^(double rootInBounds, BOOL isxAxis) {
+        CGPoint center;
+        if (isxAxis) center = CGPointMake(rootInBounds, xAxis);
+        else center = CGPointMake(yAxis, rootInBounds);
+        UIBezierPath *circleAtRoot = [UIBezierPath bezierPathWithArcCenter:center radius:ROOT_RADIUS startAngle:0 endAngle:2*M_PI clockwise:YES];
         [circleAtRoot setLineWidth:lineWidth];
         return circleAtRoot;
     };
     
-    for (double x=self.xMin; x<=(xMax+xStep); x+=xStep) {
-        
-        //root
-        double rootAtX;
-        if (implicitEquation) {
-            rootAtX = implicitRoots(x,yCenter,INFO_PRECISION);
-        } else {
-            rootAtX = roots(x, INFO_PRECISION);
-        }
-        
-        if (!isnan(rootAtX)) {
+    for (double independent=start; independent<=end; independent+=increment) {
+        for (double second=secondStart; second<=secondEnd; second+=secondIncrement) {
             
-            double rootXInBounds = [self xInBoundsFromGraphX:rootAtX];
+            //root
+            double rootAtIndependent = roots(independent, INFO_PRECISION);
             
-            if (!veryClosePoints(rootXInBounds, previousRoot)) {//don't do it if too close to last one
-                UIBezierPath *circleAtRoot = rootDrawing(rootXInBounds);
-                [paths addObject:circleAtRoot];
-                previousRoot=rootXInBounds;
+            if (!isnan(rootAtIndependent) && rootAtIndependent>=start && rootAtIndependent<=end) {
+                double x = xForIndependent(rootAtIndependent);
                 
-                NSString *coord = [NSString stringWithFormat:@"(%g, 0)", rootAtX];
-                [self drawString:coord atPoint:CGPointMake(rootXInBounds+8, xAxis-12)];
-            }
-        }
-        
-        //max min
-        
-        double maxMinByX;
-        if (implicitEquation) {
-            maxMinByX = implicitExtrema(x, yCenter, INFO_PRECISION);
-        } else {
-            maxMinByX = maxMins(x, INFO_PRECISION);
-        }
-        
-        if (!isnan(maxMinByX)) {
-            double maxMinInBounds = [self xInBoundsFromGraphX:maxMinByX];
-            
-            if (!veryClosePoints(maxMinInBounds, previousMaxMin)) {
-                double value;
-                if (implicitEquation) {
-                    value = implicitValues(maxMinByX, yCenter, INFO_PRECISION);
-                } else {
-                    value=function(maxMinByX);
+                double rootXInBounds = [self xInBoundsFromGraphX:x];
+                
+                if (CGRectContainsPoint(bounds, CGPointMake(rootXInBounds, xAxis)) && !veryClosePoints(rootXInBounds, previousRoot)) {//don't do it if too close to last one
+                    UIBezierPath *circleAtRoot = rootDrawing(rootXInBounds, YES);
+                    [paths addObject:circleAtRoot];
+                    previousRoot=rootXInBounds;
+                    
+                    if (ABS(x)<.00001) x=0;
+                    
+                    NSString *coord = [NSString stringWithFormat:@"(%g, 0)", x];
+                    [self drawString:coord atPoint:CGPointMake(rootXInBounds+8, xAxis-12)];
                 }
-                double yInBounds = [self yInBoundsFromGraphY:value];
-                
-                UIBezierPath *circleAtMaxMin = criticalValuePointDrawing( CGPointMake(maxMinInBounds, yInBounds));
-                
-                [circleAtMaxMin setLineWidth:lineWidth];
-                [paths addObject:circleAtMaxMin];
-                previousMaxMin=maxMinInBounds;
-                
-                NSString *coord = [NSString stringWithFormat:@"(%g, %g)", maxMinByX, value];
-                [self drawString:coord atPoint:CGPointMake(maxMinInBounds+8, yInBounds-5)];
             }
-        }
-        
-        //Inflection Points
-        double inflectionByX;
-        if (implicitExtrema) {
-            inflectionByX = implicitInflections(x, yCenter, INFO_PRECISION);
-        } else {
-            inflectionByX = inflectionPoints(x, INFO_PRECISION);
-        }
-        
-        if (!isnan(inflectionByX)) {
-            double inflectionInBounds = [self xInBoundsFromGraphX:inflectionByX];
             
-            if (!veryClosePoints(inflectionInBounds, previousInflectionPoint)) {
+            //y-intercept
+            double interceptAtIndependent = yIntercepts(independent, INFO_PRECISION);
+            
+            if (!isnan(interceptAtIndependent) && interceptAtIndependent>=start && interceptAtIndependent<=end) {
                 double y;
-                if (implicitEquation) {
-                    y = implicitValues(inflectionByX, yCenter, INFO_PRECISION);
+                if (isImplicit) {
+                    y = interceptAtIndependent;
                 } else {
-                    y = function(inflectionByX);
+                    y = yForIndependent(interceptAtIndependent);
                 }
-                double slopeNum;
+                
+                double interceptInBounds = [self yInBoundsFromGraphY:y];
+                
+                if (CGRectContainsPoint(bounds, CGPointMake(yAxis, interceptInBounds)) && !veryClosePoints(interceptInBounds, previousYIntercept)) {//don't do it if too close to last one
+                    UIBezierPath *circleAtRoot = rootDrawing(interceptInBounds, NO);
+                    [paths addObject:circleAtRoot];
+                    previousYIntercept=interceptInBounds;
+                    
+                    if (ABS(y)<.00001) y=0;
+                    
+                    NSString *coord = [NSString stringWithFormat:@"(0, %g)", y];
+                    [self drawString:coord atPoint:CGPointMake(yAxis+5, interceptInBounds-4)];
+                }
+            }
+            
+            //max min
+            int times = 1+isPolar+isParametric;//do twice if polar or parametric
+            for (int time = 0; time<times; time++) {
+                BOOL xExtremes = (BOOL)time;
+                double maxMinByIndependent;
                 if (implicitEquation) {
-                    slopeNum = implicitSlopes(inflectionByX, yCenter, INFO_PRECISION);
+                    maxMinByIndependent = implicitExtrema(independent, second, INFO_PRECISION);
+                } else if (xExtremes) {
+                    maxMinByIndependent = xExtrema(independent, INFO_PRECISION);
                 } else {
-                    slopeNum = slope(inflectionByX);
+                    maxMinByIndependent = maxMins(independent, INFO_PRECISION);
+                }
+                
+                if (!isnan(maxMinByIndependent) && maxMinByIndependent>=start && maxMinByIndependent<=end) {
+                    double x = xForIndependent(maxMinByIndependent);
+                    double maxMinInBounds = [self xInBoundsFromGraphX:x];
+                    
+                    double y;
+                    if (implicitEquation) {
+                        y = implicitValues(x, second, INFO_PRECISION);
+                    } else {
+                        y = yForIndependent(maxMinByIndependent);
+                    }
+                    
+                    double slopeNum;//must check slope
+                    if (!xExtremes) {//should be horizontal
+                        if (isImplicit) {
+                            slopeNum = implicitSlopes(x, y, 0, INFO_PRECISION);
+                        } else {
+                            slopeNum = slope(maxMinByIndependent);
+                        }
+                    }
+                    if (xExtremes || ABS(slopeNum)<.001) {
+                        double yInBounds = [self yInBoundsFromGraphY:y];
+                        
+                        if (!(veryClosePoints(maxMinInBounds, previousMaxMinX)&&veryClosePoints(yInBounds, previousMaxMinY))) {//not too close to previous point
+                            if (CGRectContainsPoint(bounds, CGPointMake(maxMinInBounds, yInBounds))) {
+                                UIBezierPath *circleAtMaxMin = criticalValuePointDrawing(CGPointMake(maxMinInBounds, yInBounds), !xExtremes);
+                                
+                                [circleAtMaxMin setLineWidth:lineWidth];
+                                [paths addObject:circleAtMaxMin];
+                                previousMaxMinX=maxMinInBounds;
+                                previousMaxMinY = yInBounds;
+                                
+                                //x or y might be very close to 0. make them 0
+                                if (ABS(x)<.000001) x=0;
+                                if (ABS(y)<.000001) y=0;
+                                
+                                NSString *coord = [NSString stringWithFormat:@"(%g, %g)", x, y];
+                                [self drawString:coord atPoint:CGPointMake(maxMinInBounds+8, yInBounds-5)];
+                            }
+                        }
+                    }
+                }
+            }
+            
+            
+            //Inflection Points
+            double inflectionByIndependent;
+            if (implicitExtrema) {
+                inflectionByIndependent = implicitInflections(independent, second, INFO_PRECISION);
+            } else {
+                inflectionByIndependent = inflectionPoints(independent, INFO_PRECISION);
+            }
+            
+            if (!isnan(inflectionByIndependent) && inflectionByIndependent>=start && inflectionByIndependent<=end) {
+                double x = xForIndependent(inflectionByIndependent);
+                double inflectionInBounds = [self xInBoundsFromGraphX:x];
+                
+                double y;
+                if (isImplicit) {
+                    y = implicitValues(x, second, INFO_PRECISION);
+                } else {
+                    y = yForIndependent(inflectionByIndependent);
                 }
                 double yInBounds = [self yInBoundsFromGraphY:y];
                 
-                UIBezierPath *circleAtInflection = inflectionPointDrawing(CGPointMake(inflectionInBounds, yInBounds), slopeNum);
-                [paths addObject:circleAtInflection];
-                previousInflectionPoint=inflectionInBounds;
-                
-                NSString *coord = [NSString stringWithFormat:@"(%g, %g)", inflectionByX, y];
-                [self drawString:coord atPoint:CGPointMake(inflectionInBounds+8, yInBounds-5)];
+                if (!(veryClosePoints(inflectionInBounds, previousInflectionPointX) && veryClosePoints(yInBounds, previousInflectionPointY))) {
+                    
+                    if (CGRectContainsPoint(bounds, CGPointMake(inflectionInBounds, yInBounds))) {
+                        double slopeNum;
+                        if (isImplicit) {
+                            slopeNum = implicitSlopes(x, second, 0, INFO_PRECISION);
+                        } else {
+                            slopeNum = slope(inflectionByIndependent);
+                        }
+                        
+                        UIBezierPath *circleAtInflection = inflectionPointDrawing(CGPointMake(inflectionInBounds, yInBounds), slopeNum);
+                        [paths addObject:circleAtInflection];
+                        previousInflectionPointX=inflectionInBounds;
+                        previousInflectionPointY=yInBounds;
+                        
+                        //x or y might be very close to 0. make them 0
+                        if (ABS(x)<.000001) x=0;
+                        if (ABS(y)<.000001) y=0;
+                        
+                        NSString *coord = [NSString stringWithFormat:@"(%g, %g)", x, y];
+                        [self drawString:coord atPoint:CGPointMake(inflectionInBounds+8, yInBounds-5)];
+                    }
+                }
             }
         }
     }

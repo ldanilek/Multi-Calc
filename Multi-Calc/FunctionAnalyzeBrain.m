@@ -315,7 +315,7 @@ static int indexForStorageOfValueAtCreationIndex(int creationIndex) {//created i
                             directionIntervalStart = criticalPoint;
                         } else {
                             //check if closer to guess than other
-                            if (absolute(criticalPoint-inputGuess)<absolute(directionIntervalStart-inputGuess)) {
+                            if (ABS(criticalPoint-inputGuess)<ABS(directionIntervalStart-inputGuess)) {
                                 directionIntervalStart=criticalPoint;
                             }
                         }
@@ -326,7 +326,7 @@ static int indexForStorageOfValueAtCreationIndex(int creationIndex) {//created i
                             directionIntervalEnd = criticalPoint;
                         } else {
                             //check if closer to guess
-                            if (absolute(criticalPoint-inputGuess)<absolute(directionIntervalEnd-inputGuess)) {
+                            if (ABS(criticalPoint-inputGuess)<ABS(directionIntervalEnd-inputGuess)) {
                                 directionIntervalEnd=criticalPoint;
                             }
                         }
@@ -652,6 +652,9 @@ static NSString *display(double value) {
 }
 
 - (NSArray *)equationsForGraphing {
+    if (!self.expression) {
+        [self compute];
+    }
 	
     Equation *expression = [self.expression equationColored:[UIColor blackColor]];
     expression.displayInfo=YES;

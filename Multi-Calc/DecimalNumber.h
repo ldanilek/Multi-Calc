@@ -12,13 +12,6 @@
 //immutable (for use in static variables)
 @protocol MathExpressionProtocol;
 
-static double absolute(double value) {
-    if (value<0) {
-        return 0-value;
-    }
-    return value;
-}
-
 @interface DecimalNumber : NSObject <NSCoding, NSCopying>
 
 - (BOOL)isLessThan:(DecimalNumber *)other;

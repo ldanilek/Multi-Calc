@@ -119,6 +119,9 @@
 }
 
 - (NSArray *)equationsForGraphing {
+    if (!self.curve) {
+        [self compute];
+    }
     NSMutableArray *equations = [NSMutableArray arrayWithCapacity:DENSITY+5];
     
     Equation *curve= [self.curve equationColored:[UIColor blackColor]];

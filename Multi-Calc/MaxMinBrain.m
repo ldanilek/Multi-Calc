@@ -149,6 +149,9 @@
 }
 
 - (NSArray *)equationsForGraphing {
+    if (!self.expression) {
+        [self compute];
+    }
     Equation *expression = [self.expression equationColored:[UIColor blackColor]];
     expression.displayInfo=YES;
     

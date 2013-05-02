@@ -66,7 +66,7 @@
 }
 
 - (Root)maximaAndMinimaWithIndependentVariable:(NSString *)variable {//none
-    Root maxMin = ^double(double guess, int precision) {
+    Root maxMin = ^double(double guess, Precision precision) {
         return nan("constant has no max or min");//error
     };
     return maxMin;
@@ -123,75 +123,86 @@
 }
 
 //derivative is always 0
-- (ImplicitRoot)rootsOfDerivativeOf:(NSString *)independent withRespectTo:(NSString *)dependent {
-    return ^double(double guessX, double guessY, int precision) {
+- (ImplicitValue)rootsOfDerivativeOf:(NSString *)independent withRespectTo:(NSString *)dependent {
+    return ^double(double guessX, double guessY, Precision precision) {
         return guessX;
     };
 }
 
 //no inflection points
-- (ImplicitRoot)implicitInflectionsWithGuesses:(NSString *)guess :(NSString *)otherGuess {
-    return ^double(double guessX, double guessY, int precision) {
+- (ImplicitValue)implicitInflectionsWithGuesses:(NSString *)guess :(NSString *)otherGuess {
+    return ^double(double guessX, double guessY, Precision precision) {
         return nan("constant has no inflections");
     };
 }
 
 //no extrema
-- (ImplicitRoot)implicitExtremaWithGuesses:(NSString *)guess :(NSString *)otherGuess {
-    return ^double(double guessX, double guessY, int precision) {
+- (ImplicitValue)implicitExtremaWithGuesses:(NSString *)guess :(NSString *)otherGuess {
+    return ^double(double guessX, double guessY, Precision precision) {
         return nan("constant has no extremes");
     };
 }
 
-- (ImplicitRoot2)implicitRootWithGuesses:(NSString *)guess constant:(NSString *)constantVariable toBeZero:(NSString *)toBeZero {
-    double myDoubleValue = [self doubleValue];
-    BOOL isARoot = !myDoubleValue;
-    ImplicitRoot2 root;
-    if (isARoot) {
-        root = ^double(double guessX, double guessY, double guessZ, int precision) {
-            return guessX;
-        };
-    } else {
-        root = ^double(double guessX, double guessY, double guessZ, int precision) {
-            return nan("nonzero constant has no roots");
-        };
-    }
-    return root;
-}
-
 //slope of constant is zero
-- (ImplicitRoot)implicitSlopeWithGuesses:(NSString *)guess :(NSString *)otherGuess {
-    return ^double(double guessX, double guessY, int precision) {
+- (ImplicitValue)implicitSlopeWithGuesses:(NSString *)guess :(NSString *)otherGuess {
+    return ^double(double guessX, double guessY, Precision precision) {
         return 0.0;
     };
 }
 
-//slope iof constant is zero
-- (ImplicitRoot2)implicitSlopeWithIndependent:(NSString *)independent constant:(NSString *)constant dependent:(NSString *)dependent {
-    return ^double(double guessX, double guessY, double guessZ, int precision) {
-        return 0.0;
-    };
-}
-
-- (ImplicitRoot)implicitRootWithGuess:(NSString *)guess toBeZero:(NSString *)toBeZero {
+//system is like value
+- (ImplicitSystem)systemWithVariable:(NSString *)variable input:(NSString *)input {
     double myDoubleValue = [self doubleValue];
     BOOL isARoot = !myDoubleValue;
-    ImplicitRoot root;
+    ImplicitSystem root;
     if (isARoot) {
-        root = ^double(double guessX, double guessY, int precision) {
-            return guessX;
+        root = ^double(ImplicitValue xval, double guessX, double guess, Precision precision) {
+            return guess;
         };
     } else {
-        root = ^double(double guessX, double guessY, int precision) {
+        root = ^double(ImplicitValue xval, double guessX, double guessY, Precision precision) {
             return nan("nonzero constant has no roots");
         };
     }
     return root;
 }
 
-- (ImplicitRoot)solvedForDerivativeOf:(NSString *)independent withRespectTo:(NSString *)dependent {
+//system is like value
+- (ImplicitSystem2)systemWithVariable:(NSString *)variable inputs:(NSString *)input1 :(NSString *)input2{
+    double myDoubleValue = [self doubleValue];
+    BOOL isARoot = !myDoubleValue;
+    ImplicitSystem2 root;
+    if (isARoot) {
+        root = ^double(ImplicitValue xval, double guessX, ImplicitValue yval, double guessY, double guess, Precision precision) {
+            return guess;
+        };
+    } else {
+        root = ^double(ImplicitValue xval, double guessX, ImplicitValue yval, double guessY, double guess, Precision precision) {
+            return nan("nonzero constant has no roots");
+        };
+    }
+    return root;
+}
+
+- (ImplicitValue)implicitRootWithGuess:(NSString *)guess toBeZero:(NSString *)toBeZero {
+    double myDoubleValue = [self doubleValue];
+    BOOL isARoot = !myDoubleValue;
+    ImplicitValue root;
+    if (isARoot) {
+        root = ^double(double guessX, double guessY, Precision precision) {
+            return guessX;
+        };
+    } else {
+        root = ^double(double guessX, double guessY, Precision precision) {
+            return nan("nonzero constant has no roots");
+        };
+    }
+    return root;
+}
+
+- (ImplicitValue)solvedForDerivativeOf:(NSString *)independent withRespectTo:(NSString *)dependent {
     //slope is zero
-    return ^(double x, double y, int precision) {
+    return ^(double x, double y, Precision precision) {
         return 0.0;
     };
 }
@@ -201,11 +212,11 @@
     BOOL isARoot = !myDoubleValue;
     ImplicitValue root;
     if (isARoot) {
-        root = ^(double x, double guess, int precision) {
+        root = ^(double x, double guess, Precision precision) {
             return guess;
         };
     } else {
-        root = ^(double x, double guess, int precision) {
+        root = ^(double x, double guess, Precision precision) {
             return nan("nonzero constant has no roots");
         };
     }
@@ -217,11 +228,11 @@
     BOOL isARoot = !myDoubleValue;
     ImplicitValue root;
     if (isARoot) {
-        root = ^(double x, double guess, int precision) {
+        root = ^(double x, double guess, Precision precision) {
             return guess;
         };
     } else {
-        root = ^(double x, double guess, int precision) {
+        root = ^(double x, double guess, Precision precision) {
             return nan("nonzero constant has no roots");
         };
     }
@@ -233,11 +244,11 @@
     BOOL isARoot = !myDoubleValue;
     Root root;
     if (isARoot) {
-        root = ^(double guess, int precision) {
+        root = ^(double guess, Precision precision) {
             return guess;
         };
     } else {
-        root = ^(double guess, int precision) {
+        root = ^(double guess, Precision precision) {
             return nan("nonzero constant has no root");
         };
     }
@@ -265,16 +276,20 @@
     };
 }
 
-- (ImplicitRoot)rootWithVariable:(NSString *)variable constants:(NSString *)const1 :(NSString *)const2 {
+- (BOOL)containsSubexpression:(ExpressionType)subexpression {
+    return [self isEqualTo:subexpression];
+}
+
+- (ImplicitValue)rootWithVariable:(NSString *)variable constants:(NSString *)const1 :(NSString *)const2 {
     double myDoubleValue = [self doubleValue];
     BOOL isARoot = !myDoubleValue;
     ImplicitValue root;
     if (isARoot) {
-        root = ^(double x, double guess, int precision) {
+        root = ^(double x, double guess, Precision precision) {
             return guess;
         };
     } else {
-        root = ^(double x, double guess, int precision) {
+        root = ^(double x, double guess, Precision precision) {
             return nan("nonzero constant has no roots");
         };
     }
@@ -400,7 +415,7 @@
 }
 
 - (Root)inflectionPointWithVariable:(NSString *)variable {
-    return ^double(double x, int precision) {
+    return ^double(double x, Precision precision) {
         return nan("constant never inflects");//never inflecting
     };
 }
@@ -418,11 +433,11 @@
 - (Root)solveWhenEqualTo:(id<MathExpressionProtocol>)other {
     if ([self isEqualTo:other]) {
         double myNumber = [self doubleValue];
-        return ^double(double x, int precision) {
+        return ^double(double x, Precision precision) {
             return myNumber;
         };
     } else {
-        return ^double(double x, int precision) {
+        return ^double(double x, Precision precision) {
             return nan("constant cannot be made equal to anything");
         };
     }

@@ -94,4 +94,9 @@ typedef enum {
 
 - (BOOL)niceNumber;
 
+//+ (ImplicitValue)implicitRootWithSlope:(ImplicitValue)slope value:(ImplicitValue)implicitValue;//newton's method
++ (Root)rootWithSlope:(Function)slope value:(Function)value;//newton's method
++ (Function)derivativeOfFunction:(Function)function;//uses numerical derivative
++ (Root)rootsOfFunction:(Function)function;
+
 @end

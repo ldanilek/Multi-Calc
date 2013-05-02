@@ -11,14 +11,51 @@
 #import "Variables.h"
 #define CURSOR_BLINK_TIME .56
 
-@interface ScientificCalcController() <VariablePickerPresenterProtocol>
+@interface ScientificCalcController() <VariablePickerPresenterProtocol, UIActionSheetDelegate, UIAlertViewDelegate>
 @property (retain, readonly) ScientificBrain *brain;
 @end
 
 @implementation ScientificCalcController
 
+#define COPY_EXPRESSION @"Copy expression"
+#define COPY_ANSWER @"Copy answer"
+#define PASTE @"Paste"
+#define STORE_VAR @"Store in variable"
+
 - (IBAction)longTapOnExpression:(UIGestureRecognizer *)sender {
-    [self addToDisplayCharacter:[NSString stringWithFormat:@"(%@)", pasteString()]];
+    if (pasteString().length) {
+        [[[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:nil otherButtonTitles:STORE_VAR, PASTE, COPY_ANSWER, COPY_EXPRESSION, nil] showFromRect:sender.view.frame inView:self.view animated:YES];
+    } else {//nothing to paste
+        [[[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:nil otherButtonTitles: STORE_VAR, COPY_ANSWER, COPY_EXPRESSION, nil] showFromRect:sender.view.frame inView:self.view animated:YES];
+    }
+}
+
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
+    if (alertView.cancelButtonIndex!=buttonIndex) {
+        NSString *varName = [alertView textFieldAtIndex:0].text;
+        [Variables setVariable:varName toValue:[self.brain computeExpression:self.display2.text]];
+    }
+}
+
+- (BOOL)alertViewShouldEnableFirstOtherButton:(UIAlertView *)alertView {
+    return [alertView textFieldAtIndex:0].text.length;
+}
+
+- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
+    if (actionSheet.cancelButtonIndex!=buttonIndex) {
+        NSString *title = [actionSheet buttonTitleAtIndex:buttonIndex];
+        if ([title isEqualToString:COPY_EXPRESSION]) {
+            copyString(self.display1.text);
+        } else if ([title isEqualToString:COPY_ANSWER]) {
+            copyString(self.display2.text);
+        } else if ([title isEqualToString:PASTE]) {
+            [self addToDisplayCharacter:[NSString stringWithFormat:@"(%@)", pasteString()]];
+        } else if ([title isEqualToString:STORE_VAR]) {
+            UIAlertView *store = [[UIAlertView alloc] initWithTitle:@"Input Variable Name" message:[@"Variable name for storing: " stringByAppendingString:self.display2.text] delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Store", nil];
+            store.alertViewStyle=UIAlertViewStylePlainTextInput;
+            [store show];
+        }
+    }
 }
 
 - (void)variablePicker:(VariablePickerTableViewController *)variablePicker pickedVariableOrConstant:(NSString *)variableOrConstant withValue:(NSString *)variableValue {
