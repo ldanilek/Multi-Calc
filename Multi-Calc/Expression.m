@@ -500,7 +500,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         } else if (myOperation==OperationPermutation) {
             Function3Inputs secondOperandFunction = [[self.additionalOperands lastObject] functionWithVariables:var1 :var2 :var3];
             Function3Inputs previousFunction = myFunction;
-            myFunction=^(double x, double y, double z) {
+            myFunction=^double(double x, double y, double z) {
                 double first = previousFunction(x,y,z);
                 double second = secondOperandFunction(x,y,z);
                 return permutation(first, second);
@@ -508,7 +508,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         } else if (myOperation==OperationCombination) {
             Function3Inputs secondOperandFunction = [[self.additionalOperands lastObject] functionWithVariables:var1 :var2 :var3];
             Function3Inputs previousFunction = myFunction;
-            myFunction=^(double x, double y, double z) {
+            myFunction=^double(double x, double y, double z) {
                 double first = previousFunction(x,y,z);
                 double second = secondOperandFunction(x,y,z);
                 return combination(first, second);
@@ -1698,6 +1698,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         simplified = [self copy];
         
         //check to see if overall value is an integer
+        //maybe don't do this.
         if ([simplified niceNumber]) {
             return [Expression expressionForValue:[simplified numberValue]];
         }
@@ -1765,9 +1766,12 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                                 
                                 NumberValue *multiplied = [[factor multiplyBy:otherFactor] numberValue];
                                 if (ABS([[multiplied real] doubleValue]-1)<.00000001 && [[multiplied imaginary] isZero]) {
-                                    if (![factor isEqualTo:[DecimalNumber one]]&&![factor isEqualTo:[DecimalNumber negativeOne]]) {
-                                        NSLog(@"Factor:%@ and Factor:%@ cancel, changing %@", factor, otherFactor, simplified);
-                                        ExpressionType simplifiedWithOneFactored = [simplified factorOut:factor];
+                                    
+                                    NSLog(@"Factor:%@ and Factor:%@ cancel, changing %@", factor, otherFactor, simplified);
+                                        
+                                    ExpressionType simplifiedWithOneFactored = [simplified factorOut:factor];
+                                    
+                                    if (![simplifiedWithOneFactored isEqualTo:simplified]) {
                                         if ([[simplifiedWithOneFactored factors:cancel] containsExpression:otherFactor]) {
                                             simplified=[simplifiedWithOneFactored factorOut:otherFactor];
                                             if ([simplified respondsToSelector:@selector(simplifyOperands:)]) {
@@ -1775,6 +1779,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                                             }
                                         }
                                         NSLog(@"Into %@", simplified);
+                                        return [simplified simplified:cancel];
                                         if (![simplified isKindOfClass:[self class]]) {
                                             return simplified;
                                         }
@@ -2739,6 +2744,14 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                 [factors addObject:[factor squareRoot]];
             }
         }
+    } else if (self.operation==OperationFactorial) {
+        ExpressionType operand = self.operand;
+        ExpressionType factor = [DecimalNumber two];
+        ExpressionType one = [DecimalNumber one];
+        while ([operand value]-0.1>[factor value]) {
+            [factors addObject:factor];
+            factor = [factor add:one cancel:nil];
+        }
     }
     [factors addObject:[self copy]];
     return factors;
@@ -2848,6 +2861,25 @@ static ExpressionType expressionNegative(ExpressionType operand) {
             factored.operand=[factored.operand factorOut:factor];
         }
         
+    } else if (self.operation==OperationFactorial) {
+        if ([factor isKindOfClass:[Expression class]] && [(Expression *)factor operation]==OperationFactorial) {
+            ;
+        }
+        if ([factor isKindOfClass:[DecimalNumber class]]&&([(DecimalNumber *)factor doubleValue]<[self.operand numberValue].value)) {
+            NSMutableArray *factors = [@[] mutableCopy];
+            ExpressionType operand = self.operand;
+            ExpressionType subfactor = [DecimalNumber two];
+            ExpressionType one = [DecimalNumber one];
+            while ([operand value]-0.1>[subfactor value]) {
+                if (![subfactor isEqualTo:factor]) {
+                    [factors addObject:subfactor];
+                }
+                subfactor = [subfactor add:one cancel:nil];
+            }
+            [factors addObject:subfactor];
+            factored = [Expression expressionType:OperationMultiply allOperands:[factors copy]];
+        }
+    
     } else {
         NSLog(@"Operation factoring unsupported");
     }

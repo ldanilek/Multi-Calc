@@ -470,7 +470,7 @@ static BOOL iPad(void) {
         if (![currentEquations containsObject:hashableOldEquation]) {//uh oh... compatibility issue
             [self resetDefaultEquations];
             [self storeEquation:newEquation];
-//#warning BAD
+#warning BAD
             abort();//bad bad bad bad bad!
         }
         int indexOfOld = (int)[currentEquations indexOfObject:hashableOldEquation];

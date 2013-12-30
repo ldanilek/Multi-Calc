@@ -11,6 +11,28 @@
 
 #pragma mark Utility methods
 
+static int randint(int lower, int higher) {
+    int range = higher-lower+1;
+    int randomNumber = 0;
+    if (range>0) {
+        randomNumber = rand()%range+lower;
+    } else {
+        randomNumber = lower;
+    }
+    return randomNumber;
+};
+
+static double uniform(double lower, double higher) {
+    double range = higher-lower+1;
+    double randomNumber = 0;
+    if (range>0) {
+        randomNumber = rand()/RAND_MAX*range+lower;
+    } else {
+        randomNumber = lower;
+    }
+    return randomNumber;
+};
+
 static void copyString(NSString *stringToCopy) {
     UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
     pasteboard.string=stringToCopy;
@@ -19,6 +41,10 @@ static void copyString(NSString *stringToCopy) {
 static NSString *pasteString(void) {
     UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
     return pasteboard.string;
+}
+
+static BOOL iOS7() {
+    return [[[UIDevice currentDevice] systemVersion] intValue]>=7;
 }
 
 #import <AudioToolbox/AudioToolbox.h>
@@ -57,7 +83,7 @@ typedef enum {
 @end
 
 #pragma mark - Utilities
-
+/*
 static void playSound()
 {
     SystemSoundID alertSound;
@@ -76,4 +102,4 @@ static void playGoodSound()
     AudioServicesCreateSystemSoundID ((__bridge CFURLRef)soundFileURL, &alertSound);
     AudioServicesPlayAlertSound(alertSound);
     AudioServicesDisposeSystemSoundID(alertSound);
-}
+}*/

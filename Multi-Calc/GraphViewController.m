@@ -26,11 +26,14 @@
 @synthesize brain=_brain;
 
 - (void)setUpGestures {
-    UIPanGestureRecognizer *pangesture = [[UIPanGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(scroll:)];
-    UIPinchGestureRecognizer *pinchgesture = [[UIPinchGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(zoom:)];
-    UITapGestureRecognizer *doubleTap = [[UITapGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(doubleTap:)];
+    SEL scrollSelector = sel_registerName("scroll:");
+    UIPanGestureRecognizer *pangesture = [[UIPanGestureRecognizer alloc] initWithTarget:self.graphView action:scrollSelector];
+    SEL zoomSelector = sel_registerName("zoom:");
+    UIPinchGestureRecognizer *pinchgesture = [[UIPinchGestureRecognizer alloc] initWithTarget:self.graphView action:zoomSelector];
+    SEL doubleTapSelector = sel_registerName("doubleTap:");
+    UITapGestureRecognizer *doubleTap = [[UITapGestureRecognizer alloc] initWithTarget:self.graphView action:doubleTapSelector];
     doubleTap.numberOfTapsRequired=2;
-    UITapGestureRecognizer *zoomOutTapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self.graphView action:@selector(doubleTap:)];
+    UITapGestureRecognizer *zoomOutTapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self.graphView action:doubleTapSelector];
     zoomOutTapGesture.numberOfTapsRequired=2;
     zoomOutTapGesture.numberOfTouchesRequired=2;
     [self.graphView addGestureRecognizer:zoomOutTapGesture];

@@ -16,17 +16,21 @@
 
 static void swizzle(void) {
     //do this to save hours of debugging 6/3/12
+    SEL colorStroke = sel_registerName("colorStroke");
+    SEL colorFill = sel_registerName("colorFill");
+    SEL strokeSel = sel_registerName("stroke");
+    SEL fillSel = sel_registerName("fill");
     
-    Method strokeColor = class_getInstanceMethod([UIBezierPath class], @selector(colorStroke));
-    Method stroke = class_getInstanceMethod([UIBezierPath class], @selector(stroke));
+    Method strokeColor = class_getInstanceMethod([UIBezierPath class], colorStroke);
+    Method stroke = class_getInstanceMethod([UIBezierPath class], strokeSel);
     method_exchangeImplementations(strokeColor, stroke);
     
-    Method fillColor = class_getInstanceMethod([UIBezierPath class], @selector(colorFill));
-    Method fill = class_getInstanceMethod([UIBezierPath class], @selector(fill));
+    Method fillColor = class_getInstanceMethod([UIBezierPath class], colorFill);
+    Method fill = class_getInstanceMethod([UIBezierPath class], fillSel);
     method_exchangeImplementations(fillColor, fill);
     
-    Method oldStringFromNumber = class_getInstanceMethod([NSNumberFormatter class], @selector(stringFromNumber:));
-    Method newStringFromNumber = class_getInstanceMethod([NSNumberFormatter class], @selector(filteredStringFromNumber:));
+    Method oldStringFromNumber = class_getInstanceMethod([NSNumberFormatter class], sel_registerName("stringFromNumber:"));
+    Method newStringFromNumber = class_getInstanceMethod([NSNumberFormatter class], sel_registerName("filteredStringFromNumber:"));
     method_exchangeImplementations(oldStringFromNumber, newStringFromNumber);
     
 }

@@ -7,6 +7,7 @@
 //
 
 #import "ProgramQuikCalc.h"
+#import "Variables.h"
 
 @implementation ProgramQuikCalc
 
@@ -64,7 +65,7 @@
     textField.text=@"";
     return YES;
 }
-
+/*
 - (void)maybeSaveAnswer:(UITapGestureRecognizer *)tap {
     CGPoint point = [tap locationInView:self.tapSensitiveView];
     if (CGRectContainsPoint(_answerLabel.frame, point)) {
@@ -73,12 +74,51 @@
         [alert show];
     }
 }
+*/
+- (IBAction)maybeSaveAnswer:(UITapGestureRecognizer *)tap
+{
+    NSString *setter = [self.answerLabel text];
+    UIActionSheet *alert = [[UIActionSheet alloc] initWithTitle:setter delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:nil otherButtonTitles:@"Copy", @"Store in X", @"Store in Variable", nil];
+    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
+        [alert showFromRect:self.answerLabel.frame inView:self.view animated:YES];
+    } else {
+        [alert showInView:self.view];
+    }
+}
 
+- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
+    if (buttonIndex!=[actionSheet cancelButtonIndex]) {
+        NSString *toStore = actionSheet.title;
+        NSString *buttonTitle = [actionSheet buttonTitleAtIndex:buttonIndex];
+        if ([buttonTitle isEqualToString:@"Copy"]) {
+            copyString(toStore);
+        } else if ([buttonTitle isEqualToString:@"Store in X"]) {
+            [Variables setVariable:@"X" toValue:[toStore analyzeExpression]];
+        } else if ([buttonTitle containsString:@"Variable"]) {
+            UIAlertView *nameOfVariable = [[UIAlertView alloc] initWithTitle:@"Input Variable Name" message:[NSString stringWithFormat:@"Where to store '%@'", toStore] delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Store", nil];//if change message, change interpretation below
+            nameOfVariable.alertViewStyle=UIAlertViewStylePlainTextInput;
+            [nameOfVariable show];
+        }
+    }
+}
+
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
+    if (buttonIndex!=[alertView cancelButtonIndex]) {
+        NSString *toStore = [[alertView.message substringFromIndex:16] deleteLastCharacter];
+        NSString *variableName = [alertView textFieldAtIndex:0].text;
+        [Variables setVariable:variableName toValue:[toStore analyzeExpression]];
+    }
+}
+
+- (BOOL)alertViewShouldEnableFirstOtherButton:(UIAlertView *)alertView {
+    return [alertView textFieldAtIndex:0].text.length;
+}
+/*
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
     if (!buttonIndex==alertView.cancelButtonIndex) {
         [[alertView.message deleteFirst:@"?"] analyzeVariableSetter];
     }
-}
+}*/
 
 - (void)viewDidAppear:(BOOL)animated
 {
@@ -142,6 +182,7 @@
         cell.textLabel.textAlignment=UITextAlignmentRight;
     }
     cell.textLabel.textColor=[UIColor whiteColor];
+    cell.backgroundColor=[UIColor blackColor];
     return cell;
 }
 

@@ -7,6 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		9B01F703177F9E98005B1179 /* MCUnit.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B01F701177F9E98005B1179 /* MCUnit.h */; };
+		9B01F704177F9E98005B1179 /* MCUnit.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B01F702177F9E98005B1179 /* MCUnit.m */; };
+		9B01F707177FA061005B1179 /* MCSubUnit.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B01F705177FA061005B1179 /* MCSubUnit.h */; };
+		9B01F708177FA061005B1179 /* MCSubUnit.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B01F706177FA061005B1179 /* MCSubUnit.m */; };
+		9B01F70B1780F533005B1179 /* UnitTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B01F70A1780F533005B1179 /* UnitTests.m */; };
 		9B06050F14D52AE000C00CF0 /* Logo.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B06050E14D52AE000C00CF0 /* Logo.png */; };
 		9B06702B14FD9E9B00D4D44E /* MathTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B06702A14FD9E9B00D4D44E /* MathTests.m */; };
 		9B06B18B1515036F00C59726 /* GraphViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B06B18A1515036F00C59726 /* GraphViewController.m */; };
@@ -88,6 +93,7 @@
 		9B5C2F75160E7A980029889B /* DecimalNumber.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B5C2F73160E7A980029889B /* DecimalNumber.h */; };
 		9B5C2F76160E7A980029889B /* DecimalNumber.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5C2F74160E7A980029889B /* DecimalNumber.m */; };
 		9B5C2F77160E7A980029889B /* DecimalNumber.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5C2F74160E7A980029889B /* DecimalNumber.m */; };
+		9B5E248B186926CD001DF371 /* DataTest.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B5E248A186926CD001DF371 /* DataTest.m */; };
 		9B639C73155C8C4B0001F45C /* Expression.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B639C72155C8C4B0001F45C /* Expression.m */; };
 		9B639C7C155DA3880001F45C /* NSSet+Expression.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B639C7B155DA3880001F45C /* NSSet+Expression.m */; };
 		9B6A6B3915A7B77700FA44BB /* UITabBarController+Rotation.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B6A6B3715A7B77700FA44BB /* UITabBarController+Rotation.h */; };
@@ -262,7 +268,6 @@
 		9BB057831501B5460036207D /* ConwayBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BB057821501B5460036207D /* ConwayBrain.m */; };
 		9BB0F9AD158164B20051374F /* NSObject+Convenience.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BB0F9AB158164B20051374F /* NSObject+Convenience.h */; };
 		9BB0F9AE158164B20051374F /* NSObject+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BB0F9AC158164B20051374F /* NSObject+Convenience.m */; };
-		9BB9E2C51664475D003F142C /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BB9E2C41664475D003F142C /* Default-568h@2x.png */; };
 		9BBAE367166BF5D200BCA6A3 /* FunctionAnalyzeBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BBAE365166BF5D200BCA6A3 /* FunctionAnalyzeBrain.h */; };
 		9BBAE368166BF5D200BCA6A3 /* FunctionAnalyzeBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BBAE366166BF5D200BCA6A3 /* FunctionAnalyzeBrain.m */; };
 		9BCFC78815A8DBF900A38881 /* InvestmentBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BCFC78615A8DBF800A38881 /* InvestmentBrain.h */; };
@@ -311,6 +316,12 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		9B01F701177F9E98005B1179 /* MCUnit.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MCUnit.h; sourceTree = "<group>"; };
+		9B01F702177F9E98005B1179 /* MCUnit.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MCUnit.m; sourceTree = "<group>"; };
+		9B01F705177FA061005B1179 /* MCSubUnit.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MCSubUnit.h; sourceTree = "<group>"; };
+		9B01F706177FA061005B1179 /* MCSubUnit.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MCSubUnit.m; sourceTree = "<group>"; };
+		9B01F7091780F533005B1179 /* UnitTests.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UnitTests.h; sourceTree = "<group>"; };
+		9B01F70A1780F533005B1179 /* UnitTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UnitTests.m; sourceTree = "<group>"; };
 		9B06050E14D52AE000C00CF0 /* Logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Logo.png; sourceTree = "<group>"; };
 		9B06702914FD9E9B00D4D44E /* MathTests.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MathTests.h; sourceTree = "<group>"; };
 		9B06702A14FD9E9B00D4D44E /* MathTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MathTests.m; sourceTree = "<group>"; };
@@ -365,6 +376,7 @@
 		9B58415914F1E254004A487A /* VariablePickerTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VariablePickerTableViewController.m; sourceTree = "<group>"; };
 		9B5C2F73160E7A980029889B /* DecimalNumber.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DecimalNumber.h; sourceTree = "<group>"; };
 		9B5C2F74160E7A980029889B /* DecimalNumber.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DecimalNumber.m; sourceTree = "<group>"; };
+		9B5E248A186926CD001DF371 /* DataTest.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DataTest.m; sourceTree = "<group>"; };
 		9B639C71155C8C4B0001F45C /* Expression.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Expression.h; sourceTree = "<group>"; };
 		9B639C72155C8C4B0001F45C /* Expression.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Expression.m; sourceTree = "<group>"; };
 		9B639C7A155DA3870001F45C /* NSSet+Expression.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSSet+Expression.h"; sourceTree = "<group>"; };
@@ -602,7 +614,6 @@
 		9BB0F9AC158164B20051374F /* NSObject+Convenience.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSObject+Convenience.m"; sourceTree = "<group>"; };
 		9BB5C57614D0E86600B58C92 /* MultiCalcProtocol.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MultiCalcProtocol.h; sourceTree = "<group>"; };
 		9BB5D4CB16F8D9E3007DFA67 /* MathExpressionProtocol.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MathExpressionProtocol.h; sourceTree = "<group>"; };
-		9BB9E2C41664475D003F142C /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x.png"; sourceTree = "<group>"; };
 		9BBAE365166BF5D200BCA6A3 /* FunctionAnalyzeBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FunctionAnalyzeBrain.h; sourceTree = "<group>"; };
 		9BBAE366166BF5D200BCA6A3 /* FunctionAnalyzeBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FunctionAnalyzeBrain.m; sourceTree = "<group>"; };
 		9BCFC78615A8DBF800A38881 /* InvestmentBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = InvestmentBrain.h; sourceTree = "<group>"; };
@@ -989,7 +1000,6 @@
 		9B70354014CFDE1D000D5F41 = {
 			isa = PBXGroup;
 			children = (
-				9BB9E2C41664475D003F142C /* Default-568h@2x.png */,
 				9B70355514CFDE1F000D5F41 /* Multi-Calc */,
 				9B70357614CFDE20000D5F41 /* Multi-CalcTests */,
 				9B26621E15A1DE720000750F /* Multi-Calc Mac */,
@@ -1075,6 +1085,9 @@
 				9B70357D14CFDE20000D5F41 /* Multi_CalcTests.m */,
 				9B06702914FD9E9B00D4D44E /* MathTests.h */,
 				9B06702A14FD9E9B00D4D44E /* MathTests.m */,
+				9B5E248A186926CD001DF371 /* DataTest.m */,
+				9B01F7091780F533005B1179 /* UnitTests.h */,
+				9B01F70A1780F533005B1179 /* UnitTests.m */,
 				9B70357714CFDE20000D5F41 /* Supporting Files */,
 			);
 			path = "Multi-CalcTests";
@@ -1199,6 +1212,10 @@
 				9B5388AB1512A3D00063F2F6 /* NSString+FuntionAnalyzation.m */,
 				9B5C2F73160E7A980029889B /* DecimalNumber.h */,
 				9B5C2F74160E7A980029889B /* DecimalNumber.m */,
+				9B01F701177F9E98005B1179 /* MCUnit.h */,
+				9B01F702177F9E98005B1179 /* MCUnit.m */,
+				9B01F705177FA061005B1179 /* MCSubUnit.h */,
+				9B01F706177FA061005B1179 /* MCSubUnit.m */,
 				9BB5D4CB16F8D9E3007DFA67 /* MathExpressionProtocol.h */,
 				9BFD91831638755F00157F51 /* DecimalNumber+Expression.h */,
 				9BFD91841638755F00157F51 /* DecimalNumber+Expression.m */,
@@ -1310,6 +1327,8 @@
 				9BFD91851638755F00157F51 /* DecimalNumber+Expression.h in Headers */,
 				9BBAE367166BF5D200BCA6A3 /* FunctionAnalyzeBrain.h in Headers */,
 				9BD7414016FA43BE00099994 /* MCCancel.h in Headers */,
+				9B01F703177F9E98005B1179 /* MCUnit.h in Headers */,
+				9B01F707177FA061005B1179 /* MCSubUnit.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1395,8 +1414,13 @@
 		9B70354214CFDE1D000D5F41 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 0460;
+				LastUpgradeCheck = 0500;
 				ORGANIZATIONNAME = "Ship Shape";
+				TargetAttributes = {
+					9B70354A14CFDE1F000D5F41 = {
+						DevelopmentTeam = DH36U6763S;
+					};
+				};
 			};
 			buildConfigurationList = 9B70354514CFDE1D000D5F41 /* Build configuration list for PBXProject "Multi-Calc" */;
 			compatibilityVersion = "Xcode 3.2";
@@ -1510,7 +1534,6 @@
 				9B72787F15EB18CA00C80845 /* DeleteButton.png in Resources */,
 				9B82D43516000985003F018C /* GraphVertexShader.glsl in Resources */,
 				9B82D43716000A18003F018C /* GraphFragmentShader.glsl in Resources */,
-				9BB9E2C51664475D003F142C /* Default-568h@2x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1727,6 +1750,8 @@
 				9BFD91861638755F00157F51 /* DecimalNumber+Expression.m in Sources */,
 				9BBAE368166BF5D200BCA6A3 /* FunctionAnalyzeBrain.m in Sources */,
 				9BD7414116FA43BE00099994 /* MCCancel.m in Sources */,
+				9B01F704177F9E98005B1179 /* MCUnit.m in Sources */,
+				9B01F708177FA061005B1179 /* MCSubUnit.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1736,6 +1761,8 @@
 			files = (
 				9B70357E14CFDE20000D5F41 /* Multi_CalcTests.m in Sources */,
 				9B06702B14FD9E9B00D4D44E /* MathTests.m in Sources */,
+				9B01F70B1780F533005B1179 /* UnitTests.m in Sources */,
+				9B5E248B186926CD001DF371 /* DataTest.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1825,7 +1852,6 @@
 		9B26624315A1DE730000750F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -1854,7 +1880,6 @@
 		9B26624415A1DE730000750F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -1883,7 +1908,6 @@
 		9B26624515A1DE730000750F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/Multi-Calc Mac.app/Contents/MacOS/Multi-Calc Mac";
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
@@ -1907,7 +1931,6 @@
 		9B26624615A1DE730000750F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
 				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/Multi-Calc Mac.app/Contents/MacOS/Multi-Calc Mac";
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
@@ -1932,14 +1955,15 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
 				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_BOOL_CONVERSION = NO;
+				CLANG_WARN_CONSTANT_CONVERSION = NO;
+				CLANG_WARN_EMPTY_BODY = NO;
 				CLANG_WARN_ENUM_CONVERSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek";
+				CODE_SIGN_IDENTITY = "iPhone Developer: christopher danilek (W327C25K3N)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: christopher danilek (W327C25K3N)";
 				COPY_PHASE_STRIP = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
@@ -1950,13 +1974,17 @@
 				);
 				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
 				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
-				GCC_WARN_ABOUT_MISSING_PROTOTYPES = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = NO;
+				GCC_WARN_ABOUT_MISSING_PROTOTYPES = NO;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = NO;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = NO;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 4.3;
-				PROVISIONING_PROFILE = "9405914E-7AFE-420C-9237-BA4708B055D7";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "9405914E-7AFE-420C-9237-BA4708B055D7";
+				ONLY_ACTIVE_ARCH = YES;
+				PROVISIONING_PROFILE = "80A53CEA-31EF-43AB-B73A-DFC616501A56";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "80A53CEA-31EF-43AB-B73A-DFC616501A56";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -1966,25 +1994,29 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
 				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_BOOL_CONVERSION = NO;
+				CLANG_WARN_CONSTANT_CONVERSION = NO;
+				CLANG_WARN_EMPTY_BODY = NO;
 				CLANG_WARN_ENUM_CONVERSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek";
+				CODE_SIGN_IDENTITY = "iPhone Developer: christopher danilek (W327C25K3N)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: christopher danilek (W327C25K3N)";
 				COPY_PHASE_STRIP = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
-				GCC_WARN_ABOUT_MISSING_PROTOTYPES = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = NO;
+				GCC_WARN_ABOUT_MISSING_PROTOTYPES = NO;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = NO;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = NO;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 4.3;
 				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
-				PROVISIONING_PROFILE = "9405914E-7AFE-420C-9237-BA4708B055D7";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "9405914E-7AFE-420C-9237-BA4708B055D7";
+				PROVISIONING_PROFILE = "80A53CEA-31EF-43AB-B73A-DFC616501A56";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "80A53CEA-31EF-43AB-B73A-DFC616501A56";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
@@ -2005,8 +2037,8 @@
 					"\"$(SRCROOT)/Multi-Calc/TestFlightSDK1\"",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "6F19DEB1-DCF8-4EF5-A2A0-86FCD204F668";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "6F19DEB1-DCF8-4EF5-A2A0-86FCD204F668";
+				PROVISIONING_PROFILE = "80A53CEA-31EF-43AB-B73A-DFC616501A56";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "80A53CEA-31EF-43AB-B73A-DFC616501A56";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
@@ -2026,8 +2058,8 @@
 					"\"$(SRCROOT)/Multi-Calc/TestFlightSDK1\"",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "6F19DEB1-DCF8-4EF5-A2A0-86FCD204F668";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "6F19DEB1-DCF8-4EF5-A2A0-86FCD204F668";
+				PROVISIONING_PROFILE = "80A53CEA-31EF-43AB-B73A-DFC616501A56";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "80A53CEA-31EF-43AB-B73A-DFC616501A56";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};

@@ -44,7 +44,7 @@
 - (NumberCoordinate *)analyzePoint;
 - (NumberValue *)analyzeExpression;
 - (NumberValue *)analyzeVariableSetter;
-- (NSMutableDictionary *)analyze;//don't copy immediately, still being added to
+- (NSDictionary *)analyze;//actually mutable. don't copy immediately, still being added to
 
 - (NSString *)convertBase:(int)base toBase:(int)base;
 

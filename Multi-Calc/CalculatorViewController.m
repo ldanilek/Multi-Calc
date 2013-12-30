@@ -17,7 +17,7 @@
 #import "CalculatorBrain.h"
 #import "CalculatorButtonsView.h"
 
-@interface CalculatorViewController() <UIActionSheetDelegate>
+@interface CalculatorViewController() <UIActionSheetDelegate, CalculatorViewControllerProtocol>
 @property (weak, nonatomic) IBOutlet UIPageControl *pageControl;
 + (NSString *)insertString:(NSString *)inserted intoString:(NSString *)superstring atIndex:(unsigned int)index;
 - (void)performScroll;
@@ -280,7 +280,7 @@
     [self noBlinkingOrCursor];
     if ([operation isEqualToString:@"="]) {//=
         [self equals];
-    } else if ([operation isEqual:@"⬅"]) {
+    } else if ([operation isEqual:@"⬅"]||[operation isEqualToString:@"del"]) {
         [self.brain deleteCharacter];
         [self expressionsChanged];
     } else {
@@ -574,8 +574,8 @@
     [self loadButtons];
     [self.tabBarController.class attemptRotationToDeviceOrientation];
     UINavigationBar *navBar = self.navigationController.navigationBar;
-    navBar.tintColor=[UIColor colorWithRed:0 green:0 blue:.2 alpha:1];
-    navBar.translucent = NO;
+    //navBar.tintColor=[UIColor colorWithRed:0 green:0 blue:.2 alpha:1];
+    //navBar.translucent = NO;
     if (self.brain.rpn) {
         navBar.tintColor=self.view.backgroundColor;
         self.title=@"RPN Calculation";
@@ -679,7 +679,7 @@ static BOOL fourInchScreen(void) {
     }
     return identifier;
 }
-
+/*
 - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
     [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
     
@@ -702,7 +702,7 @@ static BOOL fourInchScreen(void) {
         }
     }
     
-}
+}*/
 /*
 - (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation duration:(NSTimeInterval)duration {
     if (!orientationsOpposite(toInterfaceOrientation, self.interfaceOrientation)) {
@@ -721,28 +721,198 @@ static BOOL fourInchScreen(void) {
     [super willRotateToInterfaceOrientation:toInterfaceOrientation duration:duration];
 }
 */
-/*
+
+- (BOOL)isLandscape {
+    return UIInterfaceOrientationIsLandscape(self.interfaceOrientation);
+}
+
+static BOOL isIPad() {
+    return UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM();
+}
+
+- (CalculatorButton *)buttonWithTitle:(NSString *)title {
+    for (id view in self.view.subviews) {
+        if ([view isKindOfClass:[CalculatorButton class]]) {
+            if ([[view currentTitle] isEqualToString:title]) {
+                return view;
+            }
+        }
+    }
+    return nil;
+}
+
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
     
-    if (self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown) {
-        if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
-            self.expressions.frame=CGRectMake(20, 20, 324, 314);
+    BOOL landscape = [self isLandscape];
+    BOOL fourInch = fourInchScreen();
+    BOOL iPad = isIPad();
+    
+    CGFloat screenCenter = self.view.bounds.size.width/2;
+    CGFloat screenWidth = self.view.bounds.size.width;
+    CGFloat screenHeight = self.view.bounds.size.height;
+    CGFloat expressionPercent = 0.6;
+    CGFloat buttonScrollViewWidth;
+    CGFloat buttonScrollViewHeight;
+    if (isIPad()) {
+        if ([self isLandscape]) {
+            buttonScrollViewWidth=806;
+            buttonScrollViewHeight=212;
         } else {
-            self.expressions.frame=CGRectMake(7, 10, 160, 118);
+            buttonScrollViewWidth=436;
+            buttonScrollViewHeight=451;
         }
     } else {
-        //[self performSegueWithIdentifier:@"Landscape" sender:nil];
-        //CGRect screen = [[UIScreen mainScreen] bounds];
-        //UINavigationBar *navigationBar = self.navigationController.navigationBar;
-        //double topBarHeight = 44;
-        //double bottomBarHeight = self.tabBarController.tabBar.bounds.size.height;
-        //double statusBar = 20;
-        CGRect newRect = CGRectMake(0, 0, self.view.bounds.size.width, self.view.bounds.size.height);
-        self.expressions.frame=newRect;
+        if ([self isLandscape]) {
+            buttonScrollViewWidth=356;
+            buttonScrollViewHeight=85;
+        } else {
+            buttonScrollViewWidth=188;
+            buttonScrollViewHeight=186;
+        }
     }
-     
-}*/
+    CGFloat pageControlHeight = 10;//self.pageControl.bounds.size.height;
+    CGFloat statusBarHeight = [UIApplication sharedApplication].statusBarFrame.size.height;
+    if (statusBarHeight>100) {
+        statusBarHeight=20;
+    }
+    CGFloat tabBarHeight = self.tabBarController.tabBar.bounds.size.height;
+    CGFloat navigationControlHeight = self.navigationController.navigationBar.bounds.size.height;
+    if ([self isLandscape] && !isIPad()) {
+        navigationControlHeight=32;
+    } else {
+        navigationControlHeight=44;
+    }
+    CGFloat spaceBetweenButtonsAndText = 5;
+    CGFloat textViewHeight;
+    if (isIPad()) textViewHeight=81;
+    else textViewHeight=34;
+    
+    CGFloat tableViewLeftX = 0;
+    CGFloat tableViewRightX = screenWidth;
+    if (landscape) {
+        tableViewRightX=screenWidth - (screenWidth-buttonScrollViewWidth)/2;
+        if (!fourInch) {
+            tableViewLeftX=(screenWidth-buttonScrollViewWidth)/2;
+        }
+        if (iPad) {
+            tableViewRightX=buttonScrollViewWidth;
+        }
+    }
+    CGFloat tableViewHeight = screenHeight-tabBarHeight-pageControlHeight-buttonScrollViewHeight-spaceBetweenButtonsAndText-textViewHeight-statusBarHeight-navigationControlHeight;
+    
+    CGFloat leftButtonsCenter = (screenWidth-buttonScrollViewWidth)/4;
+    CGFloat rightButtonsCenter = (screenWidth-buttonScrollViewWidth)*3.0/4 + buttonScrollViewWidth;
+    if (landscape) {
+        rightButtonsCenter = (screenWidth-tableViewRightX)/2+tableViewRightX;
+    }
+    CGFloat leftSideButtonsY = screenHeight-tabBarHeight-pageControlHeight-buttonScrollViewHeight;
+    CGFloat rightSideButtonsY = leftSideButtonsY;
+    CGFloat rightSideButtonsBottomY = screenHeight-tabBarHeight-pageControlHeight;
+    CGFloat leftSideButtonsBottomY=rightSideButtonsBottomY;
+    if ([self isLandscape]) {
+        rightSideButtonsY=statusBarHeight+navigationControlHeight;
+        if (!fourInchScreen()) {
+            leftSideButtonsY=statusBarHeight+navigationControlHeight;
+        }
+        if (iPad) {
+            leftSideButtonsBottomY=screenHeight-tabBarHeight-pageControlHeight-buttonScrollViewHeight-spaceBetweenButtonsAndText;
+        }
+    }
+    CGFloat expressionWidth = (tableViewRightX-tableViewLeftX)*expressionPercent;
+    CGFloat answerWidth = (tableViewRightX-tableViewLeftX)-expressionWidth;
+    
+    CGFloat leftLeftButtonCenters = leftButtonsCenter;
+    CGFloat leftRightButtonCenters = leftButtonsCenter;//right part of left buttons
+    if (fourInch&&landscape) {
+        leftLeftButtonCenters = leftButtonsCenter/2;
+        leftRightButtonCenters = leftButtonsCenter*3/2;//right part of left buttons
+    }
+    
+    CGRect buttonScrollViewBounds = CGRectMake(0, 0, buttonScrollViewWidth, buttonScrollViewHeight);
+    CGPoint buttonScrollViewCenter = CGPointMake(screenCenter, screenHeight-tabBarHeight-pageControlHeight-buttonScrollViewHeight/2);
+    self.buttonScrollView.bounds=buttonScrollViewBounds;
+    self.buttonScrollView.center=buttonScrollViewCenter;
+    if (iPad&&landscape) {
+        self.buttonScrollView.frame=CGRectMake(0, screenHeight-tabBarHeight-pageControlHeight-buttonScrollViewHeight, buttonScrollViewWidth, buttonScrollViewHeight);
+    }
+    int scrolledPage = self.pageControl.currentPage;
+    [self.buttonViews performOnObjects:^(CalculatorButtonsView *buttonView) {
+        buttonView.landscape=[self isLandscape];
+        int n = buttonView.page;
+        CGRect newFrame = self.buttonScrollView.bounds;
+        newFrame.origin.x=self.buttonScrollView.bounds.size.width * n;
+        buttonView.frame=newFrame;
+        self.buttonScrollView.contentSize = CGSizeMake(self.buttonScrollView.bounds.size.width*3, self.buttonScrollView.bounds.size.height);
+        [buttonView reloadButtons];
+    }];
+    [self scrollToButtonView:scrolledPage+1 animated:NO];
+    
+    int verticalButtons = (int)!fourInch || !landscape;
+    
+    CalculatorButton *clear = [self buttonWithTitle:@"C"];
+    CalculatorButton *del = [self buttonWithTitle:@"del"];
+    CalculatorButton *store = [self buttonWithTitle:@"→"];
+    CGFloat spaceBetweenLeftButtons = (leftSideButtonsBottomY-leftSideButtonsY-clear.bounds.size.height-del.bounds.size.height-store.bounds.size.height)/2;
+    if (!verticalButtons) {
+        spaceBetweenLeftButtons=(leftSideButtonsBottomY-leftSideButtonsY-del.bounds.size.height-store.bounds.size.height);
+    }
+    
+    CGPoint clearCenter = CGPointMake(leftLeftButtonCenters, leftSideButtonsY+clear.bounds.size.height/2);
+    clear.center=clearCenter;
+    
+    CGPoint delCenter = CGPointMake(leftRightButtonCenters, leftSideButtonsY+(clear.bounds.size.height+spaceBetweenLeftButtons)*verticalButtons+del.bounds.size.height/2);
+    del.center=delCenter;
+    
+    CGPoint stoCenter = CGPointMake(leftRightButtonCenters, leftSideButtonsY+clear.bounds.size.height*verticalButtons+spaceBetweenLeftButtons*(1+verticalButtons)+del.bounds.size.height+store.bounds.size.height/2);
+    store.center=stoCenter;
+    
+    
+    //right buttons
+    CalculatorButton *leftParen = [self buttonWithTitle:@"("];
+    CalculatorButton *rightParen = [self buttonWithTitle:@")"];
+    CalculatorButton *ans = [self buttonWithTitle:@"Ans"];
+    CalculatorButton *i = [self buttonWithTitle:@"i"];
+    CalculatorButton *equals = [self buttonWithTitle:@"="];
+    CalculatorButton *left = [self buttonWithTitle:@"<"];
+    CalculatorButton *right = [self buttonWithTitle:@">"];
+    
+    CGFloat spaceBetweenRightButtons = (rightSideButtonsBottomY-rightSideButtonsY-leftParen.bounds.size.height-ans.bounds.size.height-equals.bounds.size.height-left.bounds.size.height)/3;
+    
+    CGPoint toLeftCenter = CGPointMake(rightButtonsCenter-left.bounds.size.width/2, rightSideButtonsY+left.bounds.size.height/2);
+    left.center=toLeftCenter;
+    
+    CGPoint toRightCenter = CGPointMake(rightButtonsCenter+right.bounds.size.width/2, rightSideButtonsY+right.bounds.size.height/2);
+    right.center=toRightCenter;
+    
+    CGPoint leftParenCenter = CGPointMake(rightButtonsCenter-leftParen.bounds.size.width/2, rightSideButtonsY+left.bounds.size.height+spaceBetweenRightButtons+ leftParen.bounds.size.height/2);
+    leftParen.center=leftParenCenter;
+    
+    CGPoint rightParenCenter = CGPointMake(rightButtonsCenter+rightParen.bounds.size.width/2, rightSideButtonsY+right.bounds.size.height+spaceBetweenRightButtons+rightParen.bounds.size.height/2);
+    rightParen.center=rightParenCenter;
+    
+    CGPoint ansCenter = CGPointMake(rightButtonsCenter-ans.bounds.size.width/2, rightSideButtonsY+left.bounds.size.height+spaceBetweenRightButtons*2+leftParen.bounds.size.height+ans.bounds.size.height/2);
+    ans.center=ansCenter;
+    
+    CGPoint iCenter = CGPointMake(rightButtonsCenter+i.bounds.size.width/2, rightSideButtonsY+right.bounds.size.height+spaceBetweenRightButtons*2+rightParen.bounds.size.height+i.bounds.size.height/2);
+    i.center=iCenter;
+    
+    CGPoint equalCenter = CGPointMake(rightButtonsCenter, rightSideButtonsY+right.bounds.size.height+spaceBetweenRightButtons*3+rightParen.bounds.size.height+ans.bounds.size.height+equals.bounds.size.height/2);
+    equals.center=equalCenter;
+    
+    CGRect pageControlBounds = CGRectMake(0, 0, screenWidth, self.pageControl.bounds.size.height);
+    CGPoint pageControlCenter = CGPointMake(screenCenter, screenHeight-tabBarHeight-pageControlHeight/2);
+    self.pageControl.bounds=pageControlBounds;
+    self.pageControl.center=pageControlCenter;
+    
+    CGRect textViewFrame = CGRectMake(tableViewLeftX, screenHeight-tabBarHeight-pageControlHeight-buttonScrollViewHeight-spaceBetweenButtonsAndText-textViewHeight, tableViewRightX-tableViewLeftX, textViewHeight);
+    self.expressionTextView.frame=textViewFrame;
+    //if ([self isLandscape]) statusBarHeight=0;
+    CGRect expressionsFrame = CGRectMake(tableViewLeftX, statusBarHeight+navigationControlHeight, expressionWidth, tableViewHeight);
+    CGRect answersFrame = CGRectMake(tableViewLeftX+expressionWidth, statusBarHeight+navigationControlHeight, answerWidth, tableViewHeight);
+    self.expressions.frame=expressionsFrame;
+    self.answersTable.frame=answersFrame;
+}
 
  - (void)viewDidLoad
  {
@@ -799,7 +969,7 @@ static BOOL fourInchScreen(void) {
     [self.buttonScrollView flashScrollIndicators];
     self.onScreen=YES;
     [self.tabBarController.class attemptRotationToDeviceOrientation];
-    
+    /*
     if (self.landscape) {
         if (self.interfaceOrientation==UIInterfaceOrientationLandscapeLeft||self.interfaceOrientation==UIInterfaceOrientationLandscapeRight) {
             //ok, no change
@@ -815,7 +985,7 @@ static BOOL fourInchScreen(void) {
                 NSLog(@"Didn't work: %@", exception);
             }
         }
-    }
+    }*/
     
     [self.answersTable reloadData];
     [self.expressions reloadData];

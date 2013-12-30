@@ -49,7 +49,7 @@
 - (DecimalNumber *)eToPower;
 - (DecimalNumber *)naturalLog;
 - (DecimalNumber *)logBase10;
-- (DecimalNumber *)toIntegerPower:(long long int)integerPower;
+- (DecimalNumber *)toIntegerPower:(NSInteger)integerPower;
 - (DecimalNumber *)factorial;
 - (DecimalNumber *)percent;
 - (DecimalNumber *)convertFromDegreesToRadians;

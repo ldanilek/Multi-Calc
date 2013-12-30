@@ -1252,7 +1252,7 @@ typedef unsigned char Digit;
 
 + (DecimalNumber *)oneHalf {
     static DecimalNumber *oneHalf;
-    if (!oneHalf) oneHalf = [[DecimalNumber alloc] initWithString:@".5"];
+    if (!oneHalf) {oneHalf = [[DecimalNumber alloc] initWithString:@".5"]; oneHalf.significantFigures=NSUIntegerMax;}
     return oneHalf;
 }
 
@@ -1275,6 +1275,7 @@ typedef unsigned char Digit;
     static DecimalNumber *e;
     if (!e) {
         e = [[DecimalNumber alloc] initWithString:@"2.71828182845904523536028747135266249"];
+        e.significantFigures=NSUIntegerMax;
     }
     
     return e;
@@ -1284,7 +1285,9 @@ typedef unsigned char Digit;
     static DecimalNumber *pi;
     if (!pi) {
         pi = [[DecimalNumber alloc] initWithString:@"3.14159265358979323846264338327950288"];
+        pi.significantFigures=NSUIntegerMax;
     }
+    
     return pi;
 }
 
@@ -1314,7 +1317,9 @@ typedef unsigned char Digit;
 
 - (DecimalNumber *)convertFromDegreesToRadians {
     DecimalNumber *conversion = [NumberAngle conversionDegreesToRadians];
-    return [self decimalNumberByMultiplyingBy:conversion];
+    DecimalNumber *converted = [self decimalNumberByMultiplyingBy:conversion];
+    converted.significantFigures=self.significantFigures;
+    return converted;
 }
 
 #if CUSTOM_DECIMALNUMBER
@@ -1361,7 +1366,7 @@ typedef unsigned char Digit;
         return [DecimalNumber zero];
     }
     if ([power isInteger]) {
-        return [self toIntegerPower:[power intValue]];
+        return [self toIntegerPower:(NSInteger)[power intValue]];
     }
     DecimalNumber *root = [[DecimalNumber one] decimalNumberByDividingBy:power];
     if ([root isInteger]) {
@@ -1427,6 +1432,7 @@ typedef unsigned char Digit;
         toMultiply = [toMultiply decimalNumberByAdding:one];
     }
     [storedFactorials setObject:factorial forKey:self];
+    factorial.significantFigures=self.significantFigures;
     return factorial;
 }
 
@@ -1459,6 +1465,7 @@ typedef unsigned char Digit;
         sum = [[DecimalNumber one] decimalNumberByDividingByDecimalNumber:sum];
     }
     [storedPowers setObject:sum forKey:self];
+    sum.significantFigures=self.significantFigures;
     return sum;
 }
 
@@ -1496,6 +1503,7 @@ typedef unsigned char Digit;
         }
         NSLog(@"ln(%@)=%@", [self stringValue], [guess stringValue]);
         [storedLns setObject:guess forKey:self];
+        guess.significantFigures=self.significantFigures;
         return guess;
     } else {
         return [DecimalNumber infinity];
@@ -1527,7 +1535,7 @@ typedef unsigned char Digit;
     while (!works(guess)) {
         DecimalNumber *previousGuess = guess;
         guess = [previousGuess decimalNumberBySubtractingDecimalNumber:[previousGuess decimalNumberByDividingByDecimalNumber:integerRoot]];
-        DecimalNumber *toPower = [previousGuess toIntegerPower:mMinus1];
+        DecimalNumber *toPower = [previousGuess toIntegerPower:(NSInteger)mMinus1];
         DecimalNumber *intermediateStep = [integerRoot decimalNumberByMultiplyingByDecimalNumber:toPower];
         guess = [guess decimalNumberByAddingDecimalNumber:[self decimalNumberByDividingByDecimalNumber:intermediateStep]];
         //guess = [self decimalNumberByDividingBy:toPower];
@@ -1537,6 +1545,7 @@ typedef unsigned char Digit;
         guess=[[DecimalNumber one] decimalNumberByDividingByDecimalNumber:guess];
     }
     integerRoot.negative=negativeRoot;
+    guess.significantFigures=self.significantFigures;
     return guess;
 }
 
@@ -1588,6 +1597,7 @@ typedef unsigned char Digit;
     }
     squareRoot = guess;
     squareRoot.imaginary=self.negative;
+    squareRoot.significantFigures=self.significantFigures;
     
     [storedRoots setObject:squareRoot forKey:self];
     
@@ -1629,6 +1639,7 @@ typedef unsigned char Digit;
     }
     NSLog(@"log(%@)=%@", self, guess);
     [storedLogs setObject:guess forKey:self];
+    guess.significantFigures=self.significantFigures;
     return guess;
 }
 
@@ -1774,6 +1785,7 @@ typedef unsigned char Digit;
     if ([self isNotANumber]) {
         return @"NaN";
     }
+    
     return display;
 }
 
@@ -1964,7 +1976,7 @@ typedef unsigned char Digit;
     return [self compare:other]==NSOrderedSame;
 }
 
-- (DecimalNumber *)toIntegerPower:(long long)integerPower {
+- (DecimalNumber *)toIntegerPower:(NSInteger)integerPower {
     BOOL negative = integerPower<0;
     NSInteger positivePower;
     if (negative) {

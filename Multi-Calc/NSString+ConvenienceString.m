@@ -156,8 +156,11 @@
             if ([beforeDecimal intValue]==0) {//like 0.002 or 0.000000000006
                 //check if should use scientific notation
                 NSInteger firstDigitIndex = 0;
-                while ([[rounded substringWithRange:NSMakeRange(firstDigitIndex, 1)] isEqualToString:@"0"]) {
+                while (firstDigitIndex<rounded.length&&[[rounded substringWithRange:NSMakeRange(firstDigitIndex, 1)] isEqualToString:@"0"]) {
                     firstDigitIndex++;
+                }
+                if (firstDigitIndex==rounded.length) {
+                    return @"0";
                 }
                 NSInteger exponent = firstDigitIndex-decimalIndex+1;
                 if (exponent>=SCIENTIFIC_NOTATION_CUTOFF) {//scientific!

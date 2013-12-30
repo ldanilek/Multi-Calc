@@ -68,7 +68,7 @@
         setting.value=1;//custom input is zero to start with
         setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:@"Table Maximum"]) {
-        setting.value=100;
+        setting.value=10;
         setting.type=SettingTypeNumber;
     } else if ([title isEqualToString:@"Round Decimal Place"]) {
         setting.value=4;

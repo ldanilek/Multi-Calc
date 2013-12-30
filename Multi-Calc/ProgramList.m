@@ -62,11 +62,11 @@
         } else {
             self.title = @"Practical";
         }
-        self.tableView.backgroundColor = [UIColor colorWithRed:.529 green:.915 blue:1 alpha:1];
+        //self.tableView.backgroundColor = [UIColor colorWithRed:.529 green:.915 blue:1 alpha:1];
         self.tableView.separatorColor = [UIColor colorWithRed:0 green:0 blue:1 alpha:1];
     } else {
         self.title = @"Theoretical";
-        self.tableView.backgroundColor = [UIColor colorWithRed:0 green:0 blue:.8 alpha:1];
+        //self.tableView.backgroundColor = [UIColor colorWithRed:0 green:0 blue:.8 alpha:1];
         self.tableView.separatorColor = [UIColor colorWithRed:0 green:0 blue:1 alpha:1];
     }
     if (self.navigationController.navigationBar.barStyle == UIBarStyleDefault) {
@@ -129,9 +129,9 @@
     cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
 
     if (self.practical) {
-        cell.textLabel.textColor = [UIColor colorWithRed:0 green:0 blue:.7 alpha:1];
+        //cell.textLabel.textColor = [UIColor colorWithRed:0 green:0 blue:.7 alpha:1];
     } else {
-        cell.textLabel.textColor = [UIColor whiteColor];
+        //cell.textLabel.textColor = [UIColor whiteColor];
     }
     
     return cell;

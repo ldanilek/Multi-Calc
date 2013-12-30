@@ -19,7 +19,7 @@
 
 #import <CoreMotion/CMMotionManager.h>
 
-static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* current, double threshold) {
+static BOOL L0AccelerationIsShaking(CMAcceleration last, CMAcceleration current, double threshold) {
     double
     deltaX = fabs(last.x - current.x),
     deltaY = fabs(last.y - current.y),
@@ -37,7 +37,7 @@ static BOOL L0AccelerationIsShaking(UIAcceleration* last, UIAcceleration* curren
 
 @property (nonatomic)BOOL histeresisExcited;
 
-@property(strong) UIAcceleration* lastAcceleration;
+@property(nonatomic) CMAcceleration lastAcceleration;
 
 @property (weak, nonatomic) IBOutlet UIButton *GrapherButton;
 @property (weak, nonatomic) IBOutlet UIButton *advancedButton;//actually theoretical

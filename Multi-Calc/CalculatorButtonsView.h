@@ -9,11 +9,19 @@
 #import <UIKit/UIKit.h>
 #import "CalculatorButton.h"
 
+@protocol CalculatorViewControllerProtocol <NSObject>
+
+- (void)digitPressed:(UIButton *)button;
+- (void)operationPressed:(UIButton *)button;
+
+@end
+
 @interface CalculatorButtonsView : UIView
 
 + (NSArray *)operationsWithParenthesisValue;
 - (void)setUpButtonPage:(unsigned int)buttonPage;
-@property (weak, nonatomic) id calculatorViewController;
+- (void)reloadButtons;
+@property (weak, nonatomic) UIViewController <CalculatorViewControllerProtocol> * calculatorViewController;
 
 @property (nonatomic) BOOL landscape;
 @property int page;

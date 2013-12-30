@@ -28,7 +28,7 @@
         NSString *inputText = [alertView textFieldAtIndex:0].text;
         UIButton *button = [[UIButton alloc] init];
         [button setTitle:inputText forState:UIControlStateNormal];
-        [self.calculatorViewController performSelector:@selector(digitPressed:) withObject:button];
+        [self.calculatorViewController digitPressed:button];
     }
 }
 
@@ -38,7 +38,7 @@
         NSString *input = [self inputForTrigButtonTitle:title];
         UIButton *button = [[UIButton alloc] init];
         [button setTitle:input forState:UIControlStateNormal];
-        [self.calculatorViewController performSelector:@selector(operationPressed:) withObject:button];
+        [self.calculatorViewController operationPressed:button];
     }
 }
 
@@ -282,7 +282,7 @@
 
 - (CalculatorButton *)buttonForPage:(unsigned int)buttonPage index:(unsigned int)index
 {
-    SEL toSend = @selector(digitPressed:);
+    SEL toSend = sel_registerName("digitPressed:");
     double xMultiplier = 1;
     BOOL iPad = UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad;
     if (iPad) {
@@ -322,12 +322,12 @@
     }
     NSString *title = [titles objectAtIndex:index];
     
-    if (buttonPage==1) toSend=@selector(operationPressed:);//operations on function page
+    if (buttonPage==1) toSend=sel_registerName("operationPressed:");//operations on function page
     if (title.length==1&&![title isEqualToString:@"%"]&&![title isEqualToString:@"!"]&&![title isEqualToString:@"²"]) {//digits
-        toSend=@selector(digitPressed:);
+        toSend=sel_registerName("digitPressed:");
     }
     if (!buttonPage&&![title doubleValue]&&![title isEqualToString:@"."]&&![title isEqualToString:@"0"]) {//operations on first page
-        toSend=@selector(operationPressed:);
+        toSend= sel_registerName("operationPressed:");
     }
     double biggerFontMultiplier = 1;
     if (iPad) {
@@ -382,7 +382,7 @@
         }
         toSend=@selector(pickVariable);
     } else if ([title isEqualToString:@"P"]||[title isEqualToString:@"C"]) {
-        toSend=@selector(operationPressed:);
+        toSend=sel_registerName("operationPressed:");
     } else if ([title isEqualToString:@"+"]||[title isEqualToString:@"-"]||[title isEqualToString:@"/"]||[title isEqualToString:@"*"]||[title isEqualToString:@"^"]||[title isEqualToString:@"°"]) {
         if ([self iOS6:button]) {
             attributes=[self operationAttributes];
@@ -416,21 +416,26 @@
 
 - (void)setUpButtonPage:(unsigned int)buttonPage
 {
-    int buttonPageIndex;
-    switch (buttonPage) {
-        case 0://one on left is extras
-            buttonPageIndex=2;
-            break;
-            
-        case 1://one in middle is digits
-            buttonPageIndex=0;
-            break;
-            
-        default:
-            buttonPageIndex=1;
-            break;
-    }
     self.page=buttonPage;
+    [self reloadButtons];
+}
+
+- (void)reloadButtons {
+    int buttonPageIndex;
+    switch (self.page) {
+        case 0://one on left is extras
+        buttonPageIndex=2;
+        break;
+        
+        case 1://one in middle is digits
+        buttonPageIndex=0;
+        break;
+        
+        default:
+        buttonPageIndex=1;
+        break;
+    }
+    
     [self.subviews makeObjectsPerformSelector:@selector(removeFromSuperview)];
     for (int n=0; n<16; n++) {
         [self addSubview:[self buttonForPage:buttonPageIndex index:n]];

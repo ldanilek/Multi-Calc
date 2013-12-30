@@ -65,7 +65,7 @@
     if (self.cubicCentimeter) {
         self.gallon=self.cubicCentimeter*.000264172;
         self.cup=self.cubicCentimeter*.00422675;
-        self.liter=self.cubicCentimeter*1000;
+        self.liter=self.cubicCentimeter/1000;
         self.ounce=self.cubicCentimeter*.033814;
         self.pint=self.cubicCentimeter*.00211338;
         self.tablespoon=self.cubicCentimeter*.067628;

@@ -103,20 +103,23 @@ static double angleForXY(double x, double y) {
 
 @synthesize lastAcceleration=_lastAcceleration;
 
-- (void) accelerometer:(UIAccelerometer *)accelerometer didAccelerate:(UIAcceleration *)acceleration {
+- (void)didAccelerate:(CMAcceleration)acceleration {
     
-    if (self.lastAcceleration) {
-        if (!_histeresisExcited && L0AccelerationIsShaking(self.lastAcceleration, acceleration, [self sensitivity])) {
-            _histeresisExcited = YES;
-            
-            /* SHAKE DETECTED. DO HERE WHAT I WANT. */
-            [self.currentViewController performSegueWithIdentifier:@"Settings" sender:nil];
-        } else if (_histeresisExcited && !L0AccelerationIsShaking(self.lastAcceleration, acceleration, 0.2)) {
-            _histeresisExcited = NO;
+    if ([Setting valueForSettingTitle:@"Shake for Settings"]){
+        if (self.lastAcceleration.x||self.lastAcceleration.y||self.lastAcceleration.z) {
+            if (!_histeresisExcited && L0AccelerationIsShaking(self.lastAcceleration, acceleration, [self sensitivity])) {
+                _histeresisExcited = YES;
+                
+                /* SHAKE DETECTED. DO HERE WHAT I WANT. */
+                [self.currentViewController performSegueWithIdentifier:@"Settings" sender:nil];
+            } else if (_histeresisExcited && !L0AccelerationIsShaking(self.lastAcceleration, acceleration, 0.2)) {
+                _histeresisExcited = NO;
+            }
         }
+        
+        self.lastAcceleration = acceleration;
     }
     
-    self.lastAcceleration = acceleration;
 }
 
 #pragma mark - Buttons, Segues, Methods
@@ -597,7 +600,9 @@ static int heightForWidth(width) {
     
     if ([Setting valueForSettingTitle:LIFEBACKGROUNDACTIVATED]) {
         CGRect frame = [[UIScreen mainScreen] bounds];
-        frame.size.height-=20;
+        if (!iOS7()) {
+            frame.size.height-=20;
+        }
         ConwayDrawView *myLifeView=[[ConwayDrawView alloc] initWithFrame:frame width:LIFE_WIDTH height:LIFE_HEIGHT framesPerSecond:50];//3:4 good ratio
         myLifeView.userInteractionEnabled=NO;
         myLifeView.liveColor=[UIColor blackColor];
@@ -697,6 +702,7 @@ static int heightForWidth(width) {
 
 - (void)viewDidLoad
 {
+    self.lastAcceleration=self.motionManager.accelerometerData.acceleration;
     [[UIApplication sharedApplication] setIdleTimerDisabled:[Setting valueForSettingTitle:DISABLE_AUTO_SLEEP]];
     if (![[NSUserDefaults standardUserDefaults] boolForKey:NEW_APP]) {
         [[NSUserDefaults standardUserDefaults] setBool:YES forKey:NEW_APP];
@@ -803,6 +809,7 @@ static int heightForWidth(width) {
             NSLog(@"Error: %@", error);
         } else {
             CMAcceleration acceleration = accelerometerData.acceleration;//from looking down at iphone
+            [self didAccelerate:acceleration];
             
             double x=acceleration.x;
             double y=acceleration.y;
@@ -827,9 +834,7 @@ static int heightForWidth(width) {
 
 - (void)viewWillAppear:(BOOL)animated
 {
-    if ([Setting valueForSettingTitle:@"Shake for Settings"]){
-        [UIAccelerometer sharedAccelerometer].delegate = self;
-    }
+    
     BOOL rotateWithDevice = NO;;//self.motionManager.accelerometerAvailable;
     if (!rotateWithDevice)[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(deviceOrientationChanged:) name:UIDeviceOrientationDidChangeNotification object:[UIDevice currentDevice]];
     if (rotateWithDevice) {

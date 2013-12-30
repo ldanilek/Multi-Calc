@@ -254,7 +254,7 @@
     return variable;
 }
 
-- (NSMutableDictionary *)analyze {
+- (NSDictionary *)analyze {
     if ([self containsString:STORE]) {
         return [NSDictionary dictionaryWithObjectsAndKeys:[self copy],ANALYZEEXPRESSION,[self copy],ANALYZESIMPLIFIED, [self analyzeVariableSetter], ANALYZEANSWER, nil];
     }

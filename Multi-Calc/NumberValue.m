@@ -595,7 +595,11 @@ static long long factorial(int x) {
         }
         return displayString;
     };
-    return realimagDisplay(self.real, self.imaginary);
+    NSString *display = realimagDisplay(self.real, self.imaginary);
+    if (self.units) {
+        display = [display stringByAppendingString:[@" " stringByAppendingString:[self.units display]]];
+    }
+    return display;
 }
 
 - (void)setReal:(DecimalNumber *)real {
@@ -774,6 +778,10 @@ static long long factorial(int x) {
 - (id)copy {
     NumberAngle *angle = [[NumberAngle alloc] initWithNumberValue:[self.numberValue copy]];
     return angle;
+}
+
+- (id)copyWithZone:(NSZone *)zone {
+    return [self copy];
 }
 
 //from 0 to 2π
@@ -1015,6 +1023,10 @@ static long long factorial(int x) {
 
 - (id)copy {
     return [[NumberCoordinate alloc] initWithX:[self.x copy] y:[self.y copy] z:[self.z copy]];
+}
+
+- (id)copyWithZone:(NSZone *)zone {
+    return [self copy];
 }
 
 - (NumberCoordinate *)midpointWithPoint:(NumberCoordinate *)point {
@@ -1267,6 +1279,10 @@ static long long factorial(int x) {
     
 }
 
+- (id)copyWithZone:(NSZone *)zone {
+    return self;
+}
+
 - (NSString *)display {
     return @"Number Polar Coordinates not supported";
 }
@@ -1444,6 +1460,10 @@ static long long factorial(int x) {
     copy.values=[self.values mutableCopy];
     copy.name=self.name;
     return copy;
+}
+
+- (id)copyWithZone:(NSZone *)zone {
+    return [self copy];
 }
 
 - (NumberValue *)determinant {
@@ -1639,6 +1659,14 @@ static long long factorial(int x) {
     }
     inverse.name = [NSString stringWithFormat:@"1/(%@)", self.name];
     return inverse;
+}
+
+- (NumberMatrix *)pseudoInverse {
+    //Xdagger = (XtX)^-1*Xt
+    NumberMatrix *transpose = [self transpose];
+    NumberMatrix *XtX = [transpose multiplyBy:self];
+    NumberMatrix *XtXInverse = [XtX inverse];
+    return [XtXInverse multiplyBy:transpose];
 }
 
 - (BOOL)diagonalIsNonZero {
@@ -2038,4 +2066,40 @@ static long long factorial(int x) {
 
 @end
 
+#pragma mark - N-Dimensional Vectors
+
+@interface NumberNVector ()
+
+@end
+
+@implementation NumberNVector
+
+
+
+@end
+
+#pragma mark - Hyperplane
+
+@interface NumberHyperplane ()
+
+@end
+
+@implementation NumberHyperplane
+
+
+
+@end
+
+
+#pragma mark - Data Set
+
+@interface NumberDataSet ()
+
+@end
+
+@implementation NumberDataSet
+
+
+
+@end
 

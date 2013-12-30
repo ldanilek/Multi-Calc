@@ -9,7 +9,7 @@
 #import <UIKit/UIKit.h>
 #import "NSString+MathematicAnalyzation.h"
 
-@interface ProgramQuikCalc : UIViewController <UITextFieldDelegate, UIAlertViewDelegate, UITableViewDataSource, UITableViewDelegate>
+@interface ProgramQuikCalc : UIViewController <UITextFieldDelegate, UIAlertViewDelegate, UITableViewDataSource, UITableViewDelegate, UIActionSheetDelegate>
 
 @property (weak, nonatomic) IBOutlet UITextField *calculateExpression;
 @property (weak, nonatomic) IBOutlet UILabel *answerLabel;

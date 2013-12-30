@@ -11,7 +11,7 @@
 #import "NSString+MathematicAnalyzation.h"
 #import "Equation.h"
 
-@interface EquationEditViewController () <UIActionSheetDelegate, UIScrollViewDelegate>
+@interface EquationEditViewController () <UIActionSheetDelegate, UIScrollViewDelegate, CalculatorViewControllerProtocol>
 @property (weak, nonatomic) IBOutlet UISegmentedControl *parametricInputControl;
 @property (weak, nonatomic) IBOutlet UISegmentedControl *implicitInputControl;
 

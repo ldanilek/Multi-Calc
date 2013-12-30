@@ -6,8 +6,9 @@
 //  Copyright (c) 2012 Ship Shape. All rights reserved.
 //
 @class NumberAngle;
+#import "MCUnit.h"
 
-@protocol NumberWrapper <NSObject, NSCoding>
+@protocol NumberWrapper <NSObject, NSCoding, NSCopying>
 
 @property (nonatomic, readonly) NSString *display;
 
@@ -36,6 +37,8 @@ typedef enum {
 } NumberType;
 */
 @interface NumberValue : NSObject <NumberWrapper, NSCoding, NSCopying>
+
+@property (strong, nonatomic) MCUnit *units;
 
 + (NumberValue *)arithmeticMeanOfNumbers:(NumberValue *)numbersToAverage, ... NS_REQUIRES_NIL_TERMINATION;
 
@@ -184,6 +187,7 @@ typedef enum {
 
 @end
 
+//this is a three dimensional vector. The dimensions should not be fixed (n-dimensional).
 @interface NumberVector : NSObject <NumberWrapper>//same storage as number coordinate
 
 @property (nonatomic) int dimensions;
@@ -270,5 +274,29 @@ typedef enum {
 - (NumberValue *)median;
 - (NumberValue *)sum;
 - (NumberValue *)harmonicMean;
+
+@end
+
+@interface NumberNVector : NSObject <NumberWrapper> //n-dimensional vector
+
+- (id)initWithDimensions:(int)dimensions;
+- (NumberValue *)valueAtDimension:(int)dimension;
+- (void)setValue:(NumberValue *)value atDimension:(int)dimension;
+
+@end
+
+@interface NumberHyperplane : NSObject <NumberWrapper>
+//stored as a vector of weights
+//can be used to determine a dividing "line" between values
+//used primarily as a return value for machine learning algorithms
+
+@end
+
+@interface NumberDataSet : NSObject <NumberWrapper>
+
+- (void)setResult:(NumberValue *)result forInput:(NumberList *)input;
+- (NumberValue *)resultForInput:(NumberList *)input;
+- (NumberHyperplane *)linearRegression;
+- (NumberHyperplane *)perceptron;
 
 @end
