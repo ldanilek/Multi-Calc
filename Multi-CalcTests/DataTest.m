@@ -37,6 +37,22 @@
 
 - (void)testDataCreation {
     NumberDataSet *data = [[NumberDataSet alloc] init];
+    data.binary=YES;
+    double slope = 0.43;
+    double intercept = 3.3;
+    for (double x = -10; x<=10; x+=1) {
+        for (double y=-10; y<=10; y+=1) {
+            NumberNVector *vector = [[NumberNVector alloc] initWithDimensions:2];
+            [vector setValue:[NumberValue value:x] atDimension:0];
+            [vector setValue:[NumberValue value:y] atDimension:1];
+            BOOL above = slope*x+intercept>y;
+            NumberValue *result = [NumberValue value:above*2-1];
+            [data setResult:result forInput:vector];
+        }
+    }
+    NumberHyperplane *perceptron = [data perceptron];
+    NumberHyperplane *regression = [data linearRegression];
+    NSLog(nil);
 }
 
 @end

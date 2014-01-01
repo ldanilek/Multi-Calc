@@ -26,7 +26,7 @@ static double uniform(double lower, double higher) {
     double range = higher-lower+1;
     double randomNumber = 0;
     if (range>0) {
-        randomNumber = rand()/RAND_MAX*range+lower;
+        randomNumber = 1.*rand()/RAND_MAX*range+lower;
     } else {
         randomNumber = lower;
     }

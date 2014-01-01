@@ -11,6 +11,13 @@
 @protocol NumberWrapper <NSObject, NSCoding, NSCopying>
 
 @property (nonatomic, readonly) NSString *display;
+- (NSString *)description;//for debugging. this can (and probably should) return display
+
+- (BOOL)isEqual:(id)object;//these must be defined separately
+- (NSUInteger)hash;
+//to remind you, first do these
+- (BOOL)isEqualTo:(id)object;
+- (NSUInteger)numberHash;
 
 @end
 
@@ -201,7 +208,7 @@ typedef enum {
 - (BOOL)good;
 - (NumberAngle *)angleWithVector:(NumberVector *)vector;
 - (NumberVector *)sumWithVector:(NumberVector *)vector;
-- (NumberVector *)differenceWithVector:(NumberVector *)vector;
+- (NumberVector *)differenceWithVector:(NumberVector *)vector;//does self-vector
 - (BOOL)goodAndNotBlank;
 - (NumberVector *)crossProduct:(NumberVector *)other;
 - (NumberValue *)dotProduct:(NumberVector *)other;
@@ -218,6 +225,7 @@ typedef enum {
 @property (nonatomic) int columns;
 @property (nonatomic) int rows;
 
+//start at 1, 1
 - (NumberValue *)valueAtColumn:(int)column row:(int)row;
 - (void)setValue:(NumberValue *)value atColumn:(int)column row:(int)row;
 
@@ -245,6 +253,7 @@ typedef enum {
 - (NumberMatrix *)transpose;
 - (NumberMatrix *)adjoint;
 - (NumberMatrix *)inverse;
+- (NumberMatrix *)pseudoInverse;
 
 - (NumberMatrix *)solvedAugmentedMatrix;
 
@@ -277,11 +286,21 @@ typedef enum {
 
 @end
 
-@interface NumberNVector : NSObject <NumberWrapper> //n-dimensional vector
+@interface NumberNVector : NSObject <NumberWrapper, NSFastEnumeration> //n-dimensional vector
 
-- (id)initWithDimensions:(int)dimensions;
-- (NumberValue *)valueAtDimension:(int)dimension;
+//designated initializer is init
+- (id)initWithDimensions:(int)dimensions;//every dimension starts at zero
+@property (nonatomic, readonly) int dimensions;//not actually stored
+- (NumberValue *)valueAtDimension:(int)dimension;//dimensions start at zero and go to self.dimensions-1
 - (void)setValue:(NumberValue *)value atDimension:(int)dimension;
+
+- (NumberNVector *)timesScalar:(NumberValue *)scalar;
+- (NumberValue *)dotMultiply:(NumberNVector *)vector;
+- (NumberNVector *)minus:(NumberNVector *)vector;
+- (NumberNVector *)add:(NumberNVector *)vector;
+
+//inserts a one at index 0
+- (void)insertArtificialCoord;
 
 @end
 
@@ -289,14 +308,28 @@ typedef enum {
 //stored as a vector of weights
 //can be used to determine a dividing "line" between values
 //used primarily as a return value for machine learning algorithms
+@property (nonatomic, strong) NumberNVector *model;
+
+//designated init
+
+- (NumberValue *)resultForInput:(NumberNVector *)input;
 
 @end
 
 @interface NumberDataSet : NSObject <NumberWrapper>
 
-- (void)setResult:(NumberValue *)result forInput:(NumberList *)input;
-- (NumberValue *)resultForInput:(NumberList *)input;
+@property BOOL binary;
+
+//designated initializer is init
+- (void)setResult:(NumberValue *)result forInput:(NumberNVector *)input;
+- (NumberMatrix *)XMatrix;//input matrix
+- (NumberMatrix *)YMatrix;//result matrix
+//n starts at 0
+- (NumberValue *)resultForN:(int)n;
+- (NumberNVector *)inputForN:(int)n;
 - (NumberHyperplane *)linearRegression;
 - (NumberHyperplane *)perceptron;
+- (double)inSampleError:(NumberHyperplane *)hypothesis;
+- (int)indexOfMisclassifiedPoint:(NumberHyperplane *)h;
 
 @end

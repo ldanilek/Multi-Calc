@@ -1821,6 +1821,18 @@ static long long factorial(int x) {
     return self;
 }
 
+- (NSUInteger)numberHash {
+    return [self.values hash]^self.rows^self.columns^[self.name hash];
+}
+
+- (NSUInteger)hash {
+    return [self numberHash];
+}
+
+- (BOOL)isEqualTo:(NumberMatrix *)object {
+    return self==object||(self.class==object.class && self.rows==object.rows && self.columns==object.columns && [self.values isEqual:object.values] && [self.name isEqualToString:object.name]);
+}
+
 @end
 
 
@@ -2070,11 +2082,126 @@ static long long factorial(int x) {
 
 @interface NumberNVector ()
 
+@property (nonatomic, strong) NSMutableArray *vectorValues;//mutable array of numbervalues
+
 @end
 
 @implementation NumberNVector
 
+- (NumberValue *)dotMultiply:(NumberNVector *)vector {
+    NumberValue *sum = [NumberValue zero];
+    for (int n=0; n<self.dimensions; n++) {
+        sum = [sum add:[[self valueAtDimension:n] multiplyBy:[vector valueAtDimension:n]]];
+    }
+    return sum;
+}
 
+- (void)insertArtificialCoord {
+    [self.vectorValues insertObject:[NumberValue one] atIndex:0];
+}
+
+- (NumberNVector *)minus:(NumberNVector *)vector {
+    NumberNVector *difference = [[self.class alloc] initWithDimensions:self.dimensions];
+    for (int n=0; n<self.dimensions; n++) {
+        [difference setValue:[[self valueAtDimension:n] subtract:[vector valueAtDimension:n]] atDimension:n];
+    }
+    return difference;
+}
+
+- (NumberNVector *)add:(NumberNVector *)vector {
+    NumberNVector *sum = [[self.class alloc] initWithDimensions:self.dimensions];
+    for (int n=0; n<self.dimensions; n++) {
+        [sum setValue:[[self valueAtDimension:n] add:[vector valueAtDimension:n]] atDimension:n];
+    }
+    return sum;
+}
+
+- (NumberNVector *)timesScalar:(NumberValue *)scalar {
+    NumberNVector *times = [[self.class alloc] initWithDimensions:self.dimensions];
+    for (int n=0; n<self.dimensions; n++) {
+        [times setValue:[[self valueAtDimension:n] multiplyBy:scalar] atDimension:n];
+    }
+    return times;
+}
+
+#define VECTOR_VALUES_KEY @"key for storing n vector values"
+
+- (NSUInteger)countByEnumeratingWithState:(NSFastEnumerationState *)state objects:(__unsafe_unretained id [])buffer count:(NSUInteger)len {
+    return [self.vectorValues countByEnumeratingWithState:state objects:buffer count:len];
+}
+
+- (id)initWithDimensions:(int)dimensions {
+    if (self=[self init]) {
+        self.vectorValues = [NSMutableArray arrayWithCapacity:dimensions];
+        for (int dimension=0; dimension<dimensions; dimension++) {
+            [self.vectorValues addObject:[NumberValue value:uniform(1, 10)]];
+        }
+    }
+    return self;
+}
+
+- (int)dimensions {
+    return self.vectorValues.count;
+}
+
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [aCoder encodeObject:self.vectorValues forKey:VECTOR_VALUES_KEY];
+}
+
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    if (self=[self init]) {
+        self.vectorValues = [NSMutableArray arrayWithArray:[aDecoder decodeObjectForKey:VECTOR_VALUES_KEY]];
+    }
+    return self;
+}
+
+- (id)copyWithZone:(NSZone *)zone {
+    NumberNVector *copy = [[self.class alloc] initWithDimensions:self.dimensions];
+    for (int dimension=0; dimension<self.dimensions; dimension++) {
+        [copy setValue:[self valueAtDimension:dimension] atDimension:dimension];
+    }
+    return copy;
+}
+
+- (NumberValue *)valueAtDimension:(int)dimension {
+    return self.vectorValues[dimension];
+}
+
+- (void)setValue:(NumberValue *)value atDimension:(int)dimension {
+    self.vectorValues[dimension]=value;
+}
+
+- (NSArray *)valueDisplays {
+    NSMutableArray *valueDisplays = [NSMutableArray arrayWithCapacity:self.dimensions];
+    for (id <NumberWrapper> value in self) {
+        [valueDisplays addObject:[value display]];
+    }
+    return [valueDisplays copy];
+}
+
+- (NSString *)display {
+    return [NSString stringWithFormat:@"<%@>", [[self valueDisplays] componentsJoinedByString:@", "]];
+}
+
+- (NSString *)description {
+    return self.display;
+}
+
+- (NSUInteger)numberHash {
+    return [self.vectorValues hash];
+}
+
+- (NSUInteger)hash {
+    return [self numberHash];
+}
+
+- (BOOL)isEqualTo:(NumberNVector *)object {
+    return self==object||(self.class==object.class&&[self.vectorValues isEqual:object.vectorValues]);
+}
+
+- (BOOL)isEqual:(id)object {
+    return [self isEqualTo:object];
+}
 
 @end
 
@@ -2085,8 +2212,52 @@ static long long factorial(int x) {
 @end
 
 @implementation NumberHyperplane
+#define HYPERPLANE_MODEL_KEY @"hyperplane model key"
 
+- (NumberValue *)resultForInput:(NumberNVector *)input {
+    return [input dotMultiply:self.model];
+}
 
+- (NSString *)display {
+    return [NSString stringWithFormat:@"Hyperplane (%@)", self.model];
+}
+
+- (NSString *)description {
+    return self.display;
+}
+
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [aCoder encodeObject:self.model forKey:HYPERPLANE_MODEL_KEY];
+}
+
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    if (self=[self init]) {
+        self.model=[aDecoder decodeObjectForKey:HYPERPLANE_MODEL_KEY];
+    }
+    return self;
+}
+
+- (id)copyWithZone:(NSZone *)zone {
+    NumberHyperplane *copy = [[self.class alloc] init];
+    copy.model = self.model;
+    return copy;
+}
+
+- (BOOL)isEqualTo:(id)object {
+    return self==object||(self.class==object && [self.model isEqualTo:[object model]]);
+}
+
+- (BOOL)isEqual:(id)object {
+    return [self isEqualTo:object];
+}
+
+- (NSUInteger)numberHash {
+    return [self.model numberHash];
+}
+
+- (NSUInteger)hash {
+    return [self numberHash];
+}
 
 @end
 
@@ -2095,11 +2266,188 @@ static long long factorial(int x) {
 
 @interface NumberDataSet ()
 
+@property (nonatomic, strong) NSArray *results;
+@property (nonatomic, strong) NSArray *inputs;
+@property int inputDimensions;
+
 @end
 
 @implementation NumberDataSet
 
+#define RESULTS_KEY @"Key for results"
+#define INPUTS_KEY @"Key for inputs"
+#define BINARY_KEY @"Key for binary"
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [aCoder encodeObject:self.results forKey:RESULTS_KEY];
+    [aCoder encodeObject:self.inputs forKey:INPUTS_KEY];
+    [aCoder encodeBool:self.binary forKey:BINARY_KEY];
+}
 
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    if (self=[self init]) {
+        self.results=[aDecoder decodeObjectForKey:RESULTS_KEY];
+        self.inputs=[aDecoder decodeObjectForKey:INPUTS_KEY];
+        self.binary = [aDecoder decodeBoolForKey:BINARY_KEY];
+    }
+    return self;
+}
+
+- (id)copyWithZone:(NSZone *)zone {
+    NumberDataSet *copy = [[self.class alloc] init];
+    copy.results = self.results;
+    copy.inputs = self.inputs;
+    copy.binary = self.binary;
+    return copy;
+}
+
+- (NSUInteger)numberHash {
+    return [self.results hash]^[self.inputs hash]^self.binary;
+}
+
+- (NSUInteger)hash {
+    return [self numberHash];
+}
+
+- (BOOL)isEqualTo:(NumberDataSet *)object {
+    return self==object||(self.class==object.class&&[self.results isEqual:object.results]&&[self.inputs isEqual:object.inputs]&&self.binary==object.binary);
+}
+- (BOOL)isEqual:(id)object {
+    return [self isEqualTo:object];
+}
+
+- (NSString *)display {
+    return [NSString stringWithFormat:@"Data Set binary:%d inputs:(%@) with results:(%@)", self.binary, self.inputs, self.results];
+}
+
+- (NSString *)description {
+    return self.display;
+}
+
+- (void)setResult:(NumberValue *)result forInput:(NumberNVector *)input {
+    [input insertArtificialCoord];
+    self.results = [self.results arrayByAddingObject:result];
+    self.inputs = [self.inputs arrayByAddingObject:input];
+    self.inputDimensions = input.dimensions;
+}
+
+- (NSArray *)results {
+    if (!_results) {
+        _results = [NSArray array];
+    }
+    return _results;
+}
+
+@synthesize inputs=_inputs;
+- (NSArray *)inputs {
+    if (!_inputs) {
+        _inputs = [NSArray array];
+    }
+    return _inputs;
+}
+
+- (void)setInputs:(NSArray *)inputs {
+    _inputs=inputs;
+    self.inputDimensions=[inputs[0] dimensions];
+}
+
+- (NumberNVector *)inputForN:(int)n {
+    return self.inputs[n];
+}
+
+- (NumberValue *)resultForN:(int)n {
+    return self.results[n];
+}
+
+- (NumberMatrix *)XMatrix {
+    NumberMatrix *matrix = [[NumberMatrix alloc] initWithColumns:[self inputForN:0].dimensions rows:self.results.count];
+    for (int n=0; n<self.inputs.count; n++) {
+        NumberNVector *x = [self inputForN:n];
+        for (int i=0; i<x.dimensions; i++) {
+            [matrix setValue:[x valueAtDimension:i] atColumn:i+1 row:n+1];
+        }
+    }
+    return matrix;
+}
+
+- (NumberMatrix *)YMatrix {
+    NumberMatrix *matrix = [[NumberMatrix alloc] initWithColumns:1 rows:self.results.count];
+    for (int n=0; n<self.results.count; n++) {
+        [matrix setValue:[self resultForN:n] atColumn:1 row:n+1];
+    }
+    return matrix;
+}
+
+- (double)inSampleError:(NumberHyperplane *)hypothesis {
+    int incorrectCount = 0;
+    for (int n=0; n<self.results.count; n++) {
+        NumberValue *result = self.results[n];
+        NumberNVector *input = self.inputs[n];
+        NumberValue *resultFromHypothesis = [hypothesis resultForInput:input];
+        if (self.binary) {
+            resultFromHypothesis = resultFromHypothesis.value>0 ? [NumberValue value:1] : [NumberValue value:-1];
+        }
+        if (ABS(resultFromHypothesis.value-result.value)>1e-5) {
+            incorrectCount++;
+        }
+    }
+    return 1.*incorrectCount/self.results.count;
+}
+
+- (int)indexOfMisclassifiedPoint:(NumberHyperplane *)hypothesis {
+    int counter = 0;
+    int n = 0;//first random, then sequential
+    while (YES) {
+        int guess = randint(0, self.results.count-1);
+        if (counter>15) {
+            guess=n;
+            n++;
+            if (n>self.results.count) {
+                return -1;
+            }
+        }
+        double result = [(NumberValue *)self.results[guess] value];
+        NumberNVector *input = self.inputs[guess];
+        double resultFromHypothesis = [hypothesis resultForInput:input].value;
+        if (self.binary) {
+            resultFromHypothesis = resultFromHypothesis>0 ? 1 : -1;
+        }
+        if (ABS(resultFromHypothesis-result)>1e-8) {
+            return guess;
+        }
+        counter++;
+    }
+}
+
+#define PERCEPTRON_LIMIT 1000//maximum iterations
+- (NumberHyperplane *)perceptron {
+    NumberHyperplane *h = [[NumberHyperplane alloc] init];
+    h.model=[[NumberNVector alloc] initWithDimensions:self.inputDimensions];
+    int counter = 0;
+    while (counter<PERCEPTRON_LIMIT) {
+        @autoreleasepool {
+            int misclassified = [self indexOfMisclassifiedPoint:h];
+            if (misclassified==-1) break;
+            NumberValue *yn = [self resultForN:misclassified];
+            NumberNVector *xn = [self inputForN:misclassified];
+            h.model = [h.model add:[xn timesScalar:yn]];
+            counter++;
+        }
+    }
+    NSLog(@"error:%g", [self inSampleError:h]);
+    return h;
+}
+
+- (NumberHyperplane *)linearRegression {
+    NumberMatrix *w = [[[self XMatrix] pseudoInverse] multiplyBy:[self YMatrix]];
+    NumberNVector *model = [[NumberNVector alloc] initWithDimensions:self.inputDimensions];
+    for (int i=0; i<self.inputDimensions; i++) {
+        [model setValue:[w valueAtColumn:i+1 row:1] atDimension:i];
+    }
+    NumberHyperplane *plane = [[NumberHyperplane alloc] init];
+    plane.model=model;
+    NSLog(@"error:%g", [self inSampleError:plane]);
+    return plane;
+}
 
 @end
 
