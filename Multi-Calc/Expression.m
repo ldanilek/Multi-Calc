@@ -1471,7 +1471,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         } else if (self.operation==OperationLog) {
             numberValue=[numberValue logBase10];
         } else if (self.operation==OperationLn) {
-            numberValue=[numberValue logNatural];
+            numberValue=[numberValue ln];
         } else if (self.operation==OperationInt) {
             numberValue=[numberValue integer];
         } else if (self.operation==OperationAbs) {

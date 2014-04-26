@@ -7,11 +7,11 @@
 //
 
 //#import <XCTest/XCTest.h>
-#import <SenTestingKit/SenTestingKit.h>
+#import <XCTest/XCTest.h>
 #import "NumberValue.h"
 #import "MultiCalcProtocol.h"
 
-@interface DataTest : SenTestCase
+@interface DataTest : XCTestCase
 
 @end
 
@@ -38,8 +38,8 @@
 - (void)testDataCreation {
     NumberDataSet *data = [[NumberDataSet alloc] init];
     data.binary=YES;
-    double slope = 0.43;
-    double intercept = 3.3;
+    double slope = uniform(-2, 2);
+    double intercept = uniform(-5, 5);
     for (double x = -10; x<=10; x+=1) {
         for (double y=-10; y<=10; y+=1) {
             NumberNVector *vector = [[NumberNVector alloc] initWithDimensions:2];
@@ -52,6 +52,10 @@
     }
     NumberHyperplane *perceptron = [data perceptron];
     NumberHyperplane *regression = [data linearRegression];
+    NumberHyperplane *smartPerceptron = [data smartPerceptron];
+    [perceptron standardize];
+    [regression standardize];
+    [smartPerceptron standardize];
     NSLog(nil);
 }
 

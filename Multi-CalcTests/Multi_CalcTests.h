@@ -6,8 +6,8 @@
 //  Copyright (c) 2012 Hanover High School. All rights reserved.
 //
 
-#import <SenTestingKit/SenTestingKit.h>
+#import <XCTest/XCTest.h>
 
-@interface Multi_CalcTests : SenTestCase
+@interface Multi_CalcTests : XCTestCase
 
 @end

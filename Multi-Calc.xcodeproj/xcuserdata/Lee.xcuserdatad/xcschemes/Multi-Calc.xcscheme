@@ -33,7 +33,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "9B70356E14CFDE20000D5F41"
-               BuildableName = "Multi-CalcTests.octest"
+               BuildableName = "Multi-CalcTests.xctest"
                BlueprintName = "Multi-CalcTests"
                ReferencedContainer = "container:Multi-Calc.xcodeproj">
             </BuildableReference>

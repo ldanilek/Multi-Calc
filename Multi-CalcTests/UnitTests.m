@@ -15,15 +15,15 @@
     NumberValue *five = [NumberValue integer:5];
     five.units = [[MCUnit alloc] initWithNumerator:[NSSet setWithObjects:[MCSubUnit subunitWithName:@"mile"], nil] denominator:[NSSet setWithObjects:[MCSubUnit subunitWithName:@"hour"], nil]];
     NSString *withUnits = [five description];
-    STAssertEqualObjects(withUnits, @"5 mi/h", @"display with units");
+    XCTAssertEqualObjects(withUnits, @"5 mi/h", @"display with units");
     
     NumberValue *impulse = [NumberValue integer:4];
     impulse.units=[[MCUnit alloc] initWithNumerator:[NSSet setWithObjects:[MCSubUnit subunitWithName:@"newton"], [MCSubUnit subunitWithName:@"meters"], nil] denominator:nil];
-    STAssertEqualObjects([impulse description], @"4 Nm", @"display without denominator");
+    XCTAssertEqualObjects([impulse description], @"4 Nm", @"display without denominator");
     
     NumberValue *distance = [NumberValue value:5];
     distance.units=[[MCUnit alloc] initWithNumerator:[NSSet setWithObjects:[MCSubUnit subunitWithName:@"kilometers"], nil] denominator:nil];
-    STAssertEqualObjects([distance description], @"5 km", @"kilometers");
+    XCTAssertEqualObjects([distance description], @"5 km", @"kilometers");
 }
 
 @end

@@ -36,6 +36,7 @@
 - (void)updateOutputTitles {
     NSMutableArray *mutableOutputTitles=[[NSMutableArray alloc] init];
     for (NSString *output in self.outputs) {
+        NSLog(@"%@", output);
         [mutableOutputTitles addObject:@"factor"];
     }
     _outputTitles=[mutableOutputTitles copy];

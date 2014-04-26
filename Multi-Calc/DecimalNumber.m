@@ -1356,9 +1356,7 @@ typedef unsigned char Digit;
 #define MAX_POWER_DENOMINATOR 10
 
 - (DecimalNumber *)toPower:(DecimalNumber *)power {
-#if CUSTOM_DECIMALNUMBER
-    [power deletePrecedingZeros];
-#endif
+    
     if ([self isEqualTo:[DecimalNumber e]]) {
         return [power eToPower];
     }
@@ -1382,24 +1380,12 @@ typedef unsigned char Digit;
         denominator = [denominator decimalNumberByAdding:one];
         denominatorInt++;
         numerator = [denominator decimalNumberByMultiplyingByDecimalNumber:power];
-#if CUSTOM_DECIMALNUMBER
-        if (numerator.decimalPlaces) {
-            numerator=nil;
-        }
-#else
+        
         if (![numerator isInteger]) {
             numerator=nil;
         }
-#endif
         if (denominatorInt>MAX_POWER_DENOMINATOR) {
-#if CUSTOM_DECIMALNUMBER
-            DecimalDigitIndex denominatorPower = power.decimalPlaces;
-            denominator = [DecimalNumber tenToPower:denominatorPower];
-            numerator = [power decimalCopy];
-            numerator.decimalPlaces=0;
-#else
-            return [[DecimalNumber alloc] initWithDouble:pow([self.data doubleValue], [power.data doubleValue])];
-#endif
+            return [[DecimalNumber alloc] initWithDouble:pow([self doubleValue], [power doubleValue])];
         }
     }
     DecimalNumber *toPower = [self toIntegerPower:[numerator intValue]];
@@ -1450,19 +1436,13 @@ typedef unsigned char Digit;
         }
     }
     
-    DecimalNumber *positiveExponent = [self decimalCopy];
-    BOOL negative = positiveExponent.negative;
-    positiveExponent.negative=NO;
     DecimalNumber *sum = [DecimalNumber one];
-    for (long long int power=1; power<=20; power++) {
+    for (long long int power=1; power<=E_TAYLOR_POWER; power++) {
         DecimalNumber *powerNumber = [[DecimalNumber alloc] initWithInt:power];
         DecimalNumber *toPower = [self toIntegerPower:power];
         DecimalNumber *factorial = [powerNumber factorial];
         DecimalNumber *term = [toPower decimalNumberByDividingByDecimalNumber:factorial];
         sum = [sum decimalNumberByAddingDecimalNumber:term];
-    }
-    if (negative) {
-        sum = [[DecimalNumber one] decimalNumberByDividingByDecimalNumber:sum];
     }
     [storedPowers setObject:sum forKey:self];
     sum.significantFigures=self.significantFigures;
@@ -1555,6 +1535,102 @@ typedef unsigned char Digit;
     negative.negative=NO;
     negative.imaginary=NO;
     return negative;
+}
+
+- (DecimalNumber *)madePositive {
+    DecimalNumber *negative = [self decimalCopy];
+    negative.negative=NO;
+    return negative;
+}
+
+- (DecimalNumber *)madeNegative {
+    DecimalNumber *negative = [self decimalCopy];
+    negative.negative=YES;
+    return negative;
+}
+
+- (DecimalNumber *)arctan {
+    //odd function, so make positive and negate if negative
+    if ([self negative]) {
+        return [[[self madePositive] arctan] madeNegative];
+    }
+    //now it will be positive
+    //special case if equal to 1.
+    if ([self isEqualTo:[DecimalNumber one]]) {
+        return [[DecimalNumber pi] decimalNumberByDividingBy:[DecimalNumber integer:4]];
+    }
+    if ([self isGreaterThan:[DecimalNumber one]]) {
+        //different here. http://www.wolframalpha.com/input/?i=atan+taylor+series
+        BOOL add = NO;
+        DecimalNumber *value = [[DecimalNumber pi] decimalNumberByDividingBy:[DecimalNumber two]];
+        for (int power=1; power<=ARC_TAN_POWER; power+=2) {
+            DecimalNumber *term = [[self toIntegerPower:-power] decimalNumberByDividingBy:[DecimalNumber integer:power]];
+            if (add) value = [value decimalNumberByAdding:term];
+            else value = [value decimalNumberBySubtracting:term];
+            add=!add;
+        }
+        return value;
+    } else {
+        //http://mathworld.wolfram.com/InverseTangent.html
+        BOOL add = NO;
+        DecimalNumber *value = self;
+        for (int power=3; power<=ARC_TAN_POWER; power+=2) {
+            DecimalNumber *term = [[self toIntegerPower:power] decimalNumberByDividingBy:[DecimalNumber integer:power]];
+            if (add) value = [value decimalNumberByAdding:term];
+            else value = [value decimalNumberBySubtracting:term];
+            add=!add;
+        }
+        return value;
+    }
+}
+
+- (DecimalNumber *)cosine {
+    //http://www.wolframalpha.com/input/?i=cos+taylor+series
+    //if imaginary, run cosh
+    if (self.imaginary) {
+        return [(NumberAngle *)[self madeReal] hyperbolicCosine].real;
+    }
+    DecimalNumber *angle = self;
+    //restrict to angle 0 - 2pi
+    DecimalNumber *twoPi = [DecimalNumber twoPi];
+    DecimalNumber *zero = [DecimalNumber zero];
+    while ([angle isLessThan:zero]) {
+        angle = [angle decimalNumberByAdding:twoPi];
+    }
+    while ([angle isGreaterThan:twoPi]) {
+        angle = [angle decimalNumberBySubtracting:twoPi];
+    }
+    BOOL add = NO;
+    DecimalNumber *value = [DecimalNumber one];
+    for (int power=2; power<=COSINE_POWER; power+=2) {
+        DecimalNumber *term = [[angle toIntegerPower:power] decimalNumberByDividingBy:[[DecimalNumber integer:power] factorial]];
+        if (add) value = [value decimalNumberByAdding:term];
+        else value = [value decimalNumberBySubtracting:term];
+        add=!add;
+    }
+    return value;
+}
+
+- (DecimalNumber *)sine {
+    if (self.imaginary) {
+        DecimalNumber *sinh = [(NumberAngle *)[self madeReal] hyperbolicSine].real;
+        sinh.imaginary=YES;
+        return sinh;
+    }
+    //http://www.wolframalpha.com/input/?i=sin+taylor+series
+    BOOL add = NO;
+    DecimalNumber *value = self;
+    for (int power=3; power<=SINE_POWER; power+=2) {
+        DecimalNumber *term = [[self toIntegerPower:power] decimalNumberByDividingBy:[[DecimalNumber integer:power] factorial]];
+        if (add) value = [value decimalNumberByAdding:term];
+        else value = [value decimalNumberBySubtracting:term];
+        add=!add;
+    }
+    return value;
+}
+
+- (DecimalNumber *)decimalReciprocal {
+    return [[DecimalNumber one] decimalNumberByDividingByDecimalNumber:self];
 }
 
 - (DecimalNumber *)squareRoot { //uses newton's method
@@ -1705,6 +1781,12 @@ typedef unsigned char Digit;
     if (![self isNotANumber] && self.negative!=negative) {//should be changed
         self.data = [self.data decimalNumberByMultiplyingBy:[NSDecimalNumber decimalNumberWithMantissa:1 exponent:0 isNegative:YES]];
     }
+}
+
+- (DecimalNumber *)madeReal {
+    DecimalNumber *real = [self decimalCopy];
+    real.imaginary=NO;
+    return real;
 }
 
 - (BOOL)isInteger {
@@ -1985,13 +2067,11 @@ typedef unsigned char Digit;
         positivePower=integerPower;
     }
     DecimalNumber *positiveExponent = [self.class nsDecimalNumber:[self.data decimalNumberByRaisingToPower:positivePower]];
-    DecimalNumber *result;
     if (negative) {
-        result = [[DecimalNumber one] decimalNumberByDividingByDecimalNumber:positiveExponent];
+        return [positiveExponent decimalReciprocal];
     } else {
-        result = positiveExponent;
+        return positiveExponent;
     }
-    return result;
 }
 
 + (DecimalNumber *)decimalNumberWithString:(NSString *)string {

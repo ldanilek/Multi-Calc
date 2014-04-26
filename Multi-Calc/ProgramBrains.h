@@ -42,4 +42,5 @@
 #import "CurveAreaBrain.h"
 #import "MaxMinBrain.h"
 #import "FunctionAnalyzeBrain.h"
-
+#import "ConfidenceIntervalBrain.h"
+#import "HypothesisTestBrain.h"

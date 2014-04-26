@@ -41,7 +41,7 @@
         return;
     }
     
-    self.x = [[self.y logNatural] divideBy:[self.b logNatural]];
+    self.x = [[self.y ln] divideBy:[self.b ln]];
     
     self.outputs=@[[self.x display]];
 }
@@ -70,14 +70,6 @@
 
 - (DecimalNumber *)logBase:(DecimalNumber *)base {
     return [[self naturalLog] decimalNumberByDividingBy:[base naturalLog]];
-}
-
-@end
-
-@implementation NumberValue (LogBaseChange)
-
-- (NumberValue *)logBase:(NumberValue *)base {
-    return [[self logNatural] divideBy:[base logNatural]];
 }
 
 @end

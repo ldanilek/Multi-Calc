@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="4514" systemVersion="13A603" targetRuntime="iOS.CocoaTouch.iPad" propertyAccessControl="none" initialViewController="2">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="5056" systemVersion="13C1021" targetRuntime="iOS.CocoaTouch.iPad" propertyAccessControl="none" initialViewController="2">
     <dependencies>
         <deployment defaultVersion="1280" identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="3746"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="3733"/>
     </dependencies>
     <scenes>
         <!--Calculator Menu-->
@@ -1132,7 +1132,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="bezel" placeholder="Variable" minimumFontSize="17" clearButtonMode="always" id="ZcO-rH-LhA">
-                                <rect key="frame" x="278.99999942303043" y="618" width="469" height="55"/>
+                                <rect key="frame" x="278.99999912292446" y="618" width="469" height="55"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMinY="YES"/>
                                 <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="39"/>
@@ -1149,7 +1149,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="bezel" placeholder="Value" minimumFontSize="17" clearButtonMode="always" id="ATT-iC-Otl">
-                                <rect key="frame" x="278.99999942303043" y="681" width="469" height="55"/>
+                                <rect key="frame" x="278.99999912292446" y="681" width="469" height="55"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMinY="YES"/>
                                 <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="39"/>
@@ -1563,6 +1563,7 @@
                         <segue destination="5Q8-I4-BfZ" kind="push" identifier="Matrices" id="oh5-MU-Bkb"/>
                         <segue destination="oJ4-GI-KUn" kind="push" identifier="Lists" id="1Kt-TS-HuI"/>
                         <segue destination="UH1-gP-FaT" kind="push" identifier="Vectors" id="OjS-aF-7eG"/>
+                        <segue destination="JYA-yl-mCs" kind="push" identifier="Double Lists" id="tco-4h-hUB"/>
                     </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="n6s-cA-Dui" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -2662,6 +2663,38 @@
             </objects>
             <point key="canvasLocation" x="9287" y="-2081"/>
         </scene>
+        <!--Double List Table View Controller-->
+        <scene sceneID="fFo-EX-6ss">
+            <objects>
+                <tableViewController id="JYA-yl-mCs" customClass="DoubleListTableViewController" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="gE3-Hq-4ho">
+                        <rect key="frame" x="0.0" y="0.0" width="768" height="1024"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <prototypes>
+                            <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="Double list item" id="fBU-i3-bnO">
+                                <rect key="frame" x="0.0" y="86" width="768" height="44"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="fBU-i3-bnO" id="Jez-WP-Tdd">
+                                    <rect key="frame" x="0.0" y="0.0" width="768" height="43"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </tableViewCellContentView>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="JYA-yl-mCs" id="EG6-AD-Hri"/>
+                            <outlet property="delegate" destination="JYA-yl-mCs" id="IGw-MU-IeC"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" id="gRI-D2-a8L"/>
+                    <connections>
+                        <segue destination="bgG-0Q-tmY" kind="push" identifier="Double List" id="PaT-hp-k2K"/>
+                    </connections>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="1SG-ba-k6g" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="10044" y="-4352"/>
+        </scene>
         <!--Vector Table View Controller - Vectors-->
         <scene sceneID="bOY-KZ-WiJ">
             <objects>
@@ -2693,6 +2726,36 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="RwF-lB-mq8" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="10050" y="-3150"/>
+        </scene>
+        <!--Double List View Controller-->
+        <scene sceneID="3qE-ib-mdO">
+            <objects>
+                <viewController id="bgG-0Q-tmY" customClass="DoubleListViewController" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="9cf-9J-Ojk">
+                        <rect key="frame" x="0.0" y="64" width="768" height="960"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="qaz-ct-cVn">
+                                <rect key="frame" x="0.0" y="0.0" width="768" height="692"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                            </scrollView>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="t1I-Rp-fQP">
+                                <rect key="frame" x="0.0" y="693" width="768" height="267"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            </scrollView>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
+                    </view>
+                    <extendedEdge key="edgesForExtendedLayout"/>
+                    <navigationItem key="navigationItem" id="jxa-Dp-uOq"/>
+                    <connections>
+                        <outlet property="outputScrollView" destination="t1I-Rp-fQP" id="K4i-3f-vcG"/>
+                        <outlet property="scrollView" destination="qaz-ct-cVn" id="Tu0-ep-aBA"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="SvV-fq-Grc" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="10940" y="-4360"/>
         </scene>
         <!--Vector View Controller-->
         <scene sceneID="Nhw-Ab-EET">
@@ -2904,8 +2967,8 @@
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
         <segue reference="QcB-I6-GeV"/>
-        <segue reference="LUZ-cB-YNS"/>
         <segue reference="xLw-oM-Edn"/>
         <segue reference="Xmv-Of-BRt"/>
+        <segue reference="wI2-C4-nBJ"/>
     </inferredMetricsTieBreakers>
 </document>

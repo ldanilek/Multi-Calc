@@ -28,7 +28,7 @@
             NSArray *alg = [NSArray arrayWithObjects:@"Matrices", @"Quadratic Formula", @"System of Two Equations", @"Rational Roots", @"Monomial Roots", @"Conics", @"System of Three Equations", @"Function from Roots", @"Sequences", nil];
             NSArray *geo = [NSArray arrayWithObjects:@"Polygon Area", @"Plane", @"Vectors", nil];
             NSArray *trig = [NSArray arrayWithObjects:@"Solve Triangle", @"Pythagorean Theorem", nil];
-            NSArray *stat = [NSArray arrayWithObjects:PROGRAM_NAME_DATA_SET, nil];
+            NSArray *stat = [NSArray arrayWithObjects:PROGRAM_NAME_DATA_SET, PROGRAM_NAME_CONFIDENCE_INTERVAL,PROGRAM_NAME_HYPOTHESIS_TEST,@"Double Lists", nil];
             NSArray *calc = [NSArray arrayWithObjects:@"Function Roots", @"Polynomial Estimate", @"Slope", PROGRAM_NAME_AREA_UNDER_CURVE, PROGRAM_NAME_MIN_MAX, PROGRAM_NAME_ANALYZE_FUNCTION, nil];
             self.programList = [[NSArray alloc] initWithObjects:preAlg, alg, geo, trig, calc, stat, nil];
             self.sectionNames=[NSArray arrayWithObjects:@"Pre Algebra", @"Algebra", @"Geometry", @"Trigonometry", @"Calculus", @"Statistics", nil];
@@ -169,6 +169,8 @@
         [self performSegueWithIdentifier:@"Lists" sender:indexPath];
     } else if ([title isEqualToString:@"Vectors"]) {
         [self performSegueWithIdentifier:@"Vectors" sender:indexPath];
+    } else if ([title isEqualToString:@"Double Lists"]) {
+        [self performSegueWithIdentifier:@"Double Lists" sender:indexPath];
     } else {
         [self performSegueWithIdentifier:@"Program" sender:indexPath];
     }

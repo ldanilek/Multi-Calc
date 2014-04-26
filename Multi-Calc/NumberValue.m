@@ -50,6 +50,7 @@ static long long factorial(int x) {
 
 + (NumberValue *)two {
     static NumberValue *two; //two will always be constant
+    //two is never equal to three. not even for very large values of two.
     if (!two) {
         two = [self number:[DecimalNumber two]];
     }
@@ -140,6 +141,14 @@ static long long factorial(int x) {
 }
 
 - (DecimalNumber *)theta {//need to check quadrants
+    if ([self.real isZero]) {//arc tan won't work, since there's a divide by 0 error
+        static DecimalNumber *piOverTwo;
+        if (!piOverTwo) piOverTwo = [[DecimalNumber pi] decimalNumberByDividingBy:[DecimalNumber two]];
+        if (self.imaginary.negative) {
+            return [piOverTwo decimalNumberByMultiplyingBy:[DecimalNumber negativeOne]];
+        }
+        return piOverTwo;
+    }
     DecimalNumber *ratio = [[self.imaginary absoluteValue] decimalNumberByDividingByDecimalNumber:[self.real absoluteValue]];
     ratio.imaginary=NO;
     NumberAngle *angle = [[NumberValue number:ratio] arctangent];
@@ -160,12 +169,12 @@ static long long factorial(int x) {
 }
 
 - (NumberValue *)averageWithNumber:(NumberValue *)other {
-    return [[self add:other] divideBy:[NumberValue value:2]];
+    return [[self add:other] divideBy:[NumberValue two]];
 }
 
 - (id)initWithRadius:(DecimalNumber *)radius angle:(DecimalNumber *)angle {
     if (self=[self init]) {
-        DecimalNumber *cosine = [(id)angle cosine].real;
+        DecimalNumber *cosine = [angle cosine];
         self.real = [radius decimalNumberByMultiplyingByDecimalNumber:cosine];
         DecimalNumber *sine = [(NumberAngle *)angle sine].real;
         DecimalNumber *imaginary = [radius decimalNumberByMultiplyingByDecimalNumber:sine];//this works because decimalnumber forwards to its numbervalue which forwards to its numberangle
@@ -374,38 +383,58 @@ static long long factorial(int x) {
     return [self number:[[DecimalNumber alloc] initWithInt:integer]];
 }
 
+//raise a complex number to the power of i
+- (NumberValue *)toTheIthPower {
+    //(a+bi)^i = (cis ln r) / e^theta
+    DecimalNumber *r = [self radius];
+    DecimalNumber *theta = [self theta];
+    DecimalNumber *lnR = [r naturalLog];
+    DecimalNumber *oneOverEToTheta = [[theta eToPower] decimalReciprocal];
+    NumberValue *exponential = [[NumberValue alloc] initWithRadius:oneOverEToTheta angle:lnR];
+    exponential.error=self.error;
+    [exponential setSigFigsFromNumber:self];
+    return exponential;
+}
+
+- (void)setSigFigsFromNumber:(NumberValue *)number{
+    #warning SIG_FIGS_COMPLEX//look up how to actually do this
+    self.real.significantFigures=MAX(number.real.significantFigures, number.imaginary.significantFigures);
+    self.imaginary.significantFigures=MAX(number.real.significantFigures, number.imaginary.significantFigures);
+}
+
+
+//raise a complex number to any real power. including zero and negatives
+- (NumberValue *)toRealPower:(DecimalNumber *)realPower {
+    //(a+bi)^x=r^x * e^(theta i x)
+    //raise radius to power and multiply angle by power
+    //works with realPower = 0 because radius = 1 and angle = 0
+    NumberValue *exponential = [[NumberValue alloc] initWithRadius:[self.radius toPower:realPower] angle:[self.theta decimalNumberByMultiplyingByDecimalNumber:realPower]];
+    exponential.error=self.error;
+    [exponential setSigFigsFromNumber:self];
+    return exponential;
+}
+
+- (NumberValue *)eToPower {
+    //e^(a+bi) = e^a * e^bi
+    NumberValue *exponential = [[NumberValue number:[self.real eToPower]] multiplyBy:[[NumberValue alloc] initWithRadius:[DecimalNumber one] angle:[self.imaginary madeReal]]];
+    [exponential setSigFigsFromNumber:self];
+    return exponential;
+}
+
 - (NumberValue *)toPower:(NumberValue *)exponent {
-    if ([exponent.real isZero]) {
-        return [NumberValue one];
-    }
-    NumberValue *answer = [self prepareForBasicOperationWith:exponent];
-    answer.real=self.real;
-    answer.imaginary=self.imaginary;
-    if (exponent.imaginaryPart) {//actually not complex error, try and figure out
-        return [NumberValue error:ERROR_COMPLEX];
-    }
-    if ([exponent.real isInteger]) {//whole number exponent
-        if (exponent.real.negative) {
-            answer=[[NumberValue one] divideBy:[self toPower:[exponent negate]]];
-        }
-        NumberValue *baseNumber= [answer copy];
-        
-        long long exponentInt = [exponent.real intValue];
-        
-        for (int n=2; n<=exponentInt; n++) {
-            answer=[answer multiplyBy:baseNumber];
-        }
-        
-    } else { //not whole number exponents
-        answer=[NumberValue number:[self.real toPower:exponent.real]];
-    }
-    return answer;
+    //self^(c+di) = self^c * (self^d)^i
+    if (![self goodAndNotBlank]) return self;
+    if (![exponent goodAndNotBlank]) return exponent;
+    NumberValue *exponential = [[self toRealPower:exponent.real] multiplyBy:[[self toRealPower:[exponent.imaginary madeReal]] toTheIthPower]];
+    [exponential setSigFigsFromNumber:self];
+    return exponential;
 }
 
 //returns a zero, with the same error as the receiver
 - (NumberValue *)prepareForUnaryOperation {
     NumberValue *answer = [[NumberValue zero] copy];
     answer.error=self.error;
+    [answer setSigFigsFromNumber:self];
     return answer;
 }
 
@@ -424,7 +453,7 @@ static long long factorial(int x) {
 }
 
 - (NumberValue *)reciprocal {
-    return [[NumberValue number:[DecimalNumber one]] divideBy:self];
+    return [[NumberValue one] divideBy:self];
 }
 
 - (NumberValue *)squareRoot {
@@ -465,6 +494,7 @@ static long long factorial(int x) {
             answer.real=[self.real squareRoot];
         }
     }
+    [answer setSigFigsFromNumber:self];
     return answer;
 }
 
@@ -472,69 +502,126 @@ static long long factorial(int x) {
     return [self multiplyBy:self];
 }
 
+#warning TEST_INVERSE_TRIG //including complex
 - (NumberAngle *)arcsine {
-    NumberAngle *angle = [[NumberAngle alloc] initWithValue:asin(self.value)];
+    //http://functions.wolfram.com/ElementaryFunctions/ArcSin/27/ShowAll.html
+    NumberValue *i = [NumberValue i];
+    NumberValue *inLog = [[self multiplyBy:i] add:[[[NumberValue one] subtract:[self square]] squareRoot]];
+    NumberValue *value = [[i negate] multiplyBy:[inLog naturalLog]];
+    NumberAngle *angle = [[NumberAngle alloc] initWithRadians:value];
     angle.numberValue.error = self.error;
+    [angle.numberValue setSigFigsFromNumber:self];
     return angle;
 }
 - (NumberAngle *)arccosine {
-    NumberAngle *angle = [[NumberAngle alloc] initWithValue:acos(self.value)];
+    NumberValue *i = [NumberValue i];
+    NumberValue *inLog = [[self multiplyBy:i] add:[[[NumberValue one] subtract:[self square]] squareRoot]];
+    NumberValue *value = [[[NumberValue pi] divideBy:[NumberValue two]] add:[[NumberValue i] multiplyBy:[inLog naturalLog]]];
+    NumberAngle *angle = [[NumberAngle alloc] initWithRadians:value];
     angle.numberValue.error = self.error;
+    [angle.numberValue setSigFigsFromNumber:self];
     return angle;
 }
 - (NumberAngle *)arctangent {
-    NumberAngle *angle = [[NumberAngle alloc] initWithValue:atan(self.value)];
+    //is there a way to do this in terms of asin and acos?
+    //this way uses two logarithms
+    //http://functions.wolfram.com/ElementaryFunctions/ArcTan/27/ShowAll.html
+    NumberValue *value;
+    //if real, treat separately, without calling natural log to avoid looping
+    if ([self.imaginary isZero]) {
+        //use taylor series
+        value = [NumberValue number:[self.real arctan]];
+    } else {
+        NumberValue *i = [NumberValue i];
+        NumberValue *iz = [i multiplyBy:self];
+        value = [[i divideBy:[NumberValue two]] multiplyBy:[[[[NumberValue one] subtract:iz] naturalLog] subtract:[[[NumberValue one] subtract:iz] naturalLog]]];
+    }
+    
+    NumberAngle *angle = [[NumberAngle alloc] initWithRadians:value];
     angle.numberValue.error = self.error;
+    [angle.numberValue setSigFigsFromNumber:self];
     return angle;
 }
 - (NumberAngle *)arccosecant {
     NumberAngle *angle = [[self reciprocal] arcsine];
+    [angle.numberValue setSigFigsFromNumber:self];
     return angle;
 }
 - (NumberAngle *)arcsecant {
     NumberAngle *angle = [[self reciprocal] arccosine];
+    [angle.numberValue setSigFigsFromNumber:self];
     return angle;
 }
 - (NumberAngle *)arccotangent {
     NumberAngle *angle = [[self reciprocal] arctangent];
+    [angle.numberValue setSigFigsFromNumber:self];
     return angle;
 }
 
 //inverse hyperbolic trig!
 - (NumberAngle *)hyperbolicArcsine {
-    NumberAngle *angle = [[NumberAngle alloc] initWithValue:asinh(self.value)];
+    NumberValue *value = [[self add:[[[self square] add:[NumberValue one]] squareRoot]] naturalLog];
+    NumberAngle *angle = [[NumberAngle alloc] initWithRadians:value];
     angle.numberValue.error = self.error;
+    [angle.numberValue setSigFigsFromNumber:self];
     return angle;
 }
 - (NumberAngle *)hyperbolicArccosine {
-    NumberAngle *angle = [[NumberAngle alloc] initWithValue:acosh(self.value)];
+    NumberValue *value = [[self add:[[[self square] subtract:[NumberValue one]] squareRoot]] naturalLog];
+    NumberAngle *angle = [[NumberAngle alloc] initWithRadians:value];
     angle.numberValue.error = self.error;
+    [angle.numberValue setSigFigsFromNumber:self];
     return angle;
 }
 - (NumberAngle *)hyperbolicArctangent {
-    NumberAngle *angle = [[NumberAngle alloc] initWithValue:atanh(self.value)];
+    NumberValue *one = [NumberValue one];
+    NumberValue *addOne = [one add:self];
+    NumberValue *subOne = [one subtract:self];
+    NumberValue *value = [[[addOne naturalLog] subtract:[subOne naturalLog]] divideBy:[NumberValue two]];
+    NumberAngle *angle = [[NumberAngle alloc] initWithRadians:value];
     angle.numberValue.error = self.error;
+    [angle.numberValue setSigFigsFromNumber:self];
     return angle;
 }
 - (NumberAngle *)hyperbolicArccosecant {
     NumberAngle *angle = [[self reciprocal] hyperbolicArcsine];
+    [angle.numberValue setSigFigsFromNumber:self];
     return angle;
 }
 - (NumberAngle *)hyperbolicArcsecant {
     NumberAngle *angle = [[self reciprocal] hyperbolicArccosine];
+    [angle.numberValue setSigFigsFromNumber:self];
     return angle;
 }
 - (NumberAngle *)hyperbolicArccotangent {
     NumberAngle *angle = [[self reciprocal] hyperbolicArctangent];
+    [angle.numberValue setSigFigsFromNumber:self];
     return angle;
 }
 
+//change of base formula
+- (NumberValue *)logBase:(NumberValue *)base {
+    //log b of x is ln x / ln b
+    //use ln because it's faster (I think)
+    return [[self naturalLog] divideBy:[base naturalLog]];
+}
 - (NumberValue *)logBase10 {
-    return [NumberValue number:[self.real logBase10]];//[NumberValue value:log10(self.value)];
+    return [self logBase:[NumberValue integer:10]];
 }
-- (NumberValue *)logNatural {
-    return [NumberValue number:[self.real naturalLog]];//[NumberValue value:log(self.value)];
+
+//with this rule, all negatives and imaginary numbers are accounted for
+- (NumberValue *)naturalLog {
+    //ln(re^itheta) = ln(r) + itheta due to the rules of logarithms
+    //can't just plug this in because this causes a loop naturallog -> theta -> arctan -> naturallog
+    NumberValue *naturalLog = [[NumberValue number:[self.radius naturalLog]] add:[[NumberValue i] multiplyBy:[NumberValue number:self.theta]]];
+    [naturalLog setSigFigsFromNumber:self];
+    return naturalLog;
 }
+- (NumberValue *)ln {
+    return [self naturalLog];
+}
+
+
 - (NumberValue *)integer {
     NumberValue *floored = [NumberValue value:floor(self.value)];
     floored.imaginaryPart=floor(self.imaginaryPart);
@@ -802,48 +889,36 @@ static long long factorial(int x) {
     return [[self numberValue] value];
 }
 
-#define SINE_POWER 25
+//could use property for complex numbers described at http://www.wolframalpha.com/input/?i=properties+of+sine
 - (NumberValue *)sine {
-    //uses taylor series
+    //could also use taylor series
     //x-x^3/6+x^5/120...
-    NumberAngle *simplified = [self simplified];
-    DecimalNumber *x = simplified.numberValue.real;
-    DecimalNumber *answer = [x decimalCopy];
-    BOOL add = NO;
-    for (int power = 3; power<=SINE_POWER; power+=2) {
-        DecimalNumber *toPower = [x toIntegerPower:power];
-        DecimalNumber *factorialNumber = [DecimalNumber integer:factorial(power)];
-        DecimalNumber *term = [toPower decimalNumberByDividingBy:factorialNumber];
-        if (add) {
-            answer = [answer decimalNumberByAdding:term];
-        } else {
-            answer = [answer decimalNumberBySubtracting:term];
-        }
-        add = !add;
-    }
-    return [NumberValue number:answer];
+    NumberValue *z = [self simplified].numberValue;
+    NumberValue *exponential = [[z multiplyBy:[NumberValue i]] eToPower];
+    NumberValue *halfI = [[NumberValue i] divideBy:[NumberValue two]];
+    NumberValue *answer = [halfI multiplyBy:[[exponential reciprocal] subtract:exponential]];
+    [answer setSigFigsFromNumber:self.numberValue];
+    return answer;
 }
 
-#define COSINE_POWER 25
+//from http://functions.wolfram.com/ElementaryFunctions/Cos/27/ShowAll.html
 - (NumberValue *)cosine {
-    //uses taylor series
+    //could also use taylor series
     //1-x^2/2+x^4/24...
-    NumberAngle *simplified = [self simplified];
-    DecimalNumber *x = simplified.numberValue.real;
-    DecimalNumber *answer = [DecimalNumber one];
-    BOOL add = NO;
-    for (int power = 2; power<=COSINE_POWER; power+=2) {
-        DecimalNumber *toPower = [x toIntegerPower:power];
-        DecimalNumber *factorialNumber = [DecimalNumber integer:factorial(power)];
-        DecimalNumber *term = [toPower decimalNumberByDividingBy:factorialNumber];
-        if (add) {
-            answer = [answer decimalNumberByAdding:term];
-        } else {
-            answer = [answer decimalNumberBySubtracting:term];
-        }
-        add=!add;
+    //must avoid infinite loop radius:angle: -> cosine -> eToPower -> radius:angle:
+    //in this loop, the input of cosine is real.
+    //use taylor series in this case.
+    if ([self.numberValue.imaginary isZero]) {
+        NumberValue *answer = [NumberValue number:[self.numberValue.real cosine]];
+        [answer setSigFigsFromNumber:self.numberValue];
+        return answer;
+    } else {
+        NumberValue *z = [self simplified].numberValue;
+        NumberValue *exponential = [[z multiplyBy:[NumberValue i]] eToPower];
+        NumberValue *answer = [[exponential add:[exponential reciprocal]] divideBy:[NumberValue two]];
+        [answer setSigFigsFromNumber:self.numberValue];
+        return answer;
     }
-    return [NumberValue number:answer];
 }
 - (NumberValue *)tangent {
     //divides sin/cos
@@ -867,19 +942,21 @@ static long long factorial(int x) {
     //sinhx = (e^x-e^-x)/2
     NumberAngle *simplified = [self simplified];
     NumberValue *x = simplified.numberValue;
-    NumberValue *eToThe = [[NumberValue e] toPower:x]; //need to make this always work, even for imaginary x
+    NumberValue *eToThe = [x eToPower]; //need to make this always work, even for imaginary x
     NumberValue *eToTheNegative = [eToThe reciprocal];//e^-x = 1/e^x
     NumberValue *result = [[eToThe subtract:eToTheNegative] divideBy:[NumberValue two]];
+    [result setSigFigsFromNumber:self.numberValue];
     return result;
 }
 
 - (NumberValue *)hyperbolicCosine {
-    //coshx = (e^x-e^-x)/2
+    //coshx = (e^x+e^-x)/2
     NumberAngle *simplified = [self simplified];
     NumberValue *x = simplified.numberValue;
-    NumberValue *eToThe = [[NumberValue e] toPower:x]; //need to make this always work, even for imaginary x
+    NumberValue *eToThe = [x eToPower]; //need to make this always work, even for imaginary x
     NumberValue *eToTheNegative = [eToThe reciprocal];//e^-x = 1/e^x
     NumberValue *result = [[eToThe add:eToTheNegative] divideBy:[NumberValue two]];
+    [result setSigFigsFromNumber:self.numberValue];
     return result;
 }
 
@@ -901,12 +978,13 @@ static long long factorial(int x) {
 
 - (NumberValue *)cis {
     NumberValue *cis = [[NumberValue alloc] initWithRadius:[DecimalNumber one] angle:self.numberValue.real];
+    [cis setSigFigsFromNumber:self.numberValue];
     return cis;
 }
 
 + (NumberAngle *)value:(double)value {
     NumberAngle *output = [[NumberAngle alloc] init];
-    output.numberValue.imaginary=[DecimalNumber imaginaryNumber:0];
+    output.numberValue.imaginary=[DecimalNumber imaginaryZero];
     output.numberValue.real=[DecimalNumber number:value];
     return output;
 }
@@ -914,7 +992,7 @@ static long long factorial(int x) {
 + (NumberAngle *)error:(NSString *)error {
     NumberAngle *output = [NumberAngle value:nan([error cStringUsingEncoding:NSUTF8StringEncoding])];
     if ([error isEqualToString:ERROR_BLANKINPUT]) {
-        output.numberValue.real=[DecimalNumber number:0];
+        output.numberValue.real=[DecimalNumber zero];
     }
     output.numberValue.error=error;
     return output;
@@ -1575,6 +1653,52 @@ static long long factorial(int x) {
     return sum;
 }
 
+- (NumberValue *)sumOfRow:(int)row {
+    NumberValue *sum = [NumberValue zero];
+    for (int column=1; column<=self.columns; column++) {
+        sum = [sum add:[self valueAtColumn:column row:row]];
+    }
+    return sum;
+}
+
+- (NumberValue *)sumOfColumn:(int)column {
+    NumberValue *sum = [NumberValue zero];
+    for (int row=1; row<=self.rows; row++) {
+        sum = [sum add:[self valueAtColumn:column row:row]];
+    }
+    return sum;
+}
+
+- (NumberValue *)sumOfAllValues {
+    NumberValue *sum = [NumberValue zero];
+    for (int row=1; row<=self.rows; row++) {
+        sum = [sum add:[self sumOfRow:row]];
+    }
+    return sum;
+}
+
+- (NumberMatrix *)chiSquaredMatrix {
+    NumberMatrix *expectedValue = [[NumberMatrix alloc] initWithColumns:self.columns rows:self.rows];
+    NumberValue *total = [self sumOfAllValues];
+    for (int row=1; row<=self.rows; row++) {
+        for (int column=1; column<=self.columns; column++) {
+            [expectedValue setValue:[[[self sumOfColumn:column] multiplyBy:[self sumOfRow:row]] divideBy:total] atColumn:column row:row];
+        }
+    }
+    return expectedValue;
+}
+
+- (NumberValue *)chiSquaredValue {
+    NumberMatrix *matrix = [self chiSquaredMatrix];
+    NumberValue *sum = [NumberValue zero];
+    for (int column=1; column<=self.columns; column++) {
+        for (int row=1; row<=self.rows; row++) {
+            sum = [sum add:[[[matrix valueAtColumn:column row:row] subtract:[self valueAtColumn:column row:row]] square]];
+        }
+    }
+    return sum;
+}
+
 //creates the cofactor matrix. returns nil if reciever is not square
 - (NumberMatrix *)cofactorMatrix {
     unsigned int matrixSize = [self squareSize];
@@ -1906,10 +2030,14 @@ static long long factorial(int x) {
     self.listValues=[values copy];
 }
 
-- (NumberValue *)arithmeticMean {
-    NumberValue *sum = [self sum];
-    NumberValue *dividedByCount = [sum divideBy:[NumberValue value:self.length]];
++ (NumberValue *)arithmeticMeanOfList:(NSArray *)list {
+    NumberValue *sum = [self sumOfList:list];
+    NumberValue *dividedByCount = [sum divideBy:[NumberValue integer:list.count]];
     return dividedByCount;
+}
+
+- (NumberValue *)arithmeticMean {
+    return [self.class arithmeticMeanOfList:self.listValues];
 }
 
 - (NSString *)description {
@@ -2028,24 +2156,28 @@ static long long factorial(int x) {
     return sample;
 }
 
-- (NumberValue *)sampleStandardDeviation {
-    if (self.listValues.count<2) {//list values does not exist, or it has 0 or one items
++ (NumberValue *)sampleSSDOfList:(NSArray *)list {
+    if (list.count<2) {//list values does not exist, or it has 0 or one items
         return [NumberValue zero];
     }
     
-    NumberValue *mean = [self arithmeticMean];
+    NumberValue *mean = [self arithmeticMeanOfList:list];
     
     //standardDeviation
-    NumberValue *sum = [NumberValue value:0];
-    for (NumberValue *value in self.listValues) {
+    NumberValue *sum = [NumberValue zero];
+    for (NumberValue *value in list) {
         NumberValue *valueMinusMean = [value subtract:mean];
         NumberValue *valueMinusMeanSquared = [valueMinusMean square];
         sum = [sum add:valueMinusMeanSquared];
     }
-    NumberValue *oneLessThanAmount = [NumberValue value:self.listValues.count-1];
+    NumberValue *oneLessThanAmount = [NumberValue integer:list.count-1];
     sum = [sum divideBy:oneLessThanAmount];
     NumberValue *sample = [sum squareRoot];
     return sample;
+}
+
+- (NumberValue *)sampleStandardDeviation {
+    return [self.class sampleSSDOfList:self.listValues];
 }
 
 - (id)forwardingTargetForSelector:(SEL)aSelector {
@@ -2059,12 +2191,16 @@ static long long factorial(int x) {
     return nil;
 }
 
-- (NumberValue *)sum {
++ (NumberValue *)sumOfList:(NSArray *)list {
     NumberValue *sum = [NumberValue zero];
-    for (NumberValue *value in self.listValues) {
+    for (NumberValue *value in list) {
         sum = [sum add:value];
     }
     return sum;
+}
+
+- (NumberValue *)sum {
+    return [self.class sumOfList:self.listValues];
 }
 
 //sum of 1/x for every value x in list
@@ -2074,6 +2210,196 @@ static long long factorial(int x) {
         sum = [sum add:[value reciprocal]];
     }
     return sum;
+}
+
+@end
+
+#pragma mark - Double List
+
+@interface NumberDoubleList ()
+
+@property (strong, nonatomic) NSArray *list1;
+@property (strong, nonatomic) NSArray *list2;
+
+@end
+
+@implementation NumberDoubleList
+
+- (int)count {
+    return self.length;
+}
+
+- (NumberValue *)firstValueAtIndex:(unsigned int)index secondValue:(NumberValue *__autoreleasing *)second {
+    if (second) *second=self.list2[index];
+    return self.list1[index];
+}
+
+- (NumberValue *)sumOfList1 {
+    NumberValue *sum = [NumberValue zero];
+    for (NumberValue *value in self.list1) {
+        sum = [sum add:value];
+    }
+    return sum;
+}
+
+- (NumberValue *)sumOfList2 {
+    NumberValue *sum = [NumberValue zero];
+    for (NumberValue *value in self.list2) {
+        sum = [sum add:value];
+    }
+    return sum;
+}
+
+- (NumberValue *)goodnessOfFit {
+    NumberValue *sumOfExpected = [self sumOfList1];
+    NumberValue *sumOfExperimental = [self sumOfList2];
+    NumberValue *sum = [NumberValue zero];
+    for (int index=0; index<self.length; index++) {
+        //expected value in list 1 might be a percentage. in this case (and in all others, it should work then too), take the value in list 1, multiply by the sum of experimental, and divide by the sum of list 1.
+        NumberValue *expected = [[self.list1[index] multiplyBy:sumOfExperimental] divideBy:sumOfExpected];
+        sum = [sum add:[[[expected subtract:self.list2[index]] square] divideBy:expected]];
+    }
+    return sum;
+}
+
+- (double)probAssumingNullHypothesisGOF {
+    int degreesOfFreedom = self.length-1;
+    double chiSquared = [self goodnessOfFit].value;
+    return chisqr(degreesOfFreedom, chiSquared);
+}
+
+- (NumberValue *)correlation {
+    //http://statistics.about.com/od/Descriptive-Statistics/a/How-To-Calculate-The-Correlation-Coefficient.htm
+    //http://www.stattrek.com/regression/linear-regression.aspx
+    NumberValue *xBar = [NumberList arithmeticMeanOfList:self.list1];
+    NumberValue *yBar = [NumberList arithmeticMeanOfList:self.list2];
+    NumberValue *sx = [NumberList sampleSSDOfList:self.list1];
+    NumberValue *sy = [NumberList sampleSSDOfList:self.list2];
+    NumberValue *sum = [NumberValue zero];
+    for (int i=0; i<self.length; i++) {
+        NumberValue *zxi = [[self.list1[i] subtract:xBar] divideBy:sx];
+        NumberValue *zyi = [[self.list2[i] subtract:yBar] divideBy:sy];
+        sum = [sum add:[zxi multiplyBy:zyi]];
+    }
+    return [sum divideBy:[NumberValue integer:self.length-1]];
+}
+
+- (NumberValue *)slope {
+    //http://www.easycalculation.com/analytical/learn-least-square-regression.php
+    return [[[self correlation] multiplyBy:[NumberList sampleSSDOfList:self.list2]] divideBy:[NumberList sampleSSDOfList:self.list1]];
+}
+
+- (NumberValue *)intercept {
+    //http://www.easycalculation.com/analytical/learn-least-square-regression.php
+    return [[NumberList arithmeticMeanOfList:self.list2] subtract:[self.slope multiplyBy:[NumberList arithmeticMeanOfList:self.list1]]];
+}
+
+- (void)deleteIndex:(unsigned int)index {
+    NSMutableArray *values1 = [self.list1 mutableCopy];
+    [values1 removeObjectAtIndex:index];
+    self.list1=[values1 copy];
+    NSMutableArray *values2 = [self.list2 mutableCopy];
+    [values2 removeObjectAtIndex:index];
+    self.list2=[values2 copy];
+}
+
+- (void)appendObjects {
+    self.length++;
+}
+
+- (NSString *)display {
+    return [NSString stringWithFormat:@"Double list with first:%@ second%@", self.list1, self.list2];
+}
+
+- (NSString *)description {
+    return self.display;
+}
+
+- (id)copyWithZone:(NSZone *)zone {
+    NumberDoubleList *copy = [[self.class alloc] init];
+    copy.list1=self.list1;
+    copy.list2=self.list2;
+    return copy;
+}
+
+- (NSUInteger)hash {
+    return self.numberHash;
+}
+
+- (NSUInteger)numberHash {
+    return self.list1.hash^self.list2.hash;
+}
+
+- (BOOL)isEqualTo:(NumberDoubleList *)object {
+    return self==object || ([self isMemberOfClass:object.class]&&[self.list1 isEqual:object.list1]&&[self.list2 isEqual:object.list2]);
+}
+
+- (BOOL)isEqual:(id)object {
+    return [self isEqualTo:object];
+}
+
+#define LIST1_KEY @"List1 key in double list"
+#define LIST2_KEY @"List2 key in double list"
+- (void)encodeWithCoder:(NSCoder *)aCoder {
+    [aCoder encodeObject:self.list1 forKey:LIST1_KEY];
+    [aCoder encodeObject:self.list2 forKey:LIST2_KEY];
+}
+
+- (id)initWithCoder:(NSCoder *)aDecoder {
+    if (self=[self init]) {
+        self.list1=[aDecoder decodeObjectForKey:LIST1_KEY];
+        self.list2=[aDecoder decodeObjectForKey:LIST2_KEY];
+    }
+    return self;
+}
+
+- (NSArray *)list1 {
+    if (!_list1) {
+        _list1=[NSArray array];
+    }
+    return _list1;
+}
+
+- (NSArray *)list2 {
+    if (!_list2) {
+        _list2 = [NSArray array];
+    }
+    return _list2;
+}
+
+- (unsigned int)length {
+    return self.list1.count;
+}
+
+- (void)setValues:(NumberValue *)value1 :(NumberValue *)value2 atIndex:(unsigned int)index {
+    NSMutableArray *mutable1 = [self.list1 mutableCopy];
+    NSMutableArray *mutable2 = [self.list2 mutableCopy];
+    mutable1[index]=value1;
+    mutable2[index]=value2;
+    self.list1=[mutable1 copy];
+    self.list2=[mutable2 copy];
+}
+
+- (void)setLength:(unsigned int)length {
+    while (length>self.list1.count) {
+        self.list1=[self.list1 arrayByAddingObject:[NumberValue zero]];
+    }
+    while (length>self.list2.count) {
+        self.list2=[self.list2 arrayByAddingObject:[NumberValue zero]];
+    }
+    if (length<self.list1.count) {
+        self.list1=[self.list1 subarrayWithRange:NSMakeRange(0, length)];
+    }
+    if (length<self.list2.count) {
+        self.list2=[self.list2 subarrayWithRange:NSMakeRange(0, length)];
+    }
+}
+
+- (id)initWithLength:(unsigned int)length {
+    if (self=[self init]) {
+        self.length=length;
+    }
+    return self;
 }
 
 @end
@@ -2092,6 +2418,14 @@ static long long factorial(int x) {
     NumberValue *sum = [NumberValue zero];
     for (int n=0; n<self.dimensions; n++) {
         sum = [sum add:[[self valueAtDimension:n] multiplyBy:[vector valueAtDimension:n]]];
+    }
+    return sum;
+}
+
+- (double)simpleDotMultiply:(NumberNVector *)vector {
+    double sum=0;
+    for (int n=0; n<self.dimensions; n++) {
+        sum+=[self valueAtDimension:n].value*[vector valueAtDimension:n].value;
     }
     return sum;
 }
@@ -2214,8 +2548,16 @@ static long long factorial(int x) {
 @implementation NumberHyperplane
 #define HYPERPLANE_MODEL_KEY @"hyperplane model key"
 
+- (void)standardize {
+    self.model=[self.model timesScalar:[[NumberValue one] divideBy:[self.model valueAtDimension:0]]];
+}
+
 - (NumberValue *)resultForInput:(NumberNVector *)input {
     return [input dotMultiply:self.model];
+}
+
+- (double)simpleResultForInput:(NumberNVector *)input {
+    return [input simpleDotMultiply:self.model];
 }
 
 - (NSString *)display {
@@ -2380,13 +2722,13 @@ static long long factorial(int x) {
 - (double)inSampleError:(NumberHyperplane *)hypothesis {
     int incorrectCount = 0;
     for (int n=0; n<self.results.count; n++) {
-        NumberValue *result = self.results[n];
+        double result = [(NumberValue *)self.results[n] value];
         NumberNVector *input = self.inputs[n];
-        NumberValue *resultFromHypothesis = [hypothesis resultForInput:input];
+        double resultFromHypothesis = [hypothesis simpleResultForInput:input];
         if (self.binary) {
-            resultFromHypothesis = resultFromHypothesis.value>0 ? [NumberValue value:1] : [NumberValue value:-1];
+            resultFromHypothesis = resultFromHypothesis>0 ? 1 : -1;
         }
-        if (ABS(resultFromHypothesis.value-result.value)>1e-5) {
+        if (ABS(resultFromHypothesis-result)>1e-5) {
             incorrectCount++;
         }
     }
@@ -2407,7 +2749,7 @@ static long long factorial(int x) {
         }
         double result = [(NumberValue *)self.results[guess] value];
         NumberNVector *input = self.inputs[guess];
-        double resultFromHypothesis = [hypothesis resultForInput:input].value;
+        double resultFromHypothesis = [hypothesis simpleResultForInput:input];
         if (self.binary) {
             resultFromHypothesis = resultFromHypothesis>0 ? 1 : -1;
         }
@@ -2418,11 +2760,21 @@ static long long factorial(int x) {
     }
 }
 
-#define PERCEPTRON_LIMIT 1000//maximum iterations
 - (NumberHyperplane *)perceptron {
-    NumberHyperplane *h = [[NumberHyperplane alloc] init];
+    return [self perceptron:[[NumberHyperplane alloc] init] pocket:NO];
+}
+
+#define PERCEPTRON_LIMIT 1000//maximum iterations
+//pocket makes it much slower
+- (NumberHyperplane *)perceptron:(NumberHyperplane *)initial pocket:(BOOL)pocket {
+    NumberHyperplane *h = initial;
     h.model=[[NumberNVector alloc] initWithDimensions:self.inputDimensions];
     int counter = 0;
+    NumberHyperplane *inPocket = initial;
+    double errorInPocket = 0;
+    if (pocket) {
+        errorInPocket = [self inSampleError:inPocket];
+    }
     while (counter<PERCEPTRON_LIMIT) {
         @autoreleasepool {
             int misclassified = [self indexOfMisclassifiedPoint:h];
@@ -2430,11 +2782,34 @@ static long long factorial(int x) {
             NumberValue *yn = [self resultForN:misclassified];
             NumberNVector *xn = [self inputForN:misclassified];
             h.model = [h.model add:[xn timesScalar:yn]];
+            if (pocket) {
+                double error = [self inSampleError:h];
+                if (errorInPocket>error) {
+                    errorInPocket=error;
+                    inPocket=h;
+                }
+            }
             counter++;
         }
+        if (counter%10==0) {
+            //NSLog(@"counter:%d", counter);
+        }
     }
+    
     NSLog(@"error:%g", [self inSampleError:h]);
+    if (pocket) {
+        NSLog(@"error in pocket:%g", errorInPocket);
+        return inPocket;
+    }
     return h;
+}
+
+- (NumberHyperplane *)smartPerceptron {
+    return [self perceptron:[self linearRegression] pocket:YES];
+}
+
+- (NumberHyperplane *)pocket {
+    return [self perceptron:[[NumberHyperplane alloc] init] pocket:YES];
 }
 
 - (NumberHyperplane *)linearRegression {

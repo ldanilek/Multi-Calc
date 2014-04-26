@@ -121,6 +121,8 @@
         return;
     }
     //add programming stuff
+    static DecimalNumber *feetPerMile;
+    if (!feetPerMile) feetPerMile = [DecimalNumber integer:5280];
     for (int n=0; n<=10; n++) {
         if (mile) {
             foot=mile*5280;

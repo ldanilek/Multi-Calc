@@ -105,6 +105,10 @@
         self.programBrain = [[MaxMinBrain alloc] init];
     } else if ([programName equals:PROGRAM_NAME_ANALYZE_FUNCTION]) {
         self.programBrain = [[FunctionAnalyzeBrain alloc] init];
+    } else if ([programName equals:PROGRAM_NAME_CONFIDENCE_INTERVAL]) {
+        self.programBrain = [[ConfidenceIntervalBrain alloc] init];
+    } else if ([programName equals:PROGRAM_NAME_HYPOTHESIS_TEST]) {
+        self.programBrain = [[HypothesisTestBrain alloc] init];
     } else {
         NSLog(@"Unrecognized program name %@", programName);
         abort();

@@ -6,11 +6,11 @@
 //  Copyright (c) 2013 Ship Shape. All rights reserved.
 //
 
-#import <SenTestingKit/SenTestingKit.h>
+#import <XCTest/XCTest.h>
 
 #import "DecimalNumber.h"
 #import "DecimalNumber+Expression.h"
 
-@interface UnitTests : SenTestCase
+@interface UnitTests : XCTestCase
 
 @end

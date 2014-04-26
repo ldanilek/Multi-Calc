@@ -10,6 +10,7 @@
 #import <Foundation/Foundation.h>
 
 //immutable (for use in static variables)
+
 @protocol MathExpressionProtocol;
 
 @interface DecimalNumber : NSObject <NSCoding, NSCopying>
@@ -34,26 +35,41 @@
 - (id)initWithString:(NSString *)string;
 - (NSString *)stringValue;
 
+- (BOOL)isEqualTo:(id <MathExpressionProtocol>)other;
+
+#pragma mark - Operations
+
+//use these operations
 - (DecimalNumber *)decimalNumberByAddingDecimalNumber:(DecimalNumber *)decimalNumber;
 - (DecimalNumber *)decimalNumberBySubtractingDecimalNumber:(DecimalNumber *)decimalNumber;
 - (DecimalNumber *)decimalNumberByMultiplyingByDecimalNumber:(DecimalNumber *)decimalNumber;
 - (DecimalNumber *)decimalNumberByDividingByDecimalNumber:(DecimalNumber *)decimalNumber;
 
-- (BOOL)isEqualTo:(id <MathExpressionProtocol>)other;
-
 - (DecimalNumber *)absoluteValue;
 - (DecimalNumber *)squareRoot;
 + (DecimalNumber *)imaginaryNumber:(double)value;
+
+//only call on real numbers. if imaginary, should instead convert to numbervalue and call there
 - (DecimalNumber *)integerRoot:(DecimalNumber *)integerRoot;
 - (DecimalNumber *)toPower:(DecimalNumber *)power;
+#define E_TAYLOR_POWER 20
 - (DecimalNumber *)eToPower;
 - (DecimalNumber *)naturalLog;
 - (DecimalNumber *)logBase10;
 - (DecimalNumber *)toIntegerPower:(NSInteger)integerPower;
-- (DecimalNumber *)factorial;
-- (DecimalNumber *)percent;
-- (DecimalNumber *)convertFromDegreesToRadians;
+- (DecimalNumber *)factorial;//can get bigger factorials than calculating factorial as int and converting. takes longer though
+#define ARC_TAN_POWER 50 //for taylor series. no factorial is made of the power, which is nice.
+- (DecimalNumber *)arctan;//real arctan. use taylor series or something. don't use natural log of complex numbers
+#define COSINE_POWER 25
+- (DecimalNumber *)cosine;//actual cosine. receiver can be real or imaginary
+#define SINE_POWER 25
+- (DecimalNumber *)sine;//uses taylor series. or calls sinh if receiver imaginary
 
+- (DecimalNumber *)percent;
+- (DecimalNumber *)decimalReciprocal;
+- (DecimalNumber *)convertFromDegreesToRadians;
+- (DecimalNumber *)madeReal;//gets rid of imaginary tag
+- (DecimalNumber *)madePositive;
 
 #pragma mark - Constants
 

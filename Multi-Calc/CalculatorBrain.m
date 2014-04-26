@@ -233,7 +233,7 @@ static BOOL iPad(void) {
     } else if ([operation equals:@"log"]) {
         return [[self popOperandOffStack] logBase10];
     } else if ([operation equals:@"ln"]) {
-        return [[self popOperandOffStack] logNatural];
+        return [[self popOperandOffStack] ln];
     } else if ([operation equals:@"abs"]) {
         return [[self popOperandOffStack] absoluteValue];
     } else if ([operation equals:@"int"]) {
@@ -241,7 +241,7 @@ static BOOL iPad(void) {
     } else if ([operation equals:@"%"]) {
         return [[self popOperandOffStack]divideBy:[NumberValue value:100]];
     } else if ([operation equals:@"cos"]) {
-        return [(id)[self popOperandOffStack] cosine];
+        return (NumberValue *)[(id)[self popOperandOffStack] cosine];
     } else if ([operation equals:@"tan"]) {
         return [(id)[self popOperandOffStack] tangent];
     } else if ([operation equals:@"asin"]) {
@@ -471,7 +471,7 @@ static BOOL iPad(void) {
             [self resetDefaultEquations];
             [self storeEquation:newEquation];
 #warning BAD
-            abort();//bad bad bad bad bad!
+            return;//bad bad bad bad bad!
         }
         int indexOfOld = (int)[currentEquations indexOfObject:hashableOldEquation];
         [currentEquations replaceObjectAtIndex:indexOfOld withObject:hashableNewEquation];

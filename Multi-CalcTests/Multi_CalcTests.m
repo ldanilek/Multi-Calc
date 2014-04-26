@@ -22,18 +22,18 @@
 }
 */
 - (void)testStringConvenience {
-    STAssertFalse([@"NotHere" equals:@"HiThere"],@"Test equivalence string convenience method");
+    XCTAssertFalse([@"NotHere" equals:@"HiThere"],@"Test equivalence string convenience method");
     NSString *letter = [[NSString randomString] substringToIndex:1];
-    STAssertTrue([[NSString numbersAndAlphabetValues] containsObject:letter], @"All letters should work");
-    STAssertFalse([@"NotSwear" containsSwear],@"Swears work");
-    STAssertTrue([@"cigarette" containsDrug],@"Drugs work");
-    STAssertTrue([@"android" isBad], @"Bad works");
-    STAssertFalse([@"microsoft" isGood],@"Good works");
-    STAssertEqualObjects([@"ABCD" letterBefore:@"C"], @"B",@"letter before check");
+    XCTAssertTrue([[NSString numbersAndAlphabetValues] containsObject:letter], @"All letters should work");
+    XCTAssertFalse([@"NotSwear" containsSwear],@"Swears work");
+    XCTAssertTrue([@"cigarette" containsDrug],@"Drugs work");
+    XCTAssertTrue([@"android" isBad], @"Bad works");
+    XCTAssertFalse([@"microsoft" isGood],@"Good works");
+    XCTAssertEqualObjects([@"ABCD" letterBefore:@"C"], @"B",@"letter before check");
     NSString *longString=@"ABCDBCEBCF";
-    STAssertEqualObjects([longString deleteSubstring:@"BC"], @"ADEF",@"Deleting substring");
-    STAssertEqualObjects([longString deleteFirst:@"BC"], @"ADBCEBCF",@"Delete first works");
-    STAssertEqualObjects([@"ABCDBCEBCF" deleteRange:NSMakeRange(3,6)], @"ABCF",@"Delete range works");
+    XCTAssertEqualObjects([longString deleteSubstring:@"BC"], @"ADEF",@"Deleting substring");
+    XCTAssertEqualObjects([longString deleteFirst:@"BC"], @"ADBCEBCF",@"Delete first works");
+    XCTAssertEqualObjects([@"ABCDBCEBCF" deleteRange:NSMakeRange(3,6)], @"ABCF",@"Delete range works");
 }
 
 @end

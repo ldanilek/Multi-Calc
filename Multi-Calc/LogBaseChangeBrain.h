@@ -24,9 +24,3 @@
 - (DecimalNumber *)logBase:(DecimalNumber *)base;
 
 @end
-
-@interface NumberValue (LogBaseChange)
-
-- (NumberValue *)logBase:(NumberValue *)base;
-
-@end

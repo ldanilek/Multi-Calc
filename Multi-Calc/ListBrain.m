@@ -35,7 +35,7 @@
 
 - (NSString *)listDisplayAtIndex:(unsigned int)index {
     id list = [self.lists objectAtIndex:index];
-    return [NSString stringWithFormat:@"List %@: %d term%@", [list name], [list count], @[@"",@"s"][[list count]>1]];
+    return [NSString stringWithFormat:@"List %@: %d term%@", [list name], (int)[list count], @[@"",@"s"][[list count]>1]];
 }
 
 - (void)newList {

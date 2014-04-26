@@ -28,7 +28,6 @@
 		9B26622915A1DE720000750F /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 9B26622715A1DE720000750F /* Credits.rtf */; };
 		9B26622C15A1DE720000750F /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B26622B15A1DE720000750F /* AppDelegate.m */; };
 		9B26622F15A1DE730000750F /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 9B26622D15A1DE730000750F /* MainMenu.xib */; };
-		9B26623615A1DE730000750F /* SenTestingKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B70357014CFDE20000D5F41 /* SenTestingKit.framework */; };
 		9B26623715A1DE730000750F /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B26621815A1DE720000750F /* Cocoa.framework */; };
 		9B26623F15A1DE730000750F /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9B26623D15A1DE730000750F /* InfoPlist.strings */; };
 		9B26624215A1DE730000750F /* Multi_Calc_MacTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B26624115A1DE730000750F /* Multi_Calc_MacTests.m */; };
@@ -109,7 +108,6 @@
 		9B70356314CFDE1F000D5F41 /* MainStoryboard_iPhone.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9B70356114CFDE1F000D5F41 /* MainStoryboard_iPhone.storyboard */; };
 		9B70356614CFDE1F000D5F41 /* MainStoryboard_iPadCalc.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 9B70356414CFDE1F000D5F41 /* MainStoryboard_iPadCalc.storyboard */; };
 		9B70356914CFDE1F000D5F41 /* MultiCalcViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B70356814CFDE1F000D5F41 /* MultiCalcViewController.m */; };
-		9B70357114CFDE20000D5F41 /* SenTestingKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B70357014CFDE20000D5F41 /* SenTestingKit.framework */; };
 		9B70357214CFDE20000D5F41 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B70354F14CFDE1F000D5F41 /* UIKit.framework */; };
 		9B70357314CFDE20000D5F41 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B70355114CFDE1F000D5F41 /* Foundation.framework */; };
 		9B70357B14CFDE20000D5F41 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9B70357914CFDE20000D5F41 /* InfoPlist.strings */; };
@@ -209,6 +207,13 @@
 		9B883A8115D06BB00070C846 /* CurveAreaBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B883A7F15D06BAA0070C846 /* CurveAreaBrain.h */; };
 		9B883A8215D06BB00070C846 /* CurveAreaBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B883A8015D06BAD0070C846 /* CurveAreaBrain.m */; };
 		9B89CDDE1561ECA900447497 /* NumberValue.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B89CDDD1561ECA900447497 /* NumberValue.m */; };
+		9B914184190C38B300D30448 /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 9B914183190C38B300D30448 /* Default-568h@2x.png */; };
+		9B914187190C397B00D30448 /* DoubleListTableViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B914185190C397B00D30448 /* DoubleListTableViewController.h */; };
+		9B914188190C397B00D30448 /* DoubleListTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B914186190C397B00D30448 /* DoubleListTableViewController.m */; };
+		9B91418B190C398F00D30448 /* DoubleListViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B914189190C398F00D30448 /* DoubleListViewController.h */; };
+		9B91418C190C398F00D30448 /* DoubleListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B91418A190C398F00D30448 /* DoubleListViewController.m */; };
+		9B91418F190C39D500D30448 /* DoubleListProgramBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B91418D190C39D500D30448 /* DoubleListProgramBrain.h */; };
+		9B914190190C39D500D30448 /* DoubleListProgramBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B91418E190C39D500D30448 /* DoubleListProgramBrain.m */; };
 		9B99DD4E1598071500AF3DBF /* CalculatorButton.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B99DD4C1598071500AF3DBF /* CalculatorButton.h */; };
 		9B99DD4F1598071500AF3DBF /* CalculatorButton.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B99DD4D1598071500AF3DBF /* CalculatorButton.m */; };
 		9B99DD531598087F00AF3DBF /* UIView+Drawing.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B99DD511598087F00AF3DBF /* UIView+Drawing.h */; };
@@ -276,6 +281,12 @@
 		9BD3C5821516938F00FB603C /* NSArray+Convenience.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD3C5811516938F00FB603C /* NSArray+Convenience.m */; };
 		9BD3C58515169FAF00FB603C /* EquationEditViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD3C58415169FAF00FB603C /* EquationEditViewController.m */; };
 		9BD3C5881516A2EA00FB603C /* EditEquationSettingViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD3C5871516A2EA00FB603C /* EditEquationSettingViewController.m */; };
+		9BD5C76718C24C3800778308 /* ConfidenceIntervalBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BD5C76518C24C3800778308 /* ConfidenceIntervalBrain.h */; };
+		9BD5C76818C24C3800778308 /* ConfidenceIntervalBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD5C76618C24C3800778308 /* ConfidenceIntervalBrain.m */; };
+		9BD5C76918C24C3800778308 /* ConfidenceIntervalBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD5C76618C24C3800778308 /* ConfidenceIntervalBrain.m */; };
+		9BD5C76C18C26D1D00778308 /* HypothesisTestBrain.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BD5C76A18C26D1D00778308 /* HypothesisTestBrain.h */; };
+		9BD5C76D18C26D1D00778308 /* HypothesisTestBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD5C76B18C26D1D00778308 /* HypothesisTestBrain.m */; };
+		9BD5C76E18C26D1D00778308 /* HypothesisTestBrain.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD5C76B18C26D1D00778308 /* HypothesisTestBrain.m */; };
 		9BD7414016FA43BE00099994 /* MCCancel.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BD7413E16FA43BE00099994 /* MCCancel.h */; };
 		9BD7414116FA43BE00099994 /* MCCancel.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BD7413F16FA43BE00099994 /* MCCancel.m */; };
 		9BDCB6E5162A0BD90071F52B /* VectorTableViewController.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BDCB6E3162A0BD90071F52B /* VectorTableViewController.h */; };
@@ -399,8 +410,7 @@
 		9B70356514CFDE1F000D5F41 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainStoryboard_iPadCalc.storyboard; sourceTree = "<group>"; };
 		9B70356714CFDE1F000D5F41 /* MultiCalcViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MultiCalcViewController.h; sourceTree = "<group>"; };
 		9B70356814CFDE1F000D5F41 /* MultiCalcViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MultiCalcViewController.m; sourceTree = "<group>"; };
-		9B70356F14CFDE20000D5F41 /* Multi-CalcTests.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Multi-CalcTests.octest"; sourceTree = BUILT_PRODUCTS_DIR; };
-		9B70357014CFDE20000D5F41 /* SenTestingKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SenTestingKit.framework; path = Library/Frameworks/SenTestingKit.framework; sourceTree = DEVELOPER_DIR; };
+		9B70356F14CFDE20000D5F41 /* Multi-CalcTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Multi-CalcTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B70357814CFDE20000D5F41 /* Multi-CalcTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Multi-CalcTests-Info.plist"; sourceTree = "<group>"; };
 		9B70357A14CFDE20000D5F41 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		9B70357C14CFDE20000D5F41 /* Multi_CalcTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Multi_CalcTests.h; sourceTree = "<group>"; };
@@ -544,6 +554,13 @@
 		9B883A8015D06BAD0070C846 /* CurveAreaBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CurveAreaBrain.m; sourceTree = "<group>"; };
 		9B89CDDC1561ECA900447497 /* NumberValue.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NumberValue.h; sourceTree = "<group>"; };
 		9B89CDDD1561ECA900447497 /* NumberValue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NumberValue.m; sourceTree = "<group>"; };
+		9B914183190C38B300D30448 /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x.png"; sourceTree = "<group>"; };
+		9B914185190C397B00D30448 /* DoubleListTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DoubleListTableViewController.h; sourceTree = "<group>"; };
+		9B914186190C397B00D30448 /* DoubleListTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DoubleListTableViewController.m; sourceTree = "<group>"; };
+		9B914189190C398F00D30448 /* DoubleListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DoubleListViewController.h; sourceTree = "<group>"; };
+		9B91418A190C398F00D30448 /* DoubleListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DoubleListViewController.m; sourceTree = "<group>"; };
+		9B91418D190C39D500D30448 /* DoubleListProgramBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DoubleListProgramBrain.h; sourceTree = "<group>"; };
+		9B91418E190C39D500D30448 /* DoubleListProgramBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DoubleListProgramBrain.m; sourceTree = "<group>"; };
 		9B99DD4C1598071500AF3DBF /* CalculatorButton.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CalculatorButton.h; sourceTree = "<group>"; };
 		9B99DD4D1598071500AF3DBF /* CalculatorButton.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CalculatorButton.m; sourceTree = "<group>"; };
 		9B99DD511598087F00AF3DBF /* UIView+Drawing.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIView+Drawing.h"; sourceTree = "<group>"; };
@@ -626,6 +643,10 @@
 		9BD3C58415169FAF00FB603C /* EquationEditViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = EquationEditViewController.m; sourceTree = "<group>"; };
 		9BD3C5861516A2E900FB603C /* EditEquationSettingViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EditEquationSettingViewController.h; sourceTree = "<group>"; };
 		9BD3C5871516A2EA00FB603C /* EditEquationSettingViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = EditEquationSettingViewController.m; sourceTree = "<group>"; };
+		9BD5C76518C24C3800778308 /* ConfidenceIntervalBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ConfidenceIntervalBrain.h; sourceTree = "<group>"; };
+		9BD5C76618C24C3800778308 /* ConfidenceIntervalBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ConfidenceIntervalBrain.m; sourceTree = "<group>"; };
+		9BD5C76A18C26D1D00778308 /* HypothesisTestBrain.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HypothesisTestBrain.h; sourceTree = "<group>"; };
+		9BD5C76B18C26D1D00778308 /* HypothesisTestBrain.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HypothesisTestBrain.m; sourceTree = "<group>"; };
 		9BD7413E16FA43BE00099994 /* MCCancel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MCCancel.h; sourceTree = "<group>"; };
 		9BD7413F16FA43BE00099994 /* MCCancel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MCCancel.m; sourceTree = "<group>"; };
 		9BDCB6E3162A0BD90071F52B /* VectorTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VectorTableViewController.h; sourceTree = "<group>"; };
@@ -666,7 +687,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9B26623615A1DE730000750F /* SenTestingKit.framework in Frameworks */,
 				9B26623715A1DE730000750F /* Cocoa.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -691,7 +711,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9B70357114CFDE20000D5F41 /* SenTestingKit.framework in Frameworks */,
 				9B70357214CFDE20000D5F41 /* UIKit.framework in Frameworks */,
 				9B70357314CFDE20000D5F41 /* Foundation.framework in Frameworks */,
 			);
@@ -948,8 +967,14 @@
 				9BE345CA15D35E050083B07E /* MaxMinBrain.m */,
 				9B9B314815E9B7C800890DFC /* MatrixBrain.h */,
 				9B9B314915E9B7C800890DFC /* MatrixBrain.m */,
+				9B91418D190C39D500D30448 /* DoubleListProgramBrain.h */,
+				9B91418E190C39D500D30448 /* DoubleListProgramBrain.m */,
 				9B39231E15F18DAC00F90969 /* ListBrain.h */,
 				9B39231F15F18DAC00F90969 /* ListBrain.m */,
+				9BD5C76518C24C3800778308 /* ConfidenceIntervalBrain.h */,
+				9BD5C76618C24C3800778308 /* ConfidenceIntervalBrain.m */,
+				9BD5C76A18C26D1D00778308 /* HypothesisTestBrain.h */,
+				9BD5C76B18C26D1D00778308 /* HypothesisTestBrain.m */,
 			);
 			name = Brains;
 			sourceTree = "<group>";
@@ -1000,6 +1025,7 @@
 		9B70354014CFDE1D000D5F41 = {
 			isa = PBXGroup;
 			children = (
+				9B914183190C38B300D30448 /* Default-568h@2x.png */,
 				9B70355514CFDE1F000D5F41 /* Multi-Calc */,
 				9B70357614CFDE20000D5F41 /* Multi-CalcTests */,
 				9B26621E15A1DE720000750F /* Multi-Calc Mac */,
@@ -1013,7 +1039,7 @@
 			isa = PBXGroup;
 			children = (
 				9B70354B14CFDE1F000D5F41 /* Multi-Calc.app */,
-				9B70356F14CFDE20000D5F41 /* Multi-CalcTests.octest */,
+				9B70356F14CFDE20000D5F41 /* Multi-CalcTests.xctest */,
 				9B26621615A1DE720000750F /* Multi-Calc Mac.app */,
 				9B26623515A1DE730000750F /* Multi-Calc MacTests.octest */,
 			);
@@ -1032,7 +1058,6 @@
 				9B70354F14CFDE1F000D5F41 /* UIKit.framework */,
 				9B70355114CFDE1F000D5F41 /* Foundation.framework */,
 				9B70355314CFDE1F000D5F41 /* CoreGraphics.framework */,
-				9B70357014CFDE20000D5F41 /* SenTestingKit.framework */,
 				9B26621815A1DE720000750F /* Cocoa.framework */,
 				9B26621A15A1DE720000750F /* Other Frameworks */,
 			);
@@ -1263,6 +1288,10 @@
 				9BDCB6E4162A0BD90071F52B /* VectorTableViewController.m */,
 				9BDCB6EC162A1DDA0071F52B /* VectorViewController.h */,
 				9BDCB6ED162A1DDA0071F52B /* VectorViewController.m */,
+				9B914185190C397B00D30448 /* DoubleListTableViewController.h */,
+				9B914186190C397B00D30448 /* DoubleListTableViewController.m */,
+				9B914189190C398F00D30448 /* DoubleListViewController.h */,
+				9B91418A190C398F00D30448 /* DoubleListViewController.m */,
 			);
 			name = "Extra Programs";
 			sourceTree = "<group>";
@@ -1293,6 +1322,7 @@
 				9BB0F9AD158164B20051374F /* NSObject+Convenience.h in Headers */,
 				9B29E6BA158ACE2100170649 /* FunctionRootsBrain.h in Headers */,
 				9B99DD4E1598071500AF3DBF /* CalculatorButton.h in Headers */,
+				9B91418F190C39D500D30448 /* DoubleListProgramBrain.h in Headers */,
 				9B99DD531598087F00AF3DBF /* UIView+Drawing.h in Headers */,
 				9B6A6B3915A7B77700FA44BB /* UITabBarController+Rotation.h in Headers */,
 				9B6A6B3D15A865E800FA44BB /* UINavigationController+Rotation.h in Headers */,
@@ -1306,12 +1336,15 @@
 				9BE345CB15D35E050083B07E /* MaxMinBrain.h in Headers */,
 				9B86C77715E5C0F700FB8B7B /* MatricesTableViewController.h in Headers */,
 				9B86C78215E5E50D00FB8B7B /* MatrixViewController.h in Headers */,
+				9BD5C76C18C26D1D00778308 /* HypothesisTestBrain.h in Headers */,
 				9B9B314A15E9B7C800890DFC /* MatrixBrain.h in Headers */,
 				9B39231715F1878000F90969 /* ListTableViewController.h in Headers */,
 				9B39231C15F1879100F90969 /* ListViewController.h in Headers */,
 				9B39232015F18DAC00F90969 /* ListBrain.h in Headers */,
+				9B914187190C397B00D30448 /* DoubleListTableViewController.h in Headers */,
 				9B82D42D15FFEE3F003F018C /* GraphView3D.h in Headers */,
 				9B82D66016001922003F018C /* CC3Foundation.h in Headers */,
+				9BD5C76718C24C3800778308 /* ConfidenceIntervalBrain.h in Headers */,
 				9B82D66216001922003F018C /* CC3GLMatrix.h in Headers */,
 				9B82D66416001922003F018C /* CC3IOSExtensions.h in Headers */,
 				9B82D66616001922003F018C /* CC3Logging.h in Headers */,
@@ -1320,6 +1353,7 @@
 				9B82D66916001922003F018C /* CC3Rotator.h in Headers */,
 				9B82E3C716001D6A003F018C /* ccTypes.h in Headers */,
 				9B82E3CA1600418E003F018C /* GraphBrain3D.h in Headers */,
+				9B91418B190C398F00D30448 /* DoubleListViewController.h in Headers */,
 				9B77F23816079D3800C06107 /* Graph3DViewController.h in Headers */,
 				9B5C2F75160E7A980029889B /* DecimalNumber.h in Headers */,
 				9BDCB6E5162A0BD90071F52B /* VectorTableViewController.h in Headers */,
@@ -1405,8 +1439,8 @@
 			);
 			name = "Multi-CalcTests";
 			productName = "Multi-CalcTests";
-			productReference = 9B70356F14CFDE20000D5F41 /* Multi-CalcTests.octest */;
-			productType = "com.apple.product-type.bundle";
+			productReference = 9B70356F14CFDE20000D5F41 /* Multi-CalcTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -1414,6 +1448,7 @@
 		9B70354214CFDE1D000D5F41 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
+				LastTestingUpgradeCheck = 0510;
 				LastUpgradeCheck = 0500;
 				ORGANIZATIONNAME = "Ship Shape";
 				TargetAttributes = {
@@ -1483,6 +1518,7 @@
 				9B7035F214CFE05E000D5F41 /* Help6.html in Resources */,
 				9B7035F314CFE05E000D5F41 /* Help7.html in Resources */,
 				9B7035F414CFE05E000D5F41 /* Help8.html in Resources */,
+				9B914184190C38B300D30448 /* Default-568h@2x.png in Resources */,
 				9B70364A14CFE0FE000D5F41 /* Template.rtf in Resources */,
 				9B06050F14D52AE000C00CF0 /* Logo.png in Resources */,
 				9BA66E6B14DF3C9900FF8122 /* FunctionsReference.html in Resources */,
@@ -1646,6 +1682,7 @@
 				9B70356014CFDE1F000D5F41 /* MultiCalcAppDelegate.m in Sources */,
 				9B70356914CFDE1F000D5F41 /* MultiCalcViewController.m in Sources */,
 				9B7035D914CFE05E000D5F41 /* BaseConvert.m in Sources */,
+				9B914188190C397B00D30448 /* DoubleListTableViewController.m in Sources */,
 				9B7035DA14CFE05E000D5F41 /* BasicCalcBrain.m in Sources */,
 				9B7035DB14CFE05E000D5F41 /* BasicViewController.m in Sources */,
 				9B7035DD14CFE05E000D5F41 /* CalculatorBrain.m in Sources */,
@@ -1655,6 +1692,7 @@
 				9B7035E114CFE05E000D5F41 /* CodeBrain.m in Sources */,
 				9B7035E214CFE05E000D5F41 /* ConstantsTableViewController.m in Sources */,
 				9B7035E314CFE05E000D5F41 /* CosinesBrain.m in Sources */,
+				9B914190190C39D500D30448 /* DoubleListProgramBrain.m in Sources */,
 				9B7035E614CFE05E000D5F41 /* DistanceBrain.m in Sources */,
 				9B7035E714CFE05E000D5F41 /* EditValueSettingView.m in Sources */,
 				9B7035E814CFE05E000D5F41 /* EditVariablesController.m in Sources */,
@@ -1685,6 +1723,7 @@
 				9B70364714CFE0FE000D5F41 /* System2EquationsBrain.m in Sources */,
 				9B70364814CFE0FE000D5F41 /* System3EquationsBrain.m in Sources */,
 				9B70364914CFE0FE000D5F41 /* TemperatureConvert.m in Sources */,
+				9BD5C76818C24C3800778308 /* ConfidenceIntervalBrain.m in Sources */,
 				9B70364B14CFE0FE000D5F41 /* TimeConvert.m in Sources */,
 				9B70364C14CFE0FE000D5F41 /* VariablesTableViewController.m in Sources */,
 				9B70364D14CFE0FE000D5F41 /* WeightConvert.m in Sources */,
@@ -1717,6 +1756,7 @@
 				9B639C7C155DA3880001F45C /* NSSet+Expression.m in Sources */,
 				9B89CDDE1561ECA900447497 /* NumberValue.m in Sources */,
 				9B9B2CFB156C46A5005265BC /* NSNumberFormatter+DecimalNumber.m in Sources */,
+				9BD5C76D18C26D1D00778308 /* HypothesisTestBrain.m in Sources */,
 				9BB0F9AE158164B20051374F /* NSObject+Convenience.m in Sources */,
 				9B29E6BB158ACE2100170649 /* FunctionRootsBrain.m in Sources */,
 				9B99DD4F1598071500AF3DBF /* CalculatorButton.m in Sources */,
@@ -1738,6 +1778,7 @@
 				9B39231D15F1879100F90969 /* ListViewController.m in Sources */,
 				9B39232115F18DAC00F90969 /* ListBrain.m in Sources */,
 				9B82D42E15FFEE3F003F018C /* GraphView3D.m in Sources */,
+				9B91418C190C398F00D30448 /* DoubleListViewController.m in Sources */,
 				9B82D66116001922003F018C /* CC3Foundation.m in Sources */,
 				9B82D66316001922003F018C /* CC3GLMatrix.m in Sources */,
 				9B82D66516001922003F018C /* CC3IOSExtensions.m in Sources */,
@@ -1759,7 +1800,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9BD5C76918C24C3800778308 /* ConfidenceIntervalBrain.m in Sources */,
 				9B70357E14CFDE20000D5F41 /* Multi_CalcTests.m in Sources */,
+				9BD5C76E18C26D1D00778308 /* HypothesisTestBrain.m in Sources */,
 				9B06702B14FD9E9B00D4D44E /* MathTests.m in Sources */,
 				9B01F70B1780F533005B1179 /* UnitTests.m in Sources */,
 				9B5E248B186926CD001DF371 /* DataTest.m in Sources */,
@@ -2026,8 +2069,8 @@
 		9B70358214CFDE20000D5F41 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "iPhone Developer: christopher danilek (W327C25K3N)";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: christopher danilek (W327C25K3N)";
+				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek (DH36U6763S)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek (DH36U6763S)";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Multi-Calc/Multi-Calc-Prefix.pch";
 				INFOPLIST_FILE = "Multi-Calc/Multi-Calc-Info.plist";
@@ -2037,8 +2080,8 @@
 					"\"$(SRCROOT)/Multi-Calc/TestFlightSDK1\"",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "80A53CEA-31EF-43AB-B73A-DFC616501A56";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "80A53CEA-31EF-43AB-B73A-DFC616501A56";
+				PROVISIONING_PROFILE = "90C74C82-9F78-4111-B31C-4C2EB2049E76";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "90C74C82-9F78-4111-B31C-4C2EB2049E76";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
@@ -2047,8 +2090,8 @@
 		9B70358314CFDE20000D5F41 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_IDENTITY = "iPhone Developer: christopher danilek (W327C25K3N)";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: christopher danilek (W327C25K3N)";
+				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek (DH36U6763S)";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek (DH36U6763S)";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Multi-Calc/Multi-Calc-Prefix.pch";
 				INFOPLIST_FILE = "Multi-Calc/Multi-Calc-Info.plist";
@@ -2058,8 +2101,8 @@
 					"\"$(SRCROOT)/Multi-Calc/TestFlightSDK1\"",
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "80A53CEA-31EF-43AB-B73A-DFC616501A56";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "80A53CEA-31EF-43AB-B73A-DFC616501A56";
+				PROVISIONING_PROFILE = "90C74C82-9F78-4111-B31C-4C2EB2049E76";
+				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "90C74C82-9F78-4111-B31C-4C2EB2049E76";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
@@ -2071,14 +2114,13 @@
 				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/Multi-Calc.app/Multi-Calc";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(SDKROOT)/Developer/Library/Frameworks",
-					"$(DEVELOPER_LIBRARY_DIR)/Frameworks",
+					"$(inherited)",
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Multi-Calc/Multi-Calc-Prefix.pch";
 				INFOPLIST_FILE = "Multi-CalcTests/Multi-CalcTests-Info.plist";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUNDLE_LOADER)";
-				WRAPPER_EXTENSION = octest;
 			};
 			name = Debug;
 		};
@@ -2088,14 +2130,13 @@
 				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/Multi-Calc.app/Multi-Calc";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(SDKROOT)/Developer/Library/Frameworks",
-					"$(DEVELOPER_LIBRARY_DIR)/Frameworks",
+					"$(inherited)",
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Multi-Calc/Multi-Calc-Prefix.pch";
 				INFOPLIST_FILE = "Multi-CalcTests/Multi-CalcTests-Info.plist";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUNDLE_LOADER)";
-				WRAPPER_EXTENSION = octest;
 			};
 			name = Release;
 		};

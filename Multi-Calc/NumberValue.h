@@ -8,6 +8,56 @@
 @class NumberAngle;
 #import "MCUnit.h"
 
+//http://www.codeproject.com/Articles/432194/How-To-Calculate-the-Chi-Squared-P-Value
+//for calculating p from chi squared values
+static double igf(double S, double Z)
+{
+    if(Z < 0.0)
+    {
+        return 0.0;
+    }
+    double Sc = (1.0 / S);
+    Sc *= pow(Z, S);
+    Sc *= exp(-Z);
+    
+    double Sum = 1.0;
+    double Nom = 1.0;
+    double Denom = 1.0;
+    
+    for(int I = 0; I < 200; I++)
+    {
+        Nom *= Z;
+        S++;
+        Denom *= S;
+        Sum += (Nom / Denom);
+    }
+    
+    return Sum * Sc;
+}
+static double chisqr(int Dof, double Cv)
+{
+    if(Cv < 0 || Dof < 1)
+    {
+        return 0.0;
+    }
+    double K = ((double)Dof) * 0.5;
+    double X = Cv * 0.5;
+    if(Dof == 2)
+    {
+        return exp(-1.0 * X);
+    }
+    
+    double PValue = igf(K, X);
+    if(isnan(PValue) || isinf(PValue) || PValue <= 1e-8)
+    {
+        return 1e-14;
+    }
+    
+    PValue /= tgamma(K);
+	
+    return (1.0 - PValue);
+}
+
 @protocol NumberWrapper <NSObject, NSCoding, NSCopying>
 
 @property (nonatomic, readonly) NSString *display;
@@ -82,8 +132,9 @@ typedef enum {
 - (NumberValue *)roundedToZeroIfClose;
 
 //for cis and re^thetai notation
-@property (nonatomic,readonly) DecimalNumber *radius;
-@property (nonatomic, readonly)DecimalNumber *theta;
+//converted from a+bi
+@property (nonatomic,readonly) DecimalNumber *radius;//sqrt(a^2+b^2)
+@property (nonatomic, readonly)DecimalNumber *theta;//atan2(b/a)
 
 //none of the following mathematical formulae changes the receiver.
 - (NumberValue *)multiplyBy:(NumberValue *)number;
@@ -91,11 +142,14 @@ typedef enum {
 - (NumberValue *)add:(NumberValue *)number;
 - (NumberValue *)subtract:(NumberValue *)number;
 - (NumberValue *)toPower:(NumberValue *)number;
-- (NumberValue *)absoluteValue;
+- (NumberValue *)toRealPower:(DecimalNumber *)realPower;
+- (NumberValue *)toTheIthPower;
+- (NumberValue *)eToPower;//exponential function. separate because this can be done much more efficiently (with taylor series instead of multiplication and ratio exponents)
+- (NumberValue *)absoluteValue;//guarenteed to only be real. radius is this real component
 - (NumberValue *)squareRoot;
-- (NumberValue *)square;
-- (NumberValue *)negate;
-- (NumberValue *)reciprocal;
+- (NumberValue *)square;//complex-friendly
+- (NumberValue *)negate;//multiplies by -1
+- (NumberValue *)reciprocal;//complex-friendly
 
 - (NumberAngle *)arcsine;
 - (NumberAngle *)arccosine;
@@ -111,9 +165,14 @@ typedef enum {
 - (NumberAngle *)hyperbolicArcsecant;
 - (NumberAngle *)hyperbolicArccotangent;
 
-- (NumberValue *)integer;
+//the following methods work fully for complex numbers
+- (NumberValue *)logBase:(NumberValue *)base;
 - (NumberValue *)logBase10;
-- (NumberValue *)logNatural;
+//for convenience, these methods have different names
+- (NumberValue *)naturalLog;//safe to call from a high order function. does not call other NumberValue functions besides arithmetic
+- (NumberValue *)ln;
+
+- (NumberValue *)integer;
 
 - (NumberValue *)averageWithNumber:(NumberValue *)other;
 
@@ -139,7 +198,8 @@ typedef enum {
 
 + (NumberAngle *)value:(double)value;
 + (NumberAngle *)error:(NSString *)error;
-   
+
+//all trig functions on angles are full precision and have full complex plane capabilities
 - (NumberValue *)sine;
 - (NumberValue *)cosine;
 - (NumberValue *)tangent;
@@ -284,6 +344,31 @@ typedef enum {
 - (NumberValue *)sum;
 - (NumberValue *)harmonicMean;
 
++ (NumberValue *)sumOfList:(NSArray *)list;
++ (NumberValue *)sampleSSDOfList:(NSArray *)list;
++ (NumberValue *)arithmeticMeanOfList:(NSArray *)list;
+
+@end
+
+//for paired data like (x, y)
+//also for chi squared GOF test
+@interface NumberDoubleList : NSObject <NumberWrapper>
+
+//designated init is init
+- (void)appendObjects;
+- (NumberValue *)goodnessOfFit;//returns chi-squared value
+- (double)probAssumingNullHypothesisGOF;
+- (id)initWithLength:(unsigned int)length;
+@property (nonatomic, strong) NSString *name;
+- (void)deleteIndex:(unsigned int)index;
+@property (nonatomic) unsigned int length;
+- (NumberValue *)firstValueAtIndex:(unsigned int)index secondValue:(NumberValue **)second;
+- (void)setValues:(NumberValue *)value1 :(NumberValue *)value2 atIndex:(unsigned int)index;
+
+- (NumberValue *)slope;
+- (NumberValue *)intercept;
+- (NumberValue *)correlation;
+
 @end
 
 @interface NumberNVector : NSObject <NumberWrapper, NSFastEnumeration> //n-dimensional vector
@@ -296,6 +381,7 @@ typedef enum {
 
 - (NumberNVector *)timesScalar:(NumberValue *)scalar;
 - (NumberValue *)dotMultiply:(NumberNVector *)vector;
+- (double)simpleDotMultiply:(NumberNVector *)vector;//hopefully improve performance
 - (NumberNVector *)minus:(NumberNVector *)vector;
 - (NumberNVector *)add:(NumberNVector *)vector;
 
@@ -310,9 +396,10 @@ typedef enum {
 //used primarily as a return value for machine learning algorithms
 @property (nonatomic, strong) NumberNVector *model;
 
-//designated init
+//designated init is init
 
 - (NumberValue *)resultForInput:(NumberNVector *)input;
+- (void)standardize;//divides each weight by the same number to get the first weight (-threshold) to be 1. Used for comparisons and tests
 
 @end
 
@@ -329,6 +416,8 @@ typedef enum {
 - (NumberNVector *)inputForN:(int)n;
 - (NumberHyperplane *)linearRegression;
 - (NumberHyperplane *)perceptron;
+- (NumberHyperplane *)pocket;//best of perceptron
+- (NumberHyperplane *)smartPerceptron;//uses linear regression to get starting point of perceptron
 - (double)inSampleError:(NumberHyperplane *)hypothesis;
 - (int)indexOfMisclassifiedPoint:(NumberHyperplane *)h;
 

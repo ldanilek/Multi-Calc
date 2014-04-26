@@ -45,8 +45,6 @@
 
 - (void)viewDidUnload
 {
-    [self setVariablesTableView:nil];
-    [self setConstantsTableView:nil];
     [super viewDidUnload];
 }
 
@@ -111,11 +109,11 @@
 }
 
 - (void)changeSize {
-    UINavigationBar *navigationBar = self.navigationController.navigationBar;
+    /*UINavigationBar *navigationBar = self.navigationController.navigationBar;
     double heightOfNavigationBar = navigationBar.bounds.size.height;
     double heightOfTable = self.view.bounds.size.height-heightOfNavigationBar;
     self.variablesTableView.frame=CGRectMake(self.variablesTableView.frame.origin.x, heightOfNavigationBar, self.variablesTableView.frame.size.width, heightOfTable);
-    self.constantsTableView.frame=CGRectMake(self.constantsTableView.frame.origin.x, heightOfNavigationBar, self.constantsTableView.frame.size.width, heightOfTable);
+    self.constantsTableView.frame=CGRectMake(self.constantsTableView.frame.origin.x, heightOfNavigationBar, self.constantsTableView.frame.size.width, heightOfTable);*/
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {

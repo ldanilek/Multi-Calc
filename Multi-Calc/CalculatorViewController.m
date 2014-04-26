@@ -421,6 +421,10 @@
     return 1;
 }
 
+- (BOOL)tableView:(UITableView *)tableView shouldHighlightRowAtIndexPath:(NSIndexPath *)indexPath {
+    return indexPath.row<self.brain.expressionCount;
+}
+
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     NSString *title;
     if ([tableView isEqual:self.expressions]) {
@@ -432,7 +436,7 @@
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return [self.brain expressionCount];
+    return MAX([self.brain expressionCount],1);
 }
 
 - (CGRect)rectOfTableView:(UITableView *)tableView cellFrame:(CGRect)cellFrame {
@@ -491,7 +495,7 @@
     if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
         return 40;
     } else {
-        return 35;
+        return 18;//35;
     }
 }
 
@@ -503,8 +507,13 @@
         if (!cell) {
             cell=[[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:CellIdentifier];
         }
-        NSString *title = [self.brain expressionAtIndex:indexPath.row];
-        cell.textLabel.text=title;
+        if (self.brain.expressionCount>indexPath.row) {
+            NSString *title = [self.brain expressionAtIndex:indexPath.row];
+            cell.textLabel.text=title;
+        } else {
+            cell.textLabel.text=@"";
+        }
+        
         cell.textLabel.textAlignment=UITextAlignmentLeft;
         cell.textLabel.textColor=[UIColor darkGrayColor];
     } else {
@@ -513,9 +522,15 @@
         if (!cell) {
             cell=[[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:CellIdentifier];
         }
-        NSString *answer = [self.brain answerAtIndex:indexPath.row];
-        cell.textLabel.text=answer;
+        if (self.brain.expressionCount>indexPath.row) {
+            NSString *answer = [self.brain answerAtIndex:indexPath.row];
+            cell.textLabel.text=answer;
+        } else {
+            cell.textLabel.text=@"";
+        }
+        
     }
+    cell.textLabel.font=[UIFont systemFontOfSize:10];
     
     return cell;
 }
@@ -932,6 +947,9 @@ static BOOL isIPad() {
      
      UILongPressGestureRecognizer *longPress = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(longTapOnExpression:)];
      [self.expressionTextView addGestureRecognizer:longPress];
+     
+     [self.answersTable reloadData];
+     [self.expressions reloadData];
  }
 
 - (void)viewDidUnload

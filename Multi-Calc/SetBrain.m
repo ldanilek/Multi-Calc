@@ -61,6 +61,7 @@
     
     NSMutableArray *zeros = [NSMutableArray arrayWithCapacity:20];
     for (NSNumber *value in set) {
+        NSLog(@"value: %@", value);
         [zeros addObject:[NSNumber numberWithInt:0]];
     }
     NSMutableDictionary *occurances = [NSMutableDictionary dictionaryWithObjects:[zeros copy] forKeys:set];

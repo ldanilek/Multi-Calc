@@ -54,7 +54,7 @@
     cell.detailTextLabel.text=[values objectAtIndex:indexPath.row];
     if ([self regularConstants]) {
         UILabel *numberLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, 20, 10)];
-        numberLabel.text=[NSString stringWithFormat:@"%d", indexPath.row+1];
+        numberLabel.text=[NSString stringWithFormat:@"%d", (int)indexPath.row+1];
         numberLabel.font=[UIFont fontWithName:@"Courier" size:9];
         [cell.contentView addSubview:numberLabel];
     }

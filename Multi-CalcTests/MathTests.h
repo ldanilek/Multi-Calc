@@ -6,10 +6,10 @@
 //  Copyright (c) 2012 Ship Shape. All rights reserved.
 //
 
-#import <SenTestingKit/SenTestingKit.h>
+#import <XCTest/XCTest.h>
 
 #import "Expression.h"
 
-@interface MathTests : SenTestCase
+@interface MathTests : XCTestCase
 
 @end

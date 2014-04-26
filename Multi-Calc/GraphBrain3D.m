@@ -162,6 +162,7 @@ const GLuint Indices[] = {
     __block unsigned int bottomLeftVertexIndex = 0;
     
     for (Equation3D *equation in [self equations]) {
+        NSLog(@"Equation: %@", equation);
         for (unsigned int y=1; y<rowCount; y++) {
             for (unsigned int x=1; x<columnCount; x++) {
                 

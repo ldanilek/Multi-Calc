@@ -14,7 +14,7 @@
 
 + (void)setStarterVariables {
     NumberAngle *theta = [[NSString stringWithFormat:@"42%@",DEGREE] analyzeAngle];
-    NSDictionary *starter = [NSDictionary dictionaryWithObjectsAndKeys:[self storageForValue:[NumberValue number:[DecimalNumber decimalNumberWithString:@".35"]]], @"tax", [self storageForValue:[NumberValue number:[DecimalNumber decimalNumberWithString:@".15"]]], @"tip", [self storageForValue:[NumberValue value:42]], @"X", [self storageForValue:[NumberValue value:42]], @"Ans", [self storageForValue:[[NumberCoordinate alloc] initWithX:[NumberValue value:10] y:[NumberValue value:3] z:[NumberValue value:2]]], @"point", [self storageForValue:theta], THETA, nil];
+    NSDictionary *starter = [NSDictionary dictionaryWithObjectsAndKeys:[self storageForValue:[NumberValue number:[DecimalNumber decimalNumberWithString:@".35"]]], @"tax", [self storageForValue:[NumberValue number:[DecimalNumber decimalNumberWithString:@".15"]]], @"tip", [self storageForValue:[NumberValue value:42]], @"X", [self storageForValue:[NumberValue value:42]], @"Ans", [self storageForValue:theta], THETA, nil];
     [[NSUserDefaults standardUserDefaults] setObject:starter forKey:@"Variables"];
     [[NSUserDefaults standardUserDefaults] synchronize];
 }

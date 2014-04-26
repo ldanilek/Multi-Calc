@@ -107,19 +107,19 @@
 }
 
 - (double)red {
-    float red;
+    CGFloat red;
     [self getRed:&red green:NULL blue:NULL alpha:NULL];
     return red;
 }
 
 - (double)green {
-    float green;
+    CGFloat green;
     [self getRed:NULL green:&green blue:NULL alpha:NULL];
     return green;
 }
 
 - (double)blue {
-    float blue;
+    CGFloat blue;
     [self getRed:NULL green:NULL blue:&blue alpha:NULL];
     return blue;
 }

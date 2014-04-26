@@ -16,6 +16,8 @@
 #define PROGRAM_NAME_DATA_SET @"Data Set Stats"
 #define PROGRAM_NAME_MIN_MAX @"Maxima and Minima"
 #define PROGRAM_NAME_ANALYZE_FUNCTION @"Analyze Function"
+#define PROGRAM_NAME_CONFIDENCE_INTERVAL @"Confidence Interval"
+#define PROGRAM_NAME_HYPOTHESIS_TEST @"Hypothesis Test"
 
 @interface ProgramViewController : UIViewController <UIScrollViewDelegate>
 

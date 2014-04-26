@@ -166,7 +166,7 @@
                 if (exponent>=SCIENTIFIC_NOTATION_CUTOFF) {//scientific!
                     scientific=YES;
                     [rounded insertString:DECIMAL_POINT atIndex:firstDigitIndex+1];
-                    [rounded appendFormat:@"×10^-%d", exponent];
+                    [rounded appendFormat:@"×10^-%d", (int)exponent];
                     while ([[rounded firstCharacter] isEqualToString:@"0"]) {
                         [rounded deleteCharactersInRange:NSMakeRange(0, 1)];
                     }
