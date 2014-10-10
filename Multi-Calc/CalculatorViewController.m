@@ -54,7 +54,7 @@
     UIButton *dumbButton = [[UIButton alloc]init];
     [dumbButton setTitle:variableOrConstant forState:UIControlStateNormal];
     [self digitPressed:dumbButton];
-    [self dismissModalViewControllerAnimated:YES];
+    [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 - (NSDictionary *)unrepeatableAttributes {
@@ -514,7 +514,7 @@
             cell.textLabel.text=@"";
         }
         
-        cell.textLabel.textAlignment=UITextAlignmentLeft;
+        cell.textLabel.textAlignment=NSTextAlignmentLeft;
         cell.textLabel.textColor=[UIColor darkGrayColor];
     } else {
         static NSString *CellIdentifier = @"AnswerCell";
@@ -530,7 +530,7 @@
         }
         
     }
-    cell.textLabel.font=[UIFont systemFontOfSize:10];
+    cell.textLabel.font=[UIFont systemFontOfSize:30];
     
     return cell;
 }
@@ -542,7 +542,7 @@
     [self noBlinkingOrCursor];
     NSString *mode = sender.titleLabel.text;
     if ([mode isEqualToString:@"Menu"]) {
-        [[self presentingViewController] dismissModalViewControllerAnimated:YES];
+        [[self presentingViewController] dismissViewControllerAnimated:YES completion:nil];
     } else if ([mode isEqualToString:@"<"]) {
         [self.brain moveCursorLeft];
     } else if ([mode isEqualToString:@">"]) {

@@ -41,8 +41,6 @@
 
 @property (weak, nonatomic) UITextField *firstResponding;
 
-@property (weak) IBOutlet UIWebView *formulaDisplay;
-
 - (IBAction)compute;
 - (IBAction)computeFromButton;
 

@@ -82,6 +82,13 @@ static long long factorial(int x) {
     return realSame&&imagSame&&(errorSame||noError);
 }
 
+- (BOOL)isEqual:(id)object {
+    return [self isEqualToNumber:object];
+}
+- (BOOL)isEqualTo:(id)object {
+    return [self isEqualToNumber:object];
+}
+
 - (BOOL)looksLikeNumber:(NumberValue *)number {
     return [self.display isEqualToString:number.display];
 }
@@ -244,7 +251,11 @@ static long long factorial(int x) {
 @synthesize real=_real;
 @synthesize imaginary=_imaginary;
 @synthesize error=_error;
-
+/*
+- (NSUInteger)hash {
+    return [self.real numberHash]^[self.imaginary numberHash]^[self.error hash]
+}
+*/
 - (double)value {
     return [[self real] doubleValue];
 }
@@ -534,7 +545,7 @@ static long long factorial(int x) {
     } else {
         NumberValue *i = [NumberValue i];
         NumberValue *iz = [i multiplyBy:self];
-        value = [[i divideBy:[NumberValue two]] multiplyBy:[[[[NumberValue one] subtract:iz] naturalLog] subtract:[[[NumberValue one] subtract:iz] naturalLog]]];
+        value = [[i divideBy:[NumberValue two]] multiplyBy:[[[[NumberValue one] subtract:iz] naturalLog] subtract:[[[NumberValue one] add:iz] naturalLog]]];
     }
     
     NumberAngle *angle = [[NumberAngle alloc] initWithRadians:value];

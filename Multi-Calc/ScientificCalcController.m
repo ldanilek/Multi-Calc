@@ -60,7 +60,7 @@
 
 - (void)variablePicker:(VariablePickerTableViewController *)variablePicker pickedVariableOrConstant:(NSString *)variableOrConstant withValue:(NSString *)variableValue {
     [self addToDisplayCharacter:variableOrConstant];
-    [self dismissModalViewControllerAnimated:YES];
+    [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 @synthesize shouldBlinkCursor;
@@ -109,7 +109,7 @@
 {
     NSString *mode = sender.titleLabel.text;
     if ([mode isEqualToString:@"Menu"]) {
-        [[self presentingViewController] dismissModalViewControllerAnimated:YES];
+        [[self presentingViewController] dismissViewControllerAnimated:YES completion:nil];
     } else if ([mode isEqualToString:@"Vars"]) {
     } else {
         [self addToDisplayCharacter:mode];
@@ -121,7 +121,7 @@
     NSString *display1WithoutCursor = [self.display1.text stringByReplacingOccurrencesOfString:@"|" withString:@""];
     BOOL isNew = ([display1WithoutCursor isEqual:@""] || !self.isEdittingEquation);
     return isNew;
-    [self addToDisplayCharacter:@"|"]; self.shouldBlinkCursor=YES;
+    //[self addToDisplayCharacter:@"|"]; self.shouldBlinkCursor=YES;
 }
 
 - (NSSet *)operationsWhichNeedArgumentBefore

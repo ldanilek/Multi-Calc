@@ -22,7 +22,7 @@
     [mutable setObject:[Variables storageForValue:[newValue analyzeExpression]] forKey:newVariable];
     self.variableDictionary=[[NSDictionary alloc] initWithDictionary:mutable];
     [self.tableView reloadData];
-    [self dismissModalViewControllerAnimated:YES];
+    [self dismissViewControllerAnimated:YES completion:nil];
 }
 
 - (id)initWithVariables:(NSDictionary *)variables
@@ -35,7 +35,7 @@
 #pragma mark - View lifecycle
 
 - (IBAction)backToMenu:(id)sender {
-    [[self presentingViewController] dismissModalViewControllerAnimated:YES];
+    [[self presentingViewController] dismissViewControllerAnimated:YES completion:nil];
 }
 
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender

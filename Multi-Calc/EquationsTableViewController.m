@@ -82,7 +82,7 @@
 }
 
 - (IBAction)backToMenu:(id)sender {
-    [[self presentingViewController] dismissModalViewControllerAnimated:YES];
+    [[self presentingViewController] dismissViewControllerAnimated:YES completion:nil];
 }
 
 - (CalculatorBrain *)brain {
@@ -98,7 +98,7 @@
     }
     [self.brain replaceEquation:oldEquation withEquation:newEquation];
     if ([self presentedViewController]) {
-        [self dismissModalViewControllerAnimated:YES];
+        [self dismissViewControllerAnimated:YES completion:nil];
     }
     if (![[self.navigationController.viewControllers lastObject] isEqual:self]) {
         [self.navigationController popViewControllerAnimated:YES];

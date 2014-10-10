@@ -77,7 +77,7 @@
 
 - (IBAction)back
 {
-    [[self presentingViewController] dismissModalViewControllerAnimated:YES];
+    [[self presentingViewController] dismissViewControllerAnimated:YES completion:nil];
 }
 
 - (IBAction)digitPressed:(UIButton *)sender

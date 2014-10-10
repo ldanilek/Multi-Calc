@@ -9,9 +9,7 @@
 #import <Foundation/Foundation.h>
 #import "ProgramBrain.h"
 
-@interface TemperatureConvert : ProgramBrain {
-    NumberValue *rankine;
-}
+@interface TemperatureConvert : ProgramBrain
 
 @property NumberValue *fahrenheit;
 @property NumberValue *celsius;

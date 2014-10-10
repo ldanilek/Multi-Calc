@@ -16,7 +16,6 @@
 @interface ProgramViewController() <UIActionSheetDelegate, UIAlertViewDelegate, UITextFieldDelegate>
 
 - (void)resetFrames;
-@property (weak, nonatomic) IBOutlet UIProgressView *progressBar;
 @property (nonatomic) int firstRespondingIndex;
 
 @property (atomic) int computationIndex;//must be threadsafe, this will be checked from other threads to see if the computation a queue is running is the most recent
@@ -24,9 +23,6 @@
 @end
 
 @implementation ProgramViewController
-
-@synthesize programBrain=_programBrain;
-@synthesize progressBar;
 
 - (NSString *)programName {
     return self.programBrain.name;
@@ -472,7 +468,7 @@
         outputLabel.text=[self.programBrain.outputs objectAtIndex:n];
         outputLabel.backgroundColor=[UIColor clearColor];
         outputLabel.textColor=[UIColor whiteColor];
-        outputLabel.textAlignment=UITextAlignmentLeft;
+        outputLabel.textAlignment=NSTextAlignmentLeft;
         [newOutputs addObject:outputLabel];
     }
     self.outputs=[newOutputs copy];
@@ -516,9 +512,9 @@
         outputTitleLabel.backgroundColor=[UIColor clearColor];
         outputTitleLabel.textColor=[UIColor whiteColor];
         if (self.programBrain.onlyOneInput) {
-            outputTitleLabel.textAlignment=UITextAlignmentLeft;
+            outputTitleLabel.textAlignment=NSTextAlignmentLeft;
         } else {
-            outputTitleLabel.textAlignment=UITextAlignmentRight;
+            outputTitleLabel.textAlignment=NSTextAlignmentRight;
         }
     }
 }
@@ -528,10 +524,9 @@
     [self setFormulaText:self.programBrain.formula];
 }
 
-- (void)setScrollerFrame {//also sets progress bar
+- (void)setScrollerFrame {
     self.inputScrollView.frame=[self inputScrollViewFrameIPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad keyboardUp:self.keyboardOnScreen portrait:self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown];
     self.outputScrollView.frame=[self outputScrollViewFrameIPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad keyboardUp:self.keyboardOnScreen portrait:self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown];
-    self.progressBar.frame=self.outputScrollView.frame;
 }
 
 - (BOOL)textFieldShouldEndEditing:(UITextField *)textField
@@ -596,9 +591,6 @@
 
 - (void)allComputingDone {
     [self.outputScrollView flashScrollIndicators];
-    [self.formulaDisplay.scrollView flashScrollIndicators];
-    self.progressBar.hidden=YES;
-    self.progressBar.progress=0;
     [self.activityIndicator stopAnimating];
 }
 
@@ -610,11 +602,7 @@
     UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:controller];
     navcon.navigationBar.barStyle=UIBarStyleBlackTranslucent;
     controller.navigationItem.leftBarButtonItem= [[UIBarButtonItem alloc] initWithTitle:@"Done" style:UIBarButtonItemStyleDone target:self action:@selector(dismissModalViewControllerAnimated:)];
-    [self presentModalViewController:navcon animated:YES];
-}
-
-- (void)dismissModalViewControllerAnimated:(BOOL)animated {
-    [super dismissModalViewControllerAnimated:YES];
+    [self presentViewController:navcon animated:YES completion:nil];
 }
 
 - (void)convertComputeDisplay {
@@ -943,28 +931,9 @@
     }
 }
 
-- (void)releaseStuff
-{
-    self.inputs=nil;
-    self.outputs=nil;
-    self.outputTitles=nil;
-    self.formulaDisplay = nil;
-    self.programBrain=nil;
-}
-
-- (void)viewDidUnload
-{
-    [self releaseStuff];
-    [self setProgressBar:nil];
-    leftBarButtonItem = nil;
-    [self setLeftBarButtonItem:nil];
-    [super viewDidUnload];
-}
-
 - (void)dealloc
 {
     [[NSNotificationCenter defaultCenter] removeObserver:self];
-    [self releaseStuff];
 }
 
 - (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation

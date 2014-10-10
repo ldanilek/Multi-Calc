@@ -96,7 +96,7 @@ typedef enum {
 
 - (Function2Inputs)slopeWithIndependentVariable:(NSString *)var1 andOtherVariable:(NSString *)var2;//does partial derivative! other variable is constant
 
-- (BOOL)isConstantWithRespectTo:(NSString *)variables, ... NS_REQUIRES_NIL_TERMINATION;//anything but specified variables are allowed
+- (BOOL)isConstantWithRespectTo:(NSArray *)variables;//anything but specified variables are allowed
 
 - (ExpressionType)multiplyBy:(ExpressionType)other;
 - (ExpressionType)add:(ExpressionType)other cancel:(MCCancel *)cancel ;//for like terms

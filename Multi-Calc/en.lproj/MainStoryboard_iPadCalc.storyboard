@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="5056" systemVersion="13C1021" targetRuntime="iOS.CocoaTouch.iPad" propertyAccessControl="none" initialViewController="2">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="6245" systemVersion="13F34" targetRuntime="iOS.CocoaTouch.iPad" propertyAccessControl="none" initialViewController="2">
     <dependencies>
-        <deployment defaultVersion="1280" identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="3733"/>
+        <deployment defaultVersion="1536" identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="6238"/>
     </dependencies>
     <scenes>
         <!--Calculator Menu-->
@@ -174,7 +174,6 @@
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" barStyle="black" prompted="NO"/>
                     <simulatedOrientationMetrics key="simulatedOrientationMetrics"/>
                     <navigationBar key="navigationBar" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" barStyle="blackTranslucent" id="ENO-ri-9ir">
-                        <rect key="frame" x="0.0" y="-44" width="0.0" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <connections>
@@ -185,7 +184,7 @@
             </objects>
             <point key="canvasLocation" x="4299" y="-1004"/>
         </scene>
-        <!--Variable Picker Table View Controller - Insert Value-->
+        <!--Insert Value-->
         <scene sceneID="a99-2k-xjN">
             <objects>
                 <viewController id="Buy-dB-XTT" customClass="VariablePickerTableViewController" sceneMemberID="viewController">
@@ -250,7 +249,7 @@
             </objects>
             <point key="canvasLocation" x="5291" y="-1004"/>
         </scene>
-        <!--Settings Table View Controller - Settings-->
+        <!--Settings-->
         <scene sceneID="WZq-rX-ufr">
             <objects>
                 <tableViewController id="k7n-Mx-KRX" customClass="SettingsTableViewController" sceneMemberID="viewController">
@@ -410,7 +409,7 @@
             </objects>
             <point key="canvasLocation" x="9189" y="253"/>
         </scene>
-        <!--Settings Edit Table - Setting Group-->
+        <!--Setting Group-->
         <scene sceneID="v8b-af-tTv">
             <objects>
                 <tableViewController hidesBottomBarWhenPushed="YES" id="T4C-5o-3ZP" customClass="SettingsEditTable" sceneMemberID="viewController">
@@ -482,7 +481,7 @@
             </objects>
             <point key="canvasLocation" x="12063" y="237"/>
         </scene>
-        <!--Math Table View Controller - Reference-->
+        <!--Reference-->
         <scene sceneID="SPV-6a-tlt">
             <objects>
                 <tableViewController hidesBottomBarWhenPushed="YES" id="55M-us-Jqk" customClass="MathTableViewController" sceneMemberID="viewController">
@@ -703,6 +702,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="57"/>
                                 <state key="normal" title="Menu">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -714,6 +714,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="57"/>
                                 <state key="normal" title="Ans">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -725,6 +726,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="57"/>
                                 <state key="normal" title="Vars">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -737,6 +739,7 @@
                                 <accessibility key="accessibilityConfiguration" label="sqrt"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="57"/>
                                 <state key="normal" title="Del">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -762,6 +765,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="114"/>
                                 <state key="normal" title="²">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -773,6 +777,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="125"/>
                                 <state key="normal" title="√">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -784,6 +789,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="166"/>
                                 <state key="normal" title="^">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -795,6 +801,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="234"/>
                                 <state key="normal" title="+">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -806,6 +813,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="235"/>
                                 <state key="normal" title="-">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -817,6 +825,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="237"/>
                                 <state key="normal" title="×">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -828,6 +837,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="180"/>
                                 <state key="normal" title="÷">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -839,6 +849,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="103"/>
                                 <state key="normal" title=")">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -850,6 +861,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="103"/>
                                 <state key="normal" title="(">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -861,6 +873,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="118"/>
                                 <state key="normal" title="X">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -872,6 +885,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="225"/>
                                 <state key="normal" title="=">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -883,6 +897,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="182"/>
                                 <state key="normal" title="±">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -894,6 +909,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="148"/>
                                 <state key="normal" title="C">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -905,6 +921,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="95"/>
                                 <state key="normal" title="→">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -916,6 +933,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="169"/>
                                 <state key="normal" title="1">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -927,6 +945,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="178"/>
                                 <state key="normal" title=".">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -938,6 +957,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="163"/>
                                 <state key="normal" title="2">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -949,6 +969,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="163"/>
                                 <state key="normal" title="3">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -960,6 +981,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="165"/>
                                 <state key="normal" title="0">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -971,6 +993,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="167"/>
                                 <state key="normal" title="5">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -982,6 +1005,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="167"/>
                                 <state key="normal" title="4">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -993,6 +1017,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="167"/>
                                 <state key="normal" title="6">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -1004,6 +1029,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="167"/>
                                 <state key="normal" title="9">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -1015,6 +1041,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="163"/>
                                 <state key="normal" title="8">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -1026,6 +1053,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="163"/>
                                 <state key="normal" title="7">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -1037,6 +1065,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" name="AmericanTypewriter-Bold" family="American Typewriter" pointSize="163"/>
                                 <state key="normal" title="i">
+                                    <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
                                 <connections>
@@ -1061,7 +1090,7 @@
             </objects>
             <point key="canvasLocation" x="3299" y="-853"/>
         </scene>
-        <!--Variables Table View Controller - Variables-->
+        <!--Variables-->
         <scene sceneID="E1R-lM-0MR">
             <objects>
                 <tableViewController id="F7T-Ka-jzb" customClass="VariablesTableViewController" sceneMemberID="viewController">
@@ -1132,7 +1161,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="bezel" placeholder="Variable" minimumFontSize="17" clearButtonMode="always" id="ZcO-rH-LhA">
-                                <rect key="frame" x="278.99999912292446" y="618" width="469" height="55"/>
+                                <rect key="frame" x="278.99999817359742" y="618" width="469" height="55"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMinY="YES"/>
                                 <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="39"/>
@@ -1149,7 +1178,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="bezel" placeholder="Value" minimumFontSize="17" clearButtonMode="always" id="ATT-iC-Otl">
-                                <rect key="frame" x="278.99999912292446" y="681" width="469" height="55"/>
+                                <rect key="frame" x="279" y="681" width="468.99999817359742" height="55"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMinY="YES"/>
                                 <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="39"/>
@@ -1190,7 +1219,7 @@
             </objects>
             <point key="canvasLocation" x="5419" y="1401"/>
         </scene>
-        <!--Constants Table View Controller - Constants-->
+        <!--Constants-->
         <scene sceneID="P5G-GN-7Nf">
             <objects>
                 <tableViewController id="jyr-nj-fXg" customClass="ConstantsTableViewController" sceneMemberID="viewController">
@@ -1223,7 +1252,7 @@
             </objects>
             <point key="canvasLocation" x="5429" y="2573"/>
         </scene>
-        <!--Constants Table View Controller - Secrets-->
+        <!--Secrets-->
         <scene sceneID="0kZ-Ef-JlE">
             <objects>
                 <tableViewController id="pdK-pK-gMD" customClass="ConstantsTableViewController" sceneMemberID="viewController">
@@ -1658,7 +1687,7 @@
             </objects>
             <point key="canvasLocation" x="8243" y="261"/>
         </scene>
-        <!--Calculator View Controller - Expression-->
+        <!--Expression-->
         <scene sceneID="rYw-5U-oqd">
             <objects>
                 <viewController title="Expression" id="bdo-e1-cDj" customClass="CalculatorViewController" sceneMemberID="viewController">
@@ -1872,7 +1901,6 @@
                             </tableView>
                         </subviews>
                         <color key="backgroundColor" red="0.0" green="0.0071431887350000001" blue="0.68030532529999999" alpha="1" colorSpace="calibratedRGB"/>
-                        <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackOpaque"/>
                     </view>
                     <navigationItem key="navigationItem" id="9P4-hM-Uwg">
                         <barButtonItem key="leftBarButtonItem" title="Menu" style="done" id="uNv-Zz-zCa">
@@ -1896,7 +1924,7 @@
             </objects>
             <point key="canvasLocation" x="4812" y="-2429"/>
         </scene>
-        <!--Graph View Controller - Graph-->
+        <!--Graph-->
         <scene sceneID="6fT-1e-FLc">
             <objects>
                 <viewController id="zoD-aq-bLN" customClass="GraphViewController" sceneMemberID="viewController">
@@ -1941,7 +1969,7 @@
             </objects>
             <point key="canvasLocation" x="3838" y="-3549"/>
         </scene>
-        <!--Table View Controller - Table-->
+        <!--Table-->
         <scene sceneID="Fnh-mW-vfD">
             <objects>
                 <viewController id="jfv-ym-fK4" customClass="TableViewController" sceneMemberID="viewController">
@@ -2062,7 +2090,7 @@
             </objects>
             <point key="canvasLocation" x="6139" y="-5483"/>
         </scene>
-        <!--Equations Table View Controller - Equations-->
+        <!--Equations-->
         <scene sceneID="Wvw-a7-2x2">
             <objects>
                 <tableViewController id="Qdl-NI-NoK" customClass="EquationsTableViewController" sceneMemberID="viewController">
@@ -2123,7 +2151,7 @@
             </objects>
             <point key="canvasLocation" x="4819" y="-4734"/>
         </scene>
-        <!--Matrices Table View Controller - Matrices-->
+        <!--Matrices-->
         <scene sceneID="ZdU-X5-KDg">
             <objects>
                 <tableViewController id="5Q8-I4-BfZ" customClass="MatricesTableViewController" sceneMemberID="viewController">
@@ -2229,7 +2257,7 @@
             </objects>
             <point key="canvasLocation" x="9530" y="-1012"/>
         </scene>
-        <!--Navigation Controller - Equations-->
+        <!--Equations-->
         <scene sceneID="7aW-X4-sn9">
             <objects>
                 <navigationController definesPresentationContext="YES" id="Wf1-0U-S1I" sceneMemberID="viewController">
@@ -2237,7 +2265,6 @@
                     <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackOpaque"/>
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" barStyle="black" prompted="NO"/>
                     <navigationBar key="navigationBar" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" barStyle="black" id="b9C-4W-vXh">
-                        <rect key="frame" x="0.0" y="-44" width="0.0" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <connections>
@@ -2248,7 +2275,7 @@
             </objects>
             <point key="canvasLocation" x="3822" y="-4734"/>
         </scene>
-        <!--Equation Edit View Controller - Edit Equation-->
+        <!--Edit Equation-->
         <scene sceneID="am5-S4-NaV">
             <objects>
                 <viewController id="BOJ-2U-rgJ" customClass="EquationEditViewController" sceneMemberID="viewController">
@@ -2256,19 +2283,15 @@
                         <rect key="frame" x="0.0" y="0.0" width="768" height="1024"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" directionalLockEnabled="YES" alwaysBounceHorizontal="YES" pagingEnabled="YES" showsVerticalScrollIndicator="NO" bouncesZoom="NO" id="r7D-m3-n8e">
-                                <rect key="frame" x="312" y="425" width="436" height="564"/>
-                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                            </scrollView>
                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" editable="NO" text="x^3+5*x^2+6*x+4" id="foH-lG-Km1">
-                                <rect key="frame" x="20" y="42" width="728" height="355"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <rect key="frame" x="0.0" y="63" width="768" height="430"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES" flexibleMaxY="YES"/>
                                 <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="60"/>
                                 <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                             </textView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="JaG-5W-wRK" customClass="CalculatorButton">
-                                <rect key="frame" x="29" y="704" width="121" height="172"/>
+                                <rect key="frame" x="33" y="780" width="121" height="172"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="100"/>
                                 <state key="normal" title="(">
@@ -2279,7 +2302,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="dpn-Tv-TjO" customClass="CalculatorButton">
-                                <rect key="frame" x="166" y="704" width="121" height="172"/>
+                                <rect key="frame" x="170" y="780" width="121" height="172"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="100"/>
                                 <state key="normal" title=")">
@@ -2290,7 +2313,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="BxR-x8-ihP" customClass="CalculatorButton">
-                                <rect key="frame" x="29" y="516" width="258" height="82"/>
+                                <rect key="frame" x="33" y="592" width="258" height="82"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="50"/>
                                 <state key="normal" title="Delete">
@@ -2301,7 +2324,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="Ksi-7P-yaK" customClass="CalculatorButton">
-                                <rect key="frame" x="29" y="425" width="258" height="83"/>
+                                <rect key="frame" x="33" y="501" width="258" height="83"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="80"/>
                                 <state key="normal" title="Clear">
@@ -2312,7 +2335,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="eJ0-KZ-Ygu" customClass="CalculatorButton">
-                                <rect key="frame" x="166" y="606" width="121" height="90"/>
+                                <rect key="frame" x="170" y="682" width="121" height="90"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="120"/>
                                 <state key="normal" title="x">
@@ -2323,7 +2346,7 @@
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="7Sa-np-M84" customClass="CalculatorButton">
-                                <rect key="frame" x="29" y="606" width="258" height="90"/>
+                                <rect key="frame" x="33" y="682" width="258" height="90"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="120"/>
                                 <state key="normal" title="x">
@@ -2357,9 +2380,13 @@
                                 </connections>
                             </segmentedControl>
                             <pageControl opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" id="CNA-XX-0nf">
-                                <rect key="frame" x="312" y="875" width="436" height="36"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <rect key="frame" x="312" y="945" width="436" height="36"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMinY="YES"/>
                             </pageControl>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" directionalLockEnabled="YES" alwaysBounceHorizontal="YES" pagingEnabled="YES" showsVerticalScrollIndicator="NO" bouncesZoom="NO" id="r7D-m3-n8e">
+                                <rect key="frame" x="312" y="501" width="436" height="451"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                            </scrollView>
                         </subviews>
                         <color key="backgroundColor" cocoaTouchSystemColor="scrollViewTexturedBackgroundColor"/>
                     </view>
@@ -2370,7 +2397,7 @@
                             </connections>
                         </barButtonItem>
                     </navigationItem>
-                    <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackOpaque"/>
+                    <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" prompted="NO"/>
                     <connections>
                         <outlet property="buttonScrollView" destination="r7D-m3-n8e" id="7eF-ca-7Rn"/>
                         <outlet property="equationTextView" destination="foH-lG-Km1" id="nHS-Bx-Dg1"/>
@@ -2393,22 +2420,13 @@
                         <rect key="frame" x="0.0" y="64" width="768" height="960"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <progressView opaque="NO" contentMode="scaleToFill" progress="0.5" id="qks-cu-xkL">
-                                <rect key="frame" x="20" y="479" width="728" height="2"/>
-                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
-                            </progressView>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="Hgy-Zv-LYM">
-                                <rect key="frame" x="0.0" y="4" width="289" height="450"/>
+                                <rect key="frame" x="0.0" y="0.0" width="296" height="916"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES" flexibleMaxY="YES"/>
                                 <connections>
                                     <outlet property="delegate" destination="15u-2g-d6v" id="ZS2-N9-vp0"/>
                                 </connections>
                             </scrollView>
-                            <webView contentMode="scaleToFill" id="Nbb-ql-fGy">
-                                <rect key="frame" x="0.0" y="764" width="768" height="152"/>
-                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
-                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
-                            </webView>
                             <toolbar opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" barStyle="black" id="T0R-TC-Jb3">
                                 <rect key="frame" x="0.0" y="916" width="768" height="44"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
@@ -2416,6 +2434,14 @@
                                     <barButtonItem title="Clear Inputs" id="GaW-eK-Hbw">
                                         <connections>
                                             <action selector="clearInputs:" destination="15u-2g-d6v" id="JP5-8Y-Z9P"/>
+                                        </connections>
+                                    </barButtonItem>
+                                    <barButtonItem style="plain" systemItem="flexibleSpace" id="f4P-bJ-LgQ"/>
+                                    <barButtonItem title="Info" id="gmL-hL-YhK">
+                                        <connections>
+                                            <segue destination="fG5-ib-C41" kind="popover" popoverAnchorBarButtonItem="gmL-hL-YhK" id="WNV-JJ-svB">
+                                                <popoverArrowDirection key="popoverArrowDirection" up="YES"/>
+                                            </segue>
                                         </connections>
                                     </barButtonItem>
                                     <barButtonItem style="plain" systemItem="flexibleSpace" id="kdu-KG-6wL"/>
@@ -2431,22 +2457,19 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMaxX="YES" flexibleMinY="YES"/>
                             </activityIndicatorView>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="ZyU-5K-x5C">
-                                <rect key="frame" x="297" y="4" width="471" height="450"/>
+                                <rect key="frame" x="297" y="0.0" width="471" height="916"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                             </scrollView>
                         </subviews>
                         <color key="backgroundColor" red="0.098039217289999994" green="0.098039217289999994" blue="0.43921568989999998" alpha="1" colorSpace="calibratedRGB"/>
-                        <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackOpaque"/>
                     </view>
                     <extendedEdge key="edgesForExtendedLayout"/>
                     <navigationItem key="navigationItem" id="5wU-8Z-RKn"/>
                     <connections>
                         <outlet property="activityIndicator" destination="Vwb-l2-ioO" id="n82-DM-bJF"/>
-                        <outlet property="formulaDisplay" destination="Nbb-ql-fGy" id="8nb-id-wd5"/>
                         <outlet property="inputScrollView" destination="Hgy-Zv-LYM" id="OwS-nc-AG6"/>
                         <outlet property="leftBarButtonItem" destination="GaW-eK-Hbw" id="tTf-JI-dtz"/>
                         <outlet property="outputScrollView" destination="ZyU-5K-x5C" id="h2K-MN-Ahh"/>
-                        <outlet property="progressBar" destination="qks-cu-xkL" id="IXT-cv-DcH"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="LAW-L2-4FU" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -2648,7 +2671,6 @@
                             </tableView>
                         </subviews>
                         <color key="backgroundColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
-                        <simulatedStatusBarMetrics key="simulatedStatusBarMetrics"/>
                     </view>
                     <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackOpaque"/>
                     <connections>
@@ -2661,7 +2683,28 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="vGN-18-Wun" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="9287" y="-2081"/>
+            <point key="canvasLocation" x="9236" y="-2323"/>
+        </scene>
+        <!--View Controller-->
+        <scene sceneID="ubE-el-9kR">
+            <objects>
+                <viewController id="fG5-ib-C41" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="r41-zR-l6c">
+                        <rect key="frame" x="0.0" y="0.0" width="768" height="1024"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <webView contentMode="scaleToFill" id="J5z-32-p0G">
+                                <rect key="frame" x="0.0" y="0.0" width="768" height="1024"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                            </webView>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="JOc-3M-UrA" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="10178" y="-2096"/>
         </scene>
         <!--Double List Table View Controller-->
         <scene sceneID="fFo-EX-6ss">
@@ -2695,7 +2738,7 @@
             </objects>
             <point key="canvasLocation" x="10044" y="-4352"/>
         </scene>
-        <!--Vector Table View Controller - Vectors-->
+        <!--Vectors-->
         <scene sceneID="bOY-KZ-WiJ">
             <objects>
                 <tableViewController id="UH1-gP-FaT" customClass="VectorTableViewController" sceneMemberID="viewController">
@@ -2933,7 +2976,7 @@
             </objects>
             <point key="canvasLocation" x="10914" y="-3150"/>
         </scene>
-        <!--Navigation Controller - Expression-->
+        <!--Expression-->
         <scene sceneID="x1x-JR-quV">
             <objects>
                 <navigationController id="DxC-U9-n06" sceneMemberID="viewController">
@@ -2966,9 +3009,9 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="QcB-I6-GeV"/>
-        <segue reference="xLw-oM-Edn"/>
+        <segue reference="L7Z-QR-iig"/>
+        <segue reference="4da-Hk-hN9"/>
+        <segue reference="jBC-2X-TPX"/>
         <segue reference="Xmv-Of-BRt"/>
-        <segue reference="wI2-C4-nBJ"/>
     </inferredMetricsTieBreakers>
 </document>

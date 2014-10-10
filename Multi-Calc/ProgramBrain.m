@@ -259,7 +259,7 @@
 - (NSArray *)inputs {//override to provide default inputs
     if (!_inputs) {
         NSArray *storedInputs = [[NSUserDefaults standardUserDefaults] objectForKey:self.uniqueIdentifier];
-        if (storedInputs) {
+        if (storedInputs && storedInputs.count==self.inputTitles.count) {
             _inputs = storedInputs;
             //don't compute, because might crash, and will certainly hold up thread
             //[self compute];

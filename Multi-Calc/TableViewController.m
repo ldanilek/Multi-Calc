@@ -374,7 +374,7 @@
 
 
 - (IBAction)menu:(id)sender {
-    [[self presentingViewController] dismissModalViewControllerAnimated:YES];
+    [[self presentingViewController] dismissViewControllerAnimated:YES completion:nil];
 }
 
 - (IBAction)refresh:(id)sender {

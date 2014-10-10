@@ -1370,28 +1370,8 @@ typedef unsigned char Digit;
     if ([root isInteger]) {
         return [self integerRoot:root];
     }
-    static DecimalNumber *one;
-    if (!one)one=[DecimalNumber one];
-    DecimalNumber *denominator = one;
-    int denominatorInt = 0;
-    DecimalNumber *numerator;
     
-    while (!numerator) {
-        denominator = [denominator decimalNumberByAdding:one];
-        denominatorInt++;
-        numerator = [denominator decimalNumberByMultiplyingByDecimalNumber:power];
-        
-        if (![numerator isInteger]) {
-            numerator=nil;
-        }
-        if (denominatorInt>MAX_POWER_DENOMINATOR) {
-            return [[DecimalNumber alloc] initWithDouble:pow([self doubleValue], [power doubleValue])];
-        }
-    }
-    DecimalNumber *toPower = [self toIntegerPower:[numerator intValue]];
-    DecimalNumber *answer = [toPower integerRoot:denominator];
-    
-    return answer;
+    return [[[self naturalLog] decimalNumberByMultiplyingBy:power] eToPower];
 }
 
 - (DecimalNumber *)factorial {
@@ -1449,6 +1429,8 @@ typedef unsigned char Digit;
     return sum;
 }
 
+#define NATURAL_LOG_PRECISION 30
+
 - (DecimalNumber *)naturalLog {//newton's method
     static NSMutableDictionary *storedLns = nil;
     if (!storedLns) {
@@ -1472,7 +1454,7 @@ typedef unsigned char Digit;
             lowerGuess=[lowerGuess decimalNumberByAddingDecimalNumber:one];
         }
         DecimalNumber *guess = lowerGuess;
-        for (int n=0; n<=20; n++) {
+        for (int n=0; n<=NATURAL_LOG_PRECISION; n++) {
             if (!guess.infinite) {
                 DecimalNumber *previousGuess = [guess decimalCopy];
                 guess=[previousGuess decimalNumberBySubtractingDecimalNumber:one];

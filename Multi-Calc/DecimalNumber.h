@@ -13,6 +13,7 @@
 
 @protocol MathExpressionProtocol;
 
+//also implements hash and isequal:
 @interface DecimalNumber : NSObject <NSCoding, NSCopying>
 
 - (BOOL)isLessThan:(DecimalNumber *)other;
@@ -52,7 +53,7 @@
 //only call on real numbers. if imaginary, should instead convert to numbervalue and call there
 - (DecimalNumber *)integerRoot:(DecimalNumber *)integerRoot;
 - (DecimalNumber *)toPower:(DecimalNumber *)power;
-#define E_TAYLOR_POWER 20
+#define E_TAYLOR_POWER 30
 - (DecimalNumber *)eToPower;
 - (DecimalNumber *)naturalLog;
 - (DecimalNumber *)logBase10;

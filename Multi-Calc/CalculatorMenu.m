@@ -352,7 +352,7 @@ static double angleForXY(double x, double y) {
     UILabel *label = [[UILabel alloc] initWithFrame:frame];
     label.text=title;
     label.textColor = textColorOfButtons;
-    label.textAlignment = UITextAlignmentCenter;
+    label.textAlignment = NSTextAlignmentCenter;
     label.font=fontOfButtons;
     label.backgroundColor = [UIColor clearColor];
     UIView *viewWithBoth=[[UIView alloc] initWithFrame:button.frame];
@@ -362,6 +362,7 @@ static double angleForXY(double x, double y) {
     newLabelFrame.origin.y-=newButtonFrame.origin.y;
     newButtonFrame.origin.x=0;
     newButtonFrame.origin.y=0;
+    newLabelFrame.size.width*=1.1;//it has to be bigger so it doesn't get cut off
     label.frame=newLabelFrame;
     button.frame=newButtonFrame;
     [viewWithBoth addSubview:label];
@@ -532,7 +533,7 @@ static double angleForXY(double x, double y) {
     controller.navigationItem.leftBarButtonItem=[[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(dismissModalViewControllerAnimated:)];
     UINavigationController *navcontroller=[[UINavigationController alloc] initWithRootViewController:controller];
     navcontroller.navigationBar.barStyle=UIBarStyleBlackTranslucent;
-    [self presentModalViewController:navcontroller animated:YES];
+    [self presentViewController:navcontroller animated:YES completion:nil];
 }
 
 - (void)rotate:(UIRotationGestureRecognizer *)gesture {
@@ -700,41 +701,43 @@ static int heightForWidth(width) {
     }
 }
 
-- (void)viewDidLoad
-{
-    self.lastAcceleration=self.motionManager.accelerometerData.acceleration;
-    [[UIApplication sharedApplication] setIdleTimerDisabled:[Setting valueForSettingTitle:DISABLE_AUTO_SLEEP]];
-    if (![[NSUserDefaults standardUserDefaults] boolForKey:NEW_APP]) {
-        [[NSUserDefaults standardUserDefaults] setBool:YES forKey:NEW_APP];
-        [[NSUserDefaults standardUserDefaults] synchronize];
-        [Variables setStarterVariables];
-    }
-    NSOperationQueue *queue = [[NSOperationQueue alloc] init];
-    [[NSNotificationCenter defaultCenter] addObserverForName:@"Pause" object:nil queue:queue usingBlock:^(NSNotification *note) {
-        self.currentOption=[self.popularityTimer.userInfo objectForKey:OPTION_KEY];
-        [self.popularityTimer invalidate];
-    }];
-    [[NSNotificationCenter defaultCenter] addObserverForName:@"Resume" object:nil queue:queue usingBlock:^(NSNotification *note) {
-        if (self.currentOption) {
-            NSDate *currentTime = [NSDate date];
-            NSMutableDictionary *info = [NSMutableDictionary dictionaryWithObjectsAndKeys:self.currentOption, OPTION_KEY, currentTime, START_DATE_KEY, nil];
-            NSTimer *popTimer = [NSTimer scheduledTimerWithTimeInterval:10 target:self selector:@selector(updatePopularity:) userInfo:info repeats:YES];
-            self.popularityTimer=popTimer;
-            [popTimer fire];
-            self.currentOption=nil;
+- (void)viewDidLayoutSubviews {
+    [super viewDidLayoutSubviews];
+    if (!self.loaded) {
+        self.lastAcceleration=self.motionManager.accelerometerData.acceleration;
+        [[UIApplication sharedApplication] setIdleTimerDisabled:[Setting valueForSettingTitle:DISABLE_AUTO_SLEEP]];
+        if (![[NSUserDefaults standardUserDefaults] boolForKey:NEW_APP]) {
+            [[NSUserDefaults standardUserDefaults] setBool:YES forKey:NEW_APP];
+            [[NSUserDefaults standardUserDefaults] synchronize];
+            [Variables setStarterVariables];
         }
-    }];
-    
-    [self loadVariables];
-    [self setUp];
-    [super viewDidLoad];
-    
-    if ([Setting valueForSettingTitle:GO_TO_POPULAR_OPTION]) {
-        [self performSelector:@selector(goToPopularOption) withObject:nil afterDelay:.5];
-    } else {
-        [self removeAllPopularStats];
+        NSOperationQueue *queue = [[NSOperationQueue alloc] init];
+        [[NSNotificationCenter defaultCenter] addObserverForName:@"Pause" object:nil queue:queue usingBlock:^(NSNotification *note) {
+            self.currentOption=[self.popularityTimer.userInfo objectForKey:OPTION_KEY];
+            [self.popularityTimer invalidate];
+        }];
+        [[NSNotificationCenter defaultCenter] addObserverForName:@"Resume" object:nil queue:queue usingBlock:^(NSNotification *note) {
+            if (self.currentOption) {
+                NSDate *currentTime = [NSDate date];
+                NSMutableDictionary *info = [NSMutableDictionary dictionaryWithObjectsAndKeys:self.currentOption, OPTION_KEY, currentTime, START_DATE_KEY, nil];
+                NSTimer *popTimer = [NSTimer scheduledTimerWithTimeInterval:10 target:self selector:@selector(updatePopularity:) userInfo:info repeats:YES];
+                self.popularityTimer=popTimer;
+                [popTimer fire];
+                self.currentOption=nil;
+            }
+        }];
+        
+        [self loadVariables];
+        [self setUp];
+        [super viewDidLoad];
+        
+        if ([Setting valueForSettingTitle:GO_TO_POPULAR_OPTION]) {
+            [self performSelector:@selector(goToPopularOption) withObject:nil afterDelay:.5];
+        } else {
+            [self removeAllPopularStats];
+        }
     }
-    
+    self.loaded=YES;
 }
 
 - (void)viewDidUnload

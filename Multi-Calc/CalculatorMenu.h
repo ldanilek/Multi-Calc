@@ -56,4 +56,6 @@ static BOOL L0AccelerationIsShaking(CMAcceleration last, CMAcceleration current,
 
 @property (weak, nonatomic) NSTimer *popularityTimer;
 
+@property BOOL loaded;
+
 @end

@@ -85,12 +85,11 @@ static ExpressionType expressionNegative(ExpressionType operand) {
     _partialDerivatives=nil;
 }
 
-- (BOOL)isConstantWithRespectToVariables:(NSString *)firstVar :(va_list)variables {
-    
+- (BOOL)isConstantWithRespectTo:(NSArray *)variables {
     if (self.operation==OperationVariable) {
         
         BOOL amVariableInInput = NO;
-        for (NSString *variable = firstVar; variable!=nil; variable=va_arg(variables, NSString *)) {//for every input
+        for (NSString *variable in variables) {//for every input
             //notice it!
             BOOL isVariable = [self.variable isEqualToString:variable];//if variable (self) is in input, not constant
             if (isVariable) {
@@ -102,27 +101,16 @@ static ExpressionType expressionNegative(ExpressionType operand) {
     
     BOOL isConstantSoFar = YES;
     for (ExpressionType operand in self.additionalOperands) {
-        isConstantSoFar=isConstantSoFar&&[operand isConstantWithRespectToVariables:firstVar :variables];
+        isConstantSoFar=isConstantSoFar&&[operand isConstantWithRespectTo:variables];
     }
     if (self.operand) {
-        isConstantSoFar = isConstantSoFar&&[self.operand isConstantWithRespectToVariables:firstVar :variables];
+        isConstantSoFar = isConstantSoFar&&[self.operand isConstantWithRespectTo:variables];
     }
     if (self.variable) {
-        isConstantSoFar = isConstantSoFar&&[[Expression variable:self.variable] isConstantWithRespectToVariables:firstVar :variables];
+        isConstantSoFar = isConstantSoFar&&[[Expression variable:self.variable] isConstantWithRespectTo:variables];
     }
     
     return isConstantSoFar;
-}
-
-- (BOOL)isConstantWithRespectTo:(NSString *)firstVariable, ... NS_REQUIRES_NIL_TERMINATION {
-    va_list variables;
-    va_start(variables, firstVariable);
-    
-    BOOL constant = [self isConstantWithRespectToVariables:firstVariable :variables];
-    
-    va_end(variables);
-    
-    return constant;
 }
 
 - (Equation *)equationColored:(id)color {
@@ -432,15 +420,11 @@ static ExpressionType expressionNegative(ExpressionType operand) {
 
 - (Function3Inputs)functionWithVariables:(NSString *)var1 :(NSString *)var2 :(NSString *)var3 {
     //takes x, y
-    BOOL constant = [self isConstantWithRespectTo:var1, var2, var3, nil];
-    if (!var1) {
-        constant = [self isConstantWithRespectTo:var2, var3, nil];
-        if (!var2) {
-            constant = [self isConstantWithRespectTo:var3, nil];
-        }
-    } else if (!var2) {
-        constant = [self isConstantWithRespectTo:var1, var3, nil];
-    }
+    NSMutableArray *vars = [NSMutableArray array];
+    if (var1) [vars addObject:var1];
+    if (var2) [vars addObject:var2];
+    if (var3) [vars addObject:var3];
+    BOOL constant = [self isConstantWithRespectTo:vars];
     if (constant) {
         double real = self.value;
         return ^(double x, double y, double z) {
@@ -890,7 +874,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                 
                 ExpressionType g = [gPrime antiderivativeWithRespectTo:variable];//might not work
                 //if f is not in terms of variable, this doesn't work well
-                if (![f isConstantWithRespectTo:variable, nil]||[f isConstant]) {
+                if (![f isConstantWithRespectTo:@[variable]]||[f isConstant]) {
                     ExpressionType fPrime = [f derivativeWithRespectTo:variable];
                     
                     ExpressionType product = [Expression expressionType:OperationMultiply operand:f additionalOperands:@[g]];
@@ -939,6 +923,10 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                     //sqrt(x) -> 2/3*x^(3/2)
                     antiderivative = [Expression expressionType:OperationMultiply allOperands:@[[DecimalNumber integer:2], [[DecimalNumber integer:3] reciprocal], [Expression expressionType:OperationPower operand:operand additionalOperands:@[[Expression expressionType:OperationMultiply allOperands:@[[DecimalNumber integer:3], [[DecimalNumber integer:2] reciprocal]]]]]]];
                     break;
+                    
+                case OperationLog:
+                    antiderivative = [Expression expressionType:OperationMultiply allOperands:@[operand, [DecimalNumber number:1/log(10)], [Expression expressionType:OperationAdd allOperands:@[[Expression expressionType:OperationLn singleOperand:operand], [DecimalNumber integer:-1]]]]];
+                    break;
                     /*
                 case <#constant#>:
                     <#statements#>
@@ -974,7 +962,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
             ExpressionType duDx = [u derivativeWithRespectTo:variable];
             ExpressionType duDxInTermsOfU = [duDx substituteSubexpression:[Expression variable:substitutedVariable] forSubexpression:u];
             ExpressionType dxDu = [duDxInTermsOfU reciprocal];
-            if ([duDxInTermsOfU isConstantWithRespectTo:variable, substitutedVariable, nil]) {
+            if ([duDxInTermsOfU isConstantWithRespectTo:@[variable, substitutedVariable]]) {
                 dxDu = [[DecimalNumber one] decimalNumberByDividingBy:[duDxInTermsOfU numberValue].real];
             }
             ExpressionType inIntegral = fOfU;
@@ -989,7 +977,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
             ExpressionType substituteBack = [evaluatedIntegral substituteSubexpression:u forSubexpression:[Expression variable:substitutedVariable]];
             
             //if answer doesn't have a u, it's good.
-            if ([substituteBack isConstantWithRespectTo:substitutedVariable, nil]) {
+            if ([substituteBack isConstantWithRespectTo:@[substitutedVariable]]) {
                 antiderivative = substituteBack;
             }
         }
@@ -1780,12 +1768,6 @@ static ExpressionType expressionNegative(ExpressionType operand) {
                                         }
                                         NSLog(@"Into %@", simplified);
                                         return [simplified simplified:cancel];
-                                        if (![simplified isKindOfClass:[self class]]) {
-                                            return simplified;
-                                        }
-                                        if (simplified.operation!=self.operation) {
-                                            return [simplified simplified];
-                                        }
                                     }
                                 }
                             }
@@ -2001,7 +1983,7 @@ static ExpressionType expressionNegative(ExpressionType operand) {
     BOOL(^constant)(ExpressionType) = ^(ExpressionType expression) {
         BOOL isConstant;
         if (partial) {
-            isConstant = [expression isConstantWithRespectTo:variable, nil];
+            isConstant = [expression isConstantWithRespectTo:@[variable]];
         } else {
             isConstant = [expression isConstant];
         }
@@ -2104,32 +2086,15 @@ static ExpressionType expressionNegative(ExpressionType operand) {
         }
     } else if (self.operation==OperationDivide) {
         
-        
-        NSArray *constants = [self.additionalOperands filter:^(ExpressionType object){
-            return constant(object);
-        }];
-        if (NO/*[constants count]*/) {
-            NSArray *notConstants = [self.additionalOperands filter:^(ExpressionType object){
-                return (BOOL)!constant(object);
-            }];
-            if (notConstants.count>1) {
-                ExpressionType notConstantDerivative = [[Expression expressionType:OperationDivide allOperands:notConstants] derivativeWithRespectTo:variable partial:partial];
-                derivative = [Expression expressionType:OperationDivide allOperands:[constants arrayByAddingObject:notConstantDerivative]];
-            } else {//onl
-                ExpressionType notConstantDerivative = [[notConstants lastObject] derivativeWithRespectTo:variable partial:partial];
-                derivative = [Expression expressionType:OperationMultiply allOperands:[constants arrayByAddingObject:notConstantDerivative]];
-            }
+        if (self.additionalOperands.count>1) {
+            derivative=[[self dividedIntoOperationsOfTwoOperands] derivativeWithRespectTo:variable partial:partial];
         } else {
-            if (self.additionalOperands.count>1) {
-                derivative=[[self dividedIntoOperationsOfTwoOperands] derivativeWithRespectTo:variable partial:partial];
-            } else {
-                NSObject <MathExpressionProtocol> * secondOperand = [self.additionalOperands lastObject];
-                ExpressionType firstValue = [Expression expressionType:OperationMultiply operand:[self.operand derivativeWithRespectTo:variable partial:partial] additionalOperands:@[secondOperand]];
-                ExpressionType secondValue = [Expression expressionType:OperationMultiply operand:self.operand additionalOperands:@[[secondOperand derivativeWithRespectTo:variable partial:partial]]];
-                id numerator = [Expression expressionType:OperationAdd operand:firstValue additionalOperands:@[[secondValue makeNegative]]];
-                id denominator = [Expression expressionType:OperationMultiply operand:secondOperand additionalOperands:@[secondOperand]];//square
-                derivative = [Expression expressionType:OperationMultiply operand:numerator additionalOperands:@[[denominator reciprocal]]];
-            }
+            NSObject <MathExpressionProtocol> * secondOperand = [self.additionalOperands lastObject];
+            ExpressionType firstValue = [Expression expressionType:OperationMultiply operand:[self.operand derivativeWithRespectTo:variable partial:partial] additionalOperands:@[secondOperand]];
+            ExpressionType secondValue = [Expression expressionType:OperationMultiply operand:self.operand additionalOperands:@[[secondOperand derivativeWithRespectTo:variable partial:partial]]];
+            id numerator = [Expression expressionType:OperationAdd operand:firstValue additionalOperands:@[[secondValue makeNegative]]];
+            id denominator = [Expression expressionType:OperationMultiply operand:secondOperand additionalOperands:@[secondOperand]];//square
+            derivative = [Expression expressionType:OperationMultiply operand:numerator additionalOperands:@[[denominator reciprocal]]];
         }
     } else {
         

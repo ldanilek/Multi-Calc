@@ -154,7 +154,7 @@
 }
 
 - (IBAction)backToProgram:(UIButton *)sender {
-    [[self presentingViewController] dismissModalViewControllerAnimated:YES];
+    [[self presentingViewController] dismissViewControllerAnimated:YES completion:nil];
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
@@ -179,7 +179,7 @@
         cell.textLabel.text=[self.variableValues objectAtIndex:indexPath.row];
     } else {
         cell.textLabel.text=[self.variableTitles objectAtIndex:indexPath.row];
-        cell.textLabel.textAlignment=UITextAlignmentRight;
+        cell.textLabel.textAlignment=NSTextAlignmentRight;
     }
     cell.textLabel.textColor=[UIColor whiteColor];
     cell.backgroundColor=[UIColor blackColor];

@@ -47,10 +47,10 @@
 }
 
 - (BOOL)inputsGood {
-	if (NO) {
+	/*if (NO) {
         self.outputs=[NSArray arrayWithObject:@"Error"];
         return NO;
-    }
+    }*/
 	return YES;
 }
 
