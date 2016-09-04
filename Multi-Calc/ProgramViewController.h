@@ -31,7 +31,7 @@
 
 @property BOOL basic;
 @property BOOL convert;
-@property BOOL keyboardOnScreen;
+@property double keyboardHeight;
 
 @property (nonatomic, strong) NSArray *inputs;
 @property (nonatomic, strong) NSArray *outputs;

@@ -182,7 +182,7 @@
 
 - (IBAction)backToMenu:(id)sender {
     id menu = [self presentingViewController];
-    [menu dismissModalViewControllerAnimated:YES];
+    [menu dismissViewControllerAnimated:YES completion:^{}];
 }
 
 - (IBAction)operationPressed:(UIButton *)sender
@@ -530,7 +530,8 @@
         }
         
     }
-    cell.textLabel.font=[UIFont systemFontOfSize:30];
+    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad ) cell.textLabel.font=[UIFont systemFontOfSize:30];
+    else cell.textLabel.font=[UIFont systemFontOfSize:16];
     
     return cell;
 }
@@ -589,6 +590,7 @@
     [self loadButtons];
     [self.tabBarController.class attemptRotationToDeviceOrientation];
     UINavigationBar *navBar = self.navigationController.navigationBar;
+    navBar.translucent = NO;
     //navBar.tintColor=[UIColor colorWithRed:0 green:0 blue:.2 alpha:1];
     //navBar.translucent = NO;
     if (self.brain.rpn) {
@@ -787,17 +789,7 @@ static BOOL isIPad() {
         }
     }
     CGFloat pageControlHeight = 10;//self.pageControl.bounds.size.height;
-    CGFloat statusBarHeight = [UIApplication sharedApplication].statusBarFrame.size.height;
-    if (statusBarHeight>100) {
-        statusBarHeight=20;
-    }
     CGFloat tabBarHeight = self.tabBarController.tabBar.bounds.size.height;
-    CGFloat navigationControlHeight = self.navigationController.navigationBar.bounds.size.height;
-    if ([self isLandscape] && !isIPad()) {
-        navigationControlHeight=32;
-    } else {
-        navigationControlHeight=44;
-    }
     CGFloat spaceBetweenButtonsAndText = 5;
     CGFloat textViewHeight;
     if (isIPad()) textViewHeight=81;
@@ -814,7 +806,7 @@ static BOOL isIPad() {
             tableViewRightX=buttonScrollViewWidth;
         }
     }
-    CGFloat tableViewHeight = screenHeight-tabBarHeight-pageControlHeight-buttonScrollViewHeight-spaceBetweenButtonsAndText-textViewHeight-statusBarHeight-navigationControlHeight;
+    CGFloat tableViewHeight = screenHeight-tabBarHeight-pageControlHeight-buttonScrollViewHeight-spaceBetweenButtonsAndText-textViewHeight;
     
     CGFloat leftButtonsCenter = (screenWidth-buttonScrollViewWidth)/4;
     CGFloat rightButtonsCenter = (screenWidth-buttonScrollViewWidth)*3.0/4 + buttonScrollViewWidth;
@@ -826,9 +818,9 @@ static BOOL isIPad() {
     CGFloat rightSideButtonsBottomY = screenHeight-tabBarHeight-pageControlHeight;
     CGFloat leftSideButtonsBottomY=rightSideButtonsBottomY;
     if ([self isLandscape]) {
-        rightSideButtonsY=statusBarHeight+navigationControlHeight;
+        rightSideButtonsY=0;
         if (!fourInchScreen()) {
-            leftSideButtonsY=statusBarHeight+navigationControlHeight;
+            leftSideButtonsY=0;
         }
         if (iPad) {
             leftSideButtonsBottomY=screenHeight-tabBarHeight-pageControlHeight-buttonScrollViewHeight-spaceBetweenButtonsAndText;
@@ -923,8 +915,8 @@ static BOOL isIPad() {
     CGRect textViewFrame = CGRectMake(tableViewLeftX, screenHeight-tabBarHeight-pageControlHeight-buttonScrollViewHeight-spaceBetweenButtonsAndText-textViewHeight, tableViewRightX-tableViewLeftX, textViewHeight);
     self.expressionTextView.frame=textViewFrame;
     //if ([self isLandscape]) statusBarHeight=0;
-    CGRect expressionsFrame = CGRectMake(tableViewLeftX, statusBarHeight+navigationControlHeight, expressionWidth, tableViewHeight);
-    CGRect answersFrame = CGRectMake(tableViewLeftX+expressionWidth, statusBarHeight+navigationControlHeight, answerWidth, tableViewHeight);
+    CGRect expressionsFrame = CGRectMake(tableViewLeftX, 0, expressionWidth, tableViewHeight);
+    CGRect answersFrame = CGRectMake(tableViewLeftX+expressionWidth, 0, answerWidth, tableViewHeight);
     self.expressions.frame=expressionsFrame;
     self.answersTable.frame=answersFrame;
 }
@@ -1081,7 +1073,7 @@ static BOOL isIPad() {
 - (BOOL)shouldAutorotate {
     return NO;
 }
-- (NSUInteger)supportedInterfaceOrientations {
+- (UIInterfaceOrientationMask)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskAll;
 }
 

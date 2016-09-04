@@ -296,6 +296,10 @@ typedef unsigned char Digit;
     return self;
 }
 
+- (NSUInteger)hash {
+    return [self.data hash];
+}
+
 - (void)encodeWithCoder:(NSCoder *)aCoder {
     [aCoder encodeObject:self.data forKey:DECIMAL_NUMBER_DATA_KEY];
     
@@ -1447,6 +1451,9 @@ typedef unsigned char Digit;
     if ([self numericallyEqualTo:[DecimalNumber e]]) {
         return [DecimalNumber one];
     }
+  if ([self numericallyEqualTo:[DecimalNumber one]]) {
+    return [DecimalNumber zero];
+  }
     if (![self isZero]) {
         DecimalNumber *one = [DecimalNumber one];
         DecimalNumber *lowerGuess = [DecimalNumber zero];
@@ -1623,7 +1630,7 @@ typedef unsigned char Digit;
     //x = g - g/2 + n/2g
     //x = n/(2g) + g/2
     //x = (n/g + g)/2
-    
+    /*
     static NSMutableDictionary *storedRoots = nil;
     if (!storedRoots) {
         storedRoots = [[NSMutableDictionary alloc] init];
@@ -1636,7 +1643,7 @@ typedef unsigned char Digit;
             }
         }
     }
-    
+    */
     DecimalNumber *half = [DecimalNumber oneHalf];
     DecimalNumber *guess = [[[self absoluteValue] decimalNumberByAddingDecimalNumber:[DecimalNumber one]] decimalNumberByMultiplyingByDecimalNumber:half];
     DecimalNumber *squareRoot;
@@ -1657,7 +1664,7 @@ typedef unsigned char Digit;
     squareRoot.imaginary=self.negative;
     squareRoot.significantFigures=self.significantFigures;
     
-    [storedRoots setObject:squareRoot forKey:self];
+    //[storedRoots setObject:squareRoot forKey:self];
     
     return squareRoot;
 }
@@ -2017,7 +2024,11 @@ typedef unsigned char Digit;
         answer = [self.class nsDecimalNumber:answerNumber];
     }
     @catch (NSException *exception) {
-        answer = [DecimalNumber numberNotANumber];
+      if (ABS(self.data.doubleValue)>ABS(decimalNumber.data.doubleValue)) {
+        return [self.class infinity];
+      } else {
+        return [self.class zero];
+      }
     }
     answer.imaginary=((self.isImaginary+decimalNumber.isImaginary)==YES);
     if (self.isImaginary&&decimalNumber.isImaginary) {
@@ -2041,19 +2052,12 @@ typedef unsigned char Digit;
 }
 
 - (DecimalNumber *)toIntegerPower:(NSInteger)integerPower {
-    BOOL negative = integerPower<0;
-    NSInteger positivePower;
-    if (negative) {
-        positivePower=-1*integerPower;
-    } else {
-        positivePower=integerPower;
-    }
-    DecimalNumber *positiveExponent = [self.class nsDecimalNumber:[self.data decimalNumberByRaisingToPower:positivePower]];
-    if (negative) {
-        return [positiveExponent decimalReciprocal];
-    } else {
-        return positiveExponent;
-    }
+  DecimalNumber *toPower = [DecimalNumber one];
+  for (int i=0; i<ABS(integerPower); i++) {
+    if (integerPower<0) toPower = [toPower decimalNumberByDividingBy:self];
+    else toPower = [toPower decimalNumberByMultiplyingBy:self];
+  }
+  return toPower;
 }
 
 + (DecimalNumber *)decimalNumberWithString:(NSString *)string {

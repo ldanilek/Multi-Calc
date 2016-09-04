@@ -29,7 +29,7 @@ typedef enum{
 
 - (NSArray *)equationsForGraphing;
 - (CGRect)frameForType:(ProgramViewType)type index:(unsigned int)index iPad:(BOOL)iPad orientationPortrait:(BOOL)portrait;
-@property (nonatomic, readonly) BOOL customLayout;
+@property (nonatomic, readonly) BOOL customLayout; // includes brains with custom layouts AND conversions
 
 - (void)playSound;
 

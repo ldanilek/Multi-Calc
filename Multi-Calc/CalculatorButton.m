@@ -154,7 +154,7 @@
     if (!_pathsNotPressed) {
         
         CGRect rect=self.bounds;
-        int min = 10;
+        int min = 15;
         if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
             min=20;
         }

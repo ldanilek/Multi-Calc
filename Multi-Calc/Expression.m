@@ -61,6 +61,17 @@ static ExpressionType expressionNegative(ExpressionType operand) {
     return self;
 }
 
+- (id)copyWithZone:(NSZone *)zone {
+    return [Expression expressionType:self.operation operand:self.operand additionalOperands:self.additionalOperands];
+}
+
+- (NSUInteger)numberHash {
+    return [self.additionalOperands hash]^self.operation^[self.operand hash];
+}
+- (NSUInteger)hash {
+    return [self numberHash];
+}
+
 @synthesize partialDerivatives=_partialDerivatives;
 @synthesize derivatives=_derivatives;
 
@@ -404,6 +415,158 @@ static ExpressionType expressionNegative(ExpressionType operand) {
 }
 
 - (double)value {
+    //calculate real value quickly
+    double op = self.operand.value;
+    switch (self.operation) {
+        case OperationTangent:
+            return tan(op);
+            break;
+            
+            case OperationAbs:
+        {
+            double val = op;
+            return val<0 ? -val : val;
+        }
+            break;
+            
+        case OperationAdd:{
+            double sum = op;
+            for (ExpressionType operand in self.additionalOperands) {
+                sum += operand.value;
+            }
+            return sum;
+        }
+        case OperationSubtract:{
+            double diff = op;
+            for (ExpressionType operand in self.additionalOperands) {
+                diff -= operand.value;
+            }
+            return diff;
+        }
+        case OperationArcCosecant: {
+            return asin(1/op);
+        }
+        case OperationArcCosine: {
+            return acos(op);
+        }
+        case OperationArcCotangent:{
+            return atan(1/op);
+        }
+        case OperationArcSecant:{
+            return acos(1/op);
+        }
+        case OperationArcSine:{
+            return asin(op);
+        }
+        case OperationMultiply:{
+            double prod = op;
+            for (ExpressionType fac in self.additionalOperands) {
+                prod *= fac.value;
+            }
+            return prod;
+        }
+        case OperationArcTangent:{
+            return atan(op);
+        }
+        case OperationCis:{
+            return cos(op);
+        }
+        case OperationCosecant: {
+            return 1/sin(op);
+        }
+        case OperationCosine:{
+            return cos(op);
+        }
+        case OperationCotangent:{
+            return 1/tan(op);
+        }
+        case OperationDivide: {
+            double div = op;
+            for (ExpressionType f in self.additionalOperands) {
+                div /= f.value;
+            }
+            return div;
+        }
+        case OperationFactorial:{
+            double prod = 1;
+            double val = op;
+            for (int i=2; i<=val; i++) {
+                prod *= i;
+            }
+            return prod;
+        }
+        case OperationHyperbolicArcCosecant:{
+            return log(sqrt(1+1/(op*op))+1/op);
+        }
+        case OperationHyperbolicArcCosine:{
+            return acosh(op);
+        }
+        case OperationHyperbolicArcCotangent:{
+            return log((op+1)/(op-1))/2;
+        }
+        case OperationHyperbolicArcSecant:{
+            return log(sqrt(1/op-1)*sqrt(1/op+1)+1/op);
+        }
+        case OperationHyperbolicArcSine:{
+            return asinh(op);
+        }
+        case OperationHyperbolicArcTangent:{
+            return atanh(op);
+        }
+        case OperationHyperbolicCosecant:{
+            return 1/sinh(op);
+        }
+        case OperationHyperbolicCosine:{
+            return cosh(op);
+        }
+        case OperationHyperbolicCotangent:{
+            return 1/tanh(op);
+        }
+        case OperationHyperbolicSecant:{
+            return 1/cosh(op);
+        }
+        case OperationHyperbolicSine:{
+            return sinh(op);
+        }
+        case OperationHyperbolicTangent:{
+            return tanh(op);
+        }
+        case OperationInt:{
+            return floor(op);
+        }
+        case OperationLn:{
+            return log(op);
+        }
+        case OperationLog:{
+            return log10(op);
+        }
+        case OperationNegative:{
+            return -op;
+        }
+        case OperationPower:{
+            double p = op;
+            for (ExpressionType operand in self.additionalOperands) {
+                p = pow(p, operand.value);
+            }
+            return p;
+        }
+        case OperationReciprocal:{
+            return 1/op;
+        }
+        case OperationSecant:{
+            return 1/cos(op);
+        }
+        case OperationSine:{
+            return sin(op);
+        }
+        case OperationSquareRoot:{
+            return sqrt(op);
+        }
+    
+        default:
+            return 0;
+            break;
+    }
     NumberValue *number = [self numberValue];
     if ([number.error isEqualToString:ERROR_INCONSTANT]) {
         return 0;

@@ -15,6 +15,10 @@
 
 @implementation DecimalNumber (Expression)
 
+- (NSUInteger)numberHash {
+    return [self hash];
+}
+
 - (DecimalNumber *)square {
     return [self decimalNumberByMultiplyingByDecimalNumber:self];
 }

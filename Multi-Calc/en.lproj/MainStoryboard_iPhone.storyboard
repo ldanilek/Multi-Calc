@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="5056" systemVersion="13C1021" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" initialViewController="2">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="6250" systemVersion="14A389" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" initialViewController="2">
     <dependencies>
-        <deployment defaultVersion="1280" identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="3733"/>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="6244"/>
     </dependencies>
     <scenes>
         <!--Calculator Menu-->
@@ -543,7 +543,7 @@
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <subviews>
                                     <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="Answer Label" textAlignment="right" lineBreakMode="tailTruncation" id="omg-cZ-m2O">
-                                        <rect key="frame" x="72.999999721412678" y="46" width="225" height="54"/>
+                                        <rect key="frame" x="72.999999660546877" y="46" width="225" height="54"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMinY="YES" heightSizable="YES"/>
                                         <fontDescription key="fontDescription" name="Didot" family="Didot" pointSize="38"/>
                                         <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
@@ -569,7 +569,6 @@
                             </activityIndicatorView>
                         </subviews>
                         <color key="backgroundColor" red="0.0" green="0.01048344298" blue="0.99842554210000001" alpha="1" colorSpace="calibratedRGB"/>
-                        <simulatedStatusBarMetrics key="simulatedStatusBarMetrics"/>
                     </view>
                     <extendedEdge key="edgesForExtendedLayout" bottom="YES"/>
                     <connections>
@@ -852,7 +851,6 @@
                             </activityIndicatorView>
                         </subviews>
                         <color key="backgroundColor" red="0.52941179279999995" green="0.80784314869999996" blue="1" alpha="1" colorSpace="calibratedRGB"/>
-                        <simulatedStatusBarMetrics key="simulatedStatusBarMetrics"/>
                     </view>
                     <connections>
                         <outlet property="display" destination="Y4l-6q-9EN" id="9bH-yW-dEA"/>
@@ -863,7 +861,7 @@
             </objects>
             <point key="canvasLocation" x="-276" y="121"/>
         </scene>
-        <!--Variables Table View Controller - Variables-->
+        <!--Variables-->
         <scene sceneID="n6K-eK-7Oi">
             <objects>
                 <tableViewController id="hbE-Nb-4Jv" customClass="VariablesTableViewController" sceneMemberID="viewController">
@@ -1042,7 +1040,7 @@
             </objects>
             <point key="canvasLocation" x="1649" y="-1158"/>
         </scene>
-        <!--Matrices Table View Controller - Matrices-->
+        <!--Matrices-->
         <scene sceneID="Sbc-Nh-4eM">
             <objects>
                 <tableViewController id="7C3-UM-let" customClass="MatricesTableViewController" sceneMemberID="viewController">
@@ -1143,7 +1141,7 @@
             </objects>
             <point key="canvasLocation" x="1523" y="-544"/>
         </scene>
-        <!--Vector Table View Controller - Vectors-->
+        <!--Vectors-->
         <scene sceneID="kuk-i7-gzt">
             <objects>
                 <tableViewController id="RdF-bc-gIZ" customClass="VectorTableViewController" sceneMemberID="viewController">
@@ -1252,7 +1250,7 @@
                                             <outlet property="delegate" destination="78J-3f-LyL" id="98U-Qd-8ap"/>
                                         </connections>
                                     </textField>
-                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text=">" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="dNv-AV-x4D">
+                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="&gt;" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="dNv-AV-x4D">
                                         <rect key="frame" x="314" y="45" width="10" height="21"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="17"/>
@@ -1357,7 +1355,7 @@
             </objects>
             <point key="canvasLocation" x="2365" y="-606"/>
         </scene>
-        <!--Graph View Controller - Graph-->
+        <!--Graph-->
         <scene sceneID="I9s-vw-1Bn">
             <objects>
                 <viewController id="yuE-vC-AEU" customClass="GraphViewController" sceneMemberID="viewController">
@@ -1423,7 +1421,7 @@
             </objects>
             <point key="canvasLocation" x="-278" y="-1281"/>
         </scene>
-        <!--Settings Table View Controller - Settings-->
+        <!--Settings-->
         <scene sceneID="Hjf-Em-66B">
             <objects>
                 <tableViewController id="VRY-uY-KSX" customClass="SettingsTableViewController" sceneMemberID="viewController">
@@ -1575,7 +1573,7 @@
             </objects>
             <point key="canvasLocation" x="3982" y="-15"/>
         </scene>
-        <!--Settings Edit Table - Setting Group-->
+        <!--Setting Group-->
         <scene sceneID="81p-sw-cAw">
             <objects>
                 <tableViewController hidesBottomBarWhenPushed="YES" id="Izm-z9-p1t" customClass="SettingsEditTable" sceneMemberID="viewController">
@@ -1646,7 +1644,7 @@
             </objects>
             <point key="canvasLocation" x="5027" y="-367"/>
         </scene>
-        <!--Math Table View Controller - Math Reference-->
+        <!--Math Reference-->
         <scene sceneID="ovd-Vv-9tY">
             <objects>
                 <tableViewController hidesBottomBarWhenPushed="YES" id="Ua6-qK-oLG" customClass="MathTableViewController" sceneMemberID="viewController">
@@ -1858,7 +1856,6 @@
                     <simulatedToolbarMetrics key="simulatedBottomBarMetrics" barStyle="black"/>
                     <simulatedOrientationMetrics key="simulatedOrientationMetrics"/>
                     <navigationBar key="navigationBar" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" barStyle="blackTranslucent" id="QqX-Tq-pam">
-                        <rect key="frame" x="0.0" y="-44" width="0.0" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <toolbar key="toolbar" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" barStyle="black" id="lqL-kq-gtn">
@@ -1873,7 +1870,7 @@
             </objects>
             <point key="canvasLocation" x="3382" y="-367"/>
         </scene>
-        <!--Program List - Program-->
+        <!--Program-->
         <scene sceneID="Jjg-n8-nw5">
             <objects>
                 <tableViewController id="bfu-vX-yL9" customClass="ProgramList" sceneMemberID="viewController">
@@ -1920,10 +1917,6 @@
                         <rect key="frame" x="0.0" y="64" width="320" height="416"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <progressView opaque="NO" contentMode="scaleToFill" progress="0.5" id="MaN-s1-nxf">
-                                <rect key="frame" x="20" y="207" width="280" height="2"/>
-                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES" flexibleMaxY="YES"/>
-                            </progressView>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" id="mbf-MP-TAf">
                                 <rect key="frame" x="0.0" y="4" width="157" height="194"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxX="YES" heightSizable="YES" flexibleMaxY="YES"/>
@@ -1931,11 +1924,6 @@
                                     <outlet property="delegate" destination="GCj-nN-mEb" id="CJR-Sz-PSd"/>
                                 </connections>
                             </scrollView>
-                            <webView contentMode="scaleToFill" id="mMq-4v-SQh">
-                                <rect key="frame" x="0.0" y="220" width="320" height="152"/>
-                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
-                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
-                            </webView>
                             <toolbar opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" barStyle="black" id="6ab-89-oC8">
                                 <rect key="frame" x="0.0" y="372" width="320" height="44"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
@@ -1946,7 +1934,13 @@
                                         </connections>
                                     </barButtonItem>
                                     <barButtonItem style="plain" systemItem="flexibleSpace" id="KO1-qW-N0b"/>
-                                    <barButtonItem title="Quick Calculator" id="13G-YS-f7w">
+                                    <barButtonItem title="Info" id="D8D-Gh-U4h">
+                                        <connections>
+                                            <segue destination="3au-pB-ZBB" kind="push" identifier="Info" id="9B2-Cw-YBH"/>
+                                        </connections>
+                                    </barButtonItem>
+                                    <barButtonItem systemItem="flexibleSpace" id="f0C-rI-Lt6"/>
+                                    <barButtonItem title="Quick Calc" id="13G-YS-f7w">
                                         <connections>
                                             <segue destination="1lj-cK-cwl" kind="push" identifier="Quik Calc" id="Q50-Oc-l7r"/>
                                         </connections>
@@ -1963,24 +1957,21 @@
                             </scrollView>
                         </subviews>
                         <color key="backgroundColor" red="0.098039217289999994" green="0.098039217289999994" blue="0.43921568989999998" alpha="1" colorSpace="calibratedRGB"/>
-                        <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackOpaque"/>
                     </view>
                     <extendedEdge key="edgesForExtendedLayout" bottom="YES"/>
                     <navigationItem key="navigationItem" id="i2R-FU-Qpo"/>
                     <connections>
                         <outlet property="activityIndicator" destination="mQA-dz-bcm" id="hQy-Wv-pVk"/>
-                        <outlet property="formulaDisplay" destination="mMq-4v-SQh" id="tkj-5V-a5d"/>
                         <outlet property="inputScrollView" destination="mbf-MP-TAf" id="deU-Cx-3KZ"/>
                         <outlet property="leftBarButtonItem" destination="N5a-H6-R5C" id="vH5-Yl-fpb"/>
                         <outlet property="outputScrollView" destination="nZ8-Vt-5Af" id="azS-aD-aeX"/>
-                        <outlet property="progressBar" destination="MaN-s1-nxf" id="ZGj-uj-Mff"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="drp-rB-pv3" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1020" y="65"/>
         </scene>
-        <!--Program Quik Calc - Quick Calculator-->
+        <!--Quick Calculator-->
         <scene sceneID="w7C-iK-fXe">
             <objects>
                 <viewController title="Quick Calculator" id="1lj-cK-cwl" customClass="ProgramQuikCalc" sceneMemberID="viewController">
@@ -2028,7 +2019,6 @@
                             </tableView>
                         </subviews>
                         <color key="backgroundColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
-                        <simulatedStatusBarMetrics key="simulatedStatusBarMetrics"/>
                     </view>
                     <extendedEdge key="edgesForExtendedLayout" bottom="YES"/>
                     <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackOpaque"/>
@@ -2150,7 +2140,6 @@
                 <navigationController definesPresentationContext="YES" id="Rma-wi-rPN" sceneMemberID="viewController">
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" barStyle="black" prompted="NO"/>
                     <navigationBar key="navigationBar" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" barStyle="black" id="t1r-eZ-Jlr">
-                        <rect key="frame" x="0.0" y="-44" width="0.0" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <connections>
@@ -2201,7 +2190,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Name" clearButtonMode="always" id="ujX-DX-wHx">
-                                <rect key="frame" x="96.000001201758423" y="184" width="204" height="31"/>
+                                <rect key="frame" x="96.000001492244991" y="184" width="204" height="31"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMinY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits"/>
@@ -2210,7 +2199,7 @@
                                 </connections>
                             </textField>
                             <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Value" clearButtonMode="always" id="kvb-1t-7iO">
-                                <rect key="frame" x="96.000001201758423" y="218" width="204" height="31"/>
+                                <rect key="frame" x="96.000001492244991" y="218" width="204" height="31"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" widthSizable="YES" flexibleMinY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits"/>
@@ -2232,7 +2221,7 @@
             </objects>
             <point key="canvasLocation" x="888" y="631"/>
         </scene>
-        <!--Constants Table View Controller - Constants-->
+        <!--Constants-->
         <scene sceneID="bpg-nE-PlL">
             <objects>
                 <tableViewController id="Qgw-gh-fhl" customClass="ConstantsTableViewController" sceneMemberID="viewController">
@@ -2264,7 +2253,7 @@
             </objects>
             <point key="canvasLocation" x="888" y="1209"/>
         </scene>
-        <!--Constants Table View Controller - Secrets-->
+        <!--Secrets-->
         <scene sceneID="USX-Nc-BW6">
             <objects>
                 <tableViewController id="4PS-P2-uxa" customClass="ConstantsTableViewController" sceneMemberID="viewController">
@@ -2301,7 +2290,6 @@
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" barStyle="black" prompted="NO"/>
                     <simulatedToolbarMetrics key="simulatedBottomBarMetrics" barStyle="black"/>
                     <navigationBar key="navigationBar" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" barStyle="black" id="O15-KV-agj">
-                        <rect key="frame" x="0.0" y="-44" width="0.0" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <toolbar key="toolbar" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" barStyle="black" id="3S2-oT-sSY">
@@ -2316,7 +2304,7 @@
             </objects>
             <point key="canvasLocation" x="-276" y="749"/>
         </scene>
-        <!--Calculator View Controller - Expression-->
+        <!--Expression-->
         <scene sceneID="epI-sl-3bd">
             <objects>
                 <viewController title="Expression" id="uft-zT-DbG" customClass="CalculatorViewController" sceneMemberID="viewController">
@@ -2447,7 +2435,7 @@
                                 <rect key="frame" x="283" y="243" width="31" height="26"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMinY="YES"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="25"/>
-                                <state key="normal" title=">">
+                                <state key="normal" title="&gt;">
                                     <color key="titleColor" red="0.061740545447112292" green="0.52156865600000002" blue="0.036502042474629126" alpha="1" colorSpace="calibratedRGB"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
@@ -2531,7 +2519,6 @@
                             </tableView>
                         </subviews>
                         <color key="backgroundColor" red="0.0" green="0.0071431887350000001" blue="0.68030532529999999" alpha="1" colorSpace="calibratedRGB"/>
-                        <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackOpaque"/>
                     </view>
                     <navigationItem key="navigationItem" title="Expressions" id="dAi-dG-xn0">
                         <barButtonItem key="leftBarButtonItem" title="Menu" id="d0W-lc-hrt">
@@ -2563,7 +2550,7 @@
             </objects>
             <point key="canvasLocation" x="788" y="-2131"/>
         </scene>
-        <!--Calculator View Controller - Expressions-->
+        <!--Expressions-->
         <scene sceneID="uGm-Sd-LY4">
             <objects>
                 <viewController title="Expressions" id="LsB-XJ-6A9" customClass="CalculatorViewController" sceneMemberID="viewController">
@@ -2691,7 +2678,7 @@
                                 <rect key="frame" x="446" y="67" width="31" height="26"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMinY="YES"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="25"/>
-                                <state key="normal" title=">">
+                                <state key="normal" title="&gt;">
                                     <color key="titleColor" red="0.061740545450000003" green="0.52156865600000002" blue="0.036502042470000003" alpha="1" colorSpace="calibratedRGB"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
@@ -2775,8 +2762,6 @@
                             </tableView>
                         </subviews>
                         <color key="backgroundColor" red="0.0" green="0.0071431887350000001" blue="0.68030532529999999" alpha="1" colorSpace="calibratedRGB"/>
-                        <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackOpaque"/>
-                        <simulatedOrientationMetrics key="simulatedOrientationMetrics" orientation="landscapeRight"/>
                     </view>
                     <navigationItem key="navigationItem" id="EL9-tK-MWb">
                         <barButtonItem key="leftBarButtonItem" title="Menu" id="fio-Hc-IxP">
@@ -2810,7 +2795,7 @@
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="grouped" separatorStyle="default" rowHeight="44" sectionHeaderHeight="10" sectionFooterHeight="10" id="keh-5V-42P">
-                                <rect key="frame" x="0.0" y="219" width="320" height="217"/>
+                                <rect key="frame" x="0.0" y="218.99999922651298" width="320" height="217"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES" heightSizable="YES"/>
                                 <color key="backgroundColor" cocoaTouchSystemColor="scrollViewTexturedBackgroundColor"/>
                                 <segmentedControl key="tableHeaderView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="bar" selectedSegmentIndex="0" id="TJj-Qv-jFt">
@@ -2889,7 +2874,7 @@
                                 </connections>
                             </tableView>
                             <toolbar opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" barStyle="black" id="ikt-Ki-QBM">
-                                <rect key="frame" x="0.0" y="436" width="320" height="44"/>
+                                <rect key="frame" x="0.0" y="435.99999922651295" width="320" height="44"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
                                 <items>
                                     <barButtonItem systemItem="cancel" id="j0f-qc-K4K">
@@ -2916,7 +2901,7 @@
             </objects>
             <point key="canvasLocation" x="3106" y="-2141"/>
         </scene>
-        <!--Equations Table View Controller - Equations-->
+        <!--Equations-->
         <scene sceneID="xgt-X0-JNs">
             <objects>
                 <tableViewController id="sZe-G7-tdl" customClass="EquationsTableViewController" sceneMemberID="viewController">
@@ -2976,14 +2961,13 @@
             </objects>
             <point key="canvasLocation" x="2043" y="-1778"/>
         </scene>
-        <!--Navigation Controller - Equations-->
+        <!--Equations-->
         <scene sceneID="1ro-HE-tZ0">
             <objects>
                 <navigationController definesPresentationContext="YES" id="6GD-ZL-2xM" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Equations" image="EquationTab.png" id="f08-C8-KPE"/>
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" barStyle="black" prompted="NO"/>
                     <navigationBar key="navigationBar" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" barStyle="black" id="FR6-BC-7Hp">
-                        <rect key="frame" x="0.0" y="-44" width="0.0" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <connections>
@@ -2994,7 +2978,7 @@
             </objects>
             <point key="canvasLocation" x="1662" y="-1778"/>
         </scene>
-        <!--Equation Edit View Controller - Edit Equation-->
+        <!--Edit Equation-->
         <scene sceneID="os7-EV-uU5">
             <objects>
                 <viewController id="Wcq-SA-IF5" customClass="EquationEditViewController" sceneMemberID="viewController">
@@ -3131,7 +3115,7 @@
             </objects>
             <point key="canvasLocation" x="2585" y="-1555"/>
         </scene>
-        <!--Table View Controller - Tables-->
+        <!--Tables-->
         <scene sceneID="k9A-jq-u4D">
             <objects>
                 <viewController id="Xwj-S4-Ube" customClass="TableViewController" sceneMemberID="viewController">
@@ -3181,7 +3165,6 @@
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" barStyle="black" translucent="NO" prompted="NO"/>
                     <simulatedOrientationMetrics key="simulatedOrientationMetrics"/>
                     <navigationBar key="navigationBar" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" barStyle="black" translucent="NO" id="TPG-xm-Eua">
-                        <rect key="frame" x="0.0" y="-44" width="0.0" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <connections>
@@ -3192,7 +3175,7 @@
             </objects>
             <point key="canvasLocation" x="178" y="-424"/>
         </scene>
-        <!--Variable Picker Table View Controller - Insert Value-->
+        <!--Insert Value-->
         <scene sceneID="LGc-i4-g4z">
             <objects>
                 <viewController id="5KF-sT-3dH" customClass="VariablePickerTableViewController" sceneMemberID="viewController">
@@ -3238,7 +3221,7 @@
             </objects>
             <point key="canvasLocation" x="542" y="-424"/>
         </scene>
-        <!--Navigation Controller - Expression-->
+        <!--Expression-->
         <scene sceneID="86s-WN-f09">
             <objects>
                 <navigationController id="Vij-gE-qIm" sceneMemberID="viewController">
@@ -3258,7 +3241,7 @@
             </objects>
             <point key="canvasLocation" x="262" y="-2131"/>
         </scene>
-        <!--Calculator View Controller - Expressions-->
+        <!--Expressions-->
         <scene sceneID="6s3-Fx-NSO">
             <objects>
                 <viewController title="Expressions" id="Thr-sU-7Di" customClass="CalculatorViewController" sceneMemberID="viewController">
@@ -3386,7 +3369,7 @@
                                 <rect key="frame" x="385" y="225" width="31" height="26"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMinY="YES"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="25"/>
-                                <state key="normal" title=">">
+                                <state key="normal" title="&gt;">
                                     <color key="titleColor" red="0.061740545450000003" green="0.52156865600000002" blue="0.036502042470000003" alpha="1" colorSpace="calibratedRGB"/>
                                     <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                 </state>
@@ -3470,8 +3453,6 @@
                             </tableView>
                         </subviews>
                         <color key="backgroundColor" red="0.0" green="0.0071431887350000001" blue="0.68030532529999999" alpha="1" colorSpace="calibratedRGB"/>
-                        <simulatedStatusBarMetrics key="simulatedStatusBarMetrics" statusBarStyle="blackOpaque"/>
-                        <simulatedOrientationMetrics key="simulatedOrientationMetrics" orientation="landscapeRight"/>
                     </view>
                     <navigationItem key="navigationItem" id="ejJ-fr-HYh">
                         <barButtonItem key="leftBarButtonItem" title="Menu" id="ap2-BU-ix0">
@@ -3496,7 +3477,7 @@
             </objects>
             <point key="canvasLocation" x="1954" y="-2287"/>
         </scene>
-        <!--Navigation Controller - Table-->
+        <!--Table-->
         <scene sceneID="UUp-oF-0vL">
             <objects>
                 <navigationController automaticallyAdjustsScrollViewInsets="NO" id="p44-2V-9on" sceneMemberID="viewController">
@@ -3515,6 +3496,31 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="1q8-Ea-aQD" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="723" y="-2880"/>
+        </scene>
+        <!--View Controller-->
+        <scene sceneID="e3y-yF-g1u">
+            <objects>
+                <viewController id="3au-pB-ZBB" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="fWq-dB-6Y4">
+                        <rect key="frame" x="0.0" y="0.0" width="400" height="300"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <webView contentMode="scaleToFill" id="3a3-a9-dSr">
+                                <rect key="frame" x="0.0" y="0.0" width="400" height="300"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                            </webView>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="Wgu-ZX-5DH"/>
+                    <value key="contentSizeForViewInPopover" type="size" width="400" height="300"/>
+                    <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+                    <size key="freeformSize" width="400" height="300"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Rdj-Xe-d0C" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1410" y="549"/>
         </scene>
     </scenes>
     <resources>

@@ -392,7 +392,7 @@ typedef struct {
     }
     BOOL inequality = (a+b>c && a+c>b && b+c>a);//sides are realistic
     double sumOfAngles = angleA+angleB+angleC;
-    BOOL angleLimits = (0<angleA<180 && 0<angleB<180 && 0<angleC<180 && 170<sumOfAngles<190);//angles are individually within limits and add up to (roughly) 180
+    BOOL angleLimits = (0<angleA&&angleA<180 && 0<angleB&&angleB<180 && 0<angleC&&angleC<180 && 170<sumOfAngles&&sumOfAngles<190);//angles are individually within limits and add up to (roughly) 180
     
     if (ambiguous) {
         a=[ProgramBrain round:a toDecimals:1];

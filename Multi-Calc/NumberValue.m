@@ -89,6 +89,14 @@ static long long factorial(int x) {
     return [self isEqualToNumber:object];
 }
 
+- (NSUInteger)numberHash {
+    return [self.real hash]^[self.imaginary hash]^[self.error hash];
+}
+
+- (NSUInteger)hash {
+    return [self numberHash];
+}
+
 - (BOOL)looksLikeNumber:(NumberValue *)number {
     return [self.display isEqualToString:number.display];
 }
@@ -718,10 +726,7 @@ static long long factorial(int x) {
 #define RADIANS_KEY @"Key for storing radians of numberangle"
 
 - (id)initWithCoder:(NSCoder *)aDecoder {
-    if (self=[self initWithRadians:[aDecoder decodeObjectForKey:RADIANS_KEY]]) {
-        
-    }
-    return self;
+    return [self initWithRadians:[aDecoder decodeObjectForKey:RADIANS_KEY]];
 }
 
 - (void)encodeWithCoder:(NSCoder *)aCoder {

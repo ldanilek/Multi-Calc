@@ -38,6 +38,8 @@
 
 - (BOOL)isEqualTo:(id <MathExpressionProtocol>)other;
 
+- (NSString *)display;
+
 #pragma mark - Operations
 
 //use these operations

@@ -289,10 +289,10 @@
         self.parametricInputControl.hidden=![self.changedEquation isKindOfClass:[ParametricEquation class]];
         self.implicitInputControl.hidden=![self.changedEquation isKindOfClass:[ImplicitEquation class]];
         if (self.parametricInputControl.hidden&&self.implicitInputControl.hidden) {
-            int height = self.parametricInputControl.bounds.size.height;
+            int change = self.equationTextView.frame.origin.y;
             CGRect frame = self.equationTextView.frame;
-            frame.size.height+=height;
-            frame.origin.y-=height;
+            frame.size.height+=change;
+            frame.origin.y-=change;
             self.equationTextView.frame = frame;
         }
         self.equationTextView.textColor=self.changedEquation.color;

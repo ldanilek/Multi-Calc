@@ -232,10 +232,10 @@
 
 - (void)recalcDrawingValues{
     CGSize size = self.bounds.size;
-    _conversionFactorGraphUnitsXPerBoundUnit= (10/_xScale) / self.bounds.size.width;
-    _conversionFactorGraphUnitsYPerBoundUnit= (10/_yScale) / self.bounds.size.height;
-    _conversionFactorBoundUnitsPerGraphUnitX = size.width/(10/_xScale);
-    _conversionFactorBoundUnitsPerGraphUnitY = size.height/(10/_yScale);
+    _conversionFactorBoundUnitsPerGraphUnitX = size.width*_xScale/10;
+    _conversionFactorBoundUnitsPerGraphUnitY = size.width*_yScale/10;
+    _conversionFactorGraphUnitsXPerBoundUnit= 1/_conversionFactorBoundUnitsPerGraphUnitX;
+    _conversionFactorGraphUnitsYPerBoundUnit= 1/_conversionFactorBoundUnitsPerGraphUnitY;
     
     float originXDistance = _graphOrigin.x;
     _xMin= -1*originXDistance*_conversionFactorGraphUnitsXPerBoundUnit;
@@ -375,32 +375,37 @@ static CGRect rectFromPoints(CGPoint point1, CGPoint point2) {
     double previousY = function(minDomain);
     CGRect myBounds = self.bounds;
     CGPoint previousPoint = CGPointZero;
-    [functionPath moveToPoint:CGPointMake([self xInBoundsFromGraphX:minDomain], [self yInBoundsFromGraphY:previousY])];
+    if (!isnan(previousY)) [functionPath moveToPoint:CGPointMake([self xInBoundsFromGraphX:minDomain], [self yInBoundsFromGraphY:previousY])];
     for (double x=minDomain; x<=maxDomain+domainIncrement; x+=domainIncrement) {
         double y=function(x);
-        BOOL badValue = isnan(previousY)||isnan(y);
-        BOOL tooFarToDraw = tooFarAway(y, previousY);
-        CGPoint point = CGPointMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y]);
-        CGRect betweenPoints = rectFromPoints(point, previousPoint);
-        BOOL notInBounds = !CGRectIntersectsRect(betweenPoints, myBounds);
-        if (badValue||notInBounds) {
-            [functionPath moveToPoint:point];
-        } else {
-            if (tooFarToDraw) {
-                if (y>0) {//jumped from bottom to top
-                    [functionPath addLineToPoint:CGPointMake(point.x, [self yInBoundsFromGraphY:_yMin])];
-                    [functionPath moveToPoint:CGPointMake(point.x, [self yInBoundsFromGraphY:_yMax])];
-                } else {//jumped from top to bottom
-                    [functionPath addLineToPoint:CGPointMake(point.x, [self yInBoundsFromGraphY:_yMax])];
-                    [functionPath moveToPoint:CGPointMake(point.x, [self yInBoundsFromGraphY:_yMin])];
+        BOOL wasBadValue = isnan(previousY);
+        BOOL badValue = isnan(y);
+        //really can't do anything with a bad value. skip to the next one
+        if (!badValue) {
+            BOOL tooFarToDraw = tooFarAway(y, previousY);
+            CGPoint point = CGPointMake([self xInBoundsFromGraphX:x], [self yInBoundsFromGraphY:y]);
+            CGRect betweenPoints = rectFromPoints(point, previousPoint);
+            BOOL notInBounds = !CGRectIntersectsRect(betweenPoints, myBounds);
+            if (wasBadValue||notInBounds) {
+                [functionPath moveToPoint:point];
+            } else {
+                if (tooFarToDraw) {
+                    if (y>0) {//jumped from bottom to top
+                        [functionPath addLineToPoint:CGPointMake(point.x, [self yInBoundsFromGraphY:_yMin])];
+                        [functionPath moveToPoint:CGPointMake(point.x, [self yInBoundsFromGraphY:_yMax])];
+                    } else {//jumped from top to bottom
+                        [functionPath addLineToPoint:CGPointMake(point.x, [self yInBoundsFromGraphY:_yMax])];
+                        [functionPath moveToPoint:CGPointMake(point.x, [self yInBoundsFromGraphY:_yMin])];
+                    }
+                    UIBezierPath *asymptote = [self verticalAsymptoteAtX:point.x];
+                    [paths addObject:asymptote];
                 }
-                UIBezierPath *asymptote = [self verticalAsymptoteAtX:point.x];
-                [paths addObject:asymptote];
+                [functionPath addLineToPoint:point];
             }
-            [functionPath addLineToPoint:point];
+            previousY=y;
+            previousPoint=point;
         }
-        previousY=y;
-        previousPoint=point;
+        
     }
     return [paths copy];
 }

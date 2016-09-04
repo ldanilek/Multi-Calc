@@ -300,7 +300,7 @@
 }
 
 - (void)compute {
-    [NSException raise:@"ProgramBrain does not now how to compute" format:nil];
+    [NSException raise:@"ProgramBrain does not now how to compute" format:@"Computation requires an implementation of abstract class ProgramBrain"];
 }
 
 - (void)compute:(MCCancel *)cancel {//if this is not implemented in subclass, call compute instead

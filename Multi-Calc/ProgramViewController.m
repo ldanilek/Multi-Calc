@@ -13,7 +13,7 @@
 #import "Variables.h"
 #import "MCCancel.h"
 
-@interface ProgramViewController() <UIActionSheetDelegate, UIAlertViewDelegate, UITextFieldDelegate>
+@interface ProgramViewController() <UIActionSheetDelegate, UIAlertViewDelegate, UITextFieldDelegate, UIWebViewDelegate>
 
 - (void)resetFrames;
 @property (nonatomic) int firstRespondingIndex;
@@ -136,148 +136,32 @@
     [self.outputScrollView flashScrollIndicators];
 }
 
-- (CGRect)formulaFrameIPad:(BOOL)iPad keyboardUp:(BOOL)keyboard portrait:(BOOL)portrait
+- (double)toolbarHeight {
+    return [[self.view.subviews objectOfClass:[UIToolbar class]] bounds].size.height;
+}
+
+//it doesn't actually matter what kind of device it is, or even the orientation. Just need the keyboard height
+- (CGRect)inputScrollViewFrameFromKeyboardHeight:(double)keyboardHeight
 {
-    CGRect final = self.formulaDisplay.frame;
-    final.origin.x = 0;
-    //double screenHeight = [[UIScreen mainScreen] bounds].size.height;
-    double screenWidth = [[UIScreen mainScreen] bounds].size.width;
-    if (!portrait) {
-        screenWidth = [[UIScreen mainScreen] bounds].size.height;
-        //screenHeight = [[UIScreen mainScreen] bounds].size.width;
+    CGRect final = self.view.bounds;
+    final.size.height -= MAX(keyboardHeight, self.toolbarHeight);
+    
+    if (![self.programBrain customLayout]) {
+        final.size.width=[self.inputs.lastObject frame].origin.x+[self.inputs.lastObject frame].size.width + 20;
     }
-    final.size.width=screenWidth;
-    CGRect scrollViewFrame = [self inputScrollViewFrameIPad:iPad keyboardUp:keyboard portrait:portrait];
-    final.origin.y=scrollViewFrame.size.height+scrollViewFrame.origin.y;
-    UIToolbar *toolbar = [self.view.subviews objectOfClass:[UIToolbar class]];
-    double toolbarHeight = toolbar.bounds.size.height;
-    final.size.height=self.view.bounds.size.height-final.origin.y-toolbarHeight;
     return final;
 }
 
-- (CGRect)inputScrollViewFrameIPad:(BOOL)iPad keyboardUp:(BOOL)keyboard portrait:(BOOL)portrait
-{
-    if ([self.programBrain customLayout]) {
-        CGRect final = self.inputScrollView.frame;
-        final.origin.x = 0;
-        if (portrait) {
-            final.size.width=[[UIScreen mainScreen] bounds].size.width;
-        } else {
-            final.size.width=[[UIScreen mainScreen] bounds].size.height;
-        }
-        final.origin.y=0;
-        if (iPad) {
-            if (portrait) {
-                if (keyboard) {
-                    final.size.height=700;
-                } else {
-                    final.size.height=550;
-                }
-            } else {
-                if (keyboard) {
-                    final.size.height=350;
-                } else {
-                    final.size.height=400;
-                }
-            }
-        } else {//phone
-            if (portrait) {
-                if (keyboard) {
-                    final.size.height=200;
-                } else {
-                    final.size.height=215;
-                }
-            } else {//landscape
-                if (keyboard) {
-                    final.size.height=105;
-                } else {
-                    final.size.height=150;
-                }      
-            }
-        }
-        return final;
-    } else {
-        CGRect final = self.inputScrollView.frame;
-        final.origin.x = 0;
-        final.size.width=[[self.inputs lastObject] frame].origin.x+[[self.inputs lastObject] frame].size.width + 5;
-        final.origin.y=0;
-        if (iPad) {
-            if (portrait) {
-                if (keyboard) {
-                    final.size.height=700;
-                } else {
-                    final.size.height=550;
-                }
-            } else {
-                if (keyboard) {
-                    final.size.height=350;
-                } else {
-                    final.size.height=400;
-                }
-            }
-        } else {//phone
-            if (portrait) {
-                if (keyboard) {
-                    final.size.height=200;
-                } else {
-                    final.size.height=215;
-                }
-            } else {//landscape
-                if (keyboard) {
-                    final.size.height=105;
-                } else {
-                    final.size.height=150;
-                }      
-            }
-        }
-        return final;
-    }
-    
-}
-
-- (CGRect)outputScrollViewFrameIPad:(BOOL)iPad keyboardUp:(BOOL)keyboard portrait:(BOOL)portrait
+- (CGRect)outputScrollViewFrameFromKeyboardHeight:(double)keyboardHeight
 {
     if ([self.programBrain customLayout]) {
         return CGRectZero;
     }
-    CGRect final = self.outputScrollView.frame;
+    CGRect final = self.view.bounds;
     CGRect inputScrollViewFrame = self.inputScrollView.frame;
     final.origin.x = inputScrollViewFrame.origin.x+inputScrollViewFrame.size.width;
-    if (portrait) {
-        final.size.width=[[UIScreen mainScreen] bounds].size.width-inputScrollViewFrame.size.width;
-    } else {
-        final.size.width=[[UIScreen mainScreen] bounds].size.height-inputScrollViewFrame.size.width;
-    }
-    final.origin.y=0;
-    if (iPad) {
-        if (portrait) {
-            if (keyboard) {
-                final.size.height=700;
-            } else {
-                final.size.height=550;
-            }
-        } else {
-            if (keyboard) {
-                final.size.height=350;
-            } else {
-                final.size.height=400;
-            }
-        }
-    } else {//phone
-        if (portrait) {
-            if (keyboard) {
-                final.size.height=200;
-            } else {
-                final.size.height=215;
-            }
-        } else {//landscape
-            if (keyboard) {
-                final.size.height=105;
-            } else {
-                final.size.height=150;
-            }
-        }
-    }
+    final.size.width-=inputScrollViewFrame.size.width;
+    final.size.height-=MAX(keyboardHeight, self.toolbarHeight);
     return final;
 }
 
@@ -288,7 +172,20 @@
         ProgramQuikCalc *calc = segue.destinationViewController;
         calc.variableTitles=[self.programBrain quikComputingTitles];
         calc.variableValues = [self.programBrain quikComputingValues];
+    } else if ([@"Info" isEqualToString:segue.identifier]) {
+        UIViewController *popover = segue.destinationViewController;
+        popover.view.backgroundColor=self.view.backgroundColor;
+        UIWebView *webview = popover.view.subviews.lastObject;
+        webview.alpha=0;
+        webview.delegate=self;
+        [self loadFormulaText:self.programBrain.formula toWebview:webview];
     }
+}
+
+- (void)webViewDidFinishLoad:(UIWebView *)webView {
+    [UIView animateWithDuration:0.5 animations:^{
+        webView.alpha=1;
+    }];
 }
 
 - (IBAction)saveToX:(UITapGestureRecognizer *)tap
@@ -355,7 +252,7 @@
 {
     return ([[UIApplication sharedApplication] statusBarOrientation]==UIInterfaceOrientationLandscapeLeft)||([[UIApplication sharedApplication] statusBarOrientation]==UIInterfaceOrientationLandscapeRight);
 }
-
+/*
 - (void)extraButtonTapped:(UIButton *)extraButton {
     self.firstResponding.text=[self.firstResponding.text stringByAppendingString:extraButton.titleLabel.text];
 }
@@ -363,7 +260,7 @@
 - (CGRect)accessoryViewFrame {
     return CGRectMake(10, 0, 310, 30);
 }
-
+*/
 - (BOOL)textFieldShouldBeginEditing:(UITextField *)textField
 {
     self.firstResponding=textField;
@@ -381,7 +278,6 @@
         textField.returnKeyType=UIReturnKeyNext;
     }
     
-    self.keyboardOnScreen=YES;
     [self resetFrames];
     
     return YES;
@@ -391,8 +287,8 @@
     [self setinputFrames];
     [self loadOutputs];
     [self loadOutputTitles];
-    [self loadFormula];
-    [self setScrollerFrame];
+    self.inputScrollView.frame = [self inputScrollViewFrameFromKeyboardHeight:self.keyboardHeight];
+    self.outputScrollView.frame = [self outputScrollViewFrameFromKeyboardHeight:self.keyboardHeight];
 }
 
 - (void)setinputFrames {
@@ -422,9 +318,7 @@
         UITextField *inputField = [self.inputs objectAtIndex:n];
         CGRect newFrame=[self.programBrain frameForType:ProgramViewTypeInput index:n iPad:UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM() orientationPortrait:[self portrait]];
         if (![self sameRect:inputField.frame as:newFrame]) {
-            [UIView animateWithDuration:.5 delay:0 options:UIViewAnimationOptionAllowUserInteraction|UIViewAnimationOptionBeginFromCurrentState animations:^{
-                inputField.frame=newFrame;
-            }completion:nil];
+            inputField.frame=newFrame;
         }
         if (![inputField isEqual:self.firstResponding]) {
             inputField.text=[self.programBrain.inputs objectAtIndex:n];
@@ -488,12 +382,9 @@
 }
 
 - (void)loadFromBrain {
-    [self setScrollerFrame];
     [self loadOutputs];
     [self loadOutputTitles];
     [self setScrollViewSize];//sets content size
-    [self loadFormula];
-    [self setScrollViewSize];
 }
 
 - (BOOL)portrait {
@@ -519,32 +410,19 @@
     }
 }
 
-- (void)loadFormula {
-    self.formulaDisplay.frame=[self formulaFrameIPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad keyboardUp:self.keyboardOnScreen portrait:self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown];
-    [self setFormulaText:self.programBrain.formula];
-}
-
-- (void)setScrollerFrame {
-    self.inputScrollView.frame=[self inputScrollViewFrameIPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad keyboardUp:self.keyboardOnScreen portrait:self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown];
-    self.outputScrollView.frame=[self outputScrollViewFrameIPad:UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad keyboardUp:self.keyboardOnScreen portrait:self.interfaceOrientation==UIInterfaceOrientationPortrait||self.interfaceOrientation==UIInterfaceOrientationPortraitUpsideDown];
-}
-
 - (BOOL)textFieldShouldEndEditing:(UITextField *)textField
 {
-    self.keyboardOnScreen=NO;
     return YES;
 }
 
 - (void)textFieldDidBeginEditing:(UITextField *)textField 
 {
     self.firstResponding=textField;
-    self.keyboardOnScreen=YES;
 }
 
 - (void)textFieldDidEndEditing:(UITextField *)textField
 {
     if (!self.programBrain.onlyOneInput) {
-        self.keyboardOnScreen=NO;
         self.firstResponding.keyboardType=UIKeyboardTypeNumbersAndPunctuation;
         [self performSelector:@selector(setFirstResponding:) withObject:nil afterDelay:.1];
     }
@@ -558,7 +436,6 @@
         [next becomeFirstResponder];
         return NO;
     } else {
-        self.keyboardOnScreen=NO;
         [self compute];
     }
     return YES;
@@ -572,15 +449,14 @@
     }
 }
 
-- (void)setFormulaText:(NSString *)html {
+- (void)loadFormulaText:(NSString *)html toWebview:(UIWebView *)webview {
     NSString *fullString = [[@"<html><head><link rel=\"stylesheet\" type=\"text/css\" href=\"ProgramFormula.css\" /></head><body>" stringByAppendingString:html] stringByAppendingString:@"</body></html>"];
     if (self.basic&&!self.convert) {
         fullString = [fullString stringByReplacingOccurrencesOfString:@"ProgramFormula.css" withString:@"ProgramBasicFormula.css"];
     }
     NSString *basePath=[[NSBundle mainBundle] bundlePath];
     NSURL *baseURL = [NSURL fileURLWithPath:basePath];
-    self.formulaDisplay.backgroundColor=self.view.backgroundColor;
-    [self.formulaDisplay loadHTMLString:fullString baseURL:baseURL];
+    [webview loadHTMLString:fullString baseURL:baseURL];
 }
 
 - (void)computeFromButton
@@ -694,7 +570,6 @@
         [newInputs addObject:input.text];
     }
     self.programBrain.inputs=[newInputs copy];
-    [self setFormulaText:self.programBrain.formula];
     self.title = self.programBrain.name;
     
     void(^updateUIBlock)(void) = ^{
@@ -720,15 +595,15 @@
 
 - (void)theKeyboardAppeared:(NSNotification *)notification
 {
-    self.keyboardOnScreen=YES;
+    NSDictionary *userInfo = [notification userInfo];
+    self.keyboardHeight = [[userInfo objectForKey:UIKeyboardFrameBeginUserInfoKey] CGRectValue].size.height;
     [self resetFrames];
 }
 
 - (void)theKeyboardDisappeared:(NSNotification *)notification
 {
-    self.keyboardOnScreen=NO;
+    self.keyboardHeight = 0;
     [self resetFrames];
-    self.inputScrollView.contentOffset=CGPointZero;
 }
 
 #pragma mark - View lifecycle
@@ -902,10 +777,8 @@
     }
     [self setUpInputsAndOutputs];
     [self setScrollViewSize];
-    [self setFormulaText:self.programBrain.formula];
     self.title = self.programBrain.name;
     [self allComputingDone];
-    self.keyboardOnScreen=NO;
     [self resetFrames];
     if (self.navigationController.navigationBar.barStyle==UIBarStyleDefault) {
         self.view.backgroundColor=[UIColor colorWithRed:0 green:0 blue:.9 alpha:1];
@@ -922,8 +795,6 @@
     UIBarButtonItem *barButton = [[UIBarButtonItem alloc] initWithTitle:@"Compute" style:UIBarButtonItemStyleDone target:self action:@selector(computeFromButton)];
     self.navigationItem.rightBarButtonItem=barButton;
 }
-
-@synthesize keyboardOnScreen=_keyboardOnScreen;
 
 - (IBAction)clearInputs:(id)sender {
     for (UITextField *field in self.inputs) {

@@ -7,7 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
-@protocol NumberWrapper;
+#import "NumberValue.h"
 @class MCCancel;
 
 @class DecimalNumber;
@@ -135,7 +135,7 @@ typedef enum {
 - (ExpressionType)polynomialEstimateAtX:(double)x maxDegree:(unsigned int)degree withVariable:(NSString *)variable;
 
 - (Equation *)equationColored:(id)color; //returns a FunctionEquation, regardless of independent variable
-- (BOOL)isConstantWithRespectToVariables:(NSString *)firstVar :(va_list)variables;
+//- (BOOL)isConstantWithRespectToVariables:(NSString *)firstVar :(va_list)variables;
 
 @property (nonatomic, readonly) double value;
 

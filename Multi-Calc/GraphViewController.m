@@ -90,7 +90,7 @@
 - (BOOL)shouldAutorotate {
     return YES;
 }
-- (NSUInteger)supportedInterfaceOrientations {
+- (UIInterfaceOrientationMask)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskAll;
 }
 
@@ -196,7 +196,7 @@
         self.graphView.brain=self.brain;
     }
     if (UIInterfaceOrientationIsLandscape(self.interfaceOrientation)) {
-        self.graphView.yScale*=SCALE_CHANGE_ON_ROTATE;
+        //self.graphView.yScale*=SCALE_CHANGE_ON_ROTATE;
         [self.graphView moveTranslation:CGPointMake(70, -340)];
     }
     [self setUpGestures];
@@ -215,9 +215,9 @@
     [super didRotateFromInterfaceOrientation:fromInterfaceOrientation];
     self.graphView.pointToScaleAround=self.graphView.graphOrigin;
     if (UIInterfaceOrientationIsLandscape(self.interfaceOrientation)&&UIInterfaceOrientationIsPortrait(fromInterfaceOrientation)) {
-        self.graphView.yScale*=SCALE_CHANGE_ON_ROTATE;
+        //self.graphView.yScale*=SCALE_CHANGE_ON_ROTATE;
     } else if (UIInterfaceOrientationIsPortrait(self.interfaceOrientation)&&UIInterfaceOrientationIsLandscape(fromInterfaceOrientation)) {
-        self.graphView.yScale/=SCALE_CHANGE_ON_ROTATE;
+        //self.graphView.yScale/=SCALE_CHANGE_ON_ROTATE;
     }
     [self reloadGraph];
 }

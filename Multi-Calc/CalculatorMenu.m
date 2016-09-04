@@ -771,7 +771,7 @@ static int heightForWidth(width) {
     return YES;//(BOOL)[self presentedViewController];
 }
 
-- (NSUInteger)supportedInterfaceOrientations {
+- (UIInterfaceOrientationMask)supportedInterfaceOrientations {
     return UIInterfaceOrientationMaskPortrait;
 }
  

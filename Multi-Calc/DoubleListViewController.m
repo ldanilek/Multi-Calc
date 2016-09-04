@@ -91,7 +91,7 @@ static NSString *placeholderForIndex(int index) {
     UITextField *newField = [[UITextField alloc] initWithFrame:frame];
     newField.borderStyle=UITextBorderStyleRoundedRect;
     
-    self.scrollView.contentSize=CGSizeMake(self.scrollView.bounds.size.width, frame.origin.y+frame.size.height);
+    self.scrollView.contentSize=CGSizeMake(self.scrollView.contentSize.width, frame.origin.y+frame.size.height);
     
     [[NSNotificationCenter defaultCenter] addObserverForName:UITextFieldTextDidChangeNotification object:newField queue:[[NSOperationQueue alloc] init] usingBlock:^(NSNotification *note) {
         [[NSOperationQueue mainQueue] addOperationWithBlock:^{
@@ -209,6 +209,10 @@ static NSString *placeholderForIndex(int index) {
     [button setImage:[UIImage imageNamed:@"DeleteButton.png"] forState:UIControlStateNormal];
     button.bounds=CGRectMake(0, 0, 25, 25);
     button.center=center;
+    self.scrollView.contentSize=CGSizeMake(button.frame.origin.x+button.frame.size.width, self.scrollView.contentSize.height);
+    CGRect scrollViewFrame = self.scrollView.frame;
+    scrollViewFrame.size.width = self.scrollView.contentSize.width*1.1;
+    self.scrollView.frame=scrollViewFrame;
     button.opaque=YES;
     [button addTarget:self action:@selector(deleteValue:) forControlEvents:UIControlEventTouchUpInside];
     return button;
@@ -297,7 +301,6 @@ static NSString *placeholderForIndex(int index) {
             self.probGOFLabel.text=probGOF;
         }];
     }];
-    
 }
 
 - (void)viewDidAppear:(BOOL)animated {
