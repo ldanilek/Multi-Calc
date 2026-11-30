@@ -1,6 +1,20 @@
 #import "WebViewController.h"
 #import <WebKit/WebKit.h>
 
+static NSData *HTMLDataForDocument(NSURL *file) {
+    NSData *document = file ? [NSData dataWithContentsOfURL:file] : nil;
+    if (!document || ![file.pathExtension.lowercaseString isEqualToString:@"rtf"]) {
+        return document;
+    }
+    NSAttributedString *text = [[NSAttributedString alloc] initWithData:document
+                                                                options:@{NSDocumentTypeDocumentAttribute: NSRTFTextDocumentType}
+                                                     documentAttributes:nil error:NULL];
+    return [text dataFromRange:NSMakeRange(0, text.length)
+            documentAttributes:@{NSDocumentTypeDocumentAttribute: NSHTMLTextDocumentType,
+                                 NSCharacterEncodingDocumentAttribute: @(NSUTF8StringEncoding)}
+                         error:NULL];
+}
+
 @interface WebViewController () <WKNavigationDelegate>
 @property (strong, nonatomic) WKWebView *webView;
 @end
@@ -31,7 +45,7 @@
     }
     NSBundle *bundle = NSBundle.mainBundle;
     NSURL *file = self.fileName.length ? [bundle URLForResource:self.fileName withExtension:nil] : nil;
-    NSData *document = file ? [NSData dataWithContentsOfURL:file] : nil;
+    NSData *document = HTMLDataForDocument(file);
     if (self.html.length) {
         [self.webView loadHTMLString:self.html baseURL:bundle.resourceURL];
     } else if (document) {

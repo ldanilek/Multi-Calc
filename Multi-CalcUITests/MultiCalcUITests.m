@@ -78,7 +78,8 @@
     XCUIApplication *app = [self launchCalculator];
     [app.buttons[@"Settings/Help"] tap];
     [app.buttons[@"Reference"] tap];
-    XCUIElement *formulas = app.cells[@"Formulas"];
+    XCTAssertTrue([app.navigationBars[@"Math Reference"] waitForExistenceWithTimeout:5]);
+    XCUIElement *formulas = [app.cells containingType:XCUIElementTypeStaticText identifier:@"Formulas"].firstMatch;
     for (NSUInteger attempt = 0; attempt < 3 && !formulas.isHittable; attempt++) {
         [app.tables.firstMatch swipeUp];
     }
