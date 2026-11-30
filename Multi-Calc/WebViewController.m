@@ -1,7 +1,7 @@
 #import "WebViewController.h"
 #import <WebKit/WebKit.h>
 
-@interface WebViewController ()
+@interface WebViewController () <WKNavigationDelegate>
 @property (strong, nonatomic) WKWebView *webView;
 @end
 
@@ -12,6 +12,7 @@
     WKWebViewConfiguration *configuration = [[WKWebViewConfiguration alloc] init];
     configuration.defaultWebpagePreferences.allowsContentJavaScript = NO;
     self.webView = [[WKWebView alloc] initWithFrame:CGRectZero configuration:configuration];
+    self.webView.navigationDelegate = self;
     self.webView.translatesAutoresizingMaskIntoConstraints = NO;
     [self.view addSubview:self.webView];
     UILayoutGuide *safeArea = self.view.safeAreaLayoutGuide;
@@ -38,6 +39,29 @@
     } else {
         [self.webView loadHTMLString:@"<meta name='viewport' content='width=device-width'><p>Document unavailable.</p>" baseURL:nil];
     }
+}
+
+- (void)webView:(WKWebView *)webView decidePolicyForNavigationAction:(WKNavigationAction *)action
+ decisionHandler:(void (^)(WKNavigationActionPolicy))decisionHandler {
+    NSURL *URL = action.request.URL;
+    if (![URL.scheme.lowercaseString isEqualToString:@"mailto"]) {
+        decisionHandler(WKNavigationActionPolicyAllow);
+        return;
+    }
+    decisionHandler(WKNavigationActionPolicyCancel);
+    if (action.navigationType != WKNavigationTypeLinkActivated) {
+        return;
+    }
+
+    [UIApplication.sharedApplication openURL:URL options:@{} completionHandler:^(BOOL opened) {
+        if (!opened && self.viewIfLoaded.window) {
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Can't Open Email"
+                                                                          message:@"This device doesn't have an app set up to open email links."
+                                                                   preferredStyle:UIAlertControllerStyleAlert];
+            [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
+            [self presentViewController:alert animated:YES completion:nil];
+        }
+    }];
 }
 
 @end
