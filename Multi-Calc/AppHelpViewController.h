@@ -6,11 +6,10 @@
 //  Copyright (c) 2012 Ship Shape. All rights reserved.
 //
 
-#import <UIKit/UIKit.h>
+#import "WebViewController.h"
 
-@interface AppHelpViewController : UIViewController
+@interface AppHelpViewController : WebViewController
 
-@property (nonatomic, weak) IBOutlet UIWebView *helpView;
 @property (nonatomic) unsigned int helpPage;
 
 @end

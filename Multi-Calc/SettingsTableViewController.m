@@ -54,22 +54,21 @@
 
 #pragma mark - View lifecycle
 
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    UINavigationBarAppearance *appearance = [[UINavigationBarAppearance alloc] init];
+    [appearance configureWithOpaqueBackground];
+    appearance.backgroundColor = UIColor.systemBackgroundColor;
+    appearance.titleTextAttributes = @{NSForegroundColorAttributeName: UIColor.labelColor};
+    UINavigationBar *navigationBar = self.navigationController.navigationBar;
+    navigationBar.standardAppearance = appearance;
+    navigationBar.scrollEdgeAppearance = appearance;
+}
+
 - (void)viewDidAppear:(BOOL)animated {
     [super viewDidAppear:animated];
     [[UIApplication sharedApplication] setIdleTimerDisabled:[Setting valueForSettingTitle:DISABLE_AUTO_SLEEP]];
 }
-
-@synthesize transitioning;
-
-- (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
-{
-    // Return YES for supported orientations
-    if (self.transitioning) {
-        return (UIInterfaceOrientationPortrait==interfaceOrientation)||(UIInterfaceOrientationPortraitUpsideDown==interfaceOrientation);
-    }
-    return YES;
-}
-
 
 #pragma mark - Table view data source
 
@@ -96,21 +95,6 @@
     }
 }
 
-- (UIPageControl *)helpPageIdentifier {
-    UIPageControl *helpPageIdentifier= _helpPageIdentifier;
-    if (!_helpPageIdentifier) {
-        CGRect rect = [[UIScreen mainScreen] bounds];
-        double width = 200;
-        double height = 50;
-        CGRect frame = CGRectMake(rect.size.width/2-width/2, rect.size.height-height, width, height);
-        helpPageIdentifier =[[UIPageControl alloc] initWithFrame:frame];
-        helpPageIdentifier.currentPage=0;
-        helpPageIdentifier.numberOfPages=8;
-        _helpPageIdentifier=helpPageIdentifier;
-    }
-    return helpPageIdentifier;
-}
-
 #pragma mark - Table view delegate
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
@@ -120,61 +104,46 @@
 
 #pragma mark - Help Page View
 
-@synthesize helpPageIdentifier=_helpPageIdentifier;
-
-- (UIPageViewControllerSpineLocation)pageViewController:(UIPageViewController *)pageViewController spineLocationForInterfaceOrientation:(UIInterfaceOrientation)orientation {
-    return UIPageViewControllerSpineLocationMin;
-}
+static const NSInteger HelpPageCount = 8;
 
 - (UIViewController *)pageViewController:(UIPageViewController *)pageViewController
        viewControllerAfterViewController:(AppHelpViewController *)viewController {
-    int newPage=viewController.helpPage+1;
-    if (newPage>=8) {
-        return nil;
-    }
-    self.helpPageIdentifier.currentPage=newPage;
-    return [self.class viewControllerForHelpPage:newPage];
+    NSInteger page = (NSInteger)viewController.helpPage + 1;
+    return page < HelpPageCount ? [self helpControllerForPage:page] : nil;
 }
 
-- (UIViewController *)pageViewController:(UIPageViewController *)pageViewController viewControllerBeforeViewController:(AppHelpViewController *)viewController {
-    int newPage=viewController.helpPage-1;
-    if (newPage<=-1) {
-        return nil;
-    }
-    self.helpPageIdentifier.currentPage=newPage;
-    return [self.class viewControllerForHelpPage:newPage];
+- (UIViewController *)pageViewController:(UIPageViewController *)pageViewController
+      viewControllerBeforeViewController:(AppHelpViewController *)viewController {
+    NSInteger page = (NSInteger)viewController.helpPage - 1;
+    return page >= 0 ? [self helpControllerForPage:page] : nil;
+}
+
+- (NSInteger)presentationCountForPageViewController:(UIPageViewController *)pageViewController {
+    return HelpPageCount;
+}
+
+- (NSInteger)presentationIndexForPageViewController:(UIPageViewController *)pageViewController {
+    AppHelpViewController *controller = (AppHelpViewController *)pageViewController.viewControllers.firstObject;
+    return controller.helpPage;
 }
 
 - (IBAction)help:(id)sender {
-    UIViewController *uselessViewController = [[UIViewController alloc] init];
-    self.transitioning=YES;
-    [self presentViewController:uselessViewController animated:NO completion:^{
-        [self dismissViewControllerAnimated:NO completion:^{
-            UIPageViewController *pager = [[UIPageViewController alloc] initWithTransitionStyle:UIPageViewControllerTransitionStylePageCurl navigationOrientation:UIPageViewControllerNavigationOrientationHorizontal options:nil];
-            pager.delegate=self;
-            pager.dataSource=self;
-            AppHelpViewController *firstHelpViewController = [self.class viewControllerForHelpPage:0];
-            NSArray *firstViewControllers= @[firstHelpViewController];
-            [pager setViewControllers:firstViewControllers direction:UIPageViewControllerNavigationDirectionForward animated:NO completion:nil];
-            [pager.view addSubview:self.helpPageIdentifier];
-            pager.hidesBottomBarWhenPushed=YES;
-            self.hidesBottomBarWhenPushed=NO;
-            pager.title=@"App Help";
-            [self.navigationController pushViewController:pager animated:YES];
-            self.transitioning=NO;
-            self.navigationController.navigationBar.barStyle=UIBarStyleBlackOpaque;
-        }];
-    }];
+    UIPageViewController *pager = [[UIPageViewController alloc] initWithTransitionStyle:UIPageViewControllerTransitionStyleScroll
+                                                               navigationOrientation:UIPageViewControllerNavigationOrientationHorizontal
+                                                                             options:nil];
+    pager.dataSource = self;
+    pager.view.backgroundColor = UIColor.darkGrayColor;
+    [pager setViewControllers:@[[self helpControllerForPage:0]]
+                     direction:UIPageViewControllerNavigationDirectionForward animated:NO completion:nil];
+    pager.hidesBottomBarWhenPushed = YES;
+    pager.title = @"App Help";
+    [self.navigationController pushViewController:pager animated:YES];
 }
-+ (AppHelpViewController *)viewControllerForHelpPage:(int)helpPage {
-    AppHelpViewController *viewController = [[AppHelpViewController alloc] init];
-    viewController.helpPage=helpPage;//loads webview and everything
-    CGRect webViewFrame = [[UIScreen mainScreen] bounds];
-    double navigationHeight = [[UINavigationController alloc] init].navigationBar.bounds.size.height;
-    webViewFrame.origin.y+=navigationHeight;
-    webViewFrame.size.height-=navigationHeight;
-    viewController.helpView.frame=webViewFrame;
-    return viewController;
+
+- (AppHelpViewController *)helpControllerForPage:(NSInteger)page {
+    AppHelpViewController *controller = [[AppHelpViewController alloc] init];
+    controller.helpPage = (unsigned int)page;
+    return controller;
 }
 
 @end

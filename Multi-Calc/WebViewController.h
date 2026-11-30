@@ -9,8 +9,7 @@
 #import <UIKit/UIKit.h>
 
 @interface WebViewController : UIViewController
-@property (weak, nonatomic) IBOutlet UIWebView *webView;
-@property (strong) NSString *fileName;
-@property BOOL html;
+@property (copy, nonatomic) NSString *fileName;
+@property (copy, nonatomic) NSString *html;
 
 @end

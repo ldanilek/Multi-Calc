@@ -8,24 +8,24 @@
 
 #import "MCUnit.h"
 
+static NSString *DisplayForSubUnits(NSSet *subUnits) {
+    NSMutableArray<NSString *> *abbreviations = [NSMutableArray arrayWithCapacity:subUnits.count];
+    for (MCSubUnit *subUnit in subUnits) {
+        [abbreviations addObject:subUnit.abbreviation];
+    }
+    [abbreviations sortUsingComparator:^NSComparisonResult(NSString *first, NSString *second) {
+        return [first compare:second options:NSLiteralSearch];
+    }];
+    return [abbreviations componentsJoinedByString:@""];
+}
+
 @implementation MCUnit
 
 - (NSString *)display {
-    NSMutableString *numerator = [NSMutableString string];
-    for (MCSubUnit *sub in self.numerator) {
-        [numerator appendString:[sub abbreviation]];
-    }
-    if (!numerator.length) {
-        numerator=(NSMutableString *)@"1";
-    }
-    NSMutableString *denominator = [NSMutableString string];
-    for (MCSubUnit *sub in self.denominator) {
-        [denominator appendString:[sub abbreviation]];
-    }
-    if (!denominator.length) {
-        return numerator;
-    }
-    return [numerator stringByAppendingString:[@"/" stringByAppendingString:denominator]];
+    NSString *numerator = DisplayForSubUnits(self.numerator);
+    NSString *denominator = DisplayForSubUnits(self.denominator);
+    numerator = numerator.length ? numerator : @"1";
+    return denominator.length ? [NSString stringWithFormat:@"%@/%@", numerator, denominator] : numerator;
 }
 
 - (id)initWithNumerator:(NSSet *)numerator denominator:(NSSet *)denominator {

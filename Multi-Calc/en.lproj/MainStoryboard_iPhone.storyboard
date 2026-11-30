@@ -3500,17 +3500,10 @@
         <!--View Controller-->
         <scene sceneID="e3y-yF-g1u">
             <objects>
-                <viewController id="3au-pB-ZBB" sceneMemberID="viewController">
+                <viewController id="3au-pB-ZBB" customClass="WebViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="fWq-dB-6Y4">
                         <rect key="frame" x="0.0" y="0.0" width="400" height="300"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <webView contentMode="scaleToFill" id="3a3-a9-dSr">
-                                <rect key="frame" x="0.0" y="0.0" width="400" height="300"/>
-                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
-                            </webView>
-                        </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                     </view>
                     <navigationItem key="navigationItem" id="Wgu-ZX-5DH"/>
