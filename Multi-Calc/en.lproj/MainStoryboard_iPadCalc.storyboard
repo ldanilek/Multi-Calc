@@ -94,7 +94,7 @@
                                             <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                         </state>
                                         <connections>
-                                            <segue destination="V6n-I9-gxU" kind="modal" identifier="Basic Calculator from Menu" modalTransitionStyle="flipHorizontal" id="7Di-oK-3Ne"/>
+                                            <segue destination="V6n-I9-gxU" kind="modal" identifier="Basic Calculator from Menu" modalPresentationStyle="fullScreen" modalTransitionStyle="flipHorizontal" id="7Di-oK-3Ne"/>
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" id="Q1U-VU-F3b">

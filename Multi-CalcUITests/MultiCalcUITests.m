@@ -77,7 +77,8 @@
 - (void)testMathReferencePreservesSymbols {
     XCUIApplication *app = [self launchCalculator];
     [app.buttons[@"Settings/Help"] tap];
-    [app.buttons[@"Reference"] tap];
+    XCUIElement *reference = [app.buttons matchingPredicate:[NSPredicate predicateWithFormat:@"label IN %@", @[@"Reference", @"Math Reference"]]].firstMatch;
+    [reference tap];
     XCTAssertTrue([app.navigationBars[@"Math Reference"] waitForExistenceWithTimeout:5]);
     XCUIElement *formulas = [app.cells containingType:XCUIElementTypeStaticText identifier:@"Formulas"].firstMatch;
     for (NSUInteger attempt = 0; attempt < 3 && !formulas.isHittable; attempt++) {
