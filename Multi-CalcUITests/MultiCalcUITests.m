@@ -74,4 +74,19 @@
     XCTAssertTrue([formula waitForExistenceWithTimeout:10]);
 }
 
+- (void)testMathReferencePreservesSymbols {
+    XCUIApplication *app = [self launchCalculator];
+    [app.buttons[@"Settings/Help"] tap];
+    [app.buttons[@"Reference"] tap];
+    XCUIElement *formulas = app.cells[@"Formulas"];
+    for (NSUInteger attempt = 0; attempt < 3 && !formulas.isHittable; attempt++) {
+        [app.tables.firstMatch swipeUp];
+    }
+    XCTAssertTrue(formulas.isHittable);
+    [formulas tap];
+
+    XCUIElement *formula = [app.webViews.staticTexts matchingIdentifier:@"sin(A±B)=sin(A)cos(B)±cos(A)sin(B)"].firstMatch;
+    XCTAssertTrue([formula waitForExistenceWithTimeout:10]);
+}
+
 @end

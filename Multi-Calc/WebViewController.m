@@ -30,10 +30,11 @@
     }
     NSBundle *bundle = NSBundle.mainBundle;
     NSURL *file = self.fileName.length ? [bundle URLForResource:self.fileName withExtension:nil] : nil;
+    NSData *document = file ? [NSData dataWithContentsOfURL:file] : nil;
     if (self.html.length) {
         [self.webView loadHTMLString:self.html baseURL:bundle.resourceURL];
-    } else if (file) {
-        [self.webView loadFileURL:file allowingReadAccessToURL:bundle.resourceURL];
+    } else if (document) {
+        [self.webView loadData:document MIMEType:@"text/html" characterEncodingName:@"UTF-8" baseURL:file.URLByDeletingLastPathComponent];
     } else {
         [self.webView loadHTMLString:@"<meta name='viewport' content='width=device-width'><p>Document unavailable.</p>" baseURL:nil];
     }
