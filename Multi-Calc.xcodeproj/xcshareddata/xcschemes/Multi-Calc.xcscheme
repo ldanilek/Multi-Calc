@@ -25,7 +25,7 @@
    <TestAction
       buildConfiguration = "Debug"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
-      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.GDB"
+      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
       shouldUseLaunchSchemeArgsEnv = "YES">
       <Testables>
          <TestableReference
@@ -35,6 +35,16 @@
                BlueprintIdentifier = "9B70356E14CFDE20000D5F41"
                BuildableName = "Multi-CalcTests.xctest"
                BlueprintName = "Multi-CalcTests"
+               ReferencedContainer = "container:Multi-Calc.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "CA0000000000000000000005"
+               BuildableName = "Multi-CalcUITests.xctest"
+               BlueprintName = "Multi-CalcUITests"
                ReferencedContainer = "container:Multi-Calc.xcodeproj">
             </BuildableReference>
          </TestableReference>

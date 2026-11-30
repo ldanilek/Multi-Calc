@@ -13,11 +13,9 @@
 
 @class SettingsTableViewController;
 
-@interface SettingsTableViewController : UITableViewController <UIPageViewControllerDelegate, UIPageViewControllerDataSource>
+@interface SettingsTableViewController : UITableViewController <UIPageViewControllerDataSource>
 
 - (IBAction)help:(id)sender;
 - (IBAction)backToMenu:(id)sender;
-@property (nonatomic, weak) UIPageControl *helpPageIdentifier;
-@property BOOL transitioning;
 
 @end

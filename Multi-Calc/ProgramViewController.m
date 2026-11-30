@@ -13,7 +13,7 @@
 #import "Variables.h"
 #import "MCCancel.h"
 
-@interface ProgramViewController() <UIActionSheetDelegate, UIAlertViewDelegate, UITextFieldDelegate, UIWebViewDelegate>
+@interface ProgramViewController() <UIActionSheetDelegate, UIAlertViewDelegate, UITextFieldDelegate>
 
 - (void)resetFrames;
 @property (nonatomic) int firstRespondingIndex;
@@ -173,19 +173,15 @@
         calc.variableTitles=[self.programBrain quikComputingTitles];
         calc.variableValues = [self.programBrain quikComputingValues];
     } else if ([@"Info" isEqualToString:segue.identifier]) {
-        UIViewController *popover = segue.destinationViewController;
-        popover.view.backgroundColor=self.view.backgroundColor;
-        UIWebView *webview = popover.view.subviews.lastObject;
-        webview.alpha=0;
-        webview.delegate=self;
-        [self loadFormulaText:self.programBrain.formula toWebview:webview];
+        WebViewController *controller = segue.destinationViewController;
+        NSString *styleSheet = self.basic && !self.convert ? @"ProgramBasicFormula" : @"ProgramFormula";
+        NSURL *styleURL = [NSBundle.mainBundle URLForResource:styleSheet withExtension:@"css"];
+        NSString *css = styleURL ? [NSString stringWithContentsOfURL:styleURL encoding:NSUTF8StringEncoding error:NULL] : nil;
+        controller.title = @"Info";
+        controller.preferredContentSize = CGSizeMake(400, 300);
+        controller.html = [NSString stringWithFormat:@"<!DOCTYPE html><html><head><meta name='viewport' content='width=device-width, initial-scale=1'><style>%@</style></head><body>%@</body></html>",
+                           css ?: @"", self.programBrain.formula ?: @""];
     }
-}
-
-- (void)webViewDidFinishLoad:(UIWebView *)webView {
-    [UIView animateWithDuration:0.5 animations:^{
-        webView.alpha=1;
-    }];
 }
 
 - (IBAction)saveToX:(UITapGestureRecognizer *)tap
@@ -447,16 +443,6 @@
     for (UILabel *input in self.inputs) {
         [input resignFirstResponder];
     }
-}
-
-- (void)loadFormulaText:(NSString *)html toWebview:(UIWebView *)webview {
-    NSString *fullString = [[@"<html><head><link rel=\"stylesheet\" type=\"text/css\" href=\"ProgramFormula.css\" /></head><body>" stringByAppendingString:html] stringByAppendingString:@"</body></html>"];
-    if (self.basic&&!self.convert) {
-        fullString = [fullString stringByReplacingOccurrencesOfString:@"ProgramFormula.css" withString:@"ProgramBasicFormula.css"];
-    }
-    NSString *basePath=[[NSBundle mainBundle] bundlePath];
-    NSURL *baseURL = [NSURL fileURLWithPath:basePath];
-    [webview loadHTMLString:fullString baseURL:baseURL];
 }
 
 - (void)computeFromButton

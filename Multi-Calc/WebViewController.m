@@ -1,57 +1,42 @@
-//
-//  WebViewController.m
-//  Multi-Calc
-//
-//  Created by Lee Danilek on 2/7/12.
-//  Copyright (c) 2012 Hanover High School. All rights reserved.
-//
-
 #import "WebViewController.h"
+#import <WebKit/WebKit.h>
 
-@interface WebViewController()
-- (void)reloadWebView;
+@interface WebViewController ()
+@property (strong, nonatomic) WKWebView *webView;
 @end
 
 @implementation WebViewController
-@synthesize webView=_webView;
-@synthesize fileName=_fileName;
-@synthesize html=_html;
 
-- (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
-    [self reloadWebView];
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    WKWebViewConfiguration *configuration = [[WKWebViewConfiguration alloc] init];
+    configuration.defaultWebpagePreferences.allowsContentJavaScript = NO;
+    self.webView = [[WKWebView alloc] initWithFrame:CGRectZero configuration:configuration];
+    self.webView.translatesAutoresizingMaskIntoConstraints = NO;
+    [self.view addSubview:self.webView];
+    UILayoutGuide *safeArea = self.view.safeAreaLayoutGuide;
+    [NSLayoutConstraint activateConstraints:@[
+        [self.webView.topAnchor constraintEqualToAnchor:safeArea.topAnchor],
+        [self.webView.bottomAnchor constraintEqualToAnchor:safeArea.bottomAnchor],
+        [self.webView.leadingAnchor constraintEqualToAnchor:safeArea.leadingAnchor],
+        [self.webView.trailingAnchor constraintEqualToAnchor:safeArea.trailingAnchor]
+    ]];
 }
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
-    self.webView.backgroundColor=[UIColor blackColor];
-    self.view.backgroundColor=self.webView.backgroundColor;
-    [self reloadWebView];
-}
-
-- (void)reloadWebView {
-    NSString *path = [[NSBundle mainBundle] pathForResource:self.fileName ofType:nil];
-    NSURL *url = [NSURL fileURLWithPath:path];
-    NSString *basePath = [[NSBundle mainBundle] bundlePath];
-    NSURL *baseURL = [NSURL fileURLWithPath:basePath];
-    NSString *htmlString = [NSString stringWithContentsOfURL:url encoding:NSUTF8StringEncoding error:NULL];
-    
-    [self.webView loadHTMLString:htmlString baseURL:baseURL];
-}
-
-#pragma mark - View lifecycle
-
-- (void)viewDidUnload
-{
-    [self setWebView:nil];
-    [super viewDidUnload];
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
-}
-
-- (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
-{
-    // Return YES for supported orientations
-    return YES;
+    if (self.webView.URL || self.webView.loading) {
+        return;
+    }
+    NSBundle *bundle = NSBundle.mainBundle;
+    NSURL *file = self.fileName.length ? [bundle URLForResource:self.fileName withExtension:nil] : nil;
+    if (self.html.length) {
+        [self.webView loadHTMLString:self.html baseURL:bundle.resourceURL];
+    } else if (file) {
+        [self.webView loadFileURL:file allowingReadAccessToURL:bundle.resourceURL];
+    } else {
+        [self.webView loadHTMLString:@"<meta name='viewport' content='width=device-width'><p>Document unavailable.</p>" baseURL:nil];
+    }
 }
 
 @end
