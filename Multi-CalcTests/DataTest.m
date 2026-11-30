@@ -38,8 +38,8 @@
 - (void)testDataCreation {
     NumberDataSet *data = [[NumberDataSet alloc] init];
     data.binary=YES;
-    double slope = uniform(-2, 2);
-    double intercept = uniform(-5, 5);
+    double slope = 0.5;
+    double intercept = 1.25;
     for (double x = -10; x<=10; x+=1) {
         for (double y=-10; y<=10; y+=1) {
             NumberNVector *vector = [[NumberNVector alloc] initWithDimensions:2];
@@ -53,10 +53,11 @@
     NumberHyperplane *perceptron = [data perceptron];
     NumberHyperplane *regression = [data linearRegression];
     NumberHyperplane *smartPerceptron = [data smartPerceptron];
-    [perceptron standardize];
-    [regression standardize];
-    [smartPerceptron standardize];
-    NSLog(nil);
+    for (NumberHyperplane *plane in @[perceptron, regression, smartPerceptron]) {
+        [plane standardize];
+        XCTAssertEqual(plane.model.dimensions, [data inputForN:0].dimensions);
+        XCTAssertEqualWithAccuracy([plane.model valueAtDimension:0].value, 1.0, 1e-8);
+    }
 }
 
 @end
