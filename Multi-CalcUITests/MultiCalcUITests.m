@@ -89,6 +89,8 @@
 
     XCUIElement *formula = [app.webViews.staticTexts matchingIdentifier:@"sin(A±B)=sin(A)cos(B)±cos(A)sin(B)"].firstMatch;
     XCTAssertTrue([formula waitForExistenceWithTimeout:10]);
+    XCUIElement *tangent = [app.webViews.staticTexts matchingIdentifier:@"tan(A±B)=(tan(A)±tan(B))/(1∓tan(A)tan(B))"].firstMatch;
+    XCTAssertTrue([tangent waitForExistenceWithTimeout:5]);
 }
 
 @end
