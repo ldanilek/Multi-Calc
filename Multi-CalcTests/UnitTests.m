@@ -17,13 +17,20 @@
     NSString *withUnits = [five description];
     XCTAssertEqualObjects(withUnits, @"5 mi/h", @"display with units");
     
-    NumberValue *impulse = [NumberValue integer:4];
-    impulse.units=[[MCUnit alloc] initWithNumerator:[NSSet setWithObjects:[MCSubUnit subunitWithName:@"newton"], [MCSubUnit subunitWithName:@"meters"], nil] denominator:nil];
-    XCTAssertEqualObjects([impulse description], @"4 Nm", @"display without denominator");
+    NumberValue *torque = [NumberValue integer:4];
+    torque.units=[[MCUnit alloc] initWithNumerator:[NSSet setWithObjects:[MCSubUnit subunitWithName:@"newton"], [MCSubUnit subunitWithName:@"meters"], nil] denominator:nil];
+    XCTAssertEqualObjects([torque description], @"4 Nm", @"display without denominator");
     
     NumberValue *distance = [NumberValue value:5];
     distance.units=[[MCUnit alloc] initWithNumerator:[NSSet setWithObjects:[MCSubUnit subunitWithName:@"kilometers"], nil] denominator:nil];
     XCTAssertEqualObjects([distance description], @"5 km", @"kilometers");
+}
+
+- (void)testCompoundUnitDenominatorOrder {
+    NSSet *denominator = [NSSet setWithArray:@[[MCSubUnit subunitWithName:@"meters"],
+                                             [MCSubUnit subunitWithName:@"newton"]]];
+    MCUnit *reciprocal = [[MCUnit alloc] initWithNumerator:nil denominator:denominator];
+    XCTAssertEqualObjects([reciprocal display], @"1/Nm");
 }
 
 @end

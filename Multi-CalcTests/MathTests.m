@@ -883,14 +883,14 @@
 }
 
 - (void)testFunction2Inputs {
-    Expression *xyz = [Expression expressionForString:@"1/2*8+x+y+z"];
+    ExpressionType xyz = [Expression expressionForString:@"1/2*8+x+y+z" withVariables:@[@"x", @"y", @"z"]];
     Function2Inputs function = [xyz functionWithVariables:@"x" :@"y"];
-    double value = function(2,3);
-    XCTAssertEqual(9.0, value, @"Same");
-    xyz = [Expression expressionForString:@"(z+2)+6"];
+    XCTAssertEqual(function(2, 3), 9.0, @"An unbound variable contributes zero");
+    xyz = [Expression expressionForString:@"(z+2)+6" withVariables:@[@"z"]];
     function = [xyz functionWithVariables:@"x" :@"y"];
-    value = function(2,3);
-    XCTAssertEqual(value, 0.0, @"with z");
+    XCTAssertEqual(function(2, 3), 8.0, @"An unbound variable does not zero the surrounding expression");
+    Function3Inputs functionWithZ = [xyz functionWithVariables:@"x" :@"y" :@"z"];
+    XCTAssertEqual(functionWithZ(2, 3, 4), 12.0, @"The supplied third input contributes its actual value");
 }
 
 - (void)testExpressionMake {
