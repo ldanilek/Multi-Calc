@@ -869,9 +869,9 @@
 
 - (void)testConstant {
     Expression *constantWithRespectToX = [Expression expressionForString:@"4*x+6x"];
-    BOOL notConstant = [constantWithRespectToX isConstantWithRespectTo:@"x", nil];
+    BOOL notConstant = [constantWithRespectToX isConstantWithRespectTo:@[@"x"]];
     XCTAssertFalse(notConstant, @"Good");
-    BOOL constant = [constantWithRespectToX isConstantWithRespectTo:@"y", @"z", nil];
+    BOOL constant = [constantWithRespectToX isConstantWithRespectTo:@[@"y", @"z"]];
     XCTAssertTrue(constant, @"Good");
 }
 

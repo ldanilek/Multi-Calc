@@ -586,7 +586,7 @@ static double angleForXY(double x, double y) {
     }
 }
 
-static int heightForWidth(width) {
+static int heightForWidth(int width) {
     CGSize screenSize = [[UIScreen mainScreen] bounds].size;
     screenSize.height-=20;
     int height = width/screenSize.width * screenSize.height;
@@ -848,7 +848,6 @@ static int heightForWidth(width) {
     }
     self.currentViewController=self;
     [super viewWillAppear:animated];
-    self.view.window.rootViewController=self;
 }
 
 - (void)viewWillDisappear:(BOOL)animated

@@ -2690,17 +2690,10 @@
         <!--View Controller-->
         <scene sceneID="ubE-el-9kR">
             <objects>
-                <viewController id="fG5-ib-C41" sceneMemberID="viewController">
+                <viewController id="fG5-ib-C41" customClass="WebViewController" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="r41-zR-l6c">
                         <rect key="frame" x="0.0" y="0.0" width="400" height="300"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <webView contentMode="scaleToFill" id="J5z-32-p0G">
-                                <rect key="frame" x="0.0" y="0.0" width="400" height="300"/>
-                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
-                            </webView>
-                        </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                     </view>
                     <value key="contentSizeForViewInPopover" type="size" width="400" height="300"/>

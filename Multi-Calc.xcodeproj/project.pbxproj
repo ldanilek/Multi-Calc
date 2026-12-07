@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		CC0000000000000000000001 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000002 /* WebKit.framework */; };
 		9B01F703177F9E98005B1179 /* MCUnit.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B01F701177F9E98005B1179 /* MCUnit.h */; };
 		9B01F704177F9E98005B1179 /* MCUnit.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B01F702177F9E98005B1179 /* MCUnit.m */; };
 		9B01F707177FA061005B1179 /* MCSubUnit.h in Headers */ = {isa = PBXBuildFile; fileRef = 9B01F705177FA061005B1179 /* MCSubUnit.h */; };
@@ -308,6 +309,7 @@
 		9BFAA6C41530ECAB00DB57F6 /* Variables.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BFAA6C31530ECAB00DB57F6 /* Variables.m */; };
 		9BFD91851638755F00157F51 /* DecimalNumber+Expression.h in Headers */ = {isa = PBXBuildFile; fileRef = 9BFD91831638755F00157F51 /* DecimalNumber+Expression.h */; };
 		9BFD91861638755F00157F51 /* DecimalNumber+Expression.m in Sources */ = {isa = PBXBuildFile; fileRef = 9BFD91841638755F00157F51 /* DecimalNumber+Expression.m */; };
+		CA0000000000000000000001 /* MultiCalcUITests.m in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000002 /* MultiCalcUITests.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -325,9 +327,17 @@
 			remoteGlobalIDString = 9B70354A14CFDE1F000D5F41;
 			remoteInfo = "Multi-Calc";
 		};
+		CA0000000000000000000009 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9B70354214CFDE1D000D5F41 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9B70354A14CFDE1F000D5F41;
+			remoteInfo = "Multi-Calc";
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		CC0000000000000000000002 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
 		9B01F701177F9E98005B1179 /* MCUnit.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MCUnit.h; sourceTree = "<group>"; };
 		9B01F702177F9E98005B1179 /* MCUnit.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MCUnit.m; sourceTree = "<group>"; };
 		9B01F705177FA061005B1179 /* MCSubUnit.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MCSubUnit.h; sourceTree = "<group>"; };
@@ -674,6 +684,8 @@
 		9BFAA6C31530ECAB00DB57F6 /* Variables.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Variables.m; sourceTree = "<group>"; };
 		9BFD91831638755F00157F51 /* DecimalNumber+Expression.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "DecimalNumber+Expression.h"; sourceTree = "<group>"; };
 		9BFD91841638755F00157F51 /* DecimalNumber+Expression.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "DecimalNumber+Expression.m"; sourceTree = "<group>"; };
+		CA0000000000000000000002 /* MultiCalcUITests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MultiCalcUITests.m; sourceTree = "<group>"; };
+		CA0000000000000000000003 /* Multi-CalcUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Multi-CalcUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -697,6 +709,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CC0000000000000000000001 /* WebKit.framework in Frameworks */,
 				9B77F2341607988D00C06107 /* GLKit.framework in Frameworks */,
 				9B82D43315FFEF3A003F018C /* QuartzCore.framework in Frameworks */,
 				9B82D43115FFEF2E003F018C /* OpenGLES.framework in Frameworks */,
@@ -1030,6 +1043,7 @@
 				9B914183190C38B300D30448 /* Default-568h@2x.png */,
 				9B70355514CFDE1F000D5F41 /* Multi-Calc */,
 				9B70357614CFDE20000D5F41 /* Multi-CalcTests */,
+				CA0000000000000000000004 /* Multi-CalcUITests */,
 				9B26621E15A1DE720000750F /* Multi-Calc Mac */,
 				9B26623A15A1DE730000750F /* Multi-Calc MacTests */,
 				9B70354E14CFDE1F000D5F41 /* Frameworks */,
@@ -1042,6 +1056,7 @@
 			children = (
 				9B70354B14CFDE1F000D5F41 /* Multi-Calc.app */,
 				9B70356F14CFDE20000D5F41 /* Multi-CalcTests.xctest */,
+				CA0000000000000000000003 /* Multi-CalcUITests.xctest */,
 				9B26621615A1DE720000750F /* Multi-Calc Mac.app */,
 				9B26623515A1DE730000750F /* Multi-Calc MacTests.octest */,
 			);
@@ -1051,6 +1066,7 @@
 		9B70354E14CFDE1F000D5F41 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				CC0000000000000000000002 /* WebKit.framework */,
 				9B77F2331607988C00C06107 /* GLKit.framework */,
 				9B82D43215FFEF3A003F018C /* QuartzCore.framework */,
 				9B82D43015FFEF2E003F018C /* OpenGLES.framework */,
@@ -1314,6 +1330,14 @@
 			name = Equations;
 			sourceTree = "<group>";
 		};
+		CA0000000000000000000004 /* Multi-CalcUITests */ = {
+			isa = PBXGroup;
+			children = (
+				CA0000000000000000000002 /* MultiCalcUITests.m */,
+			);
+			path = "Multi-CalcUITests";
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
@@ -1433,7 +1457,6 @@
 				9B70356A14CFDE20000D5F41 /* Sources */,
 				9B70356B14CFDE20000D5F41 /* Frameworks */,
 				9B70356C14CFDE20000D5F41 /* Resources */,
-				9B70356D14CFDE20000D5F41 /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -1445,6 +1468,22 @@
 			productReference = 9B70356F14CFDE20000D5F41 /* Multi-CalcTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		CA0000000000000000000005 /* Multi-CalcUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CA0000000000000000000006 /* Build configuration list for PBXNativeTarget "Multi-CalcUITests" */;
+			buildPhases = (
+				CA0000000000000000000007 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CA0000000000000000000008 /* PBXTargetDependency */,
+			);
+			name = "Multi-CalcUITests";
+			productName = "Multi-CalcUITests";
+			productReference = CA0000000000000000000003 /* Multi-CalcUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -1455,6 +1494,9 @@
 				LastUpgradeCheck = 0730;
 				ORGANIZATIONNAME = "Ship Shape";
 				TargetAttributes = {
+					CA0000000000000000000005 = {
+						TestTargetID = 9B70354A14CFDE1F000D5F41;
+					};
 					9B70354A14CFDE1F000D5F41 = {
 						DevelopmentTeam = DH36U6763S;
 					};
@@ -1475,6 +1517,7 @@
 			targets = (
 				9B70354A14CFDE1F000D5F41 /* Multi-Calc */,
 				9B70356E14CFDE20000D5F41 /* Multi-CalcTests */,
+				CA0000000000000000000005 /* Multi-CalcUITests */,
 				9B26621515A1DE720000750F /* Multi-Calc Mac */,
 				9B26623415A1DE730000750F /* Multi-Calc MacTests */,
 			);
@@ -1589,19 +1632,6 @@
 
 /* Begin PBXShellScriptBuildPhase section */
 		9B26623315A1DE730000750F /* ShellScript */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# Run the unit tests in this test bundle.\n\"${SYSTEM_DEVELOPER_DIR}/Tools/RunUnitTests\"\n";
-		};
-		9B70356D14CFDE20000D5F41 /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1813,6 +1843,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CA0000000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CA0000000000000000000001 /* MultiCalcUITests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -1825,6 +1863,11 @@
 			isa = PBXTargetDependency;
 			target = 9B70354A14CFDE1F000D5F41 /* Multi-Calc */;
 			targetProxy = 9B70357414CFDE20000D5F41 /* PBXContainerItemProxy */;
+		};
+		CA0000000000000000000008 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9B70354A14CFDE1F000D5F41 /* Multi-Calc */;
+			targetProxy = CA0000000000000000000009 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -2014,8 +2057,6 @@
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer: christopher danilek (W327C25K3N)";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: christopher danilek (W327C25K3N)";
 				COPY_PHASE_STRIP = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -2036,10 +2077,8 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_FUNCTION = NO;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 5.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				ONLY_ACTIVE_ARCH = YES;
-				PROVISIONING_PROFILE = "5943B09F-43D3-4461-A510-89743D2979BE";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "5943B09F-43D3-4461-A510-89743D2979BE";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -2057,8 +2096,6 @@
 				CLANG_WARN_INT_CONVERSION = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer: christopher danilek (W327C25K3N)";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer: christopher danilek (W327C25K3N)";
 				COPY_PHASE_STRIP = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
@@ -2071,10 +2108,8 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_FUNCTION = NO;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 5.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
-				PROVISIONING_PROFILE = "5943B09F-43D3-4461-A510-89743D2979BE";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "5943B09F-43D3-4461-A510-89743D2979BE";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
@@ -2085,21 +2120,12 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
-				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek (DH36U6763S)";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek (DH36U6763S)";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Multi-Calc/Multi-Calc-Prefix.pch";
 				INFOPLIST_FILE = "Multi-Calc/Multi-Calc-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
-				LIBRARY_SEARCH_PATHS = (
-					"$(inherited)",
-					"\"$(SRCROOT)/Multi-Calc/TestFlightSDK1\"",
-				);
+				CODE_SIGN_STYLE = Automatic;
 				PRODUCT_BUNDLE_IDENTIFIER = "Multi-Calcrfc1034identifier";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "83500234-6ab4-4efd-bc94-a8fdcb2934aa";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "83500234-6ab4-4efd-bc94-a8fdcb2934aa";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
@@ -2109,21 +2135,12 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
-				CODE_SIGN_IDENTITY = "iPhone Distribution: Christopher Danilek (DH36U6763S)";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution: Christopher Danilek (DH36U6763S)";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Multi-Calc/Multi-Calc-Prefix.pch";
 				INFOPLIST_FILE = "Multi-Calc/Multi-Calc-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
-				LIBRARY_SEARCH_PATHS = (
-					"$(inherited)",
-					"\"$(SRCROOT)/Multi-Calc/TestFlightSDK1\"",
-				);
+				CODE_SIGN_STYLE = Automatic;
 				PRODUCT_BUNDLE_IDENTIFIER = "Multi-Calcrfc1034identifier";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "83500234-6ab4-4efd-bc94-a8fdcb2934aa";
-				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "83500234-6ab4-4efd-bc94-a8fdcb2934aa";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				WRAPPER_EXTENSION = app;
 			};
@@ -2160,6 +2177,30 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "Lee-Danilek.${PRODUCT_NAME:rfc1034identifier}";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUNDLE_LOADER)";
+			};
+			name = Release;
+		};
+		CA000000000000000000000A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "Multi-Calcrfc1034identifier.UITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = "Multi-Calc";
+			};
+			name = Debug;
+		};
+		CA000000000000000000000B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "Multi-Calcrfc1034identifier.UITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = "Multi-Calc";
 			};
 			name = Release;
 		};
@@ -2207,6 +2248,15 @@
 			buildConfigurations = (
 				9B70358514CFDE20000D5F41 /* Debug */,
 				9B70358614CFDE20000D5F41 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CA0000000000000000000006 /* Build configuration list for PBXNativeTarget "Multi-CalcUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA000000000000000000000A /* Debug */,
+				CA000000000000000000000B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
