@@ -1,57 +1,81 @@
-//
-//  WebViewController.m
-//  Multi-Calc
-//
-//  Created by Lee Danilek on 2/7/12.
-//  Copyright (c) 2012 Hanover High School. All rights reserved.
-//
-
 #import "WebViewController.h"
+#import <WebKit/WebKit.h>
 
-@interface WebViewController()
-- (void)reloadWebView;
+static NSData *HTMLDataForDocument(NSURL *file) {
+    NSData *document = file ? [NSData dataWithContentsOfURL:file] : nil;
+    if (!document || ![file.pathExtension.lowercaseString isEqualToString:@"rtf"]) {
+        return document;
+    }
+    NSAttributedString *text = [[NSAttributedString alloc] initWithData:document
+                                                                options:@{NSDocumentTypeDocumentAttribute: NSRTFTextDocumentType}
+                                                     documentAttributes:nil error:NULL];
+    return [text dataFromRange:NSMakeRange(0, text.length)
+            documentAttributes:@{NSDocumentTypeDocumentAttribute: NSHTMLTextDocumentType,
+                                 NSCharacterEncodingDocumentAttribute: @(NSUTF8StringEncoding)}
+                         error:NULL];
+}
+
+@interface WebViewController () <WKNavigationDelegate>
+@property (strong, nonatomic) WKWebView *webView;
 @end
 
 @implementation WebViewController
-@synthesize webView=_webView;
-@synthesize fileName=_fileName;
-@synthesize html=_html;
 
-- (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
-    [self reloadWebView];
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    WKWebViewConfiguration *configuration = [[WKWebViewConfiguration alloc] init];
+    configuration.defaultWebpagePreferences.allowsContentJavaScript = NO;
+    self.webView = [[WKWebView alloc] initWithFrame:CGRectZero configuration:configuration];
+    self.webView.navigationDelegate = self;
+    self.webView.translatesAutoresizingMaskIntoConstraints = NO;
+    [self.view addSubview:self.webView];
+    UILayoutGuide *safeArea = self.view.safeAreaLayoutGuide;
+    [NSLayoutConstraint activateConstraints:@[
+        [self.webView.topAnchor constraintEqualToAnchor:safeArea.topAnchor],
+        [self.webView.bottomAnchor constraintEqualToAnchor:safeArea.bottomAnchor],
+        [self.webView.leadingAnchor constraintEqualToAnchor:safeArea.leadingAnchor],
+        [self.webView.trailingAnchor constraintEqualToAnchor:safeArea.trailingAnchor]
+    ]];
 }
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
-    self.webView.backgroundColor=[UIColor blackColor];
-    self.view.backgroundColor=self.webView.backgroundColor;
-    [self reloadWebView];
+    if (self.webView.URL || self.webView.loading) {
+        return;
+    }
+    NSBundle *bundle = NSBundle.mainBundle;
+    NSURL *file = self.fileName.length ? [bundle URLForResource:self.fileName withExtension:nil] : nil;
+    NSData *document = HTMLDataForDocument(file);
+    if (self.html.length) {
+        [self.webView loadHTMLString:self.html baseURL:bundle.resourceURL];
+    } else if (document) {
+        [self.webView loadData:document MIMEType:@"text/html" characterEncodingName:@"UTF-8" baseURL:file.URLByDeletingLastPathComponent];
+    } else {
+        [self.webView loadHTMLString:@"<meta name='viewport' content='width=device-width'><p>Document unavailable.</p>" baseURL:nil];
+    }
 }
 
-- (void)reloadWebView {
-    NSString *path = [[NSBundle mainBundle] pathForResource:self.fileName ofType:nil];
-    NSURL *url = [NSURL fileURLWithPath:path];
-    NSString *basePath = [[NSBundle mainBundle] bundlePath];
-    NSURL *baseURL = [NSURL fileURLWithPath:basePath];
-    NSString *htmlString = [NSString stringWithContentsOfURL:url encoding:NSUTF8StringEncoding error:NULL];
-    
-    [self.webView loadHTMLString:htmlString baseURL:baseURL];
-}
+- (void)webView:(WKWebView *)webView decidePolicyForNavigationAction:(WKNavigationAction *)action
+ decisionHandler:(void (^)(WKNavigationActionPolicy))decisionHandler {
+    NSURL *URL = action.request.URL;
+    if (![URL.scheme.lowercaseString isEqualToString:@"mailto"]) {
+        decisionHandler(WKNavigationActionPolicyAllow);
+        return;
+    }
+    decisionHandler(WKNavigationActionPolicyCancel);
+    if (action.navigationType != WKNavigationTypeLinkActivated) {
+        return;
+    }
 
-#pragma mark - View lifecycle
-
-- (void)viewDidUnload
-{
-    [self setWebView:nil];
-    [super viewDidUnload];
-    // Release any retained subviews of the main view.
-    // e.g. self.myOutlet = nil;
-}
-
-- (BOOL)shouldAutorotateToInterfaceOrientation:(UIInterfaceOrientation)interfaceOrientation
-{
-    // Return YES for supported orientations
-    return YES;
+    [UIApplication.sharedApplication openURL:URL options:@{} completionHandler:^(BOOL opened) {
+        if (!opened && self.viewIfLoaded.window) {
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Can't Open Email"
+                                                                          message:@"This device doesn't have an app set up to open email links."
+                                                                   preferredStyle:UIAlertControllerStyleAlert];
+            [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
+            [self presentViewController:alert animated:YES completion:nil];
+        }
+    }];
 }
 
 @end
