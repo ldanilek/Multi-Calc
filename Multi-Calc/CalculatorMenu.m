@@ -51,8 +51,8 @@ static double angleForXY(double x, double y) {
 
 @property (strong, nonatomic) NSString *currentOption;
 
-- (CGRect)buttonFrameForColumn:(unsigned int)column Row:(unsigned int)row;//column 0-1, row 0-3
-@property (strong, nonatomic) NSArray *buttons;
+@property (copy, nonatomic) NSArray<UIButton *> *buttons;
+@property (copy, nonatomic) NSArray<UILabel *> *buttonLabels;
 
 @end
 
@@ -212,164 +212,21 @@ static double angleForXY(double x, double y) {
     
 }
 
-#define BUTTONSIDE 80.0
-#define PADWIDTH 40
-#define PADTOP 15
-#define PADBOTTOM 30
-#define COLUMNS 2
-#define ROWS 4
-
-- (CGRect)buttonFrameForColumn:(unsigned int)column Row:(unsigned int)row//column 0-1, row 0-3
-{
-    CGRect fullScreen = [[UIScreen mainScreen] bounds];
-    double totalHeight = fullScreen.size.height-20;
-    double totalWidth = fullScreen.size.width;
-    double workingHeight = totalHeight-PADTOP-PADBOTTOM;
-    //double workingWidth = totalWidth-2*PADSIDES;
-    double x = 0;
-    switch (column) {
-        case 1:
-            x=totalWidth-PADWIDTH-BUTTONSIDE;
-            break;
-            
-        default:
-            x=PADWIDTH;
-            break;
-    }
-    //double center = (workingHeight/(ROWS-1))*row;
-    double spacesBetweenCount = ROWS-1;
-    double spaceTakenUpByButtons = ROWS*BUTTONSIDE;
-    double spacesBetweenTotal = workingHeight-spaceTakenUpByButtons;
-    double sizeOfSpace = spacesBetweenTotal/spacesBetweenCount;
-    double y = PADTOP + row * (BUTTONSIDE + sizeOfSpace);
-    
-    return CGRectMake(x, y, BUTTONSIDE, BUTTONSIDE);
-}
-
-#define BUTTONSIDE_IPAD 180.0
-#define PADWIDTH_IPAD 100
-#define PADTOP_IPAD 20
-#define PADBOTTOM_IPAD 45
-#define COLUMNS_IPAD 2
-#define ROWS_IPAD 4
-
-- (CGRect)iPadButtonFrameForColumn:(unsigned int)column Row:(unsigned int)row//column 0-1, row 0-3
-{
-    CGRect fullScreen = [[UIScreen mainScreen] bounds];
-    double totalHeight = fullScreen.size.height-20;
-    double totalWidth = fullScreen.size.width;
-    double workingHeight = totalHeight-PADTOP_IPAD-PADBOTTOM_IPAD;
-    //double workingWidth = totalWidth-2*PADSIDES;
-    double x = 0;
-    double y = 0;
-    switch (column) {
-        case 0:
-            x=PADWIDTH_IPAD;
-            break;
-            
-        case 1:
-            x=totalWidth-PADWIDTH_IPAD-BUTTONSIDE_IPAD;
-            break;
-            
-        default:
-            x=PADWIDTH;
-            break;
-    }
-    //double center = (workingHeight/(ROWS-1))*row;
-    double spacesBetweenCount = ROWS_IPAD-1;
-    double spaceTakenUpByButtons = ROWS_IPAD*BUTTONSIDE_IPAD;
-    double spacesBetweenTotal = workingHeight-spaceTakenUpByButtons;
-    double sizeOfSpace = spacesBetweenTotal/spacesBetweenCount;
-    switch (row) {
-        case 0:
-            y=PADTOP_IPAD;
-            break;
-            
-        case 1:
-            y=PADTOP_IPAD + BUTTONSIDE_IPAD + sizeOfSpace;
-            break;
-            
-        case 2:
-            y=PADTOP_IPAD + BUTTONSIDE_IPAD + sizeOfSpace + BUTTONSIDE_IPAD + sizeOfSpace;
-            break;
-            
-        case 3:
-            y=totalHeight-PADBOTTOM_IPAD-BUTTONSIDE_IPAD;
-            break;
-            
-        default:
-            y=PADTOP;
-            break;
-    }
-    
-    return CGRectMake(x, y, BUTTONSIDE_IPAD, BUTTONSIDE_IPAD);
-}
-
-#define DIFFERENCE_HEIGHT_BUTTON_TO_LABEL_IPAD 2
-#define LABEL_X_DIFFERENT_FROM_BUTTON_IPAD 65
-#define LABEL_HEIGHT_IPAD 40
-
-- (CGRect)iPadLabelFrameForButton:(UIButton *)button {
-    CGRect newFrame = button.frame;
-    newFrame.origin.y+=newFrame.size.height;
-    newFrame.origin.y+=DIFFERENCE_HEIGHT_BUTTON_TO_LABEL_IPAD;
-    newFrame.origin.x-=LABEL_X_DIFFERENT_FROM_BUTTON_IPAD;
-    newFrame.size.width+=2*LABEL_X_DIFFERENT_FROM_BUTTON_IPAD;
-    newFrame.size.height = LABEL_HEIGHT_IPAD;
-    return newFrame;
-}
-
-#define DIFFERENCE_HEIGHT_BUTTON_TO_LABEL 0
-#define LABEL_X_DIFFERENT_FROM_BUTTON 45
-#define LABEL_HEIGHT 18
-
-- (CGRect)labelFrameForButton:(UIButton *)button {
-    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
-        return [self iPadLabelFrameForButton:(UIButton *)button];
-    }
-    CGRect newFrame = button.frame;
-    newFrame.origin.y+=newFrame.size.height;
-    newFrame.origin.y+=DIFFERENCE_HEIGHT_BUTTON_TO_LABEL;
-    newFrame.origin.x-=LABEL_X_DIFFERENT_FROM_BUTTON;
-    newFrame.size.width+=2*LABEL_X_DIFFERENT_FROM_BUTTON;
-    newFrame.size.height = LABEL_HEIGHT;
-    return newFrame;
-}
-
-- (unsigned int)sizeOfLabelText {
-    if (UIUserInterfaceIdiomPad==UI_USER_INTERFACE_IDIOM()) {
-        return 35;
-    }
-    else {
-        return 18;
-    }
-}
-
-- (void)labelWithTitle:(NSString *)title button:(UIButton *)button {
-    CGRect frame = [self labelFrameForButton:button];
-    UIColor *textColorOfButtons = [UIColor colorWithRed:0.9 green:0.9 blue:1 alpha:1];
-    UIFont *fontOfButtons = [UIFont fontWithName:@"Marker Felt" size:[self sizeOfLabelText]];
-    UILabel *label = [[UILabel alloc] initWithFrame:frame];
-    label.text=title;
-    label.textColor = textColorOfButtons;
-    label.textAlignment = NSTextAlignmentCenter;
-    label.font=fontOfButtons;
-    label.backgroundColor = [UIColor clearColor];
-    UIView *viewWithBoth=[[UIView alloc] initWithFrame:button.frame];
-    CGRect newButtonFrame=button.frame;
-    CGRect newLabelFrame=label.frame;
-    newLabelFrame.origin.x-=newButtonFrame.origin.x;
-    newLabelFrame.origin.y-=newButtonFrame.origin.y;
-    newButtonFrame.origin.x=0;
-    newButtonFrame.origin.y=0;
-    newLabelFrame.size.width*=1.1;//it has to be bigger so it doesn't get cut off
-    label.frame=newLabelFrame;
-    button.frame=newButtonFrame;
-    [viewWithBoth addSubview:label];
-    [viewWithBoth addSubview:button];
-    
-    [self.view addSubview:viewWithBoth];
-    self.buttons=[self.buttons arrayByAddingObject:button];
+- (void)layoutMenuButtons {
+    CGRect area = CGRectInset(self.view.safeAreaLayoutGuide.layoutFrame, 4, 8);
+    BOOL iPad = self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiomPad;
+    CGFloat columnWidth = CGRectGetWidth(area) / 2;
+    CGFloat rowHeight = CGRectGetHeight(area) / 4;
+    CGFloat labelHeight = MIN(iPad ? 40 : 28, rowHeight / 3);
+    CGFloat side = MAX(0, MIN(iPad ? 180 : 80, MIN(columnWidth, rowHeight - labelHeight)));
+    [self.buttons enumerateObjectsUsingBlock:^(UIButton *button, NSUInteger index, BOOL *stop) {
+        CGFloat centerX = CGRectGetMinX(area) + (index / 4 + 0.5) * columnWidth;
+        CGFloat top = CGRectGetMinY(area) + (index % 4) * rowHeight
+            + (rowHeight - side - labelHeight) / 2;
+        button.bounds = CGRectMake(0, 0, side, side);
+        button.center = CGPointMake(centerX, top + side / 2);
+        self.buttonLabels[index].frame = CGRectMake(centerX - columnWidth / 2, top + side, columnWidth, labelHeight);
+    }];
 }
 
 - (void)addPicture:(NSString *)name highlighted:(NSString *)otherName toButton:(UIButton *)button {
@@ -379,25 +236,6 @@ static double angleForXY(double x, double y) {
     [button setBackgroundImage:highlightedImage forState:UIControlStateSelected];
     [button setBackgroundImage:highlightedImage forState:UIControlStateHighlighted];
     button.backgroundColor=[UIColor clearColor];
-}
-
-@synthesize buttons=_buttons;
-
-- (void)setButtons:(NSArray *)buttons {
-    for (id mayBeButton in buttons) {
-        BOOL isButton=[mayBeButton isKindOfClass:[UIView class]];
-        if (!(isButton)) {
-            return;
-        }
-    }
-    _buttons=buttons;
-}
-
-- (NSArray *)buttons {
-    if (!_buttons) {
-        _buttons=[[NSArray alloc] init];
-    }
-    return _buttons;
 }
 
 - (void)changeButtonsForRotationDuration:(NSTimeInterval)duration rotate:(double)angle {
@@ -419,80 +257,40 @@ static double angleForXY(double x, double y) {
         
 }
 
-- (void)setUpButtons
-{
-    [self.buttons makeObjectsPerformSelector:@selector(removeFromSuperview)];
-    self.buttons=nil;
-    
-   _GrapherButton.frame = [self buttonFrameForColumn:0 Row:0];
-    [self addPicture:@"GrapherIcon.png" highlighted:@"SecondGrapherIcon.png" toButton:_GrapherButton];
-    [self labelWithTitle:@"Graphing Calculator" button:_GrapherButton];
-    
-    _scientificButton.frame = [self buttonFrameForColumn:0 Row:1];
-    [self addPicture:@"ScientificIcon.png" highlighted:@"SecondScientificIcon.png" toButton:_scientificButton];
-    [self labelWithTitle:@"Scientific Calculator" button:_scientificButton];
-    
-    _basicCalcButton.frame = [self buttonFrameForColumn:0 Row:2];
-    [self addPicture:@"BasicCalcIcon.png" highlighted:@"SecondBasicCalcIcon.png" toButton:_basicCalcButton];
-    [self labelWithTitle:@"4-Function Calculator" button:_basicCalcButton];
-    
-    _advancedButton.frame = [self buttonFrameForColumn:1 Row:0];
-    [self addPicture:@"AdvancedIcon.png" highlighted:@"SecondTheoreticalIcon.png" toButton:_advancedButton];
-    [self labelWithTitle:@"Theoretical Programs" button:_advancedButton];
-    
-    _convertButton.frame = [self buttonFrameForColumn:1 Row:1];
-    [self addPicture:@"ConvertIcon.png" highlighted:@"SecondConvertIcon.png" toButton:_convertButton];
-    [self labelWithTitle:@"Conversions" button:_convertButton];
-    
-    _basicProgramButton.frame = [self buttonFrameForColumn:1 Row:2];
-    [self addPicture:@"BasicProgramIcon.png" highlighted:@"SecondPracticalIcon.png" toButton:_basicProgramButton];
-    [self labelWithTitle:@"Practical Programs" button:_basicProgramButton];
-    
-    _variablesButton.frame = [self buttonFrameForColumn:0 Row:3];
-    [self addPicture:@"VariableIcon.png" highlighted:@"SecondVariableIcon.png" toButton:_variablesButton];
-    [self labelWithTitle:@"Variables" button:_variablesButton];
-    
-    _settingsHelpButton.frame = [self buttonFrameForColumn:1 Row:3];
-    [self addPicture:@"HelpIcon.png" highlighted:@"SecondHelpIcon.png"toButton:_settingsHelpButton];
-    [self labelWithTitle:@"Settings/Help" button:_settingsHelpButton];
+- (void)setUpButtons {
+    self.buttons = @[
+        self.GrapherButton, self.scientificButton, self.basicCalcButton, self.variablesButton,
+        self.advancedButton, self.convertButton, self.basicProgramButton, self.settingsHelpButton
+    ];
+    NSArray *titles = @[
+        @"Graphing Calculator", @"Scientific Calculator", @"4-Function Calculator", @"Variables",
+        @"Theoretical Programs", @"Conversions", @"Practical Programs", @"Settings/Help"
+    ];
+    NSArray *icons = @[@"Grapher", @"Scientific", @"BasicCalc", @"Variable", @"Advanced", @"Convert", @"BasicProgram", @"Help"];
+    NSArray *highlighted = @[@"Grapher", @"Scientific", @"BasicCalc", @"Variable", @"Theoretical", @"Convert", @"Practical", @"Help"];
+    BOOL iPad = self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiomPad;
+    NSMutableArray *labels = [NSMutableArray arrayWithCapacity:self.buttons.count];
+    [self.buttons enumerateObjectsUsingBlock:^(UIButton *button, NSUInteger index, BOOL *stop) {
+        button.accessibilityLabel = titles[index];
+        [self addPicture:[NSString stringWithFormat:@"%@Icon.png", icons[index]]
+             highlighted:[NSString stringWithFormat:@"Second%@Icon.png", highlighted[index]] toButton:button];
+        [self.view addSubview:button];
+        UILabel *label = [[UILabel alloc] init];
+        label.text = titles[index];
+        label.isAccessibilityElement = NO;
+        label.textColor = [UIColor colorWithRed:0.9 green:0.9 blue:1 alpha:1];
+        label.textAlignment = NSTextAlignmentCenter;
+        label.font = [UIFont fontWithName:@"Marker Felt" size:iPad ? 35 : 18];
+        label.adjustsFontSizeToFitWidth = YES;
+        label.minimumScaleFactor = 0.5;
+        [self.view addSubview:label];
+        [labels addObject:label];
+    }];
+    self.buttonLabels = labels;
 }
 
-- (void)iPadSetUpButtons
-{
-    [self.buttons makeObjectsPerformSelector:@selector(removeFromSuperview)];
-    self.buttons=nil;
-    
-    _GrapherButton.frame = [self iPadButtonFrameForColumn:0 Row:0];
-    [self addPicture:@"GrapherIcon.png" highlighted:@"SecondGrapherIcon.png" toButton:_GrapherButton];
-    [self labelWithTitle:@"Graphing Calculator" button:_GrapherButton];
-    
-    _scientificButton.frame = [self iPadButtonFrameForColumn:0 Row:1];
-    [self addPicture:@"ScientificIcon.png" highlighted:@"SecondScientificIcon.png" toButton:_scientificButton];
-    [self labelWithTitle:@"Scientific Calculator" button:_scientificButton];
-    
-    _basicCalcButton.frame = [self iPadButtonFrameForColumn:0 Row:2];
-    [self addPicture:@"BasicCalcIcon.png" highlighted:@"SecondBasicCalcIcon.png" toButton:_basicCalcButton];
-    [self labelWithTitle:@"4-Function Calculator" button:_basicCalcButton];
-    
-    _advancedButton.frame = [self iPadButtonFrameForColumn:1 Row:0];
-    [self addPicture:@"AdvancedIcon.png" highlighted:@"SecondTheoreticalIcon.png" toButton:_advancedButton];
-    [self labelWithTitle:@"Theoretical Programs" button:_advancedButton];
-    
-    _convertButton.frame = [self iPadButtonFrameForColumn:1 Row:1];
-    [self addPicture:@"ConvertIcon.png" highlighted:@"SecondConvertIcon.png" toButton:_convertButton];
-    [self labelWithTitle:@"Conversions" button:_convertButton];
-    
-    _basicProgramButton.frame = [self iPadButtonFrameForColumn:1 Row:2];
-    [self addPicture:@"BasicProgramIcon.png" highlighted:@"SecondPracticalIcon.png" toButton:_basicProgramButton];
-    [self labelWithTitle:@"Practical Programs" button:_basicProgramButton];
-    
-    _variablesButton.frame = [self iPadButtonFrameForColumn:0 Row:3];
-    [self addPicture:@"VariableIcon.png" highlighted:@"SecondVariableIcon.png" toButton:_variablesButton];
-    [self labelWithTitle:@"Variables" button:_variablesButton];
-    
-    _settingsHelpButton.frame = [self iPadButtonFrameForColumn:1 Row:3];
-    [self addPicture:@"HelpIcon.png" highlighted:@"SecondHelpIcon.png"toButton:_settingsHelpButton];
-    [self labelWithTitle:@"Settings/Help" button:_settingsHelpButton];
+- (UIStatusBarStyle)preferredStatusBarStyle {
+    return UIStatusBarStyleLightContent;
 }
 
 - (void)randomInfo {
@@ -642,11 +440,7 @@ static int heightForWidth(int width) {
     [self resetRandom];
     self.view.backgroundColor = [UIColor colorWithRed:0 green:0 blue:.5 alpha:1];
     [self backgroundViewAdd];
-    if (UI_USER_INTERFACE_IDIOM()==UIUserInterfaceIdiomPad) {
-        [self iPadSetUpButtons];
-    } else {
-        [self setUpButtons];
-    }
+    [self setUpButtons];
 }
 
 #define MIN_POPULAR_TIME 20
@@ -738,6 +532,7 @@ static int heightForWidth(int width) {
         }
     }
     self.loaded=YES;
+    [self layoutMenuButtons];
 }
 
 - (void)viewDidUnload

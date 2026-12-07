@@ -23,6 +23,13 @@ static NSData *HTMLDataForDocument(NSURL *file) {
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+    UINavigationBarAppearance *appearance = [[UINavigationBarAppearance alloc] init];
+    [appearance configureWithOpaqueBackground];
+    appearance.backgroundColor = UIColor.systemBackgroundColor;
+    appearance.titleTextAttributes = @{NSForegroundColorAttributeName: UIColor.labelColor};
+    self.navigationItem.standardAppearance = appearance;
+    self.navigationItem.scrollEdgeAppearance = appearance;
+
     WKWebViewConfiguration *configuration = [[WKWebViewConfiguration alloc] init];
     configuration.defaultWebpagePreferences.allowsContentJavaScript = NO;
     self.webView = [[WKWebView alloc] initWithFrame:CGRectZero configuration:configuration];

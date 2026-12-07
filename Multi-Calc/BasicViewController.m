@@ -14,6 +14,11 @@
 
 @implementation BasicViewController
 
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    self.display.accessibilityIdentifier = @"basic-calculator-display";
+}
+
 - (BOOL)shouldAutorotate {
     return NO;
 }
@@ -102,7 +107,7 @@
             }
         } else {
             self.userIsInTheMiddleOfTypingANumber = YES;
-            self.display.text = digit;
+            self.display.text = [digit isEqualToString:@"."] ? @"0." : digit;
         }
     }
 }
@@ -113,26 +118,14 @@
     if ([operation isEqualToString:@"C"]&&self.userIsInTheMiddleOfTypingANumber) {
         self.display.text=@"0";
     } else {
-        [self.spinner startAnimating];
-        BOOL hitEnterAutomatically = self.userIsInTheMiddleOfTypingANumber&&[self.brain rpn]&&![operation isEqualToString:@"="];
-        NSOperationQueue *calculateQueue = [[NSOperationQueue alloc] init];
-        NSBlockOperation *calculation = [NSBlockOperation blockOperationWithBlock:^{
-            self.brain.operand = [self.display.text analyzeExpression].real;
-            if (hitEnterAutomatically) {
-                [self.brain performOperation:@"="];
-            }
-            [self.brain performOperation:operation];
-            NSString *answerString = [NSNumberFormatter stringFromDecimal:self.brain.operand];
-            [[NSOperationQueue mainQueue] addOperationWithBlock:^{
-                self.display.text = answerString;
-                NSLog(@"4-Function calculator answer:%@", answerString);
-                NumberValue *newAnswer = [NumberValue value:0];
-                newAnswer.real=self.brain.operand;
-                [Variables setVariable:@"Ans" toValue:newAnswer];
-                [self.spinner stopAnimating];
-            }];
-        }];
-        [calculateQueue addOperation:calculation];
+        BOOL enterOperand = self.userIsInTheMiddleOfTypingANumber && self.brain.rpn && ![operation isEqualToString:@"="];
+        self.brain.operand = [self.display.text analyzeExpression].real;
+        if (enterOperand) {
+            [self.brain performOperation:@"="];
+        }
+        [self.brain performOperation:operation];
+        self.display.text = [NSNumberFormatter stringFromDecimal:self.brain.operand];
+        [Variables setVariable:@"Ans" toValue:[NumberValue number:self.brain.operand]];
     }
     self.userIsInTheMiddleOfTypingANumber = NO;
     
